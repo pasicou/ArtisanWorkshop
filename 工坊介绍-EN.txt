@@ -1,0 +1,27 @@
+[h1]Artisan Workshop[/h1]
+Pack loose goods into bundles for sale, with crafting support for more vanilla items on the way!
+
+[h2]Save space[/h2]
+[list]
+[*]Dr. Jackson brings the packing machine. Load it with food, household goods, pills, seeds, or industrial materials and press Pack to process every full batch.
+[*]The chemical finisher can press pills directly into bottles of eight.
+[*]Open packs to take out the individual items, or sell each pack as a single product.
+[*]Drag a pack of materials onto a compatible item to use the contents one at a time.
+[*]Food thieves and pickpockets drawn by the Black Lamp sometimes bring prepacked goods.
+[/list]
+
+[h2]Crafting and processing[/h2]
+[list]
+[*]Medicine at 100% purity can now earn the Absolute Pure grade!
+[*]In a new game, look for the Zyanide Pill and Birth Control Pill recipe notes on the customer counter after opening the shop for the first time.
+[*]Buy a Slag Recovery Chip at Jackson’s after-hours shop and install it in a furnace to recover Yellow Crystal Slag from common ore.
+[/list]
+
+[h2]Water filtration and aquaculture[/h2]
+[list]
+[*]The Jug of Water and Water Tank now have filter slots. When you fill either container or pour liquid into it, the incoming liquid passes through the installed filters in order.
+[*]Use Scrap Metal or Metal Ingots to expand the capacity of the RAS Water Tank.
+[/list]
+
+[h2]Languages[/h2]
+Available in Simplified Chinese and English.

@@ -1,0 +1,10 @@
+[h2]0.1.8[/h2]
+打包机现在可以把 6 卷「一卷纸巾」打成一包大包纸巾。
+
+[h2]0.1.7[/h2]
+修复已有存档收不到山奈德片和避孕药配方便签的问题。尚未收到的便签会在开门营业时送到顾客柜台。
+
+[h2]English[/h2]
+v0.1.8: The Packing Machine can now pack 6 paper towel rolls into one pack.
+
+v0.1.7: Fixed missing Zyanide Pill and Birth Control recipe notes in existing saves. Unreceived notes arrive at the front counter when the shop opens.

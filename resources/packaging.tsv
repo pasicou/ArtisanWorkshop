@@ -1,0 +1,48 @@
+# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese
+食品	galaxy_blend	繁星果糊	Galaxy Blend	active	5	6	4	galaxy_blend_pack		PROCESSED_FOOD	罐装繁星果糊
+食品	processed_cheese	合成奶酪	Processed Cheese	active	6	6	4	processed_cheese_pack		FOOD,PROCESSED_FOOD	奶酪轮
+食品	processed_meat	“泥炭”合成肉	Processed Meat	active	5	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装合成肉
+食品	raw_meat	生肉（标准）	Raw Meat	deferred						FOOD,LUXURY_ITEM
+食品	small_raw_meat	生肉（小）	Small Raw Meat	deferred						FOOD
+饮品	processed_milk	碳酸代乳	Processed Milk	active	8	8	6	processed_milk_pack	artisan_workshop_processed_milk_pack	PROCESSED_FOOD,BREVAGE,FOOD	箱装碳酸代乳
+饮品	processed_juice	代糖果汁	Processed Juice	active	8	8	6	processed_juice_pack		PROCESSED_FOOD,BREVAGE,FOOD	箱装代糖果汁
+日用品	toilet_paper	厕纸	Toilet Paper	active	6	6	4	toilet_paper_pack	artisan_workshop_toilet_paper_pack_v2	HOUSEHOLD_GOOD	大包厕纸
+日用品	paper_towel	一卷纸巾	Paper Towel	active	6	6	6	paper_towel_pack	artisan_workshop_paper_towel_pack	HOUSEHOLD_GOOD	大包纸巾
+日用品	box_tampon	卫生棉条	Tampons	active	5	9	6	box_tampon_pack		HOUSEHOLD_GOOD,LUXURY_ITEM	卫生棉条加量装
+日用品	pack_condom	避孕套	Condoms	deferred	4	4	6			HOUSEHOLD_GOOD
+药品与医疗用品	caffeine_pill	咖啡因药片	Caffeine Pills	active	8	4	2	caffeine_pack_x8	artisan_workshop_caffeine_pack_v2	MEDICAL,HOUSEHOLD_GOOD	咖啡因片瓶
+药品与医疗用品	salve	南丁格尔软膏	Nightingale Salve	active	6	6	4	salve_pack	artisan_workshop_salve_pack	MEDICAL	南丁格尔软膏罐
+药品与医疗用品	birth_control_pill	避孕药	Birth Control Pills	active	8	4	2	birth_control_pill_pack		MEDICAL	避孕药瓶
+药品与医疗用品	zyanide_pill	山奈德片	Zyanide Pills	active	8	4	2	zyanide_pill_pack		POISON	山奈德药瓶
+药品与医疗用品	fanta_pill	芬太尼药片	Fentanyl Pills	active	8	4	2	fanta_pill_pack		MEDICAL,NARCOTIC,SUBSTANCE	芬太药瓶
+药品与医疗用品	phagimycin_pill	噬菌霉素药片	Phagimycin Pills	active	8	4	2	phagimycin_pill_pack		MEDICAL	噬菌霉素药瓶
+药品与医疗用品	unlicensed_phagimycin_pill	非授权噬菌霉素药片	Unlicensed Phagimycin Pills	active	8	4	2	unlicensed_phagimycin_pill_pack		MEDICAL	无证噬菌霉素药瓶
+工业材料	common_electronic	电子元件（普通）	Common Electronics	active	8	6	8	common_electronic_pack		MATERIAL	电子元件手提箱
+工业材料	scrap_metal	废金属	Scrap Metal	active	8	6	8	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
+工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	active	4				artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND
+工业材料	printer_plastic	3D打印耗材	Printer Plastic	active	6	6	4	printer_plastic_pack		MATERIAL,BASIC_MATERIAL	3D打印耗材轮
+工业材料	gun_part	枪械零件	Gun Parts	active	8	6	8	gun_part_pack		MATERIAL	枪械零件手提箱
+工业材料	common_ore	普通矿石	Common Ore	active	8	6	8	common_ore_pack		MATERIAL,BASIC_MATERIAL	金属矿石箱
+工业材料	rare_ore	稀有矿石	Rare Ore	deferred	8	6	8			MATERIAL
+工业材料	metal_ingot	金属锭	Metal Ingots	active	8	6	8	metal_ingot_pack		MATERIAL	金属锭堆垛
+工业材料	nuts_metal	金属螺丝	Metal Screws	active	6	6	4	nuts_metal_pack		MATERIAL	螺丝盒
+工业材料	wire	线缆	Wires	active	6	6	4	wire_pack		MATERIAL,BASIC_MATERIAL	线缆捆
+种植与发酵原料	coffee_bean	咖啡豆	Coffee Beans	active	9	3	3	coffee_bean_pack		HOUSEHOLD_GOOD,SEED	袋装咖啡豆
+种植与发酵原料	nutrifruit_seed	营养果种子	Nutrifruit Seeds	active	9	3	3		nutrifruit_seed_packet	SEED
+种植与发酵原料	dream_cap_seed	梦帽菇种子	Dream Cap Seeds	active	9	3	3	dream_cap_seed_pack		SEED	梦帽菇种子包
+种植与发酵原料	fillerweed_seed	填料草种子	Fillerweed Seeds	active	9	3	3	fillerweed_seed_pack		SEED	填料草种子包
+种植与发酵原料	kotton_seed	韧棉种子	Kotton Seeds	active	9	3	3	kotton_seed_pack		SEED	韧绵种子包
+种植与发酵原料	hydroreed_seed	水培芦苇种子	Hydroreed Seeds	active	9	3	3	hydroreed_seed_pack		SEED	水培芦苇种子包
+种植与发酵原料	bloomberry_seed	荧光莓种子	Bloomberry Seeds	active	9	3	3	bloomberry_seed_pack		SEED	荧光莓种子包
+种植与发酵原料	wine_yeast_red	合成酵母	Synthetic Yeast	active	6	3	4	wine_yeast_red_pack		HOUSEHOLD_GOOD	合成酵母包
+种植与发酵原料	wine_superyeast	超级酵母	Super Yeast	active	6	3	4	wine_superyeast_pack		HOUSEHOLD_GOOD	超级酵母包
+种植与发酵原料	wine_yeast	普通酵母	Yeast	active	6	3	4	wine_yeast_pack		HOUSEHOLD_GOOD	普通酵母包
+暂缓规格	dream_cap	梦帽菇	Dream Cap	deferred						CHEMICAL_SUPPLIES
+暂缓规格	kotton_fiber	韧棉纤维	Kotton Fiber	deferred						MATERIAL
+暂缓规格	fillerweed	填料草	Fillerweed	deferred						FOOD
+暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
+暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
+暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
+暂缓规格	large_fish_fillet	鱼肉片（大）	Large Fish Fillet	deferred						FOOD,LUXURY_ITEM
+暂缓规格	small_eel_fillet	鳗鱼肉片（小）	Small Eel Fillet	deferred						FOOD,LUXURY_ITEM
+暂缓规格	eel_fillet	鳗鱼肉片	Eel Fillet	deferred						FOOD,LUXURY_ITEM
