@@ -64,7 +64,8 @@ namespace ArtisanWorkshop
 
         internal static void Apply(GameItem item)
         {
-            if (ReferenceEquals(item, scannerRelabel) || !item.IsTag("CHEMICAL_PRODUCT_TAG")) return;
+            if (condition == null || !Options.PureGradeActive ||
+                ReferenceEquals(item, scannerRelabel) || !item.IsTag("CHEMICAL_PRODUCT_TAG")) return;
             if (ChemicalProductHelper.GetPurity(item) != 100.0)
             {
                 if (item.IsTag(AddedLuxury))

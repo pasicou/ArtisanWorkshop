@@ -10,17 +10,13 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [*]Food thieves and pickpockets drawn by the Black Lamp sometimes bring prepacked goods.
 [/list]
 
-[h2]Crafting and processing[/h2]
+[h2]Optional features (off by default)[/h2]
+Enable any of the following in Options → Artisan Workshop (main menu changes apply on load; in-game changes require restarting the game):
 [list]
-[*]Medicine at 100% purity can now earn the Absolute Pure grade!
-[*]In a new game, look for the Zyanide Pill and Birth Control Pill recipe notes on the customer counter after opening the shop for the first time.
-[*]Buy a Slag Recovery Chip at Jackson’s after-hours shop and install it in a furnace to recover Yellow Crystal Slag from common ore.
-[/list]
-
-[h2]Water filtration and aquaculture[/h2]
-[list]
-[*]The Jug of Water and Water Tank now have filter slots. When you fill either container or pour liquid into it, the incoming liquid passes through the installed filters in order.
-[*]Use Scrap Metal or Metal Ingots to expand the capacity of the RAS Water Tank.
+[*]Absolute Pure Medicine Grade: Medicine at 100% purity can earn the Absolute Pure grade.
+[*]Zyanide & Birth Control Crafting: Look for recipe notes on the customer counter after opening the shop, and buy a Slag Recovery Chip at Jackson’s after-hours shop to recover Yellow Crystal Slag from common ore in a furnace.
+[*]Multi-Filter Water Containers: Adds filter slots to the Jug of Water and Water Tank so incoming liquid passes through installed filters in order.
+[*]RAS Water Tank Expansion: Use Scrap Metal or Metal Ingots to expand the capacity of the RAS Water Tank.
 [/list]
 
 [h2]Languages[/h2]

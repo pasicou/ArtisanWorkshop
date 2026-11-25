@@ -17,6 +17,7 @@ namespace ArtisanWorkshop
             new ConditionalWeakTable<PixelWindow, Controls>();
         private static readonly ConditionalWeakTable<MachineryButton, Controls> PendingButtons =
             new ConditionalWeakTable<MachineryButton, Controls>();
+        private static HashSet<string> nativeRecipes;
         private static Harmony harmony;
 
         internal static void Install()
@@ -25,6 +26,9 @@ namespace ArtisanWorkshop
             var patches = new Harmony(PatchId);
             try
             {
+                nativeRecipes = new HashSet<string>(
+                    ChemFinisherRecipe.InitRecipes().Select(recipe => recipe.identifier),
+                    StringComparer.Ordinal);
                 patches.Patch(AccessTools.Method(typeof(MachineChemFinisher), nameof(MachineChemFinisher.CreateMachineInventoryWindow)),
                     postfix: Hook(nameof(RememberControls)));
                 patches.Patch(AccessTools.Method(typeof(MachineryButton), nameof(MachineryButton.SetCallback)),
@@ -40,6 +44,7 @@ namespace ArtisanWorkshop
             catch
             {
                 patches.UnpatchAll(PatchId);
+                nativeRecipes = null;
                 throw;
             }
         }
@@ -62,6 +67,7 @@ namespace ArtisanWorkshop
             }
             harmony.UnpatchAll(PatchId);
             harmony = null;
+            nativeRecipes = null;
         }
 
         private static void RememberControls(
@@ -119,8 +125,10 @@ namespace ArtisanWorkshop
             ModEntry.Enabled && machine.IsTag(CoffeeMode) && DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id);
 
         private static PackagingRecipe FindPackaging(string inputId) =>
-            PackagingRecipe.All.FirstOrDefault(row => row.Count > 0 && row.InputId == inputId &&
-                DirectoryMaster.Has<GameItem>(row.OutputId));
+            nativeRecipes != null && nativeRecipes.Contains(inputId)
+                ? PackagingRecipe.All.FirstOrDefault(row => row.Count > 0 && row.InputId == inputId &&
+                    DirectoryMaster.Has<GameItem>(row.OutputId))
+                : null;
 
         private static bool TryGetSelection(GameItem machine, out ChemFinisherRecipe recipe, out PackagingRecipe packaging)
         {

@@ -14,27 +14,25 @@ namespace ArtisanWorkshop
         public void OnEnable()
         {
             Enabled = true;
+            Options.Register();
             ModHook.OnModAssetsLoaded += LoadCatalog;
             ModHook.OnGameLoadedInit += PrepareGame;
             ModHook.OnNewGameStarted += PrepareNewGame;
-            ModHook.OnShutterOpenedLate += RecipeNotes.Deliver;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemLate += JacksonSale.AddAfterhoursStock;
-            ModHook.OnPlaceInventorInventoryItemLate += SlagRecipe.AddAfterhoursStock;
         }
 
         public void OnDisable()
         {
             Enabled = false;
+            Options.Unregister();
             ModHook.OnModAssetsLoaded -= LoadCatalog;
             ModHook.OnGameLoadedInit -= PrepareGame;
             ModHook.OnNewGameStarted -= PrepareNewGame;
-            ModHook.OnShutterOpenedLate -= RecipeNotes.Deliver;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
-            ModHook.OnPlaceInventorInventoryItemLate -= SlagRecipe.AddAfterhoursStock;
             JacksonSale.RemoveQueuedVisit();
             ThiefPackOffers.DetachAll();
             PackItemUse.Uninstall();
@@ -42,9 +40,11 @@ namespace ArtisanWorkshop
             ContraceptiveRecipe.Uninstall();
             PackedChemFinisher.Uninstall();
             FilterContainers.Uninstall();
+            FilterContainers.UninstallRasUpgrade();
             PureGrade.Uninstall();
             Unregister(PackagingMachine.Id, PackagingMachine.Create);
             Unregister(CoffeeRecipe.Id, CoffeeRecipe.Create);
+            Unregister(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
             Unregister(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
             Unregister(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
             Unregister(SlagRecipe.ChipId, SlagRecipe.CreateChip);
@@ -62,30 +62,40 @@ namespace ArtisanWorkshop
         private static void PrepareNewGame(string _)
         {
             PrepareGame();
-            FilterContainers.AttachToStoreItems();
+            if (Options.FilterContainersActive) FilterContainers.AttachToStoreItems();
+            if (Options.DrugRecipesActive) ContraceptiveRecipe.AttachToStoreScanners();
         }
 
         private static void PrepareGame()
         {
             // A mod with asynchronous asset loading can reach this hook first.
+            Options.LockSession();
             PackagingRecipe.LoadOnce();
             RegisterItems();
             PackItemUse.Install();
-            FilterContainers.Install();
-            PureGrade.Install();
             PackedChemFinisher.Install();
-            ContraceptiveRecipe.Install();
-            SlagRecipe.Install();
+            if (Options.FilterContainersActive) FilterContainers.Install();
+            if (Options.RasTankUpgradeActive) FilterContainers.InstallRasUpgrade();
+            if (Options.PureGradeActive) PureGrade.Install();
+            if (Options.DrugRecipesActive)
+            {
+                ContraceptiveRecipe.Install();
+                SlagRecipe.Install();
+            }
         }
 
         internal static void RegisterItems()
         {
             Register(PackagingMachine.Id, PackagingMachine.Create);
             Register(CoffeeRecipe.Id, CoffeeRecipe.Create);
+            Register(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
             Register(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
             Register(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
-            Register(SlagRecipe.ChipId, SlagRecipe.CreateChip);
-            Register(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
+            if (Options.DrugRecipesActive)
+            {
+                Register(SlagRecipe.ChipId, SlagRecipe.CreateChip);
+                Register(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
+            }
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
                 if (!recipe.UsesNativeOutput) Register(recipe.OutputId, recipe.CreatePack);
         }
