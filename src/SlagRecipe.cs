@@ -34,10 +34,14 @@ namespace ArtisanWorkshop
                 patches.Patch(cycle, prefix: Hook(nameof(BeforeFurnaceCycle)), postfix: Hook(nameof(AfterFurnaceCycle)));
                 patches.Patch(AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.HandleTemperatureReaction)),
                     postfix: Hook(nameof(React)));
+                ModHook.OnShutterOpenedLate += RecipeNotes.Deliver;
+                ModHook.OnPlaceInventorInventoryItemLate += AddAfterhoursStock;
                 harmony = patches;
             }
             catch
             {
+                ModHook.OnShutterOpenedLate -= RecipeNotes.Deliver;
+                ModHook.OnPlaceInventorInventoryItemLate -= AddAfterhoursStock;
                 patches.UnpatchAll(PatchId);
                 RemoveComponents();
                 throw;
@@ -47,6 +51,8 @@ namespace ArtisanWorkshop
         internal static void Uninstall()
         {
             if (harmony == null) return;
+            ModHook.OnShutterOpenedLate -= RecipeNotes.Deliver;
+            ModHook.OnPlaceInventorInventoryItemLate -= AddAfterhoursStock;
             harmony.UnpatchAll(PatchId);
             harmony = null;
             RemoveComponents();

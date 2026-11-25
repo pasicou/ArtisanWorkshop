@@ -1,10 +1,13 @@
+[h2]0.1.9[/h2]
+在游戏内「选项 → 匠作工坊」新增 4 项默认关闭的硬隔离可选开关，可按需独立开关：药品「至纯级」纯度分级、山奈德片与避孕药制作、大容量滤水容器、RAS 水箱扩容。关闭时不加载对应补丁与全局注册，避免与其他模组冲突（主菜单修改后进档生效，进档后修改需重启游戏；RAS 已扩容水箱容量保留）。
+化学扫描仪现在可以直接扫描普通酵母和超级酵母，查看匠作工坊的酵母成分（共装其他为酵母添加成分的模组时会合并显示，且不写入酵母存档）。
+化学压制机的整包菜单现在只列出原版化学配方，不再为其他模组新增的非原版配方自动生成整包选项。
+打包机暂时停用「化学用品（管制）」整包配方（待正式贴图完成后重新开放）；存档中已有的整包与大瓶仍可正常保留和使用。
+
 [h2]0.1.8[/h2]
 打包机现在可以把 6 卷「一卷纸巾」打成一包大包纸巾。
 
-[h2]0.1.7[/h2]
-修复已有存档收不到山奈德片和避孕药配方便签的问题。尚未收到的便签会在开门营业时送到顾客柜台。
-
 [h2]English[/h2]
-v0.1.8: The Packing Machine can now pack 6 paper towel rolls into one pack.
+v0.1.9: Added 4 hard-isolated optional toggles (off by default) under Options → Artisan Workshop: Absolute Pure Medicine Grade, Zyanide & Birth Control Crafting, Multi-Filter Water Containers, and RAS Water Tank Expansion. Disabled features load no patches or registry entries to avoid conflicts with other mods (main menu changes apply on load; in-game changes require restarting the game; already expanded RAS tanks keep their capacity). The Chemical Scanner can now scan Yeast and Super Yeast to inspect Yeast Component (merged with other mods’ yeast compositions without modifying saved yeast state). Chemical Finisher full-bottle options now only include vanilla recipes and skip third-party recipes. Temporarily paused packing Restricted Chemical Supplies pending final artwork (existing packs and bottles remain usable).
 
-v0.1.7: Fixed missing Zyanide Pill and Birth Control recipe notes in existing saves. Unreceived notes arrive at the front counter when the shop opens.
+v0.1.8: The Packing Machine can now pack 6 paper towel rolls into one pack.

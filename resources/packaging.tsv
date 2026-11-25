@@ -19,7 +19,7 @@
 药品与医疗用品	unlicensed_phagimycin_pill	非授权噬菌霉素药片	Unlicensed Phagimycin Pills	active	8	4	2	unlicensed_phagimycin_pill_pack		MEDICAL	无证噬菌霉素药瓶
 工业材料	common_electronic	电子元件（普通）	Common Electronics	active	8	6	8	common_electronic_pack		MATERIAL	电子元件手提箱
 工业材料	scrap_metal	废金属	Scrap Metal	active	8	6	8	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
-工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	active	4				artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND
+工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	deferred	4				artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND
 工业材料	printer_plastic	3D打印耗材	Printer Plastic	active	6	6	4	printer_plastic_pack		MATERIAL,BASIC_MATERIAL	3D打印耗材轮
 工业材料	gun_part	枪械零件	Gun Parts	active	8	6	8	gun_part_pack		MATERIAL	枪械零件手提箱
 工业材料	common_ore	普通矿石	Common Ore	active	8	6	8	common_ore_pack		MATERIAL,BASIC_MATERIAL	金属矿石箱

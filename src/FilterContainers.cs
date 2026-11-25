@@ -11,9 +11,11 @@ namespace ArtisanWorkshop
     internal static class FilterContainers
     {
         private const string PatchId = ModEntry.Id + ".filter_containers";
+        private const string RasPatchId = ModEntry.Id + ".ras_tank_upgrade";
         private static readonly ConditionalWeakTable<GameItem, GameSlotInventory[]> Banks =
             new ConditionalWeakTable<GameItem, GameSlotInventory[]>();
         private static Harmony harmony;
+        private static Harmony rasHarmony;
 
         internal static void Install()
         {
@@ -30,8 +32,6 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(FoodItemDirectory), "WaterJug"), postfix: factory);
                 patches.Patch(AccessTools.Method(typeof(WaterTankHelper), nameof(WaterTankHelper.Create)),
                     postfix: factory);
-                patches.Patch(AccessTools.Method(typeof(WaterTankHelper), nameof(WaterTankHelper.IsTank)),
-                    postfix: new HarmonyMethod(typeof(FilterContainers), nameof(AllowRasTankUpgrade)));
                 harmony = patches;
             }
             catch
@@ -41,8 +41,26 @@ namespace ArtisanWorkshop
             }
         }
 
+        internal static void InstallRasUpgrade()
+        {
+            if (rasHarmony != null) return;
+            var patches = new Harmony(RasPatchId);
+            try
+            {
+                patches.Patch(AccessTools.Method(typeof(WaterTankHelper), nameof(WaterTankHelper.IsTank)),
+                    postfix: new HarmonyMethod(typeof(FilterContainers), nameof(AllowRasTankUpgrade)));
+                rasHarmony = patches;
+            }
+            catch
+            {
+                patches.UnpatchAll(RasPatchId);
+                throw;
+            }
+        }
+
         internal static void AttachToStoreItems()
         {
+            if (harmony == null) return;
             foreach (GameItem item in StoreItems())
                 OnContainerCreated(item);
         }
@@ -60,6 +78,13 @@ namespace ArtisanWorkshop
                 item.SetContentWindow(null);
                 Banks.Remove(item);
             }
+        }
+
+        internal static void UninstallRasUpgrade()
+        {
+            if (rasHarmony == null) return;
+            rasHarmony.UnpatchAll(RasPatchId);
+            rasHarmony = null;
         }
 
         private static List<GameItem> StoreItems() =>
