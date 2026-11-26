@@ -1,15 +1,27 @@
-# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese
-食品	galaxy_blend	繁星果糊	Galaxy Blend	active	5	6	4	galaxy_blend_pack		PROCESSED_FOOD	罐装繁星果糊
+# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	target_kcal
+食品	galaxy_blend	繁星果糊	Galaxy Blend	active	5	6	4	galaxy_blend_pack		PROCESSED_FOOD,FOOD	罐装繁星果糊
 食品	processed_cheese	合成奶酪	Processed Cheese	active	6	6	4	processed_cheese_pack		FOOD,PROCESSED_FOOD	奶酪轮
-食品	processed_meat	“泥炭”合成肉	Processed Meat	active	5	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装合成肉
-食品	raw_meat	生肉（标准）	Raw Meat	deferred						FOOD,LUXURY_ITEM
+食品	processed_meat	“泥炭”合成肉	Processed Meat	active	5	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装“泥炭”合成肉
+食品	cat_bar	猫咪巧克力棒	Cat Bars	active	6	6	4	cat_bar_pack		TREAT,FOOD	盒装猫咪巧克力棒
+食品	li_eat_snackbar	轻食能量棒	Li-Eat Snackbars	active	6	6	3	li_eat_snackbar_pack		TREAT,FOOD	盒装轻食能量棒
+食品	beis_icecream	贝氏优质香草冰淇淋	Bei's Premium Vanilla Icecream	active	4	6	4	beis_icecream_pack		FOOD,TREAT	贝氏优质香草冰激凌家庭装
+食品	raw_meat	生肉（标准）	Raw Meat	active	6	10	8	raw_meat_pack		FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat	7200
 食品	small_raw_meat	生肉（小）	Small Raw Meat	deferred						FOOD
+食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	12	8	fish_fillet_pack		FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	5400
+食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	8	4	eel_fillet_pack		FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	4000
 饮品	processed_milk	碳酸代乳	Processed Milk	active	8	8	6	processed_milk_pack	artisan_workshop_processed_milk_pack	PROCESSED_FOOD,BREVAGE,FOOD	箱装碳酸代乳
 饮品	processed_juice	代糖果汁	Processed Juice	active	8	8	6	processed_juice_pack		PROCESSED_FOOD,BREVAGE,FOOD	箱装代糖果汁
+饮品	soda_red	汽水	Soda	active	9	3	6	soda_red_pack		TREAT,BREVAGE,FOOD	箱装汽水
+饮品	energy_drink	能量饮料	Energy Drinks	active	9	3	6	energy_drink_pack		TREAT,BREVAGE,FOOD	箱装能量饮料
 日用品	toilet_paper	厕纸	Toilet Paper	active	6	6	4	toilet_paper_pack	artisan_workshop_toilet_paper_pack_v2	HOUSEHOLD_GOOD	大包厕纸
 日用品	paper_towel	一卷纸巾	Paper Towel	active	6	6	6	paper_towel_pack	artisan_workshop_paper_towel_pack	HOUSEHOLD_GOOD	大包纸巾
 日用品	box_tampon	卫生棉条	Tampons	active	5	9	6	box_tampon_pack		HOUSEHOLD_GOOD,LUXURY_ITEM	卫生棉条加量装
+日用品	shampoo	一瓶四合一洗涤剂	4-in-1 Detergent	active	6	6	6	shampoo_pack		HOUSEHOLD_GOOD	大瓶四合一洗涤剂
+日用品	toothpaste	一支牙膏	Toothpaste	active	9	9	3	toothpaste_pack		HOUSEHOLD_GOOD	牙膏套组
 日用品	pack_condom	避孕套	Condoms	deferred	4	4	6			HOUSEHOLD_GOOD
+净水用品	water_tablet	净水药片	Water Purification Tablets	active	54	9	6	water_tablet_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶净水药片
+净水用品	water_test_strip	水质检测试纸	Water Testing Strips	active	60	12	10	water_test_strip_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶水质检测试纸
+净水用品	water_filter	滤水器	Large Water Filter	active	6			large_water_filter	artisan_workshop_large_water_filter	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	大型滤水器
 药品与医疗用品	caffeine_pill	咖啡因药片	Caffeine Pills	active	8	4	2	caffeine_pack_x8	artisan_workshop_caffeine_pack_v2	MEDICAL,HOUSEHOLD_GOOD	咖啡因片瓶
 药品与医疗用品	salve	南丁格尔软膏	Nightingale Salve	active	6	6	4	salve_pack	artisan_workshop_salve_pack	MEDICAL	南丁格尔软膏罐
 药品与医疗用品	birth_control_pill	避孕药	Birth Control Pills	active	8	4	2	birth_control_pill_pack		MEDICAL	避孕药瓶
@@ -17,6 +29,11 @@
 药品与医疗用品	fanta_pill	芬太尼药片	Fentanyl Pills	active	8	4	2	fanta_pill_pack		MEDICAL,NARCOTIC,SUBSTANCE	芬太药瓶
 药品与医疗用品	phagimycin_pill	噬菌霉素药片	Phagimycin Pills	active	8	4	2	phagimycin_pill_pack		MEDICAL	噬菌霉素药瓶
 药品与医疗用品	unlicensed_phagimycin_pill	非授权噬菌霉素药片	Unlicensed Phagimycin Pills	active	8	4	2	unlicensed_phagimycin_pill_pack		MEDICAL	无证噬菌霉素药瓶
+药品与医疗用品	pink_alt_injector	奥克莫吸注射器	Nomore Injectors	active	8	8	4	pink_alt_injector_pack		MEDICAL	联装奥克莫吸注射器
+药品与医疗用品	pink_injector	奥克西莫注射器	Oxymore Injectors	active	8	8	4	pink_injector_pack		MEDICAL,NARCOTIC,SUBSTANCE	联装奥克西莫注射器
+药品与医疗用品	large_purple_injector	免疫宁注射器	Immunivax Injectors	active	8	8	4	large_purple_injector_pack		MEDICAL	联装免疫宁注射器
+药品与医疗用品	black_injector	赛纳普斯注射器	Synaprest Injectors	active	8	8	4	black_injector_pack		MEDICAL,LUXURY_ITEM	联装赛纳普斯注射器
+药品与医疗用品	pure_white_injector	纳洛通注射器	Naloxgone Injectors	active	8	6	4	pure_white_injector_pack		MEDICAL,NARCOTIC	联装纳洛通注射器
 工业材料	common_electronic	电子元件（普通）	Common Electronics	active	8	6	8	common_electronic_pack		MATERIAL	电子元件手提箱
 工业材料	scrap_metal	废金属	Scrap Metal	active	8	6	8	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
 工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	deferred	4				artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND
@@ -43,6 +60,4 @@
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
-暂缓规格	large_fish_fillet	鱼肉片（大）	Large Fish Fillet	deferred						FOOD,LUXURY_ITEM
 暂缓规格	small_eel_fillet	鳗鱼肉片（小）	Small Eel Fillet	deferred						FOOD,LUXURY_ITEM
-暂缓规格	eel_fillet	鳗鱼肉片	Eel Fillet	deferred						FOOD,LUXURY_ITEM
