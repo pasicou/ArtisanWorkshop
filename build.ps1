@@ -1,4 +1,7 @@
-param([string]$GamePath = 'D:\Program Files\Steam\steamapps\common\Probably Stolen')
+param(
+    [string]$GamePath = 'D:\Program Files\Steam\steamapps\common\Probably Stolen',
+    [string]$OutputPath = (Join-Path $PSScriptRoot 'dist\ArtisanWorkshop')
+)
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSEdition -ne 'Core') {
     $installed = Get-Command pwsh.exe -ErrorAction SilentlyContinue
@@ -6,20 +9,20 @@ if ($PSVersionTable.PSEdition -ne 'Core') {
         Join-Path ([Environment]::GetFolderPath('UserProfile')) '.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe'
     }
     if (!(Test-Path -LiteralPath $pwsh)) { throw 'PowerShell 7 is required.' }
-    & $pwsh -NoProfile -File $PSCommandPath -GamePath $GamePath
+    & $pwsh -NoProfile -File $PSCommandPath -GamePath $GamePath -OutputPath $OutputPath
     if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
     return
 }
 
 $managed = Join-Path $GamePath 'Probably Stolen_Data\Managed'
-$output = Join-Path $PSScriptRoot 'dist\ArtisanWorkshop'
+$output = $OutputPath
 $textures = Join-Path $PSScriptRoot 'resources\Textures'
 $table = Join-Path $PSScriptRoot 'resources\packaging.tsv'
 $spriteFiles = @('packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png') + @(
     foreach ($line in [IO.File]::ReadLines($table)) {
         if ([string]::IsNullOrWhiteSpace($line) -or $line.TrimStart().StartsWith('#')) { continue }
         $fields = $line.Split("`t")
-        if ($fields.Length -notin 10, 11, 12) { throw "Expected 10 to 12 columns in packaging.tsv: $line" }
+        if ($fields.Length -lt 11 -or $fields.Length -gt 14) { throw "Expected 11 to 14 columns in packaging.tsv: $line" }
         if ($fields[8]) { $fields[8] + '.png' }
     }
 )

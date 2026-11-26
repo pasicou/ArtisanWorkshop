@@ -47,6 +47,7 @@ namespace ArtisanWorkshop
             Unregister(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
             Unregister(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
             Unregister(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
+            Unregister(LargeWaterFilter.Id, LargeWaterFilter.Create);
             Unregister(SlagRecipe.ChipId, SlagRecipe.CreateChip);
             Unregister(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
@@ -91,6 +92,7 @@ namespace ArtisanWorkshop
             Register(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
             Register(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
             Register(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
+            Register(LargeWaterFilter.Id, LargeWaterFilter.Create);
             if (Options.DrugRecipesActive)
             {
                 Register(SlagRecipe.ChipId, SlagRecipe.CreateChip);

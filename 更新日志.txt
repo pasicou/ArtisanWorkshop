@@ -1,13 +1,11 @@
-[h2]0.1.9[/h2]
-在游戏内「选项 → 匠作工坊」新增 4 项默认关闭的硬隔离可选开关，可按需独立开关：药品「至纯级」纯度分级、山奈德片与避孕药制作、大容量滤水容器、RAS 水箱扩容。关闭时不加载对应补丁与全局注册，避免与其他模组冲突（主菜单修改后进档生效，进档后修改需重启游戏；RAS 已扩容水箱容量保留）。
-化学扫描仪现在可以直接扫描普通酵母和超级酵母，查看匠作工坊的酵母成分（共装其他为酵母添加成分的模组时会合并显示，且不写入酵母存档）。
-化学压制机的整包菜单现在只列出原版化学配方，不再为其他模组新增的非原版配方自动生成整包选项。
-打包机暂时停用「化学用品（管制）」整包配方（待正式贴图完成后重新开放）；存档中已有的整包与大瓶仍可正常保留和使用。
+[h2]0.1.12[/h2]
+新增九款包装及贴图。贝氏优质香草冰激凌家庭装为 4 盒装。奥克莫吸、奥克西莫、免疫宁、赛纳普斯和纳洛通注射器联装各含 8 支。奥克莫吸联装也可在化学压制机直接压制，每包消耗 32 mL 干料。
+新增真空塑封鲜肉、真空塑封鱼肉和鳗鱼塔。满包分别相当于 6 块标准生肉、6 块大鱼肉片和 8 块普通鳗鱼肉片。同类的不同规格可以混装，打包机在满包热量的 90%–100% 内选取热量最高的整件组合，开包取回原有散件。受阴沟污染的鱼肉无法参与打包。
 
-[h2]0.1.8[/h2]
-打包机现在可以把 6 卷「一卷纸巾」打成一包大包纸巾。
+[h2]0.1.11[/h2]
+修复箱装汽水、箱装能量饮料与罐装繁星果糊缺失原版 FOOD（食品）商品类型导致无法按食品整包出售的问题（已有存档中此前打包好的旧箱拆包后重新打包即可生效）。
 
 [h2]English[/h2]
-v0.1.9: Added 4 hard-isolated optional toggles (off by default) under Options → Artisan Workshop: Absolute Pure Medicine Grade, Zyanide & Birth Control Crafting, Multi-Filter Water Containers, and RAS Water Tank Expansion. Disabled features load no patches or registry entries to avoid conflicts with other mods (main menu changes apply on load; in-game changes require restarting the game; already expanded RAS tanks keep their capacity). The Chemical Scanner can now scan Yeast and Super Yeast to inspect Yeast Component (merged with other mods’ yeast compositions without modifying saved yeast state). Chemical Finisher full-bottle options now only include vanilla recipes and skip third-party recipes. Temporarily paused packing Restricted Chemical Supplies pending final artwork (existing packs and bottles remain usable).
+v0.1.12 adds nine packs with new artwork. Each Bei's Premium Vanilla Icecream pack holds four tubs. Nomore, Oxymore, Immunivax, Synaprest, and Naloxgone packs each hold eight injectors. The Chemical Finisher can also press a Nomore pack from 32 mL of dry mix. Fresh meat, fish fillets, and eel fillets can now be packed in mixed sizes of the same kind at 90–100% of the full pack's calorie target. Full packs equal six pieces of standard raw meat, six large fish fillets, or eight regular eel fillets. Open a pack to recover the original pieces. Gutterflow-tainted fish cannot be packed.
 
-v0.1.8: The Packing Machine can now pack 6 paper towel rolls into one pack.
+v0.1.11: Fixed Case of Soda, Case of Energy Drinks, and Galaxy Blend Pack missing the vanilla FOOD item type so they could not be sold as food when packaged (unpack and repack any existing packs created in earlier saves to apply the fix).
