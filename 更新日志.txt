@@ -1,11 +1,9 @@
-[h2]0.1.12[/h2]
-新增九款包装及贴图。贝氏优质香草冰激凌家庭装为 4 盒装。奥克莫吸、奥克西莫、免疫宁、赛纳普斯和纳洛通注射器联装各含 8 支。奥克莫吸联装也可在化学压制机直接压制，每包消耗 32 mL 干料。
-新增真空塑封鲜肉、真空塑封鱼肉和鳗鱼塔。满包分别相当于 6 块标准生肉、6 块大鱼肉片和 8 块普通鳗鱼肉片。同类的不同规格可以混装，打包机在满包热量的 90%–100% 内选取热量最高的整件组合，开包取回原有散件。受阴沟污染的鱼肉无法参与打包。
-
-[h2]0.1.11[/h2]
-修复箱装汽水、箱装能量饮料与罐装繁星果糊缺失原版 FOOD（食品）商品类型导致无法按食品整包出售的问题（已有存档中此前打包好的旧箱拆包后重新打包即可生效）。
+[h2]0.1.13[/h2]
+[list]
+[*]新增「取空后销毁包装」，默认开启。取出或用完最后一件物品后，工坊包装会自动销毁。
+[*]新增两个默认关闭的选项。「优化容器悬停估价」减少重复估价，「容器按需估价」开启后按住左 Alt 查看价格。三项均可在「ESC → 选项 → 匠作工坊」即时切换。
+[*]修复化学压制机整包和咖啡配方的「就绪」状态缺少译文的问题。
+[/list]
 
 [h2]English[/h2]
-v0.1.12 adds nine packs with new artwork. Each Bei's Premium Vanilla Icecream pack holds four tubs. Nomore, Oxymore, Immunivax, Synaprest, and Naloxgone packs each hold eight injectors. The Chemical Finisher can also press a Nomore pack from 32 mL of dry mix. Fresh meat, fish fillets, and eel fillets can now be packed in mixed sizes of the same kind at 90–100% of the full pack's calorie target. Full packs equal six pieces of standard raw meat, six large fish fillets, or eight regular eel fillets. Open a pack to recover the original pieces. Gutterflow-tainted fish cannot be packed.
-
-v0.1.11: Fixed Case of Soda, Case of Energy Drinks, and Galaxy Blend Pack missing the vanilla FOOD item type so they could not be sold as food when packaged (unpack and repack any existing packs created in earlier saves to apply the fix).
+v0.1.13 automatically discards Artisan Workshop packs after the last item is removed or used. This is on by default and can be turned off in ESC > Options > Artisan Workshop. Two settings are off by default: Optimize Container Tooltip Values reduces repeated price calculations, and Container Estimates on Demand shows an estimate while you hold Left Alt over a container. Fixed the missing Ready text for Chemical Finisher pack and coffee recipes.
