@@ -176,8 +176,8 @@ namespace ArtisanWorkshop
             contents.mayInventoryAddItemFunc += (item, _) => Matches(item) && GeneralHelper.IsItemOwned(pack, item);
             contents.onSlotRemoveItemEndFunc += (_, inventory, __) =>
             {
-                if (CanDiscardEmptyPack(pack, inventory) && PlayerStore.HasInstance && OverlayHandler.current != null)
-                    OverlayHandler.current.StartCoroutine(DiscardEmptyPackNextFrame(pack, inventory, PlayerStore.Instance));
+                if (CanDiscardEmptyPack(pack, inventory) && PlayerStore.HasInstance)
+                    ModHelper.StartCoroutine(ModEntry.Id, DiscardEmptyPackNextFrame(pack, inventory, PlayerStore.Instance));
             };
             pack.EnableTag("STORABLE_PACKAGE_TAG");
             PackItemUse.Track(pack, contents);

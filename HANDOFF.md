@@ -4,7 +4,8 @@
 
 ## 当前版本与验收
 
-- **0.1.14 已备妥，待上传条目 `3844812991`**。更新储藏区、医疗包收购和冰淇淋冷冻兼容，新增化学压制机整包配方开关。发布目录与 ZIP 均为 57 个运行文件，DLL 与下方整包兼容测试包一致。柜台拖动消失、工坊权限扫描和 Pen 共装待实机。见[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.14/upload-update.vdf)、[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.14/ArtisanWorkshop-v0.1.14.zip)和[本版更新日志](更新日志.txt)。
+- **0.1.15 已备妥，待上传条目 `3844812991`**。空包装清理改用游戏按模组追踪和取消的协程，继续延后一帧复查包内状态。离线构建通过，反编译确认 0.1.14 的原版组件协程调用已替换，57 个运行文件中只有 DLL 和清单变化。游戏内权限扫描和空包行为待验。见[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.15/upload-update.vdf)、[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.15/ArtisanWorkshop-v0.1.15.zip)和[本版更新日志](更新日志.txt)。
+- **0.1.14 已在本机 Steam 订阅目录核对**。更新储藏区、医疗包收购和冰淇淋冷冻兼容，新增化学压制机整包配方开关。柜台拖动消失和 Pen 共装待实机。该版空包装清理触发新版扫描器的 `threads` 预告。见[保留的 ZIP](../publish/ArtisanWorkshop/prepared/0.1.14/ArtisanWorkshop-v0.1.14.zip)。
 - **0.1.13 已在本机 Steam 订阅目录核对**。新增空包装自动销毁和两项容器悬停估价开关，修正化学压制机就绪状态缺译文。见[保留的 ZIP](../publish/ArtisanWorkshop/release/ArtisanWorkshop-v0.1.13.zip)。
 - **0.1.12 已在本机 Steam 订阅目录核对**。第四批新增九款包装，混合规格肉包按满包热量的 90%–100% 选料，奥克莫吸 8 支装可用化学压制机制作。见[保留的 ZIP](../publish/ArtisanWorkshop/release/ArtisanWorkshop-v0.1.12.zip)和[独立构建目录](dist/fourth-batch/ArtisanWorkshop)。
 - **0.1.11 已上传工坊（2026-11-26，作者确认，条目 `3844812991`）**。补齐 `packaging.tsv` 中 `soda_red`（箱装汽水）、`energy_drink`（箱装能量饮料）与 `galaxy_blend`（罐装繁星果糊）缺失的原版 `FOOD` 商品类型。旧档已有旧箱拆包重打即可生效。版本 ZIP 保留于 `publish\ArtisanWorkshop\release\ArtisanWorkshop-v0.1.11.zip`（85,561 B），待实机复核食品收购。
