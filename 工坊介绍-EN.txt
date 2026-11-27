@@ -12,6 +12,14 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [*]Food thieves and pickpockets drawn by the Black Lamp sometimes bring prepacked goods.
 [/list]
 
+[h2]Packs and container prices[/h2]
+Change these settings under ESC → Options → Artisan Workshop. Changes take effect when you select Apply.
+[list]
+[*]Discard Empty Packs (on by default): Artisan Workshop packs are discarded when their last item is taken out or used.
+[*]Optimize Container Tooltip Values (off by default): Reduces repeated calculations for container contents while hovering.
+[*]Container Estimates on Demand (off by default): Hold Left Alt while hovering to see a container estimate.
+[/list]
+
 [h2]Optional features (off by default)[/h2]
 Enable any of the following in Options → Artisan Workshop (main menu changes apply on load; in-game changes require restarting the game):
 [list]
