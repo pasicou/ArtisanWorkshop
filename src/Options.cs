@@ -9,11 +9,13 @@ namespace ArtisanWorkshop
         internal const string DrugRecipesKey = "enable_drug_recipes";
         internal const string FilterContainersKey = "enable_filter_containers";
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
+        internal const string DiscardEmptyPacksKey = "discard_empty_packs";
 
         private static ConfigEntry<bool> pureGrade;
         private static ConfigEntry<bool> drugRecipes;
         private static ConfigEntry<bool> filterContainers;
         private static ConfigEntry<bool> rasTankUpgrade;
+        private static ConfigEntry<bool> discardEmptyPacks;
         private static bool registered;
         private static bool sessionLocked;
 
@@ -26,6 +28,7 @@ namespace ArtisanWorkshop
         internal static bool DrugRecipesConfigured => drugRecipes != null && drugRecipes.Value;
         internal static bool FilterContainersConfigured => filterContainers != null && filterContainers.Value;
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
+        internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
 
         internal static void Register()
         {
@@ -38,6 +41,8 @@ namespace ArtisanWorkshop
             drugRecipes = DefineToggle(config, DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip);
             filterContainers = DefineToggle(config, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
             rasTankUpgrade = DefineToggle(config, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
+            discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
+                DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
 
             GameOptionRegistry.RemoveBySource(ModEntry.Id);
             GameOptionRegistry.GetOrAddSection(ModEntry.Id, SectionLabel, ModEntry.Id);
@@ -45,6 +50,7 @@ namespace ArtisanWorkshop
             AddToggle(DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip, drugRecipes);
             AddToggle(FilterContainersKey, FilterContainersLabel, FilterContainersTooltip, filterContainers);
             AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
+            AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
             PlaceSectionAfterGameplay();
         }
 
@@ -59,6 +65,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(DrugRecipesKey);
             RemoveTooltipLink(FilterContainersKey);
             RemoveTooltipLink(RasTankUpgradeKey);
+            RemoveTooltipLink(DiscardEmptyPacksKey);
         }
 
         internal static void LockSession()
@@ -93,10 +100,11 @@ namespace ArtisanWorkshop
 
         internal static string OptionId(string key) => ModEntry.Id + "." + key;
 
-        private static ConfigEntry<bool> DefineToggle(ModConfig config, string key, Func<string> label, Func<string> tooltip)
+        private static ConfigEntry<bool> DefineToggle(ModConfig config, string key, Func<string> label,
+            Func<string> tooltip, bool defaultValue = false, bool requiresRestart = true)
         {
             if (config.Get(key) is ConfigEntry<bool> existing) return existing;
-            return config.Define(key, false, "", label, tooltip, requiresRestart: true);
+            return config.Define(key, defaultValue, "", label, tooltip, requiresRestart: requiresRestart);
         }
 
         private static void AddToggle(string key, Func<string> label, Func<string> tooltip, ConfigEntry<bool> configEntry)
@@ -161,6 +169,13 @@ namespace ArtisanWorkshop
             Warn("重启游戏") + "生效。",
             "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require " +
             Warn("restarting the game") + ".");
+
+        private static string DiscardEmptyPacksLabel() =>
+            ModEntry.Text("取空后销毁包装", "Discard Empty Packs");
+
+        private static string DiscardEmptyPacksTooltip() => ModEntry.Text(
+            "取出或用完最后一件物品后，自动销毁匠作工坊的包装。关闭后保留空包装。应用后立即生效。",
+            "Automatically discards Artisan Workshop packs after the last item is removed or used. Turn off to keep empty packs. Changes apply immediately.");
     }
 
     // Vanilla sections may be registered after this mod's OnEnable.

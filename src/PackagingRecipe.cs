@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -173,10 +174,28 @@ namespace ArtisanWorkshop
             pack.unitValue = 1L;
             ContainerHelper.InitContainerItem(contents, pack);
             contents.mayInventoryAddItemFunc += (item, _) => Matches(item) && GeneralHelper.IsItemOwned(pack, item);
+            contents.onSlotRemoveItemEndFunc += (_, inventory, __) =>
+            {
+                if (CanDiscardEmptyPack(pack, inventory) && PlayerStore.HasInstance && OverlayHandler.current != null)
+                    OverlayHandler.current.StartCoroutine(DiscardEmptyPackNextFrame(pack, inventory, PlayerStore.Instance));
+            };
             pack.EnableTag("STORABLE_PACKAGE_TAG");
             PackItemUse.Track(pack, contents);
             ApplyPackTypes(pack);
             return pack;
+        }
+
+        private static bool CanDiscardEmptyPack(GameItem pack, GameInventory inventory) =>
+            ModEntry.Enabled && Options.DiscardEmptyPacks && pack.parentInventory != null &&
+            pack is GameItemElement element && !element.IsDestroyed() &&
+            inventory.childItems.Count == 0 && GeneralHelper.IsItemEffectivelyOwned(pack);
+
+        private static IEnumerator DiscardEmptyPackNextFrame(GameItem pack, GameInventory inventory, PlayerStore store)
+        {
+            // A move within the same inventory also expels the item before reinserting it.
+            yield return null;
+            if (PlayerStore.HasInstance && ReferenceEquals(store, PlayerStore.Instance) && CanDiscardEmptyPack(pack, inventory))
+                pack.Destroy();
         }
 
         private void ApplyDefaultSprite(GameItem pack)
