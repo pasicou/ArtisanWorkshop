@@ -10,12 +10,14 @@ namespace ArtisanWorkshop
         internal const string FilterContainersKey = "enable_filter_containers";
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
+        internal const string OptimizeStorageTooltipKey = "optimize_storage_tooltip";
 
         private static ConfigEntry<bool> pureGrade;
         private static ConfigEntry<bool> drugRecipes;
         private static ConfigEntry<bool> filterContainers;
         private static ConfigEntry<bool> rasTankUpgrade;
         private static ConfigEntry<bool> discardEmptyPacks;
+        private static ConfigEntry<bool> optimizeStorageTooltip;
         private static bool registered;
         private static bool sessionLocked;
 
@@ -29,6 +31,7 @@ namespace ArtisanWorkshop
         internal static bool FilterContainersConfigured => filterContainers != null && filterContainers.Value;
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
+        internal static bool OptimizeStorageTooltip => optimizeStorageTooltip?.Value ?? false;
 
         internal static void Register()
         {
@@ -43,6 +46,10 @@ namespace ArtisanWorkshop
             rasTankUpgrade = DefineToggle(config, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
             discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
+            optimizeStorageTooltip = DefineToggle(config, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
+                OptimizeStorageTooltipDescription, requiresRestart: false);
+            optimizeStorageTooltip.OnChanged += StorageTooltipValue.SetEnabled;
+            StorageTooltipValue.SetEnabled(optimizeStorageTooltip.Value);
 
             GameOptionRegistry.RemoveBySource(ModEntry.Id);
             GameOptionRegistry.GetOrAddSection(ModEntry.Id, SectionLabel, ModEntry.Id);
@@ -51,6 +58,8 @@ namespace ArtisanWorkshop
             AddToggle(FilterContainersKey, FilterContainersLabel, FilterContainersTooltip, filterContainers);
             AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
+            AddToggle(OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel, OptimizeStorageTooltipDescription,
+                optimizeStorageTooltip);
             PlaceSectionAfterGameplay();
         }
 
@@ -59,6 +68,8 @@ namespace ArtisanWorkshop
             if (!registered) return;
             registered = false;
             ResetSession();
+            if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= StorageTooltipValue.SetEnabled;
+            StorageTooltipValue.SetEnabled(false);
 
             GameOptionRegistry.RemoveBySource(ModEntry.Id);
             RemoveTooltipLink(PureGradeKey);
@@ -66,6 +77,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(FilterContainersKey);
             RemoveTooltipLink(RasTankUpgradeKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
+            RemoveTooltipLink(OptimizeStorageTooltipKey);
         }
 
         internal static void LockSession()
@@ -176,6 +188,13 @@ namespace ArtisanWorkshop
         private static string DiscardEmptyPacksTooltip() => ModEntry.Text(
             "取出或用完最后一件物品后，自动销毁匠作工坊的包装。关闭后保留空包装。应用后立即生效。",
             "Automatically discards Artisan Workshop packs after the last item is removed or used. Turn off to keep empty packs. Changes apply immediately.");
+
+        private static string OptimizeStorageTooltipLabel() =>
+            ModEntry.Text("优化储物舱悬停估价", "Optimize Storage Bay Tooltip Values");
+
+        private static string OptimizeStorageTooltipDescription() => ModEntry.Text(
+            "减少悬停在储物舱上时的重复估价，显示价格按原规则计算。应用后立即生效。",
+            "Reduces repeated value calculations when hovering over a storage bay. Prices follow the same rules. Changes apply immediately.");
     }
 
     // Vanilla sections may be registered after this mod's OnEnable.
