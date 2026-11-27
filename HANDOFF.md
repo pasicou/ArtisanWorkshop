@@ -4,7 +4,8 @@
 
 ## 当前版本与验收
 
-- **0.1.13 发布包已备妥，待上传条目 `3844812991`**。新增空包装自动销毁和两项容器悬停估价开关，修正化学压制机就绪状态缺译文。发布目录与 ZIP 均为 57 个运行文件，逐文件与构建一致，DLL 与已离线核对的容器估价测试包相同。实机及工坊权限扫描见[验收待办](当前待办.md#当前测试包实机验收)。上传入口见[上传说明](../publish/ArtisanWorkshop/上传说明.md)。
+- **0.1.14 已备妥，待上传条目 `3844812991`**。更新储藏区、医疗包收购和冰淇淋冷冻兼容，新增化学压制机整包配方开关。发布目录与 ZIP 均为 57 个运行文件，DLL 与下方整包兼容测试包一致。柜台拖动消失、工坊权限扫描和 Pen 共装待实机。见[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.14/upload-update.vdf)、[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.14/ArtisanWorkshop-v0.1.14.zip)和[本版更新日志](更新日志.txt)。
+- **0.1.13 已在本机 Steam 订阅目录核对**。新增空包装自动销毁和两项容器悬停估价开关，修正化学压制机就绪状态缺译文。见[保留的 ZIP](../publish/ArtisanWorkshop/release/ArtisanWorkshop-v0.1.13.zip)。
 - **0.1.12 已在本机 Steam 订阅目录核对**。第四批新增九款包装，混合规格肉包按满包热量的 90%–100% 选料，奥克莫吸 8 支装可用化学压制机制作。见[保留的 ZIP](../publish/ArtisanWorkshop/release/ArtisanWorkshop-v0.1.12.zip)和[独立构建目录](dist/fourth-batch/ArtisanWorkshop)。
 - **0.1.11 已上传工坊（2026-11-26，作者确认，条目 `3844812991`）**。补齐 `packaging.tsv` 中 `soda_red`（箱装汽水）、`energy_drink`（箱装能量饮料）与 `galaxy_blend`（罐装繁星果糊）缺失的原版 `FOOD` 商品类型。旧档已有旧箱拆包重打即可生效。版本 ZIP 保留于 `publish\ArtisanWorkshop\release\ArtisanWorkshop-v0.1.11.zip`（85,561 B），待实机复核食品收购。
 - **0.1.10 已上传工坊（2026-11-26，条目 `3844812991`）**：接入第三批 12 张贴图（3 张换图：卫生棉条加量装保留原名、箱装“泥炭”合成肉同步改名、金属锭堆垛；9 款新配方：大瓶净水药片 54 片、大瓶水质检测试纸 60 张、大型滤水器 6 个消耗式打包、大瓶四合一洗涤剂 6 瓶、牙膏套组 9 支、盒装猫咪巧克力棒 6 根、盒装轻食能量棒 6 根、箱装汽水 9 罐、箱装能量饮料 9 罐），启用商品表增至 **42 款**。新增原版容器参与打包机制（`water_tablet_container` / `water_test_container` 混合计数并销毁已清空原容器，已使用试纸同样准入）与独立不可拆分「大型滤水器」（3×3，基础价 150，耐久上限 3600 即原版 9 倍，含已用滤水器按比例折算剩余耐久，见 [LargeWaterFilter.cs](src/LargeWaterFilter.cs)）；箱装汽水与能量饮料沿用原版 `BREVAGE` 通用冰箱冰镇；总览图已同步至 `out\art-drafts\匠作工坊预览图\0.png`（2240×1260，16:9，4× NEAREST）。

@@ -1,9 +1,10 @@
-[h2]0.1.13[/h2]
+[h2]0.1.14[/h2]
 [list]
-[*]新增「取空后销毁包装」，默认开启。取出或用完最后一件物品后，工坊包装会自动销毁。
-[*]新增两个默认关闭的选项。「优化容器悬停估价」减少重复估价，「容器按需估价」开启后按住左 Alt 查看价格。三项均可在「ESC → 选项 → 匠作工坊」即时切换。
-[*]修复化学压制机整包和咖啡配方的「就绪」状态缺少译文的问题。
+[*]枪械师储藏区和化学师储藏区可存放符合各自收纳规则的整包物品，例如枪械零件手提箱。
+[*]点名收购包内药品的顾客现在可以收购符合其交易条件的医疗整包。
+[*]冰淇淋家庭装可放进升级一次的原版冷冻格，整包和里面的冰淇淋都能冷冻。
+[*]「ESC → 选项 → 匠作工坊」新增「化学压制机整包配方」，默认开启。与 Pen 的化学制剂批量成型共装时可关闭，已选整包的压制机会改做对应单件。
 [/list]
 
 [h2]English[/h2]
-v0.1.13 automatically discards Artisan Workshop packs after the last item is removed or used. This is on by default and can be turned off in ESC > Options > Artisan Workshop. Two settings are off by default: Optimize Container Tooltip Values reduces repeated price calculations, and Container Estimates on Demand shows an estimate while you hold Left Alt over a container. Fixed the missing Ready text for Chemical Finisher pack and coffee recipes.
+v0.1.14: Gunsmith and Chemist Storage Bays now accept packs whose contents meet their storage rules, such as packed gun parts in a Gunsmith Storage Bay. Customers who buy specific medicines can now buy eligible packs containing those medicines. Ice cream family packs fit in a freezer upgraded once and freeze along with the ice cream inside. Chemical Finisher Pack Recipes are on by default in ESC > Options > Artisan Workshop. Turn them off when using Pen's chemical batch crafting. Finishers with a pack recipe selected will make the corresponding single item while the setting is off.
