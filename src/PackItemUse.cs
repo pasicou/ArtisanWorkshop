@@ -13,6 +13,9 @@ namespace ArtisanWorkshop
 
         internal static void Track(GameItem pack, GameInventory inventory) => Contents.Add(pack, inventory);
 
+        internal static bool TryGetContents(GameItem pack, out GameInventory inventory) =>
+            Contents.TryGetValue(pack, out inventory);
+
         internal static void Install()
         {
             if (harmony != null) return;
@@ -43,7 +46,7 @@ namespace ArtisanWorkshop
 
         private static bool TryGetContents(GameItem pack, GameItem target, out GameInventory inventory)
         {
-            if (!ModEntry.Enabled || !Contents.TryGetValue(pack, out inventory) ||
+            if (!ModEntry.Enabled || !TryGetContents(pack, out inventory) ||
                 !IsLive(pack) || !IsLive(target) || pack.forceDisableUse)
             {
                 inventory = null;

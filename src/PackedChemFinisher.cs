@@ -57,15 +57,7 @@ namespace ArtisanWorkshop
             if (harmony == null) return;
             var ui = ChemFinisherUIManager.Instance;
             if (ui != null && ui.LayoutGroup != null)
-            {
-                foreach (var row in ui.LayoutGroup.GetComponentsInChildren<ChemFinishElement>(true))
-                {
-                    if (row.identifier != CoffeeRecipe.Id &&
-                        row.identifier?.StartsWith(PackOption, StringComparison.Ordinal) != true) continue;
-                    row.gameObject.SetActive(false);
-                    UnityEngine.Object.Destroy(row.gameObject);
-                }
-            }
+                RemoveOptions(ui, includeCoffee: true);
             harmony.UnpatchAll(PatchId);
             harmony = null;
             nativeRecipes = null;
@@ -135,7 +127,7 @@ namespace ArtisanWorkshop
         {
             recipe = null;
             packaging = null;
-            if (!ModEntry.Enabled || !machine.IsTag(PackMode)) return false;
+            if (!ModEntry.Enabled || !Options.PackedChemRecipes || !machine.IsTag(PackMode)) return false;
             string inputId = machine.GetTagReadonly(MachineChemFinisher.SELECTED_CHEM_ID_TAG).GetString();
             if (machine.GetTagReadonly(PackMode).GetString() != inputId) return false;
             recipe = ChemFinisherRecipe.GetRecipeById(inputId);
@@ -156,11 +148,37 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled || !Windows.TryGetValue(chemFinisherMachine.contentWindow, out _)) return;
             if (DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id))
                 AddOption(__instance, CoffeeRecipe.Id, CoffeeRecipe.Name, CoffeeRecipe.Volume, false);
+            if (Options.PackedChemRecipes) AddPackRows(__instance);
+        }
+
+        internal static void UpdatePackOptions(bool enabled)
+        {
+            var ui = ChemFinisherUIManager.Instance;
+            if (harmony == null || ui == null || ui.LayoutGroup == null || ui.currentItem?.contentWindow == null ||
+                !Windows.TryGetValue(ui.currentItem.contentWindow, out _)) return;
+
+            RemoveOptions(ui, includeCoffee: false);
+            if (enabled && ui.UIPanel.activeSelf) AddPackRows(ui);
+        }
+
+        private static void RemoveOptions(ChemFinisherUIManager ui, bool includeCoffee)
+        {
+            foreach (var row in ui.LayoutGroup.GetComponentsInChildren<ChemFinishElement>(true))
+            {
+                bool packRow = row.identifier?.StartsWith(PackOption, StringComparison.Ordinal) == true;
+                if (!packRow && (!includeCoffee || row.identifier != CoffeeRecipe.Id)) continue;
+                row.gameObject.SetActive(false);
+                UnityEngine.Object.Destroy(row.gameObject);
+            }
+        }
+
+        private static void AddPackRows(ChemFinisherUIManager ui)
+        {
             foreach (var recipe in ChemFinisherRecipe.chemFinisherRecipes)
             {
                 var packaging = FindPackaging(recipe.identifier);
                 if (packaging == null) continue;
-                AddOption(__instance, PackOption + recipe.identifier, PackName(recipe, packaging),
+                AddOption(ui, PackOption + recipe.identifier, PackName(recipe, packaging),
                     Required(recipe, packaging), recipe.isRequireDry);
             }
         }
@@ -191,7 +209,7 @@ namespace ArtisanWorkshop
             }
             if (!identifier.StartsWith(PackOption, StringComparison.Ordinal)) return true;
             string inputId = identifier.Substring(PackOption.Length);
-            if (!ModEntry.Enabled || FindPackaging(inputId) == null ||
+            if (!ModEntry.Enabled || !Options.PackedChemRecipes || FindPackaging(inputId) == null ||
                 ChemFinisherRecipe.GetRecipeById(inputId) == null || __instance.currentItem == null)
                 return false;
 

@@ -10,6 +10,7 @@ namespace ArtisanWorkshop
         internal const string FilterContainersKey = "enable_filter_containers";
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
+        internal const string PackedChemRecipesKey = "enable_packed_chem_recipes";
         internal const string OptimizeStorageTooltipKey = "optimize_storage_tooltip";
         internal const string OnDemandContainerEstimateKey = "on_demand_container_estimate";
 
@@ -18,6 +19,7 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> filterContainers;
         private static ConfigEntry<bool> rasTankUpgrade;
         private static ConfigEntry<bool> discardEmptyPacks;
+        private static ConfigEntry<bool> packedChemRecipes;
         private static ConfigEntry<bool> optimizeStorageTooltip;
         private static ConfigEntry<bool> onDemandContainerEstimate;
         private static bool registered;
@@ -33,6 +35,7 @@ namespace ArtisanWorkshop
         internal static bool FilterContainersConfigured => filterContainers != null && filterContainers.Value;
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
+        internal static bool PackedChemRecipes => packedChemRecipes?.Value ?? true;
         internal static bool OptimizeStorageTooltip => optimizeStorageTooltip?.Value ?? false;
         internal static bool OnDemandContainerEstimate => onDemandContainerEstimate?.Value ?? false;
 
@@ -49,6 +52,9 @@ namespace ArtisanWorkshop
             rasTankUpgrade = DefineToggle(config, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
             discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
+            packedChemRecipes = DefineToggle(config, PackedChemRecipesKey, PackedChemRecipesLabel,
+                PackedChemRecipesTooltip, defaultValue: true, requiresRestart: false);
+            packedChemRecipes.OnChanged += PackedChemFinisher.UpdatePackOptions;
             optimizeStorageTooltip = DefineToggle(config, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
                 OptimizeStorageTooltipDescription, requiresRestart: false);
             onDemandContainerEstimate = DefineToggle(config, OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel,
@@ -64,6 +70,7 @@ namespace ArtisanWorkshop
             AddToggle(FilterContainersKey, FilterContainersLabel, FilterContainersTooltip, filterContainers);
             AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
+            AddToggle(PackedChemRecipesKey, PackedChemRecipesLabel, PackedChemRecipesTooltip, packedChemRecipes);
             AddToggle(OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel, OptimizeStorageTooltipDescription,
                 optimizeStorageTooltip);
             AddToggle(OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel, OnDemandContainerEstimateDescription,
@@ -76,6 +83,7 @@ namespace ArtisanWorkshop
             if (!registered) return;
             registered = false;
             ResetSession();
+            if (packedChemRecipes != null) packedChemRecipes.OnChanged -= PackedChemFinisher.UpdatePackOptions;
             if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= UpdateContainerEstimate;
             if (onDemandContainerEstimate != null) onDemandContainerEstimate.OnChanged -= UpdateContainerEstimate;
             ContainerTooltipValue.SetEnabled(false);
@@ -86,6 +94,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(FilterContainersKey);
             RemoveTooltipLink(RasTankUpgradeKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
+            RemoveTooltipLink(PackedChemRecipesKey);
             RemoveTooltipLink(OptimizeStorageTooltipKey);
             RemoveTooltipLink(OnDemandContainerEstimateKey);
         }
@@ -201,6 +210,13 @@ namespace ArtisanWorkshop
         private static string DiscardEmptyPacksTooltip() => ModEntry.Text(
             "取出或用完最后一件物品后，自动销毁匠作工坊的包装。关闭后保留空包装。应用后立即生效。",
             "Automatically discards Artisan Workshop packs after the last item is removed or used. Turn off to keep empty packs. Changes apply immediately.");
+
+        private static string PackedChemRecipesLabel() =>
+            ModEntry.Text("化学压制机整包配方", "Chemical Finisher Pack Recipes");
+
+        private static string PackedChemRecipesTooltip() => ModEntry.Text(
+            "开启后，化学压制机可选整包配方。关闭期间，已选整包的压制机按对应单件配方生产。应用后立即生效。",
+            "Adds pack recipes to the Chemical Finisher. While disabled, selected pack recipes produce their single-item equivalents. Changes apply immediately.");
 
         private static string OptimizeStorageTooltipLabel() =>
             ModEntry.Text("优化容器悬停估价", "Optimize Container Tooltip Values");
