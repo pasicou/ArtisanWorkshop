@@ -36,7 +36,7 @@ foreach ($sprite in $spriteFiles) {
 Add-Type -AssemblyName Microsoft.CodeAnalysis.CSharp
 $references = [System.Collections.Generic.List[Microsoft.CodeAnalysis.MetadataReference]]::new()
 $refs = @('mscorlib.dll', 'System.dll', 'System.Core.dll', 'netstandard.dll',
-    'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', '0Harmony.dll',
+    'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', '0Harmony.dll', 'UnityEngine.InputLegacyModule.dll',
     'UnityEngine.dll', 'UnityEngine.CoreModule.dll', 'UnityEngine.UI.dll',
     'UnityEngine.UIModule.dll', 'UnityEngine.TextRenderingModule.dll', 'Unity.TextMeshPro.dll',
     'Unity.Localization.dll', 'Unity.ResourceManager.dll')

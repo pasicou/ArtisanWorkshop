@@ -11,6 +11,7 @@ namespace ArtisanWorkshop
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
         internal const string OptimizeStorageTooltipKey = "optimize_storage_tooltip";
+        internal const string OnDemandContainerEstimateKey = "on_demand_container_estimate";
 
         private static ConfigEntry<bool> pureGrade;
         private static ConfigEntry<bool> drugRecipes;
@@ -18,6 +19,7 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> rasTankUpgrade;
         private static ConfigEntry<bool> discardEmptyPacks;
         private static ConfigEntry<bool> optimizeStorageTooltip;
+        private static ConfigEntry<bool> onDemandContainerEstimate;
         private static bool registered;
         private static bool sessionLocked;
 
@@ -32,6 +34,7 @@ namespace ArtisanWorkshop
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
         internal static bool OptimizeStorageTooltip => optimizeStorageTooltip?.Value ?? false;
+        internal static bool OnDemandContainerEstimate => onDemandContainerEstimate?.Value ?? false;
 
         internal static void Register()
         {
@@ -48,8 +51,11 @@ namespace ArtisanWorkshop
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
             optimizeStorageTooltip = DefineToggle(config, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
                 OptimizeStorageTooltipDescription, requiresRestart: false);
-            optimizeStorageTooltip.OnChanged += StorageTooltipValue.SetEnabled;
-            StorageTooltipValue.SetEnabled(optimizeStorageTooltip.Value);
+            onDemandContainerEstimate = DefineToggle(config, OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel,
+                OnDemandContainerEstimateDescription, requiresRestart: false);
+            optimizeStorageTooltip.OnChanged += UpdateContainerEstimate;
+            onDemandContainerEstimate.OnChanged += UpdateContainerEstimate;
+            UpdateContainerEstimate(false);
 
             GameOptionRegistry.RemoveBySource(ModEntry.Id);
             GameOptionRegistry.GetOrAddSection(ModEntry.Id, SectionLabel, ModEntry.Id);
@@ -60,6 +66,8 @@ namespace ArtisanWorkshop
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
             AddToggle(OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel, OptimizeStorageTooltipDescription,
                 optimizeStorageTooltip);
+            AddToggle(OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel, OnDemandContainerEstimateDescription,
+                onDemandContainerEstimate);
             PlaceSectionAfterGameplay();
         }
 
@@ -68,8 +76,9 @@ namespace ArtisanWorkshop
             if (!registered) return;
             registered = false;
             ResetSession();
-            if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= StorageTooltipValue.SetEnabled;
-            StorageTooltipValue.SetEnabled(false);
+            if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= UpdateContainerEstimate;
+            if (onDemandContainerEstimate != null) onDemandContainerEstimate.OnChanged -= UpdateContainerEstimate;
+            ContainerTooltipValue.SetEnabled(false);
 
             GameOptionRegistry.RemoveBySource(ModEntry.Id);
             RemoveTooltipLink(PureGradeKey);
@@ -78,7 +87,11 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(RasTankUpgradeKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
             RemoveTooltipLink(OptimizeStorageTooltipKey);
+            RemoveTooltipLink(OnDemandContainerEstimateKey);
         }
+
+        private static void UpdateContainerEstimate(bool _) =>
+            ContainerTooltipValue.SetEnabled(OptimizeStorageTooltip || OnDemandContainerEstimate);
 
         internal static void LockSession()
         {
@@ -190,11 +203,18 @@ namespace ArtisanWorkshop
             "Automatically discards Artisan Workshop packs after the last item is removed or used. Turn off to keep empty packs. Changes apply immediately.");
 
         private static string OptimizeStorageTooltipLabel() =>
-            ModEntry.Text("优化储物舱悬停估价", "Optimize Storage Bay Tooltip Values");
+            ModEntry.Text("优化容器悬停估价", "Optimize Container Tooltip Values");
 
         private static string OptimizeStorageTooltipDescription() => ModEntry.Text(
-            "减少悬停在储物舱上时的重复估价，显示价格按原规则计算。应用后立即生效。",
-            "Reduces repeated value calculations when hovering over a storage bay. Prices follow the same rules. Changes apply immediately.");
+            "减少悬停时的重复估价，适用于带物品库存的容器。应用后立即生效。",
+            "Avoids repeated value calculations when hovering over containers with item inventories. Changes apply immediately.");
+
+        private static string OnDemandContainerEstimateLabel() =>
+            ModEntry.Text("容器按需估价", "Container Estimates on Demand");
+
+        private static string OnDemandContainerEstimateDescription() => ModEntry.Text(
+            "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。",
+            "Hold Left Alt (the game's advanced tooltip key) while hovering over a container to calculate and show its estimated value. Release the key or move off the item to refresh it next time. Barter quotes still show normally. Changes apply immediately.");
     }
 
     // Vanilla sections may be registered after this mod's OnEnable.
