@@ -35,6 +35,7 @@ namespace ArtisanWorkshop
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
             JacksonSale.RemoveQueuedVisit();
             ThiefPackOffers.DetachAll();
+            PackCompatibility.Uninstall();
             PackItemUse.Uninstall();
             SlagRecipe.Uninstall();
             ContraceptiveRecipe.Uninstall();
@@ -74,6 +75,7 @@ namespace ArtisanWorkshop
             PackagingRecipe.LoadOnce();
             RegisterItems();
             PackItemUse.Install();
+            PackCompatibility.Install();
             PackedChemFinisher.Install();
             if (Options.FilterContainersActive) FilterContainers.Install();
             if (Options.RasTankUpgradeActive) FilterContainers.InstallRasUpgrade();
