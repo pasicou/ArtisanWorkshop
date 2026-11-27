@@ -13,6 +13,7 @@ namespace ArtisanWorkshop
         private const string PackMode = ModEntry.Id + "_chem_finisher_pack";
         private const string PackOption = ModEntry.Id + ":pack:";
         private const string CoffeeMode = ModEntry.Id + "_chem_finisher_coffee";
+        private const string ReadyStatusKey = "mech_turbo_booster_status_ready";
         private static readonly ConditionalWeakTable<PixelWindow, Controls> Windows =
             new ConditionalWeakTable<PixelWindow, Controls>();
         private static readonly ConditionalWeakTable<MachineryButton, Controls> PendingButtons =
@@ -248,7 +249,7 @@ namespace ArtisanWorkshop
                     if (recipe.isRequireDry && WaterHelper.IsWet(source))
                         statusKey = "mech_chem_finisher_status_wet_ingredient";
                     else if (WaterHelper.GetTotalVolume(source) >= Required(recipe, packaging))
-                        statusKey = "mech_chem_finisher_status_ready";
+                        statusKey = ReadyStatusKey;
                 }
                 SetStatus(statusKey);
             }
@@ -265,7 +266,7 @@ namespace ArtisanWorkshop
                 target.SetText(CoffeeRecipe.Name);
                 var source = input.childItem;
                 bool ready = source != null && CoffeeRecipe.TryPlan(WaterHelper.GetLiquidParts(source), out _);
-                SetStatus(ready ? "mech_chem_finisher_status_ready" : "mech_chem_finisher_status_not_enough_reagent");
+                SetStatus(ready ? ReadyStatusKey : "mech_chem_finisher_status_not_enough_reagent");
             }
 
             internal void ProduceCoffee(GameItem machine)
