@@ -38,10 +38,11 @@ namespace ArtisanWorkshop
 
         private static void ApplyRuntimeState(GameItem pack)
         {
-            pack.activateDefault = true;
+            pack.activateDefault = false;
+            pack.EnableTag("IS_UNLOAD_DISABLED_TAG");
             pack.shortDescription = ModEntry.Text(
-                "双击拆包，直接取出里面的全部物品。",
-                "Double-click to unpack all contents.");
+                "激活后直接取出里面的全部物品。",
+                "Activate to unpack all contents.");
         }
 
         internal static void Install()
@@ -127,48 +128,48 @@ namespace ArtisanWorkshop
             var entries = CollectDirectContents(pack);
             foreach (UnpackEntry entry in entries)
             {
-                if (entry.Item.unitCount <= 0 || entry.Item.MaxNumRemove() < entry.Item.unitCount)
+                if (entry.OriginalShape == null || entry.Item.unitCount <= 0 ||
+                    entry.Item.MaxNumRemove() < entry.Item.unitCount)
                     return;
             }
 
             var destinations = BuildDestinations(pack);
             if (entries.Count > 0 && destinations.Count == 0) return;
 
-            var moved = new List<UnpackEntry>(entries.Count);
-            bool succeeded = false;
+            int attemptedCount = 0;
+            bool contentsPlaced = false;
             IsUnpacking = true;
             try
             {
                 foreach (UnpackEntry entry in entries)
                 {
-                    if (!TryMoveToDestinations(destinations, pack, entry.Item))
-                    {
-                        Rollback(moved);
-                        return;
-                    }
-                    moved.Add(entry);
+                    attemptedCount++;
+                    if (!TryMoveToDestinations(destinations, pack, entry.Item)) return;
                 }
 
                 pack.CloseContentWindow();
+                contentsPlaced = true;
                 pack.Destroy();
-                succeeded = true;
             }
             catch (Exception error)
             {
                 Debug.LogWarning("[ArtisanWorkshop] Double-click unpack failed: " + error.Message);
-                Rollback(moved);
                 return;
             }
             finally
             {
-                IsUnpacking = false;
+                try
+                {
+                    if (!contentsPlaced) Rollback(entries, attemptedCount);
+                }
+                finally
+                {
+                    IsUnpacking = false;
+                }
             }
 
-            if (succeeded)
-            {
-                AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
-                OverlayHandler.current?.UpdateInventoryStateUI();
-            }
+            AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
+            OverlayHandler.current?.UpdateInventoryStateUI();
         }
 
         private static List<UnpackEntry> CollectDirectContents(GameItem pack)
@@ -221,27 +222,54 @@ namespace ArtisanWorkshop
             foreach (GraphNodeStorage destination in destinations)
             {
                 SlotMarker slot = destination.TryFindOneValidInventorySlot(item);
-                if (slot == null || slot.inventory == null || IsInsidePack(slot.inventory, pack)) continue;
-                if (PackagingMachine.TryMoveWholeItem(slot, item)) return true;
+                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null ||
+                    IsInsidePack(slot.inventory, pack)) continue;
+
+                // A failed native transfer can already have detached the item.
+                int count = item.unitCount;
+                return slot.TryAcceptOnce(count) == count && ReferenceEquals(item.parentInventory, slot.inventory);
             }
             return false;
         }
 
-        private static void Rollback(List<UnpackEntry> moved)
+        private static void Rollback(List<UnpackEntry> entries, int attemptedCount)
         {
-            for (int i = moved.Count - 1; i >= 0; i--)
+            for (int i = attemptedCount - 1; i >= 0; i--)
             {
-                UnpackEntry entry = moved[i];
-                GameItem item = entry.Item;
-                GameInventory home = entry.OriginalParent;
-                if (item == null || home == null || ReferenceEquals(item.parentInventory, home)) continue;
-                if (entry.OriginalShape != null &&
-                    PackagingMachine.TryMoveWholeItem(home.TryInventorySlot(item, entry.OriginalShape), item))
-                    continue;
-                if (PackagingMachine.TryMoveWholeItem(home, item))
-                    continue;
-                Debug.LogError("[ArtisanWorkshop] Could not restore " + item.identifier + " during unpack rollback.");
+                UnpackEntry entry = entries[i];
+                try
+                {
+                    if (RestoreOriginalPosition(entry)) continue;
+                    Debug.LogError("[ArtisanWorkshop] Could not restore " + entry.Item.identifier + " during unpack rollback.");
+                }
+                catch (Exception error)
+                {
+                    Debug.LogError("[ArtisanWorkshop] Could not restore " + entry.Item.identifier + " during unpack rollback: " + error.Message);
+                }
             }
+        }
+
+        private static bool RestoreOriginalPosition(UnpackEntry entry)
+        {
+            GameItem item = entry.Item;
+            GameInventory current = item.parentInventory;
+            GridShape original = entry.OriginalShape;
+            if (ReferenceEquals(current, entry.OriginalParent))
+            {
+                GridShape shape = item.modifiedShape;
+                if (shape == null || shape.minX != original.minX || shape.minY != original.minY ||
+                    shape.orientation != original.orientation || shape.flipped != original.flipped)
+                {
+                    item.modifiedShape = original;
+                    item.ValidateShapeState();
+                }
+                return true;
+            }
+
+            if (current != null && !current.Expel(item)) return false;
+            // Restore a known previous slot, including contents that no longer pass admission.
+            item.modifiedShape = original;
+            return entry.OriginalParent.UncheckedAccept(item);
         }
     }
 }

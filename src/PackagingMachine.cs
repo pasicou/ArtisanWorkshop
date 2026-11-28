@@ -580,7 +580,7 @@ namespace ArtisanWorkshop
         internal static bool TryMoveWholeItem(SlotMarker slot, GameItem item) =>
             CanMoveWholeItem(slot, item) && slot.TryAcceptOnce(item.unitCount) == item.unitCount;
 
-        private static bool CanMoveWholeItem(SlotMarker slot, GameItem item) =>
+        internal static bool CanMoveWholeItem(SlotMarker slot, GameItem item) =>
             slot != null && slot.targetItem == null && slot.numTransfer >= item.unitCount &&
             item.MaxNumRemove() >= item.unitCount;
 
