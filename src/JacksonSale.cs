@@ -56,8 +56,26 @@ namespace ArtisanWorkshop
         {
             if (!ModEntry.Enabled || !PlayerStore.HasInstance || store != PlayerStore.Instance ||
                 Completed(manager) || !IsIntro(store.currentClientInstance?.GetClientBlueprint())) return;
-            if (store.TryAddDirectSellingItemToTable(PackagingMachine.Id))
+            GameItem machine = PackagingMachine.CreateWithGuide();
+            if (machine == null) return;
+            if (store.TryAddDirectSellingItemToTable(machine))
+            {
                 manager.permanentClientTracker[CompletedKey] = 1;
+                StoreClient client = store.currentClientInstance?.GetClientBlueprint();
+                if (client != null)
+                {
+                    client.OnDismiss += () =>
+                    {
+                        if (GeneralHelper.IsItemOwned(machine)) return;
+                        DestroyContents(machine);
+                    };
+                }
+            }
+            else
+            {
+                DestroyContents(machine);
+                machine.Destroy();
+            }
         }
 
         internal static void AddAfterhoursStock(List<GameItem> _)
@@ -68,7 +86,19 @@ namespace ArtisanWorkshop
                 MapUIManager.Instance?.Current?.Id != "dr_jackson" ||
                 !Completed(store.storeClientManager) ||
                 !DirectoryMaster.Has<GameItem>(PackagingMachine.Id) || !RNG.Roll(RestockChance)) return;
-            store.TryAddDirectSellingItemToTable(PackagingMachine.Id);
+            GameItem machine = PackagingMachine.CreateWithGuide();
+            if (machine == null) return;
+            if (!store.TryAddDirectSellingItemToTable(machine))
+            {
+                DestroyContents(machine);
+                machine.Destroy();
+            }
+        }
+
+        private static void DestroyContents(GameItem container)
+        {
+            foreach (GameItem child in GraphUtils.FindAllChildrenType<GameItem>(container))
+                child.Destroy();
         }
 
         internal static void RemoveQueuedVisit()

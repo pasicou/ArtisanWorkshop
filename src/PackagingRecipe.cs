@@ -236,7 +236,8 @@ namespace ArtisanWorkshop
         }
 
         private static bool CanDiscardEmptyPack(GameItem pack, GameInventory inventory) =>
-            ModEntry.Enabled && Options.DiscardEmptyPacks && pack.parentInventory != null &&
+            ModEntry.Enabled && Options.DiscardEmptyPacks && !DoubleClickUnpack.IsUnpacking &&
+            !DoubleClickUnpack.IsMarked(pack) && pack.parentInventory != null &&
             pack is GameItemElement element && !element.IsDestroyed() &&
             inventory.childItems.Count == 0 && GeneralHelper.IsItemEffectivelyOwned(pack);
 

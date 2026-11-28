@@ -16,8 +16,10 @@ namespace ArtisanWorkshop
         {
             Enabled = true;
             Options.Register();
+            WorkshopGuide.Register();
             ModHook.OnModAssetsLoaded += LoadCatalog;
             ModHook.OnGameLoadedInit += PrepareGame;
+            ModHook.OnGameLoadedLate += OnGameLoadedLate;
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
@@ -29,14 +31,17 @@ namespace ArtisanWorkshop
             Enabled = false;
             PackingGeneration++;
             Options.Unregister();
+            WorkshopGuide.Unregister();
             ModHook.OnModAssetsLoaded -= LoadCatalog;
             ModHook.OnGameLoadedInit -= PrepareGame;
+            ModHook.OnGameLoadedLate -= OnGameLoadedLate;
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
             JacksonSale.RemoveQueuedVisit();
             ThiefPackOffers.DetachAll();
+            DoubleClickUnpack.Uninstall();
             PackCompatibility.Uninstall();
             PackItemUse.Uninstall();
             SlagRecipe.Uninstall();
@@ -63,12 +68,21 @@ namespace ArtisanWorkshop
 
         private static void LoadCatalog(LoadedMod mod)
         {
-            if (mod.Manifest.ID == Id) PackagingRecipe.LoadOnce();
+            if (mod.Manifest.ID != Id) return;
+            PackagingRecipe.LoadOnce();
+            WorkshopGuide.RefreshLocalization();
+        }
+
+        private static void OnGameLoadedLate()
+        {
+            WorkshopGuide.RefreshOwnedAfterLoad();
+            WorkshopGuide.GrantLegacyGuideOnce();
         }
 
         private static void PrepareNewGame(string _)
         {
             PrepareGame();
+            WorkshopGuide.MarkLegacyGuideGranted();
             if (Options.FilterContainersActive) FilterContainers.AttachToStoreItems();
             if (Options.DrugRecipesActive) ContraceptiveRecipe.AttachToStoreScanners();
         }
@@ -78,7 +92,9 @@ namespace ArtisanWorkshop
             // A mod with asynchronous asset loading can reach this hook first.
             Options.LockSession();
             PackagingRecipe.LoadOnce();
+            WorkshopGuide.RefreshLocalization();
             RegisterItems();
+            DoubleClickUnpack.Install();
             PackItemUse.Install();
             PackCompatibility.Install();
             PackedChemFinisher.Install();

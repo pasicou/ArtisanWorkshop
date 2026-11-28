@@ -17,10 +17,17 @@ if ($PSVersionTable.PSEdition -ne 'Core') {
 $managed = Join-Path $GamePath 'Probably Stolen_Data\Managed'
 $output = $OutputPath
 $textures = Join-Path $PSScriptRoot 'resources\Textures'
+$paperTextures = Join-Path $PSScriptRoot 'resources\Paper'
+$booksSource = Join-Path $PSScriptRoot 'resources\Books'
 $table = Join-Path $PSScriptRoot 'resources\packaging.tsv'
 $templates = Join-Path $PSScriptRoot 'resources\grid-packing-templates.tsv'
 if (!(Test-Path -LiteralPath $templates -PathType Leaf)) { throw "Missing template table: $templates" }
-$spriteFiles = @('packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png') + @(
+if (!(Test-Path -LiteralPath $paperTextures -PathType Container)) { throw "Missing paper textures: $paperTextures" }
+$zhBook = Join-Path $booksSource 'zh-cn\workshop_guide.json'
+$enBook = Join-Path $booksSource 'en-us\workshop_guide.json'
+if (!(Test-Path -LiteralPath $zhBook -PathType Leaf)) { throw "Missing zh-cn book: $zhBook" }
+if (!(Test-Path -LiteralPath $enBook -PathType Leaf)) { throw "Missing en-us book: $enBook" }
+$spriteFiles = @('packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png', 'workshop_guide.png') + @(
     foreach ($line in [IO.File]::ReadLines($table)) {
         if ([string]::IsNullOrWhiteSpace($line) -or $line.TrimStart().StartsWith('#')) { continue }
         $fields = $line.Split("`t")
@@ -38,10 +45,10 @@ foreach ($sprite in $spriteFiles) {
 Add-Type -AssemblyName Microsoft.CodeAnalysis.CSharp
 $references = [System.Collections.Generic.List[Microsoft.CodeAnalysis.MetadataReference]]::new()
 $refs = @('mscorlib.dll', 'System.dll', 'System.Core.dll', 'netstandard.dll',
-    'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', '0Harmony.dll', 'UnityEngine.InputLegacyModule.dll',
-    'UnityEngine.dll', 'UnityEngine.CoreModule.dll', 'UnityEngine.UI.dll',
-    'UnityEngine.UIModule.dll', 'UnityEngine.TextRenderingModule.dll', 'Unity.TextMeshPro.dll',
-    'Unity.Localization.dll', 'Unity.ResourceManager.dll')
+    'Assembly-CSharp.dll', 'Assembly-CSharp-firstpass.dll', '0Harmony.dll', 'Newtonsoft.Json.dll',
+    'UnityEngine.InputLegacyModule.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll',
+    'UnityEngine.UI.dll', 'UnityEngine.UIModule.dll', 'UnityEngine.TextRenderingModule.dll',
+    'Unity.TextMeshPro.dll', 'Unity.Localization.dll', 'Unity.ResourceManager.dll')
 foreach ($ref in $refs) {
     $references.Add([Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile((Join-Path $managed $ref)))
 }
@@ -64,7 +71,11 @@ try {
         Select-Object -Unique
     if (!$result.Success) { throw 'Compilation failed' }
     $outputTextures = Join-Path $output 'Textures\Items'
-    New-Item -ItemType Directory -Path $outputTextures -Force | Out-Null
+    $outputPaper = Join-Path $output 'Textures\Paper'
+    $outputBooks = Join-Path $output 'Books'
+    $outputLangZh = Join-Path $output 'lang\zh-cn'
+    $outputLangEn = Join-Path $output 'lang\en-us'
+    New-Item -ItemType Directory -Path $outputTextures, $outputPaper, $outputBooks, $outputLangZh, $outputLangEn -Force | Out-Null
     [IO.File]::WriteAllBytes((Join-Path $output 'ArtisanWorkshop.dll'), $binary.ToArray())
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'manifest.xml') -Destination $output -Force
     Copy-Item -LiteralPath $table -Destination $output -Force
@@ -72,6 +83,15 @@ try {
     foreach ($sprite in $spriteFiles) {
         Copy-Item -LiteralPath (Join-Path $textures $sprite) -Destination $outputTextures -Force
     }
+    if (Test-Path -LiteralPath $outputPaper) {
+        Get-ChildItem -LiteralPath $outputPaper -Filter '*.png' -File | Remove-Item -Force
+    }
+    foreach ($paperFile in (Get-ChildItem -LiteralPath $paperTextures -Filter '*.png' -File)) {
+        Copy-Item -LiteralPath $paperFile.FullName -Destination $outputPaper -Force
+    }
+    Copy-Item -LiteralPath $zhBook -Destination (Join-Path $outputBooks 'workshop_guide.json') -Force
+    Copy-Item -LiteralPath $zhBook -Destination (Join-Path $outputLangZh 'workshop_guide.json') -Force
+    Copy-Item -LiteralPath $enBook -Destination (Join-Path $outputLangEn 'workshop_guide.json') -Force
 } finally {
     $binary.Dispose()
 }

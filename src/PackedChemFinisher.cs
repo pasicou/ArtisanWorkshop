@@ -383,6 +383,7 @@ namespace ArtisanWorkshop
                         throw;
                     }
                     committed = true;
+                    DoubleClickUnpack.MarkIfEnabled(pack);
                     WaterFeatureHelper.OnLiquidContainerPourOutOf(source);
                     foreach (var product in products) AchievementTracker.Instance.CheckLabPure(product);
                 }

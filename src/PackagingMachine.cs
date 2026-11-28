@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -13,9 +14,13 @@ namespace ArtisanWorkshop
         private const long Price = 150;
         private const int InventoryColumns = 18;
         private const int InventoryRows = 10;
+        private static readonly ConditionalWeakTable<GameItem, GameSlotInventory> ManualSlots =
+            new ConditionalWeakTable<GameItem, GameSlotInventory>();
 
         private readonly GameGridInventory input;
         private readonly GameGridInventory output;
+        private readonly GameSlotInventory manual;
+        private readonly MachineryPanel powerPanel;
         private readonly GameItem machine;
         private GameItem pendingOutput;
         private int packingGeneration = -1;
@@ -127,14 +132,16 @@ namespace ArtisanWorkshop
             int height = hardcore ? HardcoreStartingSize : InventoryRows;
             input = new GameGridInventory(width, height);
             output = new GameGridInventory(width, height);
+            battery = new GameSlotInventory();
+            manual = new GameSlotInventory();
             var button = new MachineryButton(ModEntry.Text("打包", "Pack"));
             var inputPanel = MachineHelper.Panel(ModEntry.Text("投料", "Input"), input, "storage");
             var controlPanel = MachineHelper.Panel(null, button, "control");
             var outputPanel = MachineHelper.Panel(ModEntry.Text("成品", "Output"), output, "output");
-            var window = hardcore
-                ? MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2 }, inputPanel, controlPanel,
-                    outputPanel, MachineHelper.PowerPanel(battery = new GameSlotInventory()))
-                : MachineHelper.CreateMachineryWindow(true, inputPanel, controlPanel, outputPanel);
+            powerPanel = MachineHelper.PowerPanel(battery);
+            var notePanel = MachineHelper.NotePanel(manual);
+            var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
+                inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             ModEntry.SetInventorySprite(machine, "packaging_machine");
             machine.name = ModEntry.Text("打包机", "Packaging Machine");
@@ -149,12 +156,52 @@ namespace ArtisanWorkshop
             input.onSlotRemoveItemEndFunc += (_, __, ___) => inputRevision++;
             input.onSlotChangeAmountItemFunc += (_, __, ___) => inputRevision++;
             output.mayInventoryAddItemFunc = (item, _) => item == pendingOutput;
+            manual.SetBackgroundFadeSprite("Items/items_tool", "postit");
+            manual.mayInventoryAddItemFunc = (item, _) =>
+                item != null && item.identifier == WorkshopGuide.Id && GeneralHelper.IsItemOwned(machine, item);
+            ManualSlots.Add(machine, manual);
 
             button.SetCallback(Pack);
-            if (hardcore) ConfigureHardcore(button);
+            if (hardcore)
+            {
+                ConfigureHardcore(button);
+            }
+            else
+            {
+                powerPanel.SetHidden(true);
+                battery.mayInventoryAddItemFunc = (_, _) => false;
+                battery.onSlotRemoveItemEndFunc += (_, __, ___) =>
+                {
+                    if (!Options.HardcorePackingActive) powerPanel.SetHidden(battery.childItem == null);
+                };
+                machine.onLoaded += _ =>
+                {
+                    if (!Options.HardcorePackingActive) powerPanel.SetHidden(battery.childItem == null);
+                };
+            }
         }
 
         internal static GameItem Create() => new PackagingMachine().machine;
+
+        internal static bool TryGetManualSlot(GameItem item, out GameSlotInventory slot)
+        {
+            if (item != null && ManualSlots.TryGetValue(item, out slot)) return true;
+            slot = null;
+            return false;
+        }
+
+        internal static GameItem CreateWithGuide()
+        {
+            GameItem machine = DirectoryMaster.Item(Id);
+            if (machine == null) return null;
+            if (ManualSlots.TryGetValue(machine, out GameSlotInventory slot))
+            {
+                GameItem guide = WorkshopGuide.Create();
+                if (guide != null && !TryMoveWholeItem(slot, guide))
+                    guide.Destroy();
+            }
+            return machine;
+        }
 
         private static bool IsRecipeInput(GameItem item)
         {
@@ -429,6 +476,7 @@ namespace ArtisanWorkshop
                             GridPacking.ShapeKey(actual) != GridPacking.ShapeKey(planned)) return false;
                     }
                     if (!Publish(pack, ref timing) || !PayForPack()) return false;
+                    DoubleClickUnpack.MarkIfEnabled(pack);
                     finished = true;
                     return true;
                 }
@@ -462,6 +510,7 @@ namespace ArtisanWorkshop
                     if (!moved) return false;
                 }
                 if (!PayForPack()) return false;
+                DoubleClickUnpack.MarkIfEnabled(pack);
                 DestroyEmptiedContainers(batch);
                 finished = true;
                 return true;
@@ -528,7 +577,7 @@ namespace ArtisanWorkshop
         internal static bool TryMoveWholeItem(GraphNodeStorage destination, GameItem item) =>
             TryMoveWholeItem(destination?.TryFindOneValidInventorySlot(item), item);
 
-        private static bool TryMoveWholeItem(SlotMarker slot, GameItem item) =>
+        internal static bool TryMoveWholeItem(SlotMarker slot, GameItem item) =>
             CanMoveWholeItem(slot, item) && slot.TryAcceptOnce(item.unitCount) == item.unitCount;
 
         private static bool CanMoveWholeItem(SlotMarker slot, GameItem item) =>
