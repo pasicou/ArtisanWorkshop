@@ -14,14 +14,19 @@ TEMPLATE_FILE = RESOURCES / "grid-packing-templates.tsv"
 VERSION = "# grid-packing-templates v1"
 GRID_SIZE = 16
 SPRITES = {
-    "raw_meat": ("items_food", "raw_meat"),
-    "small_raw_meat": ("items_food", "small_raw_meat"),
-    "large_fish_fillet": ("items_aquaculture", "meat_fish_large4"),
-    "fish_fillet": ("items_aquaculture", "meat_fish4"),
-    "small_fish_fillet": ("items_aquaculture", "meat_fish_small4"),
-    "tiny_fish_fillet": ("items_aquaculture", "meat_fish_tiny4"),
-    "eel_fillet": ("items_aquaculture", "meat_eel_small"),
-    "small_eel_fillet": ("items_aquaculture", "meat_eel_tiny"),
+    "raw_meat": ("items_food", ("raw_meat",)),
+    "small_raw_meat": ("items_food", ("small_raw_meat",)),
+    "large_fish_fillet": ("items_aquaculture", ("meat_fish_large4",)),
+    "fish_fillet": ("items_aquaculture", ("meat_fish4",)),
+    "small_fish_fillet": ("items_aquaculture", ("meat_fish_small4",)),
+    "tiny_fish_fillet": ("items_aquaculture", ("meat_fish_tiny4",)),
+    "eel_fillet": ("items_aquaculture", ("meat_eel_small",)),
+    "small_eel_fillet": ("items_aquaculture", ("meat_eel_tiny",)),
+    "nutrifruit": ("items_hydroponic_plant", ("nutrifruit_s", "nutrifruit", "nutrifruit_l", "nutrifruit_xl")),
+    "fillerweed": ("items_hydroponic_plant", ("fillerweed_s", "fillerweed")),
+    "kotton_fiber": ("items_hydroponic_plant", ("kotton_plant_s", "kotton_plant", "kotton_plant_l")),
+    "hydroreed_filter": ("items_hydroponic_plant", ("hydroreed_filter",)),
+    "dream_cap": ("items_hydroponic_plant", ("meal_cap_s", "meal_cap", "meal_cap_l")),
 }
 
 
@@ -47,7 +52,7 @@ def read_shapes(assets):
     sys.path.insert(0, str(PROJECT.parent / "tools" / "pyenv"))
     import UnityPy
 
-    wanted = set(SPRITES.values())
+    wanted = {(atlas, name) for atlas, variants in SPRITES.values() for name in variants}
     names = {name for _, name in wanted}
     env = UnityPy.load(str(assets))
     atlas_data = {}
@@ -90,16 +95,17 @@ def read_shapes(assets):
         if not shape.area:
             raise ValueError(f"Empty sprite {key}")
         shapes[key] = shape
-    return {item: shapes[key] for item, key in SPRITES.items()}
+    return {item: {shapes[atlas, name] for name in variants} for item, (atlas, variants) in SPRITES.items()}
 
 
 def read_recipes(shapes):
     recipes = {}
     for line in (RESOURCES / "packaging.tsv").read_text(encoding="utf-8-sig").splitlines():
         fields = line.split("\t")
-        if len(fields) != 14 or fields[4] != "active" or not fields[13]:
+        if len(fields) < 14 or fields[4] != "active" or not any(fields[13:]):
             continue
-        kinds = {shapes[item] for item in [fields[1], *fields[12].split(",")]}
+        items = [fields[1], *fields[12].split(",")] if fields[12] else [fields[1]]
+        kinds = set().union(*(shapes[item] for item in items))
         recipes[fields[1]] = (int(fields[6]), int(fields[7]), tuple(sorted(
             kinds, key=lambda shape: (-shape.area, shape.descriptor)
         )))

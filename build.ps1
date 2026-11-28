@@ -24,7 +24,7 @@ $spriteFiles = @('packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png
     foreach ($line in [IO.File]::ReadLines($table)) {
         if ([string]::IsNullOrWhiteSpace($line) -or $line.TrimStart().StartsWith('#')) { continue }
         $fields = $line.Split("`t")
-        if ($fields.Length -lt 11 -or $fields.Length -gt 14) { throw "Expected 11 to 14 columns in packaging.tsv: $line" }
+        if ($fields.Length -lt 11 -or $fields.Length -gt 15) { throw "Expected 11 to 15 columns in packaging.tsv: $line" }
         if ($fields[8]) { $fields[8] + '.png' }
     }
 )
