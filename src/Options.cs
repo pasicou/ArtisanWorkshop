@@ -13,6 +13,7 @@ namespace ArtisanWorkshop
         internal const string PackedChemRecipesKey = "enable_packed_chem_recipes";
         internal const string OptimizeStorageTooltipKey = "optimize_storage_tooltip";
         internal const string OnDemandContainerEstimateKey = "on_demand_container_estimate";
+        internal const string HardcorePackingKey = "enable_hardcore_packing";
 
         private static ConfigEntry<bool> pureGrade;
         private static ConfigEntry<bool> drugRecipes;
@@ -22,6 +23,7 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> packedChemRecipes;
         private static ConfigEntry<bool> optimizeStorageTooltip;
         private static ConfigEntry<bool> onDemandContainerEstimate;
+        private static ConfigEntry<bool> hardcorePacking;
         private static bool registered;
         private static bool sessionLocked;
 
@@ -29,6 +31,7 @@ namespace ArtisanWorkshop
         internal static bool DrugRecipesActive { get; private set; }
         internal static bool FilterContainersActive { get; private set; }
         internal static bool RasTankUpgradeActive { get; private set; }
+        internal static bool HardcorePackingActive { get; private set; }
 
         internal static bool PureGradeConfigured => pureGrade != null && pureGrade.Value;
         internal static bool DrugRecipesConfigured => drugRecipes != null && drugRecipes.Value;
@@ -50,6 +53,7 @@ namespace ArtisanWorkshop
             drugRecipes = DefineToggle(config, DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip);
             filterContainers = DefineToggle(config, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
             rasTankUpgrade = DefineToggle(config, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
+            hardcorePacking = DefineToggle(config, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
             discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
             packedChemRecipes = DefineToggle(config, PackedChemRecipesKey, PackedChemRecipesLabel,
@@ -69,6 +73,7 @@ namespace ArtisanWorkshop
             AddToggle(DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip, drugRecipes);
             AddToggle(FilterContainersKey, FilterContainersLabel, FilterContainersTooltip, filterContainers);
             AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
+            AddToggle(HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip, hardcorePacking);
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
             AddToggle(PackedChemRecipesKey, PackedChemRecipesLabel, PackedChemRecipesTooltip, packedChemRecipes);
             AddToggle(OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel, OptimizeStorageTooltipDescription,
@@ -93,6 +98,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(DrugRecipesKey);
             RemoveTooltipLink(FilterContainersKey);
             RemoveTooltipLink(RasTankUpgradeKey);
+            RemoveTooltipLink(HardcorePackingKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
             RemoveTooltipLink(PackedChemRecipesKey);
             RemoveTooltipLink(OptimizeStorageTooltipKey);
@@ -110,6 +116,7 @@ namespace ArtisanWorkshop
             DrugRecipesActive = DrugRecipesConfigured;
             FilterContainersActive = FilterContainersConfigured;
             RasTankUpgradeActive = RasTankUpgradeConfigured;
+            HardcorePackingActive = hardcorePacking?.Value ?? false;
         }
 
         internal static void ResetSession()
@@ -119,6 +126,7 @@ namespace ArtisanWorkshop
             DrugRecipesActive = false;
             FilterContainersActive = false;
             RasTankUpgradeActive = false;
+            HardcorePackingActive = false;
         }
 
         internal static void PlaceSectionAfterGameplay()
@@ -206,6 +214,16 @@ namespace ArtisanWorkshop
 
         private static string DiscardEmptyPacksLabel() =>
             ModEntry.Text("取空后销毁包装", "Discard Empty Packs");
+
+        private static string HardcorePackingLabel() => ModEntry.Text("打包机硬核模式", "Hardcore Packaging");
+
+        private static string HardcorePackingTooltip() => ModEntry.Text(
+            "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。" +
+            Warn("开启或关闭前，请清空所有打包机的投料区、成品区和电池槽并保存。") +
+            "在主菜单修改后进档生效；进档后修改需" + Warn("重启游戏") + "生效。",
+            "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. " +
+            Warn("Before enabling or disabling, empty the input, output and battery slot of every Packaging Machine and save.") +
+            " Main menu changes apply on load; in-game changes require " + Warn("restarting the game") + ".");
 
         private static string DiscardEmptyPacksTooltip() => ModEntry.Text(
             "取出或用完最后一件物品后，自动销毁匠作工坊的包装。关闭后保留空包装。应用后立即生效。",

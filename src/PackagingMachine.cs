@@ -7,15 +7,15 @@ using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace ArtisanWorkshop
 {
-    internal sealed class PackagingMachine
+    internal sealed partial class PackagingMachine
     {
         internal const string Id = "artisan_workshop_packaging_machine";
         private const long Price = 150;
-        private const int InventoryColumns = 17;
+        private const int InventoryColumns = 18;
         private const int InventoryRows = 10;
 
-        private readonly GameGridInventory input = new GameGridInventory(InventoryColumns, InventoryRows);
-        private readonly GameGridInventory output = new GameGridInventory(InventoryColumns, InventoryRows);
+        private readonly GameGridInventory input;
+        private readonly GameGridInventory output;
         private readonly GameItem machine;
         private GameItem pendingOutput;
         private int packingGeneration = -1;
@@ -122,17 +122,24 @@ namespace ArtisanWorkshop
 
         private PackagingMachine()
         {
+            bool hardcore = Options.HardcorePackingActive;
+            int width = hardcore ? HardcoreStartingSize : InventoryColumns;
+            int height = hardcore ? HardcoreStartingSize : InventoryRows;
+            input = new GameGridInventory(width, height);
+            output = new GameGridInventory(width, height);
             var button = new MachineryButton(ModEntry.Text("打包", "Pack"));
-            var window = MachineHelper.CreateMachineryWindow(true,
-                MachineHelper.Panel(ModEntry.Text("投料", "Input"), input, "storage"),
-                MachineHelper.Panel(null, button, "control"),
-                MachineHelper.Panel(ModEntry.Text("成品", "Output"), output, "output"));
+            var inputPanel = MachineHelper.Panel(ModEntry.Text("投料", "Input"), input, "storage");
+            var controlPanel = MachineHelper.Panel(null, button, "control");
+            var outputPanel = MachineHelper.Panel(ModEntry.Text("成品", "Output"), output, "output");
+            var window = hardcore
+                ? MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2 }, inputPanel, controlPanel,
+                    outputPanel, MachineHelper.PowerPanel(battery = new GameSlotInventory()))
+                : MachineHelper.CreateMachineryWindow(true, inputPanel, controlPanel, outputPanel);
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             ModEntry.SetInventorySprite(machine, "packaging_machine");
             machine.name = ModEntry.Text("打包机", "Packaging Machine");
-            machine.shortDescription = ModEntry.Text(
-                "放入可打包的商品，再点击打包。", "Load compatible goods, then press Pack.");
-            machine.unitValue = Price;
+            machine.shortDescription = Description(hardcore);
+            machine.unitValue = hardcore ? HardcorePrice : Price;
             machine.SetGameItemType("MACHINE");
             AudioHelper.InitMetalMachine(machine);
             machine.mayToggleSlotItemFunc = (item, _, __) => GeneralHelper.IsItemOwned(item);
@@ -144,6 +151,7 @@ namespace ArtisanWorkshop
             output.mayInventoryAddItemFunc = (item, _) => item == pendingOutput;
 
             button.SetCallback(Pack);
+            if (hardcore) ConfigureHardcore(button);
         }
 
         internal static GameItem Create() => new PackagingMachine().machine;
@@ -179,6 +187,7 @@ namespace ArtisanWorkshop
         {
             int generation = ModEntry.PackingGeneration;
             if (!PlayerStore.HasInstance || packingGeneration == generation || !CanPack(PlayerStore.Instance, generation)) return;
+            if (!HasPower()) return;
             packingGeneration = generation;
             if (ModHelper.StartCoroutine(ModEntry.Id, PackBatches(PlayerStore.Instance, generation)) == null &&
                 packingGeneration == generation) packingGeneration = -1;
@@ -211,6 +220,7 @@ namespace ArtisanWorkshop
                 long frameStarted = Stopwatch.GetTimestamp();
                 while (CanPack(store, generation))
                 {
+                    if (!HasPower()) break;
                     if (candidates == null || revision != inputRevision)
                     {
                         long snapshotStarted = Stopwatch.GetTimestamp();
@@ -268,6 +278,7 @@ namespace ArtisanWorkshop
 
                         layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
                         if (batch == null) continue;
+                        if (!HasPower()) yield break;
                         long transferStarted = Stopwatch.GetTimestamp();
                         packed = PackBatch(recipe, batch, ref timing);
                         transferTicks += Stopwatch.GetTimestamp() - transferStarted;
@@ -417,7 +428,7 @@ namespace ArtisanWorkshop
                             actual.orientation != planned.orientation || actual.flipped != planned.flipped ||
                             GridPacking.ShapeKey(actual) != GridPacking.ShapeKey(planned)) return false;
                     }
-                    if (!Publish(pack, ref timing)) return false;
+                    if (!Publish(pack, ref timing) || !PayForPack()) return false;
                     finished = true;
                     return true;
                 }
@@ -433,6 +444,7 @@ namespace ArtisanWorkshop
 
                 if (recipe.ConsumesInputs)
                 {
+                    if (!PayForPack()) return false;
                     foreach (BatchEntry entry in batch) entry.Item.Destroy();
                     DestroyEmptiedContainers(batch);
                     finished = true;
@@ -449,6 +461,7 @@ namespace ArtisanWorkshop
                     timing.MoveTicks += Stopwatch.GetTimestamp() - start;
                     if (!moved) return false;
                 }
+                if (!PayForPack()) return false;
                 DestroyEmptiedContainers(batch);
                 finished = true;
                 return true;
