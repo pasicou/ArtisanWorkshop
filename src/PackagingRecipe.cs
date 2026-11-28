@@ -79,12 +79,14 @@ namespace ArtisanWorkshop
                 All = Array.Empty<PackagingRecipe>();
                 Debug.LogWarning("[ArtisanWorkshop] " + CatalogFile + ": " + error.Message);
             }
+            GridPackingTemplates.Load();
         }
 
         internal static void Reset()
         {
             All = Array.Empty<PackagingRecipe>();
             loadAttempted = false;
+            GridPackingTemplates.Reset();
         }
 
         internal static IReadOnlyList<PackagingRecipe> Parse(string text)

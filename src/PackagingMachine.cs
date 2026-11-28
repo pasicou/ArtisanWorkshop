@@ -65,6 +65,7 @@ namespace ArtisanWorkshop
         {
             private readonly ShapeGroup[] groups;
             internal readonly int[] Available;
+            internal readonly GridPackingTemplates.Selection Templates;
             internal readonly GridPacking Solver;
 
             internal GridStock(PackagingRecipe recipe, GameInventory input, List<GameItem> candidates)
@@ -92,8 +93,13 @@ namespace ArtisanWorkshop
                     .ThenBy(group => group.Key, StringComparer.Ordinal).ToArray();
                 Available = groups.Select(group => group.Items.Count).ToArray();
                 if (groups.Length != 0)
-                    Solver = recipe.GetGridPacking(groups.Select(group => group.Key).ToArray(),
-                        groups.Select(group => group.Shape).ToArray(), groups.Select(group => group.Area).ToArray());
+                {
+                    string[] keys = groups.Select(group => group.Key).ToArray();
+                    Templates = GridPackingTemplates.Bind(recipe.Width, recipe.Height, keys);
+                    if (Templates == null)
+                        Solver = recipe.GetGridPacking(keys, groups.Select(group => group.Shape).ToArray(),
+                            groups.Select(group => group.Area).ToArray());
+                }
             }
 
             internal List<BatchEntry> Plan(PackagingRecipe recipe, GameInventory input, GridPacking.Placement[] layout)
@@ -192,6 +198,8 @@ namespace ArtisanWorkshop
             long started = Stopwatch.GetTimestamp();
             long layoutTicks = 0;
             long transferTicks = 0;
+            int templateSelections = 0;
+            int solverSelections = 0;
             var timing = new TransferTiming();
             float maxFrame = 0;
             var produced = new Dictionary<string, int>();
@@ -228,8 +236,14 @@ namespace ArtisanWorkshop
                                 stock = new GridStock(recipe, input, candidates);
                                 stocks.Add(recipe, stock);
                             }
-                            if (stock.Solver != null)
+                            if (stock.Templates != null)
                             {
+                                templateSelections++;
+                                layout = stock.Templates.FindBest(stock.Available);
+                            }
+                            else if (stock.Solver != null)
+                            {
+                                solverSelections++;
                                 foreach (GridPacking.Placement[] step in stock.Solver.FindBest(stock.Available))
                                 {
                                     layout = step;
@@ -295,7 +309,7 @@ namespace ArtisanWorkshop
                 {
                     string counts = string.Join(", ", produced.Select(pair => pair.Key + "=" + pair.Value));
                     Debug.Log(FormattableString.Invariant(
-                        $"[ArtisanWorkshop] Pack [{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}"));
+                        $"[ArtisanWorkshop] Pack [{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}"));
                 }
             }
         }

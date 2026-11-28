@@ -18,6 +18,8 @@ $managed = Join-Path $GamePath 'Probably Stolen_Data\Managed'
 $output = $OutputPath
 $textures = Join-Path $PSScriptRoot 'resources\Textures'
 $table = Join-Path $PSScriptRoot 'resources\packaging.tsv'
+$templates = Join-Path $PSScriptRoot 'resources\grid-packing-templates.tsv'
+if (!(Test-Path -LiteralPath $templates -PathType Leaf)) { throw "Missing template table: $templates" }
 $spriteFiles = @('packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png') + @(
     foreach ($line in [IO.File]::ReadLines($table)) {
         if ([string]::IsNullOrWhiteSpace($line) -or $line.TrimStart().StartsWith('#')) { continue }
@@ -66,6 +68,7 @@ try {
     [IO.File]::WriteAllBytes((Join-Path $output 'ArtisanWorkshop.dll'), $binary.ToArray())
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'manifest.xml') -Destination $output -Force
     Copy-Item -LiteralPath $table -Destination $output -Force
+    Copy-Item -LiteralPath $templates -Destination $output -Force
     foreach ($sprite in $spriteFiles) {
         Copy-Item -LiteralPath (Join-Path $textures $sprite) -Destination $outputTextures -Force
     }

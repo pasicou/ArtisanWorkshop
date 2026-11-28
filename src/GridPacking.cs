@@ -9,15 +9,25 @@ namespace ArtisanWorkshop
         {
             internal readonly int Kind, X, Y, Orientation;
             internal readonly bool Flipped;
-            internal readonly ulong Cells;
 
-            internal Placement(int kind, int x, int y, int orientation, bool flipped, ulong cells)
+            internal Placement(int kind, int x, int y, int orientation, bool flipped)
             {
                 Kind = kind;
                 X = x;
                 Y = y;
                 Orientation = orientation;
                 Flipped = flipped;
+            }
+        }
+
+        private readonly struct Option
+        {
+            internal readonly Placement Placement;
+            internal readonly ulong Cells;
+
+            internal Option(Placement placement, ulong cells)
+            {
+                Placement = placement;
                 Cells = cells;
             }
         }
@@ -42,7 +52,7 @@ namespace ArtisanWorkshop
 
         private readonly int capacity;
         private readonly int[] areas;
-        private readonly List<Placement>[] byCell;
+        private readonly List<Option>[] byCell;
         private readonly Dictionary<string, Placement[]> layouts = new Dictionary<string, Placement[]>();
         private const int MaxCachedLayouts = 4096;
 
@@ -50,8 +60,8 @@ namespace ArtisanWorkshop
         {
             capacity = width * height;
             this.areas = areas;
-            byCell = new List<Placement>[capacity];
-            for (int i = 0; i < capacity; i++) byCell[i] = new List<Placement>();
+            byCell = new List<Option>[capacity];
+            for (int i = 0; i < capacity; i++) byCell[i] = new List<Option>();
             for (int kind = 0; kind < shapes.Length; kind++)
             {
                 var shape = new GridShapeBuilder(shapes[kind]);
@@ -70,9 +80,9 @@ namespace ArtisanWorkshop
                                     for (int sx = 0; sx < shape.globalWidth; sx++)
                                         if (shape.shape.Get(sx, sy) == 1) cells |= 1UL << ((y + sy) * width + x + sx);
                                 if (!seen.Add(cells)) continue;
-                                var placement = new Placement(kind, x, y, rotation, flip != 0, cells);
+                                var option = new Option(new Placement(kind, x, y, rotation, flip != 0), cells);
                                 for (int cell = 0; cell < capacity; cell++)
-                                    if ((cells & (1UL << cell)) != 0) byCell[cell].Add(placement);
+                                    if ((cells & (1UL << cell)) != 0) byCell[cell].Add(option);
                             }
                         }
                     }
@@ -201,16 +211,17 @@ namespace ArtisanWorkshop
                     var options = packing.byCell[state.Cell];
                     if (state.Next < options.Count)
                     {
-                        Placement option = options[state.Next++];
-                        if (remaining[option.Kind] == 0 || (option.Cells & state.Occupied) != 0) continue;
-                        remaining[option.Kind]--;
-                        placed.Add(option);
+                        Option option = options[state.Next++];
+                        int kind = option.Placement.Kind;
+                        if (remaining[kind] == 0 || (option.Cells & state.Occupied) != 0) continue;
+                        remaining[kind]--;
+                        placed.Add(option.Placement);
                         stack[++depth] = new State
                         {
                             Occupied = state.Occupied | option.Cells,
-                            Counts = state.Counts - weights[option.Kind],
+                            Counts = state.Counts - weights[kind],
                             Holes = state.Holes,
-                            AddedKind = option.Kind
+                            AddedKind = kind
                         };
                         continue;
                     }
