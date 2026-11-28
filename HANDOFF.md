@@ -4,7 +4,8 @@
 
 ## 当前版本与验收
 
-- **0.1.16 工坊更新已准备**（2026-11-28，条目 `3844812991`）。包含离线混装模板、逐箱分帧、三种固定配方六件满包及文件袋准入修复。模板复现和构建通过。ZIP 与上传目录的 58 个运行文件逐一一致，与六件满包测试包只差清单版本号，权限清单为空。按作者要求直接准备，游戏内权限扫描和玩法回归待验，Steam 上传由作者执行。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.16/ArtisanWorkshop-v0.1.16.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.16/upload-update.vdf)和[本版更新日志](更新日志.txt)。
+- **0.1.17 工坊更新已准备**（2026-11-28，条目 `3844812991`）。新增四种农产品混装和芦苇滤芯 18 件装，替换奥克莫吸与免疫宁联装贴图。模板复现和构建通过。ZIP 与上传目录的 63 个运行文件逐一一致，与第五批测试包只差清单版本号，权限清单为空。游戏内权限扫描和玩法回归待验，Steam 上传由作者执行。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.17/ArtisanWorkshop-v0.1.17.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.17/upload-update.vdf)和[本版更新日志](更新日志.txt)。
+- **0.1.16 已在本机 Steam 订阅目录核对**（2026-11-28，条目 `3844812991`），58 个运行文件与发布准备目录逐一一致。包含离线混装模板、逐箱分帧、三种固定配方六件满包及文件袋准入修复。游戏内权限扫描和玩法回归待验。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.16/ArtisanWorkshop-v0.1.16.zip)和[0.1.16 更新日志](../publish/ArtisanWorkshop/prepared/0.1.16/更新日志.txt)。
 - **0.1.15 已在本机 Steam 订阅目录核对**（条目 `3844812991`）。清单版本为 0.1.15，DLL SHA-256 与发布准备目录一致。空包装清理改用游戏按模组追踪和取消的协程，继续延后一帧复查包内状态。离线构建通过，反编译确认 0.1.14 的原版组件协程调用已替换，57 个运行文件中只有 DLL 和清单变化。游戏内权限扫描和空包行为待验。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.15/ArtisanWorkshop-v0.1.15.zip)和[0.1.15 更新日志](../publish/ArtisanWorkshop/prepared/0.1.15/更新日志.txt)。
 - **0.1.14 已在本机 Steam 订阅目录核对**。更新储藏区、医疗包收购和冰淇淋冷冻兼容，新增化学压制机整包配方开关。柜台拖动消失和 Pen 共装待实机。该版空包装清理触发新版扫描器的 `threads` 预告。见[保留的 ZIP](../publish/ArtisanWorkshop/prepared/0.1.14/ArtisanWorkshop-v0.1.14.zip)。
 - **0.1.13 已在本机 Steam 订阅目录核对**。新增空包装自动销毁和两项容器悬停估价开关，修正化学压制机就绪状态缺译文。见[保留的 ZIP](../publish/ArtisanWorkshop/release/ArtisanWorkshop-v0.1.13.zip)。

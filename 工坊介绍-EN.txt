@@ -5,7 +5,7 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [list]
 [*]Dr. Jackson brings the packing machine. Load it with food, drinks, household goods, water supplies, pills, seeds, or industrial materials and press Pack to process every full batch; tablet bottles and water test kits can be loaded directly.
 [*]Standard water filters can be packed into a non-splittable Large Water Filter with higher max durability that fits directly into water filter slots.
-[*]Pack different sizes of the same kind of fresh meat, fish fillets, or eel fillets together.
+[*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, and Meal Caps. Hydroreed Filters can also be bundled.
 [*]The Chemical Finisher can press full pill bottles and Nomore injector packs directly.
 [*]Open packs to take out the individual items, or sell each pack as a single product.
 [*]Drag a pack of materials onto a compatible item to use the contents one at a time.
