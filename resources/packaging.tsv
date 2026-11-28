@@ -58,7 +58,7 @@
 农产品	fillerweed	填料草	Fillerweed	active		6	6	fillerweed_pack	artisan_workshop_fillerweed_grid_pack	FOOD	大型填料草			grid
 农产品	kotton_fiber	韧绵纤维	Kotton Fiber	active		6	6	kotton_fiber_pack	artisan_workshop_kotton_fiber_grid_pack	MATERIAL	一袋韧绵			grid
 农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	active	18	6	6	hydroreed_filter_pack	artisan_workshop_hydroreed_filter_grid_pack	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
-农产品	dream_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇			food_grid
+农产品	dream_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇	meal_cap		food_grid
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
