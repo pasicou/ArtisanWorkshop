@@ -1,10 +1,9 @@
-[h2]0.1.16[/h2]
+[h2]0.1.17[/h2]
 [list]
-[*]鲜肉、鱼片和鳗鱼各自可以混装不同规格。箱内实际占格达到 90% 即可出货。打包机优先装满，占格相同时优先使用大件。
-[*]原版规格使用预先生成的布局。一次打多箱时，打包机分帧处理。
-[*]繁星果糊、箱装“泥炭”合成肉和卫生棉条加量装现在每包 6 件，正好装满包内网格。
-[*]修复与「文件袋和卡包」共装时部分散件无法放入袋内的问题。
+[*]新增填料草、韧绵、营养果和食用帽菇四款包装。每款都能混装同种原料的不同规格，6×6 箱内装到至少 33 格即可出货。
+[*]新增一捆芦苇滤芯，每捆固定 18 件，正好装满 6×6。
+[*]替换联装奥克莫吸和联装免疫宁注射器的贴图。
 [/list]
 
 [h2]English[/h2]
-v0.1.16: Mix sizes within each of the fresh meat, fish fillet, and eel fillet recipes. Packs can ship at 90% full, with larger pieces preferred when layouts occupy the same space. Vanilla sizes use precomputed layouts, and multi-pack runs yield between packs. Galaxy Blend, Processed Meat, and Tampons now pack six per container. Fixed loose items being rejected by some pouches when used with Card Pouches.
+v0.1.17 adds packs for Fillerweed, Kotton Fiber, Nutrifruit, and Meal Caps. Each recipe accepts mixed sizes of the same ingredient and packs once it can fill at least 33 cells of a 6×6 grid. Hydroreed Filters come in bundles of 18 that fill a 6×6 grid. Updated the sprites for Nomore and Immunivax injector packs.
