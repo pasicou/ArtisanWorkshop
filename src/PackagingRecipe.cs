@@ -9,6 +9,8 @@ namespace ArtisanWorkshop
 {
     internal sealed class PackagingRecipe
     {
+        private string[] cachedShapes;
+        private GridPacking gridPacking;
         internal const string CatalogFile = "packaging.tsv";
         private const string NativeSeedPacketId = "nutrifruit_seed_packet";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
@@ -18,30 +20,36 @@ namespace ArtisanWorkshop
         internal readonly string OutputId;
         internal readonly string SourceContainerId;
         internal readonly int Count;
-        internal readonly int TargetCalories;
+        internal readonly string LegacyOutputId;
+        internal readonly int Width;
+        internal readonly int Height;
+        internal bool UsesGridPacking => LegacyOutputId != null;
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id || OutputId == LargeWaterFilter.Id;
-        private readonly int width;
-        private readonly int height;
+        private readonly int legacyWidth;
+        private readonly int legacyHeight;
         private readonly string sprite;
         private readonly string english;
         private readonly string packChinese;
         private readonly string[] itemTypes;
         private readonly string[] alternateInputs;
 
-        private PackagingRecipe(string[] fields, int count, int width, int height, int targetCalories)
+        private PackagingRecipe(string[] fields, int count, int width, int height, int legacyWidth, int legacyHeight)
         {
             InputId = fields[1];
             SourceContainerId = GetSourceContainerId(InputId);
             english = fields[3];
             packChinese = fields.Length >= 12 && fields[11].Length != 0 ? fields[11] : "成组" + fields[2];
             Count = count;
-            TargetCalories = targetCalories;
-            alternateInputs = targetCalories > 0 ? fields[12].Split(',') : Array.Empty<string>();
-            this.width = width;
-            this.height = height;
+            alternateInputs = legacyWidth > 0 ? fields[12].Split(',') : Array.Empty<string>();
+            Width = width;
+            Height = height;
+            this.legacyWidth = legacyWidth;
+            this.legacyHeight = legacyHeight;
             sprite = fields[8];
-            OutputId = fields[9].Length == 0 ? ModEntry.Id + "_" + InputId + "_pack" : fields[9];
+            string defaultId = ModEntry.Id + "_" + InputId + "_pack";
+            OutputId = fields[9].Length == 0 ? defaultId : fields[9];
+            LegacyOutputId = legacyWidth > 0 ? defaultId : null;
             itemTypes = fields[10].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
         }
 
@@ -113,16 +121,23 @@ namespace ArtisanWorkshop
                     int width = ReadSize(fields[6], number);
                     int height = ReadSize(fields[7], number);
                     string alternatives = fields.Length >= 13 ? fields[12] : "";
-                    string target = fields.Length == 14 ? fields[13] : "";
-                    int targetCalories = 0;
-                    if ((alternatives.Length != 0 || target.Length != 0) &&
-                        (alternatives.Length == 0 || !int.TryParse(target, NumberStyles.None,
-                            CultureInfo.InvariantCulture, out targetCalories) || targetCalories < 1))
-                        throw new FormatException("Invalid alternate inputs or calorie target on line " + number);
+                    string legacySize = fields.Length == 14 ? fields[13] : "";
+                    int legacyWidth = 0;
+                    int legacyHeight = 0;
+                    if (alternatives.Length != 0 || legacySize.Length != 0)
+                    {
+                        string[] dimensions = legacySize.Split('x');
+                        if (alternatives.Length == 0 || fields[9].Length == 0 || (long)width * height > 36 ||
+                            dimensions.Length != 2 || dimensions[0].Length == 0 || dimensions[1].Length == 0)
+                            throw new FormatException("Invalid grid recipe on line " + number);
+                        legacyWidth = ReadSize(dimensions[0], number);
+                        legacyHeight = ReadSize(dimensions[1], number);
+                    }
 
-                    var recipe = new PackagingRecipe(fields, status == "active" ? count : 0, width, height, targetCalories);
-                    if (targetCalories > 0 && (recipe.SourceContainerId != null || recipe.UsesNativeOutput || recipe.ConsumesInputs))
-                        throw new FormatException("Calorie recipe requires a regular pack on line " + number);
+                    var recipe = new PackagingRecipe(fields, status == "active" ? count : 0, width, height, legacyWidth, legacyHeight);
+                    if (recipe.UsesGridPacking && (recipe.SourceContainerId != null || recipe.UsesNativeOutput ||
+                        recipe.ConsumesInputs || !outputs.Add(recipe.LegacyOutputId)))
+                        throw new FormatException("Grid recipe requires distinct regular package IDs on line " + number);
                     if (recipe.UsesNativeOutput && recipe.InputId != "nutrifruit_seed")
                         throw new FormatException("Invalid native seed packet on line " + number);
                     if (recipe.OutputId == RestrictedChemicalPack.Id && (recipe.InputId != RestrictedChemicalPack.InputId ||
@@ -149,7 +164,7 @@ namespace ArtisanWorkshop
         internal bool Matches(GameItem item)
         {
             if (item == null) return false;
-            if (TargetCalories == 0) return item.identifier == InputId;
+            if (!UsesGridPacking) return item.identifier == InputId;
             return (item.identifier == InputId || Array.IndexOf(alternateInputs, item.identifier) >= 0) &&
                 item.IsGameItemType("FOOD") && !GutterflowPelletHelper.IsTainted(item) &&
                 item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG) &&
@@ -159,7 +174,23 @@ namespace ArtisanWorkshop
         internal bool MatchesSourceContainer(GameItem item) =>
             SourceContainerId != null && item != null && item.identifier == SourceContainerId;
 
-        internal GameItem CreatePack()
+        internal GridPacking GetGridPacking(string[] keys, GridShape[] shapes, int[] areas)
+        {
+            bool same = cachedShapes != null && keys.Length == cachedShapes.Length;
+            for (int i = 0; same && i < keys.Length; i++) same = keys[i] == cachedShapes[i];
+            if (!same)
+            {
+                gridPacking = new GridPacking(Width, Height, shapes, areas);
+                cachedShapes = keys;
+            }
+            return gridPacking;
+        }
+
+        internal GameItem CreatePack() => CreatePack(Width, Height);
+
+        internal GameItem CreateLegacyPack() => CreatePack(legacyWidth, legacyHeight);
+
+        private GameItem CreatePack(int width, int height)
         {
             if (OutputId == RestrictedChemicalPack.Id) return RestrictedChemicalPack.Create();
             if (OutputId == LargeWaterFilter.Id) return LargeWaterFilter.Create();
