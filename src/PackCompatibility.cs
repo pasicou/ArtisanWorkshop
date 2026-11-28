@@ -44,8 +44,11 @@ namespace ArtisanWorkshop
         {
             if (allowedTags == null && allowedId == null) return;
             var nativeFilter = itemInventory.mayInventoryAddItemFunc;
-            itemInventory.mayInventoryAddItemFunc += (item, inventory) =>
+            // Some containers wrap and invoke this delegate directly, so expose the combined result.
+            itemInventory.mayInventoryAddItemFunc = (item, inventory) =>
             {
+                if (nativeFilter.InvokeAllReduce(item, inventory, InvokeFuncExtensions.BoolReduceOR)) return true;
+
                 var parent = inventory.GetParentItem();
                 if (!ModEntry.Enabled || parent == null || !GeneralHelper.IsItemOwned(item, parent) ||
                     !PackItemUse.TryGetContents(item, out var contents) || !ContainerHelper.IsNestingAllowed(item, parent))
