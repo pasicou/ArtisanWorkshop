@@ -15,7 +15,7 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [h2]Packs and container prices[/h2]
 Change these settings under ESC → Options → Artisan Workshop. Changes take effect when you select Apply.
 [list]
-[*]Double-Click to Unpack New Packs (off by default): Newly produced container packs empty all contents on double-click and discard the pack, without affecting existing packs.
+[*]Double-Click to Unpack New Packs (off by default): Double-click newly produced container packs or choose Activate from the right-click menu to unpack them. This also follows the game's single-click activation setting.
 [*]Discard Empty Packs (on by default): Artisan Workshop packs are discarded when their last item is taken out or used.
 [*]Optimize Container Tooltip Values (off by default): Reduces repeated calculations for container contents while hovering.
 [*]Container Estimates on Demand (off by default): Hold Left Alt while hovering to see a container estimate.

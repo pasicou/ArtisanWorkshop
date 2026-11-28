@@ -4,13 +4,13 @@
 
 ## 当前版本与验收
 
-- **0.1.18 标签与拆包回退测试包**（2026-11-29）。外箱缓存工厂原始分类和违禁等级，出箱沿用原版许可证判定。禁售原料拒绝入包，奢侈品过滤只针对工坊至纯级附加类型。标记包继续沿用原版化学用品激活，转移中途拒收时也会把当前物品纳入原位置回退。独立[测试目录](dist/metadata-unpack-fix-test/ArtisanWorkshop)与[实机验收](当前待办.md#匠作工坊指南与新包装双击拆包)。
-- **0.1.18 工坊更新已准备**（2026-11-29，条目 `3844812991`，93 个运行文件，权限清单为空）。在 0.1.17 基础上汇总包含：
+- **0.1.19 工坊更新已准备**（2026-11-29，条目 `3844812991`）。新外箱继承原料的商品类型、厂商和违禁等级，沿用原版许可证判定。标记包采用原版化学用品激活，转移中途拒收时也会把正在搬的物品纳入原位回退。ZIP 与上传目录的 93 个运行文件逐一一致，和[测试包](dist/metadata-unpack-fix-test/ArtisanWorkshop)只差清单版本。权限清单为空，游戏内权限扫描及玩法回归[待验](当前待办.md#匠作工坊指南与新包装双击拆包)。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.19/ArtisanWorkshop-v0.1.19.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.19/upload-update.vdf)和[更新日志](更新日志.txt)。
+- **0.1.18 已在本机 Steam 订阅目录核对**（2026-11-29，条目 `3844812991`），93 个运行文件与该版发布目录逐一一致。在 0.1.17 基础上汇总包含：
   1. 原生 Paper Books 双语指南《匠作工坊指南 / Artisan Workshop Guide》（物品 ID `artisan_workshop_guide`，书 ID `workshop_guide`，右侧三页签「快速上手 / 设置 / 配方图鉴」，配方图鉴含原创物品、原版物品配方与 8 类共 56 条按每页 5 条自动排版的纯图标+角标打包配方页，共 22 页，见 [WorkshopGuide.cs](src/WorkshopGuide.cs)、[指南原稿](指南/匠作工坊指南.md) 与 [生成脚本](tools/build_workshop_guide.ps1)）；
   2. 打包机普通/硬核双模式统一挂载说明书槽（`MachineHelper.NotePanel`，仅收 `artisan_workshop_guide`，两模式存储节点顺序固定为 `0=投料, 1=成品, 2=电池, 3=说明书`，普通模式隐藏电池面板并在遗留电池时临时显示；杰克逊首卖与打烊店补货交付的新机器预装一本指南，旧档已有打包机全档一次性补塞 1 本到第一台空说明书槽打包机，见 `workshop_guide_legacy_granted`）；
   3. **ESC → 选项 → 匠作工坊** 新增默认关闭的即时开关「新包装双击拆包」（`double_click_unpack_new_packs`），仅给开启后新产出的容器包装打实例标签。发布准备目录中的 DLL 要求双击或右键激活，沿用初版回退。
   4. 打包机硬核模式（`enable_hardcore_packing`，默认关闭）、水培食用帽菇投料修复与大号化学瓶初始化修复。
-  构建、93 个运行文件 ZIP/目录 SHA-256 核对与 `check-workspace.ps1` 通过；Steam 上传由作者执行。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.18/ArtisanWorkshop-v0.1.18.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.18/upload-update.vdf)和[本版更新日志](更新日志.txt)。
+  见[原版发布 ZIP](../publish/ArtisanWorkshop/prepared/0.1.18/ArtisanWorkshop-v0.1.18.zip)和[本版更新日志](../publish/ArtisanWorkshop/prepared/0.1.18/更新日志.txt)。
 - **0.1.18 开发测试包**（2026-11-29）。包含硬核模式、大号化学瓶初始化修复，以及食用帽菇投料修复。食用帽菇配方接收物品目录的 `meal_cap` 和水培收获的 `dream_cap` 食用变体。候选在[独立测试目录](dist/meal-cap-input-test/ArtisanWorkshop)，实机验收见[当前待办](当前待办.md)。
 - **打包机硬核模式测试包**（2026-11-29）。普通模式两侧各为 18×10。硬核默认关闭，基础售价 550，从 6×6 起步，电池每包扣 2 点，八次扩容同样达 18×10。切换前清空机器并保存。独立[测试目录](dist/hardcore-packing-test/ArtisanWorkshop)，实机、存读档和游戏内权限扫描见[当前待办](当前待办.md#打包机硬核模式)。
 - **0.1.17 工坊更新已准备**（2026-11-28，条目 `3844812991`）。新增四种农产品混装和芦苇滤芯 18 件装，替换奥克莫吸与免疫宁联装贴图。模板复现和构建通过。ZIP 与上传目录的 63 个运行文件逐一一致，与第五批测试包只差清单版本号，权限清单为空。游戏内权限扫描和玩法回归待验，Steam 上传由作者执行。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.17/ArtisanWorkshop-v0.1.17.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.17/upload-update.vdf)和[本版更新日志](更新日志.txt)。

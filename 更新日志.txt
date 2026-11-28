@@ -1,11 +1,13 @@
-[h2]0.1.18[/h2]
+[h2]0.1.19[/h2]
 [list]
-[*]新增《匠作工坊指南》原生手册（支持简中与英文），包含快速上手、设置说明、原创物品与原版制药流程图以及全部 56 条打包配方图鉴。
-[*]为打包机新增说明书槽。杰克逊交付的新打包机预装指南；已有打包机的旧档进档后将一次性在第一台空说明书槽打包机内补发 1 本。
-[*]新增「新包装双击拆包」即时开关（默认关闭）。开启后，此后新产出的容器包装改为双击直接拆出全部物品并销毁包装，空间不足时静默回滚，不影响已有旧包装。
-[*]新增「打包机硬核模式」开关（默认关闭）。开启后打包机售价 550、每包耗电 2 点，投料与成品区从 6×6 起步，可用金属锭扩容 8 次至 18×10（切换前请先清空机器并保存）。
-[*]修复水培收获的食用帽菇无法投入打包机的问题，并修复大号化学瓶在物品目录预览初始化时的异常。
+[*]新打包的商品继承原料的商品类型、厂商与违禁等级，并按原版规则应用玩家的许可证。标记为禁止转售的原料无法打包。已保存的旧包装保留原有标签。
+[*]启用「新包装双击拆包」后制作的包装可双击或右键激活。开启原版「单击激活」时，也可单击拆包。
+[*]拆包时如果空间不足或库存拒收，已搬动的物品会回到包内原格位，整包保留，全程无弹窗。
 [/list]
 
 [h2]English[/h2]
-v0.1.18 adds the bilingual Artisan Workshop Guide (Quick Start, Settings, Original & Vanilla recipe flows, and an illustrated catalog of all 56 packing recipes) along with a manual slot on the Packaging Machine (pre-slotted on new machines from Dr. Jackson, and granted once to existing saves with a machine). Adds the immediate Double-Click to Unpack New Packs option (off by default) so newly produced container packs unpack all contents on double-click with silent rollback if space is short, without affecting existing packs. Adds the Hardcore Packaging option (off by default; price 550, 2 power per pack, 6x6 starting grids expandable to 18x10 with Metal Ingots). Fixes hydroponic Meal Caps not being accepted by the Packaging Machine and fixes Large Precursor/Reducing Agent bottle initialization.
+[list]
+[*]New packs inherit the source item's product types, manufacturer, and contraband level. Vanilla permit rules apply, and items marked not for resale cannot be packed. Existing packs retain their saved tags.
+[*]Packs made with Double-Click to Unpack New Packs enabled can be unpacked by double-clicking or using Activate in the right-click menu. They also follow the game's single-click activation setting.
+[*]If there is too little space or a transfer is rejected, moved items return to their original slots, leaving the pack intact without a popup.
+[/list]
