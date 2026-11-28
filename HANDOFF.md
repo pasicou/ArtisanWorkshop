@@ -4,7 +4,8 @@
 
 ## 当前版本与验收
 
-- **0.1.15 已在本机 Steam 订阅目录核对**（条目 `3844812991`）。清单版本为 0.1.15，DLL SHA-256 与发布准备目录一致。空包装清理改用游戏按模组追踪和取消的协程，继续延后一帧复查包内状态。离线构建通过，反编译确认 0.1.14 的原版组件协程调用已替换，57 个运行文件中只有 DLL 和清单变化。游戏内权限扫描和空包行为待验。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.15/ArtisanWorkshop-v0.1.15.zip)和[本版更新日志](更新日志.txt)。
+- **0.1.16 工坊更新已准备**（2026-11-28，条目 `3844812991`）。包含离线混装模板、逐箱分帧、三种固定配方六件满包及文件袋准入修复。模板复现和构建通过。ZIP 与上传目录的 58 个运行文件逐一一致，与六件满包测试包只差清单版本号，权限清单为空。按作者要求直接准备，游戏内权限扫描和玩法回归待验，Steam 上传由作者执行。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.16/ArtisanWorkshop-v0.1.16.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.16/upload-update.vdf)和[本版更新日志](更新日志.txt)。
+- **0.1.15 已在本机 Steam 订阅目录核对**（条目 `3844812991`）。清单版本为 0.1.15，DLL SHA-256 与发布准备目录一致。空包装清理改用游戏按模组追踪和取消的协程，继续延后一帧复查包内状态。离线构建通过，反编译确认 0.1.14 的原版组件协程调用已替换，57 个运行文件中只有 DLL 和清单变化。游戏内权限扫描和空包行为待验。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.15/ArtisanWorkshop-v0.1.15.zip)和[0.1.15 更新日志](../publish/ArtisanWorkshop/prepared/0.1.15/更新日志.txt)。
 - **0.1.14 已在本机 Steam 订阅目录核对**。更新储藏区、医疗包收购和冰淇淋冷冻兼容，新增化学压制机整包配方开关。柜台拖动消失和 Pen 共装待实机。该版空包装清理触发新版扫描器的 `threads` 预告。见[保留的 ZIP](../publish/ArtisanWorkshop/prepared/0.1.14/ArtisanWorkshop-v0.1.14.zip)。
 - **0.1.13 已在本机 Steam 订阅目录核对**。新增空包装自动销毁和两项容器悬停估价开关，修正化学压制机就绪状态缺译文。见[保留的 ZIP](../publish/ArtisanWorkshop/release/ArtisanWorkshop-v0.1.13.zip)。
 - **0.1.12 已在本机 Steam 订阅目录核对**。第四批新增九款包装，混合规格肉包按满包热量的 90%–100% 选料，奥克莫吸 8 支装可用化学压制机制作。见[保留的 ZIP](../publish/ArtisanWorkshop/release/ArtisanWorkshop-v0.1.12.zip)和[独立构建目录](dist/fourth-batch/ArtisanWorkshop)。
@@ -17,7 +18,7 @@
 
 ## 当前开发态与待实机
 
-- **六件满包测试包**将繁星果糊、合成肉、卫生棉条的固定件数从 5 改为 6，沿用原成品 ID 和内格。离线用原版轮廓模拟找位，确认六件均正好填满。与离线模板候选逐文件比较，58 个运行文件中只有配方表变化，DLL 和权限清单一致。见[测试包](dist/six-item-pack-test/ArtisanWorkshop)和[实机验收](当前待办.md#混装与打包计时)，待游戏内扫描无警告后准备发布。
+- **六件满包测试包**将繁星果糊、合成肉、卫生棉条的固定件数从 5 改为 6，沿用原成品 ID 和内格。离线用原版轮廓模拟找位，确认六件均正好填满。与离线模板候选逐文件比较，58 个运行文件中只有配方表变化，DLL 和权限清单一致。见[测试包](dist/six-item-pack-test/ArtisanWorkshop)和[实机验收](当前待办.md#混装与打包计时)。
 - **离线模板测试包**已独立构建。鲜肉、鱼片共用 6×6 表，鳗鱼用 4×4 表。原版布局首次即可查表，未知轮廓走分帧求解。接续先读[混合规格打包设计准则](项目入口.md#混合规格打包设计准则)。可用同一输入比较[离线模板包](dist/grid-packing-template-test/ArtisanWorkshop)、[游戏内求解包](dist/grid-packing-test/ArtisanWorkshop)和[同步计时基线](dist/grid-packing-baseline/ArtisanWorkshop)。读档、性能和权限扫描见[实机验收](当前待办.md#混装与打包计时)。
 - **文件袋兼容候选**已独立构建。已定位与「文件袋和卡包」1.3.0 共装时的散件准入冲突，合并原过滤结果和整包例外后待实机验收。水质检测试纸卡顿待复现，源盒打包后清空销毁属于既定行为。容量草案、其他反馈和兼容公告素材见[工坊反馈](当前待办.md#2026-11-28-工坊反馈)。测试目录见[文件袋兼容测试包](dist/card-pouches-compatibility-test/ArtisanWorkshop)。
 - **整包兼容候选**已独立构建。专业储存区按原版过滤器逐件检查工坊包内物品，医疗包可按顾客接受的散件 ID 收购并保留原版拒收限制，冷冻机识别冰淇淋家庭装（外占 3×3，原版冷冻格需升一级）。新增默认开启的「化学压制机整包配方」即时开关供共装 Pen 时关闭。柜台移动消失仍待复现。见[测试包](dist/pack-compatibility-test/ArtisanWorkshop)、[兼容实现](src/PackCompatibility.cs)和[实机待办](当前待办.md#打包整包出售与冰镇)。

@@ -1,7 +1,10 @@
-[h2]0.1.15[/h2]
+[h2]0.1.16[/h2]
 [list]
-[*]修复游戏的后台运行能力警告。包装取空后的销毁由游戏随模组管理，停用模组时会取消尚未执行的销毁。
+[*]鲜肉、鱼片和鳗鱼各自可以混装不同规格。箱内实际占格达到 90% 即可出货。打包机优先装满，占格相同时优先使用大件。
+[*]原版规格使用预先生成的布局。一次打多箱时，打包机分帧处理。
+[*]繁星果糊、箱装“泥炭”合成肉和卫生棉条加量装现在每包 6 件，正好装满包内网格。
+[*]修复与「文件袋和卡包」共装时部分散件无法放入袋内的问题。
 [/list]
 
 [h2]English[/h2]
-v0.1.15: Fixed the upcoming game update's background-work warning. Empty packs still disappear after the last item is removed, and the game cancels any pending cleanup when the mod is stopped.
+v0.1.16: Mix sizes within each of the fresh meat, fish fillet, and eel fillet recipes. Packs can ship at 90% full, with larger pieces preferred when layouts occupy the same space. Vanilla sizes use precomputed layouts, and multi-pack runs yield between packs. Galaxy Blend, Processed Meat, and Tampons now pack six per container. Fixed loose items being rejected by some pouches when used with Card Pouches.
