@@ -1,7 +1,7 @@
 # group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	legacy_grid
-食品	galaxy_blend	繁星果糊	Galaxy Blend	active	5	6	4	galaxy_blend_pack		PROCESSED_FOOD,FOOD	罐装繁星果糊
+食品	galaxy_blend	繁星果糊	Galaxy Blend	active	6	6	4	galaxy_blend_pack		PROCESSED_FOOD,FOOD	罐装繁星果糊
 食品	processed_cheese	合成奶酪	Processed Cheese	active	6	6	4	processed_cheese_pack		FOOD,PROCESSED_FOOD	奶酪轮
-食品	processed_meat	“泥炭”合成肉	Processed Meat	active	5	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装“泥炭”合成肉
+食品	processed_meat	“泥炭”合成肉	Processed Meat	active	6	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装“泥炭”合成肉
 食品	cat_bar	猫咪巧克力棒	Cat Bars	active	6	6	4	cat_bar_pack		TREAT,FOOD	盒装猫咪巧克力棒
 食品	li_eat_snackbar	轻食能量棒	Li-Eat Snackbars	active	6	6	3	li_eat_snackbar_pack		TREAT,FOOD	盒装轻食能量棒
 食品	beis_icecream	贝氏优质香草冰淇淋	Bei's Premium Vanilla Icecream	active	4	6	4	beis_icecream_pack		FOOD,TREAT	贝氏优质香草冰激凌家庭装
@@ -15,7 +15,7 @@
 饮品	energy_drink	能量饮料	Energy Drinks	active	9	3	6	energy_drink_pack		TREAT,BREVAGE,FOOD	箱装能量饮料
 日用品	toilet_paper	厕纸	Toilet Paper	active	6	6	4	toilet_paper_pack	artisan_workshop_toilet_paper_pack_v2	HOUSEHOLD_GOOD	大包厕纸
 日用品	paper_towel	一卷纸巾	Paper Towel	active	6	6	6	paper_towel_pack	artisan_workshop_paper_towel_pack	HOUSEHOLD_GOOD	大包纸巾
-日用品	box_tampon	卫生棉条	Tampons	active	5	9	6	box_tampon_pack		HOUSEHOLD_GOOD,LUXURY_ITEM	卫生棉条加量装
+日用品	box_tampon	卫生棉条	Tampons	active	6	9	6	box_tampon_pack		HOUSEHOLD_GOOD,LUXURY_ITEM	卫生棉条加量装
 日用品	shampoo	一瓶四合一洗涤剂	4-in-1 Detergent	active	6	6	6	shampoo_pack		HOUSEHOLD_GOOD	大瓶四合一洗涤剂
 日用品	toothpaste	一支牙膏	Toothpaste	active	9	9	3	toothpaste_pack		HOUSEHOLD_GOOD	牙膏套组
 日用品	pack_condom	避孕套	Condoms	deferred	4	4	6			HOUSEHOLD_GOOD
