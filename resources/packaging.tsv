@@ -1,4 +1,4 @@
-# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	legacy_grid
+# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	legacy_grid	packing_mode
 食品	galaxy_blend	繁星果糊	Galaxy Blend	active	6	6	4	galaxy_blend_pack		PROCESSED_FOOD,FOOD	罐装繁星果糊
 食品	processed_cheese	合成奶酪	Processed Cheese	active	6	6	4	processed_cheese_pack		FOOD,PROCESSED_FOOD	奶酪轮
 食品	processed_meat	“泥炭”合成肉	Processed Meat	active	6	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装“泥炭”合成肉
@@ -54,9 +54,11 @@
 种植与发酵原料	wine_yeast_red	合成酵母	Synthetic Yeast	active	6	3	4	wine_yeast_red_pack		HOUSEHOLD_GOOD	合成酵母包
 种植与发酵原料	wine_superyeast	超级酵母	Super Yeast	active	6	3	4	wine_superyeast_pack		HOUSEHOLD_GOOD	超级酵母包
 种植与发酵原料	wine_yeast	普通酵母	Yeast	active	6	3	4	wine_yeast_pack		HOUSEHOLD_GOOD	普通酵母包
-暂缓规格	dream_cap	梦帽菇	Dream Cap	deferred						CHEMICAL_SUPPLIES
-暂缓规格	kotton_fiber	韧棉纤维	Kotton Fiber	deferred						MATERIAL
-暂缓规格	fillerweed	填料草	Fillerweed	deferred						FOOD
+农产品	nutrifruit	营养果	Nutrifruit	active		6	6	nutrifruit_pack	artisan_workshop_nutrifruit_grid_pack	FOOD	一兜营养果			grid
+农产品	fillerweed	填料草	Fillerweed	active		6	6	fillerweed_pack	artisan_workshop_fillerweed_grid_pack	FOOD	大型填料草			grid
+农产品	kotton_fiber	韧绵纤维	Kotton Fiber	active		6	6	kotton_fiber_pack	artisan_workshop_kotton_fiber_grid_pack	MATERIAL	一袋韧绵			grid
+农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	active		6	6	hydroreed_filter_pack	artisan_workshop_hydroreed_filter_grid_pack	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯			grid
+农产品	dream_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇			food_grid
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD

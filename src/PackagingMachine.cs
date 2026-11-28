@@ -152,7 +152,6 @@ namespace ArtisanWorkshop
         {
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
-                if (recipe.Count <= 0) continue;
                 if (recipe.Matches(item)) return true;
                 if (recipe.MatchesSourceContainer(item) && HasPackableContents(recipe, item)) return true;
             }
@@ -224,7 +223,7 @@ namespace ArtisanWorkshop
                     bool packed = false;
                     foreach (PackagingRecipe recipe in PackagingRecipe.All)
                     {
-                        if (recipe.Count == 0 || !DirectoryMaster.Has<GameItem>(recipe.OutputId)) continue;
+                        if (!DirectoryMaster.Has<GameItem>(recipe.OutputId)) continue;
                         List<BatchEntry> batch;
                         GridStock stock = null;
                         GridPacking.Placement[] layout = null;

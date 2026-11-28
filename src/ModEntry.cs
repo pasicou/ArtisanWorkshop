@@ -56,7 +56,7 @@ namespace ArtisanWorkshop
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
                 if (!recipe.UsesNativeOutput) Unregister(recipe.OutputId, recipe.CreatePack);
-                if (recipe.UsesGridPacking) Unregister(recipe.LegacyOutputId, recipe.CreateLegacyPack);
+                if (recipe.LegacyOutputId != null) Unregister(recipe.LegacyOutputId, recipe.CreateLegacyPack);
             }
             PackagingRecipe.Reset();
         }
@@ -108,7 +108,7 @@ namespace ArtisanWorkshop
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
                 if (!recipe.UsesNativeOutput) Register(recipe.OutputId, recipe.CreatePack);
-                if (recipe.UsesGridPacking) Register(recipe.LegacyOutputId, recipe.CreateLegacyPack);
+                if (recipe.LegacyOutputId != null) Register(recipe.LegacyOutputId, recipe.CreateLegacyPack);
             }
         }
 
