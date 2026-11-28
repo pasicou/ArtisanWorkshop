@@ -25,7 +25,6 @@ SPRITES = {
     "nutrifruit": ("items_hydroponic_plant", ("nutrifruit_s", "nutrifruit", "nutrifruit_l", "nutrifruit_xl")),
     "fillerweed": ("items_hydroponic_plant", ("fillerweed_s", "fillerweed")),
     "kotton_fiber": ("items_hydroponic_plant", ("kotton_plant_s", "kotton_plant", "kotton_plant_l")),
-    "hydroreed_filter": ("items_hydroponic_plant", ("hydroreed_filter",)),
     "dream_cap": ("items_hydroponic_plant", ("meal_cap_s", "meal_cap", "meal_cap_l")),
 }
 
