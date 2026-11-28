@@ -43,7 +43,9 @@ namespace ArtisanWorkshop
             packChinese = fields.Length >= 12 && fields[11].Length != 0 ? fields[11] : "成组" + fields[2];
             Count = count;
             this.packingMode = packingMode;
-            alternateInputs = legacyWidth > 0 ? fields[12].Split(',') : Array.Empty<string>();
+            alternateInputs = fields.Length >= 13 && fields[12].Length != 0
+                ? fields[12].Split(',')
+                : Array.Empty<string>();
             Width = width;
             Height = height;
             this.legacyWidth = legacyWidth;
@@ -132,7 +134,7 @@ namespace ArtisanWorkshop
                     string legacySize = fields.Length >= 14 ? fields[13] : "";
                     int legacyWidth = 0;
                     int legacyHeight = 0;
-                    if (alternatives.Length != 0 || legacySize.Length != 0)
+                    if (legacySize.Length != 0)
                     {
                         string[] dimensions = legacySize.Split('x');
                         if (packingMode.Length != 0 || alternatives.Length == 0 || fields[9].Length == 0 ||
@@ -140,6 +142,10 @@ namespace ArtisanWorkshop
                             throw new FormatException("Invalid grid recipe on line " + number);
                         legacyWidth = ReadSize(dimensions[0], number);
                         legacyHeight = ReadSize(dimensions[1], number);
+                    }
+                    else if (alternatives.Length != 0 && packingMode.Length == 0)
+                    {
+                        throw new FormatException("Alternate inputs require a grid recipe on line " + number);
                     }
                     if (packingMode.Length != 0 && fields[5].Length != 0)
                         throw new FormatException("Size-based grid recipe cannot have a batch count on line " + number);
