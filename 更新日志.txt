@@ -1,9 +1,11 @@
-[h2]0.1.17[/h2]
+[h2]0.1.18[/h2]
 [list]
-[*]新增填料草、韧绵、营养果和食用帽菇四款包装。每款都能混装同种原料的不同规格，6×6 箱内装到至少 33 格即可出货。
-[*]新增一捆芦苇滤芯，每捆固定 18 件，正好装满 6×6。
-[*]替换联装奥克莫吸和联装免疫宁注射器的贴图。
+[*]新增《匠作工坊指南》原生手册（支持简中与英文），包含快速上手、设置说明、原创物品与原版制药流程图以及全部 56 条打包配方图鉴。
+[*]为打包机新增说明书槽。杰克逊交付的新打包机预装指南；已有打包机的旧档进档后将一次性在第一台空说明书槽打包机内补发 1 本。
+[*]新增「新包装双击拆包」即时开关（默认关闭）。开启后，此后新产出的容器包装改为双击直接拆出全部物品并销毁包装，空间不足时静默回滚，不影响已有旧包装。
+[*]新增「打包机硬核模式」开关（默认关闭）。开启后打包机售价 550、每包耗电 2 点，投料与成品区从 6×6 起步，可用金属锭扩容 8 次至 18×10（切换前请先清空机器并保存）。
+[*]修复水培收获的食用帽菇无法投入打包机的问题，并修复大号化学瓶在物品目录预览初始化时的异常。
 [/list]
 
 [h2]English[/h2]
-v0.1.17 adds packs for Fillerweed, Kotton Fiber, Nutrifruit, and Meal Caps. Each recipe accepts mixed sizes of the same ingredient and packs once it can fill at least 33 cells of a 6×6 grid. Hydroreed Filters come in bundles of 18 that fill a 6×6 grid. Updated the sprites for Nomore and Immunivax injector packs.
+v0.1.18 adds the bilingual Artisan Workshop Guide (Quick Start, Settings, Original & Vanilla recipe flows, and an illustrated catalog of all 56 packing recipes) along with a manual slot on the Packaging Machine (pre-slotted on new machines from Dr. Jackson, and granted once to existing saves with a machine). Adds the immediate Double-Click to Unpack New Packs option (off by default) so newly produced container packs unpack all contents on double-click with silent rollback if space is short, without affecting existing packs. Adds the Hardcore Packaging option (off by default; price 550, 2 power per pack, 6x6 starting grids expandable to 18x10 with Metal Ingots). Fixes hydroponic Meal Caps not being accepted by the Packaging Machine and fixes Large Precursor/Reducing Agent bottle initialization.

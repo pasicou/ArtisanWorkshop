@@ -9,6 +9,7 @@ namespace ArtisanWorkshop
         internal const string DrugRecipesKey = "enable_drug_recipes";
         internal const string FilterContainersKey = "enable_filter_containers";
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
+        internal const string DoubleClickUnpackKey = "double_click_unpack_new_packs";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
         internal const string PackedChemRecipesKey = "enable_packed_chem_recipes";
         internal const string OptimizeStorageTooltipKey = "optimize_storage_tooltip";
@@ -19,6 +20,7 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> drugRecipes;
         private static ConfigEntry<bool> filterContainers;
         private static ConfigEntry<bool> rasTankUpgrade;
+        private static ConfigEntry<bool> doubleClickUnpack;
         private static ConfigEntry<bool> discardEmptyPacks;
         private static ConfigEntry<bool> packedChemRecipes;
         private static ConfigEntry<bool> optimizeStorageTooltip;
@@ -37,6 +39,7 @@ namespace ArtisanWorkshop
         internal static bool DrugRecipesConfigured => drugRecipes != null && drugRecipes.Value;
         internal static bool FilterContainersConfigured => filterContainers != null && filterContainers.Value;
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
+        internal static bool DoubleClickUnpack => doubleClickUnpack?.Value ?? false;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
         internal static bool PackedChemRecipes => packedChemRecipes?.Value ?? true;
         internal static bool OptimizeStorageTooltip => optimizeStorageTooltip?.Value ?? false;
@@ -54,6 +57,8 @@ namespace ArtisanWorkshop
             filterContainers = DefineToggle(config, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
             rasTankUpgrade = DefineToggle(config, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
             hardcorePacking = DefineToggle(config, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
+            doubleClickUnpack = DefineToggle(config, DoubleClickUnpackKey, DoubleClickUnpackLabel,
+                DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
             discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
             packedChemRecipes = DefineToggle(config, PackedChemRecipesKey, PackedChemRecipesLabel,
@@ -74,6 +79,7 @@ namespace ArtisanWorkshop
             AddToggle(FilterContainersKey, FilterContainersLabel, FilterContainersTooltip, filterContainers);
             AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
             AddToggle(HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip, hardcorePacking);
+            AddToggle(DoubleClickUnpackKey, DoubleClickUnpackLabel, DoubleClickUnpackTooltip, doubleClickUnpack);
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
             AddToggle(PackedChemRecipesKey, PackedChemRecipesLabel, PackedChemRecipesTooltip, packedChemRecipes);
             AddToggle(OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel, OptimizeStorageTooltipDescription,
@@ -99,6 +105,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(FilterContainersKey);
             RemoveTooltipLink(RasTankUpgradeKey);
             RemoveTooltipLink(HardcorePackingKey);
+            RemoveTooltipLink(DoubleClickUnpackKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
             RemoveTooltipLink(PackedChemRecipesKey);
             RemoveTooltipLink(OptimizeStorageTooltipKey);
@@ -212,6 +219,13 @@ namespace ArtisanWorkshop
             "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require " +
             Warn("restarting the game") + ".");
 
+        private static string DoubleClickUnpackLabel() =>
+            ModEntry.Text("新包装双击拆包", "Double-Click to Unpack New Packs");
+
+        private static string DoubleClickUnpackTooltip() => ModEntry.Text(
+            "开启后，此后新产出的包装改为双击直接取出全部物品，不再打开内容窗口；已有旧包装保持各自原来的拆包方式。应用后立即生效。",
+            "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately.");
+
         private static string DiscardEmptyPacksLabel() =>
             ModEntry.Text("取空后销毁包装", "Discard Empty Packs");
 
@@ -219,10 +233,10 @@ namespace ArtisanWorkshop
 
         private static string HardcorePackingTooltip() => ModEntry.Text(
             "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。" +
-            Warn("开启或关闭前，请清空所有打包机的投料区、成品区和电池槽并保存。") +
+            Warn("开启或关闭前，请清空所有打包机的投料区、成品区、电池槽与说明书槽并保存。") +
             "在主菜单修改后进档生效；进档后修改需" + Warn("重启游戏") + "生效。",
             "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. " +
-            Warn("Before enabling or disabling, empty the input, output and battery slot of every Packaging Machine and save.") +
+            Warn("Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save.") +
             " Main menu changes apply on load; in-game changes require " + Warn("restarting the game") + ".");
 
         private static string DiscardEmptyPacksTooltip() => ModEntry.Text(

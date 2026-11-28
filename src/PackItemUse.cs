@@ -46,7 +46,7 @@ namespace ArtisanWorkshop
 
         private static bool TryGetContents(GameItem pack, GameItem target, out GameInventory inventory)
         {
-            if (!ModEntry.Enabled || !TryGetContents(pack, out inventory) ||
+            if (!ModEntry.Enabled || DoubleClickUnpack.IsMarked(pack) || !TryGetContents(pack, out inventory) ||
                 !IsLive(pack) || !IsLive(target) || pack.forceDisableUse)
             {
                 inventory = null;

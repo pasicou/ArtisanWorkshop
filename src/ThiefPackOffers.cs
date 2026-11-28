@@ -165,6 +165,7 @@ namespace ArtisanWorkshop
                 placed = store.TryAddDirectSellingItemToTable(pack, isStolen: heat > 0, forcedHeat: heat);
                 if (placed)
                 {
+                    DoubleClickUnpack.MarkIfEnabled(pack);
                     // The game's dismissal routine destroys the unbought root after this callback.
                     client.OnDismiss += () =>
                     {

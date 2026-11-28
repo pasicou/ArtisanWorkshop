@@ -35,12 +35,12 @@ namespace ArtisanWorkshop
         private static bool UsesStoredEnergy(GameItem item) => item != null &&
             !CurrentConverterHelper.IsCurrentConverter(item) && !HypertechBatteryHelper.IsHypertechBattery(item);
 
-        private bool HasPower() => battery == null ||
+        private bool HasPower() => !Options.HardcorePackingActive ||
             (UsesStoredEnergy(battery.childItem) && PowerHelper.CanDrawPowerSource(battery.childItem, PowerPerPack));
 
         private bool PayForPack()
         {
-            if (battery == null) return true;
+            if (!Options.HardcorePackingActive) return true;
             GameItem powerSource = battery.childItem;
             return UsesStoredEnergy(powerSource) && PowerHelper.DrawPowerSource(powerSource, PowerPerPack);
         }

@@ -1,0 +1,603 @@
+﻿$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Drawing
+
+$modRoot  = Split-Path $PSScriptRoot -Parent
+$wsRoot   = Split-Path $modRoot -Parent
+$vanRoot  = Join-Path $wsRoot '原版解包素材'
+$texRoot  = Join-Path $modRoot 'resources\Textures'
+$paperOut = Join-Path $modRoot 'resources\Paper'
+$booksOut = Join-Path $modRoot 'resources\Books'
+$refPaper = Join-Path $wsRoot '鉴定品交易Mod\Textures\Paper'
+$refGuideIcon = Join-Path $wsRoot '鉴定品交易Mod\Textures\Items\apt_trading_guide.png'
+$draftFigs = Join-Path $modRoot '指南\插图'
+
+New-Item -ItemType Directory -Path $paperOut -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $booksOut 'zh-cn') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $booksOut 'en-us') -Force | Out-Null
+
+# 1. Copy Paper Book chrome assets & illustrated figures into resources/Paper
+$chromeMap = @{
+    'notebook_manual.png'          = 'notebook_manual.png'
+    'paper_buttons_close1.png'     = 'paper_buttons_close1.png'
+    'paper_buttons_screen_0.png'   = 'paper_buttons_screen_0.png'
+    'paper_buttons_l_1.png'        = 'paper_buttons_l_1.png'
+    'paper_buttons1.png'           = 'paper_buttons1.png'
+    'apt_guide_side_tab.png'       = 'aw_guide_side_tab.png'
+    'apt_guide_side_tab_active.png'= 'aw_guide_side_tab_active.png'
+    'apt_guide_text_link.png'      = 'aw_guide_text_link.png'
+    'apt_guide_tab_hint_arrow.png' = 'aw_guide_tab_hint_arrow.png'
+}
+foreach ($k in $chromeMap.Keys) {
+    Copy-Item -LiteralPath (Join-Path $refPaper $k) -Destination (Join-Path $paperOut $chromeMap[$k]) -Force
+}
+
+$figMap = @{
+    'quick_start_flow.png'      = 'aw_quick_start_flow.png'
+    'hardcore_upgrades.png'     = 'aw_hardcore_upgrades.png'
+    'original_items_coffee.png' = 'aw_original_items_coffee.png'
+    'vanilla_drug_recipes.png'  = 'aw_vanilla_drug_recipes.png'
+}
+foreach ($k in $figMap.Keys) {
+    Copy-Item -LiteralPath (Join-Path $draftFigs $k) -Destination (Join-Path $paperOut $figMap[$k]) -Force
+}
+
+# 2. Generate distinct Artisan Workshop spiral manual icon (32x48) from apt_trading_guide silhouette
+$srcIcon = [System.Drawing.Bitmap]::new([string]$refGuideIcon)
+$dstIcon = [System.Drawing.Bitmap]::new($srcIcon.Width, $srcIcon.Height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+try {
+    for ($y = 0; $y -lt $srcIcon.Height; $y++) {
+        for ($x = 0; $x -lt $srcIcon.Width; $x++) {
+            $c = $srcIcon.GetPixel($x, $y)
+            if ($c.A -eq 0) { $dstIcon.SetPixel($x, $y, $c); continue }
+            # Recolor purple cover pixels -> slate blue; crimson inner label -> warm copper
+            if ($c.B -gt $c.G + 12 -and $c.R -gt $c.G + 8 -and $c.B -ge 80) {
+                $nr = [Math]::Max(20, [int]($c.R * 0.56))
+                $ng = [Math]::Max(30, [int]($c.G * 1.12))
+                $nb = [Math]::Min(255, [int]($c.B * 0.90))
+                $dstIcon.SetPixel($x, $y, [System.Drawing.Color]::FromArgb($c.A, $nr, $ng, $nb))
+            } elseif ($c.R -gt $c.G + 30 -and $c.R -gt $c.B + 20) {
+                $nr = [Math]::Min(255, [int]($c.R * 1.18))
+                $ng = [Math]::Min(255, [int]($c.G * 1.65))
+                $nb = [Math]::Min(255, [int]($c.B * 0.95))
+                $dstIcon.SetPixel($x, $y, [System.Drawing.Color]::FromArgb($c.A, $nr, $ng, $nb))
+            } else {
+                $dstIcon.SetPixel($x, $y, $c)
+            }
+        }
+    }
+    $dstIcon.Save((Join-Path $texRoot 'workshop_guide.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+} finally {
+    $srcIcon.Dispose(); $dstIcon.Dispose()
+}
+
+# 3. Render all 14 pure-art packing catalog pages (all 56 active recipes from packaging.tsv)
+function Van($rel) { return (Join-Path $vanRoot $rel) }
+function ModTex($name) { return (Join-Path $texRoot $name) }
+
+$C_INK_BLUE = [System.Drawing.Color]::FromArgb(255, 53, 82, 113)
+$C_RED      = [System.Drawing.Color]::FromArgb(255, 133, 55, 55)
+$C_CREAM    = [System.Drawing.Color]::FromArgb(255, 246, 234, 214)
+
+$fontBadgeFixed = [System.Drawing.Font]::new('Consolas', 14, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$fontBadgeMax   = [System.Drawing.Font]::new('Consolas', 13, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+
+function Draw-Sprite($g, [string]$path, [int]$x, [int]$y, [int]$scale = 2) {
+    if (!(Test-Path -LiteralPath $path)) { throw "Missing sprite: $path" }
+    $src = [System.Drawing.Bitmap]::new([string]$path)
+    $dw = $src.Width * $scale; $dh = $src.Height * $scale
+    $oldI = $g.InterpolationMode; $oldP = $g.PixelOffsetMode
+    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::NearestNeighbor
+    $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::Half
+    $sh = [System.Drawing.Bitmap]::new($src.Width, $src.Height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    for ($py = 0; $py -lt $src.Height; $py++) {
+        for ($px = 0; $px -lt $src.Width; $px++) {
+            $c = $src.GetPixel($px, $py)
+            if ($c.A -gt 12) { $sh.SetPixel($px, $py, [System.Drawing.Color]::FromArgb([Math]::Min(65, [int]($c.A * 0.25)), 40, 38, 34)) }
+        }
+    }
+    $g.DrawImage($sh, [System.Drawing.Rectangle]::new($x + 2, $y + 3, $dw, $dh))
+    $sh.Dispose()
+    $g.DrawImage($src, [System.Drawing.Rectangle]::new($x, $y, $dw, $dh))
+    $src.Dispose()
+    $g.InterpolationMode = $oldI; $g.PixelOffsetMode = $oldP
+}
+
+function Draw-HandArrow($g, [float]$x1, [float]$y1, [float]$x2, [float]$y2, $color, [float]$width = 4.0) {
+    $oldS = $g.SmoothingMode; $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+    $pen = [System.Drawing.Pen]::new($color, $width)
+    $pen.StartCap = 'Round'; $pen.EndCap = 'Round'; $pen.LineJoin = 'Round'
+    $dx = $x2 - $x1; $dy = $y2 - $y1; $len = [Math]::Sqrt($dx*$dx + $dy*$dy)
+    $ux = $dx / $len; $uy = $dy / $len; $nx = -$uy; $ny = $ux
+    $bend = [Math]::Min(4.0, $len * 0.08)
+    $g.DrawCurve($pen, @([System.Drawing.PointF]::new($x1, $y1), [System.Drawing.PointF]::new(($x1+$x2)*0.5+$nx*$bend, ($y1+$y2)*0.5+$ny*$bend), [System.Drawing.PointF]::new($x2-$ux*2, $y2-$uy*2)), 0.5)
+    $hl = [Math]::Min(10.5, [Math]::Max(7.0, $len * 0.25)); $hw = $hl * 0.58
+    $g.DrawLines($pen, @([System.Drawing.PointF]::new($x2-$ux*$hl+$nx*$hw, $y2-$uy*$hl+$ny*$hw), [System.Drawing.PointF]::new($x2, $y2), [System.Drawing.PointF]::new($x2-$ux*$hl-$nx*$hw, $y2-$uy*$hl-$ny*$hw)))
+    $pen.Dispose(); $g.SmoothingMode = $oldS
+}
+
+function Draw-CornerBadge($g, [int]$rightX, [int]$bottomY, [string]$text, [bool]$isMax) {
+    $oldS = $g.SmoothingMode; $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+    $font = if ($isMax) { $fontBadgeMax } else { $fontBadgeFixed }
+    $bg = if ($isMax) { $C_RED } else { $C_INK_BLUE }
+    $sz = $g.MeasureString($text, $font)
+    $pw = [Math]::Ceiling($sz.Width) + 10
+    $ph = [Math]::Ceiling($sz.Height) + 3
+    $x = $rightX - $pw + 12
+    $y = $bottomY - $ph + 6
+    $r = $ph / 2.0
+    $path = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $d = $r * 2
+    $path.AddArc($x, $y, $d, $d, 180, 90); $path.AddArc($x+$pw-$d, $y, $d, $d, 270, 90)
+    $path.AddArc($x+$pw-$d, $y+$ph-$d, $d, $d, 0, 90); $path.AddArc($x, $y+$ph-$d, $d, $d, 90, 90); $path.CloseFigure()
+    $brBg = [System.Drawing.SolidBrush]::new($bg)
+    $pnRim = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb(220, 246, 240, 224), 1.6)
+    $g.FillPath($brBg, $path); $g.DrawPath($pnRim, $path)
+    $brBg.Dispose(); $pnRim.Dispose(); $path.Dispose()
+
+    $brFg = [System.Drawing.SolidBrush]::new($C_CREAM)
+    $sf = [System.Drawing.StringFormat]::new(); $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
+    $g.DrawString($text, $font, $brFg, [System.Drawing.RectangleF]::new($x, $y + 0.5, $pw, $ph), $sf)
+    $brFg.Dispose(); $sf.Dispose()
+    $g.SmoothingMode = $oldS
+}
+
+function Render-CatalogImage([object[]]$entries, [string]$outFile) {
+    # Measure tallest item per row and pick clean vertical spacing fitting within 540px (270 design units)
+    $rowH = @()
+    foreach ($e in $entries) {
+        $im1 = [System.Drawing.Bitmap]::new([string]$e.In); $h1 = $im1.Height * 2; $im1.Dispose()
+        $im2 = [System.Drawing.Bitmap]::new([string]$e.Out); $h2 = $im2.Height * 2; $im2.Dispose()
+        $rowH += [Math]::Max($h1, $h2)
+    }
+    $gapY = if ($entries.Count -le 3) { 26 } elseif ($entries.Count -eq 4) { 20 } else { 14 }
+    $totalH = 16
+    for ($i = 0; $i -lt $rowH.Count; $i++) {
+        $totalH += $rowH[$i]
+        if ($i -gt 0) { $totalH += $gapY }
+    }
+    $bArt = [System.Drawing.Bitmap]::new(506, $totalH, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $g = [System.Drawing.Graphics]::FromImage($bArt)
+    try {
+        $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+        $arrowX1 = 194; $arrowX2 = 260
+        $curY = 8
+        for ($i = 0; $i -lt $entries.Count; $i++) {
+            $inPath = [string]$entries[$i].In
+            $outPath = [string]$entries[$i].Out
+            $badge = [string]$entries[$i].Badge
+            $isMax = [bool]$entries[$i].Max
+            $im1 = [System.Drawing.Bitmap]::new($inPath); $iw = $im1.Width * 2; $ih = $im1.Height * 2; $im1.Dispose()
+            $im2 = [System.Drawing.Bitmap]::new($outPath); $ow = $im2.Width * 2; $oh = $im2.Height * 2; $im2.Dispose()
+            $cy = $curY + [int][Math]::Floor($rowH[$i] / 2)
+            $inX = $arrowX1 - 28 - $iw
+            if ($inX -lt 10) { $inX = 10 }
+            $inY = [int][Math]::Floor($cy - $ih / 2)
+            $outX = $arrowX2 + 26
+            if ($outX + $ow -gt 498) { $outX = 498 - $ow }
+            $outY = [int][Math]::Floor($cy - $oh / 2)
+            Draw-Sprite $g $inPath $inX $inY 2
+            Draw-CornerBadge $g ($inX + $iw) ($inY + $ih) $badge $isMax
+            Draw-HandArrow $g $arrowX1 $cy $arrowX2 $cy $C_INK_BLUE 3.8
+            Draw-Sprite $g $outPath $outX $outY 2
+            $curY += $rowH[$i] + $gapY
+        }
+        $bArt.Save($outFile, [System.Drawing.Imaging.ImageFormat]::Png)
+    } finally { $g.Dispose(); $bArt.Dispose() }
+    return @{ W = 506; H = $totalH }
+}
+
+function E([string]$in, [string]$out, [string]$badge, [bool]$isMax = $false) {
+    return @{ In = $in; Out = $out; Badge = $badge; Max = $isMax }
+}
+
+# Complete 56-recipe catalog definitions (verified 1:1 against resources/packaging.tsv active rows; auto-paginated 5 per page)
+$catalogCategories = @(
+    @{
+        Slug = 'sec_food'; Zh = '食品'; En = 'Food'; Count = 9
+        Items = @(
+            (E (Van '食品饮品\繁星果糊.png')           (ModTex 'galaxy_blend_pack.png')    'x6'),
+            (E (Van '食品饮品\合成奶酪.png')           (ModTex 'processed_cheese_pack.png') 'x6'),
+            (E (Van '食品饮品\“泥炭”合成肉.png')       (ModTex 'processed_meat_pack.png')  'x6'),
+            (E (Van '食品饮品\猫咪巧克力棒.png')       (ModTex 'cat_bar_pack.png')         'x6'),
+            (E (Van '食品饮品\轻食能量棒.png')         (ModTex 'li_eat_snackbar_pack.png') 'x6'),
+            (E (Van '食品饮品\贝氏优质香草冰淇淋.png') (ModTex 'beis_icecream_pack.png')    'x4'),
+            (E (Van '食品饮品\生肉（标准）.png')       (ModTex 'raw_meat_pack.png')         'MAX 6' $true),
+            (E (Van '水产养殖\鱼肉片（大）.png')       (ModTex 'fish_fillet_pack.png')      'MAX 6' $true),
+            (E (Van '水产养殖\鳗鱼肉（小）.png')       (ModTex 'eel_fillet_pack.png')       'MAX 8' $true)
+        )
+    },
+    @{
+        Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 4
+        Items = @(
+            (E (Van '食品饮品\代糖果汁.png') (ModTex 'processed_juice_pack.png') 'x8'),
+            (E (Van '食品饮品\碳酸代乳.png') (ModTex 'processed_milk_pack.png')  'x8'),
+            (E (Van '食品饮品\汽水.png')     (ModTex 'soda_red_pack.png')        'x9'),
+            (E (Van '食品饮品\能量饮料.png') (ModTex 'energy_drink_pack.png')    'x9')
+        )
+    },
+    @{
+        Slug = 'sec_produce'; Zh = '农产品'; En = 'Produce'; Count = 5
+        Items = @(
+            (E (Van '种植用品\营养果（加大）.png') (ModTex 'nutrifruit_pack.png')       'MAX 4'  $true),
+            (E (Van '种植用品\填料草（标准）.png') (ModTex 'fillerweed_pack.png')       'MAX 18' $true),
+            (E (Van '种植用品\韧棉纤维（大）.png') (ModTex 'kotton_fiber_pack.png')     'MAX 9'  $true),
+            (E (Van '种植用品\食帽菇（大）.png')   (ModTex 'meal_cap_pack.png')         'MAX 9'  $true),
+            (E (Van '种植用品\水培芦苇滤芯.png')   (ModTex 'hydroreed_filter_pack.png') 'x18')
+        )
+    },
+    @{
+        Slug = 'sec_farming'; Zh = '种植与发酵原料'; En = 'Farming & Brewing'; Count = 10
+        Items = @(
+            (E (Van '种植用品\咖啡豆.png')       (ModTex 'coffee_bean_pack.png')     'x9'),
+            (E (Van '种植用品\营养果种子.png')   (Van '种植用品\营养果种子包.png')   'x9'),
+            (E (Van '种植用品\梦帽菇种子.png')   (ModTex 'dream_cap_seed_pack.png')  'x9'),
+            (E (Van '种植用品\填料草种子.png')   (ModTex 'fillerweed_seed_pack.png') 'x9'),
+            (E (Van '种植用品\韧棉种子.png')     (ModTex 'kotton_seed_pack.png')     'x9'),
+            (E (Van '种植用品\水培芦苇种子.png') (ModTex 'hydroreed_seed_pack.png')  'x9'),
+            (E (Van '种植用品\荧光莓种子.png')   (ModTex 'bloomberry_seed_pack.png') 'x9'),
+            (E (Van '发酵原料\普通酵母.png')     (ModTex 'wine_yeast_pack.png')      'x6'),
+            (E (Van '发酵原料\超级酵母.png')     (ModTex 'wine_superyeast_pack.png') 'x6'),
+            (E (Van '发酵原料\合成酵母.png')     (ModTex 'wine_yeast_red_pack.png')  'x6')
+        )
+    },
+    @{
+        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 5
+        Items = @(
+            (E (Van '日用品\厕纸.png')             (ModTex 'toilet_paper_pack.png') 'x6'),
+            (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')  'x6'),
+            (E (Van '日用品\卫生棉条.png')         (ModTex 'box_tampon_pack.png')   'x6'),
+            (E (Van '日用品\一瓶四合一洗涤剂.png') (ModTex 'shampoo_pack.png')      'x6'),
+            (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')   'x9')
+        )
+    },
+    @{
+        Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 3
+        Items = @(
+            (E (Van '日用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')     'x54'),
+            (E (Van '日用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png') 'x60'),
+            (E (Van '日用品\滤水器.png')                     (ModTex 'large_water_filter.png')    'x6')
+        )
+    },
+    @{
+        Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 12
+        Items = @(
+            (E (Van '药品\咖啡因药片.png')         (ModTex 'caffeine_pack_x8.png')               'x8'),
+            (E (Van '药品\避孕药.png')             (ModTex 'birth_control_pill_pack.png')        'x8'),
+            (E (Van '药品\山奈德片.png')           (ModTex 'zyanide_pill_pack.png')              'x8'),
+            (E (Van '药品\芬太尼药片.png')         (ModTex 'fanta_pill_pack.png')                'x8'),
+            (E (Van '药品\噬菌霉素药片.png')       (ModTex 'phagimycin_pill_pack.png')           'x8'),
+            (E (Van '药品\非授权噬菌霉素药片.png') (ModTex 'unlicensed_phagimycin_pill_pack.png') 'x8'),
+            (E (Van '药品\南丁格尔软膏.png')       (ModTex 'salve_pack.png')                     'x6'),
+            (E (Van '药品\纯白色注射器（s）.png')  (ModTex 'pure_white_injector_pack.png')       'x8'),
+            (E (Van '药品\粉色注射器（alt）.png')  (ModTex 'pink_alt_injector_pack.png')         'x8'),
+            (E (Van '药品\粉色注射器.png')         (ModTex 'pink_injector_pack.png')             'x8'),
+            (E (Van '药品\免疫宁注射器.png')       (ModTex 'large_purple_injector_pack.png')     'x8'),
+            (E (Van '药品\赛纳普斯注射器.png')     (ModTex 'black_injector_pack.png')            'x8')
+        )
+    },
+    @{
+        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 8
+        Items = @(
+            (E (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png') 'x8'),
+            (E (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')       'x8'),
+            (E (Van '基础材料\3D打印耗材.png')       (ModTex 'printer_plastic_pack.png')   'x6'),
+            (E (Van '基础材料\枪械零件.png')         (ModTex 'gun_part_pack.png')          'x8'),
+            (E (Van '基础材料\普通矿石.png')         (ModTex 'common_ore_pack.png')        'x8'),
+            (E (Van '基础材料\金属锭.png')           (ModTex 'metal_ingot_pack.png')       'x8'),
+            (E (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')        'x6'),
+            (E (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')              'x6')
+        )
+    }
+)
+
+# Clean old auto-generated catalog PNGs so removed page numbers do not linger
+Get-ChildItem -LiteralPath $paperOut -Filter 'aw_sec_*.png' -ErrorAction SilentlyContinue | Remove-Item -Force
+
+$pageSize = 5
+$renderedRecipeCount = 0
+$catalogMeta = @{}
+foreach ($cat in $catalogCategories) {
+    $pageSprites = @()
+    $allItems = @($cat.Items)
+    $pageCount = [int][Math]::Ceiling($allItems.Count / [double]$pageSize)
+    for ($pi = 0; $pi -lt $pageCount; $pi++) {
+        $start = $pi * $pageSize
+        $end = [Math]::Min($allItems.Count - 1, $start + $pageSize - 1)
+        $entries = @($allItems[$start..$end])
+        $renderedRecipeCount += $entries.Count
+        $key = 'aw_' + $cat.Slug + '_p' + ($pi + 1)
+        $dim = Render-CatalogImage $entries (Join-Path $paperOut ($key + '.png'))
+        $pageSprites += @{ Key = $key; W = $dim.W; H = $dim.H }
+    }
+    $catalogMeta[$cat.Slug] = $pageSprites
+}
+$fontBadgeFixed.Dispose(); $fontBadgeMax.Dispose()
+Write-Output "Rendered $renderedRecipeCount packing recipes across $($catalogCategories.Count) categories!"
+
+# 4. Build native PaperBookData JSONs for zh-cn and en-us
+function New-TabElements([string]$activeChapter, [string]$lang) {
+    $tabs = if ($lang -eq 'zh-cn') {
+        @(
+            @('quickstart', '快速上手'),
+            @('settings',   '设置'),
+            @('catalog',    '配方图鉴')
+        )
+    } else {
+        @(
+            @('quickstart', 'Quick Start'),
+            @('settings',   'Settings'),
+            @('catalog',    'Catalog')
+        )
+    }
+    $fs = if ($lang -eq 'zh-cn') { 9.5 } else { 8.2 }
+    $els = @()
+    for ($i = 0; $i -lt $tabs.Count; $i++) {
+        $cid = $tabs[$i][0]; $lbl = $tabs[$i][1]
+        $y = 58 + $i * 22
+        $sp = if ($cid -eq $activeChapter) { 'artisan_workshop:aw_guide_side_tab_active' } else { 'artisan_workshop:aw_guide_side_tab' }
+        $els += [ordered]@{ type='button'; id="chapter_$cid"; action="chapter_$cid"; sprite=$sp; x=314; y=$y; w=47; h=16 }
+        $els += [ordered]@{ type='text'; id="chapter_${cid}_label"; text=$lbl; style='label'; x=314; y=$y; w=47; h=16; color='#F6EAD6'; fontSize=$fs; align='center'; valign='middle'; wrap=$false; raycast=$false }
+    }
+    return $els
+}
+
+function New-HeaderElements([string]$hdr, [string]$title) {
+    return @(
+        [ordered]@{ type='text'; id='header'; x=77; y=31.1; w=172.7; h=20; text=$hdr; style='header'; color='#355271'; fontSize=12.225; align='center'; valign='middle'; wrap=$false },
+        [ordered]@{ type='text'; id='title';  x=32.6; y=45.9; w=261.9; h=20.8; text=$title; style='title'; color='#373541'; fontSize=11.5; align='center'; valign='middle'; wrap=$false }
+    )
+}
+
+function New-Heading([string]$id, [string]$text, [double]$y, [double]$fs = 11.0, [double]$h = 18.0) {
+    return [ordered]@{ type='text'; id=$id; text=$text; style='section'; x=36; y=$y; w=258; h=$h; color='#355271'; fontSize=$fs; align='left'; valign='middle'; wrap=$true }
+}
+
+function New-Body([string]$id, [string]$text, [double]$y, [double]$h, [double]$fs = 8.4, [string]$color = '#373541') {
+    return [ordered]@{ type='text'; id=$id; text=$text; style='body'; x=39.3; y=$y; w=253; h=$h; color=$color; fontSize=$fs; align='left'; valign='top'; wrap=$true }
+}
+
+function New-Figure([string]$id, [string]$spriteKey, [double]$y, [double]$maxW, [double]$maxH) {
+    $im = [System.Drawing.Bitmap]::new([string](Join-Path $paperOut ($spriteKey + '.png')))
+    $sw = $im.Width / 2.0; $sh = $im.Height / 2.0; $im.Dispose()
+    $scale = [Math]::Min(1.0, [Math]::Min($maxW / $sw, $maxH / $sh))
+    $dw = [Math]::Round($sw * $scale, 2)
+    $dh = [Math]::Round($sh * $scale, 2)
+    $x  = [Math]::Round(39.3 + (253.0 - $dw) / 2.0, 2)
+    return [ordered]@{ type='image'; id=$id; sprite="artisan_workshop:$spriteKey"; x=$x; y=$y; w=$dw; h=$dh; fit='fit'; raycast=$false }
+}
+
+function Build-BookJson([string]$lang) {
+    $isZh = ($lang -eq 'zh-cn')
+    $hdrText = if ($isZh) { '匠作工坊手册' } else { 'Artisan Workshop Manual' }
+    $bookTitle = if ($isZh) { '匠作工坊指南' } else { 'Artisan Workshop Guide' }
+    $itemDesc = if ($isZh) { '记录打包机用法、工坊设置与全部配方图鉴。' } else { 'Covers the Packaging Machine, workshop settings, and an illustrated recipe catalog.' }
+    $hintText = if ($isZh) { '在这里切换' } else { 'Switch here' }
+
+    $chrome = @(
+        [ordered]@{ type='button'; id='close'; action='close'; x=290; y=10; w=14; h=15 },
+        [ordered]@{ type='button'; id='zoom'; action='zoom'; x=266.5; y=11; w=14; h=15 },
+        [ordered]@{ type='button'; id='flip_left'; action='guide_flip_left'; x=124; y=380; w=16; h=16; sprite='paper_buttons_l_1' },
+        [ordered]@{ type='button'; id='flip_right'; action='guide_flip_right'; x=176.25; y=380.5; w=14; h=15; sprite='paper_buttons1' },
+        [ordered]@{ type='text'; id='page_indicator'; x=140.5675; y=374.25; w=32.865; h=25; text=''; style='page_number'; color='#79746E'; fontSize=17.5; align='center'; valign='middle'; wrap=$false; action='page_indicator' },
+        [ordered]@{ type='text'; id='chapter_tab_hint'; x=239; y=28; w=52; h=15; text=$hintText; style='handwritten'; color='#355271'; fontSize=10.5; align='center'; valign='middle'; wrap=$false; raycast=$false; guideRotation=-15 },
+        [ordered]@{ type='image'; id='chapter_tab_hint_arrow'; x=288; y=38; w=32; h=28; sprite='artisan_workshop:aw_guide_tab_hint_arrow'; fit='fit'; raycast=$false }
+    )
+
+    # Templates define the 3 active-tab states (and subsection templates reuse the catalog active tab)
+    $templates = @(
+        [ordered]@{ id='quickstart'; name=$(if($isZh){'快速上手'}else{'Quick Start'}); elements=(New-TabElements 'quickstart' $lang) },
+        [ordered]@{ id='settings';   name=$(if($isZh){'设置'}else{'Settings'});          elements=(New-TabElements 'settings' $lang) },
+        [ordered]@{ id='catalog';    name=$(if($isZh){'配方图鉴'}else{'Catalog'});       elements=(New-TabElements 'catalog' $lang) }
+    )
+    $subSlugs = @('sec_original','sec_vanilla','sec_food','sec_drinks','sec_produce','sec_farming','sec_household','sec_water','sec_medical','sec_industrial')
+    foreach ($slug in $subSlugs) {
+        $templates += [ordered]@{ id=$slug; name=$slug; elements=(New-TabElements 'catalog' $lang) }
+    }
+
+    $pages = @()
+
+    # ----- CHAPTER 1: QUICK START (2 pages) -----
+    if ($isZh) {
+        $p1 = @(New-HeaderElements $hdrText '快速上手') + @(
+            (New-Heading 'qs_h1' '获取与操作' 70 11.0 16),
+            (New-Body 'qs_b1' "杰克逊首次上门时会带来一台打包机；错过后打包机将在杰克逊的商店随机刷新。`n`n把散货放进左侧「投料」，凑足一批后点中间「打包」，再从右侧「成品」取走。包装可整件出售、拆开取货，材料整包还能直接拖到目标物品上逐件使用。`n`n用右侧页签切换章节，底部箭头在本章内翻页；各类开关与硬核模式见「设置」章。" 90 128 8.6),
+            (New-Figure 'qs_fig' 'aw_quick_start_flow' 224 253 136)
+        )
+        $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
+            (New-Heading 'qs_h2' '固定件数与混装' 72 11.0 16),
+            (New-Body 'qs_b2' "常规配方按件打包，例如 6 卷厕纸打成一大包。`n`n鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货`n例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；`n可填格数相同时，优先装入更多大件。" 94 114 8.6),
+            (New-Heading 'qs_h3' '容器投料与合成' 216 11.0 16),
+            (New-Body 'qs_b3' "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。`n`n6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。" 238 112 8.6)
+        )
+    } else {
+        $p1 = @(New-HeaderElements $hdrText 'Quick Start') + @(
+            (New-Heading 'qs_h1' 'Getting & Using the Machine' 70 10.5 16),
+            (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit; if missed, it restocks randomly at his shop.`n`nLoad loose goods into Input on the left, press Pack once a batch is ready, and take finished packs from Output on the right. Packs can be sold whole, opened for loose items, or dragged onto targets to use materials one at a time.`n`nUse the right tabs to switch chapters and bottom arrows to turn pages." 90 130 8.0),
+            (New-Figure 'qs_fig' 'aw_quick_start_flow' 226 253 134)
+        )
+        $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
+            (New-Heading 'qs_h2' 'Fixed & Mixed Packing' 72 10.5 16),
+            (New-Body 'qs_b2' "Fixed-count recipes pack by item count—for example, 6 rolls of toilet paper make one bundle.`n`nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.`nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;`non a tie, larger pieces are preferred." 94 116 8.0),
+            (New-Heading 'qs_h3' 'Container Input & Crafting' 218 10.5 16),
+            (New-Body 'qs_b3' "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; emptied source containers are cleared automatically.`n`nSix standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots." 240 112 8.0)
+        )
+    }
+    $pages += [ordered]@{ template='quickstart'; guideChapter='quickstart'; guideRole='chapter'; elements=$p1 }
+    $pages += [ordered]@{ template='quickstart'; guideChapter='quickstart'; guideRole='page';    elements=$p2 }
+
+    # ----- CHAPTER 2: SETTINGS (3 pages) -----
+    if ($isZh) {
+        $s1 = @(New-HeaderElements $hdrText '设置 · 包装与估价') + @(
+            (New-Body 'st_intro' "入口：Esc → 选项 → 匠作工坊，遇到兼容问题时优先尝试关闭各选项。`n本页所有选项点「应用」后立即生效。" 70 36 8.2 '#355271'),
+            (New-Heading 'st_1' '· 新包装双击拆包（默认关闭）' 110 9.6 15),
+            (New-Body 'st_1b' "普通包装可打开窗口逐件取货。`n开启后，此后新产出的包装改为双击直接取出全部物品；已有旧包保持各自原来的拆包方式。若双击后包装仍在，说明附近库存空间不足，腾出空位再试即可。" 126 66 8.2),
+            (New-Heading 'st_2' '· 取空后销毁包装（默认开启）' 196 9.6 15),
+            (New-Body 'st_2b' "取出或用完最后一件物品后，自动清理空包装。`n想留着空包反复装货时可关闭。" 212 36 8.2),
+            (New-Heading 'st_3' '· 优化容器悬停估价（默认关闭）' 252 9.6 15),
+            (New-Body 'st_3b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 268 30 8.2),
+            (New-Heading 'st_4' '· 容器按需估价（默认关闭）' 302 9.6 15),
+            (New-Body 'st_4b' "更强效的优化。悬停容器时按住左 Alt 才显示估价，议价报价不受影响。`n与上一项同时开启时，以本项为准。" 318 46 8.2)
+        )
+        $s2 = @(New-HeaderElements $hdrText '设置 · 打包机硬核模式') + @(
+            (New-Body 'hc_1' "默认关闭。在主菜单修改后进档生效；进档后修改需重启游戏。`n`n普通模式下打包机售价 150，投料区与成品区各为 18×10。开启硬核模式后售价提高至 550，两侧均从 6×6 起步。`n`n· 供电：在「打包」按钮左侧装入常规耗电电池，每成功出一包消耗 2 点电。`n· 扩容：将任意纯度的金属锭拖到机身上，每次消耗 1 锭，两侧同步扩容，共 8 次升至 18×10。第 4 次与第 8 次各增加 2 行，其余各增加 2 列。" 70 144 8.2),
+            (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
+            (New-Body 'hc_warn' "切换提醒：开启或关闭硬核模式前，请先清空所有打包机的投料区、成品区与电池槽（若有说明书一并取出），再保存存档。" 326 42 8.2 '#853737')
+        )
+        $s3 = @(New-HeaderElements $hdrText '设置 · 其他工坊功能') + @(
+            (New-Heading 'ot_h1' '即时生效（点「应用」立即生效）' 70 10.0 16),
+            (New-Body 'ot_b1' "· 化学压制机整包配方（默认开启）`n压制机可直接压制整瓶药片与联装注射器。`n关闭期间，已选整包的压制机暂按对应单件配方生产。" 88 52 8.2),
+            (New-Heading 'ot_h2' '进档前生效（均默认关闭，进档后修改需重启）' 146 9.8 16),
+            (New-Body 'ot_b2' "· 药品「至纯级」纯度分级`n100% 纯度药品可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作`n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器`n为桶装水增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容`n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 166 196 8.2)
+        )
+    } else {
+        $s1 = @(New-HeaderElements $hdrText 'Settings · Packs & Estimates') + @(
+            (New-Body 'st_intro' "Path: Esc → Options → Artisan Workshop. If compatibility issues occur, try turning options off first.`nAll options on this page apply immediately on Apply." 70 36 7.6 '#355271'),
+            (New-Heading 'st_1' '· Double-Click to Unpack New Packs (Off)' 110 9.0 15),
+            (New-Body 'st_1b' "Regular packs open a window for taking items out one by one.`nWhen enabled, newly created packs empty all contents on double-click while older packs keep their original behavior. If a pack stays put, free up inventory space and try again." 126 68 7.6),
+            (New-Heading 'st_2' '· Discard Empty Packs (On)' 198 9.0 15),
+            (New-Body 'st_2b' "Automatically clears empty workshop packs after the last item is taken or used.`nTurn off to keep empty packs for reuse." 214 36 7.6),
+            (New-Heading 'st_3' '· Optimize Container Tooltip Values (Off)' 254 9.0 15),
+            (New-Body 'st_3b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 270 30 7.6),
+            (New-Heading 'st_4' '· Container Estimates on Demand (Off)' 304 9.0 15),
+            (New-Body 'st_4b' "Stronger optimization. Hold Left Alt while hovering to show estimated value; barter quotes still display normally.`nOverrides the option above when both are enabled." 320 46 7.6)
+        )
+        $s2 = @(New-HeaderElements $hdrText 'Settings · Hardcore Packaging') + @(
+            (New-Body 'hc_1' "Off by default. Main menu changes apply on load; in-game changes require restarting.`n`nStandard mode costs 150 with 18×10 grids. Hardcore mode costs 550 and starts at 6×6 on both sides.`n`n· Power: Insert a consumable battery left of Pack; each completed pack uses 2 power.`n· Upgrades: Drag any Metal Ingot onto the machine (1 per upgrade, 8 times to 18×10). Steps 4 and 8 add 2 rows; the rest add 2 columns." 70 144 7.7),
+            (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
+            (New-Body 'hc_warn' "Before Switching: Empty Input, Output, and Battery slots (and remove the guide if slotted) on every Packaging Machine, then save." 326 42 7.8 '#853737')
+        )
+        $s3 = @(New-HeaderElements $hdrText 'Settings · Other Features') + @(
+            (New-Heading 'ot_h1' 'Immediate (on Apply)' 70 9.6 16),
+            (New-Body 'ot_b1' "· Chemical Finisher Pack Recipes (On)`nPress full pill bottles and injector packs directly.`nWhile off, selected pack recipes fall back to single-item production." 88 52 7.8),
+            (New-Heading 'ot_h2' 'Before Loading Save (All Off; Restart In-Game)' 146 9.2 16),
+            (New-Body 'ot_b2' "· Absolute Pure Medicine Grade`n100% pure medicine can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting`nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers`nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion`nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 166 198 7.7)
+        )
+    }
+    $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='chapter'; elements=$s1 }
+    $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='page';    elements=$s2 }
+    $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='page';    elements=$s3 }
+
+    # ----- CHAPTER 3: CATALOG (TOC + 1. Original + 2. Vanilla + 3..10 Packing) -----
+    $tocItems = @(
+        @('sec_original',   $(if($isZh){'1. 原创物品'}else{'1. Original Items'})),
+        @('sec_vanilla',    $(if($isZh){'2. 原版物品配方'}else{'2. Vanilla Item Recipes'})),
+        @('sec_food',       $(if($isZh){'3. 食品（9）'}else{'3. Food (9)'})),
+        @('sec_drinks',     $(if($isZh){'4. 饮品（4）'}else{'4. Drinks (4)'})),
+        @('sec_produce',    $(if($isZh){'5. 农产品（5）'}else{'5. Produce (5)'})),
+        @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（10）'}else{'6. Farming & Brewing (10)'})),
+        @('sec_household',  $(if($isZh){'7. 日用品（5）'}else{'7. Household (5)'})),
+        @('sec_water',      $(if($isZh){'8. 净水用品（3）'}else{'8. Water Supplies (3)'})),
+        @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（12）'}else{'9. Medical (12)'})),
+        @('sec_industrial', $(if($isZh){'10. 工业材料（8）'}else{'10. Industrial Materials (8)'}))
+    )
+    $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'配方图鉴 · 目录'}else{'Catalog · Index'}))
+    $tocIntro = if ($isZh) {
+        "点击下方分类直达该类首页，底部箭头可连续翻阅全部图鉴。`n打包配方页均为单件代表原料（右下角标件数）→ 成品；混装以最大规格与 MAX 上限示意。"
+    } else {
+        "Select a category below to jump to its first page, or use the bottom arrows to browse.`nPacking pages show 1 sample input (count badge) → output; mixed-size packs show largest size + MAX."
+    }
+    $tocEls += (New-Body 'toc_intro' $tocIntro 70 40 $(if($isZh){8.1}else{7.6}) '#355271')
+    for ($ti = 0; $ti -lt $tocItems.Count; $ti++) {
+        $slug = $tocItems[$ti][0]; $label = $tocItems[$ti][1]
+        $col = if ($ti -lt 5) { 0 } else { 1 }
+        $row = $ti % 5
+        $bx = if ($col -eq 0) { 39.3 } else { 169.3 }
+        $by = 124 + $row * 44
+        $bw = 122; $bh = 30
+        $tocEls += [ordered]@{ type='button'; id="toc_btn_$slug"; action="section_$slug"; sprite='artisan_workshop:aw_guide_text_link'; x=$bx; y=$by; w=$bw; h=$bh }
+        $tocEls += [ordered]@{ type='text'; id="toc_lbl_$slug"; text=$label; style='section'; x=($bx + 4); y=$by; w=($bw - 8); h=$bh; color='#355271'; fontSize=$(if($isZh){9.2}else{8.0}); align='left'; valign='middle'; wrap=$true; raycast=$false }
+    }
+    $pages += [ordered]@{ template='catalog'; guideChapter='catalog'; guideRole='chapter'; elements=$tocEls }
+
+    # 1. Original Items (sec_original)
+    if ($isZh) {
+        $origEls = @(New-HeaderElements $hdrText '1. 原创物品') + @(
+            (New-Body 'orig_txt' "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。`n· 咖啡：化学压制机可选配方，允许湿料直接投料；按水 5 ∶ 咖啡因 3 比例消耗，每杯 200 mL，按纯度分级。`n· 大型滤水器：打包机 6 合 1 合成，不可拆分；耐久上限 3600（9 倍），混用旧滤芯按比例折算。`n· 炉渣回收模组 & 黄晶炉渣（需开启制药开关）：模组购自杰克逊打烊店，装熔炉炼普通矿石副产黄晶炉渣。" 70 156 8.2),
+            (New-Figure 'orig_fig' 'aw_original_items_coffee' 230 253 132)
+        )
+    } else {
+        $origEls = @(New-HeaderElements $hdrText '1. Original Items') + @(
+            (New-Body 'orig_txt' "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.`n· Coffee: Selectable in the Chemical Finisher (wet mixtures allowed); uses 5 water : 3 caffeine per 200 mL cup.`n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.`n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore." 70 158 7.5),
+            (New-Figure 'orig_fig' 'aw_original_items_coffee' 232 253 130)
+        )
+    }
+    $pages += [ordered]@{ template='sec_original'; guideChapter='catalog'; guideRole='subsection'; elements=$origEls }
+
+    # 2. Vanilla Item Recipes (sec_vanilla: text + dedicated full-page flowchart!)
+    if ($isZh) {
+        $vanTxtEls = @(New-HeaderElements $hdrText '2. 原版物品配方') + @(
+            (New-Body 'van_note' "以下流程需开启「山奈德片与避孕药制作」；开门营业后顾客柜台也会发放对应配方便签（流程图见下一页）。" 70 30 8.0 '#853737'),
+            (New-Heading 'van_h1' '山奈德片' 104 10.2 16),
+            (New-Body 'van_b1' "1. 熔炉装入炉渣回收模组，冶炼普通矿石得黄晶炉渣。`n2. 搅拌黄晶炉渣，加酸并加热至 85–95°C 得黄晶萃取液。`n3. 降温至 45–55°C 加碱（中和残酸后须仍有碱余量）转为山奈德。`n4. 韧棉织物过滤并蒸发至干，化学压制机成型（0.6 mL/片，整瓶 4.8 mL）。" 122 104 8.2),
+            (New-Heading 'van_h2' '避孕药' 232 10.2 16),
+            (New-Body 'van_b2' "1. 搅拌普通酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。`n2. 植物质与酵母成分按约 8∶1 混合，28–40°C 发酵得甾体中间体。`n3. 同容器升温至 45–55°C 转制为避孕药成分。`n4. 普通滤水器过滤并蒸发至干，化学压制机成型（0.1 mL/片，整瓶 0.8 mL）。" 250 112 8.2)
+        )
+        $vanFigEls = @(New-HeaderElements $hdrText '2. 原版物品配方 · 流程') + @(
+            (New-Figure 'van_fig' 'aw_vanilla_drug_recipes' 80 253 280)
+        )
+    } else {
+        $vanTxtEls = @(New-HeaderElements $hdrText '2. Vanilla Item Recipes') + @(
+            (New-Body 'van_note' "Requires Zyanide & Birth Control Crafting. Opening the shop also delivers formula notes on the counter (flowchart on next page)." 70 30 7.6 '#853737'),
+            (New-Heading 'van_h1' 'Zyanide Pills' 104 9.8 16),
+            (New-Body 'van_b1' "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.`n2. Blend slag, add acid, heat to 85–95°C for Yellow Crystal Extract.`n3. Cool to 45–55°C and add base (some base must remain after neutralizing acid).`n4. Filter with kotton fabric, dry in evaporator, press in Chemical Finisher (0.6 mL/pill)." 122 106 7.6),
+            (New-Heading 'van_h2' 'Birth Control Pills' 234 9.8 16),
+            (New-Body 'van_b2' "1. Blend Yeast (2 mL) or Super Yeast (4 mL); prepare plant matter liquid (e.g. meal caps).`n2. Mix plant matter and yeast component at ~8:1; ferment at 28–40°C.`n3. Heat the same container to 45–55°C to convert into contraceptive.`n4. Filter with a standard water filter, dry in evaporator, press (0.1 mL/pill)." 252 110 7.6)
+        )
+        $vanFigEls = @(New-HeaderElements $hdrText '2. Vanilla Recipes · Flow') + @(
+            (New-Figure 'van_fig' 'aw_vanilla_drug_recipes' 80 253 280)
+        )
+    }
+    $pages += [ordered]@{ template='sec_vanilla'; guideChapter='catalog'; guideRole='subsection'; elements=$vanTxtEls }
+    $pages += [ordered]@{ template='catalog';     guideChapter='catalog'; guideRole='page';       elements=$vanFigEls }
+
+    # 3..10 Packing Catalog pure-art pages
+    $catNum = 3
+    foreach ($cat in $catalogCategories) {
+        $sprites = $catalogMeta[$cat.Slug]
+        $catTitleBase = if ($isZh) { "$catNum. $($cat.Zh)" } else { "$catNum. $($cat.En)" }
+        for ($pi = 0; $pi -lt $sprites.Count; $pi++) {
+            $sp = $sprites[$pi]
+            $pageTitle = if ($sprites.Count -gt 1) { "$catTitleBase ($($pi + 1)/$($sprites.Count))" } else { $catTitleBase }
+            $figEl = New-Figure ($sp.Key + '_img') $sp.Key 76 253 284
+            # Vertically center the figure cleanly inside [76..364]
+            $figEl.y = [Math]::Round(76 + (288.0 - $figEl.h) / 2.0, 2)
+            $pgEls = @(New-HeaderElements $hdrText $pageTitle) + @($figEl)
+            $pages += [ordered]@{
+                template     = $(if ($pi -eq 0) { $cat.Slug } else { 'catalog' })
+                guideChapter = 'catalog'
+                guideRole    = $(if ($pi -eq 0) { 'subsection' } else { 'page' })
+                elements     = $pgEls
+            }
+        }
+        $catNum++
+    }
+
+    $book = [ordered]@{
+        id           = 'workshop_guide'
+        title        = $bookTitle
+        background   = 'notebook_manual'
+        designWidth  = 314
+        designHeight = 402
+        width        = 628
+        height       = 804
+        item         = [ordered]@{
+            id          = 'artisan_workshop_guide'
+            name        = $bookTitle
+            description = $itemDesc
+            sprite      = 'workshop_guide'
+            value       = 0
+            important   = $false
+        }
+        chrome    = $chrome
+        templates = $templates
+        pages     = $pages
+    }
+    return ($book | ConvertTo-Json -Depth 12)
+}
+
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+$zhJson = Build-BookJson 'zh-cn'
+$enJson = Build-BookJson 'en-us'
+[IO.File]::WriteAllText((Join-Path $booksOut 'zh-cn\workshop_guide.json'), $zhJson, $utf8NoBom)
+[IO.File]::WriteAllText((Join-Path $booksOut 'en-us\workshop_guide.json'), $enJson, $utf8NoBom)
+Write-Output ("Generated zh-cn ({0} B) & en-us ({1} B) workshop_guide.json OK!" -f $zhJson.Length, $enJson.Length)
