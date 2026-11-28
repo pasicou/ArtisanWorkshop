@@ -9,8 +9,19 @@ namespace ArtisanWorkshop
 {
     internal sealed class PackagingRecipe
     {
+        private const string NotForResale = "NOT_FOR_RESALE";
+        private static readonly HashSet<string> NonInheritedSampleTypes = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "CONTRABAND", "RESTRICTED_1", "RESTRICTED_2", "RESTRICTED_3",
+            "STORAGE", "SUPPLY_CRATE", "MACHINE", "MODDABLE", "MODIFIED_SEED", NotForResale
+        };
         private string[] cachedShapes;
         private GridPacking gridPacking;
+        private bool sampleMetadataLoaded;
+        private bool loadingSampleMetadata;
+        private string[] sampleItemTypes = Array.Empty<string>();
+        private string sampleManufacturer;
+        private int sampleContrabandLevel;
         internal const string CatalogFile = "packaging.tsv";
         private const string NativeSeedPacketId = "nutrifruit_seed_packet";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
@@ -181,7 +192,8 @@ namespace ArtisanWorkshop
 
         internal bool Matches(GameItem item)
         {
-            if (item == null || (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0))
+            if (item == null || item.IsTag(NotForResale) ||
+                (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0))
                 return false;
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
             if (LegacyOutputId == null) return true;
@@ -191,7 +203,8 @@ namespace ArtisanWorkshop
         }
 
         internal bool MatchesSourceContainer(GameItem item) =>
-            SourceContainerId != null && item != null && item.identifier == SourceContainerId;
+            SourceContainerId != null && item != null && item.identifier == SourceContainerId &&
+            !item.IsTag(NotForResale);
 
         internal GridPacking GetGridPacking(string[] keys, GridShape[] shapes, int[] areas)
         {
@@ -276,6 +289,60 @@ namespace ArtisanWorkshop
                 string type = itemType.Trim();
                 if (type.Length != 0) pack.SetGameItemType(type);
             }
+            ApplyInheritedMetadata(pack);
+        }
+
+        private string SampleInputId =>
+            packingMode == "food_grid" && alternateInputs.Length != 0 ? alternateInputs[0] : InputId;
+
+        private void ApplyInheritedMetadata(GameItem pack)
+        {
+            EnsureSampleMetadata();
+            foreach (string type in sampleItemTypes)
+                pack.SetGameItemType(type);
+            if (!string.IsNullOrEmpty(sampleManufacturer))
+                pack.EnableManufacturer(sampleManufacturer);
+            if (sampleContrabandLevel > 0)
+                ContrabandHelper.InitContrabandItem(pack, sampleContrabandLevel);
+        }
+
+        private void EnsureSampleMetadata()
+        {
+            if (sampleMetadataLoaded || loadingSampleMetadata) return;
+
+            loadingSampleMetadata = true;
+            GameItem sample = null;
+            try
+            {
+                // Sample the factory defaults before DirectoryMaster.Item applies active permits.
+                sample = DirectoryMaster.Create<GameItem>(SampleInputId);
+                if (sample == null) return;
+                sampleItemTypes = ReadInheritedTypes(sample);
+                if (sample.IsTag("manufacturer"))
+                    sampleManufacturer = sample.GetTagReadonly("manufacturer").GetString();
+                sampleContrabandLevel = ContrabandHelper.GetContrabandLevel(sample);
+                sampleMetadataLoaded = true;
+            }
+            finally
+            {
+                sample?.Destroy();
+                loadingSampleMetadata = false;
+            }
+        }
+
+        private static string[] ReadInheritedTypes(GameItem sample)
+        {
+            if (sample.itemTypes == null || sample.itemTypes.Count == 0) return Array.Empty<string>();
+            bool skipDynamicLuxury = sample.IsTag(PureGrade.AddedLuxury);
+            var types = new List<string>(sample.itemTypes.Count);
+            foreach (string raw in sample.itemTypes)
+            {
+                string type = raw?.Trim();
+                if (string.IsNullOrEmpty(type) || NonInheritedSampleTypes.Contains(type)) continue;
+                if (skipDynamicLuxury && type == "LUXURY_ITEM") continue;
+                if (!types.Contains(type)) types.Add(type);
+            }
+            return types.Count == 0 ? Array.Empty<string>() : types.ToArray();
         }
     }
 }

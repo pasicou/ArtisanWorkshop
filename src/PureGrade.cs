@@ -9,7 +9,7 @@ namespace ArtisanWorkshop
     {
         private const string PatchId = ModEntry.Id + ".pure_grade";
         private const string GradeId = ModEntry.Id + "_absolute_pure";
-        private const string AddedLuxury = ModEntry.Id + "_purity_luxury";
+        internal const string AddedLuxury = ModEntry.Id + "_purity_luxury";
         private const string Luxury = "LUXURY_ITEM";
         private static Harmony harmony;
         private static ItemCondition condition;
