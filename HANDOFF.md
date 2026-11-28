@@ -17,7 +17,7 @@
 
 ## 当前开发态与待实机
 
-- **混合规格打包优化候选** `a89e98f` 已独立构建，当前在游戏内按需求解并缓存。离线模板和跨配方复用还在待办，接续先读[混合规格打包设计准则](项目入口.md#混合规格打包设计准则)。按相同输入比较[优化包](dist/grid-packing-test/ArtisanWorkshop)和[计时对照包](dist/grid-packing-baseline/ArtisanWorkshop)，读档、性能和游戏权限扫描见[实机验收](当前待办.md#混装与打包计时)。
+- **离线模板测试包**已独立构建。鲜肉、鱼片共用 6×6 表，鳗鱼用 4×4 表。原版布局首次即可查表，未知轮廓走分帧求解。接续先读[混合规格打包设计准则](项目入口.md#混合规格打包设计准则)。可用同一输入比较[离线模板包](dist/grid-packing-template-test/ArtisanWorkshop)、[游戏内求解包](dist/grid-packing-test/ArtisanWorkshop)和[同步计时基线](dist/grid-packing-baseline/ArtisanWorkshop)。读档、性能和权限扫描见[实机验收](当前待办.md#混装与打包计时)。
 - **文件袋兼容候选**已独立构建。已定位与「文件袋和卡包」1.3.0 共装时的散件准入冲突，合并原过滤结果和整包例外后待实机验收。水质检测试纸卡顿待复现，源盒打包后清空销毁属于既定行为。容量草案、其他反馈和兼容公告素材见[工坊反馈](当前待办.md#2026-11-28-工坊反馈)。测试目录见[文件袋兼容测试包](dist/card-pouches-compatibility-test/ArtisanWorkshop)。
 - **整包兼容候选**已独立构建。专业储存区按原版过滤器逐件检查工坊包内物品，医疗包可按顾客接受的散件 ID 收购并保留原版拒收限制，冷冻机识别冰淇淋家庭装（外占 3×3，原版冷冻格需升一级）。新增默认开启的「化学压制机整包配方」即时开关供共装 Pen 时关闭。柜台移动消失仍待复现。见[测试包](dist/pack-compatibility-test/ArtisanWorkshop)、[兼容实现](src/PackCompatibility.cs)和[实机待办](当前待办.md#打包整包出售与冰镇)。
 - **化学成型机就绪状态缺译文**已修正。整包与咖啡用原版成型机相同的「就绪」翻译键。见[测试包](dist/chem-finisher-translation-test/ArtisanWorkshop)和[实机待办](当前待办.md#化学压制机整包配方)。
