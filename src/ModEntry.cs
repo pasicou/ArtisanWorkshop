@@ -8,6 +8,7 @@ namespace ArtisanWorkshop
     {
         internal const string Id = "artisan_workshop";
         internal static bool Enabled { get; private set; }
+        internal static int PackingGeneration { get; private set; }
 
         public void Init(ModManifest manifest) { }
 
@@ -26,6 +27,7 @@ namespace ArtisanWorkshop
         public void OnDisable()
         {
             Enabled = false;
+            PackingGeneration++;
             Options.Unregister();
             ModHook.OnModAssetsLoaded -= LoadCatalog;
             ModHook.OnGameLoadedInit -= PrepareGame;
@@ -52,7 +54,10 @@ namespace ArtisanWorkshop
             Unregister(SlagRecipe.ChipId, SlagRecipe.CreateChip);
             Unregister(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
+            {
                 if (!recipe.UsesNativeOutput) Unregister(recipe.OutputId, recipe.CreatePack);
+                if (recipe.UsesGridPacking) Unregister(recipe.LegacyOutputId, recipe.CreateLegacyPack);
+            }
             PackagingRecipe.Reset();
         }
 
@@ -101,7 +106,10 @@ namespace ArtisanWorkshop
                 Register(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
             }
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
+            {
                 if (!recipe.UsesNativeOutput) Register(recipe.OutputId, recipe.CreatePack);
+                if (recipe.UsesGridPacking) Register(recipe.LegacyOutputId, recipe.CreateLegacyPack);
+            }
         }
 
         private static void Register(string id, Func<GameItem> create)

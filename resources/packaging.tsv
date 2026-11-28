@@ -1,14 +1,14 @@
-# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	target_kcal
+# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	legacy_grid
 食品	galaxy_blend	繁星果糊	Galaxy Blend	active	5	6	4	galaxy_blend_pack		PROCESSED_FOOD,FOOD	罐装繁星果糊
 食品	processed_cheese	合成奶酪	Processed Cheese	active	6	6	4	processed_cheese_pack		FOOD,PROCESSED_FOOD	奶酪轮
 食品	processed_meat	“泥炭”合成肉	Processed Meat	active	5	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装“泥炭”合成肉
 食品	cat_bar	猫咪巧克力棒	Cat Bars	active	6	6	4	cat_bar_pack		TREAT,FOOD	盒装猫咪巧克力棒
 食品	li_eat_snackbar	轻食能量棒	Li-Eat Snackbars	active	6	6	3	li_eat_snackbar_pack		TREAT,FOOD	盒装轻食能量棒
 食品	beis_icecream	贝氏优质香草冰淇淋	Bei's Premium Vanilla Icecream	active	4	6	4	beis_icecream_pack		FOOD,TREAT	贝氏优质香草冰激凌家庭装
-食品	raw_meat	生肉（标准）	Raw Meat	active	6	10	8	raw_meat_pack		FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat	7200
+食品	raw_meat	生肉（标准）	Raw Meat	active	6	6	6	raw_meat_pack	artisan_workshop_raw_meat_grid_pack	FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat	10x8
 食品	small_raw_meat	生肉（小）	Small Raw Meat	deferred						FOOD
-食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	12	8	fish_fillet_pack		FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	5400
-食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	8	4	eel_fillet_pack		FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	4000
+食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	6	6	fish_fillet_pack	artisan_workshop_large_fish_fillet_grid_pack	FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	12x8
+食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	4	4	eel_fillet_pack	artisan_workshop_eel_fillet_grid_pack	FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	8x4
 饮品	processed_milk	碳酸代乳	Processed Milk	active	8	8	6	processed_milk_pack	artisan_workshop_processed_milk_pack	PROCESSED_FOOD,BREVAGE,FOOD	箱装碳酸代乳
 饮品	processed_juice	代糖果汁	Processed Juice	active	8	8	6	processed_juice_pack		PROCESSED_FOOD,BREVAGE,FOOD	箱装代糖果汁
 饮品	soda_red	汽水	Soda	active	9	3	6	soda_red_pack		TREAT,BREVAGE,FOOD	箱装汽水
