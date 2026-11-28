@@ -3,7 +3,7 @@
   <ID>artisan_workshop</ID>
   <Name>匠作工坊</Name>
   <Author>Pasicou</Author>
-  <ModVersion>0.1.17</ModVersion>
+  <ModVersion>0.1.18</ModVersion>
   <Description>用打包机整理散货，扩充化学压制、咖啡和药品制作。打包机和炉渣回收芯片可从杰克逊博士处购得。</Description>
   <GameVersions />
   <Prerequisites />

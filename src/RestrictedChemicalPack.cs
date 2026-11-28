@@ -29,16 +29,16 @@ namespace ArtisanWorkshop
         }
 
         internal static GameItem CreatePrecursorBottle() => CreateBottle(
-            "med_bottle_violet", 2000, 3, 24,
+            PrecursorId, "med_bottle_violet", 2000, 3, 24,
             ModEntry.Text("大号前体瓶", "Large Precursor Bottle"));
 
         internal static GameItem CreateReducingAgentBottle() => CreateBottle(
-            "med_bottle_orange", 1000, 2, 12,
+            ReducingAgentId, "med_bottle_orange", 1000, 2, 12,
             ModEntry.Text("大号还原剂瓶", "Large Reducing Agent Bottle"));
 
-        private static GameItem CreateBottle(string sprite, int capacityMl, int height, int value, string name)
+        private static GameItem CreateBottle(string id, string sprite, int capacityMl, int height, int value, string name)
         {
-            GameItem bottle = ItemDirectory.CreateEmptyItem()
+            GameItem bottle = ItemDirectory.CreateEmptyItem(id)
                 .SetSpriteAndShape("Items/items_medical", sprite)
                 .SetShape(new GridShapeBuilder().SetDataFill(2, height));
             bottle.name = name;
