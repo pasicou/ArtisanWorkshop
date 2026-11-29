@@ -23,7 +23,7 @@ namespace ArtisanWorkshop
         private string sampleManufacturer;
         private int sampleContrabandLevel;
         internal const string CatalogFile = "packaging.tsv";
-        private const string NativeSeedPacketId = "nutrifruit_seed_packet";
+        internal const string NativeSeedPacketId = "nutrifruit_seed_packet";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
         private static bool loadAttempted;
 

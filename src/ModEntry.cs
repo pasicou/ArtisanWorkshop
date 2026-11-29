@@ -24,6 +24,8 @@ namespace ArtisanWorkshop
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemLate += JacksonSale.AddAfterhoursStock;
+            ModHook.OnCreateTooltipLate += PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate += PackVending.AddTooltip;
         }
 
         public void OnDisable()
@@ -39,10 +41,13 @@ namespace ArtisanWorkshop
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
+            ModHook.OnCreateTooltipLate -= PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
             JacksonSale.RemoveQueuedVisit();
             ThiefPackOffers.DetachAll();
             DoubleClickUnpack.Uninstall();
             PackCompatibility.Uninstall();
+            PackVending.Uninstall();
             PackItemUse.Uninstall();
             SlagRecipe.Uninstall();
             ContraceptiveRecipe.Uninstall();
@@ -75,6 +80,7 @@ namespace ArtisanWorkshop
 
         private static void OnGameLoadedLate()
         {
+            PackVending.AttachToStore();
             WorkshopGuide.RefreshOwnedAfterLoad();
             WorkshopGuide.GrantLegacyGuideOnce();
         }
@@ -82,6 +88,7 @@ namespace ArtisanWorkshop
         private static void PrepareNewGame(string _)
         {
             PrepareGame();
+            PackVending.AttachToStore();
             WorkshopGuide.MarkLegacyGuideGranted();
             if (Options.FilterContainersActive) FilterContainers.AttachToStoreItems();
             if (Options.DrugRecipesActive) ContraceptiveRecipe.AttachToStoreScanners();
@@ -97,6 +104,7 @@ namespace ArtisanWorkshop
             DoubleClickUnpack.Install();
             PackItemUse.Install();
             PackCompatibility.Install();
+            PackVending.Install();
             PackedChemFinisher.Install();
             if (Options.FilterContainersActive) FilterContainers.Install();
             if (Options.RasTankUpgradeActive) FilterContainers.InstallRasUpgrade();

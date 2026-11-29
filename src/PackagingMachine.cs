@@ -481,13 +481,8 @@ namespace ArtisanWorkshop
                     return true;
                 }
 
-                if (recipe.ConsumesInputs)
-                {
-                    var items = ExtractItems(batch);
-                    CopyHighestHeat(items, pack);
-                    if (recipe.OutputId == LargeWaterFilter.Id)
-                        LargeWaterFilter.ApplyCombinedDurability(pack, items);
-                }
+                if (recipe.OutputId == LargeWaterFilter.Id)
+                    LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch));
                 if (!Publish(pack, ref timing)) return false;
 
                 if (recipe.ConsumesInputs)
@@ -510,6 +505,7 @@ namespace ArtisanWorkshop
                     if (!moved) return false;
                 }
                 if (!PayForPack()) return false;
+                if (recipe.UsesNativeOutput) PackHeat.MarkNativePack(pack);
                 DoubleClickUnpack.MarkIfEnabled(pack);
                 DestroyEmptiedContainers(batch);
                 finished = true;
@@ -562,16 +558,6 @@ namespace ArtisanWorkshop
                     container.Destroy();
                 }
             }
-        }
-
-        private static void CopyHighestHeat(List<GameItem> batch, GameItem pack)
-        {
-            int heat = -1;
-            foreach (GameItem item in batch)
-            {
-                if (StolenHelper.IsStolenItem(item)) heat = Math.Max(heat, StolenHelper.GetFoundChance(item));
-            }
-            if (heat >= 0) StolenHelper.SetHeat(pack, heat);
         }
 
         internal static bool TryMoveWholeItem(GraphNodeStorage destination, GameItem item) =>
