@@ -7,7 +7,9 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [*]Standard water filters can be packed into a non-splittable Large Water Filter with higher max durability that fits directly into water filter slots.
 [*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, and Meal Caps. Hydroreed Filters can also be bundled.
 [*]The Chemical Finisher can press full pill bottles and Nomore injector packs directly.
-[*]Open packs to take out the individual items, or sell each pack as a single product.
+[*]Open packs to take out individual items or sell each pack as a single product.
+[*]Eligible Workshop packs can go into the Vending Machine. Hover over a paused pack to see why.
+[*]Hover over a Workshop pack to see the current highest heat among the stolen goods inside.
 [*]Drag a pack of materials onto a compatible item to use the contents one at a time.
 [*]Food thieves and pickpockets drawn by the Black Lamp sometimes bring prepacked goods.
 [/list]

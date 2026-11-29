@@ -1,13 +1,15 @@
-[h2]0.1.19[/h2]
+[h2]0.1.20[/h2]
 [list]
-[*]新打包的商品继承原料的商品类型、厂商与违禁等级，并按原版规则应用玩家的许可证。标记为禁止转售的原料无法打包。已保存的旧包装保留原有标签。
-[*]启用「新包装双击拆包」后制作的包装可双击或右键激活。开启原版「单击激活」时，也可单击拆包。
-[*]拆包时如果空间不足或库存拒收，已搬动的物品会回到包内原格位，整包保留，全程无弹窗。
+[*]符合售货条件的工坊包装可以整箱放入自动售货机。内货逐件按原版规则检查，整箱按原版方式成交并收款。
+[*]入柜后失去销售资格的包装会留在原位。悬停可查看「暂停销售」的原因，恢复资格后可继续参与夜间销售。
+[*]悬停工坊包装可查看当前内货的最高赃物热度，仅作提示。
+[*]新暗灯整包的外箱和新制大型滤水器从各自的默认热度开始。箱内赃物与旧档外箱已有的热度按原版规则处理。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]New packs inherit the source item's product types, manufacturer, and contraband level. Vanilla permit rules apply, and items marked not for resale cannot be packed. Existing packs retain their saved tags.
-[*]Packs made with Double-Click to Unpack New Packs enabled can be unpacked by double-clicking or using Activate in the right-click menu. They also follow the game's single-click activation setting.
-[*]If there is too little space or a transfer is rejected, moved items return to their original slots, leaving the pack intact without a popup.
+[*]Eligible Artisan Workshop packs can go into the Vending Machine. Each item inside is checked against the vanilla rules, and the pack sells as a single product through the usual checkout and cash collection.
+[*]A stocked pack that becomes ineligible stays in place. Hover over it to see why the sale is paused. It can sell overnight once it qualifies again.
+[*]Hover over a Workshop pack to see the current highest heat among the stolen goods inside. This is informational only.
+[*]The outer packaging of new Black Lamp packs and newly crafted Large Water Filters start with their own default heat. Stolen goods inside and heat saved on older packs follow the vanilla rules.
 [/list]
