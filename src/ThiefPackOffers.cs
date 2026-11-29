@@ -149,7 +149,6 @@ namespace ArtisanWorkshop
             bool placed = false;
             try
             {
-                int heat = 0;
                 for (int i = 0; i < recipe.Count; i++)
                 {
                     GameItem item = DirectoryMaster.Item(recipe.InputId);
@@ -159,12 +158,11 @@ namespace ArtisanWorkshop
                     if (!store.isStolenItemIntroduced) continue;
 
                     StolenHelper.InitStolenItem(item, foodThief ? FoodThiefHeat : 0);
-                    if (item.IsTag("STOLEN_TAG"))
-                        heat = Math.Max(heat, item.GetTagReadonly("STOLEN_VALUE_INT").GetInt());
                 }
-                placed = store.TryAddDirectSellingItemToTable(pack, isStolen: heat > 0, forcedHeat: heat);
+                placed = store.TryAddDirectSellingItemToTable(pack);
                 if (placed)
                 {
+                    if (recipe.UsesNativeOutput) PackHeat.MarkNativePack(pack);
                     DoubleClickUnpack.MarkIfEnabled(pack);
                     // The game's dismissal routine destroys the unbought root after this callback.
                     client.OnDismiss += () =>

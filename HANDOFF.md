@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **包装热度与自动售货机测试候选**（2026-11-29）。[独立构建](dist/pack-heat-vending-test/ArtisanWorkshop)沿用 0.1.19 清单版本。外箱悬停显示当前内货最高热度，新增暗灯外箱和消耗式成品取消热度复制。非空工坊包可按原版商品过滤规则入柜，夜间复查失格箱并在悬停时提示原因。已发布的 0.1.19 咖啡配方单独核对，候选未改咖啡。见[测试清单](当前待办.md#包装热度与自动售货机)及[咖啡制作](当前待办.md#咖啡制作)。
+
 - **0.1.19 工坊更新已准备**（2026-11-29，条目 `3844812991`）。新外箱继承原料的商品类型、厂商和违禁等级，沿用原版许可证判定。标记包采用原版化学用品激活，转移中途拒收时也会把正在搬的物品纳入原位回退。ZIP 与上传目录的 93 个运行文件逐一一致，和[测试包](dist/metadata-unpack-fix-test/ArtisanWorkshop)只差清单版本。权限清单为空，游戏内权限扫描及玩法回归[待验](当前待办.md#匠作工坊指南与新包装双击拆包)。见[独立安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.19/ArtisanWorkshop-v0.1.19.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.19/upload-update.vdf)和[更新日志](更新日志.txt)。
 - **0.1.18 已在本机 Steam 订阅目录核对**（2026-11-29，条目 `3844812991`），93 个运行文件与该版发布目录逐一一致。在 0.1.17 基础上汇总包含：
   1. 原生 Paper Books 双语指南《匠作工坊指南 / Artisan Workshop Guide》（物品 ID `artisan_workshop_guide`，书 ID `workshop_guide`，右侧三页签「快速上手 / 设置 / 配方图鉴」，配方图鉴含原创物品、原版物品配方与 8 类共 56 条按每页 5 条自动排版的纯图标+角标打包配方页，共 22 页，见 [WorkshopGuide.cs](src/WorkshopGuide.cs)、[指南原稿](指南/匠作工坊指南.md) 与 [生成脚本](tools/build_workshop_guide.ps1)）；
