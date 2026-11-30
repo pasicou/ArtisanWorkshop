@@ -1671,7 +1671,7 @@
                                        {
                                            "type":  "text",
                                            "id":  "ot_b1",
-                                           "text":  "· Chemical Finisher Pack Recipes (On)\nPress full pill bottles and injector packs directly.\nWhile off, selected pack recipes fall back to single-item production.",
+                                           "text":  "· Chemical Finisher Pack Recipes (On)\nUse Workshop Craft for pill bottles and injector packs.\nTurning this off pauses packs and keeps your selection.",
                                            "style":  "body",
                                            "x":  39.3,
                                            "y":  88,
@@ -2065,7 +2065,7 @@
                                        {
                                            "type":  "text",
                                            "id":  "orig_txt",
-                                           "text":  "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: Selectable in the Chemical Finisher (wet mixtures allowed); uses 5 water : 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip \u0026 Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson\u0027s shop and fit it in a furnace to recover slag from common ore.",
+                                           "text":  "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: Select it in the Chemical Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip \u0026 Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson\u0027s shop and fit it in a furnace to recover slag from common ore.",
                                            "style":  "body",
                                            "x":  39.3,
                                            "y":  70,

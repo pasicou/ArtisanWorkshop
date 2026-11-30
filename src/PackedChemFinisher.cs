@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
+using TMPro;
 using UnityEngine;
 
 namespace ArtisanWorkshop
@@ -10,14 +12,18 @@ namespace ArtisanWorkshop
     internal static class PackedChemFinisher
     {
         private const string PatchId = ModEntry.Id + ".packed_chem_finisher";
-        private const string PackMode = ModEntry.Id + "_chem_finisher_pack";
-        private const string PackOption = ModEntry.Id + ":pack:";
-        private const string CoffeeMode = ModEntry.Id + "_chem_finisher_coffee";
+        private const string WorkshopSelection = ModEntry.Id + "_chem_finisher_recipe";
+        private const string RecipePrefix = ModEntry.Id + ":";
+        private const string PackOption = RecipePrefix + "pack:";
+        private const string CoffeeOption = RecipePrefix + "coffee";
+        private const string LegacyPackMode = ModEntry.Id + "_chem_finisher_pack";
+        private const string LegacyCoffeeMode = ModEntry.Id + "_chem_finisher_coffee";
         private const string ReadyStatusKey = "mech_turbo_booster_status_ready";
+        private const string InsufficientStatusKey = "mech_chem_finisher_status_not_enough_reagent";
+        private const string NoTargetStatusKey = "mech_chem_finisher_status_no_target";
         private static readonly ConditionalWeakTable<PixelWindow, Controls> Windows =
             new ConditionalWeakTable<PixelWindow, Controls>();
-        private static readonly ConditionalWeakTable<MachineryButton, Controls> PendingButtons =
-            new ConditionalWeakTable<MachineryButton, Controls>();
+        private static readonly List<WeakReference<Controls>> Machines = new List<WeakReference<Controls>>();
         private static HashSet<string> nativeRecipes;
         private static Harmony harmony;
 
@@ -30,16 +36,13 @@ namespace ArtisanWorkshop
                 nativeRecipes = new HashSet<string>(
                     ChemFinisherRecipe.InitRecipes().Select(recipe => recipe.identifier),
                     StringComparer.Ordinal);
-                patches.Patch(AccessTools.Method(typeof(MachineChemFinisher), nameof(MachineChemFinisher.CreateMachineInventoryWindow)),
-                    postfix: Hook(nameof(RememberControls)));
-                patches.Patch(AccessTools.Method(typeof(MachineryButton), nameof(MachineryButton.SetCallback)),
-                    postfix: Hook(nameof(RememberProduceCallback)));
                 patches.Patch(AccessTools.Method(typeof(MachineChemFinisher), nameof(MachineChemFinisher.ChemFinisher)),
                     postfix: Hook(nameof(BindControls)));
                 patches.Patch(AccessTools.Method(typeof(ChemFinisherUIManager), nameof(ChemFinisherUIManager.OpenUI)),
-                    postfix: Hook(nameof(AddPackOptions)));
+                    postfix: Hook(nameof(AddWorkshopOptions)));
                 patches.Patch(AccessTools.Method(typeof(ChemFinisherUIManager), nameof(ChemFinisherUIManager.OnChemRecipeSelected)),
-                    prefix: Hook(nameof(ResolveSelection)), postfix: Hook(nameof(StoreSelection)));
+                    prefix: Hook(nameof(SelectWorkshopRecipe)));
+                ModHook.OnGameLoadedLate += MigrateLoadedSelections;
                 harmony = patches;
             }
             catch
@@ -57,65 +60,39 @@ namespace ArtisanWorkshop
             if (harmony == null) return;
             var ui = ChemFinisherUIManager.Instance;
             if (ui != null && ui.LayoutGroup != null)
-                RemoveOptions(ui, includeCoffee: true);
+                RemoveWorkshopOptions(ui);
             harmony.UnpatchAll(PatchId);
+            ModHook.OnGameLoadedLate -= MigrateLoadedSelections;
+            foreach (var reference in Machines)
+                if (reference.TryGetTarget(out var controls)) controls.Detach();
+            Machines.Clear();
             harmony = null;
             nativeRecipes = null;
         }
 
-        private static void RememberControls(
-            (PixelWindow window, GameGridInventory modules, GameSlotInventory input, GameGridInventory output,
-                MachineryButton configure, MachineryButton produce, MachineryText target,
-                MachineryText status, MachineryStack panel) __result)
-        {
-            var controls = new Controls(__result.input, __result.output, __result.produce,
-                __result.target, __result.status, __result.panel);
-            Windows.Add(__result.window, controls);
-            PendingButtons.Add(__result.produce, controls);
-        }
-
-        private static void RememberProduceCallback(MachineryButton __instance, Action __0)
-        {
-            if (PendingButtons.TryGetValue(__instance, out var controls))
-                controls.OriginalProduce = __0;
-        }
-
         private static void BindControls(GameItem __result)
         {
-            if (!Windows.TryGetValue(__result.contentWindow, out var controls)) return;
-            PendingButtons.Remove(controls.Produce);
-            Action originalProduce = controls.OriginalProduce;
-            controls.OriginalProduce = null;
-            if (originalProduce == null)
+            if (__result?.contentWindow?.childElement is not MachineryPanelRow row ||
+                (row.GetPanel("container")?.content as MachineryIntake)?.content is not GameSlotInventory input ||
+                (row.GetPanel("output")?.content as MachineryIntake)?.content is not GameGridInventory output)
             {
-                Windows.Remove(__result.contentWindow);
-                Debug.LogWarning("[ArtisanWorkshop] Chemical finisher production callback unavailable.");
+                Debug.LogWarning("[ArtisanWorkshop] Chemical finisher inventories unavailable.");
                 return;
             }
-            controls.AllowPackOutput(__result);
-            var originalTick = __result.onOneSecondItemFunc;
-            controls.Produce.SetCallback(() =>
-            {
-                if (IsCoffeeSelected(__result))
-                    controls.ProduceCoffee(__result);
-                else if (TryGetSelection(__result, out var recipe, out var packaging))
-                    controls.ProducePack(__result, recipe, packaging);
-                else
-                    originalProduce?.Invoke();
-            });
-            __result.onOneSecondItemFunc = (item, inventory, slot) =>
-            {
-                if (IsCoffeeSelected(item))
-                    controls.RefreshCoffee();
-                else if (TryGetSelection(item, out var recipe, out var packaging))
-                    controls.Refresh(recipe, packaging);
-                else
-                    originalTick?.Invoke(item, inventory, slot);
-            };
+            var controls = new Controls(__result, row, input, output);
+            Windows.Add(__result.contentWindow, controls);
+            Machines.RemoveAll(reference => !reference.TryGetTarget(out _));
+            Machines.Add(new WeakReference<Controls>(controls));
         }
 
-        private static bool IsCoffeeSelected(GameItem machine) =>
-            ModEntry.Enabled && machine.IsTag(CoffeeMode) && DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id);
+        private static void MigrateLoadedSelections()
+        {
+            foreach (var reference in Machines)
+                if (reference.TryGetTarget(out var controls)) controls.MigrateSelection();
+        }
+
+        private static bool IsWorkshopOption(string id) =>
+            id?.StartsWith(RecipePrefix, StringComparison.Ordinal) == true;
 
         private static PackagingRecipe FindPackaging(string inputId) =>
             nativeRecipes != null && nativeRecipes.Contains(inputId)
@@ -123,17 +100,30 @@ namespace ArtisanWorkshop
                     DirectoryMaster.Has<GameItem>(row.OutputId))
                 : null;
 
-        private static bool TryGetSelection(GameItem machine, out ChemFinisherRecipe recipe, out PackagingRecipe packaging)
+        // Register recipes here so the menu, saved selection, status and output share the same route.
+        private static IEnumerable<WorkshopRecipe> WorkshopRecipes(string selectedId = null)
         {
-            recipe = null;
-            packaging = null;
-            if (!ModEntry.Enabled || !Options.PackedChemRecipes || !machine.IsTag(PackMode)) return false;
-            string inputId = machine.GetTagReadonly(MachineChemFinisher.SELECTED_CHEM_ID_TAG).GetString();
-            if (machine.GetTagReadonly(PackMode).GetString() != inputId) return false;
-            recipe = ChemFinisherRecipe.GetRecipeById(inputId);
-            if (recipe == null) return false;
-            packaging = FindPackaging(inputId);
-            return packaging != null;
+            if (!ModEntry.Enabled) yield break;
+            if ((selectedId == null || selectedId == CoffeeOption) && DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id))
+                yield return new WorkshopRecipe(CoffeeOption, CoffeeRecipe.Name, CoffeeRecipe.Volume, false,
+                    source => source != null && CoffeeRecipe.TryPlan(WaterHelper.GetLiquidParts(source), out _)
+                        ? ReadyStatusKey : InsufficientStatusKey,
+                    controls => controls.ProduceCoffee());
+
+            if (!Options.PackedChemRecipes || (selectedId != null &&
+                !selectedId.StartsWith(PackOption, StringComparison.Ordinal))) yield break;
+
+            foreach (var recipe in ChemFinisherRecipe.chemFinisherRecipes)
+            {
+                string id = PackOption + recipe.identifier;
+                if (selectedId != null && selectedId != id) continue;
+                var packaging = FindPackaging(recipe.identifier);
+                if (packaging == null) continue;
+                long volume = Required(recipe, packaging);
+                yield return new WorkshopRecipe(id, PackName(recipe, packaging), volume, recipe.isRequireDry,
+                    source => PackStatus(source, recipe.isRequireDry, volume),
+                    controls => controls.ProducePack(recipe, packaging));
+            }
         }
 
         private static long Required(ChemFinisherRecipe recipe, PackagingRecipe packaging) =>
@@ -143,151 +133,227 @@ namespace ArtisanWorkshop
             ModEntry.Text($"{recipe.displayName}（整包 ×{packaging.Count}）",
                 $"{recipe.displayName} (Pack of {packaging.Count})");
 
-        private static void AddPackOptions(ChemFinisherUIManager __instance, GameItem chemFinisherMachine)
+        private static string PackStatus(GameItem source, bool requiresDry, long volume)
         {
-            if (!ModEntry.Enabled || !Windows.TryGetValue(chemFinisherMachine.contentWindow, out _)) return;
-            if (DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id))
-                AddOption(__instance, CoffeeRecipe.Id, CoffeeRecipe.Name, CoffeeRecipe.Volume, false);
-            if (Options.PackedChemRecipes) AddPackRows(__instance);
+            if (source == null) return InsufficientStatusKey;
+            if (requiresDry && WaterHelper.IsWet(source)) return "mech_chem_finisher_status_wet_ingredient";
+            return WaterHelper.GetTotalVolume(source) >= volume ? ReadyStatusKey : InsufficientStatusKey;
         }
 
-        internal static void UpdatePackOptions(bool enabled)
+        private static void AddWorkshopOptions(ChemFinisherUIManager __instance, GameItem chemFinisherMachine)
+        {
+            if (chemFinisherMachine.contentWindow == null ||
+                !Windows.TryGetValue(chemFinisherMachine.contentWindow, out _)) return;
+            foreach (var recipe in WorkshopRecipes()) AddOption(__instance, recipe);
+        }
+
+        internal static void UpdatePackOptions(bool _)
         {
             var ui = ChemFinisherUIManager.Instance;
-            if (harmony == null || ui == null || ui.LayoutGroup == null || ui.currentItem?.contentWindow == null ||
-                !Windows.TryGetValue(ui.currentItem.contentWindow, out _)) return;
-
-            RemoveOptions(ui, includeCoffee: false);
-            if (enabled && ui.UIPanel.activeSelf) AddPackRows(ui);
+            if (harmony == null) return;
+            foreach (var reference in Machines)
+                if (reference.TryGetTarget(out var controls)) controls.RefreshIfOpen();
+            if (ui != null && ui.LayoutGroup != null && ui.UIPanel.activeSelf && ui.currentItem != null)
+            {
+                RemoveWorkshopOptions(ui);
+                AddWorkshopOptions(ui, ui.currentItem);
+            }
         }
 
-        private static void RemoveOptions(ChemFinisherUIManager ui, bool includeCoffee)
+        private static void RemoveWorkshopOptions(ChemFinisherUIManager ui)
         {
             foreach (var row in ui.LayoutGroup.GetComponentsInChildren<ChemFinishElement>(true))
             {
-                bool packRow = row.identifier?.StartsWith(PackOption, StringComparison.Ordinal) == true;
-                if (!packRow && (!includeCoffee || row.identifier != CoffeeRecipe.Id)) continue;
+                if (!IsWorkshopOption(row.identifier)) continue;
                 row.gameObject.SetActive(false);
                 UnityEngine.Object.Destroy(row.gameObject);
             }
         }
 
-        private static void AddPackRows(ChemFinisherUIManager ui)
-        {
-            foreach (var recipe in ChemFinisherRecipe.chemFinisherRecipes)
-            {
-                var packaging = FindPackaging(recipe.identifier);
-                if (packaging == null) continue;
-                AddOption(ui, PackOption + recipe.identifier, PackName(recipe, packaging),
-                    Required(recipe, packaging), recipe.isRequireDry);
-            }
-        }
-
-        private static void AddOption(ChemFinisherUIManager ui, string id, string name, long volume, bool requiresDry)
+        private static void AddOption(ChemFinisherUIManager ui, WorkshopRecipe recipe)
         {
             var row = UnityEngine.Object.Instantiate(ui.ChemFinishElementPrefab, ui.LayoutGroup.transform)
                 .GetComponent<ChemFinishElement>();
-            row.identifier = id;
-            row.displayTMP.text = name;
-            row.volumeTMP.text = LocHelper.GetLocalizedMechanic("mech_chem_required_volume", (volume / 1000d).ToString("F2"));
-            row.dryTMP.text = requiresDry ? LocHelper.GetLocalizedMechanic("mech_chem_no_wet") : "";
+            row.identifier = recipe.Id;
+            row.displayTMP.text = recipe.Name;
+            row.volumeTMP.text = LocHelper.GetLocalizedMechanic("mech_chem_required_volume", (recipe.Volume / 1000d).ToString("F2"));
+            row.dryTMP.text = recipe.RequiresDry ? LocHelper.GetLocalizedMechanic("mech_chem_no_wet") : "";
         }
 
-        private static bool ResolveSelection(ChemFinisherUIManager __instance, ref string identifier, out bool __state)
+        private static bool SelectWorkshopRecipe(ChemFinisherUIManager __instance, string identifier)
         {
-            __state = false;
-            if (identifier == CoffeeRecipe.Id)
+            if (!IsWorkshopOption(identifier)) return true;
+            var machine = __instance.currentItem;
+            if (machine?.contentWindow != null && Windows.TryGetValue(machine.contentWindow, out var controls) &&
+                WorkshopRecipes(identifier).FirstOrDefault() is WorkshopRecipe recipe)
             {
-                var machine = __instance.currentItem;
-                if (ModEntry.Enabled && machine != null && DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id))
-                {
-                    machine.DisableTag(MachineChemFinisher.SELECTED_CHEM_ID_TAG);
-                    machine.DisableTag(PackMode);
-                    machine.EnableTag(CoffeeMode);
-                }
-                return false;
+                machine.ModifyTag(WorkshopSelection, tag => tag.Enable().SetString(recipe.Id));
+                controls.LoadSelection();
             }
-            if (!identifier.StartsWith(PackOption, StringComparison.Ordinal)) return true;
-            string inputId = identifier.Substring(PackOption.Length);
-            if (!ModEntry.Enabled || !Options.PackedChemRecipes || FindPackaging(inputId) == null ||
-                ChemFinisherRecipe.GetRecipeById(inputId) == null || __instance.currentItem == null)
-                return false;
-
-            identifier = inputId;
-            __state = true;
-            return true;
+            return false;
         }
 
-        private static void StoreSelection(ChemFinisherUIManager __instance, string identifier, bool __state, bool __runOriginal)
+        private sealed class WorkshopRecipe
         {
-            if (!__runOriginal || __instance.currentItem == null) return;
-            __instance.currentItem.DisableTag(CoffeeMode);
-            if (__state) __instance.currentItem.ModifyTag(PackMode, tag => tag.Enable().SetString(identifier));
-            else __instance.currentItem.DisableTag(PackMode);
+            internal readonly string Id;
+            internal readonly string Name;
+            internal readonly long Volume;
+            internal readonly bool RequiresDry;
+            internal readonly Func<GameItem, string> Status;
+            internal readonly Action<Controls> Produce;
+
+            internal WorkshopRecipe(string id, string name, long volume, bool requiresDry,
+                Func<GameItem, string> status, Action<Controls> produce)
+            {
+                Id = id;
+                Name = name;
+                Volume = volume;
+                RequiresDry = requiresDry;
+                Status = status;
+                Produce = produce;
+            }
         }
 
         private sealed class Controls
         {
+            private readonly GameItem machine;
+            private readonly PixelWindow window;
+            private readonly MachineryPanelRow row;
             private readonly GameSlotInventory input;
             private readonly GameGridInventory output;
-            internal readonly MachineryButton Produce;
-            internal Action OriginalProduce;
+            private readonly MachineryButton button;
             private readonly MachineryText target;
             private readonly MachineryText status;
-            private readonly MachineryStack panel;
+            private readonly MachineryPanel panel;
+            private readonly Func<GameItem, GameInventory, bool> originalFilter;
+            private readonly Func<GameItem, GameInventory, bool> workshopFilter;
+            private WorkshopRecipe selectedRecipe;
+            private Coroutine refreshRoutine;
             private bool producing;
             private GameItem pendingOutput;
 
-            internal Controls(GameSlotInventory input, GameGridInventory output, MachineryButton produce,
-                MachineryText target, MachineryText status, MachineryStack panel)
+            internal Controls(GameItem machine, MachineryPanelRow row, GameSlotInventory input, GameGridInventory output)
             {
+                this.machine = machine;
+                window = machine.contentWindow;
+                this.row = row;
                 this.input = input;
                 this.output = output;
-                Produce = produce;
-                this.target = target;
-                this.status = status;
-                this.panel = panel;
-            }
+                target = new MachineryText(LocHelper.GetLocalizedMechanic("mech_chem_finisher_no_target"),
+                    6, HorizontalAlignmentOptions.Center, uppercase: false);
+                status = new MachineryText(StatusText(NoTargetStatusKey),
+                    6, HorizontalAlignmentOptions.Center, uppercase: false);
+                button = new MachineryButton(ModEntry.Text("工坊制作", "Workshop Craft"));
+                button.SetCallback(Produce);
+                button.Disable();
+                panel = MachineHelper.Panel(ModEntry.Text("工坊配方", "Workshop Recipe"),
+                    MachineryStack.Vertical(target, status, button), ModEntry.Id + "_chem_finisher");
+                row.Add(panel);
+                window.openCallback += OnOpen;
 
-            internal void AllowPackOutput(GameItem machine)
-            {
-                var originalFilter = output.mayInventoryAddItemFunc;
-                output.mayInventoryAddItemFunc = (item, inventory) =>
+                originalFilter = output.mayInventoryAddItemFunc;
+                workshopFilter = (item, inventory) =>
                     (originalFilter?.Invoke(item, inventory) ?? true) ||
                     (ReferenceEquals(item, pendingOutput) && GeneralHelper.IsItemOwned(machine, item));
+                output.mayInventoryAddItemFunc = workshopFilter;
             }
 
-            internal void Refresh(ChemFinisherRecipe recipe, PackagingRecipe packaging)
+            internal void Detach()
             {
-                target.SetText(PackName(recipe, packaging));
-                var source = input.childItem;
-                string statusKey = "mech_chem_finisher_status_not_enough_reagent";
-                if (source != null)
+                Windows.Remove(window);
+                window.openCallback -= OnOpen;
+                if (output.mayInventoryAddItemFunc == workshopFilter)
+                    output.mayInventoryAddItemFunc = originalFilter;
+                if (panel.handler == null) return;
+                StopRefresh();
+                row.Detach(panel);
+                UnityEngine.Object.Destroy(panel.handler.gameObject);
+            }
+
+            internal void MigrateSelection()
+            {
+                if (window.handler == null) return;
+                bool legacyPack = machine.IsTag(LegacyPackMode);
+                bool legacyCoffee = machine.IsTag(LegacyCoffeeMode);
+                if (!legacyPack && !legacyCoffee) return;
+
+                string packedId = legacyPack ? machine.GetTagReadonly(LegacyPackMode).GetString() : null;
+                if (!machine.IsTag(WorkshopSelection))
                 {
-                    if (recipe.isRequireDry && WaterHelper.IsWet(source))
-                        statusKey = "mech_chem_finisher_status_wet_ingredient";
-                    else if (WaterHelper.GetTotalVolume(source) >= Required(recipe, packaging))
-                        statusKey = ReadyStatusKey;
+                    string id = legacyCoffee ? CoffeeOption :
+                        string.IsNullOrEmpty(packedId) ? null : PackOption + packedId;
+                    if (id != null)
+                        machine.ModifyTag(WorkshopSelection, tag => tag.Enable().SetString(id), skipValidate: true);
                 }
-                SetStatus(statusKey);
+
+                // Old pack selections used the same ID for the native single-item recipe.
+                const string vanillaSelection = MachineChemFinisher.SELECTED_CHEM_ID_TAG;
+                if (packedId != null && machine.IsTag(vanillaSelection) &&
+                    machine.GetTagReadonly(vanillaSelection).GetString() == packedId)
+                    machine.DisableTag(vanillaSelection, skipValidate: true);
+                machine.DisableTag(LegacyPackMode, skipValidate: true);
+                machine.DisableTag(LegacyCoffeeMode, skipValidate: true);
+                machine.ValidateShapeState();
             }
 
-            private void SetStatus(string statusKey)
+            private void OnOpen()
             {
-                status.SetText(LocHelper.GetLocalizedMechanic("mech_turbo_booster_status",
-                    LocHelper.GetLocalizedMechanic(statusKey)));
-                panel.Validate();
+                MigrateSelection();
+                LoadSelection();
+                window.FixBounds();
+                StopRefresh();
+                if (panel.handler.gameObject.activeInHierarchy)
+                    refreshRoutine = panel.handler.StartCoroutine(RefreshWhileOpen());
             }
 
-            internal void RefreshCoffee()
+            private void StopRefresh()
             {
-                target.SetText(CoffeeRecipe.Name);
-                var source = input.childItem;
-                bool ready = source != null && CoffeeRecipe.TryPlan(WaterHelper.GetLiquidParts(source), out _);
-                SetStatus(ready ? ReadyStatusKey : "mech_chem_finisher_status_not_enough_reagent");
+                if (refreshRoutine == null) return;
+                panel.handler.StopCoroutine(refreshRoutine);
+                refreshRoutine = null;
             }
 
-            internal void ProduceCoffee(GameItem machine)
+            private IEnumerator RefreshWhileOpen()
+            {
+                var delay = new WaitForSecondsRealtime(1f);
+                while (ModEntry.Enabled && panel.handler.gameObject.activeInHierarchy)
+                {
+                    yield return delay;
+                    Refresh();
+                }
+            }
+
+            internal void RefreshIfOpen()
+            {
+                if (panel.handler != null && panel.handler.gameObject.activeInHierarchy) LoadSelection();
+            }
+
+            internal void LoadSelection()
+            {
+                string id = machine.IsTag(WorkshopSelection) ? machine.GetTagReadonly(WorkshopSelection).GetString() : null;
+                selectedRecipe = IsWorkshopOption(id) ? WorkshopRecipes(id).FirstOrDefault() : null;
+                string name = selectedRecipe?.Name ?? LocHelper.GetLocalizedMechanic("mech_chem_finisher_no_target");
+                if (target.GetText() != name) target.SetText(name);
+                button.SetDisabled(selectedRecipe == null);
+                Refresh();
+            }
+
+            private void Refresh()
+            {
+                string currentStatus = StatusText(selectedRecipe?.Status(input.childItem) ?? NoTargetStatusKey);
+                if (status.GetText() != currentStatus) status.SetText(currentStatus);
+            }
+
+            private static string StatusText(string key) =>
+                LocHelper.GetLocalizedMechanic("mech_turbo_booster_status", LocHelper.GetLocalizedMechanic(key));
+
+            private void Produce()
+            {
+                selectedRecipe?.Produce(this);
+                Refresh();
+            }
+
+            internal void ProduceCoffee()
             {
                 var source = input.childItem;
                 if (producing || SaveManager.IsDecoding || source == null ||
@@ -327,7 +393,7 @@ namespace ArtisanWorkshop
                 }
             }
 
-            internal void ProducePack(GameItem machine, ChemFinisherRecipe recipe, PackagingRecipe packaging)
+            internal void ProducePack(ChemFinisherRecipe recipe, PackagingRecipe packaging)
             {
                 var source = input.childItem;
                 if (producing || SaveManager.IsDecoding || source == null ||
