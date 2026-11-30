@@ -36,7 +36,8 @@ namespace ArtisanWorkshop
         internal readonly int Height;
         internal bool UsesGridPacking => LegacyOutputId != null || packingMode.Length != 0;
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
-        internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id || OutputId == LargeWaterFilter.Id;
+        internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
+            OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id;
         private readonly int legacyWidth;
         private readonly int legacyHeight;
         private readonly string sprite;
@@ -131,7 +132,7 @@ namespace ArtisanWorkshop
                         throw new FormatException("Duplicate product on line " + number);
 
                     string packingMode = fields.Length == 15 ? fields[14] : "";
-                    if (packingMode != "" && packingMode != "grid" && packingMode != "food_grid")
+                    if (packingMode != "" && packingMode != "grid" && packingMode != "food_grid" && packingMode != "nonfood_grid")
                         throw new FormatException("Invalid packing mode on line " + number);
 
                     int count = 0;
@@ -172,6 +173,9 @@ namespace ArtisanWorkshop
                     if (recipe.OutputId == RestrictedChemicalPack.Id && (recipe.InputId != RestrictedChemicalPack.InputId ||
                         (status == "active" && count != RestrictedChemicalPack.InputCount)))
                         throw new FormatException("Invalid restricted chemical pack on line " + number);
+                    if (recipe.OutputId == CommonChemicalPack.Id && (recipe.InputId != CommonChemicalPack.InputId ||
+                        (status == "active" && count != CommonChemicalPack.InputCount)))
+                        throw new FormatException("Invalid common chemical pack on line " + number);
                     if (recipe.OutputId == LargeWaterFilter.Id && (recipe.InputId != LargeWaterFilter.InputId ||
                         (status == "active" && count != LargeWaterFilter.InputCount)))
                         throw new FormatException("Invalid large water filter on line " + number);
@@ -196,6 +200,7 @@ namespace ArtisanWorkshop
                 (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0))
                 return false;
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
+            if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
             if (LegacyOutputId == null) return true;
             return item.IsGameItemType("FOOD") && !GutterflowPelletHelper.IsTainted(item) &&
                 item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG) &&
@@ -225,6 +230,7 @@ namespace ArtisanWorkshop
         private GameItem CreatePack(int width, int height)
         {
             if (OutputId == RestrictedChemicalPack.Id) return RestrictedChemicalPack.Create();
+            if (OutputId == CommonChemicalPack.Id) return CommonChemicalPack.Create();
             if (OutputId == LargeWaterFilter.Id) return LargeWaterFilter.Create();
             var (window, contents) = DirectoryUtils.CreateInventoryWindow(width, height);
             GameItem pack = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
@@ -293,7 +299,7 @@ namespace ArtisanWorkshop
         }
 
         private string SampleInputId =>
-            packingMode == "food_grid" && alternateInputs.Length != 0 ? alternateInputs[0] : InputId;
+            packingMode == "food_grid" && InputId == "dream_cap" && alternateInputs.Length != 0 ? alternateInputs[0] : InputId;
 
         private void ApplyInheritedMetadata(GameItem pack)
         {

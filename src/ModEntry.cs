@@ -60,6 +60,10 @@ namespace ArtisanWorkshop
             Unregister(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
             Unregister(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
             Unregister(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
+            Unregister(CommonChemicalPack.Id, CommonChemicalPack.Create);
+            Unregister(CommonChemicalPack.AcidId, CommonChemicalPack.CreateAcidBottle);
+            Unregister(CommonChemicalPack.BaseId, CommonChemicalPack.CreateBaseBottle);
+            Unregister(CommonChemicalPack.LipobondId, CommonChemicalPack.CreateLipobondBottle);
             Unregister(LargeWaterFilter.Id, LargeWaterFilter.Create);
             Unregister(SlagRecipe.ChipId, SlagRecipe.CreateChip);
             Unregister(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
@@ -123,6 +127,10 @@ namespace ArtisanWorkshop
             Register(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
             Register(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
             Register(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
+            Register(CommonChemicalPack.Id, CommonChemicalPack.Create);
+            Register(CommonChemicalPack.AcidId, CommonChemicalPack.CreateAcidBottle);
+            Register(CommonChemicalPack.BaseId, CommonChemicalPack.CreateBaseBottle);
+            Register(CommonChemicalPack.LipobondId, CommonChemicalPack.CreateLipobondBottle);
             Register(LargeWaterFilter.Id, LargeWaterFilter.Create);
             if (Options.DrugRecipesActive)
             {

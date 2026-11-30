@@ -27,7 +27,11 @@ $zhBook = Join-Path $booksSource 'zh-cn\workshop_guide.json'
 $enBook = Join-Path $booksSource 'en-us\workshop_guide.json'
 if (!(Test-Path -LiteralPath $zhBook -PathType Leaf)) { throw "Missing zh-cn book: $zhBook" }
 if (!(Test-Path -LiteralPath $enBook -PathType Leaf)) { throw "Missing en-us book: $enBook" }
-$spriteFiles = @('packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png', 'workshop_guide.png') + @(
+$spriteFiles = @(
+    'packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png', 'workshop_guide.png',
+    'large_precursor_bottle.png', 'large_reducing_agent_bottle.png',
+    'large_acid_bottle.png', 'large_base_bottle.png', 'large_lipobond_bottle.png'
+) + @(
     foreach ($line in [IO.File]::ReadLines($table)) {
         if ([string]::IsNullOrWhiteSpace($line) -or $line.TrimStart().StartsWith('#')) { continue }
         $fields = $line.Split("`t")

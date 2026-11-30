@@ -1830,7 +1830,7 @@
                                        {
                                            "type":  "text",
                                            "id":  "toc_lbl_sec_food",
-                                           "text":  "3. Food (9)",
+                                           "text":  "3. Food (11)",
                                            "style":  "section",
                                            "x":  43.3,
                                            "y":  212,
@@ -1882,7 +1882,7 @@
                                        {
                                            "type":  "text",
                                            "id":  "toc_lbl_sec_produce",
-                                           "text":  "5. Produce (5)",
+                                           "text":  "5. Produce (7)",
                                            "style":  "section",
                                            "x":  43.3,
                                            "y":  300,
@@ -1986,7 +1986,7 @@
                                        {
                                            "type":  "text",
                                            "id":  "toc_lbl_sec_medical",
-                                           "text":  "9. Medical (12)",
+                                           "text":  "9. Medical (20)",
                                            "style":  "section",
                                            "x":  173.3,
                                            "y":  256,
@@ -2012,7 +2012,7 @@
                                        {
                                            "type":  "text",
                                            "id":  "toc_lbl_sec_industrial",
-                                           "text":  "10. Industrial Materials (8)",
+                                           "text":  "10. Industrial Materials (10)",
                                            "style":  "section",
                                            "x":  173.3,
                                            "y":  300,
@@ -2277,7 +2277,7 @@
                                            "y":  45.9,
                                            "w":  261.9,
                                            "h":  20.8,
-                                           "text":  "3. Food (1/2)",
+                                           "text":  "3. Food (1/3)",
                                            "style":  "title",
                                            "color":  "#373541",
                                            "fontSize":  11.5,
@@ -2325,7 +2325,7 @@
                                            "y":  45.9,
                                            "w":  261.9,
                                            "h":  20.8,
-                                           "text":  "3. Food (2/2)",
+                                           "text":  "3. Food (2/3)",
                                            "style":  "title",
                                            "color":  "#373541",
                                            "fontSize":  11.5,
@@ -2338,9 +2338,57 @@
                                            "id":  "aw_sec_food_p2_img",
                                            "sprite":  "artisan_workshop:aw_sec_food_p2",
                                            "x":  39.3,
-                                           "y":  105,
+                                           "y":  82,
                                            "w":  253,
-                                           "h":  230,
+                                           "h":  276,
+                                           "fit":  "fit",
+                                           "raycast":  false
+                                       }
+                                   ]
+                  },
+                  {
+                      "template":  "catalog",
+                      "guideChapter":  "catalog",
+                      "guideRole":  "page",
+                      "elements":  [
+                                       {
+                                           "type":  "text",
+                                           "id":  "header",
+                                           "x":  77,
+                                           "y":  31.1,
+                                           "w":  172.7,
+                                           "h":  20,
+                                           "text":  "Artisan Workshop Manual",
+                                           "style":  "header",
+                                           "color":  "#355271",
+                                           "fontSize":  12.225,
+                                           "align":  "center",
+                                           "valign":  "middle",
+                                           "wrap":  false
+                                       },
+                                       {
+                                           "type":  "text",
+                                           "id":  "title",
+                                           "x":  32.6,
+                                           "y":  45.9,
+                                           "w":  261.9,
+                                           "h":  20.8,
+                                           "text":  "3. Food (3/3)",
+                                           "style":  "title",
+                                           "color":  "#373541",
+                                           "fontSize":  11.5,
+                                           "align":  "center",
+                                           "valign":  "middle",
+                                           "wrap":  false
+                                       },
+                                       {
+                                           "type":  "image",
+                                           "id":  "aw_sec_food_p3_img",
+                                           "sprite":  "artisan_workshop:aw_sec_food_p3",
+                                           "x":  39.3,
+                                           "y":  208,
+                                           "w":  253,
+                                           "h":  24,
                                            "fit":  "fit",
                                            "raycast":  false
                                        }
@@ -2421,7 +2469,7 @@
                                            "y":  45.9,
                                            "w":  261.9,
                                            "h":  20.8,
-                                           "text":  "5. Produce",
+                                           "text":  "5. Produce (1/2)",
                                            "style":  "title",
                                            "color":  "#373541",
                                            "fontSize":  11.5,
@@ -2437,6 +2485,54 @@
                                            "y":  82,
                                            "w":  253,
                                            "h":  276,
+                                           "fit":  "fit",
+                                           "raycast":  false
+                                       }
+                                   ]
+                  },
+                  {
+                      "template":  "catalog",
+                      "guideChapter":  "catalog",
+                      "guideRole":  "page",
+                      "elements":  [
+                                       {
+                                           "type":  "text",
+                                           "id":  "header",
+                                           "x":  77,
+                                           "y":  31.1,
+                                           "w":  172.7,
+                                           "h":  20,
+                                           "text":  "Artisan Workshop Manual",
+                                           "style":  "header",
+                                           "color":  "#355271",
+                                           "fontSize":  12.225,
+                                           "align":  "center",
+                                           "valign":  "middle",
+                                           "wrap":  false
+                                       },
+                                       {
+                                           "type":  "text",
+                                           "id":  "title",
+                                           "x":  32.6,
+                                           "y":  45.9,
+                                           "w":  261.9,
+                                           "h":  20.8,
+                                           "text":  "5. Produce (2/2)",
+                                           "style":  "title",
+                                           "color":  "#373541",
+                                           "fontSize":  11.5,
+                                           "align":  "center",
+                                           "valign":  "middle",
+                                           "wrap":  false
+                                       },
+                                       {
+                                           "type":  "image",
+                                           "id":  "aw_sec_produce_p2_img",
+                                           "sprite":  "artisan_workshop:aw_sec_produce_p2",
+                                           "x":  39.3,
+                                           "y":  161.5,
+                                           "w":  253,
+                                           "h":  117,
                                            "fit":  "fit",
                                            "raycast":  false
                                        }
@@ -2661,7 +2757,7 @@
                                            "y":  45.9,
                                            "w":  261.9,
                                            "h":  20.8,
-                                           "text":  "9. Medical (1/3)",
+                                           "text":  "9. Medical (1/4)",
                                            "style":  "title",
                                            "color":  "#373541",
                                            "fontSize":  11.5,
@@ -2709,7 +2805,7 @@
                                            "y":  45.9,
                                            "w":  261.9,
                                            "h":  20.8,
-                                           "text":  "9. Medical (2/3)",
+                                           "text":  "9. Medical (2/4)",
                                            "style":  "title",
                                            "color":  "#373541",
                                            "fontSize":  11.5,
@@ -2757,7 +2853,7 @@
                                            "y":  45.9,
                                            "w":  261.9,
                                            "h":  20.8,
-                                           "text":  "9. Medical (3/3)",
+                                           "text":  "9. Medical (3/4)",
                                            "style":  "title",
                                            "color":  "#373541",
                                            "fontSize":  11.5,
@@ -2770,9 +2866,57 @@
                                            "id":  "aw_sec_medical_p3_img",
                                            "sprite":  "artisan_workshop:aw_sec_medical_p3",
                                            "x":  39.3,
-                                           "y":  161.5,
+                                           "y":  98,
                                            "w":  253,
-                                           "h":  117,
+                                           "h":  244,
+                                           "fit":  "fit",
+                                           "raycast":  false
+                                       }
+                                   ]
+                  },
+                  {
+                      "template":  "catalog",
+                      "guideChapter":  "catalog",
+                      "guideRole":  "page",
+                      "elements":  [
+                                       {
+                                           "type":  "text",
+                                           "id":  "header",
+                                           "x":  77,
+                                           "y":  31.1,
+                                           "w":  172.7,
+                                           "h":  20,
+                                           "text":  "Artisan Workshop Manual",
+                                           "style":  "header",
+                                           "color":  "#355271",
+                                           "fontSize":  12.225,
+                                           "align":  "center",
+                                           "valign":  "middle",
+                                           "wrap":  false
+                                       },
+                                       {
+                                           "type":  "text",
+                                           "id":  "title",
+                                           "x":  32.6,
+                                           "y":  45.9,
+                                           "w":  261.9,
+                                           "h":  20.8,
+                                           "text":  "9. Medical (4/4)",
+                                           "style":  "title",
+                                           "color":  "#373541",
+                                           "fontSize":  11.5,
+                                           "align":  "center",
+                                           "valign":  "middle",
+                                           "wrap":  false
+                                       },
+                                       {
+                                           "type":  "image",
+                                           "id":  "aw_sec_medical_p4_img",
+                                           "sprite":  "artisan_workshop:aw_sec_medical_p4",
+                                           "x":  39.3,
+                                           "y":  82,
+                                           "w":  253,
+                                           "h":  276,
                                            "fit":  "fit",
                                            "raycast":  false
                                        }
@@ -2866,9 +3010,9 @@
                                            "id":  "aw_sec_industrial_p2_img",
                                            "sprite":  "artisan_workshop:aw_sec_industrial_p2",
                                            "x":  39.3,
-                                           "y":  131,
+                                           "y":  82,
                                            "w":  253,
-                                           "h":  178,
+                                           "h":  276,
                                            "fit":  "fit",
                                            "raycast":  false
                                        }

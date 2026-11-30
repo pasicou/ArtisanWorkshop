@@ -9,6 +9,8 @@
 食品	small_raw_meat	生肉（小）	Small Raw Meat	deferred						FOOD
 食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	6	6	fish_fillet_pack	artisan_workshop_large_fish_fillet_grid_pack	FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	12x8
 食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	4	4	eel_fillet_pack	artisan_workshop_eel_fillet_grid_pack	FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	8x4
+食品	caviar	鱼子酱	Caviar	active	6	6	4	caviar_pack		FOOD,LUXURY_ITEM	精装鱼子酱
+食品	zerochew	一板零嚼	ZeroChew	active	8	4	2	zerochew_pack		FOOD,HOUSEHOLD_GOOD	一盒“零嚼”
 饮品	processed_milk	碳酸代乳	Processed Milk	active	8	8	6	processed_milk_pack	artisan_workshop_processed_milk_pack	PROCESSED_FOOD,BREVAGE,FOOD	箱装碳酸代乳
 饮品	processed_juice	代糖果汁	Processed Juice	active	8	8	6	processed_juice_pack		PROCESSED_FOOD,BREVAGE,FOOD	箱装代糖果汁
 饮品	soda_red	汽水	Soda	active	9	3	6	soda_red_pack		TREAT,BREVAGE,FOOD	箱装汽水
@@ -34,9 +36,18 @@
 药品与医疗用品	large_purple_injector	免疫宁注射器	Immunivax Injectors	active	8	8	4	large_purple_injector_pack		MEDICAL	联装免疫宁注射器
 药品与医疗用品	black_injector	赛纳普斯注射器	Synaprest Injectors	active	8	8	4	black_injector_pack		MEDICAL,LUXURY_ITEM	联装赛纳普斯注射器
 药品与医疗用品	pure_white_injector	纳洛通注射器	Naloxgone Injectors	active	8	6	4	pure_white_injector_pack		MEDICAL,NARCOTIC	联装纳洛通注射器
+药品与医疗用品	dream_dust	一小瓶“梦尘”	Dream Dust	active	8	4	2	dream_dust_pack		MEDICAL,NARCOTIC,SUBSTANCE	一大瓶“梦尘”
+药品与医疗用品	nightmare_dust	一小瓶“梦魇尘”	Nightmare Dust	active	8	4	2	nightmare_dust_pack		POISON	一大瓶“梦魇尘”
+药品与医疗用品	bandage_item	基础绷带	Basic Bandages	active	9	9	2	bandage_item_pack		MEDICAL	基础绷带纸包
+药品与医疗用品	topical_bandage_item	外用药膏绷带	Topical Bandages	active	9	9	2	topical_bandage_item_pack		MEDICAL	外用药膏片盒
+药品与医疗用品	hemostatic_bandage_item	止血绷带	Hemostatic Bandages	active	9	9	2	hemostatic_bandage_item_pack		MEDICAL	止血绷带战术箱
+药品与医疗用品	tilapia_skin_graft	罗非鱼植皮片	Tilapia Skin Grafts	active	9	9	2	tilapia_skin_graft_pack		MEDICAL	盒装罗非鱼植皮片
+药品与医疗用品	blood_bag	血袋	Blood Bags	active	5	10	3	blood_bag_pack		MEDICAL	血袋冷冻柜
+药品与医疗用品	blue_blood_bag	一袋“蓝血”	Blue Blood Bags	active	5	10	3	blue_blood_bag_pack		MEDICAL,LUXURY_ITEM	“蓝血”恒温柜
 工业材料	common_electronic	电子元件（普通）	Common Electronics	active	8	6	8	common_electronic_pack		MATERIAL	电子元件手提箱
 工业材料	scrap_metal	废金属	Scrap Metal	active	8	6	8	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
-工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	deferred	4				artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND
+工业材料	common_chemical	化学用品（普通）	Common Chemical Supplies	active	4			common_chemical_pack	artisan_workshop_common_chemical_pack	CHEMICAL_SUPPLIES	专业化学用品（基础）
+工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	active	4			restricted_chemical_pack	artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND	专业化学用品（管制）
 工业材料	printer_plastic	3D打印耗材	Printer Plastic	active	6	6	4	printer_plastic_pack		MATERIAL,BASIC_MATERIAL	3D打印耗材轮
 工业材料	gun_part	枪械零件	Gun Parts	active	8	6	8	gun_part_pack		MATERIAL	枪械零件手提箱
 工业材料	common_ore	普通矿石	Common Ore	active	8	6	8	common_ore_pack		MATERIAL,BASIC_MATERIAL	金属矿石箱
@@ -58,7 +69,9 @@
 农产品	fillerweed	填料草	Fillerweed	active		6	6	fillerweed_pack	artisan_workshop_fillerweed_grid_pack	FOOD	大型填料草			grid
 农产品	kotton_fiber	韧绵纤维	Kotton Fiber	active		6	6	kotton_fiber_pack	artisan_workshop_kotton_fiber_grid_pack	MATERIAL	一袋韧绵			grid
 农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	active	18	6	6	hydroreed_filter_pack	artisan_workshop_hydroreed_filter_grid_pack	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
-农产品	dream_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇	meal_cap		food_grid
+农产品	meal_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇	dream_cap		food_grid
+农产品	dream_cap	梦帽菇	Dream Caps	active		6	6	dream_cap_pack	artisan_workshop_dream_cap_chem_grid_pack	CHEMICAL_SUPPLIES	罐装梦帽菇			nonfood_grid
+农产品	nightmare_cap	梦魇帽菇	Nightmare Caps	active	18	6	6	nightmare_cap_pack	artisan_workshop_nightmare_cap_pack	CHEMICAL_SUPPLIES,POISON	罐装梦魇菇
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
