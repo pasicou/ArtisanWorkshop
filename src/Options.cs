@@ -247,8 +247,8 @@ namespace ArtisanWorkshop
             ModEntry.Text("化学压制机整包配方", "Chemical Finisher Pack Recipes");
 
         private static string PackedChemRecipesTooltip() => ModEntry.Text(
-            "开启后，化学压制机可选整包配方。关闭期间，已选整包的压制机按对应单件配方生产。应用后立即生效。",
-            "Adds pack recipes to the Chemical Finisher. While disabled, selected pack recipes produce their single-item equivalents. Changes apply immediately.");
+            "开启后，可用「工坊制作」压制整包。关闭期间暂停已选整包，重新开启后恢复该选择。应用后立即生效。",
+            "Enables pack recipes on Workshop Craft. Turning it off pauses selected packs until re-enabled. Changes apply immediately.");
 
         private static string OptimizeStorageTooltipLabel() =>
             ModEntry.Text("优化容器悬停估价", "Optimize Container Tooltip Values");

@@ -109,9 +109,9 @@ function Draw-HandArrow($g, [float]$x1, [float]$y1, [float]$x2, [float]$y2, $col
     $dx = $x2 - $x1; $dy = $y2 - $y1; $len = [Math]::Sqrt($dx*$dx + $dy*$dy)
     $ux = $dx / $len; $uy = $dy / $len; $nx = -$uy; $ny = $ux
     $bend = [Math]::Min(4.0, $len * 0.08)
-    $g.DrawCurve($pen, @([System.Drawing.PointF]::new($x1, $y1), [System.Drawing.PointF]::new(($x1+$x2)*0.5+$nx*$bend, ($y1+$y2)*0.5+$ny*$bend), [System.Drawing.PointF]::new($x2-$ux*2, $y2-$uy*2)), 0.5)
+    $g.DrawCurve($pen, [System.Drawing.PointF[]]@([System.Drawing.PointF]::new($x1, $y1), [System.Drawing.PointF]::new(($x1+$x2)*0.5+$nx*$bend, ($y1+$y2)*0.5+$ny*$bend), [System.Drawing.PointF]::new($x2-$ux*2, $y2-$uy*2)), [float]0.5)
     $hl = [Math]::Min(10.5, [Math]::Max(7.0, $len * 0.25)); $hw = $hl * 0.58
-    $g.DrawLines($pen, @([System.Drawing.PointF]::new($x2-$ux*$hl+$nx*$hw, $y2-$uy*$hl+$ny*$hw), [System.Drawing.PointF]::new($x2, $y2), [System.Drawing.PointF]::new($x2-$ux*$hl-$nx*$hw, $y2-$uy*$hl-$ny*$hw)))
+    $g.DrawLines($pen, [System.Drawing.PointF[]]@([System.Drawing.PointF]::new($x2-$ux*$hl+$nx*$hw, $y2-$uy*$hl+$ny*$hw), [System.Drawing.PointF]::new($x2, $y2), [System.Drawing.PointF]::new($x2-$ux*$hl-$nx*$hw, $y2-$uy*$hl-$ny*$hw)))
     $pen.Dispose(); $g.SmoothingMode = $oldS
 }
 
@@ -459,7 +459,7 @@ function Build-BookJson([string]$lang) {
         )
         $s3 = @(New-HeaderElements $hdrText '设置 · 其他工坊功能') + @(
             (New-Heading 'ot_h1' '即时生效（点「应用」立即生效）' 70 10.0 16),
-            (New-Body 'ot_b1' "· 化学压制机整包配方（默认开启）`n压制机可直接压制整瓶药片与联装注射器。`n关闭期间，已选整包的压制机暂按对应单件配方生产。" 88 52 8.2),
+            (New-Body 'ot_b1' "· 化学压制机整包配方（默认开启）`n用「工坊制作」压制整瓶药片与联装注射器。`n关闭时暂停整包并保留选择，重新开启后恢复。" 88 52 8.2),
             (New-Heading 'ot_h2' '进档前生效（均默认关闭，进档后修改需重启）' 146 9.8 16),
             (New-Body 'ot_b2' "· 药品「至纯级」纯度分级`n100% 纯度药品可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作`n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器`n为桶装水增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容`n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 166 196 8.2)
         )
@@ -482,7 +482,7 @@ function Build-BookJson([string]$lang) {
         )
         $s3 = @(New-HeaderElements $hdrText 'Settings · Other Features') + @(
             (New-Heading 'ot_h1' 'Immediate (on Apply)' 70 9.6 16),
-            (New-Body 'ot_b1' "· Chemical Finisher Pack Recipes (On)`nPress full pill bottles and injector packs directly.`nWhile off, selected pack recipes fall back to single-item production." 88 52 7.8),
+            (New-Body 'ot_b1' "· Chemical Finisher Pack Recipes (On)`nUse Workshop Craft for pill bottles and injector packs.`nTurning this off pauses packs and keeps your selection." 88 52 7.8),
             (New-Heading 'ot_h2' 'Before Loading Save (All Off; Restart In-Game)' 146 9.2 16),
             (New-Body 'ot_b2' "· Absolute Pure Medicine Grade`n100% pure medicine can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting`nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers`nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion`nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 166 198 7.7)
         )
@@ -526,12 +526,12 @@ function Build-BookJson([string]$lang) {
     # 1. Original Items (sec_original)
     if ($isZh) {
         $origEls = @(New-HeaderElements $hdrText '1. 原创物品') + @(
-            (New-Body 'orig_txt' "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。`n· 咖啡：化学压制机可选配方，允许湿料直接投料；按水 5 ∶ 咖啡因 3 比例消耗，每杯 200 mL，按纯度分级。`n· 大型滤水器：打包机 6 合 1 合成，不可拆分；耐久上限 3600（9 倍），混用旧滤芯按比例折算。`n· 炉渣回收模组 & 黄晶炉渣（需开启制药开关）：模组购自杰克逊打烊店，装熔炉炼普通矿石副产黄晶炉渣。" 70 156 8.2),
+            (New-Body 'orig_txt' "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。`n· 咖啡：压制机选配方后点「工坊制作」。可用湿料，每杯 200 mL，水与咖啡因按 5 ∶ 3 消耗，按纯度分级。`n· 大型滤水器：打包机 6 合 1 合成，不可拆分；耐久上限 3600（9 倍），混用旧滤芯按比例折算。`n· 炉渣回收模组 & 黄晶炉渣（需开启制药开关）：模组购自杰克逊打烊店，装熔炉炼普通矿石副产黄晶炉渣。" 70 156 8.2),
             (New-Figure 'orig_fig' 'aw_original_items_coffee' 230 253 132)
         )
     } else {
         $origEls = @(New-HeaderElements $hdrText '1. Original Items') + @(
-            (New-Body 'orig_txt' "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.`n· Coffee: Selectable in the Chemical Finisher (wet mixtures allowed); uses 5 water : 3 caffeine per 200 mL cup.`n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.`n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore." 70 158 7.5),
+            (New-Body 'orig_txt' "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.`n· Coffee: Select it in the Chemical Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.`n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.`n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore." 70 158 7.5),
             (New-Figure 'orig_fig' 'aw_original_items_coffee' 232 253 130)
         )
     }
