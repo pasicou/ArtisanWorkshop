@@ -8,6 +8,7 @@
 [*]打包机硬核模式电池槽现与原版熔炉对齐，同时支持普通电池、电流转换器（按包即时扣电费、不在夜间重复计费）与超科技电池。
 [*]新增完整多语言框架并补齐全部 8 种官方语言翻译（简体中文、英文、法语、德语、日语、波兰语、俄语、西班牙语），术语与实装版（100-Rev13）官方译名表对齐；涵盖全部界面、选项、提示词条、70 种包装名与 26 页《匠作工坊指南》，并附带 `lang/template/` 社区翻译模板与 `ModData` 外置语言包覆盖支持（零权限声明）。
 [*]manifest.xml 模组标题与简介改为中英双语（匠作工坊 / Artisan Workshop），解决英文端模组列表中纯中文标题显示空白的问题。
+[*]修复游戏启动早期读取本地化设置可能导致模组界面与指南停在回退语言的问题：改为等待 Unity Localization 初始化完成后再订阅并加载当前语言，游戏内切换语言仍即时刷新。
 [/list]
 
 [h2]English[/h2]
@@ -20,4 +21,5 @@
 [*]Aligned the Hardcore Packaging Machine power slot with the vanilla Furnace: it now accepts Current Converters (charged per pack in cash with no duplicate nightly fee) and Hypertech Batteries in addition to standard energy cells.
 [*]Added a full multi-language framework with complete translations for all 8 official game languages (Simplified Chinese, English, French, German, Japanese, Polish, Russian, and Spanish), aligned with live 100-Rev13 official localization tables across UI, settings, tooltips, all 70 pack names, and the 26-page Artisan Workshop Guide, plus a `lang/template/` kit and `ModData` external override support (zero extra capabilities).
 [*]Updated manifest.xml title and description to bilingual Chinese/English ("匠作工坊 / Artisan Workshop") so the mod name no longer renders blank in English-locale mod lists.
+[*]Fixed early-boot locale reads that could leave the mod UI and guide on the fallback language: the mod now waits for Unity Localization to finish initializing before subscribing and loading the current language, while in-game language switching still refreshes immediately.
 [/list]
