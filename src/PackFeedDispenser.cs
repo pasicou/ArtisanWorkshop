@@ -39,20 +39,8 @@ namespace ArtisanWorkshop
 
         internal static bool IsFeedablePack(GameItem item)
         {
-            if (item == null) return false;
-            if (PackItemUse.TryGetContents(item, out var contents))
-            {
-                foreach (GameItem child in contents.childItems)
-                    if (child != null && child.IsTag("CALORIE_VALUE_TAG")) return true;
-                return false;
-            }
-            if (SealedPacks.TryGetPayload(item, out var payload))
-            {
-                foreach (var entry in payload.Entries)
-                    if (entry.Quantity > 0 && entry.HasTag("CALORIE_VALUE_TAG")) return true;
-                return false;
-            }
-            return false;
+            return MachinePackInput.TryRead(item, out var input) &&
+                input.Any(child => child.IsTag("CALORIE_VALUE_TAG"), entry => entry.HasTag("CALORIE_VALUE_TAG"));
         }
 
         private static void AllowFeedablePacksInDispenser(GameItem __result)
@@ -73,17 +61,18 @@ namespace ArtisanWorkshop
         private static bool BlendFeedPack(GameItem __0, GameItem __1, ref bool __result)
         {
             if (blendingPack || !ModEntry.Enabled || __0 == null || __1 == null) return true;
-            if (PackItemUse.TryGetContents(__1, out var contents))
+            if (!MachinePackInput.TryRead(__1, out var input)) return true;
+            try
             {
-                __result = BlendContainerPack(__0, __1, contents);
+                __result = input.Contents != null
+                    ? BlendContainerPack(__0, __1, input.Contents)
+                    : BlendSealedPack(__0, input);
                 return false;
             }
-            if (SealedPacks.TryGetPayload(__1, out var payload))
+            finally
             {
-                __result = BlendSealedPack(__0, __1, payload);
-                return false;
+                input.Finish();
             }
-            return true;
         }
 
         private static bool BlendContainerPack(GameItem machine, GameItem pack, GameInventory contents)
@@ -113,10 +102,10 @@ namespace ArtisanWorkshop
             return true;
         }
 
-        private static bool BlendSealedPack(GameItem machine, GameItem pack, SealedPacks.SealedPayload payload)
+        private static bool BlendSealedPack(GameItem machine, MachinePackInput input)
         {
             bool anyBlended = false;
-            foreach (var entry in payload.Entries)
+            foreach (var entry in input.Entries)
             {
                 if (entry.Quantity <= 0 || !entry.HasTag("CALORIE_VALUE_TAG")) continue;
 
@@ -162,18 +151,11 @@ namespace ArtisanWorkshop
                     machine.EnableTag(prionTag);
                 machine.ModifyTag(MachineFeedDispenser.STORED_KCAL_TAG, state => state.SetInt(currentKcal + addedKcal));
 
-                payload.SetQuantity(entry, entry.Quantity - take);
+                input.Consume(entry, take);
                 anyBlended = true;
             }
 
-            if (!anyBlended) return false;
-
-            payload.RemoveDepletedEntries();
-            if (payload.TotalItemCount() <= 0)
-                pack.Destroy();
-            else
-                SealedPacks.WritePayload(pack, payload);
-            return true;
+            return anyBlended;
         }
     }
 }

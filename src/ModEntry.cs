@@ -59,6 +59,7 @@ namespace ArtisanWorkshop
             SealedPacks.Uninstall();
             DoubleClickUnpack.Uninstall();
             PackCountBadge.Uninstall();
+            PackFurnace.Uninstall();
             PackFeedDispenser.Uninstall();
             PackBlender.Uninstall();
             PackCompatibility.Uninstall();
@@ -151,6 +152,7 @@ namespace ArtisanWorkshop
             PackCompatibility.Install();
             PackBlender.Install();
             PackFeedDispenser.Install();
+            PackFurnace.Install();
             PackCountBadge.Install();
             PackVending.Install();
             PackedChemFinisher.Install();
