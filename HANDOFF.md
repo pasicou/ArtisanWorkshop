@@ -1,6 +1,6 @@
 # 匠作工坊 · 交接
 
-更新于 2026-12-01。工作目录：`D:\work\G\DSH-Mods\匠作工坊`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md) · [本轮对话归档](对话归档-2026-11-24.md)。
+更新于 2026-12-02。工作目录：`D:\work\G\DSH-Mods\匠作工坊`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md) · [本轮对话归档](对话归档-2026-11-24.md)。
 
 ## 当前版本与验收
 
@@ -31,12 +31,12 @@
 
 ## 当前开发态与待实机
 
-- **2026-12-01 v0.1.25 犯罪值继承、警察搜查、化学反馈与 8 语言本地化更新（离线构建、安全审计与发布准备通过，待实机）**：
+- **v0.1.25 犯罪值继承、警察搜查、化学反馈与 8 语言本地化更新（2026-12-02 重打，离线构建与发布准备通过，待实机）**：
   - [PackCompatibility.cs](src/PackCompatibility.cs) / [SealedPacks.cs](src/SealedPacks.cs) / [PackHeat.cs](src/PackHeat.cs)：`PlayerStore.PerformOnSoldCheck` 记录非空外包装上下文，使容器包内件与密封包探针在 `SecData.CheckSoldContraband` / `CheckSoldEndangermentItem` 中完整继承外包装的客人市场词条、零售/违禁加价与议价 `finalFactor`（修复大瓶梦尘卖给可疑商人犯罪值偏高）；警察正式搜查补齐密封包赃物检出（`ContrabandHelper.InspectItem`）、按实际内件汇总罚款与治安声望（`GetFineAmount` + `ModSecReputation`）、飞船走私查验（`FindAllContrabandItem` / `GetAllContrabandItemValue`）及容器包去重防双算；`SoldItem.TrackItem` 后置将含 `CHEMICAL_INTENT_TAG` 的容器包与密封包按件拆入原版售后追踪并均摊成交价；`StoreReputation.OnItemTraded` 收购赃物整包按内货最高热度补齐 1.5x–3x 声望倍率。
   - [PackFeedDispenser.cs](src/PackFeedDispenser.cs)：饲料分配机放行含 `CALORIE_VALUE_TAG` 的工坊容器包与密封包，兼容手动与自动搅碎、40,000 kcal 上限与余件留包。
   - [PackagingMachine.Hardcore.cs](src/PackagingMachine.Hardcore.cs)：移除 `UsesStoredEnergy` 限制，与原版熔炉对齐放行电流转换器（按包即时扣电费、不挂 `machinery_drawn_power` 防夜间重复计费）与超科技电池。
   - [Loc.cs](src/Loc.cs) / [WorkshopGuide.cs](src/WorkshopGuide.cs) / [build_translations.py](tools/build_translations.py) / [guide_translations.py](tools/guide_translations.py)：新增完整多语言框架，补齐实装 `100-Rev13` 全部 8 种官方语言（`zh-cn` / `en-us` / `fr` / `de` / `ja` / `pl` / `ru` / `es`）并对齐官方译名表；20 个源码文件 91 处硬编码全部迁至 `Loc.Get`/`Loc.Format`/`Loc.PackName`，覆盖 92 条核心词条、70 款包装名与 26 页《匠作工坊指南》，附 `lang/template/` 社区模板、`ModData` 外置覆盖及 `Loc.RegisterLocale` API；全走 `ModHelper.ReadModFileText` / `ReadModDataFileText`，零 `System.IO.File`。
-  - [manifest.xml](manifest.xml) 升级为 `0.1.25`，标题与简介改为中英双语（`匠作工坊 / Artisan Workshop`），`<Capabilities />` 为空；已按实装 `ModScanner` 与《深空当铺模组开发经验库》逐项核查（98 处反射均在安全范围、所有 `UnpatchAll` 限定自身 ID、158 个运行文件无敏感扩展名或高熵载荷）。发布包见 `publish/ArtisanWorkshop/prepared/0.1.25/`（DLL SHA-256 `7ADE1BAD003C12821CFD4B6F1A4E99DB96CA50B930215B4CE343D647EE0E4925`）。
+  - [manifest.xml](manifest.xml) 升级为 `0.1.25`，标题与简介改为中英双语（`匠作工坊 / Artisan Workshop`），`<Capabilities />` 为空；已按实装 `ModScanner` 与《深空当铺模组开发经验库》逐项核查（98 处反射均在安全范围、所有 `UnpatchAll` 限定自身 ID、158 个运行文件无敏感扩展名或高熵载荷）。**2026-12-02 已按当前源码重打发布包**：见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.25/ArtisanWorkshop-v0.1.25.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.25/upload-update.vdf)与[本版更新日志](../publish/ArtisanWorkshop/prepared/0.1.25/更新日志.txt)（158 个运行文件，ZIP 条目与运行目录逐文件 SHA-256 一致；DLL SHA-256 `B5F9887F2199BE0A8DC856A41504654242BADE57435B9D7624F743323A7F9DF9`）。重打补入了 [Loc.cs](src/Loc.cs) 等待 Unity Localization 初始化（`InitializationOperation` / `SelectedLocaleAsync`）后再订阅与加载的启动修复，并在更新日志各补一条中英说明；旧包（DLL `7ADE1BAD…`）保留在 `publish/ArtisanWorkshop/prepared/_stale/0.1.25-20261201-2351`。Steam 上传由作者执行，实机与 F8 `mod-scan artisan_workshop` 待验。
 - **2026-12-01 v0.1.24 打包自动化、包装生态、许可与山奈德致命配方更新（离线构建通过、待实机）**：
   - [PackCompatibility.cs](src/PackCompatibility.cs) 新增 `SecData.CheckSoldContraband` 前缀跳过非空工坊容器包与密封包（彻底修复违禁包装卖货犯罪值双算 / 跨档 3 倍证据）；`PermitHelper.IsCoveredType` 低优先级后置代理工坊包装与管制化学包并补齐 `OnPermitRevoked` 撤销（通用兼容《Arms & Pharma Permits》等许可证模组）；`ContainerHelper.IsNestingAllowed` 后置放行 `STORABLE_PACKAGE_TAG` 进背包（仍禁包套包）。
   - [SealedPacks.cs](src/SealedPacks.cs) 补齐 `OnPermitGranted` / `OnPermitRevoked` / `GrantedFromPermit` 基于 `PermitHelper.IsCoveredType` 的密封包内货许可同步，并在 `WritePayload` 同步 `BLENDABLE_TAG`、`SyncModifiedState()` 与刷新角标。
