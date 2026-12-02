@@ -18,13 +18,14 @@ $managed = Join-Path $GamePath 'Probably Stolen_Data\Managed'
 $output = $OutputPath
 $textures = Join-Path $PSScriptRoot 'resources\Textures'
 $paperTextures = Join-Path $PSScriptRoot 'resources\Paper'
-$booksSource = Join-Path $PSScriptRoot 'resources\Books'
+$langSource = Join-Path $PSScriptRoot 'resources\lang'
 $table = Join-Path $PSScriptRoot 'resources\packaging.tsv'
 $templates = Join-Path $PSScriptRoot 'resources\grid-packing-templates.tsv'
 if (!(Test-Path -LiteralPath $templates -PathType Leaf)) { throw "Missing template table: $templates" }
 if (!(Test-Path -LiteralPath $paperTextures -PathType Container)) { throw "Missing paper textures: $paperTextures" }
-$zhBook = Join-Path $booksSource 'zh-cn\workshop_guide.json'
-$enBook = Join-Path $booksSource 'en-us\workshop_guide.json'
+if (!(Test-Path -LiteralPath $langSource -PathType Container)) { throw "Missing lang resources: $langSource" }
+$zhBook = Join-Path $langSource 'zh-cn\workshop_guide.json'
+$enBook = Join-Path $langSource 'en-us\workshop_guide.json'
 if (!(Test-Path -LiteralPath $zhBook -PathType Leaf)) { throw "Missing zh-cn book: $zhBook" }
 if (!(Test-Path -LiteralPath $enBook -PathType Leaf)) { throw "Missing en-us book: $enBook" }
 $spriteFiles = @(
@@ -77,9 +78,8 @@ try {
     $outputTextures = Join-Path $output 'Textures\Items'
     $outputPaper = Join-Path $output 'Textures\Paper'
     $outputBooks = Join-Path $output 'Books'
-    $outputLangZh = Join-Path $output 'lang\zh-cn'
-    $outputLangEn = Join-Path $output 'lang\en-us'
-    New-Item -ItemType Directory -Path $outputTextures, $outputPaper, $outputBooks, $outputLangZh, $outputLangEn -Force | Out-Null
+    $outputLang = Join-Path $output 'lang'
+    New-Item -ItemType Directory -Path $outputTextures, $outputPaper, $outputBooks, $outputLang -Force | Out-Null
     [IO.File]::WriteAllBytes((Join-Path $output 'ArtisanWorkshop.dll'), $binary.ToArray())
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'manifest.xml') -Destination $output -Force
     Copy-Item -LiteralPath $table -Destination $output -Force
@@ -93,9 +93,20 @@ try {
     foreach ($paperFile in (Get-ChildItem -LiteralPath $paperTextures -Filter '*.png' -File)) {
         Copy-Item -LiteralPath $paperFile.FullName -Destination $outputPaper -Force
     }
+    if (Test-Path -LiteralPath $outputLang) {
+        Get-ChildItem -LiteralPath $outputLang -Force | Remove-Item -Recurse -Force
+    }
+    foreach ($langDir in (Get-ChildItem -LiteralPath $langSource -Directory | Sort-Object Name)) {
+        $destDir = Join-Path $outputLang $langDir.Name
+        New-Item -ItemType Directory -Path $destDir -Force | Out-Null
+        foreach ($langFile in (Get-ChildItem -LiteralPath $langDir.FullName -File)) {
+            if ($langFile.Extension -notin '.json', '.md') {
+                throw "Unsupported file extension in lang resources: $($langFile.FullName)"
+            }
+            Copy-Item -LiteralPath $langFile.FullName -Destination $destDir -Force
+        }
+    }
     Copy-Item -LiteralPath $zhBook -Destination (Join-Path $outputBooks 'workshop_guide.json') -Force
-    Copy-Item -LiteralPath $zhBook -Destination (Join-Path $outputLangZh 'workshop_guide.json') -Force
-    Copy-Item -LiteralPath $enBook -Destination (Join-Path $outputLangEn 'workshop_guide.json') -Force
 } finally {
     $binary.Dispose()
 }

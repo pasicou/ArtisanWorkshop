@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "ja",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "匠作工房"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "梱包"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "自動梱包"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "オンにすると、投入・出力の空き・電源復帰時に自動で梱包を実行します。"
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "投入"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "出力"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "1梱包につき2エネルギー以上供給できる電源を入れてください。"
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "工房製作"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "工房レシピ"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0}（{1}個パック）"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": "（致死）"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "至純級"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "【梱包数】残り {0} / {1} 個"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "【梱包数】残り {0} 個"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "【梱包可】{0} 個 / パック"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "【梱包可】グリッド梱包（{0}×{1}）"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "盗品を含む（最高ヒート値：{0}%）"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "密封内容（計 {0} 個）：{1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": "（盗品 {0}/{1}、最高ヒート値 {2}%）"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": "（最高ヒート値 {0}%）"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "自動販売機では販売禁止です"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "所有していないアイテムです"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "禁制品です"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "機械類は販売できません"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "パック内の容器は販売できません"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "酒類以外の液体容器は販売できません"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "パックが空です"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "自動販売機で取り扱えないアイテムです"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "内容物「{0}」：{1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "販売停止中：{0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "バラの品物をまとめて梱包できる小さな機械を作ったんだ。1台持ってきたから、よかったら見てくれ。"
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "左の投入欄に品物を入れて、1回分たまったら中央のボタンを押すだけだ。完成品は右から出てくる。"
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "こいつはカウンターに置いておくよ。欲しくなったら、閉店後に俺の店を覗いてみてくれ。"
+    }
+  ]
+}

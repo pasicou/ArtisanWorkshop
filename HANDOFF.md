@@ -1,10 +1,11 @@
 # 匠作工坊 · 交接
 
-更新于 2026-11-30。工作目录：`D:\work\G\DSH-Mods\匠作工坊`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md) · [本轮对话归档](对话归档-2026-11-24.md)。
+更新于 2026-12-01。工作目录：`D:\work\G\DSH-Mods\匠作工坊`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md) · [本轮对话归档](对话归档-2026-11-24.md)。
 
 ## 当前版本与验收
 
-- **0.1.20 已在本机 Steam 订阅目录核对**（2026-11-30，条目 `3844812991`）。新增箱内赃物热度悬停提示、合规整箱售货和暂停销售原因。新暗灯外箱及消耗式成品停止复制热度。沿用 [0.1.19 的咖啡配方](当前待办.md#咖啡制作)。订阅目录的 93 个运行文件与发布准备目录逐一一致，权限清单为空。第六批开发构建也标为 0.1.20，包含 115 个文件和 70 条配方。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.20/ArtisanWorkshop-v0.1.20.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.20/upload-update.vdf)、[本版更新日志](更新日志.txt)及[实机和权限扫描待办](当前待办.md#包装热度与自动售货机)。
+- **0.1.21 工坊更新已准备**（2026-12-01，条目 `3844812991`，115 个运行文件，`<Capabilities />` 为空，Steam 上传由作者执行）。汇总自 0.1.20 起的全部更新：第六批 14 款配方与 5 只 1×2 大号试剂瓶（启用配方 70 款、指南 25 页）、化学压制机「输出 / 工坊制作」双按钮、工坊整包一次分料/一次扣料及杂质均分与末片集中、通用化来客整包售卖与内货「顺手牵羊」折扣（外箱仅汇总展示、批发折扣仅结算一次、买后保留热度）、独立「新包装改为密封包」选项（默认关闭，覆盖打包机/压制机/来客 66 款工坊容器包）以及顾客按内货补充收购扩至全部工坊整包。离线构建、ZIP 与运行目录逐文件 SHA-256 校验通过，实机与 F8 `mod-scan artisan_workshop` 待验。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.21/ArtisanWorkshop-v0.1.21.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.21/upload-update.vdf)与[本版更新日志](更新日志.txt)。
+- **0.1.20 已在本机 Steam 订阅目录核对**（2026-11-30，条目 `3844812991`）。新增箱内赃物热度悬停提示、合规整箱售货和暂停销售原因。新暗灯外箱及消耗式成品停止复制热度。沿用 [0.1.19 的咖啡配方](当前待办.md#咖啡制作)。订阅目录的 93 个运行文件与发布准备目录逐一一致，权限清单为空。第六批开发构建也标为 0.1.20，包含 115 个文件和 70 条配方。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.20/ArtisanWorkshop-v0.1.20.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.20/upload-update.vdf)、[0.1.20 更新日志](../publish/ArtisanWorkshop/prepared/0.1.20/更新日志.txt)及[实机和权限扫描待办](当前待办.md#包装热度与自动售货机)。
 
 - **0.1.19 已在本机 Steam 订阅目录核对**（条目 `3844812991`）。新外箱继承原料的商品类型、厂商和违禁等级，沿用原版许可证判定。标记包采用原版化学用品激活，转移中途拒收时也会把正在搬的物品纳入原位回退。订阅目录的 93 个运行文件与发布准备包一致。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.19/ArtisanWorkshop-v0.1.19.zip)和[0.1.19 更新日志](../publish/ArtisanWorkshop/prepared/0.1.19/更新日志.txt)。
 - **0.1.18 已在本机 Steam 订阅目录核对**（2026-11-29，条目 `3844812991`），93 个运行文件与该版发布目录逐一一致。在 0.1.17 基础上汇总包含：
@@ -30,6 +31,30 @@
 
 ## 当前开发态与待实机
 
+- **2026-12-01 v0.1.25 犯罪值继承、警察搜查、化学反馈与 8 语言本地化更新（离线构建、安全审计与发布准备通过，待实机）**：
+  - [PackCompatibility.cs](src/PackCompatibility.cs) / [SealedPacks.cs](src/SealedPacks.cs) / [PackHeat.cs](src/PackHeat.cs)：`PlayerStore.PerformOnSoldCheck` 记录非空外包装上下文，使容器包内件与密封包探针在 `SecData.CheckSoldContraband` / `CheckSoldEndangermentItem` 中完整继承外包装的客人市场词条、零售/违禁加价与议价 `finalFactor`（修复大瓶梦尘卖给可疑商人犯罪值偏高）；警察正式搜查补齐密封包赃物检出（`ContrabandHelper.InspectItem`）、按实际内件汇总罚款与治安声望（`GetFineAmount` + `ModSecReputation`）、飞船走私查验（`FindAllContrabandItem` / `GetAllContrabandItemValue`）及容器包去重防双算；`SoldItem.TrackItem` 后置将含 `CHEMICAL_INTENT_TAG` 的容器包与密封包按件拆入原版售后追踪并均摊成交价；`StoreReputation.OnItemTraded` 收购赃物整包按内货最高热度补齐 1.5x–3x 声望倍率。
+  - [PackFeedDispenser.cs](src/PackFeedDispenser.cs)：饲料分配机放行含 `CALORIE_VALUE_TAG` 的工坊容器包与密封包，兼容手动与自动搅碎、40,000 kcal 上限与余件留包。
+  - [PackagingMachine.Hardcore.cs](src/PackagingMachine.Hardcore.cs)：移除 `UsesStoredEnergy` 限制，与原版熔炉对齐放行电流转换器（按包即时扣电费、不挂 `machinery_drawn_power` 防夜间重复计费）与超科技电池。
+  - [Loc.cs](src/Loc.cs) / [WorkshopGuide.cs](src/WorkshopGuide.cs) / [build_translations.py](tools/build_translations.py) / [guide_translations.py](tools/guide_translations.py)：新增完整多语言框架，补齐实装 `100-Rev13` 全部 8 种官方语言（`zh-cn` / `en-us` / `fr` / `de` / `ja` / `pl` / `ru` / `es`）并对齐官方译名表；20 个源码文件 91 处硬编码全部迁至 `Loc.Get`/`Loc.Format`/`Loc.PackName`，覆盖 92 条核心词条、70 款包装名与 26 页《匠作工坊指南》，附 `lang/template/` 社区模板、`ModData` 外置覆盖及 `Loc.RegisterLocale` API；全走 `ModHelper.ReadModFileText` / `ReadModDataFileText`，零 `System.IO.File`。
+  - [manifest.xml](manifest.xml) 升级为 `0.1.25`，标题与简介改为中英双语（`匠作工坊 / Artisan Workshop`），`<Capabilities />` 为空；已按实装 `ModScanner` 与《深空当铺模组开发经验库》逐项核查（98 处反射均在安全范围、所有 `UnpatchAll` 限定自身 ID、158 个运行文件无敏感扩展名或高熵载荷）。发布包见 `publish/ArtisanWorkshop/prepared/0.1.25/`（DLL SHA-256 `7ADE1BAD003C12821CFD4B6F1A4E99DB96CA50B930215B4CE343D647EE0E4925`）。
+- **2026-12-01 v0.1.24 打包自动化、包装生态、许可与山奈德致命配方更新（离线构建通过、待实机）**：
+  - [PackCompatibility.cs](src/PackCompatibility.cs) 新增 `SecData.CheckSoldContraband` 前缀跳过非空工坊容器包与密封包（彻底修复违禁包装卖货犯罪值双算 / 跨档 3 倍证据）；`PermitHelper.IsCoveredType` 低优先级后置代理工坊包装与管制化学包并补齐 `OnPermitRevoked` 撤销（通用兼容《Arms & Pharma Permits》等许可证模组）；`ContainerHelper.IsNestingAllowed` 后置放行 `STORABLE_PACKAGE_TAG` 进背包（仍禁包套包）。
+  - [SealedPacks.cs](src/SealedPacks.cs) 补齐 `OnPermitGranted` / `OnPermitRevoked` / `GrantedFromPermit` 基于 `PermitHelper.IsCoveredType` 的密封包内货许可同步，并在 `WritePayload` 同步 `BLENDABLE_TAG`、`SyncModifiedState()` 与刷新角标。
+  - [PackagingMachine.cs](src/PackagingMachine.cs) / [PackagingMachine.Hardcore.cs](src/PackagingMachine.Hardcore.cs) 在「打包」按钮下方新增 `MachineryRadioButton`「自动打包」（存 `artisan_workshop_auto_pack`，纯事件驱动：投料、成品移出、电池接入、勾选触发，零每帧轮询），投料区放行原版出料口、成品区放行原版进料口。
+  - [PackBlender.cs](src/PackBlender.cs) 放行含可搅拌物的工坊包进搅拌机，并在 `ChemicalHelper.BlendInto` 前缀做单次汇总结算与容量截断（兼顾 `ContraceptiveRecipe` 酵母、原版手动搅拌与 `Auto Blend`，剩余件留包、空包按设置处理）。
+  - [PackCountBadge.cs](src/PackCountBadge.cs) / [Options.cs](src/Options.cs) 新增散件【可打包】【打包件数】与包装剩余件数悬停提示；复用 `ModuleEffectIcons` 的 `HandleInnateModSprite` + `ItemSpriteModifier` 旋转翻转补偿机制，新增默认开启、即时生效的「包装数量角标」（`show_pack_count_badge`），在右下角以指南书风像素小牌始终显示剩余件数。
+  - [PackedChemFinisher.cs](src/PackedChemFinisher.cs) 工坊制作新增「山奈德片（致命）」单颗（1.10 mL）与整瓶 8 颗（8.80 mL），名称末尾加「（致命）」/「 (Lethal)」，基础价按 `33 × 1.1 / 0.6` 设为 `61`，街头级（≥60%）及以上稳定致命。
+- **2026-12-01 v0.1.23 酵母搅拌兼容更新（离线构建通过、待实机）**：
+  - [ContraceptiveRecipe.cs](src/ContraceptiveRecipe.cs) 移除 `MachineBlender` 按钮 Transpiler，改为：`WineDirectory.WineYeast` / `WineSuperYeast` 后置及读档后仅启用 `BLENDABLE_TAG`（不写 `CHEM_ITEM_TAG` 也不写持久液体，确保 `ChemX` 不让出），并在 `ChemicalHelper.BlendInto` 上以 `Priority.First` Prefix + `Priority.Last` Finalizer 瞬时注入并清理 `artisan_workshop_yeast`，同时兼容原版手动搅拌、`Auto Blend` 与 `ChemX`（含堆叠搅拌）；关闭制药开关时自动剥离不含 `CHEM_ITEM_TAG` 的 `BLENDABLE_TAG`。
+- **2026-12-01 v0.1.22 热修（离线构建通过、待实机）**：
+  - [ModEntry.cs](src/ModEntry.cs) 订阅 `ModHook.OnModItemDirectoryInit` 并改为只向官方 `ModItemDirectory` 注册/注销全部工坊物品，彻底修复污染原版 `FoodItemDirectory`/`MedsItemDirectory`/`MaterialDirectory` 导致《深空当铺：领地与革命》（Claims & Uprisings）打烊商店刷出工坊空包装的问题。
+  - [RestrictedChemicalPack.cs](src/RestrictedChemicalPack.cs) 为 5 只大号试剂瓶工厂补齐 `ItemMouseDragHandler.current == null` 兜底（避开经验库坑 #22，防止外部工具在非店铺场景探测工厂时 `InitWaterFeature` 空引用）。
+  - [PackagingMachine.Hardcore.cs](src/PackagingMachine.Hardcore.cs) 硬核金属锭扩容改为复用原版 `StartingPerkContent.ConsumeUpgradeMaterial`（叠放锭亦按原版「巧手」20% 概率不消耗）。
+  - [PackedChemFinisher.cs](src/PackedChemFinisher.cs) 面板刷新协程已改走 `ModHelper.StartCoroutine` / `StopCoroutine`，消除 `threads` 后台代码提示。
+- **2026-12-01 连续三项开发候选已构建（均离线通过、待实机）**：
+  1. **工坊整包压制一次分料与扣料**（独立候选 `dist/chem-finisher-batch-test/ArtisanWorkshop`）：所有工坊整包配方共用 `TryPlanPackBatch` / `DistributeBatch` 一次按 `单件剂量 × 件数` 分料并在落位后一次扣料，各杂质均分、余数优先集中到末片并放不下再往前分，每件剂量一致、处理前守恒，普通开窗包、双击容器包和密封包共用，保留原版输出、Pen 与咖啡入口。见 [PackedChemFinisher.cs](src/PackedChemFinisher.cs)。
+  2. **通用化来客整包售卖与内货「顺手牵羊」**（独立候选 `dist/visitor-pack-offers-test/ArtisanWorkshop`）：共用摆货、报价、成交和送客清理，以 `VisitorProfile` 配置货源、暗灯来访条件、货品状态（食物窃贼固定 25% 热度 + 配给站扣库、扒手按单件基础价 ≤17 无标记）与结束钩子；折扣仅对带赃物热度的内货生效，外箱以 0% 修饰的汇总词条显示最高档位与最高热度，原版批发折扣只结算一次，买下后清除临时买入折扣并保留内货热度。见 [ThiefPackOffers.cs](src/ThiefPackOffers.cs)、[PackHeat.cs](src/PackHeat.cs)。
+  3. **独立密封包选项与工坊整包全品类收购**（最终候选 `dist/sealed-packs-test/ArtisanWorkshop` 与默认 `dist/ArtisanWorkshop`，均 115 文件，`<Capabilities />` 为空）：ESC → 选项新增默认关闭、即时生效的「新包装改为密封包」（`sealed_new_packs`），与「新包装双击拆包」独立，覆盖打包机、压制机与来客新产出的 66 款工坊容器包（独立工厂 ID `*_sealed`，无内容窗与子库存，同状态合并存储、末片差异单列，激活全部落位才消耗外包、满格完整回滚，旧容器包按原方式读档）；零分配估价、冷藏保鲜/回温、过夜赃物降温、搜查与售货机均已接入，并补充 `ChemPack` / `LoadSummary` / `Unpack` 计时日志；顾客按内货补充收购由医疗包扩至全部工坊整包，逐件核对收购条件并保留外箱拒收、预算与检查。见 [SealedPacks.cs](src/SealedPacks.cs)、[PackCompatibility.cs](src/PackCompatibility.cs)、[PackVending.cs](src/PackVending.cs) 与 [当前待办](当前待办.md#单物品密封包设计)。
 - **压制机双按钮候选。** 原版「输出」和「工坊制作」并排，共用配置菜单、投料槽和成品区，各自保存所选配方。原版输出回调及每秒状态刷新继续由原版和 Pen 处理。所有工坊菜单项统一走工坊配方注册入口，旧档咖啡与整包选择自动迁移。已构建，布局、存档迁移和 Pen 合装仍待实机。见[测试包](dist/chem-finisher-dual-output-test/ArtisanWorkshop)和[实机待办](当前待办.md#化学压制机整包配方)。
 
 - **第五批测试包**接入两张注射器换图和五款 6×6 农产品包装。芦苇滤芯固定 18 件装满，另外四款至少摆入 33 格出箱，同格数优先多用大件。食用帽菇用原版 `FOOD` 类型与共用 ID 的梦帽菇区分。模板复现、离线选料与构建通过，游戏内权限扫描和玩法回归待验。见[独立测试包](dist/fifth-batch/ArtisanWorkshop)和[第五批贴图清单](当前待办.md#第五批贴图清单)。
@@ -38,9 +63,9 @@
 - **文件袋兼容候选**已独立构建。已定位与「文件袋和卡包」1.3.0 共装时的散件准入冲突，合并原过滤结果和整包例外后待实机验收。水质检测试纸卡顿待复现，源盒打包后清空销毁属于既定行为。容量草案、其他反馈和兼容公告素材见[工坊反馈](当前待办.md#2026-11-28-工坊反馈)。测试目录见[文件袋兼容测试包](dist/card-pouches-compatibility-test/ArtisanWorkshop)。
 - **整包兼容候选**已独立构建。专业储存区按原版过滤器逐件检查工坊包内物品，医疗包可按顾客接受的散件 ID 收购并保留原版拒收限制，冷冻机识别冰淇淋家庭装（外占 3×3，原版冷冻格需升一级）。新增默认开启的「化学压制机整包配方」即时开关供共装 Pen 时关闭。柜台移动消失仍待复现。见[测试包](dist/pack-compatibility-test/ArtisanWorkshop)、[兼容实现](src/PackCompatibility.cs)和[实机待办](当前待办.md#打包整包出售与冰镇)。
 - **化学成型机就绪状态缺译文**已修正。整包与咖啡用原版成型机相同的「就绪」翻译键。见[测试包](dist/chem-finisher-translation-test/ArtisanWorkshop)和[实机待办](当前待办.md#化学压制机整包配方)。
-- **容器悬停估价**现有两项默认关闭的即时开关，分别为「优化容器悬停估价」和「容器按需估价」。覆盖走原版提示且带物品库存的容器。按需估价复用原版左 Alt，持续按住可查看当前容器的估价。独立构建和当前游戏指令核对通过，性能与共装待实机。见[测试包](dist/container-tooltip-test/ArtisanWorkshop)和[实机待办](当前待办.md#打包整包出售与冰镇)。
+- **容器悬停估价**现有两项默认关闭的即时开关，分别为「容器悬停估价」和「容器按需估价」。覆盖走原版提示且带物品库存的容器。按需估价复用原版左 Alt，持续按住可查看当前容器的估价。独立构建和当前游戏指令核对通过，性能与共装待实机。见[测试包](dist/container-tooltip-test/ArtisanWorkshop)和[实机待办](当前待办.md#打包整包出售与冰镇)。
 - **取空后销毁包装**已加入开发版，默认开启，可在 **ESC → 选项 → 匠作工坊** 即时切换。独立构建通过，实机待验。见[选项与范围](项目入口.md#esc-选项开关)及[实机待办](当前待办.md#打包整包出售与冰镇)。
-- **第六批贴图与配方已接入开发版**（2026-11-30）。接入 19 张有效正式图（14 个配方 + 5 只 1×2 大号试剂瓶）：管制化学用品转正并更新 2 只大瓶为 1×2 正式图（[RestrictedChemicalPack.cs](src/RestrictedChemicalPack.cs)）；新增「专业化学用品（基础）」4 份消耗式拆瓶（原版 2 L 透明大瓶「一大瓶酒精」+ 3 只 1×2 大号酸/碱/脂合剂瓶，见 [CommonChemicalPack.cs](src/CommonChemicalPack.cs)）；新增梦尘/梦魇尘各 8 瓶（自动同步压制机整包 16/32 mL）、一盒“零嚼”8 板、四款绷带/植皮片各 9 件、血袋/蓝血各 5 袋、精装鱼子酱 6 罐、罐装梦帽菇（`nonfood_grid` 沿用 6×6 离线模板，≥33 格出箱）与罐装梦魇菇 18 株。同步更新《匠作工坊指南》（8 类共 70 条配方、25 页）与 `build.ps1` 资源清单。离线构建（115 个文件）与静态核对通过，实机待验，见[第六批贴图清单](当前待办.md#第六批贴图清单)。
+- **第六批贴图与配方已接入开发版**（2026-11-30）。接入 19 张有效正式图（14 个配方 + 5 只 1×2 大号试剂瓶）：管制化学用品转正并更新 2 只大瓶为 1×2 正式图（[RestrictedChemicalPack.cs](src/RestrictedChemicalPack.cs)）；新增「专业化学用品（基础）」4 份消耗式拆瓶（原版 2 L 透明大瓶「一大瓶酒精」+ 3 只 1×2 大号酸/碱/脂合剂瓶，见 [CommonChemicalPack.cs](src/CommonChemicalPack.cs)）；新增梦尘/梦魇尘各 8 瓶（自动同步压制机整包 16/32 mL）、一盒“零嚼”8 板、四款绷带/植皮片各 9 件、血袋/蓝血各 5 袋、精装鱼子酱 6 罐、罐装梦帽菇（`nonfood_grid` 沿用 6×6 离线模板，≥33 格出箱）与罐装梦魇菇 18 株。同步更新《匠作工坊指南》（8 类共 70 条配方；0.1.21 起设置章扩为 4 页、全书 26 页，含「打包形式」操作方式与标红优化项分类）与 `build.ps1` 资源清单。离线构建（115 个文件）与静态核对通过，实机待验，见[第六批贴图清单](当前待办.md#第六批贴图清单)。
 - 当前启用商品表共 **70 款**（67 款容器整包 + 1 款不可拆分「大型滤水器」+ 2 款消耗式专业化学用品；避孕套、稀有矿石停产；营养果种子 9 粒装复用原版 `nutrifruit_seed_packet`），详见[packaging.tsv](resources/packaging.tsv)与[贴图任务](当前待办.md#贴图与配方)。
 - 内部测试版的存档与配置迁移已清理，当前验收须使用从未安装过测试版的原版存档。
 - **待实机清单**：统一维护在[当前测试包实机验收](当前待办.md#当前测试包实机验收)（含大包纸巾、配方便签补投、代糖果汁箱与冰箱冰镇、山奈德片/避孕药全流程、暗灯窃贼回归、卸载兼容）。[至纯级提纯耗材](当前待办.md#至纯级提纯耗材草案)暂缓。

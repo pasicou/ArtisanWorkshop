@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "locale": "de",
+  "strings": [
+    {
+      "key": "pack.artisan_workshop_galaxy_blend_pack",
+      "text": "Glas Galaxy Blend"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_cheese_pack",
+      "text": "Laib verarbeiteter Käse"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_meat_pack",
+      "text": "Kiste Peat"
+    },
+    {
+      "key": "pack.artisan_workshop_cat_bar_pack",
+      "text": "Schachtel Cat-Schokoriegel"
+    },
+    {
+      "key": "pack.artisan_workshop_li_eat_snackbar_pack",
+      "text": "Schachtel Li-Eat-Snackriegel"
+    },
+    {
+      "key": "pack.artisan_workshop_beis_icecream_pack",
+      "text": "Familienpackung Beis Vanilleeis"
+    },
+    {
+      "key": "pack.artisan_workshop_raw_meat_grid_pack",
+      "text": "Vakuumverpacktes rohes Fleisch"
+    },
+    {
+      "key": "pack.artisan_workshop_large_fish_fillet_grid_pack",
+      "text": "Vakuumverpacktes Fischfilet"
+    },
+    {
+      "key": "pack.artisan_workshop_eel_fillet_grid_pack",
+      "text": "Aalfilet-Stapel"
+    },
+    {
+      "key": "pack.artisan_workshop_caviar_pack",
+      "text": "Kaviarkiste"
+    },
+    {
+      "key": "pack.artisan_workshop_zerochew_pack",
+      "text": "Schachtel ZeroChew"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_milk_pack",
+      "text": "Kiste Pilk"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_juice_pack",
+      "text": "Kiste Puice"
+    },
+    {
+      "key": "pack.artisan_workshop_soda_red_pack",
+      "text": "Kasten Limo"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_drink_pack",
+      "text": "Kasten Energydrinks"
+    },
+    {
+      "key": "pack.artisan_workshop_toilet_paper_pack_v2",
+      "text": "Großpackung Toilettenpapier"
+    },
+    {
+      "key": "pack.artisan_workshop_paper_towel_pack",
+      "text": "Großpackung Küchenkrepp"
+    },
+    {
+      "key": "pack.artisan_workshop_box_tampon_pack",
+      "text": "Vorratspackung PAX-Tampons"
+    },
+    {
+      "key": "pack.artisan_workshop_shampoo_pack",
+      "text": "Großflasche 4-in-1-Waschgel"
+    },
+    {
+      "key": "pack.artisan_workshop_toothpaste_pack",
+      "text": "Zahnpasta-Vorratspack"
+    },
+    {
+      "key": "pack.artisan_workshop_water_tablet_pack",
+      "text": "Große Flasche Wasserreinigungstabletten"
+    },
+    {
+      "key": "pack.artisan_workshop_water_test_strip_pack",
+      "text": "Große Dose Wasserteststreifen"
+    },
+    {
+      "key": "pack.artisan_workshop_large_water_filter",
+      "text": "Großer Wasserfilter"
+    },
+    {
+      "key": "pack.artisan_workshop_caffeine_pack_v2",
+      "text": "Fläschchen Koffeinpillen"
+    },
+    {
+      "key": "pack.artisan_workshop_salve_pack",
+      "text": "Tiegel Nachtigallsalbe"
+    },
+    {
+      "key": "pack.artisan_workshop_birth_control_pill_pack",
+      "text": "Fläschchen Antibabypillen"
+    },
+    {
+      "key": "pack.artisan_workshop_zyanide_pill_pack",
+      "text": "Fläschchen Zyanid-Pillen"
+    },
+    {
+      "key": "pack.artisan_workshop_fanta_pill_pack",
+      "text": "Fläschchen Phanta-Pillen"
+    },
+    {
+      "key": "pack.artisan_workshop_phagimycin_pill_pack",
+      "text": "Fläschchen Phagimyzin-Pillen"
+    },
+    {
+      "key": "pack.artisan_workshop_unlicensed_phagimycin_pill_pack",
+      "text": "Fläschchen illegale Phagimyzin-Pillen"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_alt_injector_pack",
+      "text": "Packung NoMore-Injektoren"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_injector_pack",
+      "text": "Packung OxyMore-Injektoren"
+    },
+    {
+      "key": "pack.artisan_workshop_large_purple_injector_pack",
+      "text": "Packung Immunivax-Injektoren"
+    },
+    {
+      "key": "pack.artisan_workshop_black_injector_pack",
+      "text": "Packung Synaprest-Injektoren"
+    },
+    {
+      "key": "pack.artisan_workshop_pure_white_injector_pack",
+      "text": "Packung Naloxgone-Injektoren"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_dust_pack",
+      "text": "Große Phiole „Traumstaub“"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_dust_pack",
+      "text": "Große Phiole „Albtraumstaub“"
+    },
+    {
+      "key": "pack.artisan_workshop_bandage_item_pack",
+      "text": "Packung einfache Verbände"
+    },
+    {
+      "key": "pack.artisan_workshop_topical_bandage_item_pack",
+      "text": "Schachtel topische Verbände"
+    },
+    {
+      "key": "pack.artisan_workshop_hemostatic_bandage_item_pack",
+      "text": "Koffer blutstillende Verbände"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_skin_graft_pack",
+      "text": "Schachtel Transgen-Tilapia-Haut"
+    },
+    {
+      "key": "pack.artisan_workshop_blood_bag_pack",
+      "text": "Kühlbox Blutkonserven"
+    },
+    {
+      "key": "pack.artisan_workshop_blue_blood_bag_pack",
+      "text": "Kühlbox „blaues Blut“"
+    },
+    {
+      "key": "pack.artisan_workshop_common_electronic_pack",
+      "text": "Koffer Elektronikteile"
+    },
+    {
+      "key": "pack.artisan_workshop_scrap_metal_pack",
+      "text": "Bündel Metallschrott"
+    },
+    {
+      "key": "pack.artisan_workshop_common_chemical_pack",
+      "text": "Profi-Chemiezubehör (gewöhnlich)"
+    },
+    {
+      "key": "pack.artisan_workshop_restricted_chemical_pack",
+      "text": "Profi-Chemiezubehör (reglementiert)"
+    },
+    {
+      "key": "pack.artisan_workshop_printer_plastic_pack",
+      "text": "Spule 3D-Druck-Filament"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_part_pack",
+      "text": "Koffer Waffenteile"
+    },
+    {
+      "key": "pack.artisan_workshop_common_ore_pack",
+      "text": "Kiste Metallerz"
+    },
+    {
+      "key": "pack.artisan_workshop_metal_ingot_pack",
+      "text": "Stapel Metallbarren"
+    },
+    {
+      "key": "pack.artisan_workshop_nuts_metal_pack",
+      "text": "Schachtel Metallschrauben"
+    },
+    {
+      "key": "pack.artisan_workshop_wire_pack",
+      "text": "Kabelbündel"
+    },
+    {
+      "key": "pack.artisan_workshop_coffee_bean_pack",
+      "text": "Beutel Kaffeebohnen"
+    },
+    {
+      "key": "pack.nutrifruit_seed_packet",
+      "text": "Päckchen Nutrifrucht-Saatgut"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_seed_pack",
+      "text": "Päckchen Traumkappensporen"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_seed_pack",
+      "text": "Päckchen Füllkrautsamen"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_seed_pack",
+      "text": "Päckchen Kaumwollsamen"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_seed_pack",
+      "text": "Päckchen Hydroschilf-Saatgut"
+    },
+    {
+      "key": "pack.artisan_workshop_bloomberry_seed_pack",
+      "text": "Päckchen Blühbeerensamen"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_red_pack",
+      "text": "Packung synthetische Hefe"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_superyeast_pack",
+      "text": "Packung Superhefe"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_pack",
+      "text": "Packung Hefe"
+    },
+    {
+      "key": "pack.artisan_workshop_nutrifruit_grid_pack",
+      "text": "Sack Nutrifrüchte"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_grid_pack",
+      "text": "Bündel Füllkraut"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fiber_grid_pack",
+      "text": "Beutel Kaumwolle"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "text": "Bündel Hydroschilffilter"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_grid_pack",
+      "text": "Korb Mahlkappen"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_chem_grid_pack",
+      "text": "Glas Traumkappen"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_cap_pack",
+      "text": "Glas Albtraumkappen"
+    }
+  ]
+}

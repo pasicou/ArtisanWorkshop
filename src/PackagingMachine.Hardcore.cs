@@ -17,32 +17,27 @@ namespace ArtisanWorkshop
         private readonly GameSlotInventory battery;
 
         private static string Description(bool hardcore) => hardcore
-            ? ModEntry.Text("每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。",
+            ? Loc.Get("item_packaging_machine_hardcore_desc", "每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。",
                 "Uses 2 power per pack. Use a Metal Ingot on the machine to expand both grids.")
-            : ModEntry.Text("放入可打包的商品，再点击打包。", "Load compatible goods, then press Pack.");
+            : Loc.Get("item_packaging_machine_desc", "放入可打包的商品，再点击打包。", "Load compatible goods, then press Pack.");
 
         private void ConfigureHardcore(MachineryButton button)
         {
             HardcoreMachines.Add(machine, this);
             MachineHelper.SetupBatterySlot(battery, machine);
-            var acceptsPowerSource = battery.mayInventoryAddItemFunc;
-            battery.mayInventoryAddItemFunc = (item, slot) => UsesStoredEnergy(item) && acceptsPowerSource(item, slot);
-            button.SetDescription(ModEntry.Text("打包需要可供电的电池，每包耗电 2 点。",
-                "Insert a battery with at least 2 energy per pack."));
+            battery.onSlotAddItemEndFunc += (_, __, ___) => ScheduleAutoPack();
+            button.SetDescription(Loc.Get("machine_hardcore_power_desc", "打包需要可供电的电源，每包耗电 2 点。",
+                "Insert a power source with at least 2 energy per pack."));
         }
 
-        // Converters and hypertech batteries can supply power without consuming stored energy.
-        private static bool UsesStoredEnergy(GameItem item) => item != null &&
-            !CurrentConverterHelper.IsCurrentConverter(item) && !HypertechBatteryHelper.IsHypertechBattery(item);
-
         private bool HasPower() => !Options.HardcorePackingActive ||
-            (UsesStoredEnergy(battery.childItem) && PowerHelper.CanDrawPowerSource(battery.childItem, PowerPerPack));
+            PowerHelper.CanDrawPowerSource(battery.childItem, PowerPerPack);
 
         private bool PayForPack()
         {
             if (!Options.HardcorePackingActive) return true;
             GameItem powerSource = battery.childItem;
-            return UsesStoredEnergy(powerSource) && PowerHelper.DrawPowerSource(powerSource, PowerPerPack);
+            return powerSource != null && PowerHelper.DrawPowerSource(powerSource, PowerPerPack);
         }
 
         private int UpgradeLevel => Math.Max(0, Math.Min(MaxUpgradeLevel, machine.GetTagReadonly(UpgradeLevelTag).GetInt()));
@@ -69,8 +64,8 @@ namespace ArtisanWorkshop
             int level = UpgradeLevel + 1;
             ApplyLevel(level);
             machine.ModifyTag(UpgradeLevelTag, state => state.Enable().SetInt(level));
-            if (ingot.unitCount == 1) ingot.Destroy();
-            else ingot.GetSplitItem(1).Destroy();
+            if (ingot.unitCount == 1) StartingPerkContent.ConsumeUpgradeMaterial(ingot);
+            else if (!StartingPerk.IsTinkerer() || !RNG.Roll(20)) ingot.GetSplitItem(1).Destroy();
         }
 
         [HarmonyPatch(typeof(StorageExpansionHelper), nameof(StorageExpansionHelper.RestoreTabs))]

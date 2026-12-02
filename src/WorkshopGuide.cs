@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
-using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
 
 namespace ArtisanWorkshop
 {
@@ -33,24 +31,17 @@ namespace ArtisanWorkshop
             if (registered) return;
             registered = true;
             ModHelper.OnPaperOpened(ModEntry.Id, BookId, Bind);
-            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
 
         internal static void Unregister()
         {
             if (!registered) return;
             registered = false;
-            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
             requestedLanguage = null;
             appliedLanguage = null;
             warned = false;
             Editions.Clear();
             ModHelper.RemovePaperBooks(ModEntry.Id);
-        }
-
-        private static void OnLocaleChanged(Locale _)
-        {
-            if (ModEntry.Enabled) RefreshLocalization();
         }
 
         internal static void RefreshLocalization()
@@ -86,31 +77,19 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static string TryGetLocaleCode()
-        {
-            try
-            {
-                return LocalizationSettings.SelectedLocale?.Identifier.Code;
-            }
-            catch
-            {
-                return null;
-            }
-        }
+        private static string TryGetLocaleCode() =>
+            Loc.TryGetReadyLocaleCode(out string code) ? code : null;
 
-        private static string BundledLocale(string code)
-        {
-            return code != null && code.StartsWith("zh", StringComparison.OrdinalIgnoreCase)
-                ? "zh-cn" : "en-us";
-        }
+        private static string BundledLocale(string code) => Loc.BundledLocale(code);
 
         private static void Apply(string code)
         {
-            string[] candidates = { BundledLocale(code), "en-us", "zh-cn" };
+            string lower = string.IsNullOrEmpty(code) ? "en-us" : code.ToLowerInvariant();
+            string[] candidates = { lower, BundledLocale(lower), "en-us", "zh-cn" };
             var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (string locale in candidates)
             {
-                if (!seen.Add(locale)) continue;
+                if (string.IsNullOrEmpty(locale) || !seen.Add(locale)) continue;
                 if (appliedLanguage == locale) return;
                 PaperBookData book = LoadEdition(locale);
                 if (book == null) continue;
@@ -135,7 +114,9 @@ namespace ArtisanWorkshop
         {
             string path = "lang/" + locale + "/" + BookId + ".json";
             if (Editions.TryGetValue(path, out PaperBookData cached)) return cached;
-            string json = ModHelper.ReadModFileText(ModEntry.Id, path);
+            string json = ModHelper.ReadModDataFileText(ModEntry.Id, path);
+            if (string.IsNullOrEmpty(json))
+                json = ModHelper.ReadModFileText(ModEntry.Id, path);
             if (string.IsNullOrEmpty(json)) return null;
             PaperBookData data = PaperJson.ParseBook(json, path);
             if (data == null || data.id != BookId) return null;

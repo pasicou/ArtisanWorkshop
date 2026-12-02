@@ -13,8 +13,8 @@ namespace ArtisanWorkshop
         {
             GameItem pack = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(pack, "common_chemical_pack");
-            pack.name = ModEntry.Text("专业化学用品（基础）", "Pro Basic Chemical Supplies");
-            pack.shortDescription = ModEntry.Text(
+            pack.name = Loc.Get("item_common_chem_pack_name", "专业化学用品（基础）", "Pro Basic Chemical Supplies");
+            pack.shortDescription = Loc.Get("item_common_chem_pack_desc",
                 "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。",
                 "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, and a 600 mL lipobond bottle. Leave room for all four.");
             pack.SetGameItemType("CHEMICAL_SUPPLIES");
@@ -27,15 +27,15 @@ namespace ArtisanWorkshop
 
         internal static GameItem CreateAcidBottle() => RestrictedChemicalPack.CreateBottle(
             AcidId, "large_acid_bottle", "med_bottle_red", 1000, 12,
-            ModEntry.Text("大号酸性溶液瓶", "Large Acid Bottle"));
+            Loc.Get("item_large_acid_bottle_name", "大号酸性溶液瓶", "Large Acid Bottle"));
 
         internal static GameItem CreateBaseBottle() => RestrictedChemicalPack.CreateBottle(
             BaseId, "large_base_bottle", "med_bottle_blue", 1000, 12,
-            ModEntry.Text("大号碱性溶液瓶", "Large Base Bottle"));
+            Loc.Get("item_large_base_bottle_name", "大号碱性溶液瓶", "Large Base Bottle"));
 
         internal static GameItem CreateLipobondBottle() => RestrictedChemicalPack.CreateBottle(
             LipobondId, "large_lipobond_bottle", "med_bottle_small_pink", 600, 4,
-            ModEntry.Text("大号脂合剂瓶", "Large Lipobond Agent Bottle"));
+            Loc.Get("item_large_lipobond_bottle_name", "大号脂合剂瓶", "Large Lipobond Agent Bottle"));
 
         private static void Unpack(GameItem pack)
         {
@@ -54,7 +54,7 @@ namespace ArtisanWorkshop
                 lipobond = DirectoryMaster.Item(LipobondId);
                 if (alcohol == null || acid == null || baseBottle == null || lipobond == null) return;
 
-                alcohol.name = ModEntry.Text("一大瓶酒精", "Large Alcohol Bottle");
+                alcohol.name = Loc.Get("item_large_alcohol_bottle_name", "一大瓶酒精", "Large Alcohol Bottle");
                 WaterHelper.AddLiquid(alcohol, "alcohol", 1400000);
                 WaterHelper.AddLiquid(alcohol, "water", 600000);
 

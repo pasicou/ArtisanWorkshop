@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "locale": "ja",
+  "strings": [
+    {
+      "key": "settings_warn_restart",
+      "text": "ゲームの再起動"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "（既存セーブでオフにする前に、関連アイテムと液体を処分してください）"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "（既存セーブでオフにする前に、装着済みのろ過器を取り出してください）"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "オン／オフ切り替え前に、すべての梱包機の投入・出力・電源・説明書スロットを空にしてセーブしてください。"
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "薬品「至純級」グレード"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "純度100%の薬品が「至純級」（価値+250%、贅沢品タグ）になります。メインメニュー変更はロード時反映、ゲーム内変更は{0}が必要です。"
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "ジアン化物錠剤＆避妊薬の製作"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "スラグ回収チップ、黄晶スラグ、酵母のブレンダー処理＆スキャン、2系統の化学反応、レシピメモを有効化します。{0}メインメニュー変更はロード時反映、ゲーム内変更は{1}が必要です。"
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "大容量ろ過水容器"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "水差し（2枠）と貯水タンク（3枠）にろ過器スロットを追加し、注水・移し替え時に順次ろ過します。{0}メインメニュー変更はロード時反映、ゲーム内変更は{1}が必要です。"
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "循環式養殖システム水タンク拡張"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "金属くずやインゴットで循環式養殖システムの水タンクを最大50 Lまで拡張できます（拡張済み容量は維持）。メインメニュー変更はロード時反映、ゲーム内変更は{0}が必要です。"
+    },
+    {
+      "key": "settings_double_click_label",
+      "text": "新規パックをダブルクリックで一括展開"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "オンにすると、以降に作られるパックは内容ウィンドウを開かずダブルクリックで全展開されます。既存パックはそのまま。即時反映。"
+    },
+    {
+      "key": "settings_sealed_packs_label",
+      "text": "新規パックを密封パック化"
+    },
+    {
+      "key": "settings_sealed_packs_tip",
+      "text": "梱包機・化学フィニッシャー・来客の新規パックを内部インベントリなしの単一密封アイテムにし、大量製作・ロード・ホバー時の負荷を軽減します。既存パックは維持。ダブルクリック設定とは独立。即時反映。"
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "空になったパックを自動破棄"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "最後の1個を取り出すか使い切ると、空のパックを自動で破棄します。オフで空パックを残せます。即時反映。"
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "パック残数バッジ"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "パックアイコンの右下に現在の残り個数を表示します。即時反映。"
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "梱包機ハードコアモード"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "梱包機の価格が550になり、1梱包につき2電力消費、投入・出力ともに6×6から開始（インゴットで拡張可）。{0}メインメニュー変更はロード時反映、ゲーム内変更は{1}が必要です。"
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "化学フィニッシャーのパックレシピ"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "「工房製作」でパックレシピを使用できるようにします。オフの間は選択中のパックを一時停止し、再オンで復元します。即時反映。"
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "容器ホバー評価の最適化"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "インベントリ付き容器にカーソルを合わせた際の重複評価計算を軽減します。即時反映。"
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "容器のオンデマンド評価"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "容器にカーソルを合わせた際、左Altキー（詳細ツールチップキー）を押している間だけ評価額を計算・表示します。交渉価格は通常通り表示。即時反映。"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "locale": "fr",
+  "strings": [
+    {
+      "key": "item_packaging_machine_name",
+      "text": "Machine d'emballage"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "Chargez des articles compatibles, puis appuyez sur Emballer."
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "Consomme 2 d'énergie par colis. Utilisez un Lingot de métal sur la machine pour agrandir les deux grilles."
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "Ouvrez pour retirer le contenu."
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "Colis scellé. Activez pour déballer tout le contenu."
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "Activez pour déballer tout le contenu."
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "Café"
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "Grand filtre à eau"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "Assemblé à partir de 6 filtres à eau, avec 9x la durabilité maximale. Ne peut pas être déballé."
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "Matériel chimique pro (commun)"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "Activez pour obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique et 600 mL d'agent lipo-agglomérant. Prévoyez de la place pour les quatre."
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "Grande bouteille d'alcool"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "Grande bouteille de solution acide"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "Grande bouteille de solution basique"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "Grande bouteille d'agent lipo-agglomérant"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "Matériel chimique pro (interdit)"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "Activez pour obtenir 2 L de N-Methylol basique et 1 L d'agent réducteur. Prévoyez de la place pour les deux."
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "Grande bouteille de N-Methylol basique"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "Grande bouteille d'agent réducteur"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "Puce de récupération de scories"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "Installez dans un four pour récupérer des scories à cristaux jaunes à partir de minerai de métal."
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "Scories à cristaux jaunes"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "À traiter dans un mixeur."
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "Autrefois, les ouvriers récupéraient les éclats jaunes dans les bennes à scories pour en faire de fausses pierres précieuses à leurs enfants."
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "Poudre de cristal jaune"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "Extrait de cristal jaune"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "Extrait de levure"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "Intermédiaire stéroïdien"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "Formule : {0}"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "Étape 1 : Récupérer les scories\n- Installez une puce de récupération de scories dans le four et fondez du minerai de métal.\nÉtape 2 : Extraction acide\n- Passez les scories au mixeur, ajoutez de l'acide et chauffez à 85–95 °C pour obtenir l'extrait de cristal jaune.\nÉtape 3 : Conversion\n- Refroidissez à 45–55 °C et ajoutez de la base (il doit rester de la base après neutralisation de l'acide).\nÉtape 4 : Filtration et évaporation\n- Filtrez les débris avec du koton tissé, puis séchez à l'évaporateur.\nÉtape 5 : Finition\n- Sélectionnez Zyanide au poste de finition (0,6 mL de matière sèche par pilule)."
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "Étape 1 : Préparer les ingrédients\n- Mixez de la levure ou de la super levure. Préparez un mélange contenant de la matière végétale (ex. amanite comestible mixée).\nÉtape 2 : Fermentation\n- Mélangez matière végétale et extrait de levure à environ 8:1, puis maintenez à 28–40 °C pour obtenir l'intermédiaire stéroïdien.\nÉtape 3 : Conversion\n- Chauffez le même récipient à 45–55 °C pour le convertir en contraceptif.\nÉtape 4 : Filtration et évaporation\n- Filtrez les résidus avec un filtre à eau standard, puis séchez à l'évaporateur.\nÉtape 5 : Finition\n- Sélectionnez Pilules contraceptives au poste de finition (0,1 mL de matière sèche par pilule)."
+    }
+  ]
+}

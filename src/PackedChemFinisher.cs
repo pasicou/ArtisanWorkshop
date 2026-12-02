@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
+using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace ArtisanWorkshop
 {
@@ -16,6 +17,12 @@ namespace ArtisanWorkshop
         private const string RecipePrefix = ModEntry.Id + ":";
         private const string PackOption = RecipePrefix + "pack:";
         private const string CoffeeOption = RecipePrefix + "coffee";
+        private const string LethalZyanideSingleOption = RecipePrefix + "lethal_zyanide_pill";
+        private const string LethalZyanidePackOption = PackOption + "lethal_zyanide_pill";
+        private const string ZyanideItemId = "zyanide_pill";
+        private const string ZyanideLiquidId = "zyanide";
+        private const int LethalZyanideVolume = 1100;
+        private const long LethalZyanideUnitValue = 61L;
         private const string LegacyPackMode = ModEntry.Id + "_chem_finisher_pack";
         private const string LegacyCoffeeMode = ModEntry.Id + "_chem_finisher_coffee";
         private const string ReadyStatusKey = "mech_turbo_booster_status_ready";
@@ -110,8 +117,27 @@ namespace ArtisanWorkshop
                         ? ReadyStatusKey : InsufficientStatusKey,
                     controls => controls.ProduceCoffee());
 
+            if ((selectedId == null || selectedId == LethalZyanideSingleOption) && DirectoryMaster.Has<GameItem>(ZyanideItemId))
+                yield return new WorkshopRecipe(LethalZyanideSingleOption, LethalZyanideName(), LethalZyanideVolume, true,
+                    source => PackStatus(source, true, LethalZyanideVolume),
+                    controls => controls.ProduceLethalZyanideSingle());
+
             if (!Options.PackedChemRecipes || (selectedId != null &&
                 !selectedId.StartsWith(PackOption, StringComparison.Ordinal))) yield break;
+
+            if (selectedId == null || selectedId == LethalZyanidePackOption)
+            {
+                var zyanidePack = FindPackaging(ZyanideItemId);
+                if (zyanidePack != null)
+                {
+                    var lethalRecipe = CreateLethalZyanideRecipe();
+                    long lethalPackVolume = Required(lethalRecipe, zyanidePack);
+                    yield return new WorkshopRecipe(LethalZyanidePackOption,
+                        PackName(lethalRecipe, zyanidePack), lethalPackVolume, true,
+                        source => PackStatus(source, true, lethalPackVolume),
+                        controls => controls.ProducePack(lethalRecipe, zyanidePack, ApplyLethalZyanideSpec));
+                }
+            }
 
             foreach (var recipe in ChemFinisherRecipe.chemFinisherRecipes)
             {
@@ -126,12 +152,33 @@ namespace ArtisanWorkshop
             }
         }
 
+        private static string LethalZyanideName() =>
+            LocHelper.GetLocalizedItem("item_zyanide_pill_name") + Loc.Get("ui_lethal_suffix", "（致命）", " (Lethal)");
+
+        private static ChemFinisherRecipe CreateLethalZyanideRecipe() => new ChemFinisherRecipe
+        {
+            identifier = ZyanideItemId,
+            displayName = LethalZyanideName(),
+            requiredVolume = LethalZyanideVolume,
+            isRequireDry = true,
+            activeIngredientId = ZyanideLiquidId
+        };
+
+        private static void ApplyLethalZyanideSpec(GameItem pill)
+        {
+            if (pill == null) return;
+            string suffix = Loc.Get("ui_lethal_suffix", "（致命）", " (Lethal)");
+            if (!string.IsNullOrEmpty(pill.name) && !pill.name.EndsWith(suffix, StringComparison.Ordinal))
+                pill.name += suffix;
+            pill.unitValue = LethalZyanideUnitValue;
+        }
+
         private static long Required(ChemFinisherRecipe recipe, PackagingRecipe packaging) =>
             (long)recipe.requiredVolume * packaging.Count;
 
         private static string PackName(ChemFinisherRecipe recipe, PackagingRecipe packaging) =>
-            ModEntry.Text($"{recipe.displayName}（整包 ×{packaging.Count}）",
-                $"{recipe.displayName} (Pack of {packaging.Count})");
+            Loc.Format("ui_chem_pack_recipe_name", "{0}（整包 ×{1}）", "{0} (Pack of {1})",
+                recipe.displayName, packaging.Count);
 
         private static string PackStatus(GameItem source, bool requiresDry, long volume)
         {
@@ -243,10 +290,10 @@ namespace ArtisanWorkshop
                     6, HorizontalAlignmentOptions.Center, uppercase: false);
                 status = new MachineryText(StatusText(NoTargetStatusKey),
                     6, HorizontalAlignmentOptions.Center, uppercase: false);
-                button = new MachineryButton(ModEntry.Text("工坊制作", "Workshop Craft"));
+                button = new MachineryButton(Loc.Get("ui_workshop_craft", "工坊制作", "Workshop Craft"));
                 button.SetCallback(Produce);
                 button.Disable();
-                panel = MachineHelper.Panel(ModEntry.Text("工坊配方", "Workshop Recipe"),
+                panel = MachineHelper.Panel(Loc.Get("ui_workshop_recipe", "工坊配方", "Workshop Recipe"),
                     MachineryStack.Vertical(target, status, button), ModEntry.Id + "_chem_finisher");
                 row.Add(panel);
                 window.openCallback += OnOpen;
@@ -302,24 +349,33 @@ namespace ArtisanWorkshop
                 LoadSelection();
                 window.FixBounds();
                 StopRefresh();
-                if (panel.handler.gameObject.activeInHierarchy)
-                    refreshRoutine = panel.handler.StartCoroutine(RefreshWhileOpen());
+                if (panel.handler != null && panel.handler.gameObject.activeInHierarchy)
+                    refreshRoutine = ModHelper.StartCoroutine(ModEntry.Id, RefreshWhileOpen());
             }
 
             private void StopRefresh()
             {
                 if (refreshRoutine == null) return;
-                panel.handler.StopCoroutine(refreshRoutine);
+                ModHelper.StopCoroutine(ModEntry.Id, refreshRoutine);
                 refreshRoutine = null;
             }
 
             private IEnumerator RefreshWhileOpen()
             {
                 var delay = new WaitForSecondsRealtime(1f);
-                while (ModEntry.Enabled && panel.handler.gameObject.activeInHierarchy)
+                try
                 {
-                    yield return delay;
-                    Refresh();
+                    while (ModEntry.Enabled && panel.handler != null && panel.handler.gameObject.activeInHierarchy)
+                    {
+                        yield return delay;
+                        if (!ModEntry.Enabled || panel.handler == null || !panel.handler.gameObject.activeInHierarchy)
+                            yield break;
+                        Refresh();
+                    }
+                }
+                finally
+                {
+                    refreshRoutine = null;
                 }
             }
 
@@ -393,55 +449,37 @@ namespace ArtisanWorkshop
                 }
             }
 
-            internal void ProducePack(ChemFinisherRecipe recipe, PackagingRecipe packaging)
+            internal void ProduceLethalZyanideSingle()
             {
                 var source = input.childItem;
                 if (producing || SaveManager.IsDecoding || source == null ||
-                    !GeneralHelper.IsItemEffectivelyOwned(machine) ||
-                    (recipe.isRequireDry && WaterHelper.IsWet(source))) return;
+                    !GeneralHelper.IsItemEffectivelyOwned(machine) || WaterHelper.IsWet(source)) return;
 
+                var recipe = CreateLethalZyanideRecipe();
                 int[] originalParts = WaterHelper.GetLiquidParts(source);
-                if (originalParts.Sum(value => (long)value) < Required(recipe, packaging)) return;
-                int[] remaining = (int[])originalParts.Clone();
-                var products = new List<GameItem>();
-                GameItem pack = null;
+                int activeIndex = ResolveActiveIngredientIndex(recipe);
+                if (!TryPlanPackBatch(originalParts, LethalZyanideVolume, 1, activeIndex, out var plan) ||
+                    plan.Groups.Count == 0) return;
+
+                GameItem product = null;
                 bool committed = false;
                 producing = true;
                 try
                 {
-                    pack = DirectoryMaster.Item(packaging.OutputId);
-                    pendingOutput = pack;
-                    SlotMarker slot = output.TryFindOneValidInventorySlot(pack);
+                    product = DirectoryMaster.Item(ZyanideItemId);
+                    if (product == null) return;
+                    WriteParts(product, plan.Groups[0].Ingredients);
+                    MachineChemFinisher.IntroduceImpurity(product, MachineChemFinisher.GetLoss(machine));
+                    ChemicalProductHelper.GradeProduct(product);
+                    ApplyLethalZyanideSpec(product);
+
+                    SlotMarker slot = output.TryFindOneValidInventorySlot(product);
                     if (slot == null || slot.inventory != output || slot.targetItem != null ||
-                        slot.numTransfer < pack.unitCount) return;
+                        slot.numTransfer < product.unitCount || slot.TryAcceptOnce(product.unitCount) != product.unitCount) return;
 
-                    int loss = MachineChemFinisher.GetLoss(machine);
-                    var portions = new List<Portion>();
-                    for (int i = 0; i < packaging.Count; i++)
-                    {
-                        int[] ingredients = WaterHelper.SplitProportionally(remaining, recipe.requiredVolume);
-                        for (int j = 0; j < remaining.Length; j++) remaining[j] -= ingredients[j];
-                        GameItem product = DirectoryMaster.Item(recipe.identifier);
-                        products.Add(product);
-                        var portion = portions.Find(previous => previous.Ingredients.SequenceEqual(ingredients));
-                        if (portion == null)
-                        {
-                            WriteParts(product, ingredients);
-                            MachineChemFinisher.IntroduceImpurity(product, loss);
-                            ChemicalProductHelper.GradeProduct(product);
-                            portions.Add(new Portion(ingredients, product));
-                        }
-                        else
-                        {
-                            portion.Apply(product);
-                        }
-                        if (!PackagingMachine.TryMoveWholeItem(pack, product)) return;
-                    }
-
-                    if (slot.TryAcceptOnce(pack.unitCount) != pack.unitCount) return;
                     try
                     {
-                        WriteParts(source, remaining);
+                        WriteParts(source, plan.Remaining);
                     }
                     catch
                     {
@@ -449,20 +487,252 @@ namespace ArtisanWorkshop
                         throw;
                     }
                     committed = true;
-                    DoubleClickUnpack.MarkIfEnabled(pack);
+                    WaterFeatureHelper.OnLiquidContainerPourOutOf(source);
+                    AchievementTracker.Instance.CheckLabPure(product);
+                }
+                finally
+                {
+                    producing = false;
+                    if (!committed) product?.Destroy();
+                }
+            }
+
+            internal void ProducePack(ChemFinisherRecipe recipe, PackagingRecipe packaging, Action<GameItem> customize = null)
+            {
+                var source = input.childItem;
+                if (producing || SaveManager.IsDecoding || source == null ||
+                    !GeneralHelper.IsItemEffectivelyOwned(machine) ||
+                    (recipe.isRequireDry && WaterHelper.IsWet(source))) return;
+
+                int[] originalParts = WaterHelper.GetLiquidParts(source);
+                int activeIndex = ResolveActiveIngredientIndex(recipe);
+                if (!TryPlanPackBatch(originalParts, recipe.requiredVolume, packaging.Count, activeIndex, out var plan)) return;
+
+                bool useSealed = Options.SealedPacks && packaging.SupportsSealed &&
+                    DirectoryMaster.Has<GameItem>(packaging.SealedOutputId);
+                long started = Stopwatch.GetTimestamp();
+                var products = new List<GameItem>(useSealed ? plan.Groups.Count : packaging.Count);
+                GameItem pack = null;
+                bool committed = false;
+                producing = true;
+                try
+                {
+                    pack = DirectoryMaster.Item(useSealed ? packaging.SealedOutputId : packaging.OutputId);
+                    if (pack == null) return;
+                    pendingOutput = pack;
+                    SlotMarker slot = output.TryFindOneValidInventorySlot(pack);
+                    if (slot == null || slot.inventory != output || slot.targetItem != null ||
+                        slot.numTransfer < pack.unitCount) return;
+
+                    int loss = MachineChemFinisher.GetLoss(machine);
+                    if (useSealed)
+                    {
+                        var payload = new SealedPacks.SealedPayload();
+                        var mergeIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+                        foreach (BatchGroup group in plan.Groups)
+                        {
+                            GameItem sample = DirectoryMaster.Item(recipe.identifier);
+                            if (sample == null) return;
+                            products.Add(sample);
+                            WriteParts(sample, group.Ingredients);
+                            MachineChemFinisher.IntroduceImpurity(sample, loss);
+                            ChemicalProductHelper.GradeProduct(sample);
+                            customize?.Invoke(sample);
+                            var entry = SealedPacks.CaptureEntry(sample, group.Count);
+                            SealedPacks.AddOrMergeEntry(payload, mergeIndex, entry);
+                        }
+                        SealedPacks.WritePayload(pack, payload);
+                    }
+                    else
+                    {
+                        foreach (BatchGroup group in plan.Groups)
+                        {
+                            Portion portion = null;
+                            for (int i = 0; i < group.Count; i++)
+                            {
+                                GameItem product = DirectoryMaster.Item(recipe.identifier);
+                                if (product == null) return;
+                                products.Add(product);
+                                if (portion == null)
+                                {
+                                    WriteParts(product, group.Ingredients);
+                                    MachineChemFinisher.IntroduceImpurity(product, loss);
+                                    ChemicalProductHelper.GradeProduct(product);
+                                    portion = new Portion(group.Ingredients, product);
+                                }
+                                else
+                                {
+                                    portion.Apply(product);
+                                }
+                                customize?.Invoke(product);
+                                if (!PackagingMachine.TryMoveWholeItem(pack, product)) return;
+                            }
+                        }
+                    }
+
+                    if (slot.TryAcceptOnce(pack.unitCount) != pack.unitCount) return;
+                    try
+                    {
+                        WriteParts(source, plan.Remaining);
+                    }
+                    catch
+                    {
+                        WriteParts(source, originalParts);
+                        throw;
+                    }
+                    committed = true;
+                    if (!useSealed) DoubleClickUnpack.MarkIfEnabled(pack);
                     WaterFeatureHelper.OnLiquidContainerPourOutOf(source);
                     foreach (var product in products) AchievementTracker.Instance.CheckLabPure(product);
+
+                    string mode = useSealed ? "sealed" : (Options.DoubleClickUnpack ? "doubleClick" : "open");
+                    double craftMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
+                    Debug.Log(FormattableString.Invariant(
+                        $"[ArtisanWorkshop] ChemPack id={recipe.identifier} mode={mode} count={packaging.Count} groups={plan.Groups.Count} craftMs={craftMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
                 }
                 finally
                 {
                     pendingOutput = null;
                     producing = false;
-                    if (!committed)
+                    if (useSealed)
+                    {
+                        // Temporary grading samples are never placed in inventory and are always destroyed.
+                        foreach (var sample in products) sample?.Destroy();
+                        if (!committed) pack?.Destroy();
+                    }
+                    else if (!committed)
                     {
                         foreach (var product in products) product.Destroy();
                         pack?.Destroy();
                     }
                 }
+            }
+        }
+
+        internal static int ResolveActiveIngredientIndex(ChemFinisherRecipe recipe)
+        {
+            if (recipe != null && !string.IsNullOrEmpty(recipe.activeIngredientId))
+            {
+                for (int i = 0; i < Liquid.Liquids.Count; i++)
+                    if (Liquid.Liquids[i].identifier == recipe.activeIngredientId) return i;
+            }
+            return -1;
+        }
+
+        internal static bool TryPlanPackBatch(int[] sourceParts, int unitDose, int count, int activeIndex, out BatchPlan plan)
+        {
+            plan = null;
+            if (sourceParts == null || unitDose <= 0 || count <= 0) return false;
+            long totalRequired = (long)unitDose * count;
+            if (totalRequired <= 0 || totalRequired > int.MaxValue) return false;
+
+            long available = 0;
+            for (int i = 0; i < sourceParts.Length; i++)
+                if (sourceParts[i] > 0) available += sourceParts[i];
+            if (available < totalRequired) return false;
+
+            // Single proportional split for the whole pack, then one-time remainder writeback on commit.
+            int[] batchParts = WaterHelper.SplitProportionally(sourceParts, (int)totalRequired);
+            long batchTotal = 0;
+            for (int i = 0; i < batchParts.Length; i++) batchTotal += batchParts[i];
+            if (batchTotal != totalRequired) return false;
+
+            int[] remaining = new int[sourceParts.Length];
+            for (int i = 0; i < sourceParts.Length; i++)
+                remaining[i] = Math.Max(0, sourceParts[i] - batchParts[i]);
+
+            var groups = DistributeBatch(batchParts, unitDose, count, activeIndex);
+            plan = new BatchPlan(remaining, groups);
+            return true;
+        }
+
+        internal static List<BatchGroup> DistributeBatch(int[] batchParts, int unitDose, int count, int activeIndex)
+        {
+            int liquidCount = batchParts.Length;
+            var pieces = new int[count][];
+            var capacity = new int[count];
+            for (int p = 0; p < count; p++)
+            {
+                pieces[p] = new int[liquidCount];
+                capacity[p] = unitDose;
+            }
+
+            // First evenly divide each impurity across all pieces.
+            for (int k = 0; k < liquidCount; k++)
+            {
+                if (k == activeIndex || batchParts[k] <= 0) continue;
+                int baseShare = batchParts[k] / count;
+                if (baseShare <= 0) continue;
+                for (int p = 0; p < count; p++)
+                {
+                    pieces[p][k] = baseShare;
+                    capacity[p] -= baseShare;
+                }
+            }
+
+            // Concentrate impurity remainders into the last piece first, spilling backward if full.
+            for (int k = 0; k < liquidCount; k++)
+            {
+                if (k == activeIndex || batchParts[k] <= 0) continue;
+                int remainder = batchParts[k] % count;
+                for (int p = count - 1; p >= 0 && remainder > 0; p--)
+                {
+                    if (capacity[p] <= 0) continue;
+                    int take = Math.Min(remainder, capacity[p]);
+                    pieces[p][k] += take;
+                    capacity[p] -= take;
+                    remainder -= take;
+                }
+            }
+
+            // Fill remaining dose capacity with the active ingredient so every piece has exact unitDose.
+            if (activeIndex >= 0 && activeIndex < liquidCount)
+            {
+                for (int p = 0; p < count; p++)
+                {
+                    pieces[p][activeIndex] = capacity[p];
+                    capacity[p] = 0;
+                }
+            }
+
+            // Merge identical compositions while preserving front-to-back order.
+            var groups = new List<BatchGroup>();
+            for (int p = 0; p < count; p++)
+            {
+                int[] current = pieces[p];
+                if (groups.Count > 0 && groups[groups.Count - 1].Ingredients.SequenceEqual(current))
+                {
+                    groups[groups.Count - 1].Count++;
+                }
+                else
+                {
+                    groups.Add(new BatchGroup(current, 1));
+                }
+            }
+            return groups;
+        }
+
+        internal sealed class BatchPlan
+        {
+            internal readonly int[] Remaining;
+            internal readonly List<BatchGroup> Groups;
+
+            internal BatchPlan(int[] remaining, List<BatchGroup> groups)
+            {
+                Remaining = remaining;
+                Groups = groups;
+            }
+        }
+
+        internal sealed class BatchGroup
+        {
+            internal readonly int[] Ingredients;
+            internal int Count;
+
+            internal BatchGroup(int[] ingredients, int count)
+            {
+                Ingredients = ingredients;
+                Count = count;
             }
         }
 

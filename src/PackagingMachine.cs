@@ -11,6 +11,7 @@ namespace ArtisanWorkshop
     internal sealed partial class PackagingMachine
     {
         internal const string Id = "artisan_workshop_packaging_machine";
+        private const string AutoPackTag = ModEntry.Id + "_auto_pack";
         private const long Price = 150;
         private const int InventoryColumns = 18;
         private const int InventoryRows = 10;
@@ -21,10 +22,12 @@ namespace ArtisanWorkshop
         private readonly GameGridInventory output;
         private readonly GameSlotInventory manual;
         private readonly MachineryPanel powerPanel;
+        private readonly MachineryRadioButton autoPackToggle;
         private readonly GameItem machine;
         private GameItem pendingOutput;
         private int packingGeneration = -1;
         private int inputRevision;
+        private bool autoPackScheduled;
 
         private struct TransferTiming
         {
@@ -134,32 +137,50 @@ namespace ArtisanWorkshop
             output = new GameGridInventory(width, height);
             battery = new GameSlotInventory();
             manual = new GameSlotInventory();
-            var button = new MachineryButton(ModEntry.Text("打包", "Pack"));
-            var inputPanel = MachineHelper.Panel(ModEntry.Text("投料", "Input"), input, "storage");
-            var controlPanel = MachineHelper.Panel(null, button, "control");
-            var outputPanel = MachineHelper.Panel(ModEntry.Text("成品", "Output"), output, "output");
+            var button = new MachineryButton(Loc.Get("machine_btn_pack", "打包", "Pack"));
+            autoPackToggle = new MachineryRadioButton(Loc.Get("machine_auto_pack", "自动打包", "Auto Pack"), false, OnAutoPackToggled)
+                .SetDescription(Loc.Get("machine_auto_pack_desc",
+                    "勾选后，投料区放入物品、成品区腾出空位或电池就绪时自动触发打包。",
+                    "When checked, automatically packs when items enter Input, Output frees space, or power is restored."));
+            var inputPanel = MachineHelper.Panel(Loc.Get("machine_panel_input", "投料", "Input"), input, "storage");
+            var controlPanel = MachineHelper.Panel(null, MachineryStack.Vertical(button, autoPackToggle), "control");
+            var outputPanel = MachineHelper.Panel(Loc.Get("machine_panel_output", "成品", "Output"), output, "output");
             powerPanel = MachineHelper.PowerPanel(battery);
             var notePanel = MachineHelper.NotePanel(manual);
             var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             ModEntry.SetInventorySprite(machine, "packaging_machine");
-            machine.name = ModEntry.Text("打包机", "Packaging Machine");
+            machine.name = Loc.Get("item_packaging_machine_name", "打包机", "Packaging Machine");
             machine.shortDescription = Description(hardcore);
             machine.unitValue = hardcore ? HardcorePrice : Price;
             machine.SetGameItemType("MACHINE");
             AudioHelper.InitMetalMachine(machine);
             machine.mayToggleSlotItemFunc = (item, _, __) => GeneralHelper.IsItemOwned(item);
             input.mayInventoryAddItemFunc = (item, _) =>
-                GeneralHelper.IsItemOwned(machine, item) && IsRecipeInput(item);
-            input.onSlotAddItemEndFunc += (_, __, ___) => inputRevision++;
+                GeneralHelper.IsItemOwned(machine, item) && (IsRecipeInput(item) || HopperHelper.IsOutlet(item));
+            input.onSlotAddItemEndFunc += (added, _, __) =>
+            {
+                inputRevision++;
+                if (added != null && !HopperHelper.IsHopper(added)) ScheduleAutoPack();
+            };
             input.onSlotRemoveItemEndFunc += (_, __, ___) => inputRevision++;
-            input.onSlotChangeAmountItemFunc += (_, __, ___) => inputRevision++;
-            output.mayInventoryAddItemFunc = (item, _) => item == pendingOutput;
+            input.onSlotChangeAmountItemFunc += (changed, _, __) =>
+            {
+                inputRevision++;
+                if (changed != null && !HopperHelper.IsHopper(changed)) ScheduleAutoPack();
+            };
+            output.mayInventoryAddItemFunc = (item, _) =>
+                item == pendingOutput || (GeneralHelper.IsItemOwned(machine, item) && HopperHelper.IsIntake(item));
+            output.onSlotRemoveItemEndFunc += (removed, _, __) =>
+            {
+                if (removed != null && !HopperHelper.IsHopper(removed)) ScheduleAutoPack();
+            };
             manual.SetBackgroundFadeSprite("Items/items_tool", "postit");
             manual.mayInventoryAddItemFunc = (item, _) =>
                 item != null && item.identifier == WorkshopGuide.Id && GeneralHelper.IsItemOwned(machine, item);
             ManualSlots.Add(machine, manual);
+            machine.onLoaded += _ => SyncAutoPackToggle();
 
             button.SetCallback(Pack);
             if (hardcore)
@@ -179,6 +200,48 @@ namespace ArtisanWorkshop
                     if (!Options.HardcorePackingActive) powerPanel.SetHidden(battery.childItem == null);
                 };
             }
+        }
+
+        private bool IsAutoPackEnabled() =>
+            machine != null && machine.IsTag(AutoPackTag) && machine.GetTagReadonly(AutoPackTag).GetBool();
+
+        private void SyncAutoPackToggle()
+        {
+            if (autoPackToggle == null || machine == null) return;
+            autoPackToggle.SetOn(IsAutoPackEnabled(), notify: false);
+        }
+
+        private void OnAutoPackToggled(bool on)
+        {
+            if (machine == null || SaveManager.IsDecoding) return;
+            machine.ModifyTag(AutoPackTag, state => state.Enable().SetBool(on));
+            if (on) ScheduleAutoPack();
+        }
+
+        private void ScheduleAutoPack()
+        {
+            int generation = ModEntry.PackingGeneration;
+            if (autoPackScheduled || !IsAutoPackEnabled() || !PlayerStore.HasInstance ||
+                packingGeneration == generation || !CanPack(PlayerStore.Instance, generation) || !HasPower())
+                return;
+
+            autoPackScheduled = true;
+            if (ModHelper.StartCoroutine(ModEntry.Id, AutoPackNextFrame(PlayerStore.Instance, generation)) == null)
+                autoPackScheduled = false;
+        }
+
+        private IEnumerator AutoPackNextFrame(PlayerStore store, int generation)
+        {
+            try
+            {
+                yield return null;
+            }
+            finally
+            {
+                autoPackScheduled = false;
+            }
+            if (CanPack(store, generation) && IsAutoPackEnabled() && HasPower())
+                Pack();
         }
 
         internal static GameItem Create() => new PackagingMachine().machine;
@@ -443,6 +506,10 @@ namespace ArtisanWorkshop
 
         private bool PackBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)
         {
+            bool useSealed = Options.SealedPacks && recipe.SupportsSealed &&
+                DirectoryMaster.Has<GameItem>(recipe.SealedOutputId);
+            if (useSealed) return PackSealedBatch(recipe, batch, ref timing);
+
             GameItem pack = DirectoryMaster.Item(recipe.OutputId);
             if (pack == null) return false;
             bool finished = false;
@@ -516,6 +583,51 @@ namespace ArtisanWorkshop
                 try
                 {
                     if (!finished) RestoreInput(batch, pack);
+                }
+                finally
+                {
+                    pendingOutput = null;
+                }
+            }
+        }
+
+        private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)
+        {
+            GameItem pack = DirectoryMaster.Item(recipe.SealedOutputId);
+            if (pack == null) return false;
+            bool finished = false;
+            try
+            {
+                pendingOutput = pack;
+                long checkStarted = Stopwatch.GetTimestamp();
+                foreach (BatchEntry entry in batch)
+                {
+                    if (entry.Item == null || !ReferenceEquals(entry.Item.parentInventory, entry.OriginalParent) ||
+                        !IsPackableItem(recipe, entry.Item) || entry.Item.unitCount <= 0 ||
+                        entry.Item.MaxNumRemove() < entry.Item.unitCount)
+                        return false;
+                }
+                bool hasOutputSlot = CanMoveWholeItem(output.TryFindOneValidInventorySlot(pack), pack);
+                timing.CheckTicks += Stopwatch.GetTimestamp() - checkStarted;
+                if (!hasOutputSlot) return false;
+
+                long captureStarted = Stopwatch.GetTimestamp();
+                var payload = SealedPacks.BuildPayloadFromItems(ExtractItems(batch));
+                if (payload.TotalItemCount() != batch.Count) return false;
+                SealedPacks.WritePayload(pack, payload);
+                timing.MoveTicks += Stopwatch.GetTimestamp() - captureStarted;
+
+                if (!Publish(pack, ref timing) || !PayForPack()) return false;
+                foreach (BatchEntry entry in batch) entry.Item.Destroy();
+                DestroyEmptiedContainers(batch);
+                finished = true;
+                return true;
+            }
+            finally
+            {
+                try
+                {
+                    if (!finished) pack.Destroy();
                 }
                 finally
                 {

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "locale": "zh-cn",
+  "strings": [
+    {
+      "key": "settings_warn_restart",
+      "text": "重启游戏"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "（关闭已有存档前请先清理相关物品与液体）"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "（关闭已有存档前请先取出桶与罐内滤芯）"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "开启或关闭前，请清空所有打包机的投料区、成品区、电池槽与说明书槽并保存。"
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "药品「至纯级」纯度分级"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "100% 纯度药品可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。"
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "山奈德片与避孕药制作"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "启用炉渣回收芯片、黄晶炉渣、酵母搅拌与扫描、两套化学反应及配方便签。{0}在主菜单修改后进档生效；进档后修改需{1}生效。"
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "大容量滤水容器"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "为桶装水（2 槽）和储水罐（3 槽）增加滤水器槽位，接水或倒水时依次过滤。{0}在主菜单修改后进档生效；进档后修改需{1}生效。"
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "RAS 水箱扩容"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "允许使用废金属或金属锭为循环水养殖系统水箱扩容（最高 50 L），已扩容的水箱容量保持不变。在主菜单修改后进档生效；进档后修改需{0}生效。"
+    },
+    {
+      "key": "settings_double_click_label",
+      "text": "新包装双击拆包"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "开启后，此后新产出的包装改为双击直接取出全部物品，不再打开内容窗口；已有旧包装保持各自原来的拆包方式。应用后立即生效。"
+    },
+    {
+      "key": "settings_sealed_packs_label",
+      "text": "新包装改为密封包"
+    },
+    {
+      "key": "settings_sealed_packs_tip",
+      "text": "开启后，此后打包机、压制机与来客新产出的工坊容器包装改为单物品密封包（不建内容窗口与子库存），激活时一次拆出全部散件并销毁外包，减轻大批量制作、读档与悬停卡顿。已有旧容器包保持原样。与「新包装双击拆包」相互独立。应用后立即生效。"
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "取空后销毁包装"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "取出或用完最后一件物品后，自动销毁匠作工坊的包装。关闭后保留空包装。应用后立即生效。"
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "包装数量角标"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "在匠作工坊包装贴图右下角显示当前剩余物品数。应用后立即生效。"
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "打包机硬核模式"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。"
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "化学压制机整包配方"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "开启后，可用「工坊制作」压制整包。关闭期间暂停已选整包，重新开启后恢复该选择。应用后立即生效。"
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "容器悬停估价"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "减少悬停时的重复估价，适用于带物品库存的容器。应用后立即生效。"
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "容器按需估价"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。"
+    }
+  ]
+}

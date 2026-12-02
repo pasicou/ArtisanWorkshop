@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "locale": "en-us",
+  "strings": [
+    {
+      "key": "item_packaging_machine_name",
+      "text": "Packaging Machine"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "Load compatible goods, then press Pack."
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "Uses 2 power per pack. Use a Metal Ingot on the machine to expand both grids."
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "Open to remove the contents."
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "Sealed pack. Activate to unpack all contents."
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "Activate to unpack all contents."
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "Coffee"
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "Large Water Filter"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "Packed from 6 water filters with 9x max durability. Cannot be unpacked."
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "Pro Basic Chemical Supplies"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, and a 600 mL lipobond bottle. Leave room for all four."
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "Large Alcohol Bottle"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "Large Acid Bottle"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "Large Base Bottle"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "Large Lipobond Agent Bottle"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "Pro Restricted Chemical Supplies"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both."
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "Large N-Methylol Base Bottle"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "Large Reducing Agent Bottle"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "Slag Recovery Chip"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "Install in a furnace to recover yellow crystal slag from common ore."
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "Yellow Crystal Slag"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "Process in a blender."
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "Workers used to pick yellow crystals out of the slag bin for their kids to play with as pretend gems."
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "Yellow Crystal Powder"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "Yellow Crystal Extract"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "Yeast Component"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "Steroid Intermediate"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "{0} Formula"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "Step 1: Recover slag\n- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\nStep 2: Acid extraction\n- Blend the slag, add acid, and heat to 85–95°C to make Yellow Crystal Extract.\nStep 3: Conversion\n- Cool to 45–55°C and add base. Some base must remain after neutralizing the leftover acid.\nStep 4: Filter and evaporate\n- Filter out insoluble debris with kotton fabric. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Zyanide Pill on the Chem Finisher. Each pill takes 0.6 mL of dry material."
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "Step 1: Prepare ingredients\n- Blend yeast or superyeast. Prepare a mixture containing plant matter, such as blended meal caps.\nStep 2: Ferment\n- Mix plant matter and yeast component at about 8:1 by volume. Hold at 28–40°C to make the steroid intermediate.\nStep 3: Convert\n- Heat the same container to 45–55°C to turn the intermediate into contraceptive.\nStep 4: Filter and evaporate\n- Remove debris and leftover yeast component with a standard water filter. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Birth Control Pill on the Chem Finisher. Each pill takes 0.1 mL of dry material."
+    }
+  ]
+}

@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using static ArtisanWorkshop.WorkshopChemistry;
@@ -34,11 +30,16 @@ namespace ArtisanWorkshop
             try
             {
                 yeast = WorkshopChemistry.RegisterLiquid(YeastId,
-                    ModEntry.Text("酵母成分", "Yeast Component"), "physical_contaminant");
+                    Loc.Get("liquid_yeast_component", "酵母成分", "Yeast Component"), "physical_contaminant");
                 intermediate = WorkshopChemistry.RegisterLiquid(IntermediateId,
-                    ModEntry.Text("甾体中间体", "Steroid Intermediate"), "caffeine");
-                patches.Patch(FindBlenderCallback(), transpiler: new HarmonyMethod(
-                    typeof(ContraceptiveRecipe), nameof(AllowYeastInBlender)));
+                    Loc.Get("liquid_steroid_intermediate", "甾体中间体", "Steroid Intermediate"), "caffeine");
+                patches.Patch(AccessTools.Method(typeof(WineDirectory), "WineYeast"),
+                    postfix: new HarmonyMethod(typeof(ContraceptiveRecipe), nameof(MarkYeastBlendable)));
+                patches.Patch(AccessTools.Method(typeof(WineDirectory), "WineSuperYeast"),
+                    postfix: new HarmonyMethod(typeof(ContraceptiveRecipe), nameof(MarkYeastBlendable)));
+                patches.Patch(AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.BlendInto)),
+                    prefix: new HarmonyMethod(typeof(ContraceptiveRecipe), nameof(BeginYeastBlend)) { priority = Priority.First },
+                    finalizer: new HarmonyMethod(typeof(ContraceptiveRecipe), nameof(EndYeastBlend)) { priority = Priority.Last });
                 patches.Patch(AccessTools.Method(typeof(MedsItemDirectory), "ChemScanner"),
                     postfix: new HarmonyMethod(typeof(ContraceptiveRecipe), nameof(AllowYeastInScanner)));
                 patches.Patch(AccessTools.Method(typeof(ChemScannerUIManager), nameof(ChemScannerUIManager.RefreshUI)),
@@ -63,6 +64,14 @@ namespace ArtisanWorkshop
                 if (item != null && item.identifier == "chem_scanner") AllowYeastInScanner(item);
         }
 
+        internal static void RefreshLocale()
+        {
+            if (yeast != null)
+                yeast.displayName = Loc.Get("liquid_yeast_component", "酵母成分", "Yeast Component");
+            if (intermediate != null)
+                intermediate.displayName = Loc.Get("liquid_steroid_intermediate", "甾体中间体", "Steroid Intermediate");
+        }
+
         internal static void Uninstall()
         {
             if (harmony == null) return;
@@ -79,26 +88,49 @@ namespace ArtisanWorkshop
             yeast = null;
         }
 
-        private static MethodInfo FindBlenderCallback()
+        internal static void SyncStoreYeastBlendable()
         {
-            var blend = AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.BlendInto));
-            var factory = AccessTools.Method(typeof(MachineBlender), nameof(MachineBlender.Blender));
-            return FindCallbackWithCall(factory, blend);
+            if (PlayerStore.Instance == null || EmporiumEntry.Instance == null) return;
+            bool active = ModEntry.Enabled && Options.DrugRecipesActive && harmony != null;
+            foreach (GameItem item in PlayerStore.Instance.FindAllItem(isOwn: false))
+            {
+                if (item == null || YeastVolume(item) <= 0) continue;
+                if (active)
+                {
+                    if (!item.IsTag(ChemicalHelper.BLENDABLE_TAG))
+                        item.EnableTag(ChemicalHelper.BLENDABLE_TAG);
+                }
+                else if (item.IsTag(ChemicalHelper.BLENDABLE_TAG) && !item.IsTag(ChemicalHelper.CHEM_ITEM_TAG))
+                {
+                    // Only remove our standalone tag; leave ChemX-managed items intact.
+                    item.DisableTag(ChemicalHelper.BLENDABLE_TAG);
+                }
+            }
         }
 
-        private static IEnumerable<CodeInstruction> AllowYeastInBlender(IEnumerable<CodeInstruction> instructions)
+        private static void MarkYeastBlendable(GameItem __result)
         {
-            var code = instructions.ToList();
-            var isTag = AccessTools.Method(typeof(GameItem), nameof(GameItem.IsTag), new[] { typeof(string) });
-            var blend = AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.BlendInto));
-            var tagCheck = code.Where((instruction, index) => index > 0 && instruction.Calls(isTag) &&
-                code[index - 1].opcode == OpCodes.Ldstr && Equals(code[index - 1].operand, ChemicalHelper.BLENDABLE_TAG)).Single();
-            var blendCall = code.Single(instruction => instruction.Calls(blend));
+            // Keep CHEM_ITEM_TAG and persistent liquid tags untouched so ChemX still adds its own composition.
+            if (ModEntry.Enabled && harmony != null && __result != null && YeastVolume(__result) > 0 &&
+                !__result.IsTag(ChemicalHelper.BLENDABLE_TAG))
+                __result.EnableTag(ChemicalHelper.BLENDABLE_TAG);
+        }
 
-            tagCheck.opcode = OpCodes.Call;
-            tagCheck.operand = AccessTools.Method(typeof(ContraceptiveRecipe), nameof(CanBlend));
-            blendCall.operand = AccessTools.Method(typeof(ContraceptiveRecipe), nameof(Blend));
-            return code;
+        internal static bool TryGetYeastAddition(string identifier, out string liquidId, out int volume)
+        {
+            if (ModEntry.Enabled && harmony != null && yeast != null)
+            {
+                int amount = identifier == "wine_yeast" ? 2000 : identifier == "wine_superyeast" ? 4000 : 0;
+                if (amount > 0)
+                {
+                    liquidId = yeast.identifier;
+                    volume = amount;
+                    return true;
+                }
+            }
+            liquidId = null;
+            volume = 0;
+            return false;
         }
 
         private static int YeastVolume(GameItem item)
@@ -189,31 +221,41 @@ namespace ArtisanWorkshop
             else tags.Remove(ChemicalHelper.CHEM_ITEM_TAG);
         }
 
-        private static bool CanBlend(GameItem item, string tag) => YeastVolume(item) > 0 || item.IsTag(tag);
-
-        private static void Blend(GameItem item, GameItem container, int loss)
+        private sealed class BlendScope
         {
-            int amount = YeastVolume(item);
-            if (amount == 0)
-            {
-                ChemicalHelper.BlendInto(item, container, loss);
-                return;
-            }
+            internal GameItem Item;
+            internal string YeastTag;
+            internal bool HadYeast;
+            internal TagState OriginalYeast;
+        }
 
-            // The blender reads modifiedState. Keep the ingredient out of the yeast item's saved state.
+        private static void BeginYeastBlend(GameItem __0, out BlendScope __state)
+        {
+            __state = null;
+            if (!ModEntry.Enabled || harmony == null || yeast == null || __0 == null) return;
+            int amount = YeastVolume(__0);
+            if (amount <= 0) return;
+
+            // Temporarily inject our yeast component into modifiedState for all BlendInto callers (vanilla, Auto Blend, ChemX).
             string tag = yeast.currentPart;
-            var tags = item.modifiedState.dict;
-            tags.TryGetValue(tag, out var original);
+            var tags = __0.modifiedState.dict;
+            bool hadYeast = tags.TryGetValue(tag, out var original);
+            __state = new BlendScope
+            {
+                Item = __0,
+                YeastTag = tag,
+                HadYeast = hadYeast,
+                OriginalYeast = original
+            };
             tags[tag] = new TagState(tag, yeast.displayName).Enable().SetInt(amount);
-            try
-            {
-                ChemicalHelper.BlendInto(item, container, loss);
-            }
-            finally
-            {
-                if (original == null) tags.Remove(tag);
-                else tags[tag] = original;
-            }
+        }
+
+        private static void EndYeastBlend(BlendScope __state)
+        {
+            if (__state?.Item?.modifiedState?.dict == null) return;
+            var tags = __state.Item.modifiedState.dict;
+            if (__state.HadYeast) tags[__state.YeastTag] = __state.OriginalYeast;
+            else tags.Remove(__state.YeastTag);
         }
 
         private static void React(GameItem container)

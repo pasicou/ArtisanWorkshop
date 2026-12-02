@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "locale": "zh-cn",
+  "strings": [
+    {
+      "key": "pack.artisan_workshop_galaxy_blend_pack",
+      "text": "罐装繁星果糊"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_cheese_pack",
+      "text": "奶酪轮"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_meat_pack",
+      "text": "箱装“泥炭”合成肉"
+    },
+    {
+      "key": "pack.artisan_workshop_cat_bar_pack",
+      "text": "盒装猫咪巧克力棒"
+    },
+    {
+      "key": "pack.artisan_workshop_li_eat_snackbar_pack",
+      "text": "盒装轻食能量棒"
+    },
+    {
+      "key": "pack.artisan_workshop_beis_icecream_pack",
+      "text": "贝氏优质香草冰激凌家庭装"
+    },
+    {
+      "key": "pack.artisan_workshop_raw_meat_grid_pack",
+      "text": "真空塑封鲜肉"
+    },
+    {
+      "key": "pack.artisan_workshop_large_fish_fillet_grid_pack",
+      "text": "真空塑封鱼肉"
+    },
+    {
+      "key": "pack.artisan_workshop_eel_fillet_grid_pack",
+      "text": "鳗鱼塔"
+    },
+    {
+      "key": "pack.artisan_workshop_caviar_pack",
+      "text": "精装鱼子酱"
+    },
+    {
+      "key": "pack.artisan_workshop_zerochew_pack",
+      "text": "一盒“零嚼”"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_milk_pack",
+      "text": "箱装碳酸代乳"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_juice_pack",
+      "text": "箱装代糖果汁"
+    },
+    {
+      "key": "pack.artisan_workshop_soda_red_pack",
+      "text": "箱装汽水"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_drink_pack",
+      "text": "箱装能量饮料"
+    },
+    {
+      "key": "pack.artisan_workshop_toilet_paper_pack_v2",
+      "text": "大包厕纸"
+    },
+    {
+      "key": "pack.artisan_workshop_paper_towel_pack",
+      "text": "大包纸巾"
+    },
+    {
+      "key": "pack.artisan_workshop_box_tampon_pack",
+      "text": "卫生棉条加量装"
+    },
+    {
+      "key": "pack.artisan_workshop_shampoo_pack",
+      "text": "大瓶四合一洗涤剂"
+    },
+    {
+      "key": "pack.artisan_workshop_toothpaste_pack",
+      "text": "牙膏套组"
+    },
+    {
+      "key": "pack.artisan_workshop_water_tablet_pack",
+      "text": "大瓶净水药片"
+    },
+    {
+      "key": "pack.artisan_workshop_water_test_strip_pack",
+      "text": "大瓶水质检测试纸"
+    },
+    {
+      "key": "pack.artisan_workshop_large_water_filter",
+      "text": "大型滤水器"
+    },
+    {
+      "key": "pack.artisan_workshop_caffeine_pack_v2",
+      "text": "咖啡因片瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_salve_pack",
+      "text": "南丁格尔软膏罐"
+    },
+    {
+      "key": "pack.artisan_workshop_birth_control_pill_pack",
+      "text": "避孕药瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_zyanide_pill_pack",
+      "text": "山奈德药瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_fanta_pill_pack",
+      "text": "芬太药瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_phagimycin_pill_pack",
+      "text": "噬菌霉素药瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_unlicensed_phagimycin_pill_pack",
+      "text": "无证噬菌霉素药瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_alt_injector_pack",
+      "text": "联装奥克莫吸注射器"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_injector_pack",
+      "text": "联装奥克西莫注射器"
+    },
+    {
+      "key": "pack.artisan_workshop_large_purple_injector_pack",
+      "text": "联装免疫宁注射器"
+    },
+    {
+      "key": "pack.artisan_workshop_black_injector_pack",
+      "text": "联装赛纳普斯注射器"
+    },
+    {
+      "key": "pack.artisan_workshop_pure_white_injector_pack",
+      "text": "联装纳洛通注射器"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_dust_pack",
+      "text": "一大瓶“梦尘”"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_dust_pack",
+      "text": "一大瓶“梦魇尘”"
+    },
+    {
+      "key": "pack.artisan_workshop_bandage_item_pack",
+      "text": "基础绷带纸包"
+    },
+    {
+      "key": "pack.artisan_workshop_topical_bandage_item_pack",
+      "text": "外用药膏片盒"
+    },
+    {
+      "key": "pack.artisan_workshop_hemostatic_bandage_item_pack",
+      "text": "止血绷带战术箱"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_skin_graft_pack",
+      "text": "盒装罗非鱼植皮片"
+    },
+    {
+      "key": "pack.artisan_workshop_blood_bag_pack",
+      "text": "血袋冷冻柜"
+    },
+    {
+      "key": "pack.artisan_workshop_blue_blood_bag_pack",
+      "text": "“蓝血”恒温柜"
+    },
+    {
+      "key": "pack.artisan_workshop_common_electronic_pack",
+      "text": "电子元件手提箱"
+    },
+    {
+      "key": "pack.artisan_workshop_scrap_metal_pack",
+      "text": "大块废金属"
+    },
+    {
+      "key": "pack.artisan_workshop_common_chemical_pack",
+      "text": "专业化学用品（基础）"
+    },
+    {
+      "key": "pack.artisan_workshop_restricted_chemical_pack",
+      "text": "专业化学用品（管制）"
+    },
+    {
+      "key": "pack.artisan_workshop_printer_plastic_pack",
+      "text": "3D打印耗材轮"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_part_pack",
+      "text": "枪械零件手提箱"
+    },
+    {
+      "key": "pack.artisan_workshop_common_ore_pack",
+      "text": "金属矿石箱"
+    },
+    {
+      "key": "pack.artisan_workshop_metal_ingot_pack",
+      "text": "金属锭堆垛"
+    },
+    {
+      "key": "pack.artisan_workshop_nuts_metal_pack",
+      "text": "螺丝盒"
+    },
+    {
+      "key": "pack.artisan_workshop_wire_pack",
+      "text": "线缆捆"
+    },
+    {
+      "key": "pack.artisan_workshop_coffee_bean_pack",
+      "text": "袋装咖啡豆"
+    },
+    {
+      "key": "pack.nutrifruit_seed_packet",
+      "text": "营养果种子包"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_seed_pack",
+      "text": "梦帽菇种子包"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_seed_pack",
+      "text": "填料草种子包"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_seed_pack",
+      "text": "韧绵种子包"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_seed_pack",
+      "text": "水培芦苇种子包"
+    },
+    {
+      "key": "pack.artisan_workshop_bloomberry_seed_pack",
+      "text": "荧光莓种子包"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_red_pack",
+      "text": "合成酵母包"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_superyeast_pack",
+      "text": "超级酵母包"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_pack",
+      "text": "普通酵母包"
+    },
+    {
+      "key": "pack.artisan_workshop_nutrifruit_grid_pack",
+      "text": "一兜营养果"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_grid_pack",
+      "text": "大型填料草"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fiber_grid_pack",
+      "text": "一袋韧绵"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "text": "一捆芦苇滤芯"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_grid_pack",
+      "text": "一篮食用帽菇"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_chem_grid_pack",
+      "text": "罐装梦帽菇"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_cap_pack",
+      "text": "罐装梦魇菇"
+    }
+  ]
+}

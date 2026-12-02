@@ -27,8 +27,8 @@ namespace ArtisanWorkshop
             var patches = new Harmony(PatchId);
             try
             {
-                powder = RegisterLiquid(PowderId, ModEntry.Text("黄晶粉", "Yellow Crystal Powder"), "debris");
-                extract = RegisterLiquid(ExtractId, ModEntry.Text("黄晶萃取液", "Yellow Crystal Extract"), "caffeine");
+                powder = RegisterLiquid(PowderId, Loc.Get("liquid_yellow_crystal_powder", "黄晶粉", "Yellow Crystal Powder"), "debris");
+                extract = RegisterLiquid(ExtractId, Loc.Get("liquid_yellow_crystal_extract", "黄晶萃取液", "Yellow Crystal Extract"), "caffeine");
                 var cycle = FindCallbackWithCall(AccessTools.Method(typeof(MachineFurnace), nameof(MachineFurnace.Furnace)),
                     AccessTools.Method(typeof(IngotPurityHelper), nameof(IngotPurityHelper.SetPurityFromInput)));
                 patches.Patch(cycle, prefix: Hook(nameof(BeforeFurnaceCycle)), postfix: Hook(nameof(AfterFurnaceCycle)));
@@ -46,6 +46,14 @@ namespace ArtisanWorkshop
                 RemoveComponents();
                 throw;
             }
+        }
+
+        internal static void RefreshLocale()
+        {
+            if (powder != null)
+                powder.displayName = Loc.Get("liquid_yellow_crystal_powder", "黄晶粉", "Yellow Crystal Powder");
+            if (extract != null)
+                extract.displayName = Loc.Get("liquid_yellow_crystal_extract", "黄晶萃取液", "Yellow Crystal Extract");
         }
 
         internal static void Uninstall()
@@ -72,8 +80,8 @@ namespace ArtisanWorkshop
             var chip = ItemDirectory.CreateEmptyItem().SetSpriteAndShape("Items/items_module", "long_module3")
                 .SetShape(new GridShapeBuilder().SetDataFill(1, 2));
             ModEntry.SetInventorySprite(chip, ChipSprite);
-            chip.name = ModEntry.Text("炉渣回收芯片", "Slag Recovery Chip");
-            chip.shortDescription = ModEntry.Text("装入熔炉后，从普通金属矿石回收黄晶炉渣。",
+            chip.name = Loc.Get("item_slag_chip_name", "炉渣回收芯片", "Slag Recovery Chip");
+            chip.shortDescription = Loc.Get("item_slag_chip_desc", "装入熔炉后，从普通金属矿石回收黄晶炉渣。",
                 "Install in a furnace to recover yellow crystal slag from common ore.");
             chip.unitValue = 120;
             chip.SetGameItemType("MODULE");
@@ -86,9 +94,9 @@ namespace ArtisanWorkshop
             var slag = ItemDirectory.CreateEmptyItem().SetSpriteAndShape("Items/items_material", "ore2")
                 .SetShape(new GridShapeBuilder().SetDataFill(1, 1));
             ModEntry.SetInventorySprite(slag, SlagSprite);
-            slag.name = ModEntry.Text("黄晶炉渣", "Yellow Crystal Slag");
-            slag.shortDescription = ModEntry.Text("可用搅拌机处理。", "Process in a blender.");
-            slag.flavorText = ModEntry.Text(
+            slag.name = Loc.Get("item_yellow_crystal_slag_name", "黄晶炉渣", "Yellow Crystal Slag");
+            slag.shortDescription = Loc.Get("item_yellow_crystal_slag_desc", "可用搅拌机处理。", "Process in a blender.");
+            slag.flavorText = Loc.Get("item_yellow_crystal_slag_flavor",
                 "以前有工人会从炉渣桶里挑出带黄晶的碎块，给孩子当宝石玩。",
                 "Workers used to pick yellow crystals out of the slag bin for their kids to play with as pretend gems.");
             slag.unitValue = 5;

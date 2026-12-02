@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
+using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace ArtisanWorkshop
 {
@@ -40,7 +41,7 @@ namespace ArtisanWorkshop
         {
             pack.activateDefault = false;
             pack.EnableTag("IS_UNLOAD_DISABLED_TAG");
-            pack.shortDescription = ModEntry.Text(
+            pack.shortDescription = Loc.Get("item_double_click_pack_desc",
                 "激活后直接取出里面的全部物品。",
                 "Activate to unpack all contents.");
         }
@@ -124,6 +125,7 @@ namespace ArtisanWorkshop
         private static void TryUnpack(GameItem pack)
         {
             if (!CanUnpack(pack)) return;
+            long started = Stopwatch.GetTimestamp();
 
             var entries = CollectDirectContents(pack);
             foreach (UnpackEntry entry in entries)
@@ -170,6 +172,9 @@ namespace ArtisanWorkshop
 
             AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
             OverlayHandler.current?.UpdateInventoryStateUI();
+            double unpackMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
+            Debug.Log(FormattableString.Invariant(
+                $"[ArtisanWorkshop] Unpack mode=doubleClick id={pack.identifier} items={entries.Count} unpackMs={unpackMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
         }
 
         private static List<UnpackEntry> CollectDirectContents(GameItem pack)

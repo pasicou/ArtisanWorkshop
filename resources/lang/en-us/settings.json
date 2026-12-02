@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "locale": "en-us",
+  "strings": [
+    {
+      "key": "settings_warn_restart",
+      "text": "restarting the game"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "(Clear related items and liquids before disabling on an existing save.)"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "(Remove installed filters before disabling on an existing save.)"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save."
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "Absolute Pure Medicine Grade"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "100% pure medicine can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}."
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "Zyanide & Birth Control Crafting"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "Enables Slag Recovery Chip, Yellow Crystal Slag, yeast blending/scanning, chemical reactions, and recipe notes. {0} Main menu changes apply on load; in-game changes require {1}."
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "Multi-Filter Water Containers"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "Adds filter slots to the Jug of Water (2) and Water Tank (3) for chained filtration when filling or pouring. {0} Main menu changes apply on load; in-game changes require {1}."
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "RAS Water Tank Expansion"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require {0}."
+    },
+    {
+      "key": "settings_double_click_label",
+      "text": "Double-Click to Unpack New Packs"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately."
+    },
+    {
+      "key": "settings_sealed_packs_label",
+      "text": "Seal Newly Produced Packs"
+    },
+    {
+      "key": "settings_sealed_packs_tip",
+      "text": "When enabled, newly produced Artisan Workshop container packs from the Packaging Machine, Chem Finisher, and visitors are stored as single sealed items without inner inventories, unpacking all loose items on activation to reduce crafting, loading, and hover lag. Existing container packs keep their original form. Independent from Double-Click to Unpack. Changes apply immediately."
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "Discard Empty Packs"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "Automatically discards Artisan Workshop packs after the last item is removed or used. Turn off to keep empty packs. Changes apply immediately."
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "Pack Count Badge"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "Shows the remaining item count in the bottom-right corner of Artisan Workshop pack icons. Changes apply immediately."
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "Hardcore Packaging"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. {0} Main menu changes apply on load; in-game changes require {1}."
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "Chem Finisher Pack Recipes"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "Enables pack recipes on Workshop Craft. Turning it off pauses selected packs until re-enabled. Changes apply immediately."
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "Container Tooltip Values"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "Avoids repeated value calculations when hovering over containers with item inventories. Changes apply immediately."
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "Container Estimates on Demand"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "Hold Left Alt (the game's advanced tooltip key) while hovering over a container to calculate and show its estimated value. Release the key or move off the item to refresh it next time. Barter quotes still show normally. Changes apply immediately."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "ru",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "Ремесленная мастерская"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "Упаковать"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "Автоупаковка"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "Если включено, автоматически упаковывает при загрузке сырья, освобождении выхода или подаче питания."
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "Загрузка"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "Выход"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "Вставьте источник питания с запасом не менее 2 ед. энергии на упаковку."
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "Мастерская"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "Рецепт мастерской"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0} (упаковка x{1})"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": " (Смертельная)"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "Абсолютная чистота"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "[В упаковке] Осталось {0} / {1} шт."
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "[В упаковке] Осталось {0} шт."
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "[Упаковывается] По {0} шт. в упаковку"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "[Упаковывается] По сетке ({0}x{1})"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "Содержит краденое (макс. палево: {0}%)"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "Запечатано ({0} шт.): {1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": " ({0}/{1} краденое, макс. палево {2}%)"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": " (Макс. палево {0}%)"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "товар запрещён в автомате"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "товар вам не принадлежит"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "товар является контрабандой"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "автомат не принимает оборудование"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "контейнеры внутри упаковок не принимаются"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "ёмкости с жидкостью (кроме вина) не принимаются"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "упаковка пуста"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "автомат не принимает этот товар"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "{0} внутри: {1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "Продажа приостановлена: {0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "Я собрал небольшую машинку для фасовки товаров россыпью. Принёс одну с собой — можешь взглянуть."
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "Загрузи товар слева, и когда наберётся партия, нажми кнопку посередине. Готовая упаковка выйдет справа."
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "Эту я поставлю на прилавок. А если понадобится ещё — заглядывай в мою лавку после закрытия."
+    }
+  ]
+}
