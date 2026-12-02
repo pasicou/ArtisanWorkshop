@@ -31,6 +31,8 @@
 
 ## 当前开发态与待实机
 
+- **2026-12-02 兼容性测试包**沿用 0.1.25 清单，单独构建到 `out/artisan-compat-20261202/build/ArtisanWorkshop`。设置页「问题反馈」可预览并复制当前配置、启用模组、近期操作和外出返回快照。空密封工厂保留原版解档所需 ID，出厂默认零价值、无商品分类，打包机、压制机与暗灯访客产出时补回商品属性并沿用原版许可证判定。打包机借鉴物品抽屉的候选索引思路，按物品 ID 缩小投料配方范围，最终仍按现有条件验料。依据、版本边界见[项目入口](项目入口.md#联动与问题反馈)，验证项见[待办](当前待办.md#空密封包与问题反馈)。
+
 - **v0.1.25 犯罪值继承、警察搜查、化学反馈与 8 语言本地化更新（2026-12-02 重打，离线构建与发布准备通过，待实机）**：
   - [PackCompatibility.cs](src/PackCompatibility.cs) / [SealedPacks.cs](src/SealedPacks.cs) / [PackHeat.cs](src/PackHeat.cs)：`PlayerStore.PerformOnSoldCheck` 记录非空外包装上下文，使容器包内件与密封包探针在 `SecData.CheckSoldContraband` / `CheckSoldEndangermentItem` 中完整继承外包装的客人市场词条、零售/违禁加价与议价 `finalFactor`（修复大瓶梦尘卖给可疑商人犯罪值偏高）；警察正式搜查补齐密封包赃物检出（`ContrabandHelper.InspectItem`）、按实际内件汇总罚款与治安声望（`GetFineAmount` + `ModSecReputation`）、飞船走私查验（`FindAllContrabandItem` / `GetAllContrabandItemValue`）及容器包去重防双算；`SoldItem.TrackItem` 后置将含 `CHEMICAL_INTENT_TAG` 的容器包与密封包按件拆入原版售后追踪并均摊成交价；`StoreReputation.OnItemTraded` 收购赃物整包按内货最高热度补齐 1.5x–3x 声望倍率。
   - [PackFeedDispenser.cs](src/PackFeedDispenser.cs)：饲料分配机放行含 `CALORIE_VALUE_TAG` 的工坊容器包与密封包，兼容手动与自动搅碎、40,000 kcal 上限与余件留包。

@@ -517,7 +517,7 @@ namespace ArtisanWorkshop
                 producing = true;
                 try
                 {
-                    pack = DirectoryMaster.Item(useSealed ? packaging.SealedOutputId : packaging.OutputId);
+                    pack = useSealed ? packaging.CreateSealedForProduction() : DirectoryMaster.Item(packaging.OutputId);
                     if (pack == null) return;
                     pendingOutput = pack;
                     SlotMarker slot = output.TryFindOneValidInventorySlot(pack);
@@ -586,6 +586,7 @@ namespace ArtisanWorkshop
                     foreach (var product in products) AchievementTracker.Instance.CheckLabPure(product);
 
                     string mode = useSealed ? "sealed" : (Options.DoubleClickUnpack ? "doubleClick" : "open");
+                    WorkshopDiagnostics.Record($"chem pack id={recipe.identifier} mode={mode} contents={packaging.Count}");
                     double craftMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
                     Debug.Log(FormattableString.Invariant(
                         $"[ArtisanWorkshop] ChemPack id={recipe.identifier} mode={mode} count={packaging.Count} groups={plan.Groups.Count} craftMs={craftMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));

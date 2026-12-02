@@ -167,10 +167,14 @@ namespace ArtisanWorkshop
             };
         }
 
-        private static void EndSoldPackContext(GameItem __0)
+        private static void EndSoldPackContext(GameItem __0, Exception __exception)
         {
             if (currentSoldContext != null && ReferenceEquals(currentSoldContext.OuterPack, __0))
+            {
                 currentSoldContext = currentSoldContext.Previous;
+                string outcome = __exception == null ? "complete" : __exception.GetType().Name;
+                WorkshopDiagnostics.Record($"pack sale checks id={__0.identifier} result={outcome}");
+            }
         }
 
         private static bool TryGetInheritedSoldValue(GameItem item, out int effectiveValue)

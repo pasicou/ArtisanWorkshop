@@ -268,9 +268,9 @@ namespace ArtisanWorkshop
 
         private static bool IsRecipeInput(GameItem item)
         {
-            foreach (PackagingRecipe recipe in PackagingRecipe.All)
+            if (PackagingRecipe.TryFindForItem(item, out _)) return true;
+            foreach (PackagingRecipe recipe in PackagingRecipe.SourceContainerRecipes(item?.identifier))
             {
-                if (recipe.Matches(item)) return true;
                 if (recipe.MatchesSourceContainer(item) && HasPackableContents(recipe, item)) return true;
             }
             return false;
@@ -428,6 +428,7 @@ namespace ArtisanWorkshop
                 if (produced.Count > 0 || transferTicks > 0 || maxFrame > 0)
                 {
                     string counts = string.Join(", ", produced.Select(pair => pair.Key + "=" + pair.Value));
+                    WorkshopDiagnostics.Record($"pack complete products=[{counts}]");
                     Debug.Log(FormattableString.Invariant(
                         $"[ArtisanWorkshop] Pack [{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}"));
                 }
@@ -593,7 +594,7 @@ namespace ArtisanWorkshop
 
         private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)
         {
-            GameItem pack = DirectoryMaster.Item(recipe.SealedOutputId);
+            GameItem pack = recipe.CreateSealedForProduction();
             if (pack == null) return false;
             bool finished = false;
             try
