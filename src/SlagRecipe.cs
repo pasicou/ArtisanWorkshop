@@ -29,9 +29,8 @@ namespace ArtisanWorkshop
             {
                 powder = RegisterLiquid(PowderId, Loc.Get("liquid_yellow_crystal_powder", "黄晶粉", "Yellow Crystal Powder"), "debris");
                 extract = RegisterLiquid(ExtractId, Loc.Get("liquid_yellow_crystal_extract", "黄晶萃取液", "Yellow Crystal Extract"), "caffeine");
-                var cycle = FindCallbackWithCall(AccessTools.Method(typeof(MachineFurnace), nameof(MachineFurnace.Furnace)),
-                    AccessTools.Method(typeof(IngotPurityHelper), nameof(IngotPurityHelper.SetPurityFromInput)));
-                patches.Patch(cycle, prefix: Hook(nameof(BeforeFurnaceCycle)), postfix: Hook(nameof(AfterFurnaceCycle)));
+                patches.Patch(PackFurnace.FindCycle(),
+                    prefix: Hook(nameof(BeforeFurnaceCycle)), postfix: Hook(nameof(AfterFurnaceCycle)));
                 patches.Patch(AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.HandleTemperatureReaction)),
                     postfix: Hook(nameof(React)));
                 ModHook.OnShutterOpenedLate += RecipeNotes.Deliver;
@@ -135,7 +134,7 @@ namespace ArtisanWorkshop
             int requiredOre = blast ? 3 : 2;
             // The native furnace takes the last items after appending ores to scrap metal.
             if (input == null || output == null ||
-                GraphUtils.FindAllChildrenType<GameItem>(input, item => item.identifier == "common_ore").Count < requiredOre) return;
+                PackFurnace.FindIngredients(input, item => item.identifier == "common_ore").Count < requiredOre) return;
 
             __state = new FurnaceCycle
             {
