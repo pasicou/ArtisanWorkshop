@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "locale": "en-us",
+  "strings": [
+    {
+      "key": "pack.artisan_workshop_galaxy_blend_pack",
+      "text": "Jar of Galaxy Blend"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_cheese_pack",
+      "text": "Wheel of Processed Cheese"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_meat_pack",
+      "text": "Case of Peat"
+    },
+    {
+      "key": "pack.artisan_workshop_cat_bar_pack",
+      "text": "Box of Cat Chocolate Bars"
+    },
+    {
+      "key": "pack.artisan_workshop_li_eat_snackbar_pack",
+      "text": "Box of Li-Eat Snack Bars"
+    },
+    {
+      "key": "pack.artisan_workshop_beis_icecream_pack",
+      "text": "Family Pack of Bei's Vanilla Icecream"
+    },
+    {
+      "key": "pack.artisan_workshop_raw_meat_grid_pack",
+      "text": "Vacuum-Sealed Raw Meat"
+    },
+    {
+      "key": "pack.artisan_workshop_large_fish_fillet_grid_pack",
+      "text": "Vacuum-Sealed Fish Fillets"
+    },
+    {
+      "key": "pack.artisan_workshop_eel_fillet_grid_pack",
+      "text": "Eel Fillet Stack"
+    },
+    {
+      "key": "pack.artisan_workshop_caviar_pack",
+      "text": "Case of Caviar"
+    },
+    {
+      "key": "pack.artisan_workshop_zerochew_pack",
+      "text": "Box of ZeroChew"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_milk_pack",
+      "text": "Case of Pilk"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_juice_pack",
+      "text": "Case of Puice"
+    },
+    {
+      "key": "pack.artisan_workshop_soda_red_pack",
+      "text": "Case of Soda"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_drink_pack",
+      "text": "Case of Energy Drinks"
+    },
+    {
+      "key": "pack.artisan_workshop_toilet_paper_pack_v2",
+      "text": "Pack of Toilet Paper"
+    },
+    {
+      "key": "pack.artisan_workshop_paper_towel_pack",
+      "text": "Pack of Paper Towels"
+    },
+    {
+      "key": "pack.artisan_workshop_box_tampon_pack",
+      "text": "Bulk Pack of PAX Tampons"
+    },
+    {
+      "key": "pack.artisan_workshop_shampoo_pack",
+      "text": "Bulk Bottle of 4 In 1 Wash"
+    },
+    {
+      "key": "pack.artisan_workshop_toothpaste_pack",
+      "text": "Pack of Toothpaste"
+    },
+    {
+      "key": "pack.artisan_workshop_water_tablet_pack",
+      "text": "Large Bottle of Water Tablets"
+    },
+    {
+      "key": "pack.artisan_workshop_water_test_strip_pack",
+      "text": "Large Tube of Water Testing Strips"
+    },
+    {
+      "key": "pack.artisan_workshop_large_water_filter",
+      "text": "Large Water Filter"
+    },
+    {
+      "key": "pack.artisan_workshop_caffeine_pack_v2",
+      "text": "Bottle of Caffeine Pills"
+    },
+    {
+      "key": "pack.artisan_workshop_salve_pack",
+      "text": "Jar of Nightingale's Salve"
+    },
+    {
+      "key": "pack.artisan_workshop_birth_control_pill_pack",
+      "text": "Bottle of Birth Control Pills"
+    },
+    {
+      "key": "pack.artisan_workshop_zyanide_pill_pack",
+      "text": "Bottle of Zyanide Pills"
+    },
+    {
+      "key": "pack.artisan_workshop_fanta_pill_pack",
+      "text": "Bottle of Phanta Pills"
+    },
+    {
+      "key": "pack.artisan_workshop_phagimycin_pill_pack",
+      "text": "Bottle of Phagimycin Pills"
+    },
+    {
+      "key": "pack.artisan_workshop_unlicensed_phagimycin_pill_pack",
+      "text": "Bottle of Unlicensed Phagimycin"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_alt_injector_pack",
+      "text": "Pack of Nomore Injectors"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_injector_pack",
+      "text": "Pack of Oxymore Injectors"
+    },
+    {
+      "key": "pack.artisan_workshop_large_purple_injector_pack",
+      "text": "Pack of Immunivax Injectors"
+    },
+    {
+      "key": "pack.artisan_workshop_black_injector_pack",
+      "text": "Pack of Synaprest Injectors"
+    },
+    {
+      "key": "pack.artisan_workshop_pure_white_injector_pack",
+      "text": "Pack of Naloxgone Injectors"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_dust_pack",
+      "text": "Large Vial of \"Dream Dust\""
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_dust_pack",
+      "text": "Large Vial of \"Nightmare Dust\""
+    },
+    {
+      "key": "pack.artisan_workshop_bandage_item_pack",
+      "text": "Pack of Basic Bandages"
+    },
+    {
+      "key": "pack.artisan_workshop_topical_bandage_item_pack",
+      "text": "Box of Topical Bandages"
+    },
+    {
+      "key": "pack.artisan_workshop_hemostatic_bandage_item_pack",
+      "text": "Case of Hemostatic Bandages"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_skin_graft_pack",
+      "text": "Box of Tilapia Skin Grafts"
+    },
+    {
+      "key": "pack.artisan_workshop_blood_bag_pack",
+      "text": "Cooler of Blood Bags"
+    },
+    {
+      "key": "pack.artisan_workshop_blue_blood_bag_pack",
+      "text": "Cooler of \"Blue Blood\""
+    },
+    {
+      "key": "pack.artisan_workshop_common_electronic_pack",
+      "text": "Case of Electronic Parts"
+    },
+    {
+      "key": "pack.artisan_workshop_scrap_metal_pack",
+      "text": "Bundle of Scrap Metal"
+    },
+    {
+      "key": "pack.artisan_workshop_common_chemical_pack",
+      "text": "Pro Basic Chemical Supplies"
+    },
+    {
+      "key": "pack.artisan_workshop_restricted_chemical_pack",
+      "text": "Pro Restricted Chemical Supplies"
+    },
+    {
+      "key": "pack.artisan_workshop_printer_plastic_pack",
+      "text": "Spool of 3D Printing Filament"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_part_pack",
+      "text": "Case of Gun Parts"
+    },
+    {
+      "key": "pack.artisan_workshop_common_ore_pack",
+      "text": "Crate of Metal Ore"
+    },
+    {
+      "key": "pack.artisan_workshop_metal_ingot_pack",
+      "text": "Stack of Metal Ingots"
+    },
+    {
+      "key": "pack.artisan_workshop_nuts_metal_pack",
+      "text": "Box of Metal Screws"
+    },
+    {
+      "key": "pack.artisan_workshop_wire_pack",
+      "text": "Bundle of Wire"
+    },
+    {
+      "key": "pack.artisan_workshop_coffee_bean_pack",
+      "text": "Bag of Coffee Beans"
+    },
+    {
+      "key": "pack.nutrifruit_seed_packet",
+      "text": "Nutrifruit Seed Packet"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_seed_pack",
+      "text": "Packet of Dream Cap Spores"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_seed_pack",
+      "text": "Packet of Fillerweed Seeds"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_seed_pack",
+      "text": "Packet of Kotton Seeds"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_seed_pack",
+      "text": "Packet of Hydroreed Seeds"
+    },
+    {
+      "key": "pack.artisan_workshop_bloomberry_seed_pack",
+      "text": "Packet of Bloomberry Seeds"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_red_pack",
+      "text": "Pack of Synthetic Yeast"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_superyeast_pack",
+      "text": "Pack of Super Yeast"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_pack",
+      "text": "Pack of Yeast"
+    },
+    {
+      "key": "pack.artisan_workshop_nutrifruit_grid_pack",
+      "text": "Bag of Nutrifruit"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_grid_pack",
+      "text": "Bundle of Fillerweed"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fiber_grid_pack",
+      "text": "Bag of Kotton Fiber"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "text": "Bundle of Hydroreed Filters"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_grid_pack",
+      "text": "Basket of Meal Caps"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_chem_grid_pack",
+      "text": "Jar of Dream Caps"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_cap_pack",
+      "text": "Jar of Nightmare Caps"
+    }
+  ]
+}

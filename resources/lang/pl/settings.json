@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "locale": "pl",
+  "strings": [
+    {
+      "key": "settings_warn_restart",
+      "text": "ponownego uruchomienia gry"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "(Przed wyłączeniem w istniejącym zapisie usuń powiązane przedmioty i płyny.)"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "(Przed wyłączeniem w istniejącym zapisie wyjmij zamontowane filtry.)"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "Przed włączeniem lub wyłączeniem opróżnij wejście, wyjście, slot zasilania i instrukcji każdej maszyny pakującej, a potem zapisz."
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "Klasa czystości «Absolutna czystość»"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "Leki o czystości 100% mogą otrzymać klasę «Absolutna czystość» (+250% wartości, towar luksusowy). Zmiana w menu głównym działa po wczytaniu; w grze wymaga {0}."
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "Wytwarzanie zyjanku i antykoncepcji"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "Włącza moduł odzysku żużla, żółtokrystaliczny żużel, blendowanie/skanowanie drożdży, reakcje chemiczne i notatki z recepturami. {0} Menu główne: po wczytaniu; w grze wymaga {1}."
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "Wielofiltrowe pojemniki na wodę"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "Dodaje sloty na filtry do Dzbanka wody (2) i Zbiornika na wodę (3) do filtracji kaskadowej. {0} Menu główne: po wczytaniu; w grze wymaga {1}."
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "Rozbudowa zbiornika RAS"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "Pozwala rozbudować zbiornik RAS do 50 L złomem lub sztabkami metalu. Już rozbudowane zbiorniki zachowują pojemność. Menu główne: po wczytaniu; w grze wymaga {0}."
+    },
+    {
+      "key": "settings_double_click_label",
+      "text": "Dwuklik rozpakowuje nowe paczki"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "Po włączeniu nowe paczki wypakowują całą zawartość po dwukliku zamiast otwierać okno; stare paczki działają jak wcześniej. Działa natychmiast."
+    },
+    {
+      "key": "settings_sealed_packs_label",
+      "text": "Zapieczętowane nowe paczki"
+    },
+    {
+      "key": "settings_sealed_packs_tip",
+      "text": "Zapisuje nowe paczki z maszyny pakującej, wykańczacza chemicznego i od gości jako pojedyncze zapieczętowane przedmioty bez wewnętrznego ekwipunku, zmniejszając spadki płynności. Stare paczki bez zmian. Niezależne od dwukliku. Działa natychmiast."
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "Usuwaj puste paczki"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "Automatycznie usuwa paczki warsztatu po wyjęciu lub zużyciu ostatniego przedmiotu. Wyłącz, aby zachować puste paczki. Działa natychmiast."
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "Znacznik liczby w paczce"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "Wyświetla pozostałą liczbę przedmiotów w prawym dolnym rogu ikon paczek warsztatu. Działa natychmiast."
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "Tryb hardcore pakowania"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "Maszyna kosztuje 550, zużywa 2 energii na paczkę i zaczyna z siatkami 6×6 (rozbudowa sztabkami metalu). {0} Menu główne: po wczytaniu; w grze wymaga {1}."
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "Receptury paczek (wykańczacz chemiczny)"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "Włącza receptury paczek na przycisku Warsztat. Wyłączenie wstrzymuje wybraną paczkę do czasu ponownego włączenia. Działa natychmiast."
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "Bufor wyceny pojemników"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "Ogranicza powtarzające się wyceny po najechaniu na pojemniki z ekwipunkiem. Działa natychmiast."
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "Wycena pojemników na żądanie"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "Przytrzymaj lewy Alt nad pojemnikiem, aby obliczyć i wyświetlić jego wartość. Wyceny podczas handlu działają normalnie. Działa natychmiast."
+    }
+  ]
+}

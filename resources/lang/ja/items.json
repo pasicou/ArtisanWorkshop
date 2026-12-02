@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "locale": "ja",
+  "strings": [
+    {
+      "key": "item_packaging_machine_name",
+      "text": "梱包機"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "梱包可能な品物を入れて、「梱包」を押します。"
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "1梱包につき2エネルギー消費。インゴットを本体に使うと投入・出力の両方を拡張できます。"
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "開いて中身を取り出せます。"
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "密封パック。起動すると中身をすべて取り出します。"
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "起動すると中身をすべて取り出します。"
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "コーヒー"
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "大型ろ過器"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "6個のろ過器から合成。最大耐久力は通常の9倍で、分解できません。"
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "業務用化学用品（一般）"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "起動するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mLを取り出します。4本分の空きが必要です。"
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "大型アルコール瓶"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "大型酸性溶液瓶"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "大型塩基性溶液瓶"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "大型リポボンド剤瓶"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "業務用化学用品（制限）"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "起動するとN-メチロール塩基2Lと還元剤1Lを取り出します。2本分の空きが必要です。"
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "大型N-メチロール塩基瓶"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "大型還元剤瓶"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "スラグ回収チップ"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "溶鉱炉に取り付けると、鉱石の製錬時に黄晶スラグを回収できます。"
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "黄晶スラグ"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "ブレンダーで処理できます。"
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "昔、作業員たちがスラグ桶から黄色い結晶片を拾っては、子どもに宝石ごっこ用として渡していたという。"
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "黄晶パウダー"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "黄晶抽出液"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "酵母成分"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "ステロイド中間体"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "{0}レシピ"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "手順1：スラグ回収\n- 溶鉱炉にスラグ回収チップを装着し、鉱石を製錬して黄晶スラグを得る。\n手順2：酸抽出\n- 黄晶スラグをブレンダーで処理し、酸を加えて85〜95°Cに加熱し、黄晶抽出液を作る。\n手順3：転化\n- 45〜55°Cまで冷やし塩基を加える（残った酸を中和した後に塩基が残る必要あり）。\n手順4：ろ過と蒸発\n- コットン生地で不溶性の破片をろ過し、エバポレーターで乾燥させる。\n手順5：成形\n- 化学フィニッシャーで「ジアン化物錠剤」を選択（1錠あたり乾燥原料0.6 mL）。"
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "手順1：原料の準備\n- 酵母または超酵母をブレンダーで処理し、植物性物質を含む液（ミールキノコなど）も用意する。\n手順2：発酵\n- 植物性物質と酵母成分を約8:1で混ぜ、28〜40°Cを保ってステロイド中間体を作る。\n手順3：転化\n- 同じ容器を45〜55°Cに加熱し、避妊薬成分へ転化させる。\n手順4：ろ過と蒸発\n- 通常のろ過器で破片と残余の酵母成分を取り除き、エバポレーターで乾燥させる。\n手順5：成形\n- 化学フィニッシャーで「避妊薬」を選択（1錠あたり乾燥原料0.1 mL）。"
+    }
+  ]
+}

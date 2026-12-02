@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 
 namespace ArtisanWorkshop
 {
@@ -9,15 +8,18 @@ namespace ArtisanWorkshop
         internal const string Id = "artisan_workshop";
         internal static bool Enabled { get; private set; }
         internal static int PackingGeneration { get; private set; }
+        private static ModItemDirectory liveModDirectory;
 
         public void Init(ModManifest manifest) { }
 
         public void OnEnable()
         {
             Enabled = true;
+            Loc.Initialize();
             Options.Register();
             WorkshopGuide.Register();
             ModHook.OnModAssetsLoaded += LoadCatalog;
+            ModHook.OnModItemDirectoryInit += OnModItemDirectoryInit;
             ModHook.OnGameLoadedInit += PrepareGame;
             ModHook.OnGameLoadedLate += OnGameLoadedLate;
             ModHook.OnNewGameStarted += PrepareNewGame;
@@ -25,6 +27,8 @@ namespace ArtisanWorkshop
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemLate += JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate += PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate += PackCountBadge.AddTooltip;
+            ModHook.OnCreateTooltipLate += SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate += PackVending.AddTooltip;
         }
 
@@ -32,9 +36,11 @@ namespace ArtisanWorkshop
         {
             Enabled = false;
             PackingGeneration++;
+            Loc.Shutdown();
             Options.Unregister();
             WorkshopGuide.Unregister();
             ModHook.OnModAssetsLoaded -= LoadCatalog;
+            ModHook.OnModItemDirectoryInit -= OnModItemDirectoryInit;
             ModHook.OnGameLoadedInit -= PrepareGame;
             ModHook.OnGameLoadedLate -= OnGameLoadedLate;
             ModHook.OnNewGameStarted -= PrepareNewGame;
@@ -42,10 +48,17 @@ namespace ArtisanWorkshop
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate -= PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate -= PackCountBadge.AddTooltip;
+            ModHook.OnCreateTooltipLate -= SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
             JacksonSale.RemoveQueuedVisit();
             ThiefPackOffers.DetachAll();
+            ThiefPackOffers.Uninstall();
+            SealedPacks.Uninstall();
             DoubleClickUnpack.Uninstall();
+            PackCountBadge.Uninstall();
+            PackFeedDispenser.Uninstall();
+            PackBlender.Uninstall();
             PackCompatibility.Uninstall();
             PackVending.Uninstall();
             PackItemUse.Uninstall();
@@ -70,23 +83,37 @@ namespace ArtisanWorkshop
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
                 if (!recipe.UsesNativeOutput) Unregister(recipe.OutputId, recipe.CreatePack);
+                if (recipe.SealedOutputId != null) Unregister(recipe.SealedOutputId, recipe.CreateSealedPack);
                 if (recipe.LegacyOutputId != null) Unregister(recipe.LegacyOutputId, recipe.CreateLegacyPack);
             }
             PackagingRecipe.Reset();
+            liveModDirectory = null;
+        }
+
+        private static void OnModItemDirectoryInit(ModItemDirectory directory)
+        {
+            liveModDirectory = directory;
+            if (!Enabled) return;
+            PackagingRecipe.LoadOnce();
+            RegisterItems();
         }
 
         private static void LoadCatalog(LoadedMod mod)
         {
             if (mod.Manifest.ID != Id) return;
             PackagingRecipe.LoadOnce();
-            WorkshopGuide.RefreshLocalization();
+            Loc.StartReadyWatcher();
         }
 
         private static void OnGameLoadedLate()
         {
             PackVending.AttachToStore();
+            ContraceptiveRecipe.SyncStoreYeastBlendable();
+            PackBlender.SyncStorePacks();
+            PackCountBadge.RefreshAllStorePacks();
             WorkshopGuide.RefreshOwnedAfterLoad();
             WorkshopGuide.GrantLegacyGuideOnce();
+            SealedPacks.LogLoadSummary();
         }
 
         private static void PrepareNewGame(string _)
@@ -95,19 +122,31 @@ namespace ArtisanWorkshop
             PackVending.AttachToStore();
             WorkshopGuide.MarkLegacyGuideGranted();
             if (Options.FilterContainersActive) FilterContainers.AttachToStoreItems();
-            if (Options.DrugRecipesActive) ContraceptiveRecipe.AttachToStoreScanners();
+            if (Options.DrugRecipesActive)
+            {
+                ContraceptiveRecipe.AttachToStoreScanners();
+                ContraceptiveRecipe.SyncStoreYeastBlendable();
+            }
+            PackBlender.SyncStorePacks();
         }
 
         private static void PrepareGame()
         {
             // A mod with asynchronous asset loading can reach this hook first.
+            SealedPacks.BeginLoadTiming();
+            Loc.EnsureReady();
             Options.LockSession();
             PackagingRecipe.LoadOnce();
             WorkshopGuide.RefreshLocalization();
             RegisterItems();
+            ThiefPackOffers.Install();
+            SealedPacks.Install();
             DoubleClickUnpack.Install();
             PackItemUse.Install();
             PackCompatibility.Install();
+            PackBlender.Install();
+            PackFeedDispenser.Install();
+            PackCountBadge.Install();
             PackVending.Install();
             PackedChemFinisher.Install();
             if (Options.FilterContainersActive) FilterContainers.Install();
@@ -140,32 +179,45 @@ namespace ArtisanWorkshop
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
                 if (!recipe.UsesNativeOutput) Register(recipe.OutputId, recipe.CreatePack);
+                if (recipe.SealedOutputId != null) Register(recipe.SealedOutputId, recipe.CreateSealedPack);
                 if (recipe.LegacyOutputId != null) Register(recipe.LegacyOutputId, recipe.CreateLegacyPack);
             }
+        }
+
+        private static ModItemDirectory ResolveModDirectory()
+        {
+            if (liveModDirectory != null && liveModDirectory.factoryDictionary != null)
+                return liveModDirectory;
+            foreach (var directory in Resources.FindObjectsOfTypeAll<ModItemDirectory>())
+            {
+                if (directory != null && directory.factoryDictionary != null)
+                {
+                    liveModDirectory = directory;
+                    return directory;
+                }
+            }
+            return null;
         }
 
         private static void Register(string id, Func<GameItem> create)
         {
             if (DirectoryMaster.Has<GameItem>(id)) return;
 
-            foreach (var directory in Resources.FindObjectsOfTypeAll<ItemDirectory>())
+            var directory = ResolveModDirectory();
+            if (directory != null && !directory.factoryDictionary.ContainsKey(id))
             {
-                if (directory == null || directory.factoryDictionary == null ||
-                    directory.factoryDictionary.ContainsKey(id)) continue;
                 directory.Add(id, create);
                 if (DirectoryMaster.Has<GameItem>(id)) return;
             }
-            Debug.LogWarning("[ArtisanWorkshop] Could not register item " + id);
+            Debug.LogWarning("[ArtisanWorkshop] Could not register item in ModItemDirectory: " + id);
         }
 
         private static void Unregister(string id, Func<GameItem> create)
         {
-            foreach (var directory in Resources.FindObjectsOfTypeAll<ItemDirectory>())
-            {
-                if (directory != null && directory.factoryDictionary != null &&
-                    directory.factoryDictionary.TryGetValue(id, out var registered) && registered == create)
-                    directory.Remove(id);
-            }
+            var directory = ResolveModDirectory();
+            if (directory != null &&
+                directory.factoryDictionary.TryGetValue(id, out var registered) && registered == create)
+                directory.Remove(id);
         }
 
         internal static void SetInventorySprite(GameItem item, string spriteKey)
@@ -186,11 +238,7 @@ namespace ArtisanWorkshop
             item.SetShape(new GridShapeBuilder().SetDataFill(width, height));
         }
 
-        internal static string Text(string chinese, string english)
-        {
-            string language = LocalizationSettings.SelectedLocale?.Identifier.Code;
-            return language != null && language.StartsWith("zh", StringComparison.OrdinalIgnoreCase)
-                ? chinese : english;
-        }
+        internal static string Text(string chinese, string english) =>
+            Loc.IsChinese ? chinese : english;
     }
 }

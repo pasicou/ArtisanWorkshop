@@ -22,9 +22,14 @@ namespace ArtisanWorkshop
         private string[] sampleItemTypes = Array.Empty<string>();
         private string sampleManufacturer;
         private int sampleContrabandLevel;
+        private bool sampleBlendable;
         internal const string CatalogFile = "packaging.tsv";
         internal const string NativeSeedPacketId = "nutrifruit_seed_packet";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
+        private static readonly Dictionary<string, PackagingRecipe> ByOutputId =
+            new Dictionary<string, PackagingRecipe>(StringComparer.Ordinal);
+        private static readonly Dictionary<string, List<PackagingRecipe>> ByInputId =
+            new Dictionary<string, List<PackagingRecipe>>(StringComparer.Ordinal);
         private static bool loadAttempted;
 
         internal readonly string InputId;
@@ -38,6 +43,8 @@ namespace ArtisanWorkshop
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id;
+        internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs;
+        internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
         private readonly int legacyWidth;
         private readonly int legacyHeight;
         private readonly string sprite;
@@ -89,10 +96,12 @@ namespace ArtisanWorkshop
             try
             {
                 All = Parse(ModHelper.ReadModFileText(ModEntry.Id, CatalogFile));
+                RebuildIndexes();
             }
             catch (Exception error)
             {
                 All = Array.Empty<PackagingRecipe>();
+                ClearIndexes();
                 Debug.LogWarning("[ArtisanWorkshop] " + CatalogFile + ": " + error.Message);
             }
             GridPackingTemplates.Load();
@@ -101,8 +110,58 @@ namespace ArtisanWorkshop
         internal static void Reset()
         {
             All = Array.Empty<PackagingRecipe>();
+            ClearIndexes();
             loadAttempted = false;
             GridPackingTemplates.Reset();
+        }
+
+        private static void ClearIndexes()
+        {
+            ByOutputId.Clear();
+            ByInputId.Clear();
+        }
+
+        private static void RebuildIndexes()
+        {
+            ClearIndexes();
+            foreach (PackagingRecipe recipe in All)
+            {
+                ByOutputId[recipe.OutputId] = recipe;
+                if (recipe.SealedOutputId != null) ByOutputId[recipe.SealedOutputId] = recipe;
+                if (recipe.LegacyOutputId != null) ByOutputId[recipe.LegacyOutputId] = recipe;
+                IndexInput(recipe.InputId, recipe);
+                foreach (string alt in recipe.alternateInputs) IndexInput(alt, recipe);
+            }
+        }
+
+        private static void IndexInput(string inputId, PackagingRecipe recipe)
+        {
+            if (string.IsNullOrEmpty(inputId)) return;
+            if (!ByInputId.TryGetValue(inputId, out var list))
+            {
+                list = new List<PackagingRecipe>(1);
+                ByInputId[inputId] = list;
+            }
+            if (!list.Contains(recipe)) list.Add(recipe);
+        }
+
+        internal static PackagingRecipe FindByOutputId(string outputId) =>
+            !string.IsNullOrEmpty(outputId) && ByOutputId.TryGetValue(outputId, out var recipe) ? recipe : null;
+
+        internal static bool TryFindForItem(GameItem item, out PackagingRecipe recipe)
+        {
+            recipe = null;
+            if (item == null || string.IsNullOrEmpty(item.identifier) ||
+                !ByInputId.TryGetValue(item.identifier, out var candidates)) return false;
+            foreach (PackagingRecipe candidate in candidates)
+            {
+                if (candidate.Matches(item))
+                {
+                    recipe = candidate;
+                    return true;
+                }
+            }
+            return false;
         }
 
         internal static IReadOnlyList<PackagingRecipe> Parse(string text)
@@ -227,6 +286,23 @@ namespace ArtisanWorkshop
 
         internal GameItem CreateLegacyPack() => CreatePack(legacyWidth, legacyHeight);
 
+        internal GameItem CreateSealedPack()
+        {
+            GameItem pack = ItemDirectory.CreateEmptyItem();
+            if (sprite.Length != 0)
+                ModEntry.SetInventorySprite(pack, sprite);
+            else
+                ApplyDefaultSprite(pack);
+            pack.name = Loc.PackName(OutputId, packChinese, english);
+            pack.shortDescription = Loc.Get("item_sealed_pack_desc", "密封包装。激活后直接取出里面的全部物品。",
+                "Sealed pack. Activate to unpack all contents.");
+            pack.unitValue = 1L;
+            pack.EnableTag("STORABLE_PACKAGE_TAG");
+            ApplyPackTypes(pack);
+            SealedPacks.InitSealedItem(pack, this);
+            return pack;
+        }
+
         private GameItem CreatePack(int width, int height)
         {
             if (OutputId == RestrictedChemicalPack.Id) return RestrictedChemicalPack.Create();
@@ -238,13 +314,24 @@ namespace ArtisanWorkshop
                 ModEntry.SetInventorySprite(pack, sprite);
             else
                 ApplyDefaultSprite(pack);
-            pack.name = ModEntry.Text(packChinese, "Pack of " + english);
-            pack.shortDescription = ModEntry.Text("可打开取出里面的物品。", "Open to remove the contents.");
+            pack.name = Loc.PackName(OutputId, packChinese, english);
+            pack.shortDescription = Loc.Get("item_pack_desc", "可打开取出里面的物品。", "Open to remove the contents.");
             pack.unitValue = 1L;
             ContainerHelper.InitContainerItem(contents, pack);
             contents.mayInventoryAddItemFunc += (item, _) => Matches(item) && GeneralHelper.IsItemOwned(pack, item);
+            contents.onSlotAddItemEndFunc += (_, inventory, __) =>
+            {
+                if (SaveManager.IsDecoding) return;
+                PackBlender.SyncContainerBlendable(pack, inventory);
+                pack.Validate();
+            };
             contents.onSlotRemoveItemEndFunc += (_, inventory, __) =>
             {
+                if (!SaveManager.IsDecoding)
+                {
+                    PackBlender.SyncContainerBlendable(pack, inventory);
+                    pack.Validate();
+                }
                 if (CanDiscardEmptyPack(pack, inventory) && PlayerStore.HasInstance)
                     ModHelper.StartCoroutine(ModEntry.Id, DiscardEmptyPackNextFrame(pack, inventory, PlayerStore.Instance));
             };
@@ -298,7 +385,7 @@ namespace ArtisanWorkshop
             ApplyInheritedMetadata(pack);
         }
 
-        private string SampleInputId =>
+        internal string SampleInputId =>
             packingMode == "food_grid" && InputId == "dream_cap" && alternateInputs.Length != 0 ? alternateInputs[0] : InputId;
 
         private void ApplyInheritedMetadata(GameItem pack)
@@ -310,6 +397,8 @@ namespace ArtisanWorkshop
                 pack.EnableManufacturer(sampleManufacturer);
             if (sampleContrabandLevel > 0)
                 ContrabandHelper.InitContrabandItem(pack, sampleContrabandLevel);
+            if (sampleBlendable)
+                pack.EnableTag(ChemicalHelper.BLENDABLE_TAG);
         }
 
         private void EnsureSampleMetadata()
@@ -327,6 +416,7 @@ namespace ArtisanWorkshop
                 if (sample.IsTag("manufacturer"))
                     sampleManufacturer = sample.GetTagReadonly("manufacturer").GetString();
                 sampleContrabandLevel = ContrabandHelper.GetContrabandLevel(sample);
+                sampleBlendable = sample.IsTag(ChemicalHelper.BLENDABLE_TAG);
                 sampleMetadataLoaded = true;
             }
             finally

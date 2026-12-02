@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "es",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "Taller Artesanal"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "Empaquetar"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "Autoempaquetado"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "Si está marcado, empaqueta automáticamente al cargar entrada, liberar salida o restaurar energía."
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "Entrada"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "Salida"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "Inserta una fuente de energía con al menos 2 de energía por paquete."
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "Taller"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "Receta del taller"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0} (Paquete x{1})"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": " (Letal)"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "Pureza absoluta"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "[Cantidad] Quedan {0} / {1}"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "[Cantidad] Quedan {0}"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "[Empaquetable] Lote de {0} / paquete"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "[Empaquetable] Cuadrícula ({0}x{1})"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "Contiene artículos robados (riesgo máx.: {0} %)"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "Contenido sellado ({0}): {1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": " ({0}/{1} robados, riesgo máx. {2} %)"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": " (Riesgo máx. {0} %)"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "artículo prohibido en la máquina"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "el artículo no es tuyo"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "artículo de contrabando"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "no se admiten máquinas"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "no se admiten contenedores dentro de paquetes"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "no se admiten recipientes de líquido (salvo vino)"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "el paquete está vacío"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "la máquina expendedora rechaza este artículo"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "{0} en el interior: {1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "Venta en pausa: {0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "He fabricado una maquinita para empaquetar mercancía suelta. Traje una por si quieres echarle un vistazo."
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "Carga la entrada y pulsa el botón central cuando tengas suficiente para un lote. El paquete saldrá por la derecha."
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "Te dejo esta en el mostrador. Después de cerrar, también puedes pasarte por mi tienda a ver si tengo más."
+    }
+  ]
+}

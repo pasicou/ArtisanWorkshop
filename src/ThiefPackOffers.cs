@@ -1,19 +1,119 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 
 namespace ArtisanWorkshop
 {
     internal static class ThiefPackOffers
     {
-        private const int OfferRolls = 4;
-        private const float OfferChance = 30f;
+        private const string PatchId = ModEntry.Id + ".visitor_pack_offers";
+        private const string SummaryFeatureId = ModEntry.Id + "_pack_stolen_summary";
+        private const int DefaultOfferRolls = 4;
+        private const float DefaultOfferChance = 30f;
         private const int FoodThiefHeat = 25;
         private const int StockPerPack = 2;
         private const string FoodThiefId = "foodThief";
         private const string PettyThiefId = "pettyThief";
+
+        private enum StolenMode
+        {
+            None,
+            NativeByValue,
+            ForcedHeat
+        }
+
+        private sealed class VisitorProfile
+        {
+            internal readonly string ClientId;
+            internal readonly Func<StoreClient, bool> MatchesVisit;
+            internal readonly int OfferRolls;
+            internal readonly Func<StoreClient, float> RollChance;
+            internal readonly Func<StoreClient, Dictionary<string, float>> GetWeights;
+            internal readonly StolenMode StolenMode;
+            internal readonly int ForcedHeat;
+            internal readonly Func<PlayerStore, StoreClient, PackagingRecipe, bool> OnPackPlaced;
+            internal readonly Action<PlayerStore, StoreClient, bool> OnOffersFinished;
+
+            internal VisitorProfile(
+                string clientId,
+                Func<StoreClient, bool> matchesVisit,
+                int offerRolls,
+                Func<StoreClient, float> rollChance,
+                Func<StoreClient, Dictionary<string, float>> getWeights,
+                StolenMode stolenMode,
+                int forcedHeat = 0,
+                Func<PlayerStore, StoreClient, PackagingRecipe, bool> onPackPlaced = null,
+                Action<PlayerStore, StoreClient, bool> onOffersFinished = null)
+            {
+                ClientId = clientId;
+                MatchesVisit = matchesVisit;
+                OfferRolls = offerRolls;
+                RollChance = rollChance;
+                GetWeights = getWeights;
+                StolenMode = stolenMode;
+                ForcedHeat = forcedHeat;
+                OnPackPlaced = onPackPlaced;
+                OnOffersFinished = onOffersFinished;
+            }
+        }
+
+        private static readonly VisitorProfile[] Profiles =
+        {
+            new VisitorProfile(
+                clientId: FoodThiefId,
+                matchesVisit: IsBlackLampVisit,
+                offerRolls: DefaultOfferRolls,
+                rollChance: _ => DefaultOfferChance * StoreClientList.GetBMRepStockMult(),
+                getWeights: _ => GetFoodThiefWeights(StoreClientList.GetBMRepStockMult()),
+                stolenMode: StolenMode.ForcedHeat,
+                forcedHeat: FoodThiefHeat,
+                onPackPlaced: (store, _, recipe) => DeductStock(store, recipe.InputId),
+                onOffersFinished: (_, __, deducted) =>
+                {
+                    if (deducted) AfterhourEvents.Start("commissary_burglary");
+                }),
+            new VisitorProfile(
+                clientId: PettyThiefId,
+                matchesVisit: IsBlackLampVisit,
+                offerRolls: DefaultOfferRolls,
+                rollChance: _ => DefaultOfferChance * StoreClientList.GetBMRepStockMult(),
+                getWeights: _ => GetPettyThiefWeights(StoreClientList.GetBMRepStockMult()),
+                stolenMode: StolenMode.NativeByValue)
+        };
+
         private static readonly List<(StoreClient client, Dialogue line, Action callback)> Pending =
             new List<(StoreClient, Dialogue, Action)>();
+        private static Harmony harmony;
+
+        internal static void Install()
+        {
+            if (harmony != null) return;
+            var patches = new Harmony(PatchId);
+            try
+            {
+                patches.Patch(
+                    AccessTools.Method(typeof(StolenHelper), nameof(StolenHelper.ApplyStolenDiscount),
+                        new[] { typeof(GameItem) }),
+                    postfix: new HarmonyMethod(typeof(ThiefPackOffers), nameof(ApplyPackStolenDiscount)));
+                patches.Patch(
+                    AccessTools.Method(typeof(GameItem), nameof(GameItem.RemoveFeatureTemporaryBuying),
+                        Type.EmptyTypes),
+                    postfix: new HarmonyMethod(typeof(ThiefPackOffers), nameof(RemoveChildTemporaryBuying)));
+                harmony = patches;
+            }
+            catch
+            {
+                patches.UnpatchAll(PatchId);
+                throw;
+            }
+        }
+
+        internal static void Uninstall()
+        {
+            harmony?.UnpatchAll(PatchId);
+            harmony = null;
+        }
 
         internal static void Attach(StoreClientManager manager)
         {
@@ -27,15 +127,14 @@ namespace ArtisanWorkshop
 
             foreach (StoreClient client in manager.clientStack)
             {
-                if (client?.attractedItemId != "black_lamp" ||
-                    (client.identifier != FoodThiefId && client.identifier != PettyThiefId) ||
-                    Pending.Any(visit => visit.client == client)) continue;
+                VisitorProfile profile = FindProfile(client);
+                if (profile == null || Pending.Any(visit => visit.client == client)) continue;
 
                 Dialogue line = client.mainDialogue;
                 while (line?.nextDialogue != null) line = line.nextDialogue;
                 if (line?.endAction == null) continue;
 
-                Action callback = () => Offer(client);
+                Action callback = () => Offer(client, profile);
                 line.endAction += callback;
                 Pending.Add((client, line, callback));
             }
@@ -53,7 +152,20 @@ namespace ArtisanWorkshop
             Pending.RemoveAt(index);
         }
 
-        private static void Offer(StoreClient client)
+        private static bool IsBlackLampVisit(StoreClient client) => client?.attractedItemId == "black_lamp";
+
+        private static VisitorProfile FindProfile(StoreClient client)
+        {
+            if (client == null) return null;
+            foreach (VisitorProfile profile in Profiles)
+            {
+                if (profile.ClientId == client.identifier && profile.MatchesVisit(client))
+                    return profile;
+            }
+            return null;
+        }
+
+        private static void Offer(StoreClient client, VisitorProfile profile)
         {
             int pending = Pending.FindIndex(visit => visit.client == client);
             if (pending < 0) return;
@@ -62,24 +174,23 @@ namespace ArtisanWorkshop
             PlayerStore store = PlayerStore.Instance;
             if (!ModEntry.Enabled || store?.currentClientInstance?.GetClientBlueprint() != client) return;
 
-            bool foodThief = client.identifier == FoodThiefId;
-            float multiplier = StoreClientList.GetBMRepStockMult();
-            Dictionary<string, float> weights = GetWeights(foodThief, multiplier);
+            Dictionary<string, float> weights = profile.GetWeights(client);
             var candidates = new List<(PackagingRecipe recipe, float weight)>();
             float total = 0f;
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
                 if (recipe.Count <= 0 || recipe.ConsumesInputs ||
-                    !weights.TryGetValue(recipe.InputId, out float weight)) continue;
+                    !weights.TryGetValue(recipe.InputId, out float weight) || weight <= 0f) continue;
                 candidates.Add((recipe, weight));
                 total += weight;
             }
-            if (candidates.Count == 0) return;
+            if (candidates.Count == 0 || total <= 0f) return;
 
-            bool deductedStock = false;
-            for (int i = 0; i < OfferRolls; i++)
+            bool hookTriggered = false;
+            float rollChance = profile.RollChance(client);
+            for (int i = 0; i < profile.OfferRolls; i++)
             {
-                if (!RNG.Roll(OfferChance * multiplier)) continue;
+                if (!RNG.Roll(rollChance)) continue;
                 if (!EmporiumEntry.Instance.frontInvinvElement.CanTakeAnything()) break;
 
                 float pick = RNG.GetRandomFloat(0f, total);
@@ -92,28 +203,28 @@ namespace ArtisanWorkshop
                     break;
                 }
 
-                if (TryPlacePack(store, client, selected, foodThief) && foodThief)
-                    deductedStock |= DeductStock(store, selected.InputId);
+                if (TryPlacePack(store, client, selected, profile) && profile.OnPackPlaced != null)
+                    hookTriggered |= profile.OnPackPlaced(store, client, selected);
             }
 
-            if (deductedStock) AfterhourEvents.Start("commissary_burglary");
+            profile.OnOffersFinished?.Invoke(store, client, hookTriggered);
         }
 
-        private static Dictionary<string, float> GetWeights(bool foodThief, float multiplier)
+        private static Dictionary<string, float> GetFoodThiefWeights(float multiplier)
         {
-            if (foodThief)
+            // Expected loose stock per visit, including the guaranteed nutrifruit.
+            return new Dictionary<string, float>
             {
-                // Expected loose stock per visit, including the guaranteed nutrifruit.
-                return new Dictionary<string, float>
-                {
-                    ["processed_meat"] = 0.40f * multiplier,
-                    ["processed_milk"] = 0.38f * multiplier,
-                    ["galaxy_blend"] = 0.33f * multiplier,
-                    ["processed_juice"] = 0.25f * multiplier,
-                    ["nutrifruit"] = 1f + 0.60f * multiplier
-                };
-            }
+                ["processed_meat"] = 0.40f * multiplier,
+                ["processed_milk"] = 0.38f * multiplier,
+                ["galaxy_blend"] = 0.33f * multiplier,
+                ["processed_juice"] = 0.25f * multiplier,
+                ["nutrifruit"] = 1f + 0.60f * multiplier
+            };
+        }
 
+        private static Dictionary<string, float> GetPettyThiefWeights(float multiplier)
+        {
             var weights = new Dictionary<string, float>();
             AddTableWeights(weights, "packedFoodTable", 1f + multiplier);
             AddTableWeights(weights, "householdTable", multiplier);
@@ -131,6 +242,7 @@ namespace ArtisanWorkshop
             var entries = LootRegistry.GetTableEntries(tableId)
                 .Where(entry => string.IsNullOrEmpty(entry.sourceModId) && entry.weight > 0f).ToList();
             float total = entries.Sum(entry => entry.weight);
+            if (total <= 0f) return;
             foreach (LootEntry entry in entries)
             {
                 weights.TryGetValue(entry.id, out float weight);
@@ -138,14 +250,24 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static bool TryPlacePack(PlayerStore store, StoreClient client, PackagingRecipe recipe, bool foodThief)
+        private static void ConfigureVisitorItem(PlayerStore store, VisitorProfile profile, GameItem item)
         {
+            if (profile.StolenMode == StolenMode.None || !store.isStolenItemIntroduced) return;
+            int forcedHeat = profile.StolenMode == StolenMode.ForcedHeat ? profile.ForcedHeat : 0;
+            StolenHelper.InitStolenItem(item, forcedHeat);
+        }
+
+        private static bool TryPlacePack(PlayerStore store, StoreClient client, PackagingRecipe recipe, VisitorProfile profile)
+        {
+            if (Options.SealedPacks && recipe.SupportsSealed && DirectoryMaster.Has<GameItem>(recipe.SealedOutputId))
+                return TryPlaceSealedPack(store, recipe, profile);
+
             GameItem pack = DirectoryMaster.Item(recipe.OutputId);
             if (pack == null) return false;
 
             // Native containers accept owned contents. The offer marks the root unowned.
             // Native removal rules bar access to the contents until the root is bought.
-            var contents = new List<GameItem>();
+            var contents = new List<GameItem>(recipe.Count);
             bool placed = false;
             try
             {
@@ -155,15 +277,16 @@ namespace ArtisanWorkshop
                     if (item == null) return false;
                     contents.Add(item);
                     if (!PackagingMachine.TryMoveWholeItem(pack, item)) return false;
-                    if (!store.isStolenItemIntroduced) continue;
-
-                    StolenHelper.InitStolenItem(item, foodThief ? FoodThiefHeat : 0);
+                    ConfigureVisitorItem(store, profile, item);
                 }
+
                 placed = store.TryAddDirectSellingItemToTable(pack);
                 if (placed)
                 {
                     if (recipe.UsesNativeOutput) PackHeat.MarkNativePack(pack);
                     DoubleClickUnpack.MarkIfEnabled(pack);
+                    // Ensure per-child stolen discounts and outer summary are synchronized right away.
+                    ApplyPackStolenDiscount(pack);
                     // The game's dismissal routine destroys the unbought root after this callback.
                     client.OnDismiss += () =>
                     {
@@ -183,12 +306,150 @@ namespace ArtisanWorkshop
             }
         }
 
+        private static bool TryPlaceSealedPack(PlayerStore store, PackagingRecipe recipe, VisitorProfile profile)
+        {
+            GameItem pack = DirectoryMaster.Item(recipe.SealedOutputId);
+            if (pack == null) return false;
+
+            GameItem sample = null;
+            bool placed = false;
+            try
+            {
+                sample = DirectoryMaster.Item(recipe.InputId);
+                if (sample == null) return false;
+                ConfigureVisitorItem(store, profile, sample);
+
+                var payload = new SealedPacks.SealedPayload();
+                payload.Entries.Add(SealedPacks.CaptureEntry(sample, recipe.Count));
+                SealedPacks.WritePayload(pack, payload);
+
+                placed = store.TryAddDirectSellingItemToTable(pack);
+                if (placed)
+                    ApplyPackStolenDiscount(pack);
+                return placed;
+            }
+            finally
+            {
+                sample?.Destroy();
+                if (!placed) pack.Destroy();
+            }
+        }
+
         private static bool DeductStock(PlayerStore store, string inputId)
         {
             var stock = store.commissaryData.GetItemData(inputId);
             if (stock == null || stock.StockCount <= 0) return false;
             stock.StockCount = Math.Max(0, stock.StockCount - StockPerPack);
             return true;
+        }
+
+        internal static void ApplyPackStolenDiscount(GameItem item)
+        {
+            if (!ModEntry.Enabled || item == null || GeneralHelper.IsItemOwned(item)) return;
+            if (!PackHeat.IsWorkshopPack(item)) return;
+
+            if (SealedPacks.IsSealedPack(item))
+            {
+                SealedPacks.GetStolenSummaryCounts(item, out int sealedStolen, out int sealedTotal, out int sealedMaxHeat);
+                SealedPacks.SetBuyingStolenDiscount(item, sealedStolen > 0 && sealedMaxHeat > 0);
+                SyncPackStolenSummary(item, sealedStolen, sealedTotal, sealedMaxHeat);
+                return;
+            }
+
+            int totalCount = 0;
+            int stolenCount = 0;
+            int maxHeat = 0;
+            foreach (GameItem child in GraphUtils.FindAllChildrenType<GameItem>(item))
+            {
+                if (child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
+                totalCount++;
+                RemoveStolenBuyingFeatures(child);
+                if (!StolenHelper.IsStolenItem(child)) continue;
+
+                int heat = StolenHelper.GetFoundChance(child);
+                if (heat <= 0) continue;
+                StolenHelper.ApplyStolenDiscount(child);
+                stolenCount++;
+                if (heat > maxHeat) maxHeat = heat;
+            }
+
+            SyncPackStolenSummary(item, stolenCount, totalCount, maxHeat);
+        }
+
+        private static void RemoveChildTemporaryBuying(GameItem __instance)
+        {
+            if (!ModEntry.Enabled || __instance == null || !PackHeat.IsWorkshopPack(__instance)) return;
+            if (SealedPacks.IsSealedPack(__instance))
+            {
+                SealedPacks.SetBuyingStolenDiscount(__instance, false);
+                return;
+            }
+            foreach (GameItem child in GraphUtils.FindAllChildrenType<GameItem>(__instance))
+            {
+                if (!ReferenceEquals(child, __instance))
+                    child.RemoveFeatureTemporaryBuying();
+            }
+        }
+
+        private static void RemoveStolenBuyingFeatures(GameItem item)
+        {
+            item.RemoveItemFeatureByID("stolenBonusBuyingLow");
+            item.RemoveItemFeatureByID("stolenBonusBuyingMid");
+            item.RemoveItemFeatureByID("stolenBonusBuyingHigh");
+            item.RemoveItemFeatureByID("stolenBonusBuying");
+        }
+
+        internal static void SyncPackStolenSummary(GameItem pack, int stolenCount, int totalCount, int maxHeat)
+        {
+            pack.RemoveItemFeatureByID(SummaryFeatureId);
+            if (stolenCount <= 0 || maxHeat <= 0) return;
+
+            GetStolenTier(maxHeat, out string locKey, out int tierDiscount);
+            string baseLabel = LocHelper.GetLocalizedMechanic(locKey);
+            string suffix = stolenCount < totalCount
+                ? Loc.Format("ui_thief_pack_partial_stolen", "（{0}/{1} 件赃物，最高热度 {2}%）",
+                    " ({0}/{1} stolen, max heat {2}%)", stolenCount, totalCount, maxHeat)
+                : Loc.Format("ui_thief_pack_max_heat", "（最高热度 {0}%）", " (Max heat {0}%)", maxHeat);
+            string display = baseLabel + suffix;
+
+            // Display-only summary on the outer box (usePreExposeValue = false -> 0% modifier)
+            // so the highest heat discount is never applied to clean or lower-heat inner items.
+            var summary = new ItemFeature(ItemFeature.FeatureType.TemporaryBuying)
+            {
+                identifier = SummaryFeatureId,
+                category = SummaryFeatureId,
+                valueStage = ItemFeature.ValueStage.Market,
+                isFeatureMatch = true,
+                isExposable = false
+            };
+            summary.SetPublicDisplay(display);
+            summary.SetActualDisplay(display);
+            summary.SetPreExposedValueMod(tierDiscount, flag: false);
+            pack.AddItemFeature(summary);
+        }
+
+        internal static void GetStolenTier(int heat, out string locKey, out int discountPercent)
+        {
+            if (heat <= 25)
+            {
+                locKey = "item_feature_five_finger_i";
+                discountPercent = -10;
+            }
+            else if (heat <= 50)
+            {
+                locKey = "item_feature_five_finger_ii";
+                discountPercent = -15;
+            }
+            else if (heat <= 75)
+            {
+                locKey = "item_feature_five_finger_iii";
+                discountPercent = -20;
+            }
+            else
+            {
+                locKey = "item_feature_five_finger_iv";
+                discountPercent = -25;
+            }
         }
     }
 }

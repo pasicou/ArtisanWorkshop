@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "locale": "de",
+  "strings": [
+    {
+      "key": "item_packaging_machine_name",
+      "text": "Verpackungsmaschine"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "Kompatible Waren einlegen und auf Verpacken drücken."
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "Verbraucht 2 Energie pro Paket. Benutze einen Metallbarren an der Maschine, um beide Raster zu vergrößern."
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "Öffnen, um den Inhalt herauszunehmen."
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "Versiegeltes Paket. Aktivieren, um den gesamten Inhalt auszupacken."
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "Aktivieren, um den gesamten Inhalt auszupacken."
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "Kaffee"
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "Großer Wasserfilter"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "Aus 6 Wasserfiltern kombiniert, mit 9-facher Maximalhaltbarkeit. Kann nicht ausgepackt werden."
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "Profi-Chemiezubehör (gewöhnlich)"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "Aktivieren, um 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung und 600 mL Fettbinder auszupacken. Platz für alle vier freihalten."
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "Große Alkoholflasche"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "Große Flasche mit Säurelösung"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "Große Flasche mit Basenlösung"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "Große Flasche mit Fettbinder"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "Profi-Chemiezubehör (reglementiert)"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "Aktivieren, um 2 L N-Methylol-Base und 1 L Reduktionsmittel auszupacken. Platz für beide freihalten."
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "Große Flasche mit N-Methylol-Base"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "Große Flasche mit Reduktionsmittel"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "Schlacken-Rückgewinnungschip"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "Im Schmelzofen installieren, um Gelbkristallschlacke aus Metallerz zu gewinnen."
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "Gelbkristallschlacke"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "Im Mixer verarbeiten."
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "Früher suchten Arbeiter gelbe Kristalle aus dem Schlackebehälter, damit ihre Kinder damit wie mit Edelsteinen spielen konnten."
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "Gelbkristallpulver"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "Gelbkristallextrakt"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "Hefekomponente"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "Steroid-Zwischenprodukt"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "Formel: {0}"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "Schritt 1: Schlacke gewinnen\n- Schlacken-Rückgewinnungschip in den Schmelzofen einsetzen und Metallerz einschmelzen.\nSchritt 2: Säureextraktion\n- Schlacke im Mixer zerkleinern, Säure zugeben und auf 85–95 °C erhitzen (ergibt Gelbkristallextrakt).\nSchritt 3: Umwandlung\n- Auf 45–55 °C abkühlen und Base zugeben (nach Neutralisation der Restsäure muss noch Base übrig sein).\nSchritt 4: Filtern und verdampfen\n- Rückstände mit Kaumwollstoff filtern und im Verdampfer trocknen.\nSchritt 5: Pressen\n- Im Chemikalien-Konfektionsmodul Zyanid-Pille wählen (0,6 mL Trockenmasse pro Pille)."
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "Schritt 1: Zutaten vorbereiten\n- Hefe oder Superhefe mixen. Eine Mischung mit Pflanzenmaterial ansetzen (z. B. gemixte Mahlkappe).\nSchritt 2: Gärung\n- Pflanzenmaterial und Hefekomponente etwa 8:1 mischen und bei 28–40 °C zu Steroid-Zwischenprodukt vergären.\nSchritt 3: Umwandlung\n- Denselben Behälter auf 45–55 °C erhitzen, um das Zwischenprodukt umzuwandeln.\nSchritt 4: Filtern und verdampfen\n- Rückstände mit einem normalen Wasserfilter entfernen und im Verdampfer trocknen.\nSchritt 5: Pressen\n- Im Chemikalien-Konfektionsmodul Antibabypille wählen (0,1 mL Trockenmasse pro Pille)."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "de",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "Handwerkswerkstatt"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "Verpacken"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "Auto-Verpacken"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "Wenn aktiviert, wird automatisch verpackt, sobald Ware eingeht, der Ausgang frei wird oder Strom verfügbar ist."
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "Eingabe"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "Ausgabe"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "Lege eine Stromquelle mit mindestens 2 Energie pro Paket ein."
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "Werkstatt"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "Werkstatt-Rezept"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0} ({1}er-Pack)"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": " (Tödlich)"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "Absolut rein"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "[Packung] {0} / {1} übrig"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "[Packung] {0} übrig"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "[Verpackbar] {0} Stk. / Paket"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "[Verpackbar] Rasterpaket ({0}x{1})"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "Enthält Diebesgut (höchstes Risiko: {0} %)"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "Versiegelter Inhalt ({0}): {1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": " ({0}/{1} gestohlen, max. Risiko {2} %)"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": " (Max. Risiko {0} %)"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "Artikel ist gesperrt"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "Artikel gehört dir nicht"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "Artikel ist Schmuggelware"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "Maschinen werden nicht akzeptiert"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "Behälter in Paketen werden abgelehnt"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "Flüssigkeitsbehälter (außer Wein) werden abgelehnt"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "Paket ist leer"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "Artikel wird vom Automaten abgelehnt"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "{0} im Paket: {1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "Verkauf pausiert: {0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "Ich habe eine kleine Maschine gebaut, die lose Ware verpackt. Ich habe eine mitgebracht, falls du sie dir ansehen willst."
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "Leg die Ware in die Eingabe und drück den mittleren Knopf, sobald eine Charge voll ist. Das Paket kommt rechts heraus."
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "Ich stelle diese hier auf den Tresen. Nach Ladenschluss kannst du auch in meinem Laden nachsehen, ob ich weitere habe."
+    }
+  ]
+}

@@ -28,13 +28,13 @@ namespace ArtisanWorkshop
 
             string name = LocHelper.GetLocalizedClientName("name_dr._jackson");
             var greeting = new Dialogue { priority = 6 };
-            greeting.SetText(name, ModEntry.Text(
+            greeting.SetText(name, Loc.Get("dialogue_jackson_1",
                 "我做了台小机器，能把散货装成一袋。今天带了一台来，你可以看看。",
                 "I built a little machine for bagging loose goods. I brought one along if you'd like a look."));
-            greeting.NextDialogue().SetText(name, ModEntry.Text(
+            greeting.NextDialogue().SetText(name, Loc.Get("dialogue_jackson_2",
                 "把要打包的东西放进投料格，够一批了就按中间的按钮。成品会从右边出来。",
                 "Load the input, then press the center button when you have enough for a batch. The pack comes out on the right."))
-                .NextDialogue().SetText(name, ModEntry.Text(
+                .NextDialogue().SetText(name, Loc.Get("dialogue_jackson_3",
                     "这台我给你摆在柜台上。以后打烊来我店里，也可以看看有没有到货。",
                     "I'll put this one on the counter. You can also check my shop after closing to see if I have another."))
                 .SetEndAction(() => Offer(store, manager));

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "pl",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "Warsztat Rzemieślniczy"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "Pakuj"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "Auto-pakowanie"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "Po zaznaczeniu automatycznie pakuje po dodaniu towaru, zwolnieniu wyjścia lub przywróceniu zasilania."
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "Wejście"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "Wyjście"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "Włóż źródło zasilania zapewniające co najmniej 2 energii na paczkę."
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "Warsztat"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "Receptura warsztatu"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0} (Paczka x{1})"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": " (Śmiertelna)"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "Absolutna czystość"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "[Zawartość] Pozostało {0} / {1}"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "[Zawartość] Pozostało {0}"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "[Do spakowania] {0} szt. / paczkę"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "[Do spakowania] Siatka ({0}x{1})"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "Zawiera kradzione towary (maks. uwaga: {0}%)"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "Zapieczętowana zawartość ({0}): {1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": " ({0}/{1} kradzione, maks. uwaga {2}%)"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": " (Maks. uwaga {0}%)"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "przedmiot jest na czarnej liście"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "przedmiot nie należy do ciebie"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "przedmiot to kontrabanda"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "automat nie przyjmuje maszyn"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "pojemniki wewnątrz paczek są odrzucane"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "pojemniki na płyny (inne niż wino) są odrzucane"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "paczka jest pusta"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "automat odrzuca ten przedmiot"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "{0} w środku: {1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "Sprzedaż wstrzymana: {0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "Zbudowałem małą maszynę do pakowania towarów luzem. Przyniosłem jedną, jeśli chcesz rzucić okiem."
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "Wrzuć towar na wejście, a gdy zbierzesz pełną partię, naciśnij środkowy przycisk. Paczka wyjdzie po prawej."
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "Postawię ją na ladzie. Po zamknięciu możesz też zajrzeć do mojego sklepu, czy mam kolejne."
+    }
+  ]
+}

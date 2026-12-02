@@ -14,8 +14,8 @@ namespace ArtisanWorkshop
         {
             GameItem pack = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(pack, "restricted_chemical_pack");
-            pack.name = ModEntry.Text("专业化学用品（管制）", "Pro Restricted Chemical Supplies");
-            pack.shortDescription = ModEntry.Text(
+            pack.name = Loc.Get("item_restricted_chem_pack_name", "专业化学用品（管制）", "Pro Restricted Chemical Supplies");
+            pack.shortDescription = Loc.Get("item_restricted_chem_pack_desc",
                 "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
                 "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both.");
             pack.SetGameItemType("CHEMICAL_SUPPLIES");
@@ -29,11 +29,11 @@ namespace ArtisanWorkshop
 
         internal static GameItem CreatePrecursorBottle() => CreateBottle(
             PrecursorId, "large_precursor_bottle", "med_bottle_violet", 2000, 24,
-            ModEntry.Text("大号N-羟甲基碱溶液瓶", "Large N-Methylol Base Bottle"));
+            Loc.Get("item_large_precursor_bottle_name", "大号N-羟甲基碱溶液瓶", "Large N-Methylol Base Bottle"));
 
         internal static GameItem CreateReducingAgentBottle() => CreateBottle(
             ReducingAgentId, "large_reducing_agent_bottle", "med_bottle_orange", 1000, 12,
-            ModEntry.Text("大号还原剂瓶", "Large Reducing Agent Bottle"));
+            Loc.Get("item_large_reducing_agent_bottle_name", "大号还原剂瓶", "Large Reducing Agent Bottle"));
 
         internal static GameItem CreateBottle(string id, string spriteKey, string descSprite, int capacityMl, int value, string name)
         {
@@ -42,7 +42,22 @@ namespace ArtisanWorkshop
             bottle.name = name;
             bottle.shortDescription = LocHelper.GetLocalizedItem("item_" + descSprite + "_desc");
             bottle.unitValue = value;
-            WaterHelper.InitLiquidContainerItem(bottle, capacityMl, value);
+            if (ItemMouseDragHandler.current != null)
+            {
+                WaterHelper.InitLiquidContainerItem(bottle, capacityMl, value);
+            }
+            else
+            {
+                // Avoid vanilla InitWaterFeature touching ItemMouseDragHandler.current during headless/menu probes.
+                bottle.EnableTag("LIQUID_CONTAINER_TAG");
+                bottle.ModifyTag("LIQUID_CONTAINER_BASE_PRICE_TAG", state => state.Enable().SetInt(value), skipValidate: true);
+                bottle.ModifyTag("LIQUID_CONTAINER_CAPACITY", state => state.Enable().SetInt(capacityMl * 1000), skipValidate: true);
+                bottle.DisableTag("GRADUATED_CONTAINER_TAG", skipValidate: true);
+                foreach (Liquid liquid in Liquid.Liquids)
+                    bottle.ModifyTag(liquid.currentPart, state => state.Enable().SetInt(0), skipValidate: true);
+                bottle.SetGameItemType("HOUSEHOLD_GOOD");
+                bottle.SyncModifiedState();
+            }
             AudioHelper.InitPlasticContainer(bottle);
             return bottle;
         }

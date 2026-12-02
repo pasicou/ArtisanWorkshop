@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "locale": "zh-cn",
+  "strings": [
+    {
+      "key": "item_packaging_machine_name",
+      "text": "打包机"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "放入可打包的商品，再点击打包。"
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。"
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "可打开取出里面的物品。"
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "密封包装。激活后直接取出里面的全部物品。"
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "激活后直接取出里面的全部物品。"
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "咖啡"
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "大型滤水器"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "由 6 个滤水器打包而成，耐久上限为普通滤水器的 9 倍，不可拆分。"
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "专业化学用品（基础）"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。"
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "一大瓶酒精"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "大号酸性溶液瓶"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "大号碱性溶液瓶"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "大号脂合剂瓶"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "专业化学用品（管制）"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。"
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "大号N-羟甲基碱溶液瓶"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "大号还原剂瓶"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "炉渣回收芯片"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "装入熔炉后，从普通金属矿石回收黄晶炉渣。"
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "黄晶炉渣"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "可用搅拌机处理。"
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "以前有工人会从炉渣桶里挑出带黄晶的碎块，给孩子当宝石玩。"
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "黄晶粉"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "黄晶萃取液"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "酵母成分"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "甾体中间体"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "{0}配方"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "第1步：回收炉渣\n- 在熔炉装上炉渣回收芯片，用普通矿石炼锭，取出黄晶炉渣\n第2步：酸萃取\n- 用搅拌机处理炉渣，向所得混合物加入酸\n- 加热至85–95°C，制成黄晶萃取液\n第3步：转制\n- 降至45–55°C，再加碱。等残酸中和后仍有碱剩余，萃取液才会转成山奈德\n第4步：过滤和蒸发\n- 用韧棉织物滤去不溶性碎屑，再用蒸发器干燥\n第5步：成型\n- 在化学制剂成型机中选择“山奈德片”，每片用0.6 mL干料"
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "第1步：原料准备\n- 用搅拌机处理酵母或超级酵母。另取含植物质的加工液，例如搅拌后的食用帽菇\n第2步：发酵\n- 混合植物质与酵母成分，按体积约8∶1投料\n- 保持28–40°C，直到生成甾体中间体\n第3步：转制\n- 将同一容器升至45–55°C，让甾体中间体转成避孕药成分\n第4步：过滤和蒸发\n- 用普通滤水器滤去碎屑和剩余酵母成分，再用蒸发器干燥\n第5步：成型\n- 在化学制剂成型机中选择“避孕药”，每片用0.1 mL干料"
+    }
+  ]
+}

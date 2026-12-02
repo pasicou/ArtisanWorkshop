@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "fr",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "Atelier Artisanal"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "Emballer"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "Emballage auto"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "Si coché, emballe automatiquement dès que des articles entrent, que la sortie se libère ou que le courant revient."
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "Entrée"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "Sortie"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "Insérez une source d'alimentation fournissant au moins 2 d'énergie par colis."
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "Atelier"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "Recette d'atelier"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0} (Lot de {1})"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": " (Létal)"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "Pureté absolue"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "[Contenu] {0} / {1} restant(s)"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "[Contenu] {0} restant(s)"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "[Emballable] Lot de {0} / colis"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "[Emballable] Grille ({0}x{1})"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "Contient des objets volés (danger max : {0} %)"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "Contenu scellé ({0}) : {1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": " ({0}/{1} volé(s), danger max {2} %)"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": " (Danger max {0} %)"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "article interdit en distributeur"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "cet article ne vous appartient pas"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "article de contrebande"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "les machines sont refusées"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "les contenants dans un colis sont refusés"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "les contenants liquides (hors vin) sont refusés"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "le colis est vide"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "article refusé par le distributeur"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "{0} à l'intérieur : {1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "Vente suspendue : {0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "J'ai bricolé une petite machine pour emballer les marchandises en vrac. J'en ai apporté une si vous voulez y jeter un œil."
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "Chargez l'entrée, puis appuyez sur le bouton central dès que vous avez un lot complet. Le colis sort à droite."
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "Je pose celle-ci sur le comptoir. Vous pourrez aussi passer à ma boutique après la fermeture voir si j'en ai d'autres."
+    }
+  ]
+}

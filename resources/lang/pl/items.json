@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "locale": "pl",
+  "strings": [
+    {
+      "key": "item_packaging_machine_name",
+      "text": "Maszyna pakująca"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "Włóż kompatybilny towar, a następnie naciśnij Pakuj."
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "Zużywa 2 energii na paczkę. Użyj Sztabki metalu na maszynie, aby powiększyć obie siatki."
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "Otwórz, aby wyjąć zawartość."
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "Zapieczętowana paczka. Aktywuj, aby rozpakować całą zawartość."
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "Aktywuj, aby rozpakować całą zawartość."
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "Kawa"
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "Duży filtr do wody"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "Złożony z 6 filtrów do wody, ma 9x większą wytrzymałość maksymalną. Nie można rozpakować."
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "Profesjonalne środki chemiczne (zwykłe)"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "Aktywuj, aby wypakować 2 L alkoholu, 1 L roztworu kwasowego, 1 L zasadowego i 600 mL czynnika wiążącego lipidy. Zostaw miejsce na cztery butelki."
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "Duża butelka alkoholu"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "Duża butelka roztworu kwasowego"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "Duża butelka roztworu zasadowego"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "Duża butelka czynnika wiążącego lipidy"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "Profesjonalne środki chemiczne (objęte ograniczeniami)"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "Aktywuj, aby wypakować 2 L bazy N-metylolowej i 1 L reduktora. Zostaw miejsce na obie butelki."
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "Duża butelka bazy N-metylolowej"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "Duża butelka reduktora"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "Moduł odzysku żużla"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "Zainstaluj w piecu, aby odzyskiwać żółtokrystaliczny żużel z rudy metalu."
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "Żółtokrystaliczny żużel"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "Przetwórz w blenderze."
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "Dawniej robotnicy wygrzebywali żółte kryształki z pojemników na żużel, żeby dzieci bawiły się nimi jak klejnotami."
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "Proszek żółtokrystaliczny"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "Ekstrakt żółtokrystaliczny"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "Składnik drożdżowy"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "Półprodukt steroidowy"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "Receptura: {0}"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "Krok 1: Odzysk żużla\n- Zamontuj moduł odzysku żużla w piecu i przetop rudę metalu na żółtokrystaliczny żużel.\nKrok 2: Ekstrakcja kwasem\n- Zblenduj żużel, dodaj kwasu i podgrzej do 85–95°C, aby uzyskać ekstrakt żółtokrystaliczny.\nKrok 3: Konwersja\n- Ostudź do 45–55°C i dodaj zasady (po zneutralizowaniu resztek kwasu musi zostać nadmiar zasady).\nKrok 4: Filtracja i odparowanie\n- Odfiltruj osad przez tkaninę z baxełny i wysusz mieszankę w parowniku.\nKrok 5: Formowanie\n- Wybierz Tabletkę zyjanku w wykańczaczu chemicznym (0,6 mL suchej masy na sztukę)."
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "Krok 1: Przygotuj składniki\n- Zblenduj drożdże lub superdrożdże. Przygotuj płyn z materią roślinną (np. zblendowaną jedzeniówkę).\nKrok 2: Fermentacja\n- Zmieszaj materię roślinną ze składnikiem drożdżowym w proporcji ok. 8:1 i utrzymuj 28–40°C.\nKrok 3: Konwersja\n- Podgrzej ten sam pojemnik do 45–55°C, aby przekształcić półprodukt w środek antykoncepcyjny.\nKrok 4: Filtracja i odparowanie\n- Przefiltruj zwykłym filtrem do wody i wysusz w parowniku.\nKrok 5: Formowanie\n- Wybierz Tabletkę antykoncepcyjną w wykańczaczu chemicznym (0,1 mL suchej masy na sztukę)."
+    }
+  ]
+}

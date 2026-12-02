@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "locale": "ru",
+  "strings": [
+    {
+      "key": "pack.artisan_workshop_galaxy_blend_pack",
+      "text": "Банка пасты «Галактика»"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_cheese_pack",
+      "text": "Головка переработанного сыра"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_meat_pack",
+      "text": "Ящик PEAT"
+    },
+    {
+      "key": "pack.artisan_workshop_cat_bar_pack",
+      "text": "Коробка батончиков CAT"
+    },
+    {
+      "key": "pack.artisan_workshop_li_eat_snackbar_pack",
+      "text": "Коробка батончиков Li-Eat"
+    },
+    {
+      "key": "pack.artisan_workshop_beis_icecream_pack",
+      "text": "Семейная упаковка мороженого Bei's"
+    },
+    {
+      "key": "pack.artisan_workshop_raw_meat_grid_pack",
+      "text": "Сырое мясо в вакууме"
+    },
+    {
+      "key": "pack.artisan_workshop_large_fish_fillet_grid_pack",
+      "text": "Рыбное филе в вакууме"
+    },
+    {
+      "key": "pack.artisan_workshop_eel_fillet_grid_pack",
+      "text": "Набор филе угря"
+    },
+    {
+      "key": "pack.artisan_workshop_caviar_pack",
+      "text": "Набор икры"
+    },
+    {
+      "key": "pack.artisan_workshop_zerochew_pack",
+      "text": "Коробка Античавки"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_milk_pack",
+      "text": "Ящик PILK"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_juice_pack",
+      "text": "Ящик PUICE"
+    },
+    {
+      "key": "pack.artisan_workshop_soda_red_pack",
+      "text": "Упаковка содовой"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_drink_pack",
+      "text": "Упаковка энергетиков"
+    },
+    {
+      "key": "pack.artisan_workshop_toilet_paper_pack_v2",
+      "text": "Большая пачка туалетной бумаги"
+    },
+    {
+      "key": "pack.artisan_workshop_paper_towel_pack",
+      "text": "Большая пачка бумажных полотенец"
+    },
+    {
+      "key": "pack.artisan_workshop_box_tampon_pack",
+      "text": "Большая упаковка тампонов PAX"
+    },
+    {
+      "key": "pack.artisan_workshop_shampoo_pack",
+      "text": "Большая канистра средства 4 в 1"
+    },
+    {
+      "key": "pack.artisan_workshop_toothpaste_pack",
+      "text": "Набор зубной пасты"
+    },
+    {
+      "key": "pack.artisan_workshop_water_tablet_pack",
+      "text": "Большая банка таблеток для воды"
+    },
+    {
+      "key": "pack.artisan_workshop_water_test_strip_pack",
+      "text": "Большая туба тест-полосок для воды"
+    },
+    {
+      "key": "pack.artisan_workshop_large_water_filter",
+      "text": "Большой фильтр для воды"
+    },
+    {
+      "key": "pack.artisan_workshop_caffeine_pack_v2",
+      "text": "Флакон таблеток кофеина"
+    },
+    {
+      "key": "pack.artisan_workshop_salve_pack",
+      "text": "Банка сестринской мази"
+    },
+    {
+      "key": "pack.artisan_workshop_birth_control_pill_pack",
+      "text": "Флакон противозачаточных таблеток"
+    },
+    {
+      "key": "pack.artisan_workshop_zyanide_pill_pack",
+      "text": "Флакон таблеток зианида"
+    },
+    {
+      "key": "pack.artisan_workshop_fanta_pill_pack",
+      "text": "Флакон таблеток Фенты"
+    },
+    {
+      "key": "pack.artisan_workshop_phagimycin_pill_pack",
+      "text": "Флакон таблеток фагимицина"
+    },
+    {
+      "key": "pack.artisan_workshop_unlicensed_phagimycin_pill_pack",
+      "text": "Флакон самодельного фагимицина"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_alt_injector_pack",
+      "text": "Упаковка инъекторов Оксинета"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_injector_pack",
+      "text": "Упаковка инъекторов Оксимора"
+    },
+    {
+      "key": "pack.artisan_workshop_large_purple_injector_pack",
+      "text": "Упаковка инъекторов Иммунивакса"
+    },
+    {
+      "key": "pack.artisan_workshop_black_injector_pack",
+      "text": "Упаковка инъекторов Синапреста"
+    },
+    {
+      "key": "pack.artisan_workshop_pure_white_injector_pack",
+      "text": "Упаковка инъекторов Нелоксона"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_dust_pack",
+      "text": "Большой флакон «пыли сновидений»"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_dust_pack",
+      "text": "Большой флакон «пыли кошмаров»"
+    },
+    {
+      "key": "pack.artisan_workshop_bandage_item_pack",
+      "text": "Упаковка обычных бинтов"
+    },
+    {
+      "key": "pack.artisan_workshop_topical_bandage_item_pack",
+      "text": "Коробка заживляющих бинтов"
+    },
+    {
+      "key": "pack.artisan_workshop_hemostatic_bandage_item_pack",
+      "text": "Кейс гемостатических бинтов"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_skin_graft_pack",
+      "text": "Коробка кожи тиляпии для пересадки"
+    },
+    {
+      "key": "pack.artisan_workshop_blood_bag_pack",
+      "text": "Термоконтейнер с пакетами крови"
+    },
+    {
+      "key": "pack.artisan_workshop_blue_blood_bag_pack",
+      "text": "Термоконтейнер с «голубой кровью»"
+    },
+    {
+      "key": "pack.artisan_workshop_common_electronic_pack",
+      "text": "Кейс электронных компонентов"
+    },
+    {
+      "key": "pack.artisan_workshop_scrap_metal_pack",
+      "text": "Связка металлолома"
+    },
+    {
+      "key": "pack.artisan_workshop_common_chemical_pack",
+      "text": "Проф. химические припасы (обычные)"
+    },
+    {
+      "key": "pack.artisan_workshop_restricted_chemical_pack",
+      "text": "Проф. химические припасы (ограниченного доступа)"
+    },
+    {
+      "key": "pack.artisan_workshop_printer_plastic_pack",
+      "text": "Катушка нити для 3D-принтера"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_part_pack",
+      "text": "Кейс деталей оружия"
+    },
+    {
+      "key": "pack.artisan_workshop_common_ore_pack",
+      "text": "Ящик металлической руды"
+    },
+    {
+      "key": "pack.artisan_workshop_metal_ingot_pack",
+      "text": "Стопка слитков металла"
+    },
+    {
+      "key": "pack.artisan_workshop_nuts_metal_pack",
+      "text": "Коробка металлических винтов"
+    },
+    {
+      "key": "pack.artisan_workshop_wire_pack",
+      "text": "Бухта проводов"
+    },
+    {
+      "key": "pack.artisan_workshop_coffee_bean_pack",
+      "text": "Пакет кофейных зёрен"
+    },
+    {
+      "key": "pack.nutrifruit_seed_packet",
+      "text": "Пакет семян нутрифруктов"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_seed_pack",
+      "text": "Пакет спор сонника"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_seed_pack",
+      "text": "Пакет семян набей-травы"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_seed_pack",
+      "text": "Пакет семян коттона"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_seed_pack",
+      "text": "Пакет семян гидротростника"
+    },
+    {
+      "key": "pack.artisan_workshop_bloomberry_seed_pack",
+      "text": "Пакет семян цветоягоды"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_red_pack",
+      "text": "Упаковка синтетических дрожжей"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_superyeast_pack",
+      "text": "Упаковка супер-дрожжей"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_pack",
+      "text": "Упаковка дрожжей"
+    },
+    {
+      "key": "pack.artisan_workshop_nutrifruit_grid_pack",
+      "text": "Сетка нутрифруктов"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_grid_pack",
+      "text": "Пучок набей-травы"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fiber_grid_pack",
+      "text": "Мешок коттонового волокна"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "text": "Связка фильтров из гидротростника"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_grid_pack",
+      "text": "Корзина съедобников"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_chem_grid_pack",
+      "text": "Банка сонников"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_cap_pack",
+      "text": "Банка кошмарников"
+    }
+  ]
+}

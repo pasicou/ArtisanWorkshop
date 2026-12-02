@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "locale": "es",
+  "strings": [
+    {
+      "key": "pack.artisan_workshop_galaxy_blend_pack",
+      "text": "Tarro de Magigalaxia"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_cheese_pack",
+      "text": "Rueda de queso ultraprocesado"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_meat_pack",
+      "text": "Caja de PARNE"
+    },
+    {
+      "key": "pack.artisan_workshop_cat_bar_pack",
+      "text": "Caja de CatKit"
+    },
+    {
+      "key": "pack.artisan_workshop_li_eat_snackbar_pack",
+      "text": "Caja de barritas Li-Eat"
+    },
+    {
+      "key": "pack.artisan_workshop_beis_icecream_pack",
+      "text": "Pack familiar de helado Bei"
+    },
+    {
+      "key": "pack.artisan_workshop_raw_meat_grid_pack",
+      "text": "Carne cruda al vacío"
+    },
+    {
+      "key": "pack.artisan_workshop_large_fish_fillet_grid_pack",
+      "text": "Filetes de pescado al vacío"
+    },
+    {
+      "key": "pack.artisan_workshop_eel_fillet_grid_pack",
+      "text": "Torre de filetes de anguila"
+    },
+    {
+      "key": "pack.artisan_workshop_caviar_pack",
+      "text": "Estuche de caviar"
+    },
+    {
+      "key": "pack.artisan_workshop_zerochew_pack",
+      "text": "Caja de ZeroChew"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_milk_pack",
+      "text": "Caja de PECHE"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_juice_pack",
+      "text": "Caja de PUMO"
+    },
+    {
+      "key": "pack.artisan_workshop_soda_red_pack",
+      "text": "Caja de refrescos"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_drink_pack",
+      "text": "Caja de bebidas energéticas"
+    },
+    {
+      "key": "pack.artisan_workshop_toilet_paper_pack_v2",
+      "text": "Paquete de papel higiénico"
+    },
+    {
+      "key": "pack.artisan_workshop_paper_towel_pack",
+      "text": "Paquete de papel de cocina"
+    },
+    {
+      "key": "pack.artisan_workshop_box_tampon_pack",
+      "text": "Pack ahorro de tampones PAX"
+    },
+    {
+      "key": "pack.artisan_workshop_shampoo_pack",
+      "text": "Garrafa de higiene 4 en 1"
+    },
+    {
+      "key": "pack.artisan_workshop_toothpaste_pack",
+      "text": "Pack de pasta de dientes"
+    },
+    {
+      "key": "pack.artisan_workshop_water_tablet_pack",
+      "text": "Bote grande de pastillas potabilizadoras"
+    },
+    {
+      "key": "pack.artisan_workshop_water_test_strip_pack",
+      "text": "Bote grande de tiras reactivas"
+    },
+    {
+      "key": "pack.artisan_workshop_large_water_filter",
+      "text": "Filtro de agua grande"
+    },
+    {
+      "key": "pack.artisan_workshop_caffeine_pack_v2",
+      "text": "Frasco de pastillas de cafeína"
+    },
+    {
+      "key": "pack.artisan_workshop_salve_pack",
+      "text": "Tarro de ungüento Nightingale"
+    },
+    {
+      "key": "pack.artisan_workshop_birth_control_pill_pack",
+      "text": "Frasco de píldoras anticonceptivas"
+    },
+    {
+      "key": "pack.artisan_workshop_zyanide_pill_pack",
+      "text": "Frasco de píldoras de zianirina"
+    },
+    {
+      "key": "pack.artisan_workshop_fanta_pill_pack",
+      "text": "Frasco de píldoras de Phanta"
+    },
+    {
+      "key": "pack.artisan_workshop_phagimycin_pill_pack",
+      "text": "Frasco de píldoras de Phagimycin"
+    },
+    {
+      "key": "pack.artisan_workshop_unlicensed_phagimycin_pill_pack",
+      "text": "Frasco de Phagimycin no autorizada"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_alt_injector_pack",
+      "text": "Pack de inyectores de Noplús"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_injector_pack",
+      "text": "Pack de inyectores de Oxyplús"
+    },
+    {
+      "key": "pack.artisan_workshop_large_purple_injector_pack",
+      "text": "Pack de inyectores de Inmunivax"
+    },
+    {
+      "key": "pack.artisan_workshop_black_injector_pack",
+      "text": "Pack de inyectores de Neuralax"
+    },
+    {
+      "key": "pack.artisan_workshop_pure_white_injector_pack",
+      "text": "Pack de inyectores de Disipadina"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_dust_pack",
+      "text": "Frasco grande de onírica"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_dust_pack",
+      "text": "Frasco grande de onírica sombría"
+    },
+    {
+      "key": "pack.artisan_workshop_bandage_item_pack",
+      "text": "Paquete de vendas básicas"
+    },
+    {
+      "key": "pack.artisan_workshop_topical_bandage_item_pack",
+      "text": "Caja de vendas con gel"
+    },
+    {
+      "key": "pack.artisan_workshop_hemostatic_bandage_item_pack",
+      "text": "Maletín de vendas hemostáticas"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_skin_graft_pack",
+      "text": "Caja de injertos de tilapia"
+    },
+    {
+      "key": "pack.artisan_workshop_blood_bag_pack",
+      "text": "Nevera de bolsas de sangre"
+    },
+    {
+      "key": "pack.artisan_workshop_blue_blood_bag_pack",
+      "text": "Nevera de «sangre azul»"
+    },
+    {
+      "key": "pack.artisan_workshop_common_electronic_pack",
+      "text": "Maletín de componentes electrónicos"
+    },
+    {
+      "key": "pack.artisan_workshop_scrap_metal_pack",
+      "text": "Bloque de ferralla"
+    },
+    {
+      "key": "pack.artisan_workshop_common_chemical_pack",
+      "text": "Suministros químicos pro (común)"
+    },
+    {
+      "key": "pack.artisan_workshop_restricted_chemical_pack",
+      "text": "Suministros químicos pro (acceso restringido)"
+    },
+    {
+      "key": "pack.artisan_workshop_printer_plastic_pack",
+      "text": "Bobina de filamentos 3D"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_part_pack",
+      "text": "Maletín de componentes de armas"
+    },
+    {
+      "key": "pack.artisan_workshop_common_ore_pack",
+      "text": "Caja de mineral"
+    },
+    {
+      "key": "pack.artisan_workshop_metal_ingot_pack",
+      "text": "Pila de lingotes de metal"
+    },
+    {
+      "key": "pack.artisan_workshop_nuts_metal_pack",
+      "text": "Caja de tornillos"
+    },
+    {
+      "key": "pack.artisan_workshop_wire_pack",
+      "text": "Rollo de cables"
+    },
+    {
+      "key": "pack.artisan_workshop_coffee_bean_pack",
+      "text": "Bolsa de granos de café"
+    },
+    {
+      "key": "pack.nutrifruit_seed_packet",
+      "text": "Sobre de semillas de nutrifruta"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_seed_pack",
+      "text": "Sobre de esporas de amanita onírica"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_seed_pack",
+      "text": "Sobre de semillas de borrajilla"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_seed_pack",
+      "text": "Sobre de semillas de alkotón"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_seed_pack",
+      "text": "Sobre de semillas de hidrojunco"
+    },
+    {
+      "key": "pack.artisan_workshop_bloomberry_seed_pack",
+      "text": "Sobre de semillas de bayaúva"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_red_pack",
+      "text": "Paquete de levadura sintética"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_superyeast_pack",
+      "text": "Paquete de superlevadura"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_pack",
+      "text": "Paquete de levadura"
+    },
+    {
+      "key": "pack.artisan_workshop_nutrifruit_grid_pack",
+      "text": "Bolsa de nutrifruta"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_grid_pack",
+      "text": "Manojo de borrajilla"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fiber_grid_pack",
+      "text": "Bolsa de fibra de alkotón"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "text": "Haz de filtros de hidrojuncos"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_grid_pack",
+      "text": "Cesta de amanitas comestibles"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_chem_grid_pack",
+      "text": "Tarro de amanitas oníricas"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_cap_pack",
+      "text": "Tarro de amanitas sombrías"
+    }
+  ]
+}

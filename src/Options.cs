@@ -10,7 +10,9 @@ namespace ArtisanWorkshop
         internal const string FilterContainersKey = "enable_filter_containers";
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
         internal const string DoubleClickUnpackKey = "double_click_unpack_new_packs";
+        internal const string SealedPacksKey = "sealed_new_packs";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
+        internal const string ShowPackCountBadgeKey = "show_pack_count_badge";
         internal const string PackedChemRecipesKey = "enable_packed_chem_recipes";
         internal const string OptimizeStorageTooltipKey = "optimize_storage_tooltip";
         internal const string OnDemandContainerEstimateKey = "on_demand_container_estimate";
@@ -21,7 +23,9 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> filterContainers;
         private static ConfigEntry<bool> rasTankUpgrade;
         private static ConfigEntry<bool> doubleClickUnpack;
+        private static ConfigEntry<bool> sealedPacks;
         private static ConfigEntry<bool> discardEmptyPacks;
+        private static ConfigEntry<bool> showPackCountBadge;
         private static ConfigEntry<bool> packedChemRecipes;
         private static ConfigEntry<bool> optimizeStorageTooltip;
         private static ConfigEntry<bool> onDemandContainerEstimate;
@@ -40,7 +44,9 @@ namespace ArtisanWorkshop
         internal static bool FilterContainersConfigured => filterContainers != null && filterContainers.Value;
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
         internal static bool DoubleClickUnpack => doubleClickUnpack?.Value ?? false;
+        internal static bool SealedPacks => sealedPacks?.Value ?? false;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
+        internal static bool ShowPackCountBadge => showPackCountBadge?.Value ?? true;
         internal static bool PackedChemRecipes => packedChemRecipes?.Value ?? true;
         internal static bool OptimizeStorageTooltip => optimizeStorageTooltip?.Value ?? false;
         internal static bool OnDemandContainerEstimate => onDemandContainerEstimate?.Value ?? false;
@@ -59,8 +65,13 @@ namespace ArtisanWorkshop
             hardcorePacking = DefineToggle(config, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
             doubleClickUnpack = DefineToggle(config, DoubleClickUnpackKey, DoubleClickUnpackLabel,
                 DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
+            sealedPacks = DefineToggle(config, SealedPacksKey, SealedPacksLabel,
+                SealedPacksTooltip, defaultValue: false, requiresRestart: false);
             discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
+            showPackCountBadge = DefineToggle(config, ShowPackCountBadgeKey, ShowPackCountBadgeLabel,
+                ShowPackCountBadgeTooltip, defaultValue: true, requiresRestart: false);
+            showPackCountBadge.OnChanged += PackCountBadge.OnToggleChanged;
             packedChemRecipes = DefineToggle(config, PackedChemRecipesKey, PackedChemRecipesLabel,
                 PackedChemRecipesTooltip, defaultValue: true, requiresRestart: false);
             packedChemRecipes.OnChanged += PackedChemFinisher.UpdatePackOptions;
@@ -80,7 +91,9 @@ namespace ArtisanWorkshop
             AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
             AddToggle(HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip, hardcorePacking);
             AddToggle(DoubleClickUnpackKey, DoubleClickUnpackLabel, DoubleClickUnpackTooltip, doubleClickUnpack);
+            AddToggle(SealedPacksKey, SealedPacksLabel, SealedPacksTooltip, sealedPacks);
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
+            AddToggle(ShowPackCountBadgeKey, ShowPackCountBadgeLabel, ShowPackCountBadgeTooltip, showPackCountBadge);
             AddToggle(PackedChemRecipesKey, PackedChemRecipesLabel, PackedChemRecipesTooltip, packedChemRecipes);
             AddToggle(OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel, OptimizeStorageTooltipDescription,
                 optimizeStorageTooltip);
@@ -95,6 +108,7 @@ namespace ArtisanWorkshop
             registered = false;
             ResetSession();
             if (packedChemRecipes != null) packedChemRecipes.OnChanged -= PackedChemFinisher.UpdatePackOptions;
+            if (showPackCountBadge != null) showPackCountBadge.OnChanged -= PackCountBadge.OnToggleChanged;
             if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= UpdateContainerEstimate;
             if (onDemandContainerEstimate != null) onDemandContainerEstimate.OnChanged -= UpdateContainerEstimate;
             ContainerTooltipValue.SetEnabled(false);
@@ -106,7 +120,9 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(RasTankUpgradeKey);
             RemoveTooltipLink(HardcorePackingKey);
             RemoveTooltipLink(DoubleClickUnpackKey);
+            RemoveTooltipLink(SealedPacksKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
+            RemoveTooltipLink(ShowPackCountBadgeKey);
             RemoveTooltipLink(PackedChemRecipesKey);
             RemoveTooltipLink(OptimizeStorageTooltipKey);
             RemoveTooltipLink(OnDemandContainerEstimateKey);
@@ -173,94 +189,101 @@ namespace ArtisanWorkshop
             TMPIconHover.CustomLinks.Remove("gameopt:" + OptionId(key));
         }
 
-        private static string SectionLabel() => ModEntry.Text("匠作工坊", "Artisan Workshop");
+        private static string SectionLabel() => Loc.Get("mod_name", "匠作工坊", "Artisan Workshop");
 
         private static string PureGradeLabel() =>
-            ModEntry.Text("药品「至纯级」纯度分级", "Absolute Pure Medicine Grade");
+            Loc.Get("settings_pure_grade_label", "药品「至纯级」纯度分级", "Absolute Pure Medicine Grade");
 
         private const string WarnColor = "#EF6B65";
 
         private static string Warn(string text) => "<color=" + WarnColor + ">" + text + "</color>";
 
-        private static string PureGradeTooltip() => ModEntry.Text(
-            "100% 纯度药品可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需" +
-            Warn("重启游戏") + "生效。",
-            "100% pure medicine can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require " +
-            Warn("restarting the game") + ".");
+        private static string PureGradeTooltip() => Loc.Format("settings_pure_grade_tip",
+            "100% 纯度药品可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。",
+            "100% pure medicine can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}.",
+            Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string DrugRecipesLabel() =>
-            ModEntry.Text("山奈德片与避孕药制作", "Zyanide & Birth Control Crafting");
+            Loc.Get("settings_drug_recipes_label", "山奈德片与避孕药制作", "Zyanide & Birth Control Crafting");
 
-        private static string DrugRecipesTooltip() => ModEntry.Text(
-            "启用炉渣回收芯片、黄晶炉渣、酵母搅拌与扫描、两套化学反应及配方便签。" +
-            Warn("（关闭已有存档前请先清理相关物品与液体）") +
-            "在主菜单修改后进档生效；进档后修改需" + Warn("重启游戏") + "生效。",
-            "Enables Slag Recovery Chip, Yellow Crystal Slag, yeast blending/scanning, chemical reactions, and recipe notes. " +
-            Warn("(Clear related items and liquids before disabling on an existing save.)") +
-            " Main menu changes apply on load; in-game changes require " + Warn("restarting the game") + ".");
+        private static string DrugRecipesTooltip() => Loc.Format("settings_drug_recipes_tip",
+            "启用炉渣回收芯片、黄晶炉渣、酵母搅拌与扫描、两套化学反应及配方便签。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+            "Enables Slag Recovery Chip, Yellow Crystal Slag, yeast blending/scanning, chemical reactions, and recipe notes. {0} Main menu changes apply on load; in-game changes require {1}.",
+            Warn(Loc.Get("settings_warn_clear_drugs", "（关闭已有存档前请先清理相关物品与液体）", "(Clear related items and liquids before disabling on an existing save.)")),
+            Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string FilterContainersLabel() =>
-            ModEntry.Text("大容量滤水容器", "Multi-Filter Water Containers");
+            Loc.Get("settings_filter_containers_label", "大容量滤水容器", "Multi-Filter Water Containers");
 
-        private static string FilterContainersTooltip() => ModEntry.Text(
-            "为桶装水（2 槽）和储水罐（3 槽）增加滤水器槽位，接水或倒水时依次过滤。" +
-            Warn("（关闭已有存档前请先取出桶与罐内滤芯）") +
-            "在主菜单修改后进档生效；进档后修改需" + Warn("重启游戏") + "生效。",
-            "Adds filter slots to the Jug of Water (2) and Water Tank (3) for chained filtration when filling or pouring. " +
-            Warn("(Remove installed filters before disabling on an existing save.)") +
-            " Main menu changes apply on load; in-game changes require " + Warn("restarting the game") + ".");
+        private static string FilterContainersTooltip() => Loc.Format("settings_filter_containers_tip",
+            "为桶装水（2 槽）和储水罐（3 槽）增加滤水器槽位，接水或倒水时依次过滤。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+            "Adds filter slots to the Jug of Water (2) and Water Tank (3) for chained filtration when filling or pouring. {0} Main menu changes apply on load; in-game changes require {1}.",
+            Warn(Loc.Get("settings_warn_remove_filters", "（关闭已有存档前请先取出桶与罐内滤芯）", "(Remove installed filters before disabling on an existing save.)")),
+            Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string RasTankUpgradeLabel() =>
-            ModEntry.Text("RAS 水箱扩容", "RAS Water Tank Expansion");
+            Loc.Get("settings_ras_tank_label", "RAS 水箱扩容", "RAS Water Tank Expansion");
 
-        private static string RasTankUpgradeTooltip() => ModEntry.Text(
-            "允许使用废金属或金属锭为循环水养殖系统水箱扩容（最高 50 L），已扩容的水箱容量保持不变。在主菜单修改后进档生效；进档后修改需" +
-            Warn("重启游戏") + "生效。",
-            "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require " +
-            Warn("restarting the game") + ".");
+        private static string RasTankUpgradeTooltip() => Loc.Format("settings_ras_tank_tip",
+            "允许使用废金属或金属锭为循环水养殖系统水箱扩容（最高 50 L），已扩容的水箱容量保持不变。在主菜单修改后进档生效；进档后修改需{0}生效。",
+            "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require {0}.",
+            Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string DoubleClickUnpackLabel() =>
-            ModEntry.Text("新包装双击拆包", "Double-Click to Unpack New Packs");
+            Loc.Get("settings_double_click_label", "新包装双击拆包", "Double-Click to Unpack New Packs");
 
-        private static string DoubleClickUnpackTooltip() => ModEntry.Text(
+        private static string DoubleClickUnpackTooltip() => Loc.Get("settings_double_click_tip",
             "开启后，此后新产出的包装改为双击直接取出全部物品，不再打开内容窗口；已有旧包装保持各自原来的拆包方式。应用后立即生效。",
             "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately.");
 
+        private static string SealedPacksLabel() =>
+            Loc.Get("settings_sealed_packs_label", "新包装改为密封包", "Seal Newly Produced Packs");
+
+        private static string SealedPacksTooltip() => Loc.Get("settings_sealed_packs_tip",
+            "开启后，此后打包机、压制机与来客新产出的工坊容器包装改为单物品密封包（不建内容窗口与子库存），激活时一次拆出全部散件并销毁外包，减轻大批量制作、读档与悬停卡顿。已有旧容器包保持原样。与「新包装双击拆包」相互独立。应用后立即生效。",
+            "When enabled, newly produced Artisan Workshop container packs from the Packaging Machine, Chemical Finisher, and visitors are stored as single sealed items without inner inventories, unpacking all loose items on activation to reduce crafting, loading, and hover lag. Existing container packs keep their original form. Independent from Double-Click to Unpack. Changes apply immediately.");
+
         private static string DiscardEmptyPacksLabel() =>
-            ModEntry.Text("取空后销毁包装", "Discard Empty Packs");
+            Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");
 
-        private static string HardcorePackingLabel() => ModEntry.Text("打包机硬核模式", "Hardcore Packaging");
+        private static string HardcorePackingLabel() =>
+            Loc.Get("settings_hardcore_packing_label", "打包机硬核模式", "Hardcore Packaging");
 
-        private static string HardcorePackingTooltip() => ModEntry.Text(
-            "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。" +
-            Warn("开启或关闭前，请清空所有打包机的投料区、成品区、电池槽与说明书槽并保存。") +
-            "在主菜单修改后进档生效；进档后修改需" + Warn("重启游戏") + "生效。",
-            "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. " +
-            Warn("Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save.") +
-            " Main menu changes apply on load; in-game changes require " + Warn("restarting the game") + ".");
+        private static string HardcorePackingTooltip() => Loc.Format("settings_hardcore_packing_tip",
+            "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+            "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. {0} Main menu changes apply on load; in-game changes require {1}.",
+            Warn(Loc.Get("settings_warn_empty_machines", "开启或关闭前，请清空所有打包机的投料区、成品区、电池槽与说明书槽并保存。", "Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save.")),
+            Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
-        private static string DiscardEmptyPacksTooltip() => ModEntry.Text(
+        private static string DiscardEmptyPacksTooltip() => Loc.Get("settings_discard_empty_tip",
             "取出或用完最后一件物品后，自动销毁匠作工坊的包装。关闭后保留空包装。应用后立即生效。",
             "Automatically discards Artisan Workshop packs after the last item is removed or used. Turn off to keep empty packs. Changes apply immediately.");
 
-        private static string PackedChemRecipesLabel() =>
-            ModEntry.Text("化学压制机整包配方", "Chemical Finisher Pack Recipes");
+        private static string ShowPackCountBadgeLabel() =>
+            Loc.Get("settings_pack_badge_label", "包装数量角标", "Pack Count Badge");
 
-        private static string PackedChemRecipesTooltip() => ModEntry.Text(
+        private static string ShowPackCountBadgeTooltip() => Loc.Get("settings_pack_badge_tip",
+            "在匠作工坊包装贴图右下角显示当前剩余物品数。应用后立即生效。",
+            "Shows the remaining item count in the bottom-right corner of Artisan Workshop pack icons. Changes apply immediately.");
+
+        private static string PackedChemRecipesLabel() =>
+            Loc.Get("settings_packed_chem_label", "化学压制机整包配方", "Chemical Finisher Pack Recipes");
+
+        private static string PackedChemRecipesTooltip() => Loc.Get("settings_packed_chem_tip",
             "开启后，可用「工坊制作」压制整包。关闭期间暂停已选整包，重新开启后恢复该选择。应用后立即生效。",
             "Enables pack recipes on Workshop Craft. Turning it off pauses selected packs until re-enabled. Changes apply immediately.");
 
         private static string OptimizeStorageTooltipLabel() =>
-            ModEntry.Text("优化容器悬停估价", "Optimize Container Tooltip Values");
+            Loc.Get("settings_tooltip_cache_label", "容器悬停估价", "Container Tooltip Values");
 
-        private static string OptimizeStorageTooltipDescription() => ModEntry.Text(
+        private static string OptimizeStorageTooltipDescription() => Loc.Get("settings_tooltip_cache_tip",
             "减少悬停时的重复估价，适用于带物品库存的容器。应用后立即生效。",
             "Avoids repeated value calculations when hovering over containers with item inventories. Changes apply immediately.");
 
         private static string OnDemandContainerEstimateLabel() =>
-            ModEntry.Text("容器按需估价", "Container Estimates on Demand");
+            Loc.Get("settings_tooltip_ondemand_label", "容器按需估价", "Container Estimates on Demand");
 
-        private static string OnDemandContainerEstimateDescription() => ModEntry.Text(
+        private static string OnDemandContainerEstimateDescription() => Loc.Get("settings_tooltip_ondemand_tip",
             "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。",
             "Hold Left Alt (the game's advanced tooltip key) while hovering over a container to calculate and show its estimated value. Release the key or move off the item to refresh it next time. Barter quotes still show normally. Changes apply immediately.");
     }

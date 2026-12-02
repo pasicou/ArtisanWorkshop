@@ -33,7 +33,7 @@ namespace ArtisanWorkshop
                 condition = ItemConditionList.CreateLabPure();
                 condition.identifier = GradeId;
                 condition.modValue = 250;
-                condition.display = ModEntry.Text("至纯级", "Absolute Pure");
+                condition.display = Loc.Get("ui_grade_absolute_pure", "至纯级", "Absolute Pure");
                 ItemConditionList.conditionChemicalPurity.Insert(0, condition);
                 harmony = patches;
             }
@@ -42,6 +42,12 @@ namespace ArtisanWorkshop
                 patches.UnpatchAll(PatchId);
                 throw;
             }
+        }
+
+        internal static void RefreshLocale()
+        {
+            if (condition != null)
+                condition.display = Loc.Get("ui_grade_absolute_pure", "至纯级", "Absolute Pure");
         }
 
         internal static void Uninstall()

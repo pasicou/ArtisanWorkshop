@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "locale": "ja",
+  "strings": [
+    {
+      "key": "pack.artisan_workshop_galaxy_blend_pack",
+      "text": "ギャラクシーブレンドの大瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_cheese_pack",
+      "text": "加工チーズホイール"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_meat_pack",
+      "text": "PEATの箱詰め"
+    },
+    {
+      "key": "pack.artisan_workshop_cat_bar_pack",
+      "text": "CATチョコレートバーの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_li_eat_snackbar_pack",
+      "text": "LI-EATスナックバーの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_beis_icecream_pack",
+      "text": "ベイのバニラアイス・ファミリーパック"
+    },
+    {
+      "key": "pack.artisan_workshop_raw_meat_grid_pack",
+      "text": "真空パック生肉"
+    },
+    {
+      "key": "pack.artisan_workshop_large_fish_fillet_grid_pack",
+      "text": "真空パック魚の切り身"
+    },
+    {
+      "key": "pack.artisan_workshop_eel_fillet_grid_pack",
+      "text": "ウナギの切り身タワー"
+    },
+    {
+      "key": "pack.artisan_workshop_caviar_pack",
+      "text": "キャビアの化粧箱"
+    },
+    {
+      "key": "pack.artisan_workshop_zerochew_pack",
+      "text": "ZeroChewの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_milk_pack",
+      "text": "PILKのケース"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_juice_pack",
+      "text": "PUICEのケース"
+    },
+    {
+      "key": "pack.artisan_workshop_soda_red_pack",
+      "text": "ソーダのケース"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_drink_pack",
+      "text": "エナジードリンクのケース"
+    },
+    {
+      "key": "pack.artisan_workshop_toilet_paper_pack_v2",
+      "text": "トイレットペーパーの大袋"
+    },
+    {
+      "key": "pack.artisan_workshop_paper_towel_pack",
+      "text": "ペーパータオルの大袋"
+    },
+    {
+      "key": "pack.artisan_workshop_box_tampon_pack",
+      "text": "PAXタンポン増量パック"
+    },
+    {
+      "key": "pack.artisan_workshop_shampoo_pack",
+      "text": "4in1 ウォッシュ特大ボトル"
+    },
+    {
+      "key": "pack.artisan_workshop_toothpaste_pack",
+      "text": "歯磨き粉セット"
+    },
+    {
+      "key": "pack.artisan_workshop_water_tablet_pack",
+      "text": "浄水タブレットの大瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_water_test_strip_pack",
+      "text": "水質試験紙の大瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_large_water_filter",
+      "text": "大型ろ過器"
+    },
+    {
+      "key": "pack.artisan_workshop_caffeine_pack_v2",
+      "text": "カフェイン錠剤の瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_salve_pack",
+      "text": "Nightingaleの軟膏の大壺"
+    },
+    {
+      "key": "pack.artisan_workshop_birth_control_pill_pack",
+      "text": "避妊薬の瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_zyanide_pill_pack",
+      "text": "ジアン化物錠剤の瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_fanta_pill_pack",
+      "text": "ファンタ錠剤の瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_phagimycin_pill_pack",
+      "text": "ファジマイシン錠剤の瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_unlicensed_phagimycin_pill_pack",
+      "text": "未認可ファジマイシン錠剤の瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_alt_injector_pack",
+      "text": "Nomore注射器パック"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_injector_pack",
+      "text": "Oxymore注射器パック"
+    },
+    {
+      "key": "pack.artisan_workshop_large_purple_injector_pack",
+      "text": "Immunivax注射器パック"
+    },
+    {
+      "key": "pack.artisan_workshop_black_injector_pack",
+      "text": "Synaprest注射器パック"
+    },
+    {
+      "key": "pack.artisan_workshop_pure_white_injector_pack",
+      "text": "Naloxgone注射器パック"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_dust_pack",
+      "text": "「ドリームダスト」の大瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_dust_pack",
+      "text": "「ナイトメアダスト」の大瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_bandage_item_pack",
+      "text": "基本の包帯パック"
+    },
+    {
+      "key": "pack.artisan_workshop_topical_bandage_item_pack",
+      "text": "外用包帯の箱"
+    },
+    {
+      "key": "pack.artisan_workshop_hemostatic_bandage_item_pack",
+      "text": "止血包帯タクティカルケース"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_skin_graft_pack",
+      "text": "グラフトティラピアの皮の箱"
+    },
+    {
+      "key": "pack.artisan_workshop_blood_bag_pack",
+      "text": "血液バッグ保冷ケース"
+    },
+    {
+      "key": "pack.artisan_workshop_blue_blood_bag_pack",
+      "text": "青の血液バッグ恒温ケース"
+    },
+    {
+      "key": "pack.artisan_workshop_common_electronic_pack",
+      "text": "電子部品アタッシュケース"
+    },
+    {
+      "key": "pack.artisan_workshop_scrap_metal_pack",
+      "text": "金属くずの塊"
+    },
+    {
+      "key": "pack.artisan_workshop_common_chemical_pack",
+      "text": "業務用化学用品（一般）"
+    },
+    {
+      "key": "pack.artisan_workshop_restricted_chemical_pack",
+      "text": "業務用化学用品（制限）"
+    },
+    {
+      "key": "pack.artisan_workshop_printer_plastic_pack",
+      "text": "3Dフィラメント大型リール"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_part_pack",
+      "text": "銃の部品アタッシュケース"
+    },
+    {
+      "key": "pack.artisan_workshop_common_ore_pack",
+      "text": "鉱石の木箱"
+    },
+    {
+      "key": "pack.artisan_workshop_metal_ingot_pack",
+      "text": "インゴットの山"
+    },
+    {
+      "key": "pack.artisan_workshop_nuts_metal_pack",
+      "text": "ネジの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_wire_pack",
+      "text": "ワイヤーの束"
+    },
+    {
+      "key": "pack.artisan_workshop_coffee_bean_pack",
+      "text": "コーヒー豆の袋"
+    },
+    {
+      "key": "pack.nutrifruit_seed_packet",
+      "text": "ニュートリフルーツの種袋"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_seed_pack",
+      "text": "ドリームキノコ胞子パック"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_seed_pack",
+      "text": "フィラーウィードの種袋"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_seed_pack",
+      "text": "ワタの種袋"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_seed_pack",
+      "text": "ハイドロリードの種袋"
+    },
+    {
+      "key": "pack.artisan_workshop_bloomberry_seed_pack",
+      "text": "ブルームベリーの種袋"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_red_pack",
+      "text": "合成酵母パック"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_superyeast_pack",
+      "text": "超酵母パック"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_pack",
+      "text": "酵母パック"
+    },
+    {
+      "key": "pack.artisan_workshop_nutrifruit_grid_pack",
+      "text": "ニュートリフルーツ袋詰め"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_grid_pack",
+      "text": "フィラーウィードの束"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fiber_grid_pack",
+      "text": "ワタの繊維袋"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "text": "ろ過ハイドロリードの束"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_grid_pack",
+      "text": "ミールキノコのカゴ"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_chem_grid_pack",
+      "text": "ドリームキノコの瓶詰め"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_cap_pack",
+      "text": "ナイトメアキノコの瓶詰め"
+    }
+  ]
+}

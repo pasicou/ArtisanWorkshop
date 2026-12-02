@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "locale": "es",
+  "strings": [
+    {
+      "key": "settings_warn_restart",
+      "text": "reiniciar el juego"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "(Limpia los objetos y líquidos relacionados antes de desactivar en una partida guardada.)"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "(Retira los filtros instalados antes de desactivar en una partida guardada.)"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "Antes de activar o desactivar, vacía entrada, salida, energía y manual de cada empaquetadora y guarda la partida."
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "Grado «Pureza absoluta»"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "Las medicinas al 100 % de pureza pueden obtener el grado «Pureza absoluta» (+250 % valor, artículo de lujo). En el menú principal aplica al cargar; en partida requiere {0}."
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "Fabricación de zianirina y anticonceptivos"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "Activa el chip de escoria, escoria de cristal amarillo, mezclado/escaneo de levadura, reacciones químicas y notas de fórmula. {0} En el menú principal aplica al cargar; en partida requiere {1}."
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "Recipientes de agua multifiltro"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "Añade ranuras de filtro a la Jarra de agua (2) y al Depósito de agua (3) para filtrado en serie. {0} En el menú principal aplica al cargar; en partida requiere {1}."
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "Ampliación del depósito SAR"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "Permite ampliar el depósito del SAR hasta 50 L con ferralla o lingotes de metal. Los depósitos ya ampliados conservan su capacidad. En el menú principal aplica al cargar; en partida requiere {0}."
+    },
+    {
+      "key": "settings_double_click_label",
+      "text": "Doble clic para abrir paquetes nuevos"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "Los paquetes nuevos vacían todo su contenido con doble clic en lugar de abrir ventana; los antiguos mantienen su comportamiento. Aplica de inmediato."
+    },
+    {
+      "key": "settings_sealed_packs_label",
+      "text": "Sellar paquetes nuevos"
+    },
+    {
+      "key": "settings_sealed_packs_tip",
+      "text": "Almacena los paquetes nuevos de la empaquetadora, estación de acabado y visitantes como un solo objeto sellado sin inventario interno, reduciendo el lag al fabricar, cargar y pasar el cursor. Los paquetes antiguos no cambian. Independiente del doble clic. Aplica de inmediato."
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "Descartar paquetes vacíos"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "Descarta automáticamente los paquetes del taller al sacar o usar el último artículo. Desactívalo para conservar paquetes vacíos. Aplica de inmediato."
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "Insignia de cantidad en paquetes"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "Muestra la cantidad restante en la esquina inferior derecha de los iconos de paquetes del taller. Aplica de inmediato."
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "Empaquetado hardcore"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "La máquina cuesta 550, usa 2 de energía por paquete y empieza con cuadrículas de 6×6 (ampliables con lingotes de metal). {0} En el menú principal aplica al cargar; en partida requiere {1}."
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "Recetas de paquetes (estación de acabado)"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "Activa recetas de paquetes en el botón Taller. Al desactivarlo pausa el paquete seleccionado hasta volver a activarlo. Aplica de inmediato."
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "Caché de valor en contenedores"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "Evita cálculos repetidos de valor al pasar el cursor sobre contenedores con inventario. Aplica de inmediato."
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "Valoración de contenedores bajo demanda"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "Mantén pulsado Alt izquierdo al pasar sobre un contenedor para calcular y mostrar su valor estimado. Los precios de negociación se muestran con normalidad. Aplica de inmediato."
+    }
+  ]
+}

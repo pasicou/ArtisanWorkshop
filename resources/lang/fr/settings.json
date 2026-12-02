@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "locale": "fr",
+  "strings": [
+    {
+      "key": "settings_warn_restart",
+      "text": "de redémarrer le jeu"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "(Retirez les objets et liquides associés avant de désactiver sur une sauvegarde existante.)"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "(Retirez les filtres installés avant de désactiver sur une sauvegarde existante.)"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "Avant d'activer ou de désactiver, videz l'entrée, la sortie, la pile et le manuel de chaque machine d'emballage, puis sauvegardez."
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "Grade « Pureté absolue »"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "Les médicaments purs à 100 % peuvent obtenir le grade « Pureté absolue » (+250 % de valeur, article de luxe). Depuis le menu principal : au chargement ; en partie, nécessite {0}."
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "Fabrication : Zyanide & contraceptifs"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "Active la puce de récupération de scories, les scories à cristaux jaunes, le mixage/scan des levures, les réactions et les notes de formule. {0} Menu principal : au chargement ; en partie, nécessite {1}."
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "Contenants d'eau multi-filtres"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "Ajoute des emplacements de filtre au Bidon d'eau (2) et au Réservoir d'eau (3) pour une filtration en série. {0} Menu principal : au chargement ; en partie, nécessite {1}."
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "Extension du réservoir SRC"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "Permet d'agrandir le réservoir du SRC jusqu'à 50 L avec de la ferraille ou des lingots de métal. Les réservoirs déjà agrandis gardent leur capacité. Menu principal : au chargement ; en partie, nécessite {0}."
+    },
+    {
+      "key": "settings_double_click_label",
+      "text": "Double-clic pour déballer les nouveaux colis"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "Si activé, les nouveaux colis libèrent tout leur contenu au double-clic au lieu d'ouvrir une fenêtre ; les anciens colis gardent leur comportement. Effet immédiat."
+    },
+    {
+      "key": "settings_sealed_packs_label",
+      "text": "Sceller les nouveaux colis"
+    },
+    {
+      "key": "settings_sealed_packs_tip",
+      "text": "Stocke les nouveaux colis de la machine d'emballage, du poste de finition et des visiteurs en un seul objet scellé sans sous-inventaire, réduisant les ralentissements de fabrication, chargement et survol. Les anciens colis restent inchangés. Indépendant du double-clic. Effet immédiat."
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "Détruire les colis vides"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "Supprime automatiquement les colis de l'Atelier une fois le dernier article retiré ou utilisé. Désactivez pour garder les colis vides. Effet immédiat."
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "Badge de quantité des colis"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "Affiche le nombre d'articles restants en bas à droite des icônes de colis de l'Atelier. Effet immédiat."
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "Mode hardcore (emballage)"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "La machine coûte 550, consomme 2 d'énergie par colis et démarre en grilles 6×6 (extensibles avec des lingots de métal). {0} Menu principal : au chargement ; en partie, nécessite {1}."
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "Recettes de lots (poste de finition)"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "Active les recettes de lots sur le bouton Atelier. Désactiver met en pause le lot sélectionné jusqu'à réactivation. Effet immédiat."
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "Cache d'estimation des contenants"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "Évite les recalculs répétés de valeur au survol des contenants à inventaire. Effet immédiat."
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "Estimation des contenants à la demande"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "Maintenez Alt gauche au survol d'un contenant pour calculer et afficher sa valeur estimée. Relâchez ou quittez l'objet pour actualiser ensuite. Les devis d'échange restent normaux. Effet immédiat."
+    }
+  ]
+}

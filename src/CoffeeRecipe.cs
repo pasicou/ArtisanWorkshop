@@ -12,7 +12,7 @@ namespace ArtisanWorkshop
         private const int CaffeineParts = 3;
         private const int PartsPerGroup = WaterParts + CaffeineParts;
         private const int BaseCaffeineValue = 15 * 10;
-        internal static string Name => ModEntry.Text("咖啡", "Coffee");
+        internal static string Name => Loc.Get("item_coffee_name", "咖啡", "Coffee");
 
         internal static GameItem Create()
         {

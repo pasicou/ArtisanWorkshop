@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "locale": "es",
+  "strings": [
+    {
+      "key": "item_packaging_machine_name",
+      "text": "Empaquetadora"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "Carga artículos compatibles y pulsa Empaquetar."
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "Usa 2 de energía por paquete. Usa un Lingote de metal en la máquina para ampliar ambas cuadrículas."
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "Ábrelo para sacar el contenido."
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "Paquete sellado. Actívalo para desempaquetar todo el contenido."
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "Actívalo para desempaquetar todo el contenido."
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "Café"
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "Filtro de agua grande"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "Combinado de 6 filtros de agua con 9 veces la durabilidad máxima. No se puede desempaquetar."
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "Suministros químicos pro (común)"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "Actívalo para sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base y 600 mL de coagulante de grasas. Deja espacio para los cuatro."
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "Bote grande de alcohol"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "Bote grande de solución ácida"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "Bote grande de solución base"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "Bote grande de coagulante de grasas"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "Suministros químicos pro (acceso restringido)"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "Actívalo para sacar 2 L de solución de n-metilol y 1 L de agente reductor. Deja espacio para ambos."
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "Bote grande de solución de n-metilol"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "Bote grande de agente reductor"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "Chip de recuperación de escoria"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "Instálalo en una fragua para recuperar escoria de cristal amarillo del mineral."
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "Escoria de cristal amarillo"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "Procesar en una mezcladora."
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "Antes los obreros sacaban cristales amarillos del cubo de escoria para que sus hijos jugaran a que eran gemas."
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "Polvo de cristal amarillo"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "Extracto de cristal amarillo"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "Componente de levadura"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "Intermedio esteroideo"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "Fórmula: {0}"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "Paso 1: Recuperar escoria\n- Instala un chip de recuperación de escoria en la fragua y funde mineral para obtener escoria de cristal amarillo.\nPaso 2: Extracción ácida\n- Tritura la escoria en la mezcladora, añade ácido y calienta a 85–95 °C para obtener extracto de cristal amarillo.\nPaso 3: Conversión\n- Enfría a 45–55 °C y añade base (debe quedar base sobrante tras neutralizar el ácido residual).\nPaso 4: Filtrado y evaporación\n- Filtra los restos con tela de alkotón y seca la mezcla en el vaporizador.\nPaso 5: Acabado\n- Selecciona Píldora de zianirina en la estación de acabado (0,6 mL de material seco por píldora)."
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "Paso 1: Preparar ingredientes\n- Mezcla levadura o superlevadura. Prepara una mezcla con materia vegetal (p. ej., amanita comestible triturada).\nPaso 2: Fermentación\n- Mezcla materia vegetal y componente de levadura en proporción ~8:1 y mantén a 28–40 °C para crear el intermedio esteroideo.\nPaso 3: Conversión\n- Calienta el mismo recipiente a 45–55 °C para convertirlo en anticonceptivo.\nPaso 4: Filtrado y evaporación\n- Filtra los restos con un filtro de agua estándar y seca la mezcla en el vaporizador.\nPaso 5: Acabado\n- Selecciona Píldora anticonceptiva en la estación de acabado (0,1 mL de material seco por píldora)."
+    }
+  ]
+}

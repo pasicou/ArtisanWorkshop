@@ -20,8 +20,8 @@ namespace ArtisanWorkshop
         {
             GameItem filter = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(filter, SpriteKey);
-            filter.name = ModEntry.Text("大型滤水器", "Large Water Filter");
-            filter.shortDescription = ModEntry.Text(
+            filter.name = Loc.Get("item_large_water_filter_name", "大型滤水器", "Large Water Filter");
+            filter.shortDescription = Loc.Get("item_large_water_filter_desc",
                 "由 6 个滤水器打包而成，耐久上限为普通滤水器的 9 倍，不可拆分。",
                 "Packed from 6 water filters with 9x max durability. Cannot be unpacked.");
             filter.SetGameItemType("HOUSEHOLD_GOOD");

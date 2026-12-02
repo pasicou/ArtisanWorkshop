@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "en-us",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "Artisan Workshop"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "Pack"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "Auto Pack"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "When checked, automatically packs when items enter Input, Output frees space, or power is restored."
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "Input"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "Output"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "Insert a power source with at least 2 energy per pack."
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "Workshop Craft"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "Workshop Recipe"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0} (Pack of {1})"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": " (Lethal)"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "Absolute Pure"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "[Pack Count] {0} / {1} left"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "[Pack Count] {0} left"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "[Packable] Batch size: {0} / pack"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "[Packable] Grid pack ({0}x{1})"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "Contains stolen goods. Highest heat {0}%"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "Sealed contents ({0}): {1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": " ({0}/{1} stolen, max heat {2}%)"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": " (Max heat {0}%)"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "item is blacklisted"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "item is not owned"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "item is contraband"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "machines are refused"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "containers inside packs are refused"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "non-wine liquid containers are refused"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "pack is empty"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "item is refused by the vending machine"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "{0} inside: {1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "Sale paused: {0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "I built a little machine for bagging loose goods. I brought one along if you'd like a look."
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "Load the input, then press the center button when you have enough for a batch. The pack comes out on the right."
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "I'll put this one on the counter. You can also check my shop after closing to see if I have another."
+    }
+  ]
+}

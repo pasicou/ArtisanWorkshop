@@ -357,13 +357,13 @@ function New-TabElements([string]$activeChapter, [string]$lang) {
 
 function New-HeaderElements([string]$hdr, [string]$title) {
     return @(
-        [ordered]@{ type='text'; id='header'; x=77; y=31.1; w=172.7; h=20; text=$hdr; style='header'; color='#355271'; fontSize=12.225; align='center'; valign='middle'; wrap=$false },
-        [ordered]@{ type='text'; id='title';  x=32.6; y=45.9; w=261.9; h=20.8; text=$title; style='title'; color='#373541'; fontSize=11.5; align='center'; valign='middle'; wrap=$false }
+        [ordered]@{ type='text'; id='header'; x=77; y=23; w=172.7; h=18; text=$hdr; style='header'; color='#355271'; fontSize=11.8; align='center'; valign='middle'; wrap=$false },
+        [ordered]@{ type='text'; id='title';  x=32.6; y=50; w=261.9; h=17; text=$title; style='title'; color='#2B3340'; fontSize=10.4; align='center'; valign='middle'; wrap=$false }
     )
 }
 
-function New-Heading([string]$id, [string]$text, [double]$y, [double]$fs = 11.0, [double]$h = 18.0) {
-    return [ordered]@{ type='text'; id=$id; text=$text; style='section'; x=36; y=$y; w=258; h=$h; color='#355271'; fontSize=$fs; align='left'; valign='middle'; wrap=$true }
+function New-Heading([string]$id, [string]$text, [double]$y, [double]$fs = 11.0, [double]$h = 18.0, [string]$color = '#355271') {
+    return [ordered]@{ type='text'; id=$id; text=$text; style='section'; x=36; y=$y; w=258; h=$h; color=$color; fontSize=$fs; align='left'; valign='middle'; wrap=$true }
 }
 
 function New-Body([string]$id, [string]$text, [double]$y, [double]$h, [double]$fs = 8.4, [string]$color = '#373541') {
@@ -439,55 +439,68 @@ function Build-BookJson([string]$lang) {
     $pages += [ordered]@{ template='quickstart'; guideChapter='quickstart'; guideRole='chapter'; elements=$p1 }
     $pages += [ordered]@{ template='quickstart'; guideChapter='quickstart'; guideRole='page';    elements=$p2 }
 
-    # ----- CHAPTER 2: SETTINGS (3 pages) -----
+    # ----- CHAPTER 2: SETTINGS (4 pages) -----
     if ($isZh) {
-        $s1 = @(New-HeaderElements $hdrText '设置 · 包装与估价') + @(
-            (New-Body 'st_intro' "入口：Esc → 选项 → 匠作工坊，遇到兼容问题时优先尝试关闭各选项。`n本页所有选项点「应用」后立即生效。" 70 36 8.2 '#355271'),
-            (New-Heading 'st_1' '· 新包装双击拆包（默认关闭）' 110 9.6 15),
-            (New-Body 'st_1b' "普通包装可打开窗口逐件取货。`n开启后，此后新产出的包装改为双击直接取出全部物品；已有旧包保持各自原来的拆包方式。若双击后包装仍在，说明附近库存空间不足，腾出空位再试即可。" 126 66 8.2),
-            (New-Heading 'st_2' '· 取空后销毁包装（默认开启）' 196 9.6 15),
-            (New-Body 'st_2b' "取出或用完最后一件物品后，自动清理空包装。`n想留着空包反复装货时可关闭。" 212 36 8.2),
-            (New-Heading 'st_3' '· 优化容器悬停估价（默认关闭）' 252 9.6 15),
-            (New-Body 'st_3b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 268 30 8.2),
-            (New-Heading 'st_4' '· 容器按需估价（默认关闭）' 302 9.6 15),
-            (New-Body 'st_4b' "更强效的优化。悬停容器时按住左 Alt 才显示估价，议价报价不受影响。`n与上一项同时开启时，以本项为准。" 318 46 8.2)
+        $s1 = @(New-HeaderElements $hdrText '打包形式') + @(
+            (New-Body 'st_intro' "入口：Esc → 选项 → 匠作工坊，兼容异常时先关各选项。`n本页及下一页选项点「应用」后立即生效。" 70 28 8.0 '#355271'),
+            (New-Heading 'st_op_h' '操作方式' 104 10.0 15),
+            (New-Heading 'st_1' '· 新包装双击拆包（默认关闭）' 123 9.3 14),
+            (New-Body 'st_1b' "普通包装可打开窗口逐件取货。`n开启后，此后新产出的容器包装改为双击直接取出全部物品；已有旧包保持各自原来的拆包方式。若双击后包装仍在，说明附近库存空间不足，腾出空位再试即可。" 139 54 8.2),
+            (New-Heading 'st_2' '· 取空后销毁包装（默认开启）' 198 9.3 14),
+            (New-Body 'st_2b' "取出或用完最后一件物品后，自动清理空包装。`n想留着空包反复装货时可关闭。" 214 32 8.2)
         )
-        $s2 = @(New-HeaderElements $hdrText '设置 · 打包机硬核模式') + @(
+        $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
+            (New-Heading 'st_opt_h' '优化项（以下三项均为性能优化，点「应用」立即生效）' 72 9.4 16 '#853737'),
+            (New-Heading 'st_3' '· 新包装改为密封包（默认关闭 · 优化项）' 92 9.3 14 '#853737'),
+            (New-Body 'st_3b' "与「新包装双击拆包」相互独立。开启后，此后打包机、压制机与来客新产出的工坊容器包装改为单物品密封包，不建内容窗口与子库存，可减轻大批量制作、读档与悬停卡顿；双击（激活）时全部散件落位后才会消耗外包，空间不足不会丢失物品。已有旧容器包保持原样。" 108 62 8.2),
+            (New-Heading 'st_4' '· 容器悬停估价（默认关闭 · 优化项）' 176 9.3 14 '#853737'),
+            (New-Body 'st_4b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 192 26 8.2),
+            (New-Heading 'st_5' '· 容器按需估价（默认关闭 · 优化项）' 224 9.3 14 '#853737'),
+            (New-Body 'st_5b' "更强效的优化。悬停容器时按住左 Alt 才显示估价，议价报价不受影响。`n与上一项同时开启时，以本项为准。" 240 40 8.2)
+        )
+        $s2 = @(New-HeaderElements $hdrText '打包机硬核模式') + @(
             (New-Body 'hc_1' "默认关闭。在主菜单修改后进档生效；进档后修改需重启游戏。`n`n普通模式下打包机售价 150，投料区与成品区各为 18×10。开启硬核模式后售价提高至 550，两侧均从 6×6 起步。`n`n· 供电：在「打包」按钮左侧装入常规耗电电池，每成功出一包消耗 2 点电。`n· 扩容：将任意纯度的金属锭拖到机身上，每次消耗 1 锭，两侧同步扩容，共 8 次升至 18×10。第 4 次与第 8 次各增加 2 行，其余各增加 2 列。" 70 144 8.2),
             (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
             (New-Body 'hc_warn' "切换提醒：开启或关闭硬核模式前，请先清空所有打包机的投料区、成品区与电池槽（若有说明书一并取出），再保存存档。" 326 42 8.2 '#853737')
         )
-        $s3 = @(New-HeaderElements $hdrText '设置 · 其他工坊功能') + @(
-            (New-Heading 'ot_h1' '即时生效（点「应用」立即生效）' 70 10.0 16),
-            (New-Body 'ot_b1' "· 化学压制机整包配方（默认开启）`n用「工坊制作」压制整瓶药片与联装注射器。`n关闭时暂停整包并保留选择，重新开启后恢复。" 88 52 8.2),
-            (New-Heading 'ot_h2' '进档前生效（均默认关闭，进档后修改需重启）' 146 9.8 16),
-            (New-Body 'ot_b2' "· 药品「至纯级」纯度分级`n100% 纯度药品可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作`n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器`n为桶装水增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容`n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 166 196 8.2)
+        $s3 = @(New-HeaderElements $hdrText '其他工坊功能') + @(
+            (New-Heading 'ot_h1' '即时生效（点「应用」立即生效）' 70 9.8 15),
+            (New-Body 'ot_b1' "· 化学压制机整包配方（默认开启）`n在原版「输出」旁提供独立的「工坊制作」按钮，可整包压制药片瓶、药粉瓶与联装注射器。`n关闭时暂停整包并保留选择，重新开启后恢复。" 88 50 8.2),
+            (New-Heading 'ot_h2' '进档前生效（均默认关闭，进档后修改需重启）' 144 9.6 15),
+            (New-Body 'ot_b2' "· 药品「至纯级」纯度分级`n100% 纯度药品可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作`n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器`n为桶装水增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容`n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 162 196 8.2)
         )
     } else {
-        $s1 = @(New-HeaderElements $hdrText 'Settings · Packs & Estimates') + @(
-            (New-Body 'st_intro' "Path: Esc → Options → Artisan Workshop. If compatibility issues occur, try turning options off first.`nAll options on this page apply immediately on Apply." 70 36 7.6 '#355271'),
-            (New-Heading 'st_1' '· Double-Click to Unpack New Packs (Off)' 110 9.0 15),
-            (New-Body 'st_1b' "Regular packs open a window for taking items out one by one.`nWhen enabled, newly created packs empty all contents on double-click while older packs keep their original behavior. If a pack stays put, free up inventory space and try again." 126 68 7.6),
-            (New-Heading 'st_2' '· Discard Empty Packs (On)' 198 9.0 15),
-            (New-Body 'st_2b' "Automatically clears empty workshop packs after the last item is taken or used.`nTurn off to keep empty packs for reuse." 214 36 7.6),
-            (New-Heading 'st_3' '· Optimize Container Tooltip Values (Off)' 254 9.0 15),
-            (New-Body 'st_3b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 270 30 7.6),
-            (New-Heading 'st_4' '· Container Estimates on Demand (Off)' 304 9.0 15),
-            (New-Body 'st_4b' "Stronger optimization. Hold Left Alt while hovering to show estimated value; barter quotes still display normally.`nOverrides the option above when both are enabled." 320 46 7.6)
+        $s1 = @(New-HeaderElements $hdrText 'Packing Modes') + @(
+            (New-Body 'st_intro' "Path: Esc → Options → Artisan Workshop. Try turning options off first if issues occur.`nOptions on this page and the next apply immediately on Apply." 70 30 7.5 '#355271'),
+            (New-Heading 'st_op_h' 'Controls' 106 9.6 15),
+            (New-Heading 'st_1' '· Double-Click to Unpack New Packs (Off)' 125 8.9 14),
+            (New-Body 'st_1b' "Regular packs open a window for taking items out one by one.`nWhen enabled, newly created container packs empty all contents on double-click while older packs keep their original behavior. If a pack stays put, free up inventory space and try again." 141 62 7.6),
+            (New-Heading 'st_2' '· Discard Empty Packs (On)' 208 8.9 14),
+            (New-Body 'st_2b' "Automatically clears empty workshop packs after the last item is taken or used.`nTurn off to keep empty packs for reuse." 224 34 7.6)
         )
-        $s2 = @(New-HeaderElements $hdrText 'Settings · Hardcore Packaging') + @(
+        $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
+            (New-Heading 'st_opt_h' 'Performance Options (All apply immediately on Apply)' 72 8.9 16 '#853737'),
+            (New-Heading 'st_3' '· Seal Newly Produced Packs (Off · Performance)' 92 8.8 14 '#853737'),
+            (New-Body 'st_3b' "Independent from Double-Click to Unpack. New container packs from the Packaging Machine, Chemical Finisher, and visitors are stored as single sealed items without inner inventories, reducing crafting, loading, and hover lag. Double-click (activate) to unpack all loose items once space fits. Existing container packs keep their original form." 108 82 7.5),
+            (New-Heading 'st_4' '· Container Tooltip Values (Off · Performance)' 196 8.8 14 '#853737'),
+            (New-Body 'st_4b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 212 28 7.6),
+            (New-Heading 'st_5' '· Container Estimates on Demand (Off · Performance)' 246 8.8 14 '#853737'),
+            (New-Body 'st_5b' "Stronger optimization. Hold Left Alt while hovering to show estimated value; barter quotes still display normally.`nOverrides the option above when both are enabled." 262 46 7.6)
+        )
+        $s2 = @(New-HeaderElements $hdrText 'Hardcore Packaging') + @(
             (New-Body 'hc_1' "Off by default. Main menu changes apply on load; in-game changes require restarting.`n`nStandard mode costs 150 with 18×10 grids. Hardcore mode costs 550 and starts at 6×6 on both sides.`n`n· Power: Insert a consumable battery left of Pack; each completed pack uses 2 power.`n· Upgrades: Drag any Metal Ingot onto the machine (1 per upgrade, 8 times to 18×10). Steps 4 and 8 add 2 rows; the rest add 2 columns." 70 144 7.7),
             (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
             (New-Body 'hc_warn' "Before Switching: Empty Input, Output, and Battery slots (and remove the guide if slotted) on every Packaging Machine, then save." 326 42 7.8 '#853737')
         )
-        $s3 = @(New-HeaderElements $hdrText 'Settings · Other Features') + @(
-            (New-Heading 'ot_h1' 'Immediate (on Apply)' 70 9.6 16),
-            (New-Body 'ot_b1' "· Chemical Finisher Pack Recipes (On)`nUse Workshop Craft for pill bottles and injector packs.`nTurning this off pauses packs and keeps your selection." 88 52 7.8),
-            (New-Heading 'ot_h2' 'Before Loading Save (All Off; Restart In-Game)' 146 9.2 16),
-            (New-Body 'ot_b2' "· Absolute Pure Medicine Grade`n100% pure medicine can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting`nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers`nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion`nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 166 198 7.7)
+        $s3 = @(New-HeaderElements $hdrText 'Other Features') + @(
+            (New-Heading 'ot_h1' 'Immediate (on Apply)' 70 9.6 15),
+            (New-Body 'ot_b1' "· Chemical Finisher Pack Recipes (On)`nAdds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.`nTurning this off pauses packs and keeps your selection." 88 52 7.7),
+            (New-Heading 'ot_h2' 'Before Loading Save (All Off; Restart In-Game)' 144 9.2 15),
+            (New-Body 'ot_b2' "· Absolute Pure Medicine Grade`n100% pure medicine can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting`nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers`nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion`nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 162 196 7.7)
         )
     }
     $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='chapter'; elements=$s1 }
+    $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='page';    elements=$s1b }
     $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='page';    elements=$s2 }
     $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='page';    elements=$s3 }
 
@@ -504,7 +517,7 @@ function Build-BookJson([string]$lang) {
         @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（20）'}else{'9. Medical (20)'})),
         @('sec_industrial', $(if($isZh){'10. 工业材料（10）'}else{'10. Industrial Materials (10)'}))
     )
-    $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'配方图鉴 · 目录'}else{'Catalog · Index'}))
+    $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {
         "点击下方分类直达该类首页，底部箭头可连续翻阅全部图鉴。`n打包配方页均为单件代表原料（右下角标件数）→ 成品；混装以最大规格与 MAX 上限示意。"
     } else {

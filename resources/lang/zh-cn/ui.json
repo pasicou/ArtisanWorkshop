@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "locale": "zh-cn",
+  "strings": [
+    {
+      "key": "mod_name",
+      "text": "匠作工坊"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "打包"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "自动打包"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "勾选后，投料区放入物品、成品区腾出空位或电池就绪时自动触发打包。"
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "投料"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "成品"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "打包需要可供电的电源，每包耗电 2 点。"
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "工坊制作"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "工坊配方"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0}（整包 ×{1}）"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": "（致命）"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "至纯级"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "【打包件数】剩余 {0} / {1} 件"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "【打包件数】剩余 {0} 件"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "【可打包】打包件数：{0} 件/包"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "【可打包】网格打包（{0}×{1}）"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "内含赃物，最高热度 {0}%"
+    },
+    {
+      "key": "tooltip_sealed_contents",
+      "text": "密封内货（共 {0} 件）：{1}"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": "（{0}/{1} 件赃物，最高热度 {2}%）"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": "（最高热度 {0}%）"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "该物品被售卖机禁售"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "该物品不属于你"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "该物品属于违禁品"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "售卖机不接收机器"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "售卖机不接收箱内容器"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "售卖机不接收非酒类液体容器"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "外箱是空的"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "售卖机拒收该物品"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "箱内的{0}：{1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "暂停销售：{0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "我做了台小机器，能把散货装成一袋。今天带了一台来，你可以看看。"
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "把要打包的东西放进投料格，够一批了就按中间的按钮。成品会从右边出来。"
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "这台我给你摆在柜台上。以后打烊来我店里，也可以看看有没有到货。"
+    }
+  ]
+}

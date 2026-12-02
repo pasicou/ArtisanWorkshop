@@ -25,6 +25,7 @@ namespace ArtisanWorkshop
 
         private static GameItem CreateZyanide() => Create(
             "item_zyanide_pill_name",
+            "note_zyanide_body",
             "第1步：回收炉渣\n" +
             "- 在熔炉装上炉渣回收芯片，用普通矿石炼锭，取出黄晶炉渣\n" +
             "第2步：酸萃取\n" +
@@ -49,6 +50,7 @@ namespace ArtisanWorkshop
 
         private static GameItem CreateBirthControl() => Create(
             "item_birth_control_pill_name",
+            "note_birth_control_body",
             "第1步：原料准备\n" +
             "- 用搅拌机处理酵母或超级酵母。另取含植物质的加工液，例如搅拌后的食用帽菇\n" +
             "第2步：发酵\n" +
@@ -71,12 +73,13 @@ namespace ArtisanWorkshop
             "Step 5: Press\n" +
             "- Select Birth Control Pill on the chemical finisher. Each pill takes 0.1 mL of dry material.");
 
-        private static GameItem Create(string itemNameKey, string chineseBody, string englishBody)
+        private static GameItem Create(string itemNameKey, string bodyKey, string chineseBody, string englishBody)
         {
             string title = LocHelper.GetLocalizedItem(itemNameKey);
             GameItem note = PreBuiltItemHelper.CreateHandnote(
-                ModEntry.Text(chineseBody, englishBody), title, ModEntry.Text("匠作工坊", "Artisan Workshop"), 2);
-            note.name = ModEntry.Text(title + "配方", title + " Formula");
+                Loc.Get(bodyKey, chineseBody, englishBody), title,
+                Loc.Get("mod_name", "匠作工坊", "Artisan Workshop"), 2);
+            note.name = Loc.Format("item_formula_note_name", "{0}配方", "{0} Formula", title);
             return note;
         }
     }

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "locale": "de",
+  "strings": [
+    {
+      "key": "settings_warn_restart",
+      "text": "einen Neustart des Spiels"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "(Entferne zugehörige Gegenstände und Flüssigkeiten vor dem Deaktivieren in einem bestehenden Spielstand.)"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "(Entferne eingesetzte Filter vor dem Deaktivieren in einem bestehenden Spielstand.)"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "Leere vor dem Ein- oder Ausschalten Eingabe, Ausgabe, Batterie- und Handbuchfach jeder Verpackungsmaschine und speichere."
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "Reinheitsgrad „Absolut rein“"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "100 % reine Medizin kann den Grad „Absolut rein“ erhalten (+250 % Wert, Luxus-Tag). Im Hauptmenü beim Laden wirksam; im Spiel erfordert dies {0}."
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "Zyanid- & Antibabypillen-Herstellung"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "Aktiviert Schlacken-Rückgewinnungschip, Gelbkristallschlacke, Hefe-Mixen/-Scannen, chemische Reaktionen und Rezeptnotizen. {0} Hauptmenü: beim Laden; im Spiel erfordert dies {1}."
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "Mehrfachfilter-Wasserbehälter"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "Fügt dem Krug Wasser (2) und dem Wassertank (3) Filterplätze für gestaffelte Filterung hinzu. {0} Hauptmenü: beim Laden; im Spiel erfordert dies {1}."
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "Aquakultursystem-Tankerweiterung"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "Erlaubt die Erweiterung des Aquakultursystem-Tanks auf bis zu 50 L mit Metallschrott oder Metallbarren. Bereits erweiterte Tanks behalten ihr Volumen. Hauptmenü: beim Laden; im Spiel erfordert dies {0}."
+    },
+    {
+      "key": "settings_double_click_label",
+      "text": "Neue Pakete per Doppelklick auspacken"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "Wenn aktiviert, entleeren neue Pakete per Doppelklick den gesamten Inhalt statt ein Fenster zu öffnen; bestehende Pakete bleiben unverändert. Sofort wirksam."
+    },
+    {
+      "key": "settings_sealed_packs_label",
+      "text": "Neue Pakete versiegeln"
+    },
+    {
+      "key": "settings_sealed_packs_tip",
+      "text": "Speichert neue Pakete aus Verpackungsmaschine, Konfektionsmodul und von Besuchern als einzelnes versiegeltes Objekt ohne Inneninventar, was Ruckler beim Herstellen, Laden und Überfahren reduziert. Bestehende Pakete bleiben unverändert. Unabhängig vom Doppelklick. Sofort wirksam."
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "Leere Pakete entfernen"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "Entfernt Werkstatt-Pakete automatisch, sobald der letzte Gegenstand entnommen oder verbraucht wurde. Ausschalten, um leere Pakete zu behalten. Sofort wirksam."
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "Paket-Mengenabzeichen"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "Zeigt die verbleibende Stückzahl unten rechts auf Werkstatt-Paketsymbolen an. Sofort wirksam."
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "Hardcore-Verpackungsmodus"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "Die Maschine kostet 550, verbraucht 2 Energie pro Paket und startet mit 6×6-Rastern (mit Metallbarren erweiterbar). {0} Hauptmenü: beim Laden; im Spiel erfordert dies {1}."
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "Konfektionsmodul-Paketrezepte"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "Aktiviert Paketrezepte über den Werkstatt-Button. Beim Ausschalten pausieren gewählte Pakete bis zur Reaktivierung. Sofort wirksam."
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "Behälter-Tooltip-Wertcache"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "Vermeidet wiederholte Wertberechnungen beim Überfahren von Behältern mit Inventar. Sofort wirksam."
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "Behälter-Schätzung auf Abruf"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "Halte beim Überfahren eines Behälters Links-Alt gedrückt, um den geschätzten Wert zu berechnen und anzuzeigen. Handelsangebote werden weiterhin normal angezeigt. Sofort wirksam."
+    }
+  ]
+}
