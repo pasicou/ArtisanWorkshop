@@ -1,0 +1,29 @@
+# Build outputs
+dist/
+dist-dev/
+bin/
+obj/
+*.dll
+*.pdb
+*.exe
+*.iobj
+*.ipdb
+
+# Packages & releases
+*.zip
+*.tgz
+package/
+packages/
+release/
+
+# Python / editor / OS temp files
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+.DS_Store
