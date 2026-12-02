@@ -287,6 +287,7 @@ namespace ArtisanWorkshop
                     DoubleClickUnpack.MarkIfEnabled(pack);
                     // Ensure per-child stolen discounts and outer summary are synchronized right away.
                     ApplyPackStolenDiscount(pack);
+                    WorkshopDiagnostics.Record($"visitor offer id={pack.identifier} mode=container");
                     // The game's dismissal routine destroys the unbought root after this callback.
                     client.OnDismiss += () =>
                     {
@@ -308,7 +309,7 @@ namespace ArtisanWorkshop
 
         private static bool TryPlaceSealedPack(PlayerStore store, PackagingRecipe recipe, VisitorProfile profile)
         {
-            GameItem pack = DirectoryMaster.Item(recipe.SealedOutputId);
+            GameItem pack = recipe.CreateSealedForProduction();
             if (pack == null) return false;
 
             GameItem sample = null;
@@ -325,7 +326,10 @@ namespace ArtisanWorkshop
 
                 placed = store.TryAddDirectSellingItemToTable(pack);
                 if (placed)
+                {
                     ApplyPackStolenDiscount(pack);
+                    WorkshopDiagnostics.Record($"visitor offer id={pack.identifier} mode=sealed");
+                }
                 return placed;
             }
             finally

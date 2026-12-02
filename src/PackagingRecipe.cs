@@ -30,6 +30,8 @@ namespace ArtisanWorkshop
             new Dictionary<string, PackagingRecipe>(StringComparer.Ordinal);
         private static readonly Dictionary<string, List<PackagingRecipe>> ByInputId =
             new Dictionary<string, List<PackagingRecipe>>(StringComparer.Ordinal);
+        private static readonly Dictionary<string, List<PackagingRecipe>> BySourceContainer =
+            new Dictionary<string, List<PackagingRecipe>>(StringComparer.Ordinal);
         private static bool loadAttempted;
 
         internal readonly string InputId;
@@ -119,6 +121,7 @@ namespace ArtisanWorkshop
         {
             ByOutputId.Clear();
             ByInputId.Clear();
+            BySourceContainer.Clear();
         }
 
         private static void RebuildIndexes()
@@ -129,18 +132,19 @@ namespace ArtisanWorkshop
                 ByOutputId[recipe.OutputId] = recipe;
                 if (recipe.SealedOutputId != null) ByOutputId[recipe.SealedOutputId] = recipe;
                 if (recipe.LegacyOutputId != null) ByOutputId[recipe.LegacyOutputId] = recipe;
-                IndexInput(recipe.InputId, recipe);
-                foreach (string alt in recipe.alternateInputs) IndexInput(alt, recipe);
+                IndexInput(ByInputId, recipe.InputId, recipe);
+                foreach (string alt in recipe.alternateInputs) IndexInput(ByInputId, alt, recipe);
+                IndexInput(BySourceContainer, recipe.SourceContainerId, recipe);
             }
         }
 
-        private static void IndexInput(string inputId, PackagingRecipe recipe)
+        private static void IndexInput(Dictionary<string, List<PackagingRecipe>> index, string inputId, PackagingRecipe recipe)
         {
             if (string.IsNullOrEmpty(inputId)) return;
-            if (!ByInputId.TryGetValue(inputId, out var list))
+            if (!index.TryGetValue(inputId, out var list))
             {
                 list = new List<PackagingRecipe>(1);
-                ByInputId[inputId] = list;
+                index[inputId] = list;
             }
             if (!list.Contains(recipe)) list.Add(recipe);
         }
@@ -163,6 +167,10 @@ namespace ArtisanWorkshop
             }
             return false;
         }
+
+        internal static IReadOnlyList<PackagingRecipe> SourceContainerRecipes(string id) =>
+            id != null && BySourceContainer.TryGetValue(id, out var recipes)
+                ? (IReadOnlyList<PackagingRecipe>)recipes : Array.Empty<PackagingRecipe>();
 
         internal static IReadOnlyList<PackagingRecipe> Parse(string text)
         {
@@ -296,10 +304,21 @@ namespace ArtisanWorkshop
             pack.name = Loc.PackName(OutputId, packChinese, english);
             pack.shortDescription = Loc.Get("item_sealed_pack_desc", "密封包装。激活后直接取出里面的全部物品。",
                 "Sealed pack. Activate to unpack all contents.");
+            // Catalog callers can construct this ID for save decoding, but only producers fill it.
+            pack.unitValue = 0L;
+            SealedPacks.InitSealedItem(pack);
+            return pack;
+        }
+
+        internal GameItem CreateSealedForProduction()
+        {
+            GameItem pack = DirectoryMaster.Item(SealedOutputId);
+            if (pack == null) return null;
             pack.unitValue = 1L;
             pack.EnableTag("STORABLE_PACKAGE_TAG");
             ApplyPackTypes(pack);
-            SealedPacks.InitSealedItem(pack, this);
+            // DirectoryMaster applies permits before we add the actual commodity metadata.
+            PermitHelper.OnNewItemCreated(pack);
             return pack;
         }
 

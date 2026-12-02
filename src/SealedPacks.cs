@@ -439,13 +439,17 @@ namespace ArtisanWorkshop
             }
         }
 
-        internal static void InitSealedItem(GameItem pack, PackagingRecipe recipe)
+        internal static void InitSealedItem(GameItem pack)
         {
             pack.activateDefault = false;
             pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.onActivateSlotItemFunc = (item, _, __) => TryUnpack(item);
         }
+
+        internal static bool IsRegisteredSealedId(string id) =>
+            id != null && id.EndsWith(SealedSuffix, StringComparison.Ordinal) &&
+            PackagingRecipe.FindByOutputId(id)?.SealedOutputId == id;
 
         internal static bool IsSealedPack(GameItem item) =>
             item != null && item.identifier != null &&
@@ -961,20 +965,29 @@ namespace ArtisanWorkshop
             };
         }
 
-        internal static bool CanUnpack(GameItem pack) =>
-            ModEntry.Enabled && !SaveManager.IsDecoding && !unpacking && pack != null &&
-            !(pack is GameItemElement element && element.IsDestroyed()) &&
-            !pack.forceDisableActivate && pack.parentInventory != null &&
-            GeneralHelper.IsItemEffectivelyOwned(pack) &&
-            TryGetPayload(pack, out var payload) && payload.TotalItemCount() > 0;
+        internal static bool CanUnpack(GameItem pack) => TryGetUnpackablePayload(pack, out _);
+
+        private static bool TryGetUnpackablePayload(GameItem pack, out SealedPayload payload)
+        {
+            payload = null;
+            return ModEntry.Enabled && !SaveManager.IsDecoding && !unpacking && pack != null &&
+                !(pack is GameItemElement element && element.IsDestroyed()) &&
+                !pack.forceDisableActivate && pack.parentInventory != null &&
+                GeneralHelper.IsItemEffectivelyOwned(pack) &&
+                TryGetPayload(pack, out payload) && payload.TotalItemCount() > 0;
+        }
 
         internal static void TryUnpack(GameItem pack)
         {
-            if (!CanUnpack(pack) || !TryGetPayload(pack, out var payload)) return;
+            if (!TryGetUnpackablePayload(pack, out var payload)) return;
             long started = Stopwatch.GetTimestamp();
 
             var destinations = BuildDestinations(pack);
-            if (destinations.Count == 0) return;
+            if (destinations.Count == 0)
+            {
+                WorkshopDiagnostics.Record($"sealed unpack blocked id={pack.identifier} reason=no-destination");
+                return;
+            }
 
             var created = new List<GameItem>(payload.TotalItemCount());
             bool committed = false;
@@ -986,9 +999,17 @@ namespace ArtisanWorkshop
                     for (int i = 0; i < entry.Quantity; i++)
                     {
                         GameItem item = InstantiateEntry(entry, isOwned: true);
-                        if (item == null) return;
+                        if (item == null)
+                        {
+                            WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=missing-item");
+                            return;
+                        }
                         created.Add(item);
-                        if (!TryPlaceItem(destinations, item)) return;
+                        if (!TryPlaceItem(destinations, item))
+                        {
+                            WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=no-space");
+                            return;
+                        }
                     }
                 }
 
@@ -997,6 +1018,7 @@ namespace ArtisanWorkshop
             }
             catch (Exception error)
             {
+                WorkshopDiagnostics.Record($"sealed unpack exception id={pack.identifier} type={error.GetType().Name}");
                 Debug.LogWarning("[ArtisanWorkshop] Sealed unpack failed: " + error.Message);
                 return;
             }
@@ -1020,6 +1042,7 @@ namespace ArtisanWorkshop
             OverlayHandler.current?.UpdateInventoryStateUI();
 
             double unpackMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
+            WorkshopDiagnostics.Record($"sealed unpack id={pack.identifier} contents={created.Count}");
             Debug.Log(FormattableString.Invariant(
                 $"[ArtisanWorkshop] Unpack mode=sealed id={pack.identifier} items={created.Count} entries={payload.Entries.Count} unpackMs={unpackMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
         }
@@ -1834,8 +1857,15 @@ namespace ArtisanWorkshop
 
         internal static void AddTooltip(RichTextBuilder builder, GameItem item)
         {
-            if (!ModEntry.Enabled || item == null || !TryGetPayload(item, out var payload) ||
-                payload.Entries.Count == 0) return;
+            if (!ModEntry.Enabled || item == null) return;
+            if (!TryGetPayload(item, out var payload) || payload.Entries.Count == 0)
+            {
+                if (!IsRegisteredSealedId(item.identifier)) return;
+                builder.AddLine(Loc.Get("tooltip_sealed_missing", "这个密封包没有可恢复的内货。",
+                    "This sealed pack has no recoverable contents."),
+                    color: RenderHandler.ColorPalette.LightCyan);
+                return;
+            }
 
             int total = payload.TotalItemCount();
             bool cjk = Loc.IsCjk;

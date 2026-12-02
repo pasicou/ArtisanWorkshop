@@ -17,6 +17,7 @@ namespace ArtisanWorkshop
             Enabled = true;
             Loc.Initialize();
             Options.Register();
+            WorkshopDiagnostics.Register();
             WorkshopGuide.Register();
             ModHook.OnModAssetsLoaded += LoadCatalog;
             ModHook.OnModItemDirectoryInit += OnModItemDirectoryInit;
@@ -36,6 +37,7 @@ namespace ArtisanWorkshop
         {
             Enabled = false;
             PackingGeneration++;
+            WorkshopDiagnostics.Unregister();
             Loc.Shutdown();
             Options.Unregister();
             WorkshopGuide.Unregister();
@@ -114,6 +116,7 @@ namespace ArtisanWorkshop
             WorkshopGuide.RefreshOwnedAfterLoad();
             WorkshopGuide.GrantLegacyGuideOnce();
             SealedPacks.LogLoadSummary();
+            WorkshopDiagnostics.Record("save loaded");
         }
 
         private static void PrepareNewGame(string _)
@@ -128,10 +131,12 @@ namespace ArtisanWorkshop
                 ContraceptiveRecipe.SyncStoreYeastBlendable();
             }
             PackBlender.SyncStorePacks();
+            WorkshopDiagnostics.Record("new game ready");
         }
 
         private static void PrepareGame()
         {
+            WorkshopDiagnostics.Reset();
             // A mod with asynchronous asset loading can reach this hook first.
             SealedPacks.BeginLoadTiming();
             Loc.EnsureReady();

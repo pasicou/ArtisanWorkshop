@@ -175,6 +175,7 @@ namespace ArtisanWorkshop
             double unpackMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
             Debug.Log(FormattableString.Invariant(
                 $"[ArtisanWorkshop] Unpack mode=doubleClick id={pack.identifier} items={entries.Count} unpackMs={unpackMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
+            WorkshopDiagnostics.Record($"container unpack id={pack.identifier} contents={entries.Count}");
         }
 
         private static List<UnpackEntry> CollectDirectContents(GameItem pack)
