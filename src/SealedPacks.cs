@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
 using HarmonyLib;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -77,15 +78,34 @@ namespace ArtisanWorkshop
         internal sealed class SealedPayload
         {
             [JsonProperty("v")] public int Version = CurrentVersion;
-            [JsonProperty("e")] public List<SealedEntry> Entries = new List<SealedEntry>();
+            [JsonProperty("e")] private readonly List<SealedEntry> entries = new List<SealedEntry>();
+            private int totalItemCount;
 
-            internal int TotalItemCount()
+            internal IReadOnlyList<SealedEntry> Entries => entries;
+
+            internal int TotalItemCount() => totalItemCount;
+
+            [OnDeserialized]
+            private void CountLoadedEntries(StreamingContext _)
             {
-                int sum = 0;
-                if (Entries == null) return 0;
-                foreach (var entry in Entries) sum += Math.Max(0, entry.Quantity);
-                return sum;
+                totalItemCount = 0;
+                foreach (SealedEntry entry in entries)
+                    totalItemCount += Math.Max(0, entry.Quantity);
             }
+
+            internal void AddEntry(SealedEntry entry)
+            {
+                entries.Add(entry);
+                totalItemCount += Math.Max(0, entry.Quantity);
+            }
+
+            internal void SetQuantity(SealedEntry entry, int quantity)
+            {
+                totalItemCount += Math.Max(0, quantity) - Math.Max(0, entry.Quantity);
+                entry.Quantity = quantity;
+            }
+
+            internal void RemoveDepletedEntries() => entries.RemoveAll(entry => entry.Quantity <= 0);
         }
 
         internal sealed class SealedEntry
@@ -473,7 +493,6 @@ namespace ArtisanWorkshop
             {
                 payload = JsonConvert.DeserializeObject<SealedPayload>(raw, JsonSettings);
                 if (payload == null) return false;
-                if (payload.Entries == null) payload.Entries = new List<SealedEntry>();
                 if (cached == null)
                 {
                     cached = new CachedPayload();
@@ -495,18 +514,8 @@ namespace ArtisanWorkshop
             if (pack == null || payload == null) return;
             string raw = JsonConvert.SerializeObject(payload, JsonSettings);
             pack.ModifyTag(PayloadTag, tag => tag.Enable().SetString(raw), skipValidate: true);
-            bool blendable = false;
-            if (payload.Entries != null)
-            {
-                foreach (var entry in payload.Entries)
-                {
-                    if (entry.Quantity > 0 && entry.HasTag(ChemicalHelper.BLENDABLE_TAG))
-                    {
-                        blendable = true;
-                        break;
-                    }
-                }
-            }
+            bool blendable = payload.Entries.Any(entry =>
+                entry.Quantity > 0 && entry.HasTag(ChemicalHelper.BLENDABLE_TAG));
             if (blendable) pack.EnableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             else pack.DisableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             pack.SyncModifiedState();
@@ -564,10 +573,10 @@ namespace ArtisanWorkshop
             totalCount = 0;
             maxHeat = 0;
             if (!TryGetPayload(pack, out var payload)) return;
+            totalCount = payload.TotalItemCount();
             foreach (var entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
-                totalCount += entry.Quantity;
                 if (entry.StolenHeat > 0)
                 {
                     stolenCount += entry.Quantity;
@@ -599,12 +608,13 @@ namespace ArtisanWorkshop
 
             if (indexByKey.TryGetValue(key, out int idx))
             {
-                payload.Entries[idx].Quantity += qty;
+                SealedEntry existing = payload.Entries[idx];
+                payload.SetQuantity(existing, existing.Quantity + qty);
             }
             else
             {
                 indexByKey.Add(key, payload.Entries.Count);
-                payload.Entries.Add(entry);
+                payload.AddEntry(entry);
             }
         }
 
@@ -1209,22 +1219,13 @@ namespace ArtisanWorkshop
         private static void CheckSealedClientRefusal(StoreClient __instance, GameItem __0, bool __1, ref bool __result)
         {
             if (__result || __1 || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
-            if (!TryGetPayload(__0, out var payload) || payload.Entries.Count == 0) return;
-
-            foreach (SealedEntry entry in payload.Entries)
-            {
-                if (entry.Quantity <= 0) continue;
-                if (!ClientBuysEntry(__instance, entry))
-                {
-                    __result = true;
-                    return;
-                }
-            }
+            if (TryGetPayload(__0, out var payload) && payload.TotalItemCount() > 0)
+                __result = !ClientBuysAllEntries(__instance, payload);
         }
 
         internal static bool ClientBuysAllEntries(StoreClient client, SealedPayload payload)
         {
-            if (client == null || payload == null || payload.Entries.Count == 0) return false;
+            if (client == null || payload == null || payload.TotalItemCount() <= 0) return false;
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
@@ -1233,22 +1234,9 @@ namespace ArtisanWorkshop
             return true;
         }
 
-        internal static bool ClientBuysEntry(StoreClient client, SealedEntry entry)
+        private static bool ClientBuysEntry(StoreClient client, SealedEntry entry)
         {
-            // Fast zero-allocation evaluation when the client has no custom lambda preference.
-            if (client.willAcceptItem == null)
-            {
-                if (IsClientRefusingEntryFast(client, entry)) return false;
-                if (client.clientBuyingTagList.Contains("ALL_TYPE")) return true;
-                if (client.clientBuyingIdList.Contains(entry.Identifier)) return true;
-                if (client.clientBuyingTagList.Contains("ALL_TYPE_EXCEPT_CONTRABAND"))
-                    return !entry.HasTag("CONTRABAND");
-                foreach (string buyingTag in client.clientBuyingTagList)
-                    if (entry.HasTag(buyingTag)) return true;
-                return false;
-            }
-
-            // Custom lambda preference: instantiate a single temporary probe for this distinct entry.
+            // Match the ordinary container path using one native item per distinct payload entry.
             GameItem probe = null;
             try
             {
@@ -1259,50 +1247,6 @@ namespace ArtisanWorkshop
             {
                 probe?.Destroy();
             }
-        }
-
-        private static bool IsClientRefusingEntryFast(StoreClient client, SealedEntry entry)
-        {
-            if (entry.HasTag("NOT_FOR_RESALE")) return true;
-            if (client.clientBlackIdList.Contains(entry.Identifier)) return true;
-            if (entry.ItemTypes != null && entry.ItemTypes.Any(t => client.clientBlackTagList.Contains(t))) return true;
-            if (client.noAcceptingContraband && entry.ContrabandLevel > 0) return true;
-            if (client.isRequireVariety && client.varietyTrackingList.Contains(entry.Identifier)) return true;
-
-            if (entry.HasTag("CHEMICAL_PRODUCT_TAG"))
-            {
-                var purityFeature = entry.FindFeatureByCategory("CATEGORY_CHEMICAL_PURITY");
-                if (purityFeature != null)
-                {
-                    string condId = purityFeature.Exposed ? purityFeature.RealConditionId : purityFeature.FakeConditionId;
-                    if (!WillAcceptPurityId(condId, client.acceptedChemicalProductGrade)) return true;
-                }
-            }
-
-            if (entry.HasTag("HAZARDOUS_WASTE_TAG") || entry.Identifier == "nuclear_waste") return true;
-            if (client.refusesHazardousWaterLabel)
-            {
-                var waterFeature = entry.FindFeatureByCategory("CATEGORY_WATER_PURITY");
-                if (waterFeature != null)
-                {
-                    string id = waterFeature.Exposed ? waterFeature.RealConditionId : waterFeature.FakeConditionId;
-                    if (id == "gutterflow" || id == "rustWater") return true;
-                }
-            }
-
-            if (entry.HasTag("LUXURY_ITEM") && client.clientBuyingTagList.Contains("WATER") &&
-                !client.IsFaction("FACTION_TOURIST") && !client.IsFaction("FACTION_UPPER_LEVEL"))
-                return true;
-
-            return false;
-        }
-
-        private static bool WillAcceptPurityId(string condId, int grade)
-        {
-            if (string.IsNullOrEmpty(condId) || condId == "starch_grade" || condId == "junk_grade") return false;
-            if (grade >= 2 && condId == "cut_product") return false;
-            if (grade >= 3 && condId == "street_standard") return false;
-            return true;
         }
 
         private static bool CanClientExposeSealedFeature(StoreClient client, SealedFeature sf)
@@ -1688,7 +1632,7 @@ namespace ArtisanWorkshop
 
         internal static bool AllEntriesCoveredByPermit(SealedPayload payload, string itemType)
         {
-            if (payload == null || payload.Entries == null || payload.Entries.Count == 0 || string.IsNullOrEmpty(itemType))
+            if (payload == null || payload.Entries.Count == 0 || string.IsNullOrEmpty(itemType))
                 return false;
 
             bool any = false;

@@ -162,13 +162,13 @@ namespace ArtisanWorkshop
                     machine.EnableTag(prionTag);
                 machine.ModifyTag(MachineFeedDispenser.STORED_KCAL_TAG, state => state.SetInt(currentKcal + addedKcal));
 
-                entry.Quantity -= take;
+                payload.SetQuantity(entry, entry.Quantity - take);
                 anyBlended = true;
             }
 
             if (!anyBlended) return false;
 
-            payload.Entries.RemoveAll(e => e.Quantity <= 0);
+            payload.RemoveDepletedEntries();
             if (payload.TotalItemCount() <= 0)
                 pack.Destroy();
             else

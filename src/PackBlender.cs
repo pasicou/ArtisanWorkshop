@@ -258,7 +258,7 @@ namespace ArtisanWorkshop
                     Accumulate(liquidOrder, totals, part.id, (long)part.amount * take);
 
                 accumulated += unitVolume * take;
-                entry.Quantity -= take;
+                payload.SetQuantity(entry, entry.Quantity - take);
                 consumedAny = true;
                 if (accumulated >= freeCapacity) break;
             }
@@ -266,7 +266,7 @@ namespace ArtisanWorkshop
             if (!consumedAny) return;
             PourOnce(liquidContainer, liquidOrder, totals);
 
-            payload.Entries.RemoveAll(e => e.Quantity <= 0);
+            payload.RemoveDepletedEntries();
             if (payload.TotalItemCount() <= 0)
                 pack.Destroy();
             else
