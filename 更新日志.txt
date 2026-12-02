@@ -1,25 +1,15 @@
-[h2]0.1.25[/h2]
+[h2]0.1.26[/h2]
 [list]
-[*]修复违禁与危害品整包卖出时犯罪值漏继承外包装词条的问题：容器包内件与密封包在结算犯罪值（CheckSoldContraband）及危害品值（CheckSoldEndangermentItem）时，统一继承外包装的客人市场词条、零售/违禁加价与议价倍率，与散卖完全一致（修复如大瓶梦尘卖给可疑商人犯罪值偏高的问题）。
-[*]修复警察正式搜查与走私查验的多处包装对齐问题：密封包装纯赃物现可正常被正式搜查检出；密封包装违禁/赃物的罚款与治安声望扣减改为按实际内件汇总计算（修复外壳底价 1 块导致高危罚款仅收 1 块）；容器包装在正式搜查与飞船走私查验中跳过非空外壳，仅按实际内件结算与没收，避免损失统计与件数双算。
-[*]补齐整包卖出化学制品的隔夜反馈：包含化学用途标签的容器包与密封包在柜台售出时，自动按件拆入原版售后追踪并均摊成交价，使隔夜药效/中毒反馈、回头客与售后犯罪追踪与散卖一致。
-[*]修复从访客收购赃物大包时缺少额外声望倍率的问题：收购含赃物内货的容器包与密封包时，按内货最高热度对齐原版声望倍率（1.5x–3x）。
-[*]饲料分配机新增整包食物投料兼容：含热量食物的工坊容器包与密封包（如一兜营养果、塑封肉/鱼片、合成肉、零食包等）可直接放入饲料分配机，支持手动启动与自动搅碎，按 40,000 kcal 剩余容量结算并保留剩余件。
-[*]打包机硬核模式电池槽现与原版熔炉对齐，同时支持普通电池、电流转换器（按包即时扣电费、不在夜间重复计费）与超科技电池。
-[*]新增完整多语言框架并补齐全部 8 种官方语言翻译（简体中文、英文、法语、德语、日语、波兰语、俄语、西班牙语），术语与实装版（100-Rev13）官方译名表对齐；涵盖全部界面、选项、提示词条、70 种包装名与 26 页《匠作工坊指南》，并附带 `lang/template/` 社区翻译模板与 `ModData` 外置语言包覆盖支持（零权限声明）。
-[*]manifest.xml 模组标题与简介改为中英双语（匠作工坊 / Artisan Workshop），解决英文端模组列表中纯中文标题显示空白的问题。
-[*]修复游戏启动早期读取本地化设置可能导致模组界面与指南停在回退语言的问题：改为等待 Unity Localization 初始化完成后再订阅并加载当前语言，游戏内切换语言仍即时刷新。
+[*]修复与 Claims & Uprisings 和 Better Merchants 的空密封包兼容问题。领地奖励和自动进货不会再把无内货的密封包当成商品。调试生成的空壳会提示没有可拆出的物品。
+[*]「选项 → 匠作工坊 → 问题反馈」新增诊断报告。可预览并复制当前设置、启用的模组、近期工坊操作和外出回店前后的包件记录，由玩家自行分享。
+[*]密封包按实际内货沿用原版顾客的收购和拒收条件。混装包只有内货全部符合条件时才能整包出售。
+[*]优化打包机的配方查找，以及密封包角标、悬停和拆包时的件数读取。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Fixed packed contraband and endangerment sales ignoring outer-pack modifiers during crime settlement: both container-pack children and sealed-pack entries now inherit outer-pack client market modifiers, retail/contraband markups, and bargain final factors in CheckSoldContraband and CheckSoldEndangermentItem for exact 1:1 parity with loose sales (e.g., selling large Dream Dust bottles to Shady Merchant).
-[*]Fixed multiple pack alignment gaps in police formal inspections and smuggling checks: stolen sealed packs are now properly detected by ContrabandHelper.InspectItem; sealed-pack fines and security reputation penalties now sum actual flagged contents instead of charging 1 credit for the outer shell; non-empty container packs skip the outer shell during inspection and ship contraband checks to prevent double-counted confiscation totals and item counts.
-[*]Added overnight chemical feedback tracking for sold chemical packs: counter sales of container and sealed packs containing CHEMICAL_INTENT_TAG items now track each chemical item with proportional sold prices, aligning overnight poisoning/efficacy reactions, returning buyers, and chemical crime tracking with loose sales.
-[*]Fixed missing stolen-item reputation multiplier when buying stolen packs from visitors: both container and sealed packs with stolen contents now apply the vanilla heat-tier reputation bonus (1.5x–3x) during purchase.
-[*]Added Feed Dispenser support for food packs: workshop container and sealed packs containing calorie foods (such as Nutrifruit packs, vacuum meat/fillets, snacks, etc.) can now go directly into the Feed Dispenser (both manual and Auto-Blend), respecting the 40,000 kcal cap and preserving unblended remainder items in the pack.
-[*]Aligned the Hardcore Packaging Machine power slot with the vanilla Furnace: it now accepts Current Converters (charged per pack in cash with no duplicate nightly fee) and Hypertech Batteries in addition to standard energy cells.
-[*]Added a full multi-language framework with complete translations for all 8 official game languages (Simplified Chinese, English, French, German, Japanese, Polish, Russian, and Spanish), aligned with live 100-Rev13 official localization tables across UI, settings, tooltips, all 70 pack names, and the 26-page Artisan Workshop Guide, plus a `lang/template/` kit and `ModData` external override support (zero extra capabilities).
-[*]Updated manifest.xml title and description to bilingual Chinese/English ("匠作工坊 / Artisan Workshop") so the mod name no longer renders blank in English-locale mod lists.
-[*]Fixed early-boot locale reads that could leave the mod UI and guide on the fallback language: the mod now waits for Unity Localization to finish initializing before subscribing and loading the current language, while in-game language switching still refreshes immediately.
+[*]Fixed empty sealed pack compatibility with Claims & Uprisings and Better Merchants. Territory rewards and automatic merchant stock now exclude empty sealed shells. Debug-spawned shells show that they have no contents to unpack.
+[*]Added a diagnostic report under Options → Artisan Workshop. Preview and copy current settings, enabled mods, recent workshop activity, and pack counts around a return trip, then share the report yourself.
+[*]Sealed packs use the game's customer buying and refusal rules for their actual contents. Every item type in a mixed pack must pass the customer's checks for the pack to sell.
+[*]Optimized recipe lookup in the Packaging Machine and total counts used by sealed pack badges, tooltips, and unpacking.
 [/list]

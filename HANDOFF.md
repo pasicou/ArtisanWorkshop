@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **0.1.26 工坊更新已准备**（2026-12-02，条目 `3844812991`）。包含空密封包兼容修复、问题反馈入口、打包机配方查找和密封件数读取优化，以及原版顾客收购与拒收适配。构建与 ZIP 逐文件 SHA-256 校验通过，共 158 个运行文件，权限清单为空。与本机订阅的 0.1.25 相比，仅 DLL 和清单有变。Steam 上传由作者执行。The Long Night 回店丢包仍待定位，其他实机验收和 F8 扫描见[当前待办](当前待办.md#空密封包与问题反馈)。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.26/ArtisanWorkshop-v0.1.26.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.26/upload-update.vdf)和[更新日志](../publish/ArtisanWorkshop/prepared/0.1.26/更新日志.txt)。
+
 - **0.1.21 工坊更新已准备**（2026-12-01，条目 `3844812991`，115 个运行文件，`<Capabilities />` 为空，Steam 上传由作者执行）。汇总自 0.1.20 起的全部更新：第六批 14 款配方与 5 只 1×2 大号试剂瓶（启用配方 70 款、指南 25 页）、化学压制机「输出 / 工坊制作」双按钮、工坊整包一次分料/一次扣料及杂质均分与末片集中、通用化来客整包售卖与内货「顺手牵羊」折扣（外箱仅汇总展示、批发折扣仅结算一次、买后保留热度）、独立「新包装改为密封包」选项（默认关闭，覆盖打包机/压制机/来客 66 款工坊容器包）以及顾客按内货补充收购扩至全部工坊整包。离线构建、ZIP 与运行目录逐文件 SHA-256 校验通过，实机与 F8 `mod-scan artisan_workshop` 待验。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.21/ArtisanWorkshop-v0.1.21.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.21/upload-update.vdf)与[本版更新日志](更新日志.txt)。
 - **0.1.20 已在本机 Steam 订阅目录核对**（2026-11-30，条目 `3844812991`）。新增箱内赃物热度悬停提示、合规整箱售货和暂停销售原因。新暗灯外箱及消耗式成品停止复制热度。沿用 [0.1.19 的咖啡配方](当前待办.md#咖啡制作)。订阅目录的 93 个运行文件与发布准备目录逐一一致，权限清单为空。第六批开发构建也标为 0.1.20，包含 115 个文件和 70 条配方。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.20/ArtisanWorkshop-v0.1.20.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.20/upload-update.vdf)、[0.1.20 更新日志](../publish/ArtisanWorkshop/prepared/0.1.20/更新日志.txt)及[实机和权限扫描待办](当前待办.md#包装热度与自动售货机)。
 
