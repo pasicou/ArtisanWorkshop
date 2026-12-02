@@ -321,7 +321,7 @@ namespace ArtisanWorkshop
                 ConfigureVisitorItem(store, profile, sample);
 
                 var payload = new SealedPacks.SealedPayload();
-                payload.Entries.Add(SealedPacks.CaptureEntry(sample, recipe.Count));
+                payload.AddEntry(SealedPacks.CaptureEntry(sample, recipe.Count));
                 SealedPacks.WritePayload(pack, payload);
 
                 placed = store.TryAddDirectSellingItemToTable(pack);
