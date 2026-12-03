@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Emit;
 using HarmonyLib;
 
 namespace ArtisanWorkshop
@@ -44,7 +45,8 @@ namespace ArtisanWorkshop
                     new[] { typeof(GameItem), typeof(GameItem) }),
                     postfix: Hook(nameof(AllowPacksInBackpacks)));
                 patches.Patch(AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientBuyingThisItem),
-                    new[] { typeof(GameItem), typeof(bool) }), postfix: Hook(nameof(AcceptWorkshopPackByContents)));
+                    new[] { typeof(GameItem), typeof(bool) }),
+                    transpiler: Hook(nameof(AcceptWorkshopPackAfterRefusalChecks)));
                 patches.Patch(AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.IsFreezable)),
                     postfix: Hook(nameof(RecognizeIceCreamPack)));
                 patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.PerformOnSoldCheck),
@@ -563,28 +565,41 @@ namespace ArtisanWorkshop
             };
         }
 
-        private static void AcceptWorkshopPackByContents(StoreClient __instance, GameItem __0, bool __1, ref bool __result)
+        private static IEnumerable<CodeInstruction> AcceptWorkshopPackAfterRefusalChecks(
+            IEnumerable<CodeInstruction> instructions)
         {
-            if (__result || __1 || !ModEntry.Enabled || __0 == null ||
-                !GeneralHelper.IsItemOwned(__0) || LockHelper.IsCurrentlyLocked(__0))
-                return;
-
-            // Preserve all outer pack refusals (blacklists, contraband, variety, luxury, etc.).
-            if (PackItemUse.TryGetContents(__0, out var contents))
+            var code = instructions.ToList();
+            var refuse = AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem),
+                new[] { typeof(GameItem), typeof(bool) });
+            var preference = AccessTools.Field(typeof(StoreClient), "willAcceptItemPreference");
+            int check = code.FindLastIndex(instruction => instruction.Calls(refuse));
+            int preferenceCheck = preference == null ? -1 :
+                code.FindLastIndex(instruction => instruction.LoadsField(preference));
+            int noMatch = code.FindLastIndex(instruction => instruction.opcode == OpCodes.Ldc_I4_0);
+            if (check < 0 || preferenceCheck <= check || noMatch <= preferenceCheck ||
+                noMatch + 1 >= code.Count || code[noMatch + 1].opcode != OpCodes.Ret)
             {
-                var items = contents.childItems;
-                if (items.Count == 0 || __instance.IsClientRefusingItem(__0, ignoreContents: true)) return;
-                if (items.All(child => __instance.IsClientBuyingThisItem(child)))
-                    __result = true;
-                return;
+                UnityEngine.Debug.LogWarning("[ArtisanWorkshop] Customer buying check changed; keeping native buying rules.");
+                return code;
             }
 
-            if (SealedPacks.TryGetPayload(__0, out var payload))
-            {
-                if (payload.Entries.Count == 0 || __instance.IsClientRefusingItem(__0, ignoreContents: true)) return;
-                if (SealedPacks.ClientBuysAllEntries(__instance, payload))
-                    __result = true;
-            }
+            var acceptPack = AccessTools.Method(typeof(PackCompatibility), nameof(AcceptCheckedWorkshopPack));
+            // Native refusal already checked the shell and its contents.
+            code[noMatch].opcode = OpCodes.Ldarg_1;
+            code.Insert(noMatch + 1, new CodeInstruction(OpCodes.Ldarg_2));
+            code.Insert(noMatch + 2, new CodeInstruction(OpCodes.Call, acceptPack));
+            return code;
+        }
+
+        private static bool AcceptCheckedWorkshopPack(GameItem item, bool ignoreContents)
+        {
+            if (ignoreContents || !ModEntry.Enabled || item == null ||
+                !GeneralHelper.IsItemOwned(item) || LockHelper.IsCurrentlyLocked(item)) return false;
+
+            if (PackItemUse.TryGetContents(item, out var contents))
+                return item.contentWindow != null && !item.IsTag("ADV_GUN_TAG") && contents.childItems.Count > 0;
+
+            return SealedPacks.TryGetPayload(item, out var payload) && payload.TotalItemCount() > 0;
         }
 
         private static void RecognizeIceCreamPack(GameItem __0, ref bool __result)

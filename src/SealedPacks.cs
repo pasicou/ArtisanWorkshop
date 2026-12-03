@@ -1223,7 +1223,7 @@ namespace ArtisanWorkshop
                 __result = !ClientBuysAllEntries(__instance, payload);
         }
 
-        internal static bool ClientBuysAllEntries(StoreClient client, SealedPayload payload)
+        private static bool ClientBuysAllEntries(StoreClient client, SealedPayload payload)
         {
             if (client == null || payload == null || payload.TotalItemCount() <= 0) return false;
             foreach (SealedEntry entry in payload.Entries)

@@ -428,9 +428,10 @@ namespace ArtisanWorkshop
                 if (produced.Count > 0 || transferTicks > 0 || maxFrame > 0)
                 {
                     string counts = string.Join(", ", produced.Select(pair => pair.Key + "=" + pair.Value));
-                    WorkshopDiagnostics.Record($"pack complete products=[{counts}]");
-                    Debug.Log(FormattableString.Invariant(
-                        $"[ArtisanWorkshop] Pack [{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}"));
+                    string summary = FormattableString.Invariant(
+                        $"[{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}");
+                    WorkshopDiagnostics.Record("pack complete " + summary);
+                    Debug.Log("[ArtisanWorkshop] Pack " + summary);
                 }
             }
         }
@@ -517,13 +518,21 @@ namespace ArtisanWorkshop
             try
             {
                 pendingOutput = pack;
-                if (recipe.UsesGridPacking)
+                if (!recipe.ConsumesInputs)
                 {
                     long outputCheckStarted = Stopwatch.GetTimestamp();
                     bool hasOutputSlot = CanMoveWholeItem(output.TryFindOneValidInventorySlot(pack), pack);
                     timing.OutputTicks += Stopwatch.GetTimestamp() - outputCheckStarted;
-                    if (!hasOutputSlot ||
-                        !PackItemUse.TryGetContents(pack, out GameInventory contents)) return false;
+                    if (!hasOutputSlot)
+                    {
+                        WorkshopDiagnostics.Record($"pack blocked id={recipe.OutputId} stage=output-space");
+                        return false;
+                    }
+                }
+
+                if (recipe.UsesGridPacking)
+                {
+                    if (!PackItemUse.TryGetContents(pack, out GameInventory contents)) return false;
                     foreach (BatchEntry entry in batch)
                     {
                         if (entry.Item.parentInventory != input || !IsPackableItem(recipe, entry.Item)) return false;
@@ -553,11 +562,9 @@ namespace ArtisanWorkshop
                     LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch), LargeWaterFilter.VanillaMaxDurability);
                 else if (recipe.OutputId == LargeWaterFilter.FabricId)
                     LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch), LargeWaterFilter.FabricVanillaDurability);
-                if (!Publish(pack, ref timing)) return false;
-
                 if (recipe.ConsumesInputs)
                 {
-                    if (!PayForPack()) return false;
+                    if (!Publish(pack, ref timing) || !PayForPack()) return false;
                     foreach (BatchEntry entry in batch) entry.Item.Destroy();
                     DestroyEmptiedContainers(batch);
                     finished = true;
@@ -566,15 +573,21 @@ namespace ArtisanWorkshop
 
                 foreach (BatchEntry entry in batch)
                 {
+                    if (!ReferenceEquals(entry.Item.parentInventory, entry.OriginalParent) ||
+                        !IsPackableItem(recipe, entry.Item)) return false;
                     long start = Stopwatch.GetTimestamp();
                     SlotMarker slot = pack.TryFindOneValidInventorySlot(entry.Item);
                     timing.CheckTicks += Stopwatch.GetTimestamp() - start;
                     start = Stopwatch.GetTimestamp();
                     bool moved = TryMoveWholeItem(slot, entry.Item);
                     timing.MoveTicks += Stopwatch.GetTimestamp() - start;
-                    if (!moved) return false;
+                    if (!moved)
+                    {
+                        WorkshopDiagnostics.Record($"pack blocked id={recipe.OutputId} stage=transfer item={entry.Item.identifier}");
+                        return false;
+                    }
                 }
-                if (!PayForPack()) return false;
+                if (!Publish(pack, ref timing) || !PayForPack()) return false;
                 if (recipe.UsesNativeOutput) PackHeat.MarkNativePack(pack);
                 DoubleClickUnpack.MarkIfEnabled(pack);
                 DestroyEmptiedContainers(batch);
