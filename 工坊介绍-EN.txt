@@ -35,4 +35,4 @@ Enable any of the following in Options → Artisan Workshop (main menu changes a
 [/list]
 
 [h2]Languages[/h2]
-Available in Simplified Chinese and English.
+Includes Simplified Chinese, English, French, German, Japanese, Polish, Russian, and Spanish. Community translation packs can provide translations through the game's mod localization API.
