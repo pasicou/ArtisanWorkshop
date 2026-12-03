@@ -73,6 +73,6 @@ Nexus · 2026-12-02 22:54
 
 - 当前 manifest 是 0.1.28、<Capabilities /> 为空，而 src/ContainerTooltipValue.cs:105-106 仍在调 generator.DeclareLocal；
   0.1.4 曾因 reflection-external 被拒载、0.1.6 归零，但估价改写是之后才加的，之后的 mod-scan 没有复核记录。
-- 反馈工作本身：正文已合并，原五个分渠道页留作归档，确认后可删。
+- 反馈工作本身：正文已合并，原五个分渠道页已删除，历史见提交 677581d。
 
 （本文件只回答「统计到哪个时间点」；要看玩家原话与核对边界，去 反馈汇总.md。）
