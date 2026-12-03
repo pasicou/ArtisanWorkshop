@@ -34,6 +34,10 @@ namespace ArtisanWorkshop
             var patches = new Harmony(PatchId);
             try
             {
+                patches.Patch(AccessTools.Method(typeof(StorageExpansionHelper), nameof(StorageExpansionHelper.RestoreTabs),
+                    new[] { typeof(GameItem) }), postfix: Hook(nameof(RestorePackShellValue)));
+                patches.Patch(AccessTools.Method(typeof(MachineHydroponic), "SetupInputSlot",
+                    new[] { typeof(GameSlotInventory) }), postfix: Hook(nameof(BlockSealedPacksInSeedSlot)));
                 patches.Patch(AccessTools.Method(typeof(ContainerHelper), nameof(ContainerHelper.InitContainerItem)),
                     postfix: Hook(nameof(AllowPacksInSpecializedStorage)));
                 patches.Patch(AccessTools.Method(typeof(ContainerHelper), nameof(ContainerHelper.IsNestingAllowed),
@@ -97,6 +101,22 @@ namespace ArtisanWorkshop
         }
 
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(PackCompatibility), name);
+
+        private static void RestorePackShellValue(GameItem __0)
+        {
+            if (!ModEntry.Enabled || !SaveManager.IsDecoding || __0?.unitValue != 1L) return;
+            // Decode has already restored the old shell price from the save.
+            if (PackItemUse.TryGetContents(__0, out _) || SealedPacks.IsRegisteredSealedId(__0.identifier))
+                __0.unitValue = 0L;
+        }
+
+        private static void BlockSealedPacksInSeedSlot(GameSlotInventory __0)
+        {
+            var nativeFilter = __0.mayInventoryAddItemFunc;
+            __0.mayInventoryAddItemFunc = (item, inventory) =>
+                (!ModEntry.Enabled || !SealedPacks.IsRegisteredSealedId(item?.identifier)) &&
+                nativeFilter(item, inventory);
+        }
 
         private static void AllowPacksInBackpacks(GameItem __0, GameItem __1, ref bool __result)
         {
