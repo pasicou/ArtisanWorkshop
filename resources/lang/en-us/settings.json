@@ -59,6 +59,14 @@
       "text": "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Use Pack Value for Petty Thief Heat"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Each new Petty Thief pack uses its total base value before discounts to assign one vanilla heat tier to its contents. Disable to use individual item values."
+    },
+    {
       "key": "settings_sealed_packs_label",
       "text": "Seal Newly Produced Packs"
     },

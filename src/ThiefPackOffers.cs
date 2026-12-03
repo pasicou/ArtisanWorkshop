@@ -250,11 +250,24 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static void ConfigureVisitorItem(PlayerStore store, VisitorProfile profile, GameItem item)
+        private static int? GetSharedOfferHeat(PlayerStore store, VisitorProfile profile, GameItem pack)
         {
-            if (profile.StolenMode == StolenMode.None || !store.isStolenItemIntroduced) return;
-            int forcedHeat = profile.StolenMode == StolenMode.ForcedHeat ? profile.ForcedHeat : 0;
-            StolenHelper.InitStolenItem(item, forcedHeat);
+            if (profile.StolenMode == StolenMode.None || !store.isStolenItemIntroduced) return 0;
+            if (profile.StolenMode == StolenMode.ForcedHeat) return profile.ForcedHeat;
+            if (!Options.WholePackHeat) return null;
+
+            // Use the native thresholds on the filled pack before applying any buying discounts.
+            StolenHelper.InitStolenItem(pack);
+            int heat = StolenHelper.GetFoundChance(pack);
+            StolenHelper.RemoveStolenStatus(pack);
+            pack.DisableTag("STOLEN_VALUE_INT");
+            return heat;
+        }
+
+        private static void ApplyOfferHeat(GameItem item, int? heat)
+        {
+            if (heat == null) StolenHelper.InitStolenItem(item);
+            else if (heat > 0) StolenHelper.InitStolenItem(item, heat.Value);
         }
 
         private static bool TryPlacePack(PlayerStore store, StoreClient client, PackagingRecipe recipe, VisitorProfile profile)
@@ -277,8 +290,11 @@ namespace ArtisanWorkshop
                     if (item == null) return false;
                     contents.Add(item);
                     if (!PackagingMachine.TryMoveWholeItem(pack, item)) return false;
-                    ConfigureVisitorItem(store, profile, item);
                 }
+
+                int? heat = GetSharedOfferHeat(store, profile, pack);
+                foreach (GameItem item in contents)
+                    ApplyOfferHeat(item, heat);
 
                 placed = store.TryAddDirectSellingItemToTable(pack);
                 if (placed)
@@ -318,11 +334,17 @@ namespace ArtisanWorkshop
             {
                 sample = DirectoryMaster.Item(recipe.InputId);
                 if (sample == null) return false;
-                ConfigureVisitorItem(store, profile, sample);
-
                 var payload = new SealedPacks.SealedPayload();
-                payload.AddEntry(SealedPacks.CaptureEntry(sample, recipe.Count));
+                var entry = SealedPacks.CaptureEntry(sample, recipe.Count);
+                payload.AddEntry(entry);
                 SealedPacks.WritePayload(pack, payload);
+                ApplyOfferHeat(sample, GetSharedOfferHeat(store, profile, pack));
+                int heat = StolenHelper.IsStolenItem(sample) ? StolenHelper.GetFoundChance(sample) : 0;
+                if (entry.StolenHeat != heat)
+                {
+                    entry.StolenHeat = heat;
+                    SealedPacks.WritePayload(pack, payload);
+                }
 
                 placed = store.TryAddDirectSellingItemToTable(pack);
                 if (placed)

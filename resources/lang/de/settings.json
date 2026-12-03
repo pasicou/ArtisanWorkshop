@@ -59,6 +59,14 @@
       "text": "Wenn aktiviert, entleeren neue Pakete per Doppelklick den gesamten Inhalt statt ein Fenster zu öffnen; bestehende Pakete bleiben unverändert. Sofort wirksam."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Fahndungsrisiko für Taschendieb-Pakete nach Gesamtwert"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Für jedes neue Taschendieb-Paket bestimmt der gesamte Basiswert vor Rabatten die Fahndungsstufe aller Inhalte. Deaktivieren, um nach Einzelwert zu berechnen."
+    },
+    {
       "key": "settings_sealed_packs_label",
       "text": "Neue Pakete versiegeln"
     },

@@ -59,6 +59,14 @@
       "text": "Po włączeniu nowe paczki wypakowują całą zawartość po dwukliku zamiast otwierać okno; stare paczki działają jak wcześniej. Działa natychmiast."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Ryzyko dla paczek kieszonkowca według wartości zestawu"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Dla każdej nowej paczki kieszonkowca łączna wartość bazowa przed rabatami wyznacza jeden poziom ryzyka dla całej zawartości. Wyłącz, aby liczyć wartość każdego przedmiotu osobno."
+    },
+    {
       "key": "settings_sealed_packs_label",
       "text": "Zapieczętowane nowe paczki"
     },

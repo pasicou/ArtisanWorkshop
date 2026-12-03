@@ -59,6 +59,14 @@
       "text": "Los paquetes nuevos vacían todo su contenido con doble clic en lugar de abrir ventana; los antiguos mantienen su comportamiento. Aplica de inmediato."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Riesgo de los lotes del carterista según su valor total"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Para cada lote nuevo del carterista, el valor base total antes de los descuentos determina un único nivel de riesgo para su contenido. Desactívalo para usar el valor de cada artículo por separado."
+    },
+    {
       "key": "settings_sealed_packs_label",
       "text": "Sellar paquetes nuevos"
     },
