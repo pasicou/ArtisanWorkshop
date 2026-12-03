@@ -21,6 +21,7 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.BlendInto),
                     new[] { typeof(GameItem), typeof(GameItem), typeof(int) }),
                     prefix: new HarmonyMethod(typeof(PackBlender), nameof(BlendPackInto)) { priority = Priority.First });
+                BlenderDiagnostics.Install(patches);
                 harmony = patches;
             }
             catch
@@ -112,15 +113,19 @@ namespace ArtisanWorkshop
             var nativeFilter = inputGrid.mayInventoryAddItemFunc;
             inputGrid.mayInventoryAddItemFunc = (item, inv) =>
             {
-                if (nativeFilter != null && nativeFilter.InvokeAllReduce(item, inv, InvokeFuncExtensions.BoolReduceOR))
-                    return true;
-                if (!ModEntry.Enabled || item == null || !GeneralHelper.IsItemOwned(item))
-                    return false;
-                var parent = inv?.GetParentItem();
-                if (parent != null && !GeneralHelper.IsItemOwned(parent))
-                    return false;
-                return IsBlendablePack(item);
+                bool allowed = (nativeFilter?.InvokeAllReduce(item, inv, InvokeFuncExtensions.BoolReduceOR) ?? false) ||
+                    CanInsertPack(item, inv);
+                BlenderDiagnostics.RecordInput(item, allowed ? "filter-allowed" : "filter-rejected");
+                return allowed;
             };
+            inputGrid.onSlotAddItemEndFunc += (item, _, __) => BlenderDiagnostics.RecordInput(item, "placed");
+        }
+
+        private static bool CanInsertPack(GameItem item, GameInventory inventory)
+        {
+            if (!ModEntry.Enabled || item == null || !GeneralHelper.IsItemOwned(item)) return false;
+            var parent = inventory?.GetParentItem();
+            return (parent == null || GeneralHelper.IsItemOwned(parent)) && IsBlendablePack(item);
         }
 
         private static bool BlendPackInto(GameItem __0, GameItem __1, int __2)

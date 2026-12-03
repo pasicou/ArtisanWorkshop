@@ -47,6 +47,14 @@
       "text": "ZeroChewの箱"
     },
     {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "動物性脂肪パック"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "カップ麺の箱詰め"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "PILKのケース"
     },
@@ -83,6 +91,14 @@
       "text": "歯磨き粉セット"
     },
     {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "ヘミングウェイのカートン"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "宝くじ10枚セット"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "浄水タブレットの大瓶"
     },
@@ -93,6 +109,10 @@
     {
       "key": "pack.artisan_workshop_large_water_filter",
       "text": "大型ろ過器"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "コットン生地の束"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -173,6 +193,14 @@
     {
       "key": "pack.artisan_workshop_blue_blood_bag_pack",
       "text": "青の血液バッグ恒温ケース"
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "気付け薬の瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "大容量医療用アルコール"
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",

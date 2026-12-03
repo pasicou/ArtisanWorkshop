@@ -3,6 +3,26 @@
   "locale": "ja",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "問題を報告"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "以下の内容を確認してからコピーし、報告の投稿に貼り付けてください。"
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "診断レポートをコピー"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "コピーしました。報告の投稿に貼り付けてください。"
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "この密封パックから取り出せる中身はありません。"
+    },
+    {
       "key": "mod_name",
       "text": "匠作工房"
     },

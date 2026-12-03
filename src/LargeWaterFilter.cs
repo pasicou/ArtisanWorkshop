@@ -7,6 +7,9 @@ namespace ArtisanWorkshop
     internal static class LargeWaterFilter
     {
         internal const string Id = ModEntry.Id + "_large_water_filter";
+        internal const string FabricId = ModEntry.Id + "_kotton_fabric_pack";
+        internal const string FabricInputId = "kotton_fabric";
+        internal const int FabricVanillaDurability = 1000;
         internal const string InputId = "water_filter";
         internal const int InputCount = 6;
         internal const string SpriteKey = "large_water_filter";
@@ -35,7 +38,26 @@ namespace ArtisanWorkshop
             return filter;
         }
 
-        internal static void ApplyCombinedDurability(GameItem filter, IReadOnlyList<GameItem> inputs)
+        internal static GameItem CreateFabric()
+        {
+            GameItem filter = ItemDirectory.CreateEmptyItem();
+            ModEntry.SetInventorySprite(filter, "kotton_fabric_pack");
+            filter.name = Loc.PackName(FabricId, "韧棉织物包", "Kotton Fabric Bundle");
+            filter.shortDescription = Loc.Get("item_kotton_fabric_pack_desc",
+                "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。",
+                "Combined from 6 pieces of Kotton Fabric with 9x max durability. Cannot be unpacked.");
+            filter.EnableManufacturer("pastel");
+            filter.SetGameItemType("MATERIAL");
+            filter.SetGameItemType("FILTER");
+            filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(150));
+            filter.SetValue(65L * InputCount);
+            filter.EnableTag("WATER_FILTER");
+            DurabilityHelper.InitItemWithDurabilityPricingMode2(filter, FabricVanillaDurability * 9, ZeroDurabilityValue);
+            AudioHelper.InitTextile(filter);
+            return filter;
+        }
+
+        internal static void ApplyCombinedDurability(GameItem filter, IReadOnlyList<GameItem> inputs, int vanillaMax)
         {
             if (filter == null || inputs == null || inputs.Count == 0) return;
 
@@ -45,7 +67,7 @@ namespace ArtisanWorkshop
             foreach (GameItem item in inputs)
             {
                 int max = DurabilityHelper.GetMaxDurability(item);
-                if (max <= 0) max = VanillaMaxDurability;
+                if (max <= 0) max = vanillaMax;
                 int real = Mathf.Clamp(DurabilityHelper.GetRealDurability(item), 0, max);
                 int fake = Mathf.Clamp(DurabilityHelper.GetFakeDurability(item), 0, max);
                 totalMax += max;
@@ -54,16 +76,16 @@ namespace ArtisanWorkshop
             }
 
             if (totalMax <= 0) return;
-            int scaledReal = ScaleDurability(totalReal, totalMax);
-            int scaledFake = ScaleDurability(totalFake, totalMax);
-            DurabilityHelper.SetDurability(filter, scaledReal, scaledFake, MaxDurability, MaxDurability);
+            int maxDurability = DurabilityHelper.GetMaxDurability(filter);
+            int scaledReal = ScaleDurability(totalReal, totalMax, maxDurability);
+            int scaledFake = ScaleDurability(totalFake, totalMax, maxDurability);
+            DurabilityHelper.SetDurability(filter, scaledReal, scaledFake, maxDurability, maxDurability);
         }
 
-        internal static int ScaleDurability(long totalCurrent, long totalMax)
+        private static int ScaleDurability(long totalCurrent, long totalMax, int maxDurability)
         {
-            if (totalMax <= 0) return MaxDurability;
-            int scaled = (int)Math.Round(totalCurrent * (double)MaxDurability / totalMax, MidpointRounding.AwayFromZero);
-            return Mathf.Clamp(scaled, 0, MaxDurability);
+            int scaled = (int)Math.Round(totalCurrent * (double)maxDurability / totalMax, MidpointRounding.AwayFromZero);
+            return Mathf.Clamp(scaled, 0, maxDurability);
         }
     }
 }

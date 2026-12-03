@@ -3,6 +3,10 @@
   "locale": "zh-cn",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。"
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "打包机"
     },

@@ -143,6 +143,9 @@ namespace ArtisanWorkshop
             }
         }
 
+        internal static int GetYeastComponentVolume(GameItem container) =>
+            yeast == null || container == null ? 0 : Amount(container, yeast.currentPart);
+
         private static bool CanScanYeast(GameItem target) =>
             ModEntry.Enabled && harmony != null && target != null && YeastVolume(target) > 0;
 

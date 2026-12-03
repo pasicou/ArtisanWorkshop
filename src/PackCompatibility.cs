@@ -401,7 +401,7 @@ namespace ArtisanWorkshop
                         return;
                     }
                     var containerRecipe = PackagingRecipe.FindByOutputId(__0.identifier);
-                    if (containerRecipe != null)
+                    if (containerRecipe != null && containerRecipe.InputId != PackagingRecipe.LotteryTicketId)
                         __result = IsSampleIdCoveredByPermit(containerRecipe.SampleInputId, __1);
                     return;
                 }

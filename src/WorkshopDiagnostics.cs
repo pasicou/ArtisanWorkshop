@@ -33,6 +33,7 @@ namespace ArtisanWorkshop
         internal static void Reset()
         {
             Events.Clear();
+            BlenderDiagnostics.Reset();
             returnBefore = null;
             returnAfter = null;
             window?.Close();
@@ -136,7 +137,7 @@ namespace ArtisanWorkshop
             public override string ToString() => $"{packs} packs / {items} contents / {emptySealed} empty sealed";
         }
 
-        private static string SafeToken(string value)
+        internal static string SafeToken(string value)
         {
             if (string.IsNullOrEmpty(value)) return "(unknown)";
             var token = new StringBuilder();
@@ -168,6 +169,7 @@ namespace ArtisanWorkshop
             report.AppendLine("Most recent return:");
             report.AppendLine(returnBefore ?? "(no beginning observed)");
             report.AppendLine(returnAfter ?? "(no ending observed)");
+            BlenderDiagnostics.AppendReport(report);
             report.AppendLine("Recent workshop events:");
             foreach (string entry in Events) report.AppendLine(entry);
             return report.ToString();

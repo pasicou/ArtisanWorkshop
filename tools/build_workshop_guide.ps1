@@ -190,10 +190,10 @@ function E([string]$in, [string]$out, [string]$badge, [bool]$isMax = $false) {
     return @{ In = $in; Out = $out; Badge = $badge; Max = $isMax }
 }
 
-# Complete 70-recipe catalog definitions (verified 1:1 against resources/packaging.tsv active rows; auto-paginated 5 per page)
+# Packing catalog, auto-paginated at five recipes per page.
 $catalogCategories = @(
     @{
-        Slug = 'sec_food'; Zh = '食品'; En = 'Food'; Count = 11
+        Slug = 'sec_food'; Zh = '食品'; En = 'Food'; Count = 13
         Items = @(
             (E (Van '食品饮品\繁星果糊.png')           (ModTex 'galaxy_blend_pack.png')    'x6'),
             (E (Van '食品饮品\合成奶酪.png')           (ModTex 'processed_cheese_pack.png') 'x6'),
@@ -205,7 +205,9 @@ $catalogCategories = @(
             (E (Van '水产养殖\鱼肉片（大）.png')       (ModTex 'fish_fillet_pack.png')      'MAX 6' $true),
             (E (Van '水产养殖\鳗鱼肉（小）.png')       (ModTex 'eel_fillet_pack.png')       'MAX 8' $true),
             (E (Van '水产养殖\鱼子酱.png')             (ModTex 'caviar_pack.png')           'x6'),
-            (E (Van '药品\一板零嚼.png')               (ModTex 'zerochew_pack.png')         'x8')
+            (E (Van '药品\一板零嚼.png')               (ModTex 'zerochew_pack.png')         'x8'),
+            (E (Van '食品饮品\动物脂肪.png')           (ModTex 'fat_meat_pack.png')         'x6'),
+            (E (Van '食品饮品\速食拉面.png')           (ModTex 'cup_noodle_pack.png')       'x6')
         )
     },
     @{
@@ -245,25 +247,28 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 5
+        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 7
         Items = @(
             (E (Van '日用品\厕纸.png')             (ModTex 'toilet_paper_pack.png') 'x6'),
             (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')  'x6'),
             (E (Van '日用品\卫生棉条.png')         (ModTex 'box_tampon_pack.png')   'x6'),
             (E (Van '日用品\一瓶四合一洗涤剂.png') (ModTex 'shampoo_pack.png')      'x6'),
-            (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')   'x9')
+            (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')   'x9'),
+            (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png') 'x8'),
+            (E (Van '日用品\彩票.png')             (ModTex 'lottery_ticket_pack.png') 'x10')
         )
     },
     @{
-        Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 3
+        Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 4
         Items = @(
             (E (Van '日用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')     'x54'),
             (E (Van '日用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png') 'x60'),
-            (E (Van '日用品\滤水器.png')                     (ModTex 'large_water_filter.png')    'x6')
+            (E (Van '日用品\滤水器.png')                     (ModTex 'large_water_filter.png')    'x6'),
+            (E (Van '护甲装备\韧棉织物.png')                 (ModTex 'kotton_fabric_pack.png')     'x6')
         )
     },
     @{
-        Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 20
+        Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 22
         Items = @(
             (E (Van '药品\咖啡因药片.png')         (ModTex 'caffeine_pack_x8.png')               'x8'),
             (E (Van '药品\避孕药.png')             (ModTex 'birth_control_pill_pack.png')        'x8'),
@@ -284,7 +289,9 @@ $catalogCategories = @(
             (E (Van '药品\止血绷带.png')           (ModTex 'hemostatic_bandage_item_pack.png')   'x9'),
             (E (Van '药品\罗非鱼植皮片.png')       (ModTex 'tilapia_skin_graft_pack.png')        'x9'),
             (E (Van '药品\血袋.png')               (ModTex 'blood_bag_pack.png')                 'x5'),
-            (E (Van '药品\一袋“蓝血”.png')         (ModTex 'blue_blood_bag_pack.png')            'x5')
+            (E (Van '药品\一袋“蓝血”.png')         (ModTex 'blue_blood_bag_pack.png')            'x5'),
+            (E (Van '药品\嗅盐.png')               (ModTex 'smelling_salt_pack.png')             'x8'),
+            (E (Van '药品\医用酒精.png') (ModTex 'large_alcohol_bottle.png') 'x4')
         )
     },
     @{
@@ -508,13 +515,13 @@ function Build-BookJson([string]$lang) {
     $tocItems = @(
         @('sec_original',   $(if($isZh){'1. 原创物品'}else{'1. Original Items'})),
         @('sec_vanilla',    $(if($isZh){'2. 原版物品配方'}else{'2. Vanilla Item Recipes'})),
-        @('sec_food',       $(if($isZh){'3. 食品（11）'}else{'3. Food (11)'})),
+        @('sec_food',       $(if($isZh){'3. 食品（13）'}else{'3. Food (13)'})),
         @('sec_drinks',     $(if($isZh){'4. 饮品（4）'}else{'4. Drinks (4)'})),
         @('sec_produce',    $(if($isZh){'5. 农产品（7）'}else{'5. Produce (7)'})),
         @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（10）'}else{'6. Farming & Brewing (10)'})),
-        @('sec_household',  $(if($isZh){'7. 日用品（5）'}else{'7. Household (5)'})),
-        @('sec_water',      $(if($isZh){'8. 净水用品（3）'}else{'8. Water Supplies (3)'})),
-        @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（20）'}else{'9. Medical (20)'})),
+        @('sec_household',  $(if($isZh){'7. 日用品（7）'}else{'7. Household (7)'})),
+        @('sec_water',      $(if($isZh){'8. 净水用品（4）'}else{'8. Water Supplies (4)'})),
+        @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（22）'}else{'9. Medical (22)'})),
         @('sec_industrial', $(if($isZh){'10. 工业材料（10）'}else{'10. Industrial Materials (10)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))

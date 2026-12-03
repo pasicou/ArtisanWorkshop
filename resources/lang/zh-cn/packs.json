@@ -47,6 +47,14 @@
       "text": "一盒“零嚼”"
     },
     {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "五花肉"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "箱装速食拉面"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "箱装碳酸代乳"
     },
@@ -83,6 +91,14 @@
       "text": "牙膏套组"
     },
     {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "条装海明威香烟"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "十连注彩票"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "大瓶净水药片"
     },
@@ -93,6 +109,10 @@
     {
       "key": "pack.artisan_workshop_large_water_filter",
       "text": "大型滤水器"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "韧棉织物包"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -173,6 +193,14 @@
     {
       "key": "pack.artisan_workshop_blue_blood_bag_pack",
       "text": "“蓝血”恒温柜"
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "嗅盐瓶"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "大号医用酒精"
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",

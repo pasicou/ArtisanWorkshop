@@ -47,6 +47,14 @@
       "text": "Pudełko ZeroŁaku"
     },
     {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "Paczka tłuszczu zwierzęcego"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "Karton zupek błyskawicznych"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Skrzynka Pleka"
     },
@@ -83,6 +91,14 @@
       "text": "Zestaw past do zębów"
     },
     {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "Karton papierosów Hemingway"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "Pakiet dziesięciu losów"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Duża butelka tabletek do wody"
     },
@@ -93,6 +109,10 @@
     {
       "key": "pack.artisan_workshop_large_water_filter",
       "text": "Duży filtr do wody"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "Pęk tkaniny z baxełny"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -173,6 +193,14 @@
     {
       "key": "pack.artisan_workshop_blue_blood_bag_pack",
       "text": "Chłodziarka z „Niebieską krwią”"
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "Butelka soli trzeźwiących"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "Duża butelka alkoholu medycznego"
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",

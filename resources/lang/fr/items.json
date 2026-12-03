@@ -3,6 +3,10 @@
   "locale": "fr",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "Fabriqué avec 6 pièces de koton tissé. Durabilité maximale multipliée par 9. Indémontable."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Machine d'emballage"
     },

@@ -25,6 +25,7 @@ namespace ArtisanWorkshop
         private bool sampleBlendable;
         internal const string CatalogFile = "packaging.tsv";
         internal const string NativeSeedPacketId = "nutrifruit_seed_packet";
+        internal const string LotteryTicketId = "lottery_ticket";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
         private static readonly Dictionary<string, PackagingRecipe> ByOutputId =
             new Dictionary<string, PackagingRecipe>(StringComparer.Ordinal);
@@ -44,8 +45,9 @@ namespace ArtisanWorkshop
         internal bool UsesGridPacking => LegacyOutputId != null || packingMode.Length != 0;
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
-            OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id;
-        internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs;
+            OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
+            OutputId == LargeWaterFilter.FabricId;
+        internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
         private readonly int legacyWidth;
         private readonly int legacyHeight;
@@ -246,6 +248,9 @@ namespace ArtisanWorkshop
                     if (recipe.OutputId == LargeWaterFilter.Id && (recipe.InputId != LargeWaterFilter.InputId ||
                         (status == "active" && count != LargeWaterFilter.InputCount)))
                         throw new FormatException("Invalid large water filter on line " + number);
+                    if (recipe.OutputId == LargeWaterFilter.FabricId && (recipe.InputId != LargeWaterFilter.FabricInputId ||
+                        (status == "active" && count != LargeWaterFilter.InputCount)))
+                        throw new FormatException("Invalid kotton fabric bundle on line " + number);
                     if (!outputs.Add(recipe.OutputId))
                         throw new FormatException("Duplicate output ID on line " + number);
                     if (status == "active") rows.Add(recipe);
@@ -327,6 +332,7 @@ namespace ArtisanWorkshop
             if (OutputId == RestrictedChemicalPack.Id) return RestrictedChemicalPack.Create();
             if (OutputId == CommonChemicalPack.Id) return CommonChemicalPack.Create();
             if (OutputId == LargeWaterFilter.Id) return LargeWaterFilter.Create();
+            if (OutputId == LargeWaterFilter.FabricId) return LargeWaterFilter.CreateFabric();
             var (window, contents) = DirectoryUtils.CreateInventoryWindow(width, height);
             GameItem pack = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             if (sprite.Length != 0)
@@ -401,7 +407,8 @@ namespace ArtisanWorkshop
                 string type = itemType.Trim();
                 if (type.Length != 0) pack.SetGameItemType(type);
             }
-            ApplyInheritedMetadata(pack);
+            // Creating a sample ticket would reserve a new number in the current lottery.
+            if (InputId != LotteryTicketId) ApplyInheritedMetadata(pack);
         }
 
         internal string SampleInputId =>

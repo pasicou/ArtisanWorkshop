@@ -3,6 +3,26 @@
   "locale": "zh-cn",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "问题反馈"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "请预览以下内容，复制后可粘贴到反馈帖。"
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "复制诊断报告"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "已复制，可粘贴到反馈帖。"
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "这个密封包没有可恢复的内货。"
+    },
+    {
       "key": "mod_name",
       "text": "匠作工坊"
     },

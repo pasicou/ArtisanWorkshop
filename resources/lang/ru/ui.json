@@ -3,6 +3,26 @@
   "locale": "ru",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "Сообщить о проблеме"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Проверьте отчёт ниже, прежде чем скопировать его в сообщение."
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "Копировать диагностический отчёт"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "Скопировано. Вставьте отчёт в своё сообщение."
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "Из этой запечатанной упаковки нечего извлечь."
+    },
+    {
       "key": "mod_name",
       "text": "Ремесленная мастерская"
     },

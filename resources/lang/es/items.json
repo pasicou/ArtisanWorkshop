@@ -3,6 +3,10 @@
   "locale": "es",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "Combina 6 piezas de tela de alkotón. Tiene 9 veces la durabilidad máxima. No se puede desmontar."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Empaquetadora"
     },

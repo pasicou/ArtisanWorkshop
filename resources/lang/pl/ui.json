@@ -3,6 +3,26 @@
   "locale": "pl",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "Zgłoś problem"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Sprawdź poniższy raport, zanim skopiujesz go do zgłoszenia."
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "Kopiuj raport diagnostyczny"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "Skopiowano. Wklej raport do zgłoszenia."
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "Z tej zapieczętowanej paczki nie można odzyskać zawartości."
+    },
+    {
       "key": "mod_name",
       "text": "Warsztat Rzemieślniczy"
     },

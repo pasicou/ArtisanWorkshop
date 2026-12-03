@@ -3,6 +3,26 @@
   "locale": "fr",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "Signaler un problème"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Vérifiez le rapport ci-dessous avant de le copier dans votre message."
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "Copier le rapport de diagnostic"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "Rapport copié. Collez-le dans votre message."
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "Ce colis scellé ne contient rien à récupérer."
+    },
+    {
       "key": "mod_name",
       "text": "Atelier Artisanal"
     },

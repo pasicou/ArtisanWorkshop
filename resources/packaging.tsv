@@ -11,6 +11,8 @@
 食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	4	4	eel_fillet_pack	artisan_workshop_eel_fillet_grid_pack	FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	8x4
 食品	caviar	鱼子酱	Caviar	active	6	6	4	caviar_pack		FOOD,LUXURY_ITEM	精装鱼子酱
 食品	zerochew	一板零嚼	ZeroChew	active	8	4	2	zerochew_pack		FOOD,HOUSEHOLD_GOOD	一盒“零嚼”
+食品	fat_meat	动物脂肪	Animal Fat	active	6	6	4	fat_meat_pack		FOOD	五花肉
+食品	cup_noodle	速食拉面	Cup Noodles	active	6	9	4	cup_noodle_pack		FOOD	箱装速食拉面
 饮品	processed_milk	碳酸代乳	Processed Milk	active	8	8	6	processed_milk_pack	artisan_workshop_processed_milk_pack	PROCESSED_FOOD,BREVAGE,FOOD	箱装碳酸代乳
 饮品	processed_juice	代糖果汁	Processed Juice	active	8	8	6	processed_juice_pack		PROCESSED_FOOD,BREVAGE,FOOD	箱装代糖果汁
 饮品	soda_red	汽水	Soda	active	9	3	6	soda_red_pack		TREAT,BREVAGE,FOOD	箱装汽水
@@ -20,10 +22,13 @@
 日用品	box_tampon	卫生棉条	Tampons	active	6	9	6	box_tampon_pack		HOUSEHOLD_GOOD,LUXURY_ITEM	卫生棉条加量装
 日用品	shampoo	一瓶四合一洗涤剂	4-in-1 Detergent	active	6	6	6	shampoo_pack		HOUSEHOLD_GOOD	大瓶四合一洗涤剂
 日用品	toothpaste	一支牙膏	Toothpaste	active	9	9	3	toothpaste_pack		HOUSEHOLD_GOOD	牙膏套组
+日用品	packet_red_cigarette	海明威香烟	Hemingway Cigarettes	active	8	8	4	packet_red_cigarette_pack		SUBSTANCE	条装海明威香烟
+日用品	lottery_ticket	彩票	Lottery Tickets	active	10	5	4	lottery_ticket_pack		LOTTERY	十连注彩票
 日用品	pack_condom	避孕套	Condoms	deferred	4	4	6			HOUSEHOLD_GOOD
 净水用品	water_tablet	净水药片	Water Purification Tablets	active	54	9	6	water_tablet_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶净水药片
 净水用品	water_test_strip	水质检测试纸	Water Testing Strips	active	60	12	10	water_test_strip_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶水质检测试纸
 净水用品	water_filter	滤水器	Large Water Filter	active	6			large_water_filter	artisan_workshop_large_water_filter	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	大型滤水器
+净水用品	kotton_fabric	韧棉织物	Kotton Fabric Bundle	active	6			kotton_fabric_pack		MATERIAL,FILTER	韧棉织物包
 药品与医疗用品	caffeine_pill	咖啡因药片	Caffeine Pills	active	8	4	2	caffeine_pack_x8	artisan_workshop_caffeine_pack_v2	MEDICAL,HOUSEHOLD_GOOD	咖啡因片瓶
 药品与医疗用品	salve	南丁格尔软膏	Nightingale Salve	active	6	6	4	salve_pack	artisan_workshop_salve_pack	MEDICAL	南丁格尔软膏罐
 药品与医疗用品	birth_control_pill	避孕药	Birth Control Pills	active	8	4	2	birth_control_pill_pack		MEDICAL	避孕药瓶
@@ -44,6 +49,8 @@
 药品与医疗用品	tilapia_skin_graft	罗非鱼植皮片	Tilapia Skin Grafts	active	9	9	2	tilapia_skin_graft_pack		MEDICAL	盒装罗非鱼植皮片
 药品与医疗用品	blood_bag	血袋	Blood Bags	active	5	10	3	blood_bag_pack		MEDICAL	血袋冷冻柜
 药品与医疗用品	blue_blood_bag	一袋“蓝血”	Blue Blood Bags	active	5	10	3	blue_blood_bag_pack		MEDICAL,LUXURY_ITEM	“蓝血”恒温柜
+药品与医疗用品	smelling_salt	嗅盐	Smelling Salts	active	8	4	2	smelling_salt_pack		MEDICAL	嗅盐瓶
+药品与医疗用品	rubbing_alcohol	医用酒精	Medical Alcohol	active	4	4	2	large_alcohol_bottle	artisan_workshop_large_alcohol_bottle	MEDICAL	大号医用酒精
 工业材料	common_electronic	电子元件（普通）	Common Electronics	active	8	6	8	common_electronic_pack		MATERIAL	电子元件手提箱
 工业材料	scrap_metal	废金属	Scrap Metal	active	8	6	8	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
 工业材料	common_chemical	化学用品（普通）	Common Chemical Supplies	active	4			common_chemical_pack	artisan_workshop_common_chemical_pack	CHEMICAL_SUPPLIES	专业化学用品（基础）

@@ -3,6 +3,10 @@
   "locale": "pl",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "Połączono 6 sztuk tkaniny z baxełny. Maksymalna trwałość jest 9 razy większa. Nie można rozłożyć."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Maszyna pakująca"
     },
