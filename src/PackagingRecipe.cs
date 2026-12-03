@@ -319,7 +319,6 @@ namespace ArtisanWorkshop
         {
             GameItem pack = DirectoryMaster.Item(SealedOutputId);
             if (pack == null) return null;
-            pack.unitValue = 1L;
             pack.EnableTag("STORABLE_PACKAGE_TAG");
             ApplyPackTypes(pack);
             // DirectoryMaster applies permits before we add the actual commodity metadata.
@@ -341,7 +340,7 @@ namespace ArtisanWorkshop
                 ApplyDefaultSprite(pack);
             pack.name = Loc.PackName(OutputId, packChinese, english);
             pack.shortDescription = Loc.Get("item_pack_desc", "可打开取出里面的物品。", "Open to remove the contents.");
-            pack.unitValue = 1L;
+            pack.unitValue = 0L;
             ContainerHelper.InitContainerItem(contents, pack);
             contents.mayInventoryAddItemFunc += (item, _) => Matches(item) && GeneralHelper.IsItemOwned(pack, item);
             contents.onSlotAddItemEndFunc += (_, inventory, __) =>
