@@ -183,31 +183,20 @@ namespace ArtisanWorkshop
             double temperature = container.GetTagReadonly(ChemicalHelper.CONTAINER_TEMP_TAG).GetDouble();
             if (temperature >= 85 && temperature <= 95)
             {
-                if (!Convert(container, powder.currentPart, "CURRENT_PART_ACID", extract.currentPart,
-                    "CURRENT_PART_DEBRIS", 5, 4)) return;
+                if (Amount(container, "CURRENT_PART_ACID") <= 0 ||
+                    !ConvertLiquid(container, powder.currentPart, extract.currentPart,
+                        "CURRENT_PART_DEBRIS", 1000, 5, 4)) return;
             }
             else if (temperature >= 45 && temperature <= 55)
             {
-                if (!Convert(container, extract.currentPart, "CURRENT_PART_BASE", "CURRENT_PART_ZYANIDE",
-                    "CURRENT_PART_WATER", 4, 3)) return;
+                if (Amount(container, "CURRENT_PART_BASE") <= 0 ||
+                    !ConvertLiquid(container, extract.currentPart, "CURRENT_PART_ZYANIDE",
+                        "CURRENT_PART_WATER", 1000, 4, 3)) return;
             }
             else return;
 
             Refresh(container);
         }
 
-        private static bool Convert(GameItem container, string input, string reagent, string product,
-            string byproduct, int inputRatio, int productRatio)
-        {
-            if (Amount(container, reagent) <= 0) return false;
-            int inputAmount = Amount(container, input);
-            int portions = Math.Min(1000, inputAmount) / inputRatio;
-            if (portions <= 0) return false;
-
-            SetAmount(container, input, inputAmount - portions * inputRatio);
-            SetAmount(container, product, Amount(container, product) + portions * productRatio);
-            SetAmount(container, byproduct, Amount(container, byproduct) + portions * (inputRatio - productRatio));
-            return true;
-        }
     }
 }

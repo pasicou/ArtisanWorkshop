@@ -281,13 +281,8 @@ namespace ArtisanWorkshop
             }
             else if (temperature >= 45 && temperature <= 55)
             {
-                int intermediateAmount = Amount(container, intermediate.currentPart);
-                int portions = Math.Min(50, intermediateAmount / 5);
-                if (portions <= 0) return;
-
-                SetAmount(container, intermediate.currentPart, intermediateAmount - 5 * portions);
-                SetAmount(container, Contraceptive, Amount(container, Contraceptive) + 2 * portions);
-                SetAmount(container, Water, Amount(container, Water) + 3 * portions);
+                if (!ConvertLiquid(container, intermediate.currentPart, Contraceptive, Water, 250, 5, 2))
+                    return;
             }
             else
             {

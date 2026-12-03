@@ -1323,7 +1323,11 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static void CheckSealedSold(PlayerStore __instance, GameItem item, StoreClient currentClient)
+        private static void CheckSealedSold(PlayerStore __instance, GameItem item, StoreClient currentClient) =>
+            CheckSealedSoldContents(__instance.secData, item, currentClient, isBarter: false);
+
+        internal static void CheckSealedSoldContents(SecData secData, GameItem item, StoreClient currentClient,
+            bool isBarter)
         {
             if (!ModEntry.Enabled || item == null || !TryGetPayload(item, out var payload)) return;
 
@@ -1350,11 +1354,14 @@ namespace ArtisanWorkshop
                     PackCompatibility.SetActiveSealedProbe(probe, entrySoldValue);
                     for (int i = 0; i < entry.Quantity; i++)
                     {
-                        StoreReputation.CheckSoldNaloxgone(probe);
-                        __instance.secData.CheckSoldContraband(probe, currentClient);
-                        __instance.secData.CheckSoldDirtyWater(probe, currentClient);
-                        __instance.secData.CheckSoldEndangermentItem(probe, currentClient);
-                        AmmoBoxHelper.CheckSoldAmmoBox(probe, currentClient);
+                        if (!isBarter) StoreReputation.CheckSoldNaloxgone(probe);
+                        secData.CheckSoldContraband(probe, currentClient);
+                        secData.CheckSoldDirtyWater(probe, currentClient);
+                        if (!isBarter)
+                        {
+                            secData.CheckSoldEndangermentItem(probe, currentClient);
+                            AmmoBoxHelper.CheckSoldAmmoBox(probe, currentClient);
+                        }
                     }
                 }
                 finally
