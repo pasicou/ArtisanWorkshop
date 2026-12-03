@@ -31,6 +31,48 @@ LOCALES = ("zh-cn", "en-us", "fr", "de", "ja", "pl", "ru", "es")
 # - Lab Pure: 实验室纯级 / Lab Pure / Cristal / Laborreinheit / 実験用純度 / Jakość laboratoryjna / Лабораторная чистота / Purísima
 # - Plant Matter: 植物质 / Plant Matter / Matière végétale / Pflanzenmaterial / 植物性物質 / Materia roślinna / Растительная масса / Materia vegetal
 STRINGS = {
+    "diagnostics_title": ("ui", {
+        "zh-cn": "问题反馈", "en-us": "Issue report", "fr": "Signaler un problème",
+        "de": "Problem melden", "ja": "問題を報告", "pl": "Zgłoś problem",
+        "ru": "Сообщить о проблеме", "es": "Informar de un problema",
+    }),
+    "diagnostics_preview": ("ui", {
+        "zh-cn": "请预览以下内容，复制后可粘贴到反馈帖。",
+        "en-us": "Review the report below before copying it into your feedback post.",
+        "fr": "Vérifiez le rapport ci-dessous avant de le copier dans votre message.",
+        "de": "Prüfe den Bericht unten, bevor du ihn in deinen Beitrag kopierst.",
+        "ja": "以下の内容を確認してからコピーし、報告の投稿に貼り付けてください。",
+        "pl": "Sprawdź poniższy raport, zanim skopiujesz go do zgłoszenia.",
+        "ru": "Проверьте отчёт ниже, прежде чем скопировать его в сообщение.",
+        "es": "Revisa el informe antes de copiarlo en tu publicación.",
+    }),
+    "diagnostics_copy": ("ui", {
+        "zh-cn": "复制诊断报告", "en-us": "Copy diagnostic report", "fr": "Copier le rapport de diagnostic",
+        "de": "Diagnosebericht kopieren", "ja": "診断レポートをコピー", "pl": "Kopiuj raport diagnostyczny",
+        "ru": "Копировать диагностический отчёт", "es": "Copiar informe de diagnóstico",
+    }),
+    "diagnostics_copied": ("ui", {
+        "zh-cn": "已复制，可粘贴到反馈帖。", "en-us": "Copied. Paste it into your feedback post.",
+        "fr": "Rapport copié. Collez-le dans votre message.", "de": "Kopiert. Füge den Bericht in deinen Beitrag ein.",
+        "ja": "コピーしました。報告の投稿に貼り付けてください。", "pl": "Skopiowano. Wklej raport do zgłoszenia.",
+        "ru": "Скопировано. Вставьте отчёт в своё сообщение.", "es": "Copiado. Pega el informe en tu publicación.",
+    }),
+    "tooltip_sealed_missing": ("ui", {
+        "zh-cn": "这个密封包没有可恢复的内货。", "en-us": "This sealed pack has no recoverable contents.",
+        "fr": "Ce colis scellé ne contient rien à récupérer.", "de": "Dieses versiegelte Paket enthält keine entnehmbaren Gegenstände.",
+        "ja": "この密封パックから取り出せる中身はありません。", "pl": "Z tej zapieczętowanej paczki nie można odzyskać zawartości.",
+        "ru": "Из этой запечатанной упаковки нечего извлечь.", "es": "Este paquete sellado no tiene contenido recuperable.",
+    }),
+    "item_kotton_fabric_pack_desc": ("items", {
+        "zh-cn": "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。",
+        "en-us": "Combined from 6 pieces of Kotton Fabric with 9x max durability. Cannot be unpacked.",
+        "fr": "Fabriqué avec 6 pièces de koton tissé. Durabilité maximale multipliée par 9. Indémontable.",
+        "de": "Aus 6 Stücken Kaumwollstoff mit 9-facher maximaler Haltbarkeit. Nicht zerlegbar.",
+        "ja": "コットン生地6枚を合成。最大耐久度は9倍。分解不可。",
+        "pl": "Połączono 6 sztuk tkaniny z baxełny. Maksymalna trwałość jest 9 razy większa. Nie można rozłożyć.",
+        "ru": "Собрано из 6 кусков коттоновой ткани. Максимальная прочность в 9 раз выше. Разобрать нельзя.",
+        "es": "Combina 6 piezas de tela de alkotón. Tiene 9 veces la durabilidad máxima. No se puede desmontar.",
+    }),
     # --- Shared / Mod ---
     "mod_name": ("ui", {
         "zh-cn": "匠作工坊",
@@ -1147,6 +1189,41 @@ STRINGS = {
 # Official-aligned pack names for all 70 active recipes in packaging.tsv
 # Keyed by output_id (resolved from TSV: col[9] or f"artisan_workshop_{input}_pack")
 PACK_NAMES = {
+    "artisan_workshop_fat_meat_pack": {
+        "zh-cn": "五花肉", "en-us": "Pack of Animal Fat", "fr": "Paquet de graisse animale",
+        "de": "Packung Tierfett", "ja": "動物性脂肪パック", "pl": "Paczka tłuszczu zwierzęcego",
+        "ru": "Упаковка животного жира", "es": "Paquete de grasa animal",
+    },
+    "artisan_workshop_cup_noodle_pack": {
+        "zh-cn": "箱装速食拉面", "en-us": "Case of Cup Noodles", "fr": "Caisse de nouilles instantanées",
+        "de": "Kiste Instantnudeln", "ja": "カップ麺の箱詰め", "pl": "Karton zupek błyskawicznych",
+        "ru": "Ящик лапши быстрого приготовления", "es": "Caja de fideos instantáneos",
+    },
+    "artisan_workshop_packet_red_cigarette_pack": {
+        "zh-cn": "条装海明威香烟", "en-us": "Carton of Hemingway Cigarettes", "fr": "Cartouche de cigarettes Hemingway",
+        "de": "Stange Hemingway-Zigaretten", "ja": "ヘミングウェイのカートン", "pl": "Karton papierosów Hemingway",
+        "ru": "Блок сигарет «Хемингуэй»", "es": "Cartón de cigarrillos Hemingway",
+    },
+    "artisan_workshop_lottery_ticket_pack": {
+        "zh-cn": "十连注彩票", "en-us": "Ten-Pack of Lottery Tickets", "fr": "Lot de dix billets de loterie",
+        "de": "Zehnerpack Lotterielose", "ja": "宝くじ10枚セット", "pl": "Pakiet dziesięciu losów",
+        "ru": "Набор из десяти лотерейных билетов", "es": "Paquete de diez billetes de lotería",
+    },
+    "artisan_workshop_smelling_salt_pack": {
+        "zh-cn": "嗅盐瓶", "en-us": "Bottle of Smelling Salts", "fr": "Flacon de sels à respirer",
+        "de": "Riechsalzflasche", "ja": "気付け薬の瓶", "pl": "Butelka soli trzeźwiących",
+        "ru": "Флакон нюхательной соли", "es": "Frasco de sales aromáticas",
+    },
+    "artisan_workshop_kotton_fabric_pack": {
+        "zh-cn": "韧棉织物包", "en-us": "Kotton Fabric Bundle", "fr": "Botte de koton tissé",
+        "de": "Bündel Kaumwollstoff", "ja": "コットン生地の束", "pl": "Pęk tkaniny z baxełny",
+        "ru": "Свёрток коттоновой ткани", "es": "Fardo de tela de alkotón",
+    },
+    "artisan_workshop_large_alcohol_bottle": {
+        "zh-cn": "大号医用酒精", "en-us": "Large Medical Alcohol Bottle", "fr": "Grande bouteille d’alcool médical",
+        "de": "Große Flasche medizinischer Alkohol", "ja": "大容量医療用アルコール", "pl": "Duża butelka alkoholu medycznego",
+        "ru": "Большая бутылка медицинского спирта", "es": "Botella grande de alcohol medicinal",
+    },
     "artisan_workshop_galaxy_blend_pack": {
         "zh-cn": "罐装繁星果糊", "en-us": "Jar of Galaxy Blend", "fr": "Bocal de GalactiSun",
         "de": "Glas Galaxy Blend", "ja": "ギャラクシーブレンドの大瓶", "pl": "Słoik Galaktycznego Miksu",
@@ -1512,6 +1589,10 @@ Community translations can be added without modifying the mod DLL.
    (for example `ko`, `pt-br`, `it`, or any built-in code to override strings).
 2. Translate the `"text"` fields only; keep `"key"` and `{0}`, `{1}`, `{2}` placeholders intact.
 3. Optional: copy `lang/en-us/workshop_guide.json` to `ModData/artisan_workshop/lang/<locale_code>/workshop_guide.json` to translate the in-game manual as well.
+
+Artisan Workshop reads these keys from its own JSON files and uses the game's selected locale.
+Use the exact selected locale code for a new locale. Japanese (`ja`) is bundled.
+The game's `Localization/*.csv` loader does not read these JSON keys.
 """
 
 
@@ -1600,6 +1681,8 @@ def build_guide_for_locale(locale: str, base_zh: dict, base_en: dict) -> dict:
                 el["text"] = tab_map[eid]
 
     page_titles = gt["page_titles"]
+    if len(page_titles) != len(book["pages"]):
+        raise ValueError(f"Guide page count mismatch for {locale}: {len(page_titles)} titles for {len(book['pages'])} pages")
     elem_texts = gt["elements"]
     for idx, page in enumerate(book["pages"]):
         for el in page.get("elements", []):
@@ -1643,7 +1726,7 @@ def main() -> None:
     write_lang_file(tpl_dir / "packs.json", "en-us", {f"pack.{pid}": PACK_NAMES[pid]["en-us"] for pid in active_packs})
     (tpl_dir / "README.md").write_text(TEMPLATE_README, encoding="utf-8")
 
-    print(f"Generated {len(LOCALES)} locales ({len(STRINGS)} core strings + {len(active_packs)} packs + 26-page guide each) + template OK.")
+    print(f"Generated {len(LOCALES)} locales ({len(STRINGS)} core strings + {len(active_packs)} packs + {len(base_en['pages'])}-page guide each) + template OK.")
 
 
 if __name__ == "__main__":

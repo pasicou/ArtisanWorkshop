@@ -47,6 +47,14 @@
       "text": "Caja de ZeroChew"
     },
     {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "Paquete de grasa animal"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "Caja de fideos instantáneos"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Caja de PECHE"
     },
@@ -83,6 +91,14 @@
       "text": "Pack de pasta de dientes"
     },
     {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "Cartón de cigarrillos Hemingway"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "Paquete de diez billetes de lotería"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Bote grande de pastillas potabilizadoras"
     },
@@ -93,6 +109,10 @@
     {
       "key": "pack.artisan_workshop_large_water_filter",
       "text": "Filtro de agua grande"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "Fardo de tela de alkotón"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -173,6 +193,14 @@
     {
       "key": "pack.artisan_workshop_blue_blood_bag_pack",
       "text": "Nevera de «sangre azul»"
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "Frasco de sales aromáticas"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "Botella grande de alcohol medicinal"
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",

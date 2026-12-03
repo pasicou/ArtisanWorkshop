@@ -47,6 +47,14 @@
       "text": "Schachtel ZeroChew"
     },
     {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "Packung Tierfett"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "Kiste Instantnudeln"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Kiste Pilk"
     },
@@ -83,6 +91,14 @@
       "text": "Zahnpasta-Vorratspack"
     },
     {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "Stange Hemingway-Zigaretten"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "Zehnerpack Lotterielose"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Große Flasche Wasserreinigungstabletten"
     },
@@ -93,6 +109,10 @@
     {
       "key": "pack.artisan_workshop_large_water_filter",
       "text": "Großer Wasserfilter"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "Bündel Kaumwollstoff"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -173,6 +193,14 @@
     {
       "key": "pack.artisan_workshop_blue_blood_bag_pack",
       "text": "Kühlbox „blaues Blut“"
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "Riechsalzflasche"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "Große Flasche medizinischer Alkohol"
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",

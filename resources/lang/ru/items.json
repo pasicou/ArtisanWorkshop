@@ -3,6 +3,10 @@
   "locale": "ru",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "Собрано из 6 кусков коттоновой ткани. Максимальная прочность в 9 раз выше. Разобрать нельзя."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Упаковочная машина"
     },

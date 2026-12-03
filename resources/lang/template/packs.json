@@ -47,6 +47,14 @@
       "text": "Box of ZeroChew"
     },
     {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "Pack of Animal Fat"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "Case of Cup Noodles"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Case of Pilk"
     },
@@ -83,6 +91,14 @@
       "text": "Pack of Toothpaste"
     },
     {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "Carton of Hemingway Cigarettes"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "Ten-Pack of Lottery Tickets"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Large Bottle of Water Tablets"
     },
@@ -93,6 +109,10 @@
     {
       "key": "pack.artisan_workshop_large_water_filter",
       "text": "Large Water Filter"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "Kotton Fabric Bundle"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -173,6 +193,14 @@
     {
       "key": "pack.artisan_workshop_blue_blood_bag_pack",
       "text": "Cooler of \"Blue Blood\""
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "Bottle of Smelling Salts"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "Large Medical Alcohol Bottle"
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",

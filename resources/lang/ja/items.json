@@ -3,6 +3,10 @@
   "locale": "ja",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "コットン生地6枚を合成。最大耐久度は9倍。分解不可。"
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "梱包機"
     },

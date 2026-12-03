@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **0.1.27 工坊更新已准备**（2026-12-03，条目 `3844812991`）。本机订阅副本核对为 0.1.26。本版加入第七批七条配方、四处替换贴图、熔炉整包投料与酵母搅拌诊断，八种语言指南更新到 28 页。构建和 ZIP 逐文件 SHA-256 校验通过，167 个运行文件，权限清单为空。Steam 上传由作者执行。见[实机待办](当前待办.md#第七批与酵母反馈)、[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.27/ArtisanWorkshop-v0.1.27.zip)和[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.27/upload-update.vdf)。
+
 - **熔炉整包投料候选**（2026-12-02）。独立测试构建见 `out/artisan-pack-input/ArtisanWorkshop`。原料格可收普通或密封废金属包与矿石箱，按原版隔夜消耗结算；与饲料分配机共用包装读料与密封余量更新。原版流程静态核对、替身测试及离线构建通过。见[实机待办](当前待办.md#机器整包投料)。
 
 - **0.1.26 工坊更新已准备**（2026-12-02，条目 `3844812991`）。包含空密封包兼容修复、问题反馈入口、打包机配方查找和密封件数读取优化，以及原版顾客收购与拒收适配。构建与 ZIP 逐文件 SHA-256 校验通过，共 158 个运行文件，权限清单为空。与本机订阅的 0.1.25 相比，仅 DLL 和清单有变。Steam 上传由作者执行。The Long Night 回店丢包仍待定位，其他实机验收和 F8 扫描见[当前待办](当前待办.md#空密封包与问题反馈)。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.26/ArtisanWorkshop-v0.1.26.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.26/upload-update.vdf)和[更新日志](../publish/ArtisanWorkshop/prepared/0.1.26/更新日志.txt)。

@@ -47,6 +47,14 @@
       "text": "Boîte de Satié-T"
     },
     {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "Paquet de graisse animale"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "Caisse de nouilles instantanées"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Caisse de Presque-lait"
     },
@@ -83,6 +91,14 @@
       "text": "Lot de dentifrice"
     },
     {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "Cartouche de cigarettes Hemingway"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "Lot de dix billets de loterie"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Grand flacon de tablettes assainissantes"
     },
@@ -93,6 +109,10 @@
     {
       "key": "pack.artisan_workshop_large_water_filter",
       "text": "Grand filtre à eau"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "Botte de koton tissé"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -173,6 +193,14 @@
     {
       "key": "pack.artisan_workshop_blue_blood_bag_pack",
       "text": "Glacière de sang bleu"
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "Flacon de sels à respirer"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "Grande bouteille d’alcool médical"
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",

@@ -3,6 +3,26 @@
   "locale": "es",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "Informar de un problema"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Revisa el informe antes de copiarlo en tu publicación."
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "Copiar informe de diagnóstico"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "Copiado. Pega el informe en tu publicación."
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "Este paquete sellado no tiene contenido recuperable."
+    },
+    {
       "key": "mod_name",
       "text": "Taller Artesanal"
     },

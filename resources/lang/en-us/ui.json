@@ -3,6 +3,26 @@
   "locale": "en-us",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "Issue report"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Review the report below before copying it into your feedback post."
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "Copy diagnostic report"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "Copied. Paste it into your feedback post."
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "This sealed pack has no recoverable contents."
+    },
+    {
       "key": "mod_name",
       "text": "Artisan Workshop"
     },

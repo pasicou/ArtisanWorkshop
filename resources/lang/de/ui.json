@@ -3,6 +3,26 @@
   "locale": "de",
   "strings": [
     {
+      "key": "diagnostics_title",
+      "text": "Problem melden"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Prüfe den Bericht unten, bevor du ihn in deinen Beitrag kopierst."
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "Diagnosebericht kopieren"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "Kopiert. Füge den Bericht in deinen Beitrag ein."
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "Dieses versiegelte Paket enthält keine entnehmbaren Gegenstände."
+    },
+    {
       "key": "mod_name",
       "text": "Handwerkswerkstatt"
     },

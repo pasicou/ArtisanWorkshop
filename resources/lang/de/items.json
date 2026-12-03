@@ -3,6 +3,10 @@
   "locale": "de",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "Aus 6 Stücken Kaumwollstoff mit 9-facher maximaler Haltbarkeit. Nicht zerlegbar."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Verpackungsmaschine"
     },

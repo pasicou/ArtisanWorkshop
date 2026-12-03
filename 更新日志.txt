@@ -1,15 +1,15 @@
-[h2]0.1.26[/h2]
+[h2]0.1.27[/h2]
 [list]
-[*]修复与 Claims & Uprisings 和 Better Merchants 的空密封包兼容问题。领地奖励和自动进货不会再把无内货的密封包当成商品。调试生成的空壳会提示没有可拆出的物品。
-[*]「选项 → 匠作工坊 → 问题反馈」新增诊断报告。可预览并复制当前设置、启用的模组、近期工坊操作和外出回店前后的包件记录，由玩家自行分享。
-[*]密封包按实际内货沿用原版顾客的收购和拒收条件。混装包只有内货全部符合条件时才能整包出售。
-[*]优化打包机的配方查找，以及密封包角标、悬停和拆包时的件数读取。
+[*]第七批加入七条配方，更新专业化学用品（普通）和三款化学溶液瓶的贴图。彩票保留原版票号及开奖流程，织物包沿用原版韧棉织物的过滤精度，满耐久为 9,000。
+[*]熔炉可直接投入工坊废金属包和矿石箱，沿用原版熔炉的配方与隔夜耗料规则。饲料分配机和熔炉共用包内余量处理。
+[*]反馈报告增加酵母投料、搅拌启动、容器余量与酵母成分变化，方便排查搅拌机兼容问题。
+[*]更新八种语言的配方图鉴，补齐反馈窗口和空密封包提示的翻译键。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Fixed empty sealed pack compatibility with Claims & Uprisings and Better Merchants. Territory rewards and automatic merchant stock now exclude empty sealed shells. Debug-spawned shells show that they have no contents to unpack.
-[*]Added a diagnostic report under Options → Artisan Workshop. Preview and copy current settings, enabled mods, recent workshop activity, and pack counts around a return trip, then share the report yourself.
-[*]Sealed packs use the game's customer buying and refusal rules for their actual contents. Every item type in a mixed pack must pass the customer's checks for the pack to sell.
-[*]Optimized recipe lookup in the Packaging Machine and total counts used by sealed pack badges, tooltips, and unpacking.
+[*]Added seven recipes and refreshed the art for Standard Professional Chemicals and three chemical bottles. Bundled lottery tickets retain their numbers and use the base game's draw. Kotton Fabric bundles retain the original filtration threshold and have 9,000 maximum durability.
+[*]The Furnace accepts Workshop scrap-metal packs and ore cases directly, using the base game's recipes and overnight consumption rules. The Feed Dispenser and Furnace share the logic for handling leftover contents.
+[*]Diagnostic reports now capture yeast placement, Blender starts, free capacity, and changes in yeast component volume.
+[*]Updated the recipe guide in all eight languages and added translation keys for the feedback window and empty sealed-pack tooltip.
 [/list]

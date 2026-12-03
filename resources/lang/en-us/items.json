@@ -3,6 +3,10 @@
   "locale": "en-us",
   "strings": [
     {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "Combined from 6 pieces of Kotton Fabric with 9x max durability. Cannot be unpacked."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Packaging Machine"
     },
