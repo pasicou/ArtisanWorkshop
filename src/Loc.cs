@@ -30,7 +30,7 @@ namespace ArtisanWorkshop
         private static readonly Dictionary<string, Dictionary<string, string>> Registered =
             new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
 
-        private static Dictionary<string, string> bundled;
+        private static LoadedMod nativeMod;
         private static Dictionary<string, string> personal;
         private static string loadedLocale;
         private static bool canProbe;
@@ -184,7 +184,7 @@ namespace ArtisanWorkshop
                 {
                 }
             }
-            bundled = null;
+            nativeMod = null;
             personal = null;
             loadedLocale = null;
         }
@@ -215,50 +215,32 @@ namespace ArtisanWorkshop
             if (string.IsNullOrEmpty(code) && !TryGetReadyLocaleCode(out code)) return;
 
             string fallback = BundledLocale(code);
-            var nextBundled = new Dictionary<string, string>(StringComparer.Ordinal);
             var nextPersonal = new Dictionary<string, string>(StringComparer.Ordinal);
 
-            ReadLocaleFiles(nextBundled, fallback, userData: false);
             ReadPersonalLocale(nextPersonal, fallback);
             if (!string.Equals(code, fallback, StringComparison.Ordinal))
             {
-                ReadLocaleFiles(nextBundled, code, userData: false);
                 ReadPersonalLocale(nextPersonal, code);
             }
 
-            bundled = nextBundled;
             personal = nextPersonal;
             loadedLocale = code;
             Revision++;
         }
 
-        private static void EnsureLoaded()
-        {
-            if (!TryGetReadyLocaleCode(out string code)) return;
-            if (bundled == null || !string.Equals(loadedLocale, code, StringComparison.Ordinal))
-                Reload(code);
-        }
-
         private static void ReadPersonalLocale(Dictionary<string, string> map, string code)
         {
-            ReadTranslations(map, "lang/" + code + ".json", userData: true);
-            ReadTranslations(map, "lang/" + code + "/strings.json", userData: true);
-            ReadLocaleFiles(map, code, userData: true);
-        }
-
-        private static void ReadLocaleFiles(Dictionary<string, string> map, string code, bool userData)
-        {
+            ReadPersonalTranslations(map, "lang/" + code + ".json");
+            ReadPersonalTranslations(map, "lang/" + code + "/strings.json");
             foreach (string file in Groups)
-                ReadTranslations(map, "lang/" + code + "/" + file, userData);
+                ReadPersonalTranslations(map, "lang/" + code + "/" + file);
         }
 
-        private static void ReadTranslations(Dictionary<string, string> map, string path, bool userData)
+        private static void ReadPersonalTranslations(Dictionary<string, string> map, string path)
         {
             try
             {
-                string raw = userData
-                    ? ModHelper.ReadModDataFileText(ModEntry.Id, path)
-                    : ModHelper.ReadModFileText(ModEntry.Id, path);
+                string raw = ModHelper.ReadModDataFileText(ModEntry.Id, path);
                 if (string.IsNullOrEmpty(raw)) return;
                 LangFile file = JsonConvert.DeserializeObject<LangFile>(raw);
                 if (file?.strings == null) return;
@@ -281,13 +263,42 @@ namespace ArtisanWorkshop
             Revision++;
         }
 
+        private static bool TryNativeEntry(string code, string key, out string text)
+        {
+            text = null;
+            return nativeMod?.Localization != null &&
+                nativeMod.Localization.TryGetValue(code, out var table) && table != null &&
+                table.TryGetValue(key, out text) && !string.IsNullOrEmpty(text);
+        }
+
+        private static bool TryResolveNative(string code, string bundledCode, string key, out string text)
+        {
+            text = null;
+            if (nativeMod == null)
+                nativeMod = ModLoader.Mods.Find(mod => mod.Manifest.ID == ModEntry.Id);
+
+            if (TryNativeEntry(code, key, out text))
+            {
+                text = ModHelper.GetLocalized(ModEntry.Id, key);
+                return true;
+            }
+
+            // The native API has no explicit locale parameter and otherwise goes straight to English.
+            if (bundledCode != code && TryNativeEntry(bundledCode, key, out text))
+                return true;
+
+            return TryNativeEntry("en", key, out text);
+        }
+
         private static bool TryResolve(string key, out string text)
         {
-            EnsureLoaded();
+            bool ready = TryGetReadyLocaleCode(out string code);
+            if (ready && (personal == null || loadedLocale != code))
+                Reload(code);
             if (personal != null && personal.TryGetValue(key, out text) && !string.IsNullOrEmpty(text))
                 return true;
 
-            string code = LocaleCode;
+            code = code ?? loadedLocale ?? "en-us";
             if (Registered.TryGetValue(code, out var reg) && reg.TryGetValue(key, out text) && !string.IsNullOrEmpty(text))
                 return true;
             string bundledCode = BundledLocale(code);
@@ -295,11 +306,8 @@ namespace ArtisanWorkshop
                 Registered.TryGetValue(bundledCode, out reg) && reg.TryGetValue(key, out text) && !string.IsNullOrEmpty(text))
                 return true;
 
-            if (bundled != null && bundled.TryGetValue(key, out text) && !string.IsNullOrEmpty(text))
-                return true;
-
             text = null;
-            return false;
+            return ready && TryResolveNative(code, bundledCode, key, out text);
         }
 
         internal static string Get(string key, string fallbackZh, string fallbackEn)

@@ -28,6 +28,29 @@ $zhBook = Join-Path $langSource 'zh-cn\workshop_guide.json'
 $enBook = Join-Path $langSource 'en-us\workshop_guide.json'
 if (!(Test-Path -LiteralPath $zhBook -PathType Leaf)) { throw "Missing zh-cn book: $zhBook" }
 if (!(Test-Path -LiteralPath $enBook -PathType Leaf)) { throw "Missing en-us book: $enBook" }
+$locales = @('zh-cn', 'en-us', 'fr', 'de', 'ja', 'pl', 'ru', 'es')
+$translationGroups = @('ui.json', 'items.json', 'packs.json', 'settings.json')
+$nativeTables = @{}
+foreach ($locale in $locales) {
+    $keys = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $rows = foreach ($group in $translationGroups) {
+        $source = Join-Path $langSource (Join-Path $locale $group)
+        $translations = [IO.File]::ReadAllText($source) | ConvertFrom-Json
+        foreach ($entry in $translations.strings) {
+            $key = $entry.key
+            $text = $entry.text
+            if ($key -cnotmatch '^[A-Za-z0-9_.-]+$' -or !$keys.Add($key) -or
+                [string]::IsNullOrEmpty($text) -or $text.Contains("`r") -or $text.Contains('\n')) {
+                throw "Invalid or duplicate native localization entry in ${source}: $key"
+            }
+            # The game's loader splits each row at its first comma and decodes literal \n.
+            $escaped = $text.Replace('"', '""').Replace("`n", '\n')
+            '{0},"{1}"' -f $key, $escaped
+        }
+    }
+    $nativeLocale = if ($locale -eq 'en-us') { 'en' } else { $locale }
+    $nativeTables[$nativeLocale] = [string[]]$rows
+}
 $spriteFiles = @(
     'packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png', 'workshop_guide.png',
     'large_precursor_bottle.png', 'large_reducing_agent_bottle.png',
@@ -79,7 +102,8 @@ try {
     $outputPaper = Join-Path $output 'Textures\Paper'
     $outputBooks = Join-Path $output 'Books'
     $outputLang = Join-Path $output 'lang'
-    New-Item -ItemType Directory -Path $outputTextures, $outputPaper, $outputBooks, $outputLang -Force | Out-Null
+    $outputLocalization = Join-Path $output 'Localization'
+    New-Item -ItemType Directory -Path $outputTextures, $outputPaper, $outputBooks, $outputLang, $outputLocalization -Force | Out-Null
     [IO.File]::WriteAllBytes((Join-Path $output 'ArtisanWorkshop.dll'), $binary.ToArray())
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'manifest.xml') -Destination $output -Force
     Copy-Item -LiteralPath $table -Destination $output -Force
@@ -96,15 +120,16 @@ try {
     if (Test-Path -LiteralPath $outputLang) {
         Get-ChildItem -LiteralPath $outputLang -Force | Remove-Item -Recurse -Force
     }
-    foreach ($langDir in (Get-ChildItem -LiteralPath $langSource -Directory | Sort-Object Name)) {
-        $destDir = Join-Path $outputLang $langDir.Name
+    foreach ($locale in $locales) {
+        $destDir = Join-Path $outputLang $locale
         New-Item -ItemType Directory -Path $destDir -Force | Out-Null
-        foreach ($langFile in (Get-ChildItem -LiteralPath $langDir.FullName -File)) {
-            if ($langFile.Extension -notin '.json', '.md') {
-                throw "Unsupported file extension in lang resources: $($langFile.FullName)"
-            }
-            Copy-Item -LiteralPath $langFile.FullName -Destination $destDir -Force
-        }
+        $guide = Join-Path $langSource (Join-Path $locale 'workshop_guide.json')
+        Copy-Item -LiteralPath $guide -Destination $destDir -Force
+    }
+    Copy-Item -LiteralPath (Join-Path $langSource 'template') -Destination $outputLang -Recurse -Force
+    foreach ($nativeLocale in $nativeTables.Keys) {
+        $csv = Join-Path $outputLocalization ($nativeLocale + '.csv')
+        [IO.File]::WriteAllLines($csv, $nativeTables[$nativeLocale], [Text.UTF8Encoding]::new($false))
     }
     Copy-Item -LiteralPath $zhBook -Destination (Join-Path $outputBooks 'workshop_guide.json') -Force
 } finally {
