@@ -51,6 +51,8 @@ namespace ArtisanWorkshop
                     new[] { typeof(GameItem), typeof(StoreClient) }),
                     prefix: Hook(nameof(BeginSoldPackContext)),
                     finalizer: Hook(nameof(EndSoldPackContext)));
+                patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.OnItemsSold),
+                    new[] { typeof(List<GameItem>) }), prefix: Hook(nameof(CheckBarteredPackContents)));
                 patches.Patch(AccessTools.Method(typeof(SecData), nameof(SecData.CheckSoldContraband),
                     new[] { typeof(GameItem), typeof(StoreClient) }),
                     prefix: Hook(nameof(HandlePackContrabandCrime)));
@@ -194,6 +196,50 @@ namespace ArtisanWorkshop
                 currentSoldContext = currentSoldContext.Previous;
                 string outcome = __exception == null ? "complete" : __exception.GetType().Name;
                 WorkshopDiagnostics.Record($"pack sale checks id={__0.identifier} result={outcome}");
+            }
+        }
+
+        private static void CheckBarteredPackContents(PlayerStore __instance, List<GameItem> __0)
+        {
+            if (!ModEntry.Enabled || __0 == null) return;
+            StoreClient client = __instance.currentClientInstance?.GetClientBlueprint();
+            if (client == null) return;
+
+            HashSet<GameItem> checkedItems = null;
+            foreach (GameItem pack in __0)
+            {
+                bool isContainer = IsNonEmptyContainerPack(pack);
+                bool isSealed = !isContainer && IsNonEmptySealedPack(pack);
+                if (!isContainer && !isSealed) continue;
+
+                if (isSealed)
+                {
+                    SealedPacks.CheckSealedSoldContents(__instance.secData, pack, client, isBarter: true);
+                    continue;
+                }
+
+                // The original method processes items explicitly listed in the payment.
+                if (checkedItems == null) checkedItems = new HashSet<GameItem>(__0);
+                var previous = currentSoldContext;
+                BeginSoldPackContext(pack, client);
+                try
+                {
+                    foreach (GameItem child in pack.FindAllChildItems())
+                    {
+                        if (child.IsTag("ITEM_BEHIND_LOCK_TAG") || !checkedItems.Add(child)) continue;
+                        if (IsNonEmptySealedPack(child))
+                            SealedPacks.CheckSealedSoldContents(__instance.secData, child, client, isBarter: true);
+                        else
+                        {
+                            __instance.secData.CheckSoldContraband(child, client);
+                            __instance.secData.CheckSoldDirtyWater(child, client);
+                        }
+                    }
+                }
+                finally
+                {
+                    currentSoldContext = previous;
+                }
             }
         }
 

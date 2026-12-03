@@ -48,6 +48,22 @@ namespace ArtisanWorkshop
         internal static void SetAmount(GameItem container, string tag, int amount) =>
             container.ModifyTag(tag, state => state.Enable().SetInt(amount), skipValidate: true);
 
+        internal static bool ConvertLiquid(GameItem container, string input, string product, string byproduct,
+            int limit, int inputRatio, int productRatio)
+        {
+            int available = Amount(container, input);
+            int consumed = Math.Min(limit, available);
+            if (consumed <= 0) return false;
+
+            // Round the active product down and put the remainder in the existing byproduct.
+            int produced = (int)((long)consumed * productRatio / inputRatio);
+            SetAmount(container, input, available - consumed);
+            if (produced > 0)
+                SetAmount(container, product, Amount(container, product) + produced);
+            SetAmount(container, byproduct, Amount(container, byproduct) + consumed - produced);
+            return true;
+        }
+
         internal static void Refresh(GameItem container)
         {
             container.ValidateShapeState();

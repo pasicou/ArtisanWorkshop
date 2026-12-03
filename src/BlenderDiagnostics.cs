@@ -13,8 +13,10 @@ namespace ArtisanWorkshop
             new ConditionalWeakTable<MachineryButton, BlenderSlots>();
         private static readonly Queue<string> InputHistory = new Queue<string>(HistoryLimit);
         private static readonly Queue<string> StartHistory = new Queue<string>(HistoryLimit);
+        private static readonly Queue<string> OutsideHistory = new Queue<string>(HistoryLimit);
         private static string lastInput;
         private static Attempt current;
+        private static Dictionary<GameItem, int> groupYeastBefore;
 
         private sealed class BlenderSlots
         {
@@ -43,6 +45,13 @@ namespace ArtisanWorkshop
             internal int Loss;
         }
 
+        private sealed class OutsideBlend
+        {
+            internal GameItem Container;
+            internal int YeastBefore;
+            internal string Input;
+        }
+
         internal static void Install(Harmony patches)
         {
             patches.Patch(AccessTools.Method(typeof(MachineBlender), nameof(MachineBlender.CreateMachineInventoryWindow)),
@@ -52,7 +61,11 @@ namespace ArtisanWorkshop
                 finalizer: new HarmonyMethod(typeof(BlenderDiagnostics), nameof(EndAttempt)) { priority = Priority.Last });
             patches.Patch(AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.BlendInto),
                 new[] { typeof(GameItem), typeof(GameItem), typeof(int) }),
-                prefix: new HarmonyMethod(typeof(BlenderDiagnostics), nameof(ObserveBlend)) { priority = Priority.First + 1 });
+                prefix: new HarmonyMethod(typeof(BlenderDiagnostics), nameof(ObserveBlend)) { priority = Priority.First + 1 },
+                finalizer: new HarmonyMethod(typeof(BlenderDiagnostics), nameof(FinishOutsideBlend)) { priority = Priority.Last });
+            patches.Patch(AccessTools.Method(typeof(ItemMultiSelectHandler), "EndGroupDrag"),
+                prefix: new HarmonyMethod(typeof(BlenderDiagnostics), nameof(BeginGroupDrag)) { priority = Priority.First },
+                finalizer: new HarmonyMethod(typeof(BlenderDiagnostics), nameof(EndGroupDrag)) { priority = Priority.Last });
         }
 
         private static void TrackButton(
@@ -117,15 +130,88 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static void ObserveBlend(GameItem __0, GameItem __1, int __2)
+        private static void ObserveBlend(GameItem __0, GameItem __1, int __2, out OutsideBlend __state)
         {
-            if (current == null || !ReferenceEquals(current.Container, __1)) return;
-            foreach (var ingredient in current.Ingredients)
+            __state = null;
+            if (current != null && ReferenceEquals(current.Container, __1))
             {
-                if (!ReferenceEquals(ingredient.Item, __0)) continue;
-                ingredient.Calls++;
-                ingredient.Loss = __2;
-                break;
+                foreach (var ingredient in current.Ingredients)
+                {
+                    if (!ReferenceEquals(ingredient.Item, __0)) continue;
+                    ingredient.Calls++;
+                    ingredient.Loss = __2;
+                    return;
+                }
+            }
+
+            if (!ModEntry.Enabled || !Options.DrugRecipesActive || __1 == null ||
+                __0?.identifier == null || !IsYeastInput(__0.identifier)) return;
+
+            try
+            {
+                int before = ContraceptiveRecipe.GetYeastComponentVolume(__1);
+                if (groupYeastBefore != null && !groupYeastBefore.ContainsKey(__1))
+                    groupYeastBefore.Add(__1, before);
+                long count = Count(__0, out string mode);
+                string source = groupYeastBefore == null ? "outside-button" : "group-drag";
+                __state = new OutsideBlend
+                {
+                    Container = __1,
+                    YeastBefore = before,
+                    Input = FormattableString.Invariant(
+                        $"{source} id={WorkshopDiagnostics.SafeToken(__0.identifier)} mode={mode} blendable={__0.IsTag(ChemicalHelper.BLENDABLE_TAG)} input-count={count} loss-percent={__2} container={WorkshopDiagnostics.SafeToken(__1.identifier)} free-before-uL={WaterHelper.GetFreeCapacity(__1)}")
+                };
+            }
+            catch (Exception error)
+            {
+                Add(OutsideHistory, "could not capture blend: " + error.GetType().Name);
+            }
+        }
+
+        private static void FinishOutsideBlend(GameItem __0, OutsideBlend __state, Exception __exception)
+        {
+            if (__state == null) return;
+
+            try
+            {
+                long increase = (long)ContraceptiveRecipe.GetYeastComponentVolume(__state.Container) - __state.YeastBefore;
+                string outcome = __exception == null ? "" : " exception=" + __exception.GetType().Name;
+                string destroyed = __0 is GameItemElement element ? element.IsDestroyed().ToString() : "unknown";
+                Add(OutsideHistory, FormattableString.Invariant(
+                    $"{__state.Input} destroyed={destroyed} immediate-yeast-delta-uL={increase}{outcome}"));
+            }
+            catch (Exception error)
+            {
+                Add(OutsideHistory, "could not capture blend result: " + error.GetType().Name);
+            }
+        }
+
+        private static void BeginGroupDrag(out Dictionary<GameItem, int> __state)
+        {
+            __state = groupYeastBefore;
+            if (ModEntry.Enabled && Options.DrugRecipesActive)
+                groupYeastBefore = new Dictionary<GameItem, int>();
+        }
+
+        private static void EndGroupDrag(Dictionary<GameItem, int> __state)
+        {
+            var before = groupYeastBefore;
+            groupYeastBefore = __state;
+            if (before == null || ReferenceEquals(before, __state)) return;
+
+            // Auto Blend can write the liquid only when its group-drag finalizer pours the batch.
+            try
+            {
+                foreach (var entry in before)
+                {
+                    long increase = (long)ContraceptiveRecipe.GetYeastComponentVolume(entry.Key) - entry.Value;
+                    Add(OutsideHistory, FormattableString.Invariant(
+                        $"group-drag end container={WorkshopDiagnostics.SafeToken(entry.Key.identifier)} yeast-delta-uL={increase}"));
+                }
+            }
+            catch (Exception error)
+            {
+                Add(OutsideHistory, "could not capture group drag result: " + error.GetType().Name);
             }
         }
 
@@ -196,6 +282,7 @@ namespace ArtisanWorkshop
         {
             InputHistory.Clear();
             StartHistory.Clear();
+            OutsideHistory.Clear();
             lastInput = null;
         }
 
@@ -207,6 +294,9 @@ namespace ArtisanWorkshop
             report.AppendLine("Recent blender starts:");
             if (StartHistory.Count == 0) report.AppendLine("(none observed)");
             foreach (string entry in StartHistory) report.AppendLine(entry);
+            report.AppendLine("Recent yeast blends outside the manual start button:");
+            if (OutsideHistory.Count == 0) report.AppendLine("(none observed)");
+            foreach (string entry in OutsideHistory) report.AppendLine(entry);
         }
     }
 }
