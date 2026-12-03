@@ -1,15 +1,13 @@
-[h2]0.1.27[/h2]
+[h2]0.1.28[/h2]
 [list]
-[*]第七批加入七条配方，更新专业化学用品（普通）和三款化学溶液瓶的贴图。彩票保留原版票号及开奖流程，织物包沿用原版韧棉织物的过滤精度，满耐久为 9,000。
-[*]熔炉可直接投入工坊废金属包和矿石箱，沿用原版熔炉的配方与隔夜耗料规则。饲料分配机和熔炉共用包内余量处理。
-[*]反馈报告增加酵母投料、搅拌启动、容器余量与酵母成分变化，方便排查搅拌机兼容问题。
-[*]更新八种语言的配方图鉴，补齐反馈窗口和空密封包提示的翻译键。
+[*]物品、界面和设置文字接入游戏的模组本地化接口。社区翻译包添加匠作工坊词条后即可提供译文，个人翻译仍然优先生效。
+[*]八种内置语言的词条统一使用游戏的 CSV 格式。配方图鉴继续使用独立的多语言版式。
+[*]本包包含 0.1.27 的第七批配方和新贴图、熔炉整包投料及酵母搅拌诊断。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Added seven recipes and refreshed the art for Standard Professional Chemicals and three chemical bottles. Bundled lottery tickets retain their numbers and use the base game's draw. Kotton Fabric bundles retain the original filtration threshold and have 9,000 maximum durability.
-[*]The Furnace accepts Workshop scrap-metal packs and ore cases directly, using the base game's recipes and overnight consumption rules. The Feed Dispenser and Furnace share the logic for handling leftover contents.
-[*]Diagnostic reports now capture yeast placement, Blender starts, free capacity, and changes in yeast component volume.
-[*]Updated the recipe guide in all eight languages and added translation keys for the feedback window and empty sealed-pack tooltip.
+[*]Item, interface, and settings text now uses the game's mod localization API. Community translation packs can provide Artisan Workshop strings, and personal translations still take priority.
+[*]All eight built-in languages now use the game's CSV format for these strings. The recipe guide keeps its separate localized layouts.
+[*]This package includes the 0.1.27 recipe and artwork updates, direct pack input for the Furnace, and Blender yeast diagnostics.
 [/list]

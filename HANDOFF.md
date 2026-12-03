@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **0.1.28 工坊更新已准备**（2026-12-03，条目 `3844812991`）。使用原版模组本地化接口，带齐 0.1.27 的配方、贴图、熔炉投料与酵母诊断。构建、143 个运行文件的逐项 SHA-256、1,400 条 CSV 译文和八本图鉴均已核对，权限清单为空。韩语共装仍待实机验收。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.28/ArtisanWorkshop-v0.1.28.zip)、[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.28/upload-update.vdf)和[更新日志](../publish/ArtisanWorkshop/prepared/0.1.28/更新日志.txt)。
+
 - **原版多语言接口候选**（2026-12-03）。独立构建 `out/artisan-native-localization/ArtisanWorkshop`。八种语言共 1,400 条词经原版 CSV 解析规则逐条比对原译文，八本指南与构建前一致。离线模拟通过韩语样例、地区码回退及个人覆盖。实机共装见[当前待办](当前待办.md#原版多语言接口)。
 
 - **0.1.27 工坊更新已准备**（2026-12-03，条目 `3844812991`）。本机订阅副本核对为 0.1.26。本版加入第七批七条配方、四处替换贴图、熔炉整包投料与酵母搅拌诊断，八种语言指南更新到 28 页。构建和 ZIP 逐文件 SHA-256 校验通过，167 个运行文件，权限清单为空。Steam 上传由作者执行。见[实机待办](当前待办.md#第七批与酵母反馈)、[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.27/ArtisanWorkshop-v0.1.27.zip)和[更新 VDF](../publish/ArtisanWorkshop/prepared/0.1.27/upload-update.vdf)。
