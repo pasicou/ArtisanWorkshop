@@ -52,9 +52,26 @@ namespace ArtisanWorkshop
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(150));
             filter.SetValue(65L * InputCount);
             filter.EnableTag("WATER_FILTER");
-            DurabilityHelper.InitItemWithDurabilityPricingMode2(filter, FabricVanillaDurability * 9, ZeroDurabilityValue);
+            DurabilityHelper.InitItemWithDurability(filter, FabricVanillaDurability * 9);
             AudioHelper.InitTextile(filter);
             return filter;
+        }
+
+        internal static void RestoreFabricPricing()
+        {
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
+            {
+                if (item.identifier != FabricId || item.GetTagReadonly("DURABILITY_PRICING_MODE_TAG").GetInt() != 2)
+                    continue;
+                var feature = item.FindItemFeatureByID("DURABILITY_TAG");
+                int max = DurabilityHelper.GetMaxDurability(item);
+                int def = DurabilityHelper.GetDefDurability(item);
+                if (feature == null || max <= 0 || def <= 0) continue;
+                item.ModifyTag("DURABILITY_PRICING_MODE_TAG", state => state.SetInt(0).Disable());
+                item.DisableTag("DURABILITY_ZERO_VALUE_TAG");
+                feature.SetValueModifier(DurabilityHelper.GetValueModifier(DurabilityHelper.GetRealDurability(item), max, def));
+                feature.SetPreExposedValueMod(DurabilityHelper.GetValueModifier(DurabilityHelper.GetFakeDurability(item), max, def));
+            }
         }
 
         internal static void ApplyCombinedDurability(GameItem filter, IReadOnlyList<GameItem> inputs, int vanillaMax)

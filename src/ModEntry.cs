@@ -110,6 +110,7 @@ namespace ArtisanWorkshop
 
         private static void OnGameLoadedLate()
         {
+            LargeWaterFilter.RestoreFabricPricing();
             PackVending.AttachToStore();
             ContraceptiveRecipe.SyncStoreYeastBlendable();
             PackBlender.SyncStorePacks();
