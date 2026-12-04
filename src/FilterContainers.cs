@@ -17,6 +17,8 @@ namespace ArtisanWorkshop
         private static Harmony harmony;
         private static Harmony rasHarmony;
 
+        internal static bool HasFilterBank(GameItem item) => Banks.TryGetValue(item, out _);
+
         internal static void Install()
         {
             if (harmony != null) return;
