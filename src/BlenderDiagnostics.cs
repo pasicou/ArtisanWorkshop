@@ -9,11 +9,16 @@ namespace ArtisanWorkshop
     internal static class BlenderDiagnostics
     {
         private const int HistoryLimit = 4;
+        private const int NightSampleLimit = 12;
         private static readonly ConditionalWeakTable<MachineryButton, BlenderSlots> Buttons =
             new ConditionalWeakTable<MachineryButton, BlenderSlots>();
         private static readonly Queue<string> InputHistory = new Queue<string>(HistoryLimit);
         private static readonly Queue<string> StartHistory = new Queue<string>(HistoryLimit);
         private static readonly Queue<string> OutsideHistory = new Queue<string>(HistoryLimit);
+        private static readonly Queue<string> NightHistory = new Queue<string>(HistoryLimit);
+        private static ConditionalWeakTable<GameItem, ObservedItem> observedItems =
+            new ConditionalWeakTable<GameItem, ObservedItem>();
+        private static int observedCount;
         private static string lastInput;
         private static Attempt current;
         private static Dictionary<GameItem, int> groupYeastBefore;
@@ -38,11 +43,17 @@ namespace ArtisanWorkshop
         {
             internal GameItem Item;
             internal string Id;
+            internal string Identity;
             internal string Mode;
             internal bool Blendable;
             internal long Count;
             internal int Calls;
             internal int Loss;
+        }
+
+        private sealed class ObservedItem
+        {
+            internal int Number;
         }
 
         private sealed class OutsideBlend
@@ -80,7 +91,7 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled || !Options.DrugRecipesActive || item?.identifier == null ||
                 !IsYeastInput(item.identifier)) return;
 
-            string entry = $"{result} id={WorkshopDiagnostics.SafeToken(item.identifier)} " +
+            string entry = $"{result} id={WorkshopDiagnostics.SafeToken(item.identifier)} {DescribeItem(item)} " +
                 $"blendable={item.IsTag(ChemicalHelper.BLENDABLE_TAG)}";
             if (entry == lastInput) return;
             lastInput = entry;
@@ -91,6 +102,58 @@ namespace ArtisanWorkshop
             id == "wine_yeast" || id == "wine_superyeast" || id == "wine_yeast_red" || id == "wine_yeast_infinite" ||
             id.StartsWith(ModEntry.Id + "_wine_yeast", StringComparison.Ordinal) ||
             id.StartsWith(ModEntry.Id + "_wine_superyeast", StringComparison.Ordinal);
+
+        private static string DescribeItem(GameItem item)
+        {
+            int number = observedItems.GetValue(item, _ => new ObservedItem { Number = ++observedCount }).Number;
+            bool baseBlendable = item.state?.IsTag(ChemicalHelper.BLENDABLE_TAG) == true;
+            return FormattableString.Invariant($"uid={item.uniqueId} object={number} base-blendable={baseBlendable}");
+        }
+
+        internal static void BeginNight()
+        {
+            NightHistory.Clear();
+            RecordNight("before sleep");
+        }
+
+        internal static void RecordNight(string phase)
+        {
+            if (!ModEntry.Enabled || !Options.DrugRecipesActive ||
+                !PlayerStore.HasInstance || EmporiumEntry.Instance == null) return;
+
+            try
+            {
+                var blender = new List<string>();
+                var other = new List<string>();
+                int observed = 0;
+                foreach (GameItem item in PlayerStore.Instance.FindAllItem(isOwn: false))
+                {
+                    if (item?.identifier == null || !IsYeastInput(item.identifier)) continue;
+                    observed++;
+                    var inventory = item.parentInventory;
+                    var parent = inventory?.GetParentItem();
+                    var group = parent?.identifier == "blender" ? blender : other;
+                    if (group.Count >= NightSampleLimit) continue;
+
+                    string location = parent == null
+                        ? WorkshopDiagnostics.SafeToken(inventory?.identifier)
+                        : FormattableString.Invariant(
+                            $"{WorkshopDiagnostics.SafeToken(parent.identifier)}#{parent.uniqueId}");
+                    group.Add(FormattableString.Invariant(
+                        $"{WorkshopDiagnostics.SafeToken(item.identifier)} {DescribeItem(item)} blendable={item.IsTag(ChemicalHelper.BLENDABLE_TAG)} holder={location}"));
+                }
+                int remaining = NightSampleLimit - blender.Count;
+                if (other.Count > remaining) other.RemoveRange(remaining, other.Count - remaining);
+                blender.AddRange(other);
+                string detail = blender.Count == 0 ? "" : " | " + string.Join(" | ", blender);
+                Add(NightHistory, FormattableString.Invariant(
+                    $"{phase} day={StoreStation.GetDayCounter()} shown={blender.Count}/{observed}{detail}"));
+            }
+            catch (Exception error)
+            {
+                Add(NightHistory, $"{phase} could not capture yeast: {error.GetType().Name}");
+            }
+        }
 
         private static void BeginAttempt(MachineryButton __instance, out Attempt __state)
         {
@@ -117,6 +180,7 @@ namespace ArtisanWorkshop
                     {
                         Item = item,
                         Id = WorkshopDiagnostics.SafeToken(item.identifier),
+                        Identity = item.identifier != null && IsYeastInput(item.identifier) ? DescribeItem(item) : "",
                         Mode = mode,
                         Count = count,
                         Blendable = item.IsTag(ChemicalHelper.BLENDABLE_TAG)
@@ -159,7 +223,7 @@ namespace ArtisanWorkshop
                     Container = __1,
                     YeastBefore = before,
                     Input = FormattableString.Invariant(
-                        $"{source} id={WorkshopDiagnostics.SafeToken(__0.identifier)} mode={mode} blendable={__0.IsTag(ChemicalHelper.BLENDABLE_TAG)} input-count={count} loss-percent={__2} container={WorkshopDiagnostics.SafeToken(__1.identifier)} free-before-uL={WaterHelper.GetFreeCapacity(__1)}")
+                        $"{source} id={WorkshopDiagnostics.SafeToken(__0.identifier)} {DescribeItem(__0)} mode={mode} blendable={__0.IsTag(ChemicalHelper.BLENDABLE_TAG)} input-count={count} loss-percent={__2} container={WorkshopDiagnostics.SafeToken(__1.identifier)} free-before-uL={WaterHelper.GetFreeCapacity(__1)}")
                 };
             }
             catch (Exception error)
@@ -241,8 +305,10 @@ namespace ArtisanWorkshop
                 {
                     bool inGrid = ReferenceEquals(ingredient.Item.parentInventory, __state.Slots.Input);
                     long remaining = inGrid ? Count(ingredient.Item, out _) : 0;
+                    line.Append(" | ").Append(ingredient.Id);
+                    if (ingredient.Identity.Length != 0) line.Append(' ').Append(ingredient.Identity);
                     line.Append(FormattableString.Invariant(
-                        $" | {ingredient.Id} mode={ingredient.Mode} blendable={ingredient.Blendable} input-count={ingredient.Count}->{remaining} blend-calls={ingredient.Calls}"));
+                        $" mode={ingredient.Mode} blendable={ingredient.Blendable} input-count={ingredient.Count}->{remaining} blend-calls={ingredient.Calls}"));
                     if (ingredient.Calls > 0) line.Append(FormattableString.Invariant($" loss-percent={ingredient.Loss}"));
                 }
                 Add(StartHistory, line.ToString());
@@ -283,11 +349,17 @@ namespace ArtisanWorkshop
             InputHistory.Clear();
             StartHistory.Clear();
             OutsideHistory.Clear();
+            NightHistory.Clear();
+            observedItems = new ConditionalWeakTable<GameItem, ObservedItem>();
+            observedCount = 0;
             lastInput = null;
         }
 
         internal static void AppendReport(StringBuilder report)
         {
+            report.AppendLine("Yeast across the most recent night (object numbers identify live items within this session):");
+            if (NightHistory.Count == 0) report.AppendLine("(none observed)");
+            foreach (string entry in NightHistory) report.AppendLine(entry);
             report.AppendLine("Recent yeast input checks (filter checks can occur before dropping):");
             if (InputHistory.Count == 0) report.AppendLine("(none observed)");
             foreach (string entry in InputHistory) report.AppendLine(entry);

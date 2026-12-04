@@ -20,6 +20,10 @@ namespace ArtisanWorkshop
             ModHook.OnAfterhourArriveLate += AfterArrival;
             ModHook.OnAfterhourLeaveEarly += BeforeReturn;
             ModHook.OnAfterhourLeaveLate += AfterReturn;
+            ModHook.OnGoingSleepEarly += BlenderDiagnostics.BeginNight;
+            ModHook.OnHandlingNightlyServicesEarly += BeforeNightServices;
+            ModHook.OnHandlingNightlyServicesLate += AfterNightServices;
+            ModHook.OnGoingSleepLate += AfterSleep;
         }
 
         internal static void Unregister()
@@ -27,8 +31,16 @@ namespace ArtisanWorkshop
             ModHook.OnAfterhourArriveLate -= AfterArrival;
             ModHook.OnAfterhourLeaveEarly -= BeforeReturn;
             ModHook.OnAfterhourLeaveLate -= AfterReturn;
+            ModHook.OnGoingSleepEarly -= BlenderDiagnostics.BeginNight;
+            ModHook.OnHandlingNightlyServicesEarly -= BeforeNightServices;
+            ModHook.OnHandlingNightlyServicesLate -= AfterNightServices;
+            ModHook.OnGoingSleepLate -= AfterSleep;
             Reset();
         }
+
+        private static void BeforeNightServices() => BlenderDiagnostics.RecordNight("before night services");
+        private static void AfterNightServices() => BlenderDiagnostics.RecordNight("after night services");
+        private static void AfterSleep() => BlenderDiagnostics.RecordNight("after sleep");
 
         internal static void Reset()
         {
