@@ -20,7 +20,7 @@ namespace ArtisanWorkshop
             ModHook.OnAfterhourArriveLate += AfterArrival;
             ModHook.OnAfterhourLeaveEarly += BeforeReturn;
             ModHook.OnAfterhourLeaveLate += AfterReturn;
-            ModHook.OnGoingSleepEarly += BlenderDiagnostics.BeginNight;
+            ModHook.OnGoingSleepEarly += NightInventoryDiagnostics.BeginNight;
             ModHook.OnHandlingNightlyServicesEarly += BeforeNightServices;
             ModHook.OnHandlingNightlyServicesLate += AfterNightServices;
             ModHook.OnGoingSleepLate += AfterSleep;
@@ -31,21 +31,22 @@ namespace ArtisanWorkshop
             ModHook.OnAfterhourArriveLate -= AfterArrival;
             ModHook.OnAfterhourLeaveEarly -= BeforeReturn;
             ModHook.OnAfterhourLeaveLate -= AfterReturn;
-            ModHook.OnGoingSleepEarly -= BlenderDiagnostics.BeginNight;
+            ModHook.OnGoingSleepEarly -= NightInventoryDiagnostics.BeginNight;
             ModHook.OnHandlingNightlyServicesEarly -= BeforeNightServices;
             ModHook.OnHandlingNightlyServicesLate -= AfterNightServices;
             ModHook.OnGoingSleepLate -= AfterSleep;
             Reset();
         }
 
-        private static void BeforeNightServices() => BlenderDiagnostics.RecordNight("before night services");
-        private static void AfterNightServices() => BlenderDiagnostics.RecordNight("after night services");
-        private static void AfterSleep() => BlenderDiagnostics.RecordNight("after sleep");
+        private static void BeforeNightServices() => NightInventoryDiagnostics.Record("before night services");
+        private static void AfterNightServices() => NightInventoryDiagnostics.Record("after night services");
+        private static void AfterSleep() => NightInventoryDiagnostics.Record("after sleep");
 
         internal static void Reset()
         {
             Events.Clear();
             BlenderDiagnostics.Reset();
+            NightInventoryDiagnostics.Reset();
             PackTradeTiming.Reset();
             returnBefore = null;
             returnAfter = null;
@@ -192,6 +193,7 @@ namespace ArtisanWorkshop
             report.AppendLine("Most recent return:");
             report.AppendLine(returnBefore ?? "(no beginning observed)");
             report.AppendLine(returnAfter ?? "(no ending observed)");
+            NightInventoryDiagnostics.AppendReport(report);
             BlenderDiagnostics.AppendReport(report);
             PackTradeTiming.AppendReport(report);
             report.AppendLine("Recent workshop events:");
