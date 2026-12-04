@@ -1798,7 +1798,7 @@
         {
           "type": "text",
           "id": "ot_b2",
-          "text": "· Absolute Pure Medicine Grade\n100% pure medicine can earn Absolute Pure (+250% value, Luxury tag).\n\n· Zyanide & Birth Control Crafting\nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n\n· Multi-Filter Water Containers\nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n\n· RAS Water Tank Expansion\nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled.",
+          "text": "· Absolute Pure Grade\n100% pure medicine and brewed coffee can earn Absolute Pure (+250% value, Luxury tag).\n\n· Zyanide & Birth Control Crafting\nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n\n· Multi-Filter Water Containers\nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n\n· RAS Water Tank Expansion\nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled.",
           "style": "body",
           "x": 39.3,
           "y": 162.0,

@@ -1,13 +1,19 @@
-[h2]0.1.28[/h2]
+[h2]0.1.29[/h2]
 [list]
-[*]物品、界面和设置文字接入游戏的模组本地化接口。社区翻译包添加匠作工坊词条后即可提供译文，个人翻译仍然优先生效。
-[*]八种内置语言的词条统一使用游戏的 CSV 格式。配方图鉴继续使用独立的多语言版式。
-[*]本包包含 0.1.27 的第七批配方和新贴图、熔炉整包投料及酵母搅拌诊断。
+[*]开启「至纯级」后，成品纯度为 100% 的新精萃咖啡可以获得至纯等级。
+[*]固定件数包装从首箱使用预排布局，覆盖试纸和净水药片。普通箱装满才出货，落位失败会归还原料。
+[*]普通包和密封包共用原版柜台计价规则，计入容器里的密封包内货。新增默认关闭的 5% 整包柜台溢价，包装提示会分行显示共有和部分内货的商品类型。
+[*]普通包和密封包外壳基价归零，水培种子格会拒收密封包。扒手新摆出的整包默认按内货基础总价判定热度。
+[*]易货检查计入交付包的内货并沿用原版声望规则。三段单输入反应会处理微升尾料，专业化学用品大瓶沿用原版小瓶工厂的最终组分。
+[*]诊断现在分开记录打包机投料与成品，也记录酵母搅拌时及批量拖放结束后的成分增量。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Item, interface, and settings text now uses the game's mod localization API. Community translation packs can provide Artisan Workshop strings, and personal translations still take priority.
-[*]All eight built-in languages now use the game's CSV format for these strings. The recipe guide keeps its separate localized layouts.
-[*]This package includes the 0.1.27 recipe and artwork updates, direct pack input for the Furnace, and Blender yeast diagnostics.
+[*]Freshly brewed coffee can earn Absolute Pure at 100% finished purity when the grade option is enabled.
+[*]Fixed-count recipes use precomputed layouts from the first pack, including test strips and purification tablets. Standard packs go to the output only when full, with ingredients restored if placement fails.
+[*]Standard and sealed packs share the game's counter pricing rules. Containers include the value of nested sealed goods. An optional 5% counter premium is off by default. Pack tooltips show shared and partial item types on separate lines.
+[*]Standard and sealed pack shells have zero base value, and hydroponic seed slots reject sealed packs. New Petty Thief packs use the total base value of their contents to determine heat by default.
+[*]Barter checks include the contents of delivered packs and use the game's reputation rules. Three single-input reactions consume trace remainders. Large bottles from Pro Chemical Supplies use the final mixtures from the game's small-bottle factories.
+[*]Diagnostics report Packaging Machine input and output separately, plus yeast changes during blending and at the end of a batch drop.
 [/list]

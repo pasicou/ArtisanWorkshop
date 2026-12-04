@@ -206,15 +206,15 @@ namespace ArtisanWorkshop
         private static string SectionLabel() => Loc.Get("mod_name", "匠作工坊", "Artisan Workshop");
 
         private static string PureGradeLabel() =>
-            Loc.Get("settings_pure_grade_label", "药品「至纯级」纯度分级", "Absolute Pure Medicine Grade");
+            Loc.Get("settings_pure_grade_label", "「至纯级」纯度分级", "Absolute Pure Grade");
 
         private const string WarnColor = "#EF6B65";
 
         private static string Warn(string text) => "<color=" + WarnColor + ">" + text + "</color>";
 
         private static string PureGradeTooltip() => Loc.Format("settings_pure_grade_tip",
-            "100% 纯度药品可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。",
-            "100% pure medicine can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}.",
+            "纯度为 100% 的药品与精萃咖啡可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。",
+            "Medicine and brewed coffee at 100% purity can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}.",
             Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string DrugRecipesLabel() =>

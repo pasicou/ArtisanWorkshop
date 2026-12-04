@@ -32,7 +32,7 @@
     },
     {
       "key": "settings_pure_grade_tip",
-      "text": "Las medicinas al 100 % de pureza pueden obtener el grado «Pureza absoluta» (+250 % valor, artículo de lujo). En el menú principal aplica al cargar; en partida requiere {0}."
+      "text": "Los medicamentos y el café con una pureza del 100 % pueden obtener el grado «Pureza absoluta» (+250 % valor, artículo de lujo). En el menú principal aplica al cargar; en partida requiere {0}."
     },
     {
       "key": "settings_drug_recipes_label",
