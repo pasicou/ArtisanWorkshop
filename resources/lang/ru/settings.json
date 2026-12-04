@@ -3,6 +3,14 @@
   "locale": "ru",
   "strings": [
     {
+      "key": "settings_packing_premium_label",
+      "text": "Наценка на упаковки при продаже за прилавком"
+    },
+    {
+      "key": "settings_packing_premium_tip",
+      "text": "Повышает на 5 % цену полных обычных и запечатанных упаковок мастерской при продаже за прилавком. Действует сразу."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "перезапуска игры"
     },

@@ -3,6 +3,14 @@
   "locale": "fr",
   "strings": [
     {
+      "key": "settings_packing_premium_label",
+      "text": "Supplément au comptoir pour les colis"
+    },
+    {
+      "key": "settings_packing_premium_tip",
+      "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins, ordinaires ou scellés. S’applique immédiatement."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "de redémarrer le jeu"
     },

@@ -156,7 +156,7 @@ namespace ArtisanWorkshop
             report.AppendLine("Artisan Workshop diagnostics");
             report.AppendLine("Game " + SafeToken(Application.version));
             report.AppendLine($"Settings: sealed={Options.SealedPacks}, hardcore={Options.HardcorePackingActive}, " +
-                $"whole-pack-heat={Options.WholePackHeat}, " +
+                $"whole-pack-heat={Options.WholePackHeat}, packing-premium={Options.PackingPremium}, " +
                 $"double-click={Options.DoubleClickUnpack}, discard-empty={Options.DiscardEmptyPacks}, " +
                 $"packed-chemistry={Options.PackedChemRecipes}, pure-grade={Options.PureGradeActive}, " +
                 $"drug-recipes={Options.DrugRecipesActive}, filter-containers={Options.FilterContainersActive}, " +

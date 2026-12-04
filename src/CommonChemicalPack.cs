@@ -55,17 +55,10 @@ namespace ArtisanWorkshop
                 if (alcohol == null || acid == null || baseBottle == null || lipobond == null) return;
 
                 alcohol.name = Loc.Get("item_large_alcohol_bottle_name", "一大瓶酒精", "Large Alcohol Bottle");
-                WaterHelper.AddLiquid(alcohol, "alcohol", 1400000);
-                WaterHelper.AddLiquid(alcohol, "water", 600000);
-
-                WaterHelper.AddLiquid(acid, "acid", 1000000);
-                PreBuildChemHelper.SetImpurity(acid, 200, 800);
-
-                WaterHelper.AddLiquid(baseBottle, "base", 1000000);
-                PreBuildChemHelper.SetImpurity(baseBottle, 200, 800);
-
-                WaterHelper.AddLiquid(lipobond, "lipobond_agent", 600000);
-                PreBuildChemHelper.SetImpurity(lipobond, 200, 800);
+                if (!RestrictedChemicalPack.FillFromNativeBottle(alcohol, PreBuildChemHelper.CreateMiniAlcoholBottle()) ||
+                    !RestrictedChemicalPack.FillFromNativeBottle(acid, PreBuildChemHelper.CreateAcidBottle()) ||
+                    !RestrictedChemicalPack.FillFromNativeBottle(baseBottle, PreBuildChemHelper.CreateBaseBottle()) ||
+                    !RestrictedChemicalPack.FillFromNativeBottle(lipobond, PreBuildChemHelper.CreateLipobondAgentBottle())) return;
 
                 RestrictedChemicalPack.CopyStolenHeat(pack, alcohol, acid, baseBottle, lipobond);
 

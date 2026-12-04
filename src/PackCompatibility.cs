@@ -39,6 +39,11 @@ namespace ArtisanWorkshop
                     new[] { typeof(GameItem) }), postfix: Hook(nameof(RestorePackShellValue)));
                 patches.Patch(AccessTools.Method(typeof(MachineHydroponic), "SetupInputSlot",
                     new[] { typeof(GameSlotInventory) }), postfix: Hook(nameof(BlockSealedPacksInSeedSlot)));
+                patches.Patch(AccessTools.Method(typeof(CommonTooltipHelper), nameof(CommonTooltipHelper.CreateItemTypeTooltip),
+                    new[] { typeof(RichTextBuilder), typeof(GameItem) }),
+                    prefix: new HarmonyMethod(typeof(PackTypeTooltip), nameof(PackTypeTooltip.ShowItemTypes)));
+                patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.GetNegociatedValue), Type.EmptyTypes),
+                    postfix: Hook(nameof(AddPackingPremium)));
                 patches.Patch(AccessTools.Method(typeof(ContainerHelper), nameof(ContainerHelper.InitContainerItem)),
                     postfix: Hook(nameof(AllowPacksInSpecializedStorage)));
                 patches.Patch(AccessTools.Method(typeof(ContainerHelper), nameof(ContainerHelper.IsNestingAllowed),
@@ -128,6 +133,19 @@ namespace ArtisanWorkshop
             if (ContainerHelper.IsStorablePackage(__0) && __1.IsTag("BACKPACK_TAG") &&
                 !__1.IsTag("STORABLE_PACKAGE_TAG"))
                 __result = true;
+        }
+
+        private static void AddPackingPremium(GameItem __instance, ref long __result)
+        {
+            if (!ModEntry.Enabled || !Options.PackingPremium || __result <= 0 ||
+                !PlayerStore.HasInstance || !__instance.IsRootedInBackInv() ||
+                !GeneralHelper.IsItemEffectivelyOwned(__instance)) return;
+            var client = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
+            if (client == null || (client.clientIntent != StoreClient.ClientIntent.BUY &&
+                                   client.clientIntent != StoreClient.ClientIntent.SELLNBUY)) return;
+            if (IsNonEmptyContainerPack(__instance) || IsNonEmptySealedPack(__instance) ||
+                (PackHeat.IsWorkshopNativePack(__instance) && __instance.FindAllChildItems().Count > 0))
+                __result += (long)Math.Round(__result / 20.0);
         }
 
         internal static double ComputeFinalFactor(GameItem item, bool skipEventFeatures = false)

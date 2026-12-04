@@ -8,13 +8,15 @@ namespace ArtisanWorkshop
 
         internal static void MarkNativePack(GameItem pack) => pack.EnableTag(NativePackTag);
 
+        internal static bool IsWorkshopNativePack(GameItem item) =>
+            item?.identifier == PackagingRecipe.NativeSeedPacketId &&
+            (item.IsTag(NativePackTag) || DoubleClickUnpack.IsMarked(item));
+
         internal static bool IsWorkshopPack(GameItem item)
         {
             if (item == null) return false;
             if (SealedPacks.IsSealedPack(item)) return true;
-            if (item.identifier == PackagingRecipe.NativeSeedPacketId &&
-                (item.IsTag(NativePackTag) || DoubleClickUnpack.IsMarked(item)))
-                return true;
+            if (IsWorkshopNativePack(item)) return true;
             return PackItemUse.TryGetContents(item, out _);
         }
 

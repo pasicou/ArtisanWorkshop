@@ -3,6 +3,10 @@
   "locale": "pl",
   "strings": [
     {
+      "key": "tooltip_partial_types",
+      "text": "Część zawartości:"
+    },
+    {
       "key": "diagnostics_title",
       "text": "Zgłoś problem"
     },
