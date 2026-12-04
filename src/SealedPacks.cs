@@ -1293,7 +1293,10 @@ namespace ArtisanWorkshop
         {
             if (__result || __1 || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
             if (TryGetPayload(__0, out var payload) && payload.TotalItemCount() > 0)
+            {
+                PackTradeTiming.Begin(__instance, __0);
                 __result = !ClientBuysAllEntries(__instance, payload);
+            }
         }
 
         private static bool ClientBuysAllEntries(StoreClient client, SealedPayload payload)
@@ -1311,14 +1314,20 @@ namespace ArtisanWorkshop
         {
             // Match the ordinary container path using one native item per distinct payload entry.
             GameItem probe = null;
+            long start = Stopwatch.GetTimestamp();
+            long restored = start;
             try
             {
                 probe = InstantiateEntry(entry, isOwned: true);
+                restored = Stopwatch.GetTimestamp();
                 return probe != null && client.IsClientBuyingThisItem(probe);
             }
             finally
             {
-                probe?.Destroy();
+                long decided = Stopwatch.GetTimestamp();
+                if (restored == start && probe == null) restored = decided;
+                try { probe?.Destroy(); }
+                finally { PackTradeTiming.AddProbe(start, restored, decided, Stopwatch.GetTimestamp()); }
             }
         }
 

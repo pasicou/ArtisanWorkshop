@@ -1,0 +1,71 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+using UnityEngine;
+
+namespace ArtisanWorkshop
+{
+    internal static class PackTradeTiming
+    {
+        private struct Sample
+        {
+            internal int Frame, Calls, Repeats, Probes;
+            internal long Restore, Decide, Destroy;
+            internal long Total => Restore + Decide + Destroy;
+
+            internal void Append(StringBuilder report, string label)
+            {
+                double ms = 1000.0 / Stopwatch.Frequency;
+                report.AppendLine(FormattableString.Invariant(
+                    $"{label}: frame={Frame}, calls={Calls}, samePackRepeats={Repeats}, probes={Probes}, restoreMs={Restore * ms:F3}, buyerMs={Decide * ms:F3}, destroyMs={Destroy * ms:F3}"));
+            }
+        }
+
+        private static Sample current, worst;
+        private static StoreClient buyer;
+        private static readonly HashSet<int> packIds = new HashSet<int>();
+
+        internal static void Begin(StoreClient client, GameItem pack)
+        {
+            int frame = Time.frameCount;
+            if (current.Frame != frame)
+            {
+                if (current.Total > worst.Total) worst = current;
+                current = new Sample { Frame = frame };
+                packIds.Clear();
+            }
+            if (buyer != client) packIds.Clear();
+            buyer = client;
+            current.Calls++;
+            if (!packIds.Add(pack.uniqueId)) current.Repeats++;
+        }
+
+        internal static void AddProbe(long start, long restored, long decided, long destroyed)
+        {
+            current.Probes++;
+            current.Restore += restored - start;
+            current.Decide += decided - restored;
+            current.Destroy += destroyed - decided;
+        }
+
+        internal static void AppendReport(StringBuilder report)
+        {
+            if (current.Calls == 0)
+            {
+                report.AppendLine("Sealed buyer checks: none observed");
+                return;
+            }
+            current.Append(report, "Latest sealed buyer checks");
+            var peak = current.Total >= worst.Total ? current : worst;
+            peak.Append(report, "Highest measured sealed buyer time");
+        }
+
+        internal static void Reset()
+        {
+            current = worst = default;
+            buyer = null;
+            packIds.Clear();
+        }
+    }
+}
