@@ -678,7 +678,7 @@ namespace ArtisanWorkshop
                 }
             }
 
-            if (item.itemTypes != null && item.itemTypes.Count > 0)
+            if (item.itemTypes != null)
             {
                 var types = item.itemTypes.Where(t => !string.IsNullOrEmpty(t)).Distinct(StringComparer.Ordinal).ToList();
                 types.Sort(StringComparer.Ordinal);
@@ -852,6 +852,21 @@ namespace ArtisanWorkshop
             GameItem item = DirectoryMaster.Item(entry.Identifier, isOwned);
             if (item == null) return null;
 
+            bool restored = false;
+            try
+            {
+                RestoreEntryState(item, entry);
+                restored = true;
+                return item;
+            }
+            finally
+            {
+                if (!restored) item.Destroy();
+            }
+        }
+
+        private static void RestoreEntryState(GameItem item, SealedEntry entry)
+        {
             item.unitCount = Math.Max(1, entry.UnitCount);
             if (entry.Name != null) item.name = entry.Name;
             if (entry.ShortDescription != null) item.shortDescription = entry.ShortDescription;
@@ -914,19 +929,19 @@ namespace ArtisanWorkshop
             if ((entry.ColdFlags & 4) != 0) item.EnableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
             else item.DisableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
 
-            // Replace persistent features cleanly with saved features.
+            // Match native save loading: attach saved features without replaying condition actions.
             item.itemFeatures.RemoveAll(f => !IsTransientFeature(f));
             if (entry.Features != null)
             {
                 foreach (var sf in entry.Features)
                 {
-                    var restored = RestoreFeature(sf);
-                    if (restored != null) item.AddItemFeature(restored);
+                    var feature = RestoreFeature(sf);
+                    feature.parentItemUniqueId = item.GetUniqueID();
+                    item.itemFeatures.Add(feature);
                 }
             }
 
             item.ValidateShapeState();
-            return item;
         }
 
         private static ItemFeature RestoreFeature(SealedFeature sf)
@@ -945,6 +960,8 @@ namespace ArtisanWorkshop
             if (!string.IsNullOrEmpty(sf.Tool)) feature.SetTool(sf.Tool);
             feature.SetFeatureDiscovered(sf.Discovered);
 
+            // Set the saved flag while the feature has no condition action to execute.
+            if (sf.Exposed) feature.SetExposed(true);
             if (sf.UseCondition)
             {
                 ItemCondition real = ResolveCondition(sf.Category, sf.RealConditionId, sf.RealConditionDisplay,
@@ -961,7 +978,6 @@ namespace ArtisanWorkshop
                 feature.SetPreExposedValueMod(sf.PreExposeValueModifier, sf.UsePreExposeValue);
             }
 
-            if (sf.Exposed) feature.SetExposed(true);
             return feature;
         }
 
@@ -1377,31 +1393,63 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled || client == null || pack == null || LockHelper.IsCurrentlyLocked(pack)) return;
             if (!TryGetPayload(pack, out var payload)) return;
 
-            bool changed = false;
+            var revealed = new SealedPayload { Version = payload.Version };
+            var confrontations = new List<Dialogue>();
+            bool isOwned = GeneralHelper.IsItemOwned(pack);
             foreach (var entry in payload.Entries)
             {
-                if (entry.Quantity <= 0 || entry.Features == null) continue;
-                foreach (var sf in entry.Features)
-                {
-                    if (!CanClientExposeSealedFeature(client, sf)) continue;
-                    var probeFeature = RestoreFeature(sf);
-                    Dialogue confront = probeFeature.GetClientExposeDialog();
-                    if (confront != null)
-                        DialogUIManager.Instance.StartDialogue(client.AttachConfrontResume(confront));
-                    if (!client.isAug)
-                        StoreReputation.ModReputation(client.clientFaction, -4);
-                    sf.Exposed = true;
-                    changed = true;
-                    // Clear useCondition on the detached probe before calling ExposeFeature so SetExposed
-                    // only triggers audio/UI without invoking condition actions on a null parent item.
-                    probeFeature.useCondition = false;
-                    probeFeature.ExposeFeature(lowkey: true, playBad: true);
-                }
+                revealed.AddEntry(RevealEntry(client, entry, isOwned, confrontations));
             }
-            if (changed)
+            if (confrontations.Count == 0) return;
+
+            WritePayload(pack, revealed);
+            foreach (Dialogue confront in confrontations)
             {
-                WritePayload(pack, payload);
-                NegociationUIManager.Instance?.RefreshUI();
+                if (confront != null)
+                    DialogUIManager.Instance.StartDialogue(client.AttachConfrontResume(confront));
+                if (!client.isAug)
+                    StoreReputation.ModReputation(client.clientFaction, -4);
+                EmporiumAudioPlayer.Instance?.audioExposeScam?.Play();
+            }
+            NegociationUIManager.Instance?.RefreshUI();
+        }
+
+        private static SealedEntry RevealEntry(StoreClient client, SealedEntry entry, bool isOwned,
+            List<Dialogue> confrontations)
+        {
+            if (entry.Quantity <= 0 || entry.Features == null) return entry;
+
+            GameItem probe = null;
+            bool changed = false;
+            try
+            {
+                foreach (var saved in entry.Features)
+                {
+                    if (!CanClientExposeSealedFeature(client, saved)) continue;
+                    probe ??= InstantiateEntry(entry, isOwned);
+                    if (probe == null) return entry;
+                    var feature = probe.FindItemFeatureByID(saved.Id);
+                    if (feature == null || feature.IsExposed()) continue;
+
+                    // The vanilla cigarette dialogue otherwise searches the store for this detached item.
+                    Dialogue confront = feature.category == "CATEGORY_GENUINE_CIGARETTE"
+                        ? InsCigaretteHelper.GetCustomerConfrontDialogue(probe)
+                        : feature.GetClientExposeDialog();
+                    var condition = feature.useCondition ? feature.realCondition : null;
+                    bool usesCondition = feature.useCondition;
+                    feature.useCondition = false;
+                    feature.SetExposed(true);
+                    feature.useCondition = usesCondition;
+                    feature.isExposing = false;
+                    condition?.ExecuteOnActivateAction(probe);
+                    confrontations.Add(confront);
+                    changed = true;
+                }
+                return changed ? CaptureEntry(probe, entry.Quantity) : entry;
+            }
+            finally
+            {
+                probe?.Destroy();
             }
         }
 
