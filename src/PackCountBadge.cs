@@ -93,24 +93,11 @@ namespace ArtisanWorkshop
             capacity = 0;
             if (item == null || item.isDebugMenu) return false;
 
-            if (PackItemUse.TryGetContents(item, out var contents))
-            {
-                foreach (GameItem child in contents.childItems)
-                    if (child != null) count += Math.Max(1, child.unitCount);
-                var recipe = PackagingRecipe.FindByOutputId(item.identifier);
-                capacity = recipe != null && !recipe.UsesGridPacking ? recipe.Count : 0;
-                return true;
-            }
-
-            if (SealedPacks.TryGetPayload(item, out var payload))
-            {
-                count = payload.TotalItemCount();
-                var recipe = PackagingRecipe.FindByOutputId(item.identifier);
-                capacity = recipe != null && !recipe.UsesGridPacking ? recipe.Count : 0;
-                return true;
-            }
-
-            return false;
+            if (!PackContentsView.TryRead(item, out var view)) return false;
+            count = view.CountUnits();
+            var recipe = PackagingRecipe.FindByOutputId(item.identifier);
+            capacity = recipe != null && !recipe.UsesGridPacking ? recipe.Count : 0;
+            return true;
         }
 
         internal static void AddTooltip(RichTextBuilder builder, GameItem item)

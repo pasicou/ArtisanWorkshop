@@ -34,13 +34,12 @@ namespace ArtisanWorkshop
         {
             if (!ModEntry.Enabled || __1 == null) return true;
             bool nativePack = PackHeat.IsWorkshopNativePack(__1);
-            if (!PackItemUse.TryGetContents(__1, out var contents) && !nativePack &&
-                !SealedPacks.IsSealedPack(__1)) return true;
+            if (!PackContentsView.TryRead(__1, out var view) && !nativePack) return true;
 
             var counts = new TypeCounts();
-            if (contents != null)
+            if (view.Inventory != null)
             {
-                foreach (GameItem item in contents.childItems)
+                foreach (GameItem item in view.Inventory.childItems)
                     counts.Add(item.GetGameItemType(), item.unitCount);
             }
             else if (nativePack)
@@ -48,9 +47,9 @@ namespace ArtisanWorkshop
                 foreach (GameItem item in __1.FindAllChildItems())
                     counts.Add(item.GetGameItemType(), item.unitCount);
             }
-            else if (SealedPacks.TryGetPayload(__1, out var payload))
+            else if (view.Payload != null)
             {
-                foreach (var entry in payload.Entries)
+                foreach (var entry in view.Payload.Entries)
                     counts.Add(entry.ItemTypes, entry.Quantity);
             }
             if (counts.Total == 0) return true;

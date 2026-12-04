@@ -34,6 +34,7 @@ namespace ArtisanWorkshop
         {
             Events.Clear();
             BlenderDiagnostics.Reset();
+            PackTradeTiming.Reset();
             returnBefore = null;
             returnAfter = null;
             window?.Close();
@@ -180,6 +181,7 @@ namespace ArtisanWorkshop
             report.AppendLine(returnBefore ?? "(no beginning observed)");
             report.AppendLine(returnAfter ?? "(no ending observed)");
             BlenderDiagnostics.AppendReport(report);
+            PackTradeTiming.AppendReport(report);
             report.AppendLine("Recent workshop events:");
             foreach (string entry in Events) report.AppendLine(entry);
             return report.ToString();
