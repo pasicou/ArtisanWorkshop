@@ -32,7 +32,7 @@
     },
     {
       "key": "settings_pure_grade_tip",
-      "text": "Leki o czystości 100% mogą otrzymać klasę «Absolutna czystość» (+250% wartości, towar luksusowy). Zmiana w menu głównym działa po wczytaniu; w grze wymaga {0}."
+      "text": "Leki i kawa o czystości 100% mogą otrzymać klasę «Absolutna czystość» (+250% wartości, towar luksusowy). Zmiana w menu głównym działa po wczytaniu; w grze wymaga {0}."
     },
     {
       "key": "settings_drug_recipes_label",

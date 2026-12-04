@@ -4,7 +4,7 @@
 
 ## 当前版本与验收
 
-- **12 月 3–4 日反馈接续。** 本轮五个候选提交、保留的设计决定与缺证据事项见[对话归档](archive/2026-12-04-反馈接续.md)。至纯咖啡已确认根因，仍待实现，见[当前待办](当前待办.md#已确认根因待实现)。
+- **0.1.29 工坊更新已准备**（2026-12-04，条目 `3844812991`）。汇入前五个反馈候选及至纯咖啡修复。打包脚本核对了 143 个运行文件和 ZIP，离线权限扫描通过 1035 个方法体。实机、游戏内 `mod-scan` 和上传待执行。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.29/ArtisanWorkshop-v0.1.29.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.29/upload-update.vdf)、[完整检查](../publish/ArtisanWorkshop/prepared/0.1.29/release-checks.txt)和[反馈归档](archive/2026-12-04-反馈接续.md)。
 
 - **固定件数预排与嵌套密封估价候选**（2026-12-04）。固定件数从首箱查离线模板，含试纸、净水药片和原版营养果种子包。原版统计外层容器内货时补齐嵌套密封估价，丢包诊断单列机器投料格。见[项目入口](项目入口.md#固定件数预排与嵌套密封估价)及[独立候选](dist/packing-templates-valuation-test/ArtisanWorkshop)。
 

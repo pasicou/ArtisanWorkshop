@@ -28,11 +28,11 @@
     },
     {
       "key": "settings_pure_grade_label",
-      "text": "Absolute Pure Medicine Grade"
+      "text": "Absolute Pure Grade"
     },
     {
       "key": "settings_pure_grade_tip",
-      "text": "100% pure medicine can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}."
+      "text": "Medicine and brewed coffee at 100% purity can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}."
     },
     {
       "key": "settings_drug_recipes_label",

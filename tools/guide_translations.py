@@ -97,8 +97,8 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "进档前生效（均默认关闭，进档后修改需重启）",
             "ot_b2": (
-                "· 药品「至纯级」纯度分级\n"
-                "100% 纯度药品可评为「至纯级」，估价 +250% 并归为奢侈品。\n\n"
+                "· 「至纯级」纯度分级\n"
+                "100% 纯度的药品和精萃咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。\n\n"
                 "· 山奈德片与避孕药制作\n"
                 "开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。\n\n"
                 "· 大容量滤水容器\n"
@@ -238,8 +238,8 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "Before Loading Save (All Off; Restart In-Game)",
             "ot_b2": (
-                "· Absolute Pure Medicine Grade\n"
-                "100% pure medicine can earn Absolute Pure (+250% value, Luxury tag).\n\n"
+                "· Absolute Pure Grade\n"
+                "100% pure medicine and brewed coffee can earn Absolute Pure (+250% value, Luxury tag).\n\n"
                 "· Zyanide & Birth Control Crafting\n"
                 "Enables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n\n"
                 "· Multi-Filter Water Containers\n"
@@ -379,7 +379,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h2": "Avant chargement (Désactivés ; redémarrer)",
             "ot_b2": (
                 "· Grade « Pureté absolue »\n"
-                "Les médicaments purs à 100 % gagnent Pureté absolue (+250 % valeur, Luxe).\n\n"
+                "Les médicaments et le café purs à 100 % gagnent Pureté absolue (+250 % valeur, Luxe).\n\n"
                 "· Fabrication : Zyanide & contraceptifs\n"
                 "Active les deux chaînes et notes. Retirez objets et liquides avant de désactiver.\n\n"
                 "· Contenants d'eau multi-filtres\n"
@@ -519,7 +519,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h2": "Vor Spielstand (Aus; im Spiel Neustart)",
             "ot_b2": (
                 "· Reinheitsgrad „Absolut rein“\n"
-                "100 % reine Medizin erhält Absolut rein (+250 % Wert, Luxus).\n\n"
+                "Medikamente und Kaffee mit 100 % Reinheit erhalten Absolut rein (+250 % Wert, Luxus).\n\n"
                 "· Zyanid- & Antibabypillen-Herstellung\n"
                 "Aktiviert beide Rezeptketten und Notizen. Vor Deaktivierung Artikel/Flüssigkeiten entfernen.\n\n"
                 "· Mehrfachfilter-Wasserbehälter\n"
@@ -656,8 +656,8 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "ロード前反映（初期オフ・ゲーム内変更は再起動）",
             "ot_b2": (
-                "・薬品「至純級」グレード\n"
-                "純度100%の薬品が「至純級」（価値+250%、贅沢品）になります。\n\n"
+                "・「至純級」グレード\n"
+                "純度100%の薬品とコーヒーが「至純級」（価値+250%、贅沢品）になります。\n\n"
                 "・ジアン化物錠剤＆避妊薬の製作\n"
                 "2系統の化学反応とレシピメモを追加。オフ前に既存セーブの関連品と液体を処分してください。\n\n"
                 "・大容量ろ過水容器\n"
@@ -797,7 +797,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h2": "Przed wczytaniem (Wył.; w grze restart)",
             "ot_b2": (
                 "· Klasa «Absolutna czystość»\n"
-                "Leki 100% czystości otrzymują Absolutną czystość (+250% wartości, Luksus).\n\n"
+                "Leki i kawa o czystości 100% otrzymują Absolutną czystość (+250% wartości, Luksus).\n\n"
                 "· Wytwarzanie zyjanku i antykoncepcji\n"
                 "Włącza oba łańcuchy i notatki. Usuń przedmioty i płyny przed wyłączeniem.\n\n"
                 "· Wielofiltrowe pojemniki na wodę\n"
@@ -937,7 +937,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h2": "До загрузки (выкл.; в игре перезапуск)",
             "ot_b2": (
                 "· Класс «Абсолютная чистота»\n"
-                "Препараты чистотой 100% получают Абсолютную чистоту (+250% цены, Роскошь).\n\n"
+                "Препараты и кофе чистотой 100% получают Абсолютную чистоту (+250% цены, Роскошь).\n\n"
                 "· Производство зианида и контрацептивов\n"
                 "Включает обе цепочки и рецепты. Уберите связанные предметы и жидкости до отключения.\n\n"
                 "· Ёмкости с несколькими фильтрами\n"
@@ -1077,7 +1077,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h2": "Antes de cargar (No; reiniciar en partida)",
             "ot_b2": (
                 "· Grado «Pureza absoluta»\n"
-                "Medicinas al 100 % obtienen Pureza absoluta (+250 % valor, Lujo).\n\n"
+                "Medicamentos y café al 100 % obtienen Pureza absoluta (+250 % valor, Lujo).\n\n"
                 "· Fabricación de zianirina y anticonceptivos\n"
                 "Activa ambas cadenas y notas. Limpia objetos y líquidos antes de desactivar.\n\n"
                 "· Recipientes de agua multifiltro\n"

@@ -68,6 +68,7 @@ namespace ArtisanWorkshop
             else if (purity >= 30.0) grade = ItemConditionList.CreateJunkGrade();
             else grade = ItemConditionList.CreateStarchGrade();
             ChemicalProductHelper.SetPurityFeature(product, grade);
+            PureGrade.ApplyToGradedProduct(product);
         }
     }
 }

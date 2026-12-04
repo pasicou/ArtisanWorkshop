@@ -32,7 +32,7 @@
     },
     {
       "key": "settings_pure_grade_tip",
-      "text": "100 % reine Medizin kann den Grad „Absolut rein“ erhalten (+250 % Wert, Luxus-Tag). Im Hauptmenü beim Laden wirksam; im Spiel erfordert dies {0}."
+      "text": "Medikamente und Kaffee mit 100 % Reinheit können den Grad „Absolut rein“ erhalten (+250 % Wert, Luxus-Tag). Im Hauptmenü beim Laden wirksam; im Spiel erfordert dies {0}."
     },
     {
       "key": "settings_drug_recipes_label",
