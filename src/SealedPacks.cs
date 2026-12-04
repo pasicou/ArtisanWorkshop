@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using HarmonyLib;
@@ -306,7 +307,7 @@ namespace ArtisanWorkshop
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
-                    postfix: Hook(nameof(AddSealedChildValue)));
+                    postfix: Hook(nameof(AddSealedChildValue)), transpiler: Hook(nameof(ValueNestedSealedContents)));
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetRefreshedValue), Type.EmptyTypes),
                     postfix: Hook(nameof(AddSealedRefreshedValue)));
@@ -1131,12 +1132,43 @@ namespace ArtisanWorkshop
         private static void AddSealedChildValue(GameItem __instance, bool useMarkup, bool includeEvents,
             bool forceMarkup, bool inheritClientMods, ref int __result)
         {
-            if (!ModEntry.Enabled || !TryGetPayload(__instance, out var payload) || payload.Entries.Count == 0) return;
-
+            if (!ModEntry.Enabled || !IsSealedPack(__instance)) return;
             long extraMarketMod = inheritClientMods ? __instance.GetInheritableClientMarketMod() : 0L;
-            bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(__instance, out _);
-            bool applyStolenDiscount = !GeneralHelper.IsItemOwned(__instance) && IsBuyingStolenDiscountActive(__instance);
-            bool applyRetailMarkup = ((__instance.IsApplyMarkUp() && useMarkup) || forceMarkup);
+            __result += (int)GetSealedContentsValue(__instance, useMarkup, includeEvents, forceMarkup, extraMarketMod);
+        }
+
+        private static IEnumerable<CodeInstruction> ValueNestedSealedContents(IEnumerable<CodeInstruction> instructions)
+        {
+            var code = instructions.ToList();
+            var getValue = AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentValue),
+                new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(long) });
+            var calls = code.Where(instruction => instruction.Calls(getValue)).ToArray();
+            if (calls.Length != 1)
+            {
+                Debug.LogWarning("[ArtisanWorkshop] Native child valuation changed; nested sealed valuation is unavailable.");
+                return code;
+            }
+            calls[0].opcode = OpCodes.Call;
+            calls[0].operand = AccessTools.Method(typeof(SealedPacks), nameof(GetNestedItemValue));
+            return code;
+        }
+
+        private static long GetNestedItemValue(GameItem child, bool useMarkup, bool withChild, bool includeEvents,
+            bool forceMarkup, long extraMarketMod)
+        {
+            long value = child.GetCurrentValue(useMarkup, withChild, includeEvents, forceMarkup, extraMarketMod);
+            if (ModEntry.Enabled && !withChild && IsSealedPack(child))
+                value += GetSealedContentsValue(child, useMarkup, includeEvents, forceMarkup, extraMarketMod);
+            return value;
+        }
+
+        private static long GetSealedContentsValue(GameItem pack, bool useMarkup, bool includeEvents, bool forceMarkup,
+            long extraMarketMod)
+        {
+            if (!TryGetPayload(pack, out var payload) || payload.Entries.Count == 0) return 0L;
+            bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(pack, out _);
+            bool applyStolenDiscount = !GeneralHelper.IsItemOwned(pack) && IsBuyingStolenDiscountActive(pack);
+            bool applyRetailMarkup = forceMarkup || (useMarkup && pack.IsApplyMarkUp());
             List<StoreEvent> activeEvents = includeEvents && StoreStation.Instance?.storeEventManager != null
                 ? StoreStation.Instance.storeEventManager.GetActiveEvents()
                 : null;
@@ -1149,17 +1181,25 @@ namespace ArtisanWorkshop
                     applyContrabandMarkup, applyStolenDiscount);
                 total += unitVal * entry.Quantity;
             }
-            __result += (int)total;
+            return total;
         }
 
         private static void AddSealedRefreshedValue(GameItem __instance, ref long __result)
         {
-            if (!ModEntry.Enabled || !TryGetPayload(__instance, out var payload) || payload.Entries.Count == 0) return;
+            if (!ModEntry.Enabled || (!IsSealedPack(__instance) && __instance.contentWindow == null)) return;
             List<StoreEvent> activeEvents = StoreStation.Instance?.storeEventManager != null
                 ? StoreStation.Instance.storeEventManager.GetActiveEvents()
                 : null;
-            bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(__instance, out _);
+            if (IsSealedPack(__instance)) __result += GetSealedRefreshedContents(__instance, activeEvents);
+            if (__instance.contentWindow != null)
+                foreach (GameItem child in __instance.FindAllChildItems())
+                    if (IsSealedPack(child)) __result += GetSealedRefreshedContents(child, activeEvents);
+        }
 
+        private static long GetSealedRefreshedContents(GameItem pack, List<StoreEvent> activeEvents)
+        {
+            if (!TryGetPayload(pack, out var payload)) return 0L;
+            bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(pack, out _);
             long total = 0L;
             foreach (SealedEntry entry in payload.Entries)
             {
@@ -1167,7 +1207,7 @@ namespace ArtisanWorkshop
                 total += EvaluateEntryValue(entry, activeEvents, applyRetailMarkup: false, extraMarketMod: 0L,
                     applyContrabandMarkup, applyStolenDiscount: false) * entry.Quantity;
             }
-            __result += total;
+            return total;
         }
 
         private static long EvaluateEntryValue(SealedEntry entry, List<StoreEvent> activeEvents,

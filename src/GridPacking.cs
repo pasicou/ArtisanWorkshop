@@ -50,6 +50,16 @@ namespace ArtisanWorkshop
             return area;
         }
 
+        internal static bool SameFootprint(GridShape shape, GridShape other)
+        {
+            if (shape == null || shape.width != other.width || shape.height != other.height ||
+                shape.GetOutsideBounds() != other.GetOutsideBounds()) return false;
+            for (int y = 0; y < shape.height; y++)
+                for (int x = 0; x < shape.width; x++)
+                    if (shape.GetLocal(x, y) != other.GetLocal(x, y)) return false;
+            return true;
+        }
+
         private readonly int capacity;
         private readonly int[] areas;
         private readonly List<Option>[] byCell;

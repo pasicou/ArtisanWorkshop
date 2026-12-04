@@ -75,40 +75,49 @@ namespace ArtisanWorkshop
                 carrySlots.UnionWith(GraphUtils.FindAllChildrenType<GameItem>(entry.afterhourPocketSlotInvBackpack));
                 carrySlots.UnionWith(GraphUtils.FindAllChildrenType<GameItem>(entry.afterhourPocketSlotInvRight));
                 var groundSlots = new HashSet<GameItem>(GraphUtils.FindAllChildrenType<GameItem>(entry.afterhourInventory));
+                var machineInput = new HashSet<GameItem>();
                 var machineOutput = new HashSet<GameItem>();
                 int machines = 0;
                 foreach (GameItem item in storeItems)
                 {
                     if (item.identifier != PackagingMachine.Id) continue;
                     machines++;
-                    if (item.contentWindow?.childElement is MachineryPanelRow row && row.GetPanel("output") is MachineryPanel panel)
+                    if (item.contentWindow?.childElement is MachineryPanelRow row)
                     {
-                        var storage = new List<GraphNodeStorage>();
-                        panel.CollectStorage(storage);
-                        foreach (GraphNodeStorage node in storage)
-                            if (node is GameInventory output)
-                                machineOutput.UnionWith(output.childItems);
+                        CollectPanelItems(row, "storage", machineInput);
+                        CollectPanelItems(row, "output", machineOutput);
                     }
                 }
 
                 var pockets = new PackCounts();
                 var ground = new PackCounts();
+                var inputPacks = new PackCounts();
                 var outputPacks = new PackCounts();
                 var other = new PackCounts();
                 foreach (GameItem item in storeItems)
                 {
                     if (machineOutput.Contains(item)) outputPacks.Add(item);
+                    else if (machineInput.Contains(item)) inputPacks.Add(item);
                     else if (carrySlots.Contains(item)) pockets.Add(item);
                     else if (groundSlots.Contains(item)) ground.Add(item);
                     else other.Add(item);
                 }
                 return $"carried {pockets}, outing ground {ground}, packaging machines {machines}, " +
-                    $"output {outputPacks}, other store slots {other}";
+                    $"input {inputPacks}, output {outputPacks}, other store slots {other}";
             }
             catch (Exception error)
             {
                 return "snapshot unavailable (" + error.GetType().Name + ")";
             }
+        }
+
+        private static void CollectPanelItems(MachineryPanelRow row, string panelId, HashSet<GameItem> items)
+        {
+            if (!(row.GetPanel(panelId) is MachineryPanel panel)) return;
+            var storage = new List<GraphNodeStorage>();
+            panel.CollectStorage(storage);
+            foreach (GraphNodeStorage node in storage)
+                if (node is GameInventory inventory) items.UnionWith(inventory.childItems);
         }
 
         private struct PackCounts
