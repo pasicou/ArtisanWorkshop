@@ -1,4 +1,4 @@
-"""Build the mixed-size packing table from Probably Stolen's original atlas mip data."""
+"""Build shared packing tables from Probably Stolen's original atlas mip data."""
 
 import argparse
 import base64
@@ -11,7 +11,7 @@ from time import perf_counter
 PROJECT = Path(__file__).resolve().parents[1]
 RESOURCES = PROJECT / "resources"
 TEMPLATE_FILE = RESOURCES / "grid-packing-templates.tsv"
-VERSION = "# grid-packing-templates v1"
+VERSION = "# grid-packing-templates v2"
 GRID_SIZE = 16
 SPRITES = {
     "raw_meat": ("items_food", ("raw_meat",)),
@@ -48,7 +48,7 @@ class Shape:
         return f"{self.width}:{self.cells}"
 
 
-def read_shapes(assets):
+def read_shapes(assets, fixed_recipes):
     sys.path.insert(0, str(PROJECT.parent / "tools" / "pyenv"))
     import UnityPy
 
@@ -56,34 +56,47 @@ def read_shapes(assets):
     names = {name for _, name in wanted}
     env = UnityPy.load(str(assets))
     atlas_data = {}
+    texture_names = {}
     shapes = {}
+    fixed_shapes = set()
     for obj in env.objects:
         if obj.type.name != "Sprite":
             continue
         sprite = obj.read()
-        if sprite.m_Name not in names:
-            continue
-        texture = sprite.m_RD.texture.read()
-        key = (texture.m_Name, sprite.m_Name)
-        if key not in wanted:
-            continue
-        if key in shapes:
-            raise ValueError(f"Duplicate sprite {key}")
         rect = sprite.m_Rect
         dimensions = (rect.x, rect.y, rect.width, rect.height)
+        mixed = sprite.m_Name in names
+        if not mixed and (rect.width < GRID_SIZE or rect.height < GRID_SIZE or
+                          not any(fits_box(rect.width / GRID_SIZE, rect.height / GRID_SIZE, w, h)
+                                  for w, h, _ in fixed_recipes)):
+            continue
         if any(value % GRID_SIZE for value in dimensions) or sprite.m_RD.textureRect != rect:
-            raise ValueError(f"Unexpected sprite rectangle for {key}: {rect}")
-        if texture.m_Name not in atlas_data:
+            continue
+        pointer = sprite.m_RD.texture
+        if not pointer.m_PathID:
+            continue
+        texture_id = (pointer.m_FileID, pointer.m_PathID)
+        if texture_id not in texture_names:
+            texture = pointer.read()
+            texture_names[texture_id] = texture.m_Name
+        atlas = texture_names[texture_id]
+        key = (atlas, sprite.m_Name)
+        if key not in wanted and not atlas.startswith(("items_", "water_container")):
+            continue
+        if texture_id not in atlas_data:
+            texture = pointer.read()
             # RGBA32 standard mip chain, with rows stored bottom-up in the asset.
             if texture.m_TextureFormat != 4 or texture.m_MipCount <= 4:
-                raise ValueError(f"Expected RGBA32 with mip 4 for {key}")
+                if key in wanted:
+                    raise ValueError(f"Expected RGBA32 with mip 4 for {key}")
+                continue
             offset = 4 * sum((texture.m_Width >> mip) * (texture.m_Height >> mip) for mip in range(4))
             width, height = texture.m_Width >> 4, texture.m_Height >> 4
             pixels = texture.get_image_data()[offset:offset + 4 * width * height]
             if len(pixels) != 4 * width * height:
                 raise ValueError(f"Incomplete mip 4 for {key}")
-            atlas_data[texture.m_Name] = (width, height, pixels[3::4])
-        atlas_width, atlas_height, alpha = atlas_data[texture.m_Name]
+            atlas_data[texture_id] = (width, height, pixels[3::4])
+        atlas_width, atlas_height, alpha = atlas_data[texture_id]
         x, y, width, height = (int(value) // GRID_SIZE for value in dimensions)
         if x < 0 or y < 0 or width < 1 or height < 1 or x + width > atlas_width or y + height > atlas_height:
             raise ValueError(f"Out-of-bounds mip 4 rectangle for {key}")
@@ -92,10 +105,19 @@ def read_shapes(assets):
             for row in range(height) for column in range(width)
         )
         shape = Shape(width, cells)
-        if not shape.area:
-            raise ValueError(f"Empty sprite {key}")
-        shapes[key] = shape
-    return {item: {shapes[atlas, name] for name in variants} for item, (atlas, variants) in SPRITES.items()}
+        if key in wanted:
+            if not shape.area or key in shapes:
+                raise ValueError(f"Empty or duplicate sprite {key}")
+            shapes[key] = shape
+        if shape.area and any(shape.area * count <= w * h and fits_box(width, height, w, h)
+                              for w, h, count in fixed_recipes):
+            fixed_shapes.add(shape)
+    mixed_shapes = {item: {shapes[atlas, name] for name in variants} for item, (atlas, variants) in SPRITES.items()}
+    return mixed_shapes, fixed_shapes
+
+
+def fits_box(width, height, box_width, box_height):
+    return (width <= box_width and height <= box_height) or (height <= box_width and width <= box_height)
 
 
 def read_recipes(shapes):
@@ -110,6 +132,20 @@ def read_recipes(shapes):
             kinds, key=lambda shape: (-shape.area, shape.descriptor)
         )))
     return recipes
+
+
+def read_fixed_recipes():
+    recipes = set()
+    for line in (RESOURCES / "packaging.tsv").read_text(encoding="utf-8-sig").splitlines():
+        fields = line.split("\t")
+        if len(fields) < 11 or fields[4] != "active" or not fields[5] or any(fields[13:]):
+            continue
+        if not fields[6] or not fields[7]:
+            continue
+        width, height, count = int(fields[6]), int(fields[7]), int(fields[5])
+        if width * height <= 256:
+            recipes.add((width, height, count))
+    return sorted(recipes)
 
 
 def combinations(areas, capacity):
@@ -253,6 +289,30 @@ def validate_table(width, height, shapes, records):
     return feasible
 
 
+def fixed_rows(recipes, shapes):
+    # Stock factories also create solid rectangular shapes directly, without reading an atlas.
+    for width, height, count in recipes:
+        candidates = set(shapes)
+        for w in range(1, max(width, height) + 1):
+            for h in range(1, width * height // (count * w) + 1):
+                if fits_box(w, h, width, height):
+                    candidates.add(Shape(w, "1" * (w * h)))
+        for shape in sorted(candidates, key=lambda s: s.descriptor):
+            if shape.area * count > width * height or not fits_box(shape.width, shape.height, width, height):
+                continue
+            by_cell = placement_options(width, height, (shape,))
+            layout = solve(by_cell, (count,), width * height - count * shape.area)
+            if layout is None:
+                continue
+            records = bytearray(value for _, position, transform in layout for value in (position, transform))
+            payload = base64.b64encode(records).decode("ascii")
+            decoded = base64.b64decode(payload, validate=True)
+            if len(decoded) != count * 2:
+                raise ValueError("Incorrect fixed layout length")
+            validate_layout(width, height, (shape,), [(0, pos, move) for pos, move in zip(decoded[::2], decoded[1::2])])
+            yield f"{width}\t{height}\t{shape.descriptor}\t{count}\t{payload}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, default=Path(
@@ -261,7 +321,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify that the committed table is reproducible")
     args = parser.parse_args()
     started = perf_counter()
-    shapes = read_shapes(args.assets)
+    fixed_recipes = read_fixed_recipes()
+    shapes, fixed_shapes = read_shapes(args.assets, fixed_recipes)
     recipes = read_recipes(shapes)
     lines = [VERSION]
     tables = tuple(dict.fromkeys(recipes.values()))
@@ -276,6 +337,9 @@ def main():
     for item, (width, height, kinds) in recipes.items():
         qualified = sum(1 for _ in combinations(tuple(shape.area for shape in kinds), width * height))
         print(f"{item}: {qualified} area-qualified combinations")
+    fixed = list(fixed_rows(fixed_recipes, fixed_shapes))
+    lines.extend(fixed)
+    print(f"{len(fixed)} fixed layouts across {len(fixed_recipes)} box and count combinations")
     data = ("\n".join(lines) + "\n").encode("ascii")
     if args.check:
         if TEMPLATE_FILE.read_bytes() != data:

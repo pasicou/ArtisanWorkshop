@@ -34,6 +34,7 @@ namespace ArtisanWorkshop
             internal long CheckTicks;
             internal long MoveTicks;
             internal long OutputTicks;
+            internal int FixedTemplates;
         }
 
         private struct BatchEntry
@@ -52,6 +53,10 @@ namespace ArtisanWorkshop
                 PlannedShape = plannedShape;
                 OriginalShape = plannedShape == null ? null : item.modifiedShape.Clone();
             }
+
+            internal BatchEntry At(GridPacking.Placement placement) =>
+                new BatchEntry(Item, OriginalParent, SourceContainer, new GridShapeBuilder(Item.modifiedShape)
+                    .SetTransform(placement.X, placement.Y, placement.Flipped, placement.Orientation));
         }
 
         private sealed class ShapeGroup
@@ -120,9 +125,7 @@ namespace ArtisanWorkshop
                     GameItem item = group.Items[--counts[placement.Kind]];
                     if (item.parentInventory != input || !IsPackableItem(recipe, item) ||
                         item.modifiedShape == null || GridPacking.ShapeKey(item.modifiedShape) != group.Key) return null;
-                    var shape = new GridShapeBuilder(item.modifiedShape)
-                        .SetTransform(placement.X, placement.Y, placement.Flipped, placement.Orientation);
-                    batch.Add(new BatchEntry(item, input, null, shape));
+                    batch.Add(new BatchEntry(item, input, null).At(placement));
                 }
                 return batch;
             }
@@ -429,7 +432,7 @@ namespace ArtisanWorkshop
                 {
                     string counts = string.Join(", ", produced.Select(pair => pair.Key + "=" + pair.Value));
                     string summary = FormattableString.Invariant(
-                        $"[{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}");
+                        $"[{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} fixedTemplates={timing.FixedTemplates} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}");
                     WorkshopDiagnostics.Record("pack complete " + summary);
                     Debug.Log("[ArtisanWorkshop] Pack " + summary);
                 }
@@ -530,34 +533,6 @@ namespace ArtisanWorkshop
                     }
                 }
 
-                if (recipe.UsesGridPacking)
-                {
-                    if (!PackItemUse.TryGetContents(pack, out GameInventory contents)) return false;
-                    foreach (BatchEntry entry in batch)
-                    {
-                        if (entry.Item.parentInventory != input || !IsPackableItem(recipe, entry.Item)) return false;
-                        long start = Stopwatch.GetTimestamp();
-                        SlotMarker slot = contents.TryInventorySlot(entry.Item, entry.PlannedShape);
-                        timing.CheckTicks += Stopwatch.GetTimestamp() - start;
-                        start = Stopwatch.GetTimestamp();
-                        bool moved = TryMoveWholeItem(slot, entry.Item);
-                        timing.MoveTicks += Stopwatch.GetTimestamp() - start;
-                        if (!moved) return false;
-                    }
-                    foreach (BatchEntry entry in batch)
-                    {
-                        GridShape actual = entry.Item.modifiedShape;
-                        GridShape planned = entry.PlannedShape;
-                        if (entry.Item.parentInventory != contents || actual == null || actual.minX != planned.minX || actual.minY != planned.minY ||
-                            actual.orientation != planned.orientation || actual.flipped != planned.flipped ||
-                            GridPacking.ShapeKey(actual) != GridPacking.ShapeKey(planned)) return false;
-                    }
-                    if (!Publish(pack, ref timing) || !PayForPack()) return false;
-                    DoubleClickUnpack.MarkIfEnabled(pack);
-                    finished = true;
-                    return true;
-                }
-
                 if (recipe.OutputId == LargeWaterFilter.Id)
                     LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch), LargeWaterFilter.VanillaMaxDurability);
                 else if (recipe.OutputId == LargeWaterFilter.FabricId)
@@ -575,12 +550,29 @@ namespace ArtisanWorkshop
                     return true;
                 }
 
+                PackItemUse.TryGetContents(pack, out GameInventory contents);
+                if (recipe.UsesGridPacking && contents == null) return false;
+                if (recipe.UsesNativeOutput && contents == null)
+                {
+                    var grids = GraphUtils.FindAllChildrenType<GameGridInventory>(pack);
+                    if (grids.Count == 1) contents = grids[0];
+                }
+                bool planned = recipe.UsesGridPacking;
+                if (!planned && contents is GameGridInventory grid)
+                {
+                    long start = Stopwatch.GetTimestamp();
+                    planned = PlanFixedBatch(recipe, batch, grid);
+                    timing.CheckTicks += Stopwatch.GetTimestamp() - start;
+                    if (planned) timing.FixedTemplates++;
+                }
+
                 foreach (BatchEntry entry in batch)
                 {
                     if (!ReferenceEquals(entry.Item.parentInventory, entry.OriginalParent) ||
                         !IsPackableItem(recipe, entry.Item)) return false;
                     long start = Stopwatch.GetTimestamp();
-                    SlotMarker slot = pack.TryFindOneValidInventorySlot(entry.Item);
+                    SlotMarker slot = planned ? contents.TryInventorySlot(entry.Item, entry.PlannedShape) :
+                        pack.TryFindOneValidInventorySlot(entry.Item);
                     timing.CheckTicks += Stopwatch.GetTimestamp() - start;
                     start = Stopwatch.GetTimestamp();
                     bool moved = TryMoveWholeItem(slot, entry.Item);
@@ -591,6 +583,7 @@ namespace ArtisanWorkshop
                         return false;
                     }
                 }
+                if (planned && batch.Any(entry => !IsAtPlannedSlot(entry, contents))) return false;
                 if (!Publish(pack, ref timing) || !PayForPack()) return false;
                 if (recipe.UsesNativeOutput) PackHeat.MarkNativePack(pack);
                 DoubleClickUnpack.MarkIfEnabled(pack);
@@ -609,6 +602,30 @@ namespace ArtisanWorkshop
                     pendingOutput = null;
                 }
             }
+        }
+
+        private static bool PlanFixedBatch(PackagingRecipe recipe, List<BatchEntry> batch, GameGridInventory grid)
+        {
+            GridShape shape = batch[0].Item.modifiedShape;
+            GridShape target = grid.inventoryShape;
+            if (shape == null || shape.GetOutsideBounds() != 0 || target == null ||
+                target.globalWidth != recipe.Width || target.globalHeight != recipe.Height ||
+                !GridPackingTemplates.TryGetFixed(recipe.Width, recipe.Height, batch.Count, GridPacking.ShapeKey(shape),
+                    out var layout) || grid.childItems.Count != 0 || GridPacking.GetArea(target) != 0) return false;
+            for (int index = 1; index < batch.Count; index++)
+                if (!GridPacking.SameFootprint(batch[index].Item.modifiedShape, shape)) return false;
+            for (int index = 0; index < batch.Count; index++)
+                batch[index] = batch[index].At(layout[index]);
+            return true;
+        }
+
+        private static bool IsAtPlannedSlot(BatchEntry entry, GameInventory contents)
+        {
+            GridShape actual = entry.Item.modifiedShape;
+            GridShape planned = entry.PlannedShape;
+            return entry.Item.parentInventory == contents && actual != null && actual.minX == planned.minX &&
+                actual.minY == planned.minY && actual.orientation == planned.orientation && actual.flipped == planned.flipped &&
+                GridPacking.SameFootprint(actual, planned);
         }
 
         private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)

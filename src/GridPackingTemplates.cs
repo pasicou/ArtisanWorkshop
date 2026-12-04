@@ -10,9 +10,12 @@ namespace ArtisanWorkshop
     {
         internal const string FileName = "grid-packing-templates.tsv";
         private static Table[] tables = Array.Empty<Table>();
+        private static readonly Dictionary<(int Width, int Height, int Count, string Shape), GridPacking.Placement[]> fixedLayouts =
+            new Dictionary<(int, int, int, string), GridPacking.Placement[]>();
 
         internal static void Load()
         {
+            Reset();
             try
             {
                 string text = ModHelper.ReadModFileText(ModEntry.Id, FileName);
@@ -20,10 +23,16 @@ namespace ArtisanWorkshop
                 var loaded = new List<Table>();
                 using (var reader = new StringReader(text))
                 {
-                    if (reader.ReadLine() != "# grid-packing-templates v1")
+                    string version = reader.ReadLine();
+                    if (version != "# grid-packing-templates v1" && version != "# grid-packing-templates v2")
                         throw new FormatException("Unknown template table format.");
                     for (string line = reader.ReadLine(); line != null; line = reader.ReadLine())
-                        if (line.Length != 0) loaded.Add(new Table(line.Split('\t')));
+                    {
+                        if (line.Length == 0) continue;
+                        string[] fields = line.Split('\t');
+                        if (fields.Length == 5) LoadFixed(fields);
+                        else loaded.Add(new Table(fields));
+                    }
                 }
                 tables = loaded.ToArray();
             }
@@ -34,7 +43,56 @@ namespace ArtisanWorkshop
             }
         }
 
-        internal static void Reset() => tables = Array.Empty<Table>();
+        internal static void Reset()
+        {
+            tables = Array.Empty<Table>();
+            fixedLayouts.Clear();
+        }
+
+        internal static bool TryGetFixed(int width, int height, int count, string shape, out GridPacking.Placement[] layout) =>
+            fixedLayouts.TryGetValue((width, height, count, shape), out layout);
+
+        private static void LoadFixed(string[] fields)
+        {
+            int width = int.Parse(fields[0], CultureInfo.InvariantCulture);
+            int height = int.Parse(fields[1], CultureInfo.InvariantCulture);
+            int count = int.Parse(fields[3], CultureInfo.InvariantCulture);
+            long capacity = (long)width * height;
+            byte[] records = Convert.FromBase64String(fields[4]);
+            if (width < 1 || height < 1 || capacity > 256 || count < 1 || count > capacity || records.Length != count * 2)
+                throw new FormatException("Invalid fixed template dimensions or count.");
+            string key = ReadShapeKey(fields[2], (int)capacity, out int area);
+            if (area * count > capacity) throw new FormatException("Invalid fixed template fill.");
+
+            var layout = new GridPacking.Placement[count];
+            for (int item = 0; item < count; item++)
+            {
+                int position = records[item * 2];
+                int transform = records[item * 2 + 1];
+                if (position >= capacity || transform > 7) throw new FormatException("Invalid fixed template placement.");
+                layout[item] = new GridPacking.Placement(0, position % width, position / width,
+                    transform & 3, (transform & 4) != 0);
+            }
+            fixedLayouts.Add((width, height, count, key), layout);
+        }
+
+        private static string ReadShapeKey(string shape, int capacity, out int area)
+        {
+            string[] descriptor = shape.Split(':');
+            if (descriptor.Length != 2) throw new FormatException("Invalid template shape descriptor.");
+            int width = int.Parse(descriptor[0], CultureInfo.InvariantCulture);
+            string cells = descriptor[1];
+            if (width < 1 || cells.Length == 0 || cells.Length > capacity || cells.Length % width != 0)
+                throw new FormatException("Invalid template shape dimensions.");
+            area = 0;
+            foreach (char cell in cells)
+            {
+                if (cell != '0' && cell != '1') throw new FormatException("Invalid template shape cell.");
+                if (cell == '1') area++;
+            }
+            if (area == 0) throw new FormatException("Empty template shape.");
+            return GridPacking.ShapeKey(new GridShapeBuilder().SetData(cells, width));
+        }
 
         internal static Selection Bind(int width, int height, string[] keys)
         {
@@ -131,20 +189,8 @@ namespace ArtisanWorkshop
                 var distinct = new HashSet<string>(StringComparer.Ordinal);
                 for (int kind = 0; kind < descriptors.Length; kind++)
                 {
-                    string[] descriptor = descriptors[kind].Split(':');
-                    if (descriptor.Length != 2) throw new FormatException("Invalid template shape descriptor.");
-                    int width = int.Parse(descriptor[0], CultureInfo.InvariantCulture);
-                    string cells = descriptor[1];
-                    if (width < 1 || cells.Length == 0 || cells.Length > capacity || cells.Length % width != 0)
-                        throw new FormatException("Invalid template shape dimensions.");
-                    foreach (char cell in cells)
-                    {
-                        if (cell != '0' && cell != '1') throw new FormatException("Invalid template shape cell.");
-                        if (cell == '1') Areas[kind]++;
-                    }
-                    Keys[kind] = GridPacking.ShapeKey(new GridShapeBuilder().SetData(cells, width));
-                    if (Areas[kind] == 0 || !distinct.Add(Keys[kind]))
-                        throw new FormatException("Empty or repeated template shape.");
+                    Keys[kind] = ReadShapeKey(descriptors[kind], capacity, out Areas[kind]);
+                    if (!distinct.Add(Keys[kind])) throw new FormatException("Repeated template shape.");
                 }
 
                 Records = Convert.FromBase64String(fields[3]);
