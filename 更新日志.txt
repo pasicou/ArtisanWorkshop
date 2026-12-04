@@ -1,15 +1,13 @@
-[h2]0.1.30[/h2]
+[h2]0.1.31[/h2]
 [list]
-[*]韧绵织物合成的大滤材沿用原版织物的耐久估价。耐久耗尽时仍保留一半价值，最大耐久继续按九倍计算。
-[*]六份织物都可食用时，成品才继承可食用属性。六份都带美味时，成品继承其中最低的美味加成。
-[*]普通包与密封包共用内货查询，供数量角标和商品类型提示使用。
-[*]商人检查密封包时会自动记录耗时。卡顿后使用反馈按钮，即可查看最近一次和最耗时一帧的内货还原、商人判定及清理耗时。
+[*]修复开启制药后，新取得的普通酵母和超级酵母有时无法搅拌的问题。
+[*]修复含已鉴定过期针剂的联装免疫宁无法拆包的问题。密封包还原时保留内货的鉴定状态、名称和价格，顾客实际识破后会更新包内记录。
+[*]「问题反馈」现在记录最近一次过夜时工坊物品的位置、数量、包装内货和机器投料及产出的变化。酵母会额外记录可搅拌标签。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Large filters made from kotton fabric now follow the base game's fabric pricing. They retain half their value when worn out and keep their ninefold maximum durability.
-[*]The finished filter inherits Edible when all six ingredients are edible. If all six have a taste bonus, it inherits the lowest bonus.
-[*]Standard and sealed packs now use the same contents lookup for quantity badges and item type tooltips.
-[*]Timing is recorded automatically when a buyer checks a sealed pack. After a slowdown, use the feedback button to see the latest and slowest measured frames, with separate times for restoring items, checking the buyer's decision, and cleaning up.
+[*]Fixed newly acquired regular yeast and superyeast sometimes failing to blend with drug recipes enabled.
+[*]Fixed sealed Immunivax packs failing to unpack when they contain an already identified expired injector. Restoring sealed goods preserves their identified state, name, and price. A new inspection updates the contents of the pack.
+[*]Issue reports now show changes across the most recent night, including item locations and quantities, pack contents counts, and machine inputs and outputs. Yeast entries also show whether the yeast can be blended.
 [/list]
