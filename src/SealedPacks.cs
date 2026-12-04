@@ -41,6 +41,8 @@ namespace ArtisanWorkshop
             new ConditionalWeakTable<GameItem, CachedPayload>();
         private static readonly ConditionalWeakTable<GameItem, BuyingState> BuyingStates =
             new ConditionalWeakTable<GameItem, BuyingState>();
+        private static ConditionalWeakTable<GameItem, object> contrabandMarkupPacks =
+            new ConditionalWeakTable<GameItem, object>();
         private static readonly Dictionary<string, FactoryBaseline> Baselines =
             new Dictionary<string, FactoryBaseline>(StringComparer.Ordinal);
 
@@ -309,6 +311,16 @@ namespace ArtisanWorkshop
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetRefreshedValue), Type.EmptyTypes),
                     postfix: Hook(nameof(AddSealedRefreshedValue)));
                 patches.Patch(
+                    AccessTools.Method(typeof(GameItem), nameof(GameItem.ApplyContrabandFeatureToChildren), Type.EmptyTypes),
+                    postfix: Hook(nameof(ApplyContrabandMarkupToSealedContents)));
+                var clearContrabandMarkup = Hook(nameof(ClearContrabandMarkupFromSealedContents));
+                patches.Patch(
+                    AccessTools.Method(typeof(GameItem), nameof(GameItem.RemoveContrabandFeature), Type.EmptyTypes),
+                    postfix: clearContrabandMarkup);
+                patches.Patch(
+                    AccessTools.Method(typeof(GameItem), nameof(GameItem.RemoveContrabandFeatureFromChildren), Type.EmptyTypes),
+                    postfix: clearContrabandMarkup);
+                patches.Patch(
                     AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem),
                         new[] { typeof(GameItem), typeof(bool) }),
                     postfix: Hook(nameof(CheckSealedClientRefusal)));
@@ -417,6 +429,7 @@ namespace ArtisanWorkshop
             harmony?.UnpatchAll(PatchId);
             harmony = null;
             Baselines.Clear();
+            contrabandMarkupPacks = new ConditionalWeakTable<GameItem, object>();
         }
 
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(SealedPacks), name);
@@ -1096,13 +1109,32 @@ namespace ArtisanWorkshop
 
         // --- Valuation ---
 
+        private static void ApplyContrabandMarkupToSealedContents(GameItem __instance)
+        {
+            if (!ModEntry.Enabled) return;
+            if (IsRegisteredSealedId(__instance.identifier))
+                contrabandMarkupPacks.GetValue(__instance, _ => new object());
+            else if (__instance.contentWindow != null)
+            {
+                foreach (GameItem child in __instance.FindAllChildItems())
+                    if (IsRegisteredSealedId(child.identifier))
+                        contrabandMarkupPacks.GetValue(child, _ => new object());
+            }
+        }
+
+        private static void ClearContrabandMarkupFromSealedContents(GameItem __instance)
+        {
+            if (IsRegisteredSealedId(__instance.identifier))
+                contrabandMarkupPacks.Remove(__instance);
+        }
+
         private static void AddSealedChildValue(GameItem __instance, bool useMarkup, bool includeEvents,
             bool forceMarkup, bool inheritClientMods, ref int __result)
         {
             if (!ModEntry.Enabled || !TryGetPayload(__instance, out var payload) || payload.Entries.Count == 0) return;
 
             long extraMarketMod = inheritClientMods ? __instance.GetInheritableClientMarketMod() : 0L;
-            bool applyContrabandMarkup = __instance.FindItemFeatureByCategory("contrabandMarkUp") != null;
+            bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(__instance, out _);
             bool applyStolenDiscount = !GeneralHelper.IsItemOwned(__instance) && IsBuyingStolenDiscountActive(__instance);
             bool applyRetailMarkup = ((__instance.IsApplyMarkUp() && useMarkup) || forceMarkup);
             List<StoreEvent> activeEvents = includeEvents && StoreStation.Instance?.storeEventManager != null
@@ -1112,7 +1144,7 @@ namespace ArtisanWorkshop
             long total = 0L;
             foreach (SealedEntry entry in payload.Entries)
             {
-                if (entry.Quantity <= 0) continue;
+                if (entry.Quantity <= 0 || entry.HasTag("ITEM_BEHIND_LOCK_TAG")) continue;
                 long unitVal = EvaluateEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
                     applyContrabandMarkup, applyStolenDiscount);
                 total += unitVal * entry.Quantity;
@@ -1126,13 +1158,14 @@ namespace ArtisanWorkshop
             List<StoreEvent> activeEvents = StoreStation.Instance?.storeEventManager != null
                 ? StoreStation.Instance.storeEventManager.GetActiveEvents()
                 : null;
+            bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(__instance, out _);
 
             long total = 0L;
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
                 total += EvaluateEntryValue(entry, activeEvents, applyRetailMarkup: false, extraMarketMod: 0L,
-                    applyContrabandMarkup: false, applyStolenDiscount: false) * entry.Quantity;
+                    applyContrabandMarkup, applyStolenDiscount: false) * entry.Quantity;
             }
             __result += total;
         }
@@ -1333,7 +1366,7 @@ namespace ArtisanWorkshop
 
             bool isVending = currentClient == null;
             long extraMarketMod = item.GetInheritableClientMarketMod();
-            bool applyContrabandMarkup = item.FindItemFeatureByCategory("contrabandMarkUp") != null;
+            bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(item, out _);
             bool applyRetailMarkup = item.IsApplyMarkUp() || isVending;
             double outerFinalFactor = PackCompatibility.ComputeFinalFactor(item, skipEventFeatures: isVending);
             List<StoreEvent> activeEvents = !isVending && StoreStation.Instance?.storeEventManager != null

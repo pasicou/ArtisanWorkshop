@@ -3,6 +3,14 @@
   "locale": "zh-cn",
   "strings": [
     {
+      "key": "settings_packing_premium_label",
+      "text": "整包柜台溢价"
+    },
+    {
+      "key": "settings_packing_premium_tip",
+      "text": "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。"
+    },
+    {
       "key": "settings_warn_restart",
       "text": "重启游戏"
     },

@@ -3,6 +3,14 @@
   "locale": "pl",
   "strings": [
     {
+      "key": "settings_packing_premium_label",
+      "text": "Dopłata za paczki przy ladzie"
+    },
+    {
+      "key": "settings_packing_premium_tip",
+      "text": "Podnosi o 5% cenę pełnych paczek warsztatu, zwykłych lub zapieczętowanych, sprzedawanych przy ladzie. Działa od razu."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "ponownego uruchomienia gry"
     },

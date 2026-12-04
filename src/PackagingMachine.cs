@@ -561,7 +561,11 @@ namespace ArtisanWorkshop
                 if (recipe.OutputId == LargeWaterFilter.Id)
                     LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch), LargeWaterFilter.VanillaMaxDurability);
                 else if (recipe.OutputId == LargeWaterFilter.FabricId)
-                    LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch), LargeWaterFilter.FabricVanillaDurability);
+                {
+                    var inputs = ExtractItems(batch);
+                    LargeWaterFilter.ApplyCombinedDurability(pack, inputs, LargeWaterFilter.FabricVanillaDurability);
+                    PackTypeTooltip.RememberFabricTypes(pack, inputs);
+                }
                 if (recipe.ConsumesInputs)
                 {
                     if (!Publish(pack, ref timing) || !PayForPack()) return false;

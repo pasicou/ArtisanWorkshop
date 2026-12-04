@@ -3,6 +3,10 @@
   "locale": "zh-cn",
   "strings": [
     {
+      "key": "tooltip_partial_types",
+      "text": "部分："
+    },
+    {
       "key": "diagnostics_title",
       "text": "问题反馈"
     },

@@ -3,6 +3,14 @@
   "locale": "es",
   "strings": [
     {
+      "key": "settings_packing_premium_label",
+      "text": "Recargo por paquetes en el mostrador"
+    },
+    {
+      "key": "settings_packing_premium_tip",
+      "text": "Añade un 5 % al precio de los paquetes llenos del taller, abiertos o sellados, al venderlos en el mostrador. Se aplica de inmediato."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "reiniciar el juego"
     },

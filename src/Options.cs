@@ -12,6 +12,7 @@ namespace ArtisanWorkshop
         internal const string DoubleClickUnpackKey = "double_click_unpack_new_packs";
         internal const string SealedPacksKey = "sealed_new_packs";
         internal const string WholePackHeatKey = "whole_pack_thief_heat";
+        internal const string PackingPremiumKey = "packing_premium";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
         internal const string ShowPackCountBadgeKey = "show_pack_count_badge";
         internal const string PackedChemRecipesKey = "enable_packed_chem_recipes";
@@ -26,6 +27,7 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> doubleClickUnpack;
         private static ConfigEntry<bool> sealedPacks;
         private static ConfigEntry<bool> wholePackHeat;
+        private static ConfigEntry<bool> packingPremium;
         private static ConfigEntry<bool> discardEmptyPacks;
         private static ConfigEntry<bool> showPackCountBadge;
         private static ConfigEntry<bool> packedChemRecipes;
@@ -48,6 +50,7 @@ namespace ArtisanWorkshop
         internal static bool DoubleClickUnpack => doubleClickUnpack?.Value ?? false;
         internal static bool SealedPacks => sealedPacks?.Value ?? false;
         internal static bool WholePackHeat => wholePackHeat?.Value ?? true;
+        internal static bool PackingPremium => packingPremium?.Value ?? false;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
         internal static bool ShowPackCountBadge => showPackCountBadge?.Value ?? true;
         internal static bool PackedChemRecipes => packedChemRecipes?.Value ?? true;
@@ -72,6 +75,8 @@ namespace ArtisanWorkshop
                 SealedPacksTooltip, defaultValue: false, requiresRestart: false);
             wholePackHeat = DefineToggle(config, WholePackHeatKey, WholePackHeatLabel,
                 WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
+            packingPremium = DefineToggle(config, PackingPremiumKey, PackingPremiumLabel,
+                PackingPremiumTooltip, defaultValue: false, requiresRestart: false);
             discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
             showPackCountBadge = DefineToggle(config, ShowPackCountBadgeKey, ShowPackCountBadgeLabel,
@@ -98,6 +103,7 @@ namespace ArtisanWorkshop
             AddToggle(DoubleClickUnpackKey, DoubleClickUnpackLabel, DoubleClickUnpackTooltip, doubleClickUnpack);
             AddToggle(SealedPacksKey, SealedPacksLabel, SealedPacksTooltip, sealedPacks);
             AddToggle(WholePackHeatKey, WholePackHeatLabel, WholePackHeatTooltip, wholePackHeat);
+            AddToggle(PackingPremiumKey, PackingPremiumLabel, PackingPremiumTooltip, packingPremium);
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
             AddToggle(ShowPackCountBadgeKey, ShowPackCountBadgeLabel, ShowPackCountBadgeTooltip, showPackCountBadge);
             AddToggle(PackedChemRecipesKey, PackedChemRecipesLabel, PackedChemRecipesTooltip, packedChemRecipes);
@@ -128,6 +134,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(DoubleClickUnpackKey);
             RemoveTooltipLink(SealedPacksKey);
             RemoveTooltipLink(WholePackHeatKey);
+            RemoveTooltipLink(PackingPremiumKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
             RemoveTooltipLink(ShowPackCountBadgeKey);
             RemoveTooltipLink(PackedChemRecipesKey);
@@ -253,6 +260,13 @@ namespace ArtisanWorkshop
             Loc.Get("settings_whole_pack_heat_tip",
                 "新摆出的扒手整包按折扣前的整包基础价判定一次，内货共用原版热度档位。关闭后按单件基础价判定。",
                 "Each new Petty Thief pack uses its total base value before discounts to assign one vanilla heat tier to its contents. Disable to use individual item values.");
+
+        private static string PackingPremiumLabel() =>
+            Loc.Get("settings_packing_premium_label", "整包柜台溢价", "Packed Goods Counter Premium");
+
+        private static string PackingPremiumTooltip() => Loc.Get("settings_packing_premium_tip",
+            "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
+            "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately.");
 
         private static string SealedPacksTooltip() => Loc.Get("settings_sealed_packs_tip",
             "开启后，此后打包机、压制机与来客新产出的工坊容器包装改为单物品密封包（不建内容窗口与子库存），激活时一次拆出全部散件并销毁外包，减轻大批量制作、读档与悬停卡顿。已有旧容器包保持原样。与「新包装双击拆包」相互独立。应用后立即生效。",

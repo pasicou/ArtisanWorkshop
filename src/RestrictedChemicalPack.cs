@@ -93,11 +93,8 @@ namespace ArtisanWorkshop
                 reducingAgent = DirectoryMaster.Item(ReducingAgentId);
                 if (precursor == null || reducingAgent == null) return;
 
-                WaterHelper.AddLiquid(precursor, "methylol", 1000000);
-                WaterHelper.AddLiquid(precursor, "stabilizing_agent", 1000000);
-                WaterHelper.AddLiquid(reducingAgent, "reducing_agent", 1000000);
-                PreBuildChemHelper.SetImpurity(precursor, 200, 800);
-                PreBuildChemHelper.SetImpurity(reducingAgent, 200, 800);
+                if (!FillFromNativeBottle(precursor, PreBuildChemHelper.CreateFantaPrecusorBottle()) ||
+                    !FillFromNativeBottle(reducingAgent, PreBuildChemHelper.CreateReducingAgentBottle())) return;
                 CopyStolenHeat(pack, precursor, reducingAgent);
 
                 placed = TryPlaceBottle(pack, precursor) && TryPlaceBottle(pack, reducingAgent);
@@ -111,6 +108,31 @@ namespace ArtisanWorkshop
                     precursor?.Destroy();
                     reducingAgent?.Destroy();
                 }
+            }
+        }
+
+        internal static bool FillFromNativeBottle(GameItem bottle, GameItem sample)
+        {
+            if (sample == null) return false;
+            try
+            {
+                int sampleCapacity = WaterHelper.GetTotalCapacity(sample);
+                int bottleCapacity = WaterHelper.GetTotalCapacity(bottle);
+                if (sampleCapacity <= 0 || bottleCapacity <= 0) return false;
+
+                // Scale the factory's final composition, including any empty space left by other mods.
+                int[] parts = WaterHelper.GetLiquidParts(sample);
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    int amount = (int)((long)parts[i] * bottleCapacity / sampleCapacity);
+                    WorkshopChemistry.SetAmount(bottle, Liquid.Liquids[i].currentPart, amount);
+                }
+                WorkshopChemistry.Refresh(bottle);
+                return true;
+            }
+            finally
+            {
+                sample.Destroy();
             }
         }
 

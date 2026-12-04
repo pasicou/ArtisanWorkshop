@@ -3,6 +3,14 @@
   "locale": "de",
   "strings": [
     {
+      "key": "settings_packing_premium_label",
+      "text": "Preisaufschlag für Pakete an der Theke"
+    },
+    {
+      "key": "settings_packing_premium_tip",
+      "text": "Beim Verkauf gefüllter Werkstattpakete oder versiegelter Pakete an der Theke steigt der Preis um 5 %. Wirkt sofort."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "einen Neustart des Spiels"
     },
