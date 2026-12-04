@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ArtisanWorkshop
@@ -55,6 +56,21 @@ namespace ArtisanWorkshop
             DurabilityHelper.InitItemWithDurability(filter, FabricVanillaDurability * 9);
             AudioHelper.InitTextile(filter);
             return filter;
+        }
+
+        internal static void ApplyFabricFoodTraits(GameItem fabric, IReadOnlyList<GameItem> inputs)
+        {
+            if (inputs.Count != InputCount || !inputs.All(item => item.IsGameItemType("FOOD"))) return;
+            fabric.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
+            PlantTraitList.LoadEdibleProduce(fabric);
+
+            if (!inputs.All(item => item.IsTag("PLANT_TASTE_PERCENT_INT") &&
+                item.GetTagReadonly("PLANT_TASTE_DISPLAY_STRING").GetString() == "delicious")) return;
+            int percent = inputs.Min(item => item.GetTagReadonly("PLANT_TASTE_PERCENT_INT").GetInt());
+            if (percent <= 0) return;
+            fabric.ModifyTag("PLANT_TASTE_PERCENT_INT", state => state.Enable().SetInt(percent));
+            fabric.ModifyTag("PLANT_TASTE_DISPLAY_STRING", state => state.Enable().SetString("delicious"));
+            PlantTraitList.LoadTasteFeature(fabric);
         }
 
         internal static void RestoreFabricPricing()

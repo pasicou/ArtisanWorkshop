@@ -6,10 +6,6 @@ namespace ArtisanWorkshop
 {
     internal static class PackTypeTooltip
     {
-        private const string FabricTypesTag = ModEntry.Id + "_fabric_tooltip_types";
-        private const char TypeSeparator = '\n';
-        private const char GroupSeparator = '\t';
-
         private sealed class TypeCounts
         {
             private readonly Dictionary<string, int> counts = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -34,31 +30,9 @@ namespace ArtisanWorkshop
                     .Select(pair => pair.Key).OrderBy(type => type, StringComparer.Ordinal);
         }
 
-        internal static void RememberFabricTypes(GameItem pack, IReadOnlyList<GameItem> inputs)
-        {
-            var counts = new TypeCounts();
-            foreach (GameItem item in inputs)
-                counts.Add(item.GetGameItemType(), item.unitCount);
-            string common = string.Join(TypeSeparator.ToString(), counts.GetTypes(common: true));
-            string partial = string.Join(TypeSeparator.ToString(), counts.GetTypes(common: false));
-            pack.ModifyTag(FabricTypesTag, state => state.Enable().SetString(common + GroupSeparator + partial),
-                skipValidate: true);
-        }
-
         internal static bool ShowItemTypes(RichTextBuilder __0, GameItem __1)
         {
             if (!ModEntry.Enabled || __1 == null) return true;
-            if (__1.identifier == LargeWaterFilter.FabricId && __1.IsTag(FabricTypesTag))
-            {
-                string saved = __1.GetTagReadonly(FabricTypesTag).GetString();
-                string[] groups = saved?.Split(GroupSeparator);
-                if (groups?.Length == 2)
-                {
-                    DrawTypes(__0, SplitTypes(groups[0]), SplitTypes(groups[1]));
-                    return false;
-                }
-            }
-
             bool nativePack = PackHeat.IsWorkshopNativePack(__1);
             if (!PackItemUse.TryGetContents(__1, out var contents) && !nativePack &&
                 !SealedPacks.IsSealedPack(__1)) return true;
@@ -84,9 +58,6 @@ namespace ArtisanWorkshop
             DrawTypes(__0, counts.GetTypes(common: true), counts.GetTypes(common: false));
             return false;
         }
-
-        private static string[] SplitTypes(string types) =>
-            types.Split(new[] { TypeSeparator }, StringSplitOptions.RemoveEmptyEntries);
 
         private static void DrawTypes(RichTextBuilder builder, IEnumerable<string> common, IEnumerable<string> partial)
         {

@@ -539,7 +539,7 @@ namespace ArtisanWorkshop
                 {
                     var inputs = ExtractItems(batch);
                     LargeWaterFilter.ApplyCombinedDurability(pack, inputs, LargeWaterFilter.FabricVanillaDurability);
-                    PackTypeTooltip.RememberFabricTypes(pack, inputs);
+                    LargeWaterFilter.ApplyFabricFoodTraits(pack, inputs);
                 }
                 if (recipe.ConsumesInputs)
                 {
