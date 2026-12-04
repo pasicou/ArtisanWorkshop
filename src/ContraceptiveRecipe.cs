@@ -110,8 +110,9 @@ namespace ArtisanWorkshop
 
         private static void MarkYeastBlendable(GameItem __result)
         {
-            // Keep CHEM_ITEM_TAG and persistent liquid tags untouched so ChemX still adds its own composition.
-            if (ModEntry.Enabled && harmony != null && __result != null && YeastVolume(__result) > 0 &&
+            // Only WineYeast and WineSuperYeast call this hook. The directory sets identifier later.
+            // Leave CHEM_ITEM_TAG and persistent liquid tags to the original item and chemistry mods.
+            if (ModEntry.Enabled && harmony != null && __result != null &&
                 !__result.IsTag(ChemicalHelper.BLENDABLE_TAG))
                 __result.EnableTag(ChemicalHelper.BLENDABLE_TAG);
         }
