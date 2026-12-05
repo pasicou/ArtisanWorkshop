@@ -15,6 +15,18 @@
       "text": "以下の内容を確認してからコピーし、報告の投稿に貼り付けてください。"
     },
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "Player.log のパスをコピー"
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity からログのパスを取得できませんでした。"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "ログのパスをコピーしました。アップロード画面のファイル名欄に貼り付けてください。"
+    },
+    {
       "key": "diagnostics_copy",
       "text": "診断レポートをコピー"
     },
@@ -57,6 +69,14 @@
     {
       "key": "ui_workshop_craft",
       "text": "工房製作"
+    },
+    {
+      "key": "ui_choose_workshop_recipe",
+      "text": "レシピを選択"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "利用できる工房レシピがありません。"
     },
     {
       "key": "ui_workshop_recipe",

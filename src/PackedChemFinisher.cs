@@ -13,6 +13,7 @@ namespace ArtisanWorkshop
     internal static class PackedChemFinisher
     {
         private const string PatchId = ModEntry.Id + ".packed_chem_finisher";
+        private const string RecipeWindowId = ModEntry.Id + "_chem_finisher_recipes";
         private const string WorkshopSelection = ModEntry.Id + "_chem_finisher_recipe";
         private const string RecipePrefix = ModEntry.Id + ":";
         private const string PackOption = RecipePrefix + "pack:";
@@ -45,10 +46,6 @@ namespace ArtisanWorkshop
                     StringComparer.Ordinal);
                 patches.Patch(AccessTools.Method(typeof(MachineChemFinisher), nameof(MachineChemFinisher.ChemFinisher)),
                     postfix: Hook(nameof(BindControls)));
-                patches.Patch(AccessTools.Method(typeof(ChemFinisherUIManager), nameof(ChemFinisherUIManager.OpenUI)),
-                    postfix: Hook(nameof(AddWorkshopOptions)));
-                patches.Patch(AccessTools.Method(typeof(ChemFinisherUIManager), nameof(ChemFinisherUIManager.OnChemRecipeSelected)),
-                    prefix: Hook(nameof(SelectWorkshopRecipe)));
                 ModHook.OnGameLoadedLate += MigrateLoadedSelections;
                 harmony = patches;
             }
@@ -65,9 +62,6 @@ namespace ArtisanWorkshop
         internal static void Uninstall()
         {
             if (harmony == null) return;
-            var ui = ChemFinisherUIManager.Instance;
-            if (ui != null && ui.LayoutGroup != null)
-                RemoveWorkshopOptions(ui);
             harmony.UnpatchAll(PatchId);
             ModHook.OnGameLoadedLate -= MigrateLoadedSelections;
             foreach (var reference in Machines)
@@ -84,8 +78,10 @@ namespace ArtisanWorkshop
                 (row.GetPanel("output")?.content as MachineryIntake)?.content is not GameGridInventory output)
             {
                 Debug.LogWarning("[ArtisanWorkshop] Chemical finisher inventories unavailable.");
+                WorkshopDiagnostics.Record("workshop chem finisher controls unavailable: missing native input or output");
                 return;
             }
+            if (Windows.TryGetValue(__result.contentWindow, out _)) return;
             var controls = new Controls(__result, row, input, output);
             Windows.Add(__result.contentWindow, controls);
             Machines.RemoveAll(reference => !reference.TryGetTarget(out _));
@@ -187,57 +183,11 @@ namespace ArtisanWorkshop
             return WaterHelper.GetTotalVolume(source) >= volume ? ReadyStatusKey : InsufficientStatusKey;
         }
 
-        private static void AddWorkshopOptions(ChemFinisherUIManager __instance, GameItem chemFinisherMachine)
-        {
-            if (chemFinisherMachine.contentWindow == null ||
-                !Windows.TryGetValue(chemFinisherMachine.contentWindow, out _)) return;
-            foreach (var recipe in WorkshopRecipes()) AddOption(__instance, recipe);
-        }
-
         internal static void UpdatePackOptions(bool _)
         {
-            var ui = ChemFinisherUIManager.Instance;
             if (harmony == null) return;
             foreach (var reference in Machines)
-                if (reference.TryGetTarget(out var controls)) controls.RefreshIfOpen();
-            if (ui != null && ui.LayoutGroup != null && ui.UIPanel.activeSelf && ui.currentItem != null)
-            {
-                RemoveWorkshopOptions(ui);
-                AddWorkshopOptions(ui, ui.currentItem);
-            }
-        }
-
-        private static void RemoveWorkshopOptions(ChemFinisherUIManager ui)
-        {
-            foreach (var row in ui.LayoutGroup.GetComponentsInChildren<ChemFinishElement>(true))
-            {
-                if (!IsWorkshopOption(row.identifier)) continue;
-                row.gameObject.SetActive(false);
-                UnityEngine.Object.Destroy(row.gameObject);
-            }
-        }
-
-        private static void AddOption(ChemFinisherUIManager ui, WorkshopRecipe recipe)
-        {
-            var row = UnityEngine.Object.Instantiate(ui.ChemFinishElementPrefab, ui.LayoutGroup.transform)
-                .GetComponent<ChemFinishElement>();
-            row.identifier = recipe.Id;
-            row.displayTMP.text = recipe.Name;
-            row.volumeTMP.text = LocHelper.GetLocalizedMechanic("mech_chem_required_volume", (recipe.Volume / 1000d).ToString("F2"));
-            row.dryTMP.text = recipe.RequiresDry ? LocHelper.GetLocalizedMechanic("mech_chem_no_wet") : "";
-        }
-
-        private static bool SelectWorkshopRecipe(ChemFinisherUIManager __instance, string identifier)
-        {
-            if (!IsWorkshopOption(identifier)) return true;
-            var machine = __instance.currentItem;
-            if (machine?.contentWindow != null && Windows.TryGetValue(machine.contentWindow, out var controls) &&
-                WorkshopRecipes(identifier).FirstOrDefault() is WorkshopRecipe recipe)
-            {
-                machine.ModifyTag(WorkshopSelection, tag => tag.Enable().SetString(recipe.Id));
-                controls.LoadSelection();
-            }
-            return false;
+                if (reference.TryGetTarget(out var controls)) controls.RefreshPackOptions();
         }
 
         private sealed class WorkshopRecipe
@@ -275,6 +225,7 @@ namespace ArtisanWorkshop
             private readonly Func<GameItem, GameInventory, bool> originalFilter;
             private readonly Func<GameItem, GameInventory, bool> workshopFilter;
             private WorkshopRecipe selectedRecipe;
+            private CustomUIWindow recipeWindow;
             private Coroutine refreshRoutine;
             private bool producing;
             private GameItem pendingOutput;
@@ -293,8 +244,10 @@ namespace ArtisanWorkshop
                 button = new MachineryButton(Loc.Get("ui_workshop_craft", "工坊制作", "Workshop Craft"));
                 button.SetCallback(Produce);
                 button.Disable();
+                var chooseRecipe = new MachineryButton(Loc.Get("ui_choose_workshop_recipe", "选择配方", "Choose Recipe"));
+                chooseRecipe.SetCallback(OpenRecipes);
                 panel = MachineHelper.Panel(Loc.Get("ui_workshop_recipe", "工坊配方", "Workshop Recipe"),
-                    MachineryStack.Vertical(target, status, button), ModEntry.Id + "_chem_finisher");
+                    MachineryStack.Vertical(target, status, chooseRecipe, button), ModEntry.Id + "_chem_finisher");
                 row.Add(panel);
                 window.openCallback += OnOpen;
 
@@ -309,10 +262,11 @@ namespace ArtisanWorkshop
             {
                 Windows.Remove(window);
                 window.openCallback -= OnOpen;
+                recipeWindow?.Close();
+                StopRefresh();
                 if (output.mayInventoryAddItemFunc == workshopFilter)
                     output.mayInventoryAddItemFunc = originalFilter;
                 if (panel.handler == null) return;
-                StopRefresh();
                 row.Detach(panel);
                 UnityEngine.Object.Destroy(panel.handler.gameObject);
             }
@@ -349,7 +303,7 @@ namespace ArtisanWorkshop
                 LoadSelection();
                 window.FixBounds();
                 StopRefresh();
-                if (panel.handler != null && panel.handler.gameObject.activeInHierarchy)
+                if (IsPanelOpen())
                     refreshRoutine = ModHelper.StartCoroutine(ModEntry.Id, RefreshWhileOpen());
             }
 
@@ -365,26 +319,73 @@ namespace ArtisanWorkshop
                 var delay = new WaitForSecondsRealtime(1f);
                 try
                 {
-                    while (ModEntry.Enabled && panel.handler != null && panel.handler.gameObject.activeInHierarchy)
+                    while (ModEntry.Enabled && IsPanelOpen())
                     {
                         yield return delay;
-                        if (!ModEntry.Enabled || panel.handler == null || !panel.handler.gameObject.activeInHierarchy)
-                            yield break;
+                        if (!ModEntry.Enabled || !IsPanelOpen()) yield break;
                         Refresh();
                     }
                 }
                 finally
                 {
                     refreshRoutine = null;
+                    if (!IsPanelOpen()) recipeWindow?.Close();
                 }
             }
 
-            internal void RefreshIfOpen()
+            private bool IsPanelOpen() => panel.handler != null && panel.handler.gameObject.activeInHierarchy;
+
+            internal void RefreshPackOptions()
             {
-                if (panel.handler != null && panel.handler.gameObject.activeInHierarchy) LoadSelection();
+                if (!IsPanelOpen())
+                {
+                    recipeWindow?.Close();
+                    return;
+                }
+                LoadSelection();
+                if (recipeWindow?.IsVisible == true) OpenRecipes();
             }
 
-            internal void LoadSelection()
+            private void OpenRecipes()
+            {
+                if (!ModEntry.Enabled || !IsPanelOpen() || CustomUIManager.Instance == null) return;
+                var builder = CustomUIManager.Instance.CreateWindow(RecipeWindowId,
+                        Loc.Get("ui_workshop_recipe", "工坊配方", "Workshop Recipe"))
+                    .SetSize(460f, 440f).SetCloseOnEscape();
+
+                var recipes = WorkshopRecipes().ToList();
+                if (recipes.Count == 0)
+                {
+                    builder.AddLabel(Loc.Get("ui_workshop_no_recipes", "当前没有可用的工坊配方。",
+                        "No Workshop recipes are available."));
+                }
+                else
+                {
+                    builder.BeginScrollFlexible();
+                    foreach (var recipe in recipes)
+                    {
+                        builder.AddButton(recipe.Name, () => SelectRecipe(recipe.Id));
+                        string volume = LocHelper.GetLocalizedMechanic("mech_chem_required_volume",
+                            (recipe.Volume / 1000d).ToString("F2"));
+                        builder.AddLabel(recipe.RequiresDry
+                            ? volume + " · " + LocHelper.GetLocalizedMechanic("mech_chem_no_wet")
+                            : volume);
+                    }
+                    builder.End();
+                }
+                recipeWindow = builder.OnClose(() => recipeWindow = null).Show();
+            }
+
+            private void SelectRecipe(string id)
+            {
+                recipeWindow?.Close();
+                if (!ModEntry.Enabled || !IsPanelOpen() || !WorkshopRecipes(id).Any()) return;
+                machine.ModifyTag(WorkshopSelection, tag => tag.Enable().SetString(id));
+                LoadSelection();
+                WorkshopDiagnostics.Record("workshop chem finisher selected " + WorkshopDiagnostics.SafeToken(id));
+            }
+
+            private void LoadSelection()
             {
                 string id = machine.IsTag(WorkshopSelection) ? machine.GetTagReadonly(WorkshopSelection).GetString() : null;
                 selectedRecipe = IsWorkshopOption(id) ? WorkshopRecipes(id).FirstOrDefault() : null;
@@ -405,7 +406,10 @@ namespace ArtisanWorkshop
 
             private void Produce()
             {
-                selectedRecipe?.Produce(this);
+                if (selectedRecipe == null) return;
+                WorkshopDiagnostics.Record("workshop chem finisher craft requested " +
+                    WorkshopDiagnostics.SafeToken(selectedRecipe.Id));
+                selectedRecipe.Produce(this);
                 Refresh();
             }
 
@@ -440,6 +444,7 @@ namespace ArtisanWorkshop
                         throw;
                     }
                     committed = true;
+                    WorkshopDiagnostics.Record("workshop chem finisher produced coffee");
                     WaterFeatureHelper.OnLiquidContainerPourOutOf(source);
                 }
                 finally
@@ -487,6 +492,7 @@ namespace ArtisanWorkshop
                         throw;
                     }
                     committed = true;
+                    WorkshopDiagnostics.Record("workshop chem finisher produced lethal zyanide pill");
                     WaterFeatureHelper.OnLiquidContainerPourOutOf(source);
                     AchievementTracker.Instance.CheckLabPure(product);
                 }

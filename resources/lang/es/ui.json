@@ -15,6 +15,18 @@
       "text": "Revisa el informe antes de copiarlo en tu publicación."
     },
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "Copiar ruta de Player.log"
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity no proporcionó la ruta del registro."
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "Ruta copiada. Pégala en el campo de nombre de archivo al subirla."
+    },
+    {
       "key": "diagnostics_copy",
       "text": "Copiar informe de diagnóstico"
     },
@@ -57,6 +69,14 @@
     {
       "key": "ui_workshop_craft",
       "text": "Taller"
+    },
+    {
+      "key": "ui_choose_workshop_recipe",
+      "text": "Elegir receta"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "No hay recetas del Taller disponibles."
     },
     {
       "key": "ui_workshop_recipe",

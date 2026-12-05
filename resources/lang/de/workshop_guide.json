@@ -1768,7 +1768,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Konfektionsmodul-Paketrezepte (An)\nFügt neben Ausgabe den Werkstatt-Button für Pillen-, Pulver- und Injektorpakete hinzu.\nAusschalten pausiert Pakete, merkt sich aber die Auswahl.",
+          "text": "· Konfektionsmodul-Paketrezepte (An)\nIm Werkstattbereich „Rezept wählen“ und dann den Werkstatt-Button drücken.\nAusschalten pausiert Pakete, merkt sich aber die Auswahl.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2162,7 +2162,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Verpackungsmaschine: Von Dr. Jackson beim 1. Besuch; sonst zufällig in seinem Laden.\n· Kaffee: Im Konfektionsmodul wählen und Werkstatt drücken. Nassmix: 5 Wasser : 3 Koffein (200 mL).\n· Großer Wasserfilter: Aus 6 Wasserfiltern (nicht trennbar); 3600 Haltbarkeit (9×), anteilig bei benutzten Filtern.\n· Schlacken-Chip & Gelbkristallschlacke (Chemie-Option nötig): Chip bei Jackson kaufen, im Schmelzofen nutzen.",
+          "text": "· Verpackungsmaschine: Von Dr. Jackson beim 1. Besuch; sonst zufällig in seinem Laden.\n· Kaffee: Im Werkstattbereich des Moduls „Rezept wählen“ und dann den Werkstatt-Button drücken. Nassmix: 5 Wasser : 3 Koffein (200 mL).\n· Großer Wasserfilter: Aus 6 Wasserfiltern (nicht trennbar); 3600 Haltbarkeit (9×), anteilig bei benutzten Filtern.\n· Schlacken-Chip & Gelbkristallschlacke (Chemie-Option nötig): Chip bei Jackson kaufen, im Schmelzofen nutzen.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

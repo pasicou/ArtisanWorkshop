@@ -15,6 +15,18 @@
       "text": "Проверьте отчёт ниже, прежде чем скопировать его в сообщение."
     },
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "Копировать путь к Player.log"
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity не предоставил путь к журналу."
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "Путь скопирован. Вставьте его в поле имени файла при загрузке."
+    },
+    {
       "key": "diagnostics_copy",
       "text": "Копировать диагностический отчёт"
     },
@@ -57,6 +69,14 @@
     {
       "key": "ui_workshop_craft",
       "text": "Мастерская"
+    },
+    {
+      "key": "ui_choose_workshop_recipe",
+      "text": "Выбрать рецепт"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "Нет доступных рецептов мастерской."
     },
     {
       "key": "ui_workshop_recipe",

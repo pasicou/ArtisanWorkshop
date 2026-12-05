@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using HarmonyLib;
 using UnityEngine;
@@ -11,6 +12,9 @@ namespace ArtisanWorkshop
         private const string WindowId = ModEntry.Id + "_diagnostics";
         private const int EventLimit = 32;
         private static readonly Queue<string> Events = new Queue<string>(EventLimit);
+        private static readonly Dictionary<string, string> Startup = new Dictionary<string, string>();
+        private static readonly Dictionary<string, string> Initialization = new Dictionary<string, string>();
+        private static string session;
         private static string returnBefore;
         private static string returnAfter;
         private static CustomUIWindow window;
@@ -35,6 +39,7 @@ namespace ArtisanWorkshop
             ModHook.OnHandlingNightlyServicesEarly -= BeforeNightServices;
             ModHook.OnHandlingNightlyServicesLate -= AfterNightServices;
             ModHook.OnGoingSleepLate -= AfterSleep;
+            Startup.Clear();
             Reset();
         }
 
@@ -42,9 +47,11 @@ namespace ArtisanWorkshop
         private static void AfterNightServices() => NightInventoryDiagnostics.Record("after night services");
         private static void AfterSleep() => NightInventoryDiagnostics.Record("after sleep");
 
-        internal static void Reset()
+        private static void Reset()
         {
             Events.Clear();
+            Initialization.Clear();
+            session = null;
             BlenderDiagnostics.Reset();
             NightInventoryDiagnostics.Reset();
             PackTradeTiming.Reset();
@@ -52,6 +59,43 @@ namespace ArtisanWorkshop
             returnAfter = null;
             window?.Close();
             window = null;
+        }
+
+        internal static void BeginInitialization(string kind)
+        {
+            Reset();
+            session = kind;
+            Record("initialization started: " + kind);
+        }
+
+        internal static bool Initialize(string step, Action action, bool enabled = true, string blockedBy = null,
+            bool startup = false)
+        {
+            var results = startup ? Startup : Initialization;
+            if (blockedBy != null || !enabled)
+            {
+                results[step] = blockedBy == null ? "disabled" : "blocked by " + blockedBy;
+                return false;
+            }
+
+            try
+            {
+                action();
+                results[step] = "completed";
+                return true;
+            }
+            catch (Exception error)
+            {
+                var root = error.GetBaseException();
+                string detail = error == root ? error.Message :
+                    $"{error.Message} ({root.GetType().Name}: {root.Message})";
+                detail = detail.Replace('\r', ' ').Replace('\n', ' ').Replace('<', '‹').Replace('>', '›');
+                if (detail.Length > 350) detail = detail.Substring(0, 350) + "...";
+                results[step] = $"failed ({error.GetType().Name}): {detail}";
+                if (!startup) Record("initialization failed: " + step);
+                Debug.LogError($"[ArtisanWorkshop] Initialization failed at {step}: {error}");
+                return false;
+            }
         }
 
         internal static void Record(string description)
@@ -175,20 +219,35 @@ namespace ArtisanWorkshop
 
         private static string BuildReport()
         {
+            var mods = ModLoader.Mods;
+            var mod = mods.Find(loaded => loaded.Manifest.ID == ModEntry.Id);
             var report = new StringBuilder();
             report.AppendLine("Artisan Workshop diagnostics");
-            report.AppendLine("Game " + SafeToken(Application.version));
+            report.AppendLine($"Game {SafeToken(Application.version)} | " +
+                $"Artisan Workshop {SafeToken(mod?.Manifest.ModVersion)} | {session ?? "no save initialization observed"}");
+            report.AppendLine($"Absolute Pure: configured={Options.PureGradeConfigured}, " +
+                $"session-active={Options.PureGradeActive}");
+            var purityConditions = ItemConditionList.conditionChemicalPurity;
+            List<ItemCondition> labelerConditions = null;
+            ItemConditionList.conditionLookup?.TryGetValue("CATEGORY_CHEMICAL_PURITY", out labelerConditions);
+            report.AppendLine($"Absolute Pure registry: {DescribePureGrade(purityConditions)}; " +
+                $"labeler source registry: {DescribePureGrade(labelerConditions)}");
+            report.AppendLine($"Catalog rows: {PackagingRecipe.All.Count}; " +
+                $"packaging machine factory={DirectoryMaster.Has<GameItem>(PackagingMachine.Id)}, " +
+                $"coffee factory={DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id)}");
+            report.AppendLine($"Session settings (configured/active): " +
+                $"drug-recipes={Options.DrugRecipesConfigured}/{Options.DrugRecipesActive}, " +
+                $"filter-containers={Options.FilterContainersConfigured}/{Options.FilterContainersActive}, " +
+                $"ras-tank={Options.RasTankUpgradeConfigured}/{Options.RasTankUpgradeActive}");
             report.AppendLine($"Settings: sealed={Options.SealedPacks}, hardcore={Options.HardcorePackingActive}, " +
                 $"whole-pack-heat={Options.WholePackHeat}, packing-premium={Options.PackingPremium}, " +
                 $"double-click={Options.DoubleClickUnpack}, discard-empty={Options.DiscardEmptyPacks}, " +
-                $"packed-chemistry={Options.PackedChemRecipes}, pure-grade={Options.PureGradeActive}, " +
-                $"drug-recipes={Options.DrugRecipesActive}, filter-containers={Options.FilterContainersActive}, " +
-                $"ras-tank={Options.RasTankUpgradeActive}, count-badge={Options.ShowPackCountBadge}, " +
+                $"packed-chemistry={Options.PackedChemRecipes}, count-badge={Options.ShowPackCountBadge}, " +
                 $"storage-tooltip={Options.OptimizeStorageTooltip}, on-demand-value={Options.OnDemandContainerEstimate}");
-            report.AppendLine("Enabled mods:");
-            foreach (LoadedMod mod in ModLoader.Mods)
-                if (mod.IsEnabled)
-                    report.AppendLine(SafeToken(mod.Manifest.ID) + " " + SafeToken(mod.Manifest.ModVersion));
+            AppendInitialization(report, "Startup hooks", Startup);
+            AppendInitialization(report, "Save initialization", Initialization);
+            report.AppendLine("Recent workshop events:");
+            foreach (string entry in Events) report.AppendLine(entry);
             report.AppendLine("Current store: " + Snapshot());
             report.AppendLine("Most recent return:");
             report.AppendLine(returnBefore ?? "(no beginning observed)");
@@ -196,9 +255,25 @@ namespace ArtisanWorkshop
             NightInventoryDiagnostics.AppendReport(report);
             BlenderDiagnostics.AppendReport(report);
             PackTradeTiming.AppendReport(report);
-            report.AppendLine("Recent workshop events:");
-            foreach (string entry in Events) report.AppendLine(entry);
+            report.AppendLine("Enabled mods:");
+            foreach (LoadedMod loaded in mods)
+                if (loaded.IsEnabled)
+                    report.AppendLine(SafeToken(loaded.Manifest.ID) + " " + SafeToken(loaded.Manifest.ModVersion));
             return report.ToString();
+        }
+
+        private static string DescribePureGrade(List<ItemCondition> conditions)
+        {
+            if (conditions == null) return "unavailable";
+            return conditions.Any(condition => condition?.identifier == PureGrade.GradeId) ? "present" : "absent";
+        }
+
+        private static void AppendInitialization(StringBuilder report, string title, Dictionary<string, string> results)
+        {
+            report.AppendLine(title + ":");
+            if (results.Count == 0) report.AppendLine("(not observed)");
+            foreach (var step in results.OrderBy(entry => entry.Value == "completed" || entry.Value == "disabled"))
+                report.AppendLine($"  {step.Key}: {step.Value}");
         }
 
         private static void Open()
@@ -209,18 +284,34 @@ namespace ArtisanWorkshop
             string layer = StoreUIManager.Instance == null ? "menu" : "meta";
             var builder = CustomUIManager.Instance.CreateWindow(WindowId,
                 Loc.Get("diagnostics_title", "问题反馈", "Issue report"), layer)
-                .SetSize(650f, 440f).SetCloseOnEscape();
+                .SetSize(680f, 500f).SetCloseOnEscape();
             builder.AddLabel(Loc.Get("diagnostics_preview", "请预览以下内容，复制后可粘贴到反馈帖。",
                 "Review the report below, then copy it to your feedback post."));
             builder.BeginScrollFlexible().AddLabel("<noparse>" + report + "</noparse>").End();
+            builder.AddLabel(" ");
+            var copyStatus = builder.Last;
+            builder.BeginRow(12f, TextAnchor.MiddleCenter);
             builder.AddButton(Loc.Get("diagnostics_copy", "复制诊断报告", "Copy diagnostic report"), () =>
             {
                 GUIUtility.systemCopyBuffer = report;
-                window?.Close();
-                GenericConfirmationUIManager.Instance?.OpenPanelSingleButton(
-                    Loc.Get("diagnostics_copied", "已复制，可粘贴到反馈帖。", "Copied. Paste it into your feedback post."),
-                    LocHelper.GetLocalizedMainMenu("confirm"));
+                copyStatus.SetText(
+                    Loc.Get("diagnostics_copied", "已复制，可粘贴到反馈帖。", "Copied. Paste it into your feedback post."));
             });
+            builder.AddButton(Loc.Get("diagnostics_copy_log_path", "复制 Player.log 路径", "Copy Player.log path"), () =>
+            {
+                string path = Application.consoleLogPath;
+                if (string.IsNullOrEmpty(path))
+                {
+                    copyStatus.SetText(Loc.Get("diagnostics_log_path_unavailable", "Unity 未提供当前日志路径。",
+                        "Unity did not provide a log path."));
+                    return;
+                }
+
+                GUIUtility.systemCopyBuffer = path;
+                copyStatus.SetText(Loc.Get("diagnostics_log_path_copied", "已复制日志路径，可粘贴到上传窗口的文件名栏。",
+                    "Log path copied. Paste it into the upload dialog's file name field."));
+            });
+            builder.End();
             window = builder.OnClose(() => window = null).Show();
         }
 
