@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **发布验收流程试跑，0.1.31。** [当前验收试跑包](../out/artisan-workshop-release-candidate/0.1.31/ArtisanWorkshop-v0.1.31.zip)对应游戏 Build `26525552`。[本包验收记录](../out/artisan-workshop-release-candidate/0.1.31/acceptance.md)标明源码提交和包哈希。实机及 F8 扫描待验，正式出包时沿用[候选验收流程](../tools/workshop/README.md#匠作工坊候选验收)。
+
 - **包装兼容隔离与按需过夜诊断候选**（2026-12-05）。包装兼容补丁按功能独立安装和回滚，搅拌玩法与诊断各用独立归属。报告单列顾客收购适配状态，玩家可预约记录下一夜库存。见[独立候选](dist/patch-diagnostics-isolation-test/ArtisanWorkshop)、[机制说明](项目入口.md#联动与问题反馈)和[实机验收](当前待办.md#patch-diagnostics-isolation)。
 
 - **工坊生命周期故障隔离候选**（2026-12-05）。各自记录启用补丁、设置与物品工厂、数据表、新档、读档及停用清理中的异常。构建、补丁归属和离线权限检查通过，实机与游戏内 `mod-scan` 待验。已知 Malo 熔炉冲突可用于复测独立功能是否继续。见[候选](dist/lifecycle-isolation-test/ArtisanWorkshop)、[原版边界](项目入口.md#联动与问题反馈)和[实机验收](当前待办.md#lifecycle-isolation)。

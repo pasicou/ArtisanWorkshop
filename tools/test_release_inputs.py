@@ -1,0 +1,106 @@
+"""Check the Artisan Workshop data used by the release build."""
+
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from build_translations import MOD_ROOT, TSV_PATH, check_lang_files, collect_active_pack_ids, validate
+
+
+# Static counterparts to the special recipe contracts in src/PackagingRecipe.cs.
+PREFIX = "artisan_workshop_"
+MACHINE_ID = PREFIX + "packaging_machine"
+SEED_PACKET = "nutrifruit_seed_packet"
+CONSUMING_RECIPES = {
+    PREFIX + "restricted_chemical_pack": ("restricted_chemical", 4),
+    PREFIX + "common_chemical_pack": ("common_chemical", 4),
+    PREFIX + "large_water_filter": ("water_filter", 6),
+    PREFIX + "kotton_fabric_pack": ("kotton_fabric", 6),
+}
+
+
+def positive_int(text: str, field: str) -> int:
+    if re.fullmatch(r"\s*\+?[0-9]+\s*", text):
+        number = int(text)
+        if 0 < number <= 2_147_483_647:
+            return number
+    raise ValueError(f"invalid {field}: {text!r}")
+
+
+def check_packaging(table: Path) -> None:
+    inputs = set()
+    outputs = {MACHINE_ID}
+    active = 0
+    for number, line in enumerate(table.read_text(encoding="utf-8-sig").split("\n"), start=1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        try:
+            fields = line.split("\t")
+            if not 11 <= len(fields) <= 15 or not all(fields[1:4]):
+                raise ValueError("expected 11 to 15 columns and an input ID, Chinese name and English name")
+            _, item, _, _, status, count, width, height, _, output, _, _, alternates, legacy, mode = (
+                fields + [""] * (15 - len(fields))
+            )
+            if status not in ("active", "candidate", "deferred"):
+                raise ValueError(f"invalid status: {status!r}")
+            if item in inputs:
+                raise ValueError(f"duplicate input ID: {item}")
+            inputs.add(item)
+            if mode not in ("", "grid", "food_grid", "nonfood_grid"):
+                raise ValueError(f"invalid packing mode: {mode!r}")
+            if mode and count:
+                raise ValueError("size-based grid recipe cannot have a fixed count")
+            quantity = positive_int(count, "count") if count or (status == "active" and not mode) else 0
+            area = (positive_int(width, "width") if width else 10) * (positive_int(height, "height") if height else 10)
+            default_id = f"{PREFIX}{item}_pack"
+            if legacy:
+                dimensions = legacy.split("x")
+                if mode or not alternates or not output or len(dimensions) != 2:
+                    raise ValueError("invalid legacy grid recipe")
+                for dimension in dimensions:
+                    positive_int(dimension, "legacy dimension")
+            elif alternates and not mode:
+                raise ValueError("alternate inputs require a grid recipe")
+            output = output or default_id
+            if (legacy or mode) and (area > 36 or item in ("water_tablet", "water_test_strip")
+                                      or output == SEED_PACKET or output in CONSUMING_RECIPES):
+                raise ValueError("invalid grid recipe")
+            if output == SEED_PACKET and item != "nutrifruit_seed":
+                raise ValueError("native seed packet requires nutrifruit_seed")
+            if output in CONSUMING_RECIPES:
+                expected_item, expected_count = CONSUMING_RECIPES[output]
+                if item != expected_item or (status == "active" and quantity != expected_count):
+                    raise ValueError(f"{output} requires {expected_count} × {expected_item}")
+            registered_ids = [default_id, output] if legacy else [output]
+            if status == "active" and output != SEED_PACKET and output not in CONSUMING_RECIPES and item != "lottery_ticket":
+                registered_ids.append(output + "_sealed")
+            for identifier in registered_ids:
+                if identifier in outputs:
+                    raise ValueError(f"duplicate output ID: {identifier}")
+                outputs.add(identifier)
+            active += status == "active"
+        except ValueError as error:
+            raise ValueError(f"{table.name}:{number}: {error}") from None
+    print(f"Packaging recipes: {len(inputs)} rows, {active} active", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--assets", type=Path, required=True, help="Game resources.assets used for inventory layouts")
+    args = parser.parse_args()
+    try:
+        check_packaging(TSV_PATH)
+        validate()
+        check_lang_files(collect_active_pack_ids())
+    except (OSError, ValueError, KeyError) as error:
+        parser.exit(1, f"{error}\n")
+    sys.stdout.flush()
+    result = subprocess.run([sys.executable, "-B", str(MOD_ROOT / "tools" / "generate_grid_packing_templates.py"),
+                             "--check", "--assets", str(args.assets)], check=False)
+    raise SystemExit(result.returncode)
+
+
+if __name__ == "__main__":
+    main()
