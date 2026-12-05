@@ -61,58 +61,42 @@ namespace ArtisanWorkshop
         internal static void Register()
         {
             if (registered) return;
-            registered = true;
             ResetSession();
 
             var config = ModConfig.For(ModEntry.Id);
-            pureGrade = DefineToggle(config, PureGradeKey, PureGradeLabel, PureGradeTooltip);
-            drugRecipes = DefineToggle(config, DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip);
-            filterContainers = DefineToggle(config, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
-            rasTankUpgrade = DefineToggle(config, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
-            hardcorePacking = DefineToggle(config, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
-            doubleClickUnpack = DefineToggle(config, DoubleClickUnpackKey, DoubleClickUnpackLabel,
-                DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
-            sealedPacks = DefineToggle(config, SealedPacksKey, SealedPacksLabel,
-                SealedPacksTooltip, defaultValue: false, requiresRestart: false);
-            sealedPacks.OnChanged += PackagingMachine.SyncVisibleSealedPackToggles;
-            wholePackHeat = DefineToggle(config, WholePackHeatKey, WholePackHeatLabel,
-                WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
-            packingPremium = DefineToggle(config, PackingPremiumKey, PackingPremiumLabel,
-                PackingPremiumTooltip, defaultValue: false, requiresRestart: false);
-            discardEmptyPacks = DefineToggle(config, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
-                DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
-            showPackCountBadge = DefineToggle(config, ShowPackCountBadgeKey, ShowPackCountBadgeLabel,
-                ShowPackCountBadgeTooltip, defaultValue: true, requiresRestart: false);
-            showPackCountBadge.OnChanged += PackCountBadge.OnToggleChanged;
-            packedChemRecipes = DefineToggle(config, PackedChemRecipesKey, PackedChemRecipesLabel,
-                PackedChemRecipesTooltip, defaultValue: true, requiresRestart: false);
-            packedChemRecipes.OnChanged += PackedChemFinisher.UpdatePackOptions;
-            optimizeStorageTooltip = DefineToggle(config, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
-                OptimizeStorageTooltipDescription, requiresRestart: false);
-            onDemandContainerEstimate = DefineToggle(config, OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel,
-                OnDemandContainerEstimateDescription, requiresRestart: false);
-            optimizeStorageTooltip.OnChanged += UpdateContainerEstimate;
-            onDemandContainerEstimate.OnChanged += UpdateContainerEstimate;
-            UpdateContainerEstimate(false);
+            registered = true;
+            bool showInSettings = WorkshopDiagnostics.Initialize("create settings section", () =>
+            {
+                GameOptionRegistry.RemoveBySource(ModEntry.Id);
+                GameOptionRegistry.GetOrAddSection(ModEntry.Id, SectionLabel, ModEntry.Id);
+            }, startup: true);
 
-            GameOptionRegistry.RemoveBySource(ModEntry.Id);
-            GameOptionRegistry.GetOrAddSection(ModEntry.Id, SectionLabel, ModEntry.Id);
-            AddToggle(PureGradeKey, PureGradeLabel, PureGradeTooltip, pureGrade);
-            AddToggle(DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip, drugRecipes);
-            AddToggle(FilterContainersKey, FilterContainersLabel, FilterContainersTooltip, filterContainers);
-            AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
-            AddToggle(HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip, hardcorePacking);
-            AddToggle(DoubleClickUnpackKey, DoubleClickUnpackLabel, DoubleClickUnpackTooltip, doubleClickUnpack);
-            AddToggle(WholePackHeatKey, WholePackHeatLabel, WholePackHeatTooltip, wholePackHeat);
-            AddToggle(PackingPremiumKey, PackingPremiumLabel, PackingPremiumTooltip, packingPremium);
-            AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
-            AddToggle(ShowPackCountBadgeKey, ShowPackCountBadgeLabel, ShowPackCountBadgeTooltip, showPackCountBadge);
-            AddToggle(PackedChemRecipesKey, PackedChemRecipesLabel, PackedChemRecipesTooltip, packedChemRecipes);
-            AddToggle(OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel, OptimizeStorageTooltipDescription,
-                optimizeStorageTooltip);
-            AddToggle(OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel, OnDemandContainerEstimateDescription,
-                onDemandContainerEstimate);
-            PlaceSectionAfterGameplay();
+            pureGrade = RegisterToggle(config, showInSettings, PureGradeKey, PureGradeLabel, PureGradeTooltip);
+            drugRecipes = RegisterToggle(config, showInSettings, DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip);
+            filterContainers = RegisterToggle(config, showInSettings, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
+            rasTankUpgrade = RegisterToggle(config, showInSettings, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
+            hardcorePacking = RegisterToggle(config, showInSettings, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
+            doubleClickUnpack = RegisterToggle(config, showInSettings, DoubleClickUnpackKey, DoubleClickUnpackLabel,
+                DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
+            sealedPacks = RegisterToggle(config, false, SealedPacksKey, SealedPacksLabel,
+                SealedPacksTooltip, requiresRestart: false, onChanged: PackagingMachine.SyncVisibleSealedPackToggles);
+            wholePackHeat = RegisterToggle(config, showInSettings, WholePackHeatKey, WholePackHeatLabel,
+                WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
+            packingPremium = RegisterToggle(config, showInSettings, PackingPremiumKey, PackingPremiumLabel,
+                PackingPremiumTooltip, defaultValue: false, requiresRestart: false);
+            discardEmptyPacks = RegisterToggle(config, showInSettings, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
+                DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
+            showPackCountBadge = RegisterToggle(config, showInSettings, ShowPackCountBadgeKey, ShowPackCountBadgeLabel,
+                ShowPackCountBadgeTooltip, defaultValue: true, requiresRestart: false, onChanged: PackCountBadge.OnToggleChanged);
+            packedChemRecipes = RegisterToggle(config, showInSettings, PackedChemRecipesKey, PackedChemRecipesLabel,
+                PackedChemRecipesTooltip, defaultValue: true, requiresRestart: false, onChanged: PackedChemFinisher.UpdatePackOptions);
+            optimizeStorageTooltip = RegisterToggle(config, showInSettings, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
+                OptimizeStorageTooltipDescription, requiresRestart: false, onChanged: UpdateContainerEstimate);
+            onDemandContainerEstimate = RegisterToggle(config, showInSettings, OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel,
+                OnDemandContainerEstimateDescription, requiresRestart: false, onChanged: UpdateContainerEstimate);
+            WorkshopDiagnostics.Initialize("apply container estimate settings", () => UpdateContainerEstimate(false), startup: true);
+            WorkshopDiagnostics.Initialize("place settings section", PlaceSectionAfterGameplay,
+                blockedBy: showInSettings ? null : "create settings section", startup: true);
         }
 
         internal static void Unregister()
@@ -125,9 +109,10 @@ namespace ArtisanWorkshop
             if (showPackCountBadge != null) showPackCountBadge.OnChanged -= PackCountBadge.OnToggleChanged;
             if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= UpdateContainerEstimate;
             if (onDemandContainerEstimate != null) onDemandContainerEstimate.OnChanged -= UpdateContainerEstimate;
-            ContainerTooltipValue.SetEnabled(false);
+            pureGrade = drugRecipes = filterContainers = rasTankUpgrade = hardcorePacking = null;
+            WorkshopDiagnostics.Cleanup("container estimate", () => ContainerTooltipValue.SetEnabled(false));
 
-            GameOptionRegistry.RemoveBySource(ModEntry.Id);
+            WorkshopDiagnostics.Cleanup("settings section", () => GameOptionRegistry.RemoveBySource(ModEntry.Id));
             RemoveTooltipLink(PureGradeKey);
             RemoveTooltipLink(DrugRecipesKey);
             RemoveTooltipLink(FilterContainersKey);
@@ -149,12 +134,25 @@ namespace ArtisanWorkshop
         internal static void LockSession()
         {
             if (sessionLocked) return;
-            sessionLocked = true;
             PureGradeActive = PureGradeConfigured;
             DrugRecipesActive = DrugRecipesConfigured;
             FilterContainersActive = FilterContainersConfigured;
             RasTankUpgradeActive = RasTankUpgradeConfigured;
             HardcorePackingActive = hardcorePacking?.Value ?? false;
+            sessionLocked = true;
+        }
+
+        internal static string MissingSessionSetting(string key)
+        {
+            var entry = key switch
+            {
+                PureGradeKey => pureGrade,
+                DrugRecipesKey => drugRecipes,
+                FilterContainersKey => filterContainers,
+                RasTankUpgradeKey => rasTankUpgrade,
+                _ => throw new ArgumentOutOfRangeException(nameof(key))
+            };
+            return entry == null ? "configure " + key : null;
         }
 
         internal static void ResetSession()
@@ -180,11 +178,22 @@ namespace ArtisanWorkshop
 
         internal static string OptionId(string key) => ModEntry.Id + "." + key;
 
-        private static ConfigEntry<bool> DefineToggle(ModConfig config, string key, Func<string> label,
-            Func<string> tooltip, bool defaultValue = false, bool requiresRestart = true)
+        private static ConfigEntry<bool> RegisterToggle(ModConfig config, bool showInSettings, string key,
+            Func<string> label, Func<string> tooltip, bool defaultValue = false, bool requiresRestart = true,
+            Action<bool> onChanged = null)
         {
-            if (config.Get(key) is ConfigEntry<bool> existing) return existing;
-            return config.Define(key, defaultValue, "", label, tooltip, requiresRestart: requiresRestart);
+            ConfigEntry<bool> entry = null;
+            bool configured = WorkshopDiagnostics.Initialize("configure " + key, () =>
+            {
+                entry = config.Get(key) as ConfigEntry<bool> ??
+                    config.Define(key, defaultValue, "", label, tooltip, requiresRestart: requiresRestart);
+                if (onChanged != null) entry.OnChanged += onChanged;
+            }, startup: true, reportSuccess: false);
+            if (!configured) return null;
+            if (showInSettings)
+                WorkshopDiagnostics.Initialize("show setting " + key, () => AddToggle(key, label, tooltip, entry),
+                    startup: true, reportSuccess: false);
+            return entry;
         }
 
         private static void AddToggle(string key, Func<string> label, Func<string> tooltip, ConfigEntry<bool> configEntry)
@@ -319,9 +328,12 @@ namespace ArtisanWorkshop
     }
 
     // Vanilla sections may be registered after this mod's OnEnable.
-    [HarmonyPatch(typeof(GameOptionRegistry), nameof(GameOptionRegistry.EnsureVanilla))]
     internal static class OptionsOrderPatch
     {
+        internal static void Install(Harmony patches) =>
+            patches.Patch(AccessTools.Method(typeof(GameOptionRegistry), nameof(GameOptionRegistry.EnsureVanilla)),
+                postfix: new HarmonyMethod(typeof(OptionsOrderPatch), nameof(Postfix)));
+
         private static void Postfix()
         {
             if (ModEntry.Enabled) Options.PlaceSectionAfterGameplay();

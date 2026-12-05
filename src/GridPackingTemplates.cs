@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using UnityEngine;
 
 namespace ArtisanWorkshop
 {
@@ -36,10 +35,10 @@ namespace ArtisanWorkshop
                 }
                 tables = loaded.ToArray();
             }
-            catch (Exception error)
+            catch
             {
                 Reset();
-                Debug.LogWarning("[ArtisanWorkshop] " + FileName + ": " + error.Message);
+                throw;
             }
         }
 

@@ -57,6 +57,8 @@ namespace ArtisanWorkshop
             }
         }
 
+        internal static bool IsInstalled => harmony != null;
+
         internal static void AttachToStoreScanners()
         {
             if (PlayerStore.Instance == null || EmporiumEntry.Instance == null) return;

@@ -40,36 +40,45 @@ namespace ArtisanWorkshop
             ModHook.OnHandlingNightlyServicesLate -= AfterNightServices;
             ModHook.OnGoingSleepLate -= AfterSleep;
             Startup.Clear();
-            Reset();
+            ResetReport(null);
+            Cleanup("blender diagnostics", BlenderDiagnostics.Reset);
+            Cleanup("night inventory diagnostics", NightInventoryDiagnostics.Reset);
+            Cleanup("pack trade timing", PackTradeTiming.Reset);
+            Cleanup("feedback window", CloseWindow);
         }
 
         private static void BeforeNightServices() => NightInventoryDiagnostics.Record("before night services");
         private static void AfterNightServices() => NightInventoryDiagnostics.Record("after night services");
         private static void AfterSleep() => NightInventoryDiagnostics.Record("after sleep");
 
-        private static void Reset()
+        private static void ResetReport(string kind)
         {
             Events.Clear();
             Initialization.Clear();
-            session = null;
-            BlenderDiagnostics.Reset();
-            NightInventoryDiagnostics.Reset();
-            PackTradeTiming.Reset();
+            session = kind;
             returnBefore = null;
             returnAfter = null;
-            window?.Close();
+        }
+
+        private static void CloseWindow()
+        {
+            var openWindow = window;
             window = null;
+            openWindow?.Close();
         }
 
         internal static void BeginInitialization(string kind)
         {
-            Reset();
-            session = kind;
+            ResetReport(kind);
             Record("initialization started: " + kind);
+            Initialize("reset blender diagnostics", BlenderDiagnostics.Reset);
+            Initialize("reset night inventory diagnostics", NightInventoryDiagnostics.Reset);
+            Initialize("reset pack trade timing", PackTradeTiming.Reset);
+            Initialize("close feedback window", CloseWindow);
         }
 
         internal static bool Initialize(string step, Action action, bool enabled = true, string blockedBy = null,
-            bool startup = false)
+            bool startup = false, bool reportSuccess = true)
         {
             var results = startup ? Startup : Initialization;
             if (blockedBy != null || !enabled)
@@ -81,7 +90,8 @@ namespace ArtisanWorkshop
             try
             {
                 action();
-                results[step] = "completed";
+                if (reportSuccess) results[step] = "completed";
+                else results.Remove(step);
                 return true;
             }
             catch (Exception error)
@@ -96,6 +106,14 @@ namespace ArtisanWorkshop
                 Debug.LogError($"[ArtisanWorkshop] Initialization failed at {step}: {error}");
                 return false;
             }
+        }
+
+        internal static void Cleanup(string step, Action action) => Run("Cleanup failed at " + step, action);
+
+        internal static void Run(string failureContext, Action action)
+        {
+            try { action(); }
+            catch (Exception error) { Debug.LogError($"[ArtisanWorkshop] {failureContext}: {error}"); }
         }
 
         internal static void Record(string description)
@@ -244,7 +262,7 @@ namespace ArtisanWorkshop
                 $"double-click={Options.DoubleClickUnpack}, discard-empty={Options.DiscardEmptyPacks}, " +
                 $"packed-chemistry={Options.PackedChemRecipes}, count-badge={Options.ShowPackCountBadge}, " +
                 $"storage-tooltip={Options.OptimizeStorageTooltip}, on-demand-value={Options.OnDemandContainerEstimate}");
-            AppendInitialization(report, "Startup hooks", Startup);
+            AppendInitialization(report, "Startup and item registration", Startup);
             AppendInitialization(report, "Save initialization", Initialization);
             report.AppendLine("Recent workshop events:");
             foreach (string entry in Events) report.AppendLine(entry);
@@ -315,15 +333,15 @@ namespace ArtisanWorkshop
             window = builder.OnClose(() => window = null).Show();
         }
 
-        [HarmonyPatch(typeof(GameOptionUIManager), "BuildSection")]
-        private static class FeedbackOption
+        internal static void InstallMenu(Harmony patches) =>
+            patches.Patch(AccessTools.Method(typeof(GameOptionUIManager), "BuildSection"),
+                postfix: new HarmonyMethod(typeof(WorkshopDiagnostics), nameof(AddFeedbackOption)));
+
+        private static void AddFeedbackOption(CustomUIBuilder __0, GameOptionRegistry.Section __1)
         {
-            private static void Postfix(CustomUIBuilder __0, GameOptionRegistry.Section __1)
-            {
-                if (!ModEntry.Enabled || __1.id != ModEntry.Id) return;
-                __0.AddButton(Loc.Get("diagnostics_title", "问题反馈", "Issue report"), Open);
-                __0.AddSpace(12f);
-            }
+            if (!ModEntry.Enabled || __1.id != ModEntry.Id) return;
+            __0.AddButton(Loc.Get("diagnostics_title", "问题反馈", "Issue report"), Open);
+            __0.AddSpace(12f);
         }
     }
 }

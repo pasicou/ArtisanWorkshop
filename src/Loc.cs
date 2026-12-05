@@ -164,25 +164,15 @@ namespace ArtisanWorkshop
             canProbe = false;
             if (readyRoutine != null)
             {
-                try
-                {
-                    ModHelper.StopCoroutine(ModEntry.Id, readyRoutine);
-                }
-                catch
-                {
-                }
+                var routine = readyRoutine;
                 readyRoutine = null;
+                WorkshopDiagnostics.Cleanup("localization watcher", () => ModHelper.StopCoroutine(ModEntry.Id, routine));
             }
             if (subscribed)
             {
                 subscribed = false;
-                try
-                {
-                    LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-                }
-                catch
-                {
-                }
+                WorkshopDiagnostics.Cleanup("locale change subscription",
+                    () => LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged);
             }
             nativeMod = null;
             personal = null;
@@ -192,20 +182,16 @@ namespace ArtisanWorkshop
         private static void OnLocaleChanged(Locale locale)
         {
             if (!ModEntry.Enabled) return;
-            try
+            WorkshopDiagnostics.Run("Locale table refresh failed", () =>
             {
                 string raw = locale == null ? null : locale.Identifier.Code;
                 string code = string.IsNullOrEmpty(raw) ? null : raw.ToLowerInvariant();
                 Reload(code);
-                PureGrade.RefreshLocale();
-                SlagRecipe.RefreshLocale();
-                ContraceptiveRecipe.RefreshLocale();
-                WorkshopGuide.RefreshLocalization();
-            }
-            catch (Exception error)
-            {
-                Debug.LogWarning("[ArtisanWorkshop] locale refresh failed: " + error.Message);
-            }
+            });
+            WorkshopDiagnostics.Run("Pure grade locale refresh failed", PureGrade.RefreshLocale);
+            WorkshopDiagnostics.Run("Slag recipe locale refresh failed", SlagRecipe.RefreshLocale);
+            WorkshopDiagnostics.Run("Contraceptive recipe locale refresh failed", ContraceptiveRecipe.RefreshLocale);
+            WorkshopDiagnostics.Run("Workshop guide locale refresh failed", WorkshopGuide.RefreshLocalization);
         }
 
         internal static void Reload(string explicitCode = null)
