@@ -696,7 +696,9 @@ namespace ArtisanWorkshop
                     Tags = tags,
                     BuyerSnapshot = CaptureBuyerFactory(identifier, sample)
                 };
-                Baselines[identifier] = baseline;
+                // A crop factory can omit its normal tags and features during a harvest.
+                if (!PlantHarvest.isHarvesting || !UsesBuyerFactoryGenetics(identifier))
+                    Baselines[identifier] = baseline;
                 return baseline;
             }
             catch
