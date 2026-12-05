@@ -11,6 +11,14 @@
       "text": "Zgłoś problem"
     },
     {
+      "key": "diagnostics_record_night",
+      "text": "Zapisz stan zapasów następnej nocy"
+    },
+    {
+      "key": "diagnostics_night_queued",
+      "text": "Zapis zaplanowano na następną noc. Otwórz ponownie raport po przespaniu nocy."
+    },
+    {
       "key": "diagnostics_preview",
       "text": "Sprawdź poniższy raport, zanim skopiujesz go do zgłoszenia."
     },

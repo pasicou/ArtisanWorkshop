@@ -11,6 +11,14 @@
       "text": "问题反馈"
     },
     {
+      "key": "diagnostics_record_night",
+      "text": "记录下一夜库存"
+    },
+    {
+      "key": "diagnostics_night_queued",
+      "text": "已预约记录下一夜，过夜后重新打开报告。"
+    },
+    {
       "key": "diagnostics_preview",
       "text": "请预览以下内容，复制后可粘贴到反馈帖。"
     },

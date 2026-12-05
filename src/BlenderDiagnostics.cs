@@ -8,6 +8,7 @@ namespace ArtisanWorkshop
 {
     internal static class BlenderDiagnostics
     {
+        private const string PatchId = ModEntry.Id + ".blender_diagnostics";
         private const int HistoryLimit = 4;
         private static readonly ConditionalWeakTable<MachineryButton, BlenderSlots> Buttons =
             new ConditionalWeakTable<MachineryButton, BlenderSlots>();
@@ -17,6 +18,7 @@ namespace ArtisanWorkshop
         private static string lastInput;
         private static Attempt current;
         private static Dictionary<GameItem, int> groupYeastBefore;
+        private static bool installed;
 
         private sealed class BlenderSlots
         {
@@ -53,7 +55,21 @@ namespace ArtisanWorkshop
             internal string Input;
         }
 
-        internal static void Install(Harmony patches)
+        internal static void Install()
+        {
+            if (installed) return;
+            ModEntry.ApplyPatchGroup("blender diagnostics", PatchId, InstallPatches);
+            installed = true;
+        }
+
+        internal static void Uninstall()
+        {
+            if (!installed) return;
+            ModEntry.Unpatch(PatchId);
+            installed = false;
+        }
+
+        private static void InstallPatches(Harmony patches)
         {
             patches.Patch(AccessTools.Method(typeof(MachineBlender), nameof(MachineBlender.CreateMachineInventoryWindow)),
                 postfix: new HarmonyMethod(typeof(BlenderDiagnostics), nameof(TrackButton)));

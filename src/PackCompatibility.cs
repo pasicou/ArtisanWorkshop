@@ -9,9 +9,15 @@ namespace ArtisanWorkshop
     internal static class PackCompatibility
     {
         private const string PatchId = ModEntry.Id + ".pack_compatibility";
+        private const string CustomerBuyingGroup = "customer_buying";
         private const string IceCreamPackId = ModEntry.Id + "_beis_icecream_pack";
         private const string SealedIceCreamPackId = IceCreamPackId + SealedPacks.SealedSuffix;
-        private static Harmony harmony;
+        private static readonly HashSet<string> InstalledGroups = new HashSet<string>(StringComparer.Ordinal);
+        private static bool customerBuyingAdapted;
+
+        internal static string CustomerBuyingStatus => !InstalledGroups.Contains(CustomerBuyingGroup)
+            ? "unavailable"
+            : customerBuyingAdapted ? "ready" : "skipped (expected buying checks not found)";
         [ThreadStatic] private static bool checkingPermitType;
         [ThreadStatic] private static bool trackingPackChildren;
         [ThreadStatic] private static SoldPackContext currentSoldContext;
@@ -31,29 +37,28 @@ namespace ArtisanWorkshop
 
         internal static void Install()
         {
-            if (harmony != null) return;
-            var patches = new Harmony(PatchId);
-            try
+            InstallGroup("shell_value", patches => patches.Patch(AccessTools.Method(typeof(StorageExpansionHelper),
+                nameof(StorageExpansionHelper.RestoreTabs), new[] { typeof(GameItem) }),
+                postfix: Hook(nameof(RestorePackShellValue))));
+            InstallGroup("hydroponic_slots", patches => patches.Patch(AccessTools.Method(typeof(MachineHydroponic),
+                "SetupInputSlot", new[] { typeof(GameSlotInventory) }), postfix: Hook(nameof(BlockSealedPacksInSeedSlot))));
+            InstallGroup("item_type_tooltip", patches => patches.Patch(AccessTools.Method(typeof(CommonTooltipHelper),
+                nameof(CommonTooltipHelper.CreateItemTypeTooltip), new[] { typeof(RichTextBuilder), typeof(GameItem) }),
+                prefix: new HarmonyMethod(typeof(PackTypeTooltip), nameof(PackTypeTooltip.ShowItemTypes))));
+            InstallGroup("packing_premium", patches => patches.Patch(AccessTools.Method(typeof(GameItem),
+                nameof(GameItem.GetNegociatedValue), Type.EmptyTypes), postfix: Hook(nameof(AddPackingPremium))));
+            InstallGroup("specialized_storage", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
+                nameof(ContainerHelper.InitContainerItem)), postfix: Hook(nameof(AllowPacksInSpecializedStorage))));
+            InstallGroup("backpacks", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
+                nameof(ContainerHelper.IsNestingAllowed), new[] { typeof(GameItem), typeof(GameItem) }),
+                postfix: Hook(nameof(AllowPacksInBackpacks))));
+            InstallGroup(CustomerBuyingGroup, patches => patches.Patch(AccessTools.Method(typeof(StoreClient),
+                nameof(StoreClient.IsClientBuyingThisItem), new[] { typeof(GameItem), typeof(bool) }),
+                transpiler: Hook(nameof(AcceptWorkshopPackAfterRefusalChecks))), reportSuccess: false);
+            InstallGroup("freezer", patches => patches.Patch(AccessTools.Method(typeof(MachineFridge),
+                nameof(MachineFridge.IsFreezable)), postfix: Hook(nameof(RecognizeIceCreamPack))));
+            InstallGroup("sale_checks", patches =>
             {
-                patches.Patch(AccessTools.Method(typeof(StorageExpansionHelper), nameof(StorageExpansionHelper.RestoreTabs),
-                    new[] { typeof(GameItem) }), postfix: Hook(nameof(RestorePackShellValue)));
-                patches.Patch(AccessTools.Method(typeof(MachineHydroponic), "SetupInputSlot",
-                    new[] { typeof(GameSlotInventory) }), postfix: Hook(nameof(BlockSealedPacksInSeedSlot)));
-                patches.Patch(AccessTools.Method(typeof(CommonTooltipHelper), nameof(CommonTooltipHelper.CreateItemTypeTooltip),
-                    new[] { typeof(RichTextBuilder), typeof(GameItem) }),
-                    prefix: new HarmonyMethod(typeof(PackTypeTooltip), nameof(PackTypeTooltip.ShowItemTypes)));
-                patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.GetNegociatedValue), Type.EmptyTypes),
-                    postfix: Hook(nameof(AddPackingPremium)));
-                patches.Patch(AccessTools.Method(typeof(ContainerHelper), nameof(ContainerHelper.InitContainerItem)),
-                    postfix: Hook(nameof(AllowPacksInSpecializedStorage)));
-                patches.Patch(AccessTools.Method(typeof(ContainerHelper), nameof(ContainerHelper.IsNestingAllowed),
-                    new[] { typeof(GameItem), typeof(GameItem) }),
-                    postfix: Hook(nameof(AllowPacksInBackpacks)));
-                patches.Patch(AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientBuyingThisItem),
-                    new[] { typeof(GameItem), typeof(bool) }),
-                    transpiler: Hook(nameof(AcceptWorkshopPackAfterRefusalChecks)));
-                patches.Patch(AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.IsFreezable)),
-                    postfix: Hook(nameof(RecognizeIceCreamPack)));
                 patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.PerformOnSoldCheck),
                     new[] { typeof(GameItem), typeof(StoreClient) }),
                     prefix: Hook(nameof(BeginSoldPackContext)),
@@ -66,15 +71,21 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(SecData), nameof(SecData.CheckSoldEndangermentItem),
                     new[] { typeof(GameItem), typeof(StoreClient) }),
                     prefix: Hook(nameof(HandlePackEndangermentCrime)));
+            });
+            InstallGroup("contraband_inspection", patches =>
+            {
                 patches.Patch(AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.InspectItem),
                     new[] { typeof(GameItem) }),
                     prefix: Hook(nameof(SkipNonEmptyContainerPackInspection)));
                 patches.Patch(AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.FindAllContrabandItem),
                     new[] { typeof(GameItem), typeof(bool) }),
                     postfix: Hook(nameof(ExcludeNonEmptyContainerPackFromShipContraband)));
-                patches.Patch(AccessTools.Method(typeof(SoldItem), nameof(SoldItem.TrackItem),
-                    new[] { typeof(GameItem), typeof(StoreClient), typeof(int) }),
-                    postfix: Hook(nameof(TrackPackedChemicalChildren)));
+            });
+            InstallGroup("chemical_sales_tracking", patches => patches.Patch(AccessTools.Method(typeof(SoldItem),
+                nameof(SoldItem.TrackItem), new[] { typeof(GameItem), typeof(StoreClient), typeof(int) }),
+                postfix: Hook(nameof(TrackPackedChemicalChildren))));
+            InstallGroup("stolen_goods_reputation", patches =>
+            {
                 patches.Patch(AccessTools.Method(typeof(StoreReputation), nameof(StoreReputation.OnItemTraded),
                     new[] { typeof(string), typeof(int), typeof(int), typeof(StoreClient), typeof(bool), typeof(GameItem) }),
                     prefix: Hook(nameof(BeginBuyStolenPackRep)),
@@ -85,6 +96,9 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(StolenHelper), nameof(StolenHelper.GetStolenItemTradingRepBonus),
                     new[] { typeof(GameItem) }),
                     postfix: Hook(nameof(ExposeStolenPackRepBonusForBuy)));
+            });
+            InstallGroup("permits", patches =>
+            {
                 patches.Patch(AccessTools.Method(typeof(PermitHelper), nameof(PermitHelper.IsCoveredType),
                     new[] { typeof(GameItem), typeof(string) }),
                     postfix: new HarmonyMethod(typeof(PackCompatibility), nameof(DelegatePackPermitCoverage))
@@ -94,21 +108,32 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(PermitHelper), nameof(PermitHelper.OnPermitRevoked),
                     new[] { typeof(int), typeof(string) }),
                     postfix: Hook(nameof(RevokeCoveredWorkshopPacks)));
-                harmony = patches;
-            }
-            catch
+            });
+        }
+
+        private static void InstallGroup(string group, Action<Harmony> install, bool reportSuccess = true)
+        {
+            string step = GroupStep(group);
+            WorkshopDiagnostics.Initialize(step, () =>
             {
-                patches.UnpatchAll(PatchId);
-                throw;
-            }
+                if (InstalledGroups.Contains(group)) return;
+                ModEntry.ApplyPatchGroup(step, GroupId(group), install);
+                InstalledGroups.Add(group);
+            }, reportSuccess: reportSuccess);
         }
 
         internal static void Uninstall()
         {
-            harmony?.UnpatchAll(PatchId);
-            harmony = null;
+            foreach (string group in InstalledGroups.ToArray())
+                WorkshopDiagnostics.Cleanup(GroupStep(group), () =>
+                {
+                    ModEntry.Unpatch(GroupId(group));
+                    InstalledGroups.Remove(group);
+                });
         }
 
+        private static string GroupId(string group) => PatchId + "." + group;
+        private static string GroupStep(string group) => "pack compatibility: " + group.Replace('_', ' ');
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(PackCompatibility), name);
 
         private static void RestorePackShellValue(GameItem __0)
@@ -590,14 +615,15 @@ namespace ArtisanWorkshop
             var refuse = AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem),
                 new[] { typeof(GameItem), typeof(bool) });
             var preference = AccessTools.Field(typeof(StoreClient), "willAcceptItemPreference");
-            int check = code.FindLastIndex(instruction => instruction.Calls(refuse));
+            int check = refuse == null ? -1 : code.FindLastIndex(instruction => instruction.Calls(refuse));
             int preferenceCheck = preference == null ? -1 :
                 code.FindLastIndex(instruction => instruction.LoadsField(preference));
             int noMatch = code.FindLastIndex(instruction => instruction.opcode == OpCodes.Ldc_I4_0);
             if (check < 0 || preferenceCheck <= check || noMatch <= preferenceCheck ||
                 noMatch + 1 >= code.Count || code[noMatch + 1].opcode != OpCodes.Ret)
             {
-                UnityEngine.Debug.LogWarning("[ArtisanWorkshop] Customer buying check changed; keeping native buying rules.");
+                customerBuyingAdapted = false;
+                UnityEngine.Debug.LogWarning("[ArtisanWorkshop] Skipped Workshop customer buying adaptation: expected buying checks not found.");
                 return code;
             }
 
@@ -606,6 +632,7 @@ namespace ArtisanWorkshop
             code[noMatch].opcode = OpCodes.Ldarg_1;
             code.Insert(noMatch + 1, new CodeInstruction(OpCodes.Ldarg_2));
             code.Insert(noMatch + 2, new CodeInstruction(OpCodes.Call, acceptPack));
+            customerBuyingAdapted = true;
             return code;
         }
 

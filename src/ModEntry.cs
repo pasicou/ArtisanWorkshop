@@ -80,6 +80,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("pack count badges", PackCountBadge.Uninstall);
             WorkshopDiagnostics.Cleanup("pack furnace", PackFurnace.Uninstall);
             WorkshopDiagnostics.Cleanup("pack feed dispenser", PackFeedDispenser.Uninstall);
+            WorkshopDiagnostics.Cleanup("blender diagnostics patches", BlenderDiagnostics.Uninstall);
             WorkshopDiagnostics.Cleanup("pack blender", PackBlender.Uninstall);
             WorkshopDiagnostics.Cleanup("pack compatibility", PackCompatibility.Uninstall);
             WorkshopDiagnostics.Cleanup("pack vending", PackVending.Uninstall);
@@ -95,21 +96,21 @@ namespace ArtisanWorkshop
             liveModDirectory = null;
         }
 
-        private static void InstallStartupPatch(string step, string patchId, Action<Harmony> install)
+        private static void InstallStartupPatch(string step, string patchId, Action<Harmony> install) =>
+            WorkshopDiagnostics.Initialize(step, () => ApplyPatchGroup(step, patchId, install), startup: true);
+
+        internal static void ApplyPatchGroup(string step, string patchId, Action<Harmony> install)
         {
-            WorkshopDiagnostics.Initialize(step, () =>
+            var patches = new Harmony(patchId);
+            try { install(patches); }
+            catch
             {
-                var patches = new Harmony(patchId);
-                try { install(patches); }
-                catch
-                {
-                    WorkshopDiagnostics.Cleanup("rollback " + step, () => patches.UnpatchAll(patchId));
-                    throw;
-                }
-            }, startup: true);
+                WorkshopDiagnostics.Cleanup("rollback " + step, () => patches.UnpatchAll(patchId));
+                throw;
+            }
         }
 
-        private static void Unpatch(string patchId) => new Harmony(patchId).UnpatchAll(patchId);
+        internal static void Unpatch(string patchId) => new Harmony(patchId).UnpatchAll(patchId);
 
         private static void OnModItemDirectoryInit(ModItemDirectory directory)
         {
@@ -182,8 +183,9 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("trash protection for packed items", PackTrashProtection.Install);
             WorkshopDiagnostics.Initialize("double-click unpack", DoubleClickUnpack.Install);
             WorkshopDiagnostics.Initialize("pack item use", PackItemUse.Install);
-            WorkshopDiagnostics.Initialize("pack compatibility", PackCompatibility.Install);
+            WorkshopDiagnostics.Initialize("pack compatibility setup", PackCompatibility.Install, reportSuccess: false);
             WorkshopDiagnostics.Initialize("pack blender", PackBlender.Install);
+            WorkshopDiagnostics.Initialize("blender diagnostics patches", BlenderDiagnostics.Install);
             WorkshopDiagnostics.Initialize("pack feed dispenser", PackFeedDispenser.Install);
             WorkshopDiagnostics.Initialize("pack furnace", PackFurnace.Install);
             WorkshopDiagnostics.Initialize("pack count badges", PackCountBadge.Install);

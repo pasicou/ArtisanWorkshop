@@ -11,6 +11,14 @@
       "text": "問題を報告"
     },
     {
+      "key": "diagnostics_record_night",
+      "text": "次の夜の在庫を記録"
+    },
+    {
+      "key": "diagnostics_night_queued",
+      "text": "次の夜の記録を予約しました。睡眠後にこのレポートを開き直してください。"
+    },
+    {
       "key": "diagnostics_preview",
       "text": "以下の内容を確認してからコピーし、報告の投稿に貼り付けてください。"
     },

@@ -11,6 +11,14 @@
       "text": "Issue report"
     },
     {
+      "key": "diagnostics_record_night",
+      "text": "Record next night's inventory"
+    },
+    {
+      "key": "diagnostics_night_queued",
+      "text": "Next night queued. Reopen this report after sleeping."
+    },
+    {
       "key": "diagnostics_preview",
       "text": "Review the report below before copying it into your feedback post."
     },
