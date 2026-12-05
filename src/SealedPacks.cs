@@ -52,8 +52,6 @@ namespace ArtisanWorkshop
         private static bool unpacking;
         [ThreadStatic] private static bool inFormalInspection;
         [ThreadStatic] private static int pendingInspectionExtraRepLoss;
-        private static long loadStartTicks;
-        private static float loadMaxFrame;
 
         internal static bool IsUnpacking => unpacking;
 
@@ -464,44 +462,6 @@ namespace ArtisanWorkshop
         }
 
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(SealedPacks), name);
-
-        internal static void BeginLoadTiming()
-        {
-            loadStartTicks = Stopwatch.GetTimestamp();
-            loadMaxFrame = Time.unscaledDeltaTime;
-        }
-
-        internal static void LogLoadSummary()
-        {
-            if (loadStartTicks == 0 || !PlayerStore.HasInstance) return;
-            long elapsedTicks = Stopwatch.GetTimestamp() - loadStartTicks;
-            loadMaxFrame = Math.Max(loadMaxFrame, Time.unscaledDeltaTime);
-            loadStartTicks = 0;
-
-            int containerPacks = 0;
-            int containerChildren = 0;
-            int sealedPacks = 0;
-            int sealedItems = 0;
-            foreach (GameItem item in PlayerStore.Instance.FindAllItem(isOwn: false))
-            {
-                if (PackItemUse.TryGetContents(item, out var contents))
-                {
-                    containerPacks++;
-                    containerChildren += contents.childItems.Count;
-                }
-                else if (TryGetPayload(item, out var payload))
-                {
-                    sealedPacks++;
-                    sealedItems += payload.TotalItemCount();
-                }
-            }
-            if (containerPacks > 0 || sealedPacks > 0)
-            {
-                double loadMs = elapsedTicks * 1000.0 / Stopwatch.Frequency;
-                Debug.Log(FormattableString.Invariant(
-                    $"[ArtisanWorkshop] LoadSummary containerPacks={containerPacks} containerChildren={containerChildren} sealedPacks={sealedPacks} sealedItems={sealedItems} loadMs={loadMs:F2} maxFrameMs={loadMaxFrame * 1000f:F2}"));
-            }
-        }
 
         internal static void InitSealedItem(GameItem pack)
         {

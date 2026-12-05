@@ -140,7 +140,6 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
             WorkshopDiagnostics.Initialize("refresh workshop guide localization", WorkshopGuide.RefreshOwnedAfterLoad);
             WorkshopDiagnostics.Initialize("grant legacy workshop guide", WorkshopGuide.GrantLegacyGuideOnce);
-            WorkshopDiagnostics.Initialize("sealed pack load summary", SealedPacks.LogLoadSummary);
             WorkshopDiagnostics.Record("save loaded");
         }
 
@@ -171,7 +170,6 @@ namespace ArtisanWorkshop
         {
             WorkshopDiagnostics.BeginInitialization(session);
             // A mod with asynchronous asset loading can reach this hook first.
-            WorkshopDiagnostics.Initialize("start sealed pack load timing", SealedPacks.BeginLoadTiming);
             WorkshopDiagnostics.Initialize("prepare localization", Loc.EnsureReady);
             bool optionsReady = WorkshopDiagnostics.Initialize("lock session settings", Options.LockSession);
             LoadPackagingData();
