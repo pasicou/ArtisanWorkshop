@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generate official-aligned 8-language translation files and Paper Books for Artisan Workshop."""
 
+import argparse
 import copy
 import json
 import re
@@ -31,6 +32,106 @@ LOCALES = ("zh-cn", "en-us", "fr", "de", "ja", "pl", "ru", "es")
 # - Lab Pure: 实验室纯级 / Lab Pure / Cristal / Laborreinheit / 実験用純度 / Jakość laboratoryjna / Лабораторная чистота / Purísima
 # - Plant Matter: 植物质 / Plant Matter / Matière végétale / Pflanzenmaterial / 植物性物質 / Materia roślinna / Растительная масса / Materia vegetal
 STRINGS = {
+    "diagnostics_copy_log_path": ("ui", {
+        "zh-cn": "复制 Player.log 路径",
+        "en-us": "Copy Player.log path",
+        "fr": "Copier le chemin de Player.log",
+        "de": "Player.log-Pfad kopieren",
+        "ja": "Player.log のパスをコピー",
+        "pl": "Kopiuj ścieżkę Player.log",
+        "ru": "Копировать путь к Player.log",
+        "es": "Copiar ruta de Player.log",
+    }),
+    "diagnostics_log_path_copied": ("ui", {
+        "zh-cn": "已复制日志路径，可粘贴到上传窗口的文件名栏。",
+        "en-us": "Log path copied. Paste it into the upload dialog's file name field.",
+        "fr": "Chemin copié. Collez-le dans le champ du nom de fichier à téléverser.",
+        "de": "Pfad kopiert. Füge ihn beim Hochladen in das Feld „Dateiname“ ein.",
+        "ja": "ログのパスをコピーしました。アップロード画面のファイル名欄に貼り付けてください。",
+        "pl": "Ścieżka skopiowana. Wklej ją w polu nazwy pliku podczas przesyłania.",
+        "ru": "Путь скопирован. Вставьте его в поле имени файла при загрузке.",
+        "es": "Ruta copiada. Pégala en el campo de nombre de archivo al subirla.",
+    }),
+    "diagnostics_log_path_unavailable": ("ui", {
+        "zh-cn": "Unity 未提供当前日志路径。",
+        "en-us": "Unity did not provide a log path.",
+        "fr": "Unity n’a fourni aucun chemin de journal.",
+        "de": "Unity hat keinen Protokollpfad bereitgestellt.",
+        "ja": "Unity からログのパスを取得できませんでした。",
+        "pl": "Unity nie udostępniło ścieżki do dziennika.",
+        "ru": "Unity не предоставил путь к журналу.",
+        "es": "Unity no proporcionó la ruta del registro.",
+    }),
+    "tooltip_partial_types": ("ui", {
+        "zh-cn": "部分：",
+        "en-us": "Some contents:",
+        "fr": "Une partie du contenu :",
+        "de": "Einige Inhalte:",
+        "ja": "一部：",
+        "pl": "Część zawartości:",
+        "ru": "Часть содержимого:",
+        "es": "Parte del contenido:",
+    }),
+    "ui_choose_workshop_recipe": ("ui", {
+        "zh-cn": "选择配方",
+        "en-us": "Choose Recipe",
+        "fr": "Choisir une recette",
+        "de": "Rezept wählen",
+        "ja": "レシピを選択",
+        "pl": "Wybierz recepturę",
+        "ru": "Выбрать рецепт",
+        "es": "Elegir receta",
+    }),
+    "ui_workshop_no_recipes": ("ui", {
+        "zh-cn": "当前没有可用的工坊配方。",
+        "en-us": "No Workshop recipes are available.",
+        "fr": "Aucune recette de l’Atelier disponible.",
+        "de": "Keine Werkstattrezepte verfügbar.",
+        "ja": "利用できる工房レシピがありません。",
+        "pl": "Brak dostępnych receptur warsztatu.",
+        "ru": "Нет доступных рецептов мастерской.",
+        "es": "No hay recetas del Taller disponibles.",
+    }),
+    "settings_packing_premium_label": ("settings", {
+        "zh-cn": "整包柜台溢价",
+        "en-us": "Packed Goods Counter Premium",
+        "fr": "Supplément au comptoir pour les colis",
+        "de": "Preisaufschlag für Pakete an der Theke",
+        "ja": "梱包品の店頭割増",
+        "pl": "Dopłata za paczki przy ladzie",
+        "ru": "Наценка на упаковки при продаже за прилавком",
+        "es": "Recargo por paquetes en el mostrador",
+    }),
+    "settings_packing_premium_tip": ("settings", {
+        "zh-cn": "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
+        "en-us": "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately.",
+        "fr": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins, ordinaires ou scellés. S’applique immédiatement.",
+        "de": "Beim Verkauf gefüllter Werkstattpakete oder versiegelter Pakete an der Theke steigt der Preis um 5 %. Wirkt sofort.",
+        "ja": "中身のある工房の通常パックや密封パックを店頭で売ると、提示額が5％上がります。適用後すぐに反映されます。",
+        "pl": "Podnosi o 5% cenę pełnych paczek warsztatu, zwykłych lub zapieczętowanych, sprzedawanych przy ladzie. Działa od razu.",
+        "ru": "Повышает на 5 % цену полных обычных и запечатанных упаковок мастерской при продаже за прилавком. Действует сразу.",
+        "es": "Añade un 5 % al precio de los paquetes llenos del taller, abiertos o sellados, al venderlos en el mostrador. Se aplica de inmediato.",
+    }),
+    "settings_whole_pack_heat_label": ("settings", {
+        "zh-cn": "扒手整包按总价判定热度",
+        "en-us": "Use Pack Value for Petty Thief Heat",
+        "fr": "Calculer le risque du Petit Voleur par lot",
+        "de": "Fahndungsrisiko für Taschendieb-Pakete nach Gesamtwert",
+        "ja": "スリのセット品は合計価格で盗品リスクを判定",
+        "pl": "Ryzyko dla paczek kieszonkowca według wartości zestawu",
+        "ru": "Риск для партии карманника по общей стоимости",
+        "es": "Riesgo de los lotes del carterista según su valor total",
+    }),
+    "settings_whole_pack_heat_tip": ("settings", {
+        "zh-cn": "新摆出的扒手整包按折扣前的整包基础价判定一次，内货共用原版热度档位。关闭后按单件基础价判定。",
+        "en-us": "Each new Petty Thief pack uses its total base value before discounts to assign one vanilla heat tier to its contents. Disable to use individual item values.",
+        "fr": "Chaque nouveau lot du Petit Voleur utilise sa valeur de base totale avant remise pour appliquer le même niveau de risque à son contenu. Désactivez pour utiliser la valeur de chaque objet.",
+        "de": "Für jedes neue Taschendieb-Paket bestimmt der gesamte Basiswert vor Rabatten die Fahndungsstufe aller Inhalte. Deaktivieren, um nach Einzelwert zu berechnen.",
+        "ja": "新たに並ぶスリのセット品は割引前の基礎価格の合計で判定し、中身に共通の盗品リスクを適用します。無効にすると品物ごとに判定します。",
+        "pl": "Dla każdej nowej paczki kieszonkowca łączna wartość bazowa przed rabatami wyznacza jeden poziom ryzyka dla całej zawartości. Wyłącz, aby liczyć wartość każdego przedmiotu osobno.",
+        "ru": "Для каждой новой партии карманника общая базовая стоимость до скидок определяет единый уровень риска для содержимого. Отключите, чтобы учитывать стоимость каждого предмета отдельно.",
+        "es": "Para cada lote nuevo del carterista, el valor base total antes de los descuentos determina un único nivel de riesgo para su contenido. Desactívalo para usar el valor de cada artículo por separado.",
+    }),
     "diagnostics_title": ("ui", {
         "zh-cn": "问题反馈", "en-us": "Issue report", "fr": "Signaler un problème",
         "de": "Problem melden", "ja": "問題を報告", "pl": "Zgłoś problem",
@@ -1683,6 +1784,33 @@ def validate() -> None:
                 raise ValueError(f"Empty pack name: {pid} [{loc}]")
 
 
+def locale_groups(locale: str, active_packs: list) -> dict:
+    groups = {"ui": {}, "items": {}, "settings": {}, "packs": {}}
+    for key, (group, locs) in STRINGS.items():
+        groups[group][key] = locs[locale]
+    groups["packs"] = {f"pack.{pid}": PACK_NAMES[pid][locale] for pid in active_packs}
+    return groups
+
+
+def check_lang_files(active_packs: list) -> None:
+    for directory in (*LOCALES, "template"):
+        locale = "en-us" if directory == "template" else directory
+        for group, expected in locale_groups(locale, active_packs).items():
+            path = LANG_OUT / directory / f"{group}.json"
+            payload = json.loads(path.read_text(encoding="utf-8-sig"))
+            entries = payload["strings"]
+            actual = {entry["key"]: entry["text"] for entry in entries}
+            if payload.get("schema") != 1 or payload.get("locale") != locale or len(entries) != len(actual):
+                raise ValueError(f"Invalid language metadata or duplicate keys: {path}")
+            changed = sorted(key for key in actual.keys() & expected.keys() if actual[key] != expected[key])
+            if actual != expected:
+                raise ValueError(
+                    f"Stale language catalog {path}: missing={sorted(expected.keys() - actual.keys())}, "
+                    f"extra={sorted(actual.keys() - expected.keys())}, changed={changed}"
+                )
+    print(f"Translation catalogs: {len(LOCALES)} locales + template, {len(STRINGS)} strings + {len(active_packs)} pack names each")
+
+
 def build_guide_for_locale(locale: str, base_zh: dict, base_en: dict) -> dict:
     gt = GUIDE_TRANSLATIONS[locale]
     book = copy.deepcopy(base_zh if locale in ("zh-cn", "ja") else base_en)
@@ -1722,21 +1850,22 @@ def build_guide_for_locale(locale: str, base_zh: dict, base_en: dict) -> dict:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check generated language catalogs without writing files")
+    args = parser.parse_args()
     validate()
+    active_packs = collect_active_pack_ids()
+    if args.check:
+        check_lang_files(active_packs)
+        return
+
     base_zh = json.loads((BOOKS_DIR / "zh-cn" / "workshop_guide.json").read_text(encoding="utf-8-sig"))
     base_en = json.loads((BOOKS_DIR / "en-us" / "workshop_guide.json").read_text(encoding="utf-8-sig"))
-    active_packs = collect_active_pack_ids()
 
     for loc in LOCALES:
-        groups = {"ui": {}, "items": {}, "settings": {}}
-        for key, (group, locs) in STRINGS.items():
-            groups[group][key] = locs[loc]
-        packs = {f"pack.{pid}": PACK_NAMES[pid][loc] for pid in active_packs}
-
         loc_dir = LANG_OUT / loc
-        for group, mapping in groups.items():
+        for group, mapping in locale_groups(loc, active_packs).items():
             write_lang_file(loc_dir / f"{group}.json", loc, mapping)
-        write_lang_file(loc_dir / "packs.json", loc, packs)
 
         guide = build_guide_for_locale(loc, base_zh, base_en)
         write_json(loc_dir / "workshop_guide.json", guide)
@@ -1745,10 +1874,8 @@ def main() -> None:
 
     # Write contributor template folder (English reference)
     tpl_dir = LANG_OUT / "template"
-    for group in ("ui", "items", "settings"):
-        mapping = {k: locs["en-us"] for k, (g, locs) in STRINGS.items() if g == group}
+    for group, mapping in locale_groups("en-us", active_packs).items():
         write_lang_file(tpl_dir / f"{group}.json", "en-us", mapping)
-    write_lang_file(tpl_dir / "packs.json", "en-us", {f"pack.{pid}": PACK_NAMES[pid]["en-us"] for pid in active_packs})
     (tpl_dir / "README.md").write_text(TEMPLATE_README, encoding="utf-8")
 
     print(f"Generated {len(LOCALES)} locales ({len(STRINGS)} core strings + {len(active_packs)} packs + {len(base_en['pages'])}-page guide each) + template OK.")
