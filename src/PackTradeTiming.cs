@@ -10,15 +10,15 @@ namespace ArtisanWorkshop
     {
         private struct Sample
         {
-            internal int Frame, Calls, Repeats, Probes;
-            internal long Restore, Decide, Destroy;
-            internal long Total => Restore + Decide + Destroy;
+            internal int Frame, Calls, Repeats, Probes, Snapshots;
+            internal long Restore, Decide, Destroy, SnapshotRestore, SnapshotDecide;
+            internal long Total => Restore + Decide + Destroy + SnapshotRestore + SnapshotDecide;
 
             internal void Append(StringBuilder report, string label)
             {
                 double ms = 1000.0 / Stopwatch.Frequency;
                 report.AppendLine(FormattableString.Invariant(
-                    $"{label}: frame={Frame}, calls={Calls}, samePackRepeats={Repeats}, probes={Probes}, restoreMs={Restore * ms:F3}, buyerMs={Decide * ms:F3}, destroyMs={Destroy * ms:F3}"));
+                    $"{label}: frame={Frame}, calls={Calls}, samePackRepeats={Repeats}, probes={Probes}, restoreMs={Restore * ms:F3}, buyerMs={Decide * ms:F3}, destroyMs={Destroy * ms:F3}, snapshotChecks={Snapshots}, snapshotRestoreMs={SnapshotRestore * ms:F3}, snapshotBuyerMs={SnapshotDecide * ms:F3}"));
             }
         }
 
@@ -47,6 +47,13 @@ namespace ArtisanWorkshop
             current.Restore += restored - start;
             current.Decide += decided - restored;
             current.Destroy += destroyed - decided;
+        }
+
+        internal static void AddSnapshot(long start, long restored, long decided)
+        {
+            current.Snapshots++;
+            current.SnapshotRestore += restored - start;
+            current.SnapshotDecide += decided - restored;
         }
 
         internal static void AppendReport(StringBuilder report)

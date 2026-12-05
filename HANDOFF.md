@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **密封包收购候选**（2026-12-06）。允许已核对的原版内货通过标签、分类和必要特征接受原版顾客的判断，省去临时实物的渲染和销毁。问题反馈分别计时。见[独立候选](dist/sealed-buyer-checks-test/ArtisanWorkshop)及[对照用例](回归用例.md#密封包收购)。
+
 - **0.2.0 工坊更新候选**（条目 `3844812991`）。从[正式安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.0/ArtisanWorkshop-v0.2.0.zip)实测，在[同包验收记录](../publish/ArtisanWorkshop/prepared/0.2.0/acceptance.md)填写结果。游戏内 `mod-scan`、存档及联装实测待做。已知 Malo 料斗优化仍可能阻止熔炉整包投料。见[检查记录](../publish/ArtisanWorkshop/prepared/0.2.0/release-checks.txt)和[上传前校验](../tools/workshop/README.md#匠作工坊候选验收)。
 
 - **存档、补丁和性能回归。** 出包时检查 0.1.15 旧箱格位、九个原版补丁目标和扩容库存恢复顺序。密封载荷编码移入独立源码文件，保留现行字段与版本。使用[本轮验收候选](../out/artisan-workshop-regression-candidate/0.1.31/acceptance.md)登记[固定旧档和轻重性能样本](回归用例.md)，游戏内验收待做。

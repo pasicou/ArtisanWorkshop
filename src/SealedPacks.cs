@@ -66,6 +66,7 @@ namespace ArtisanWorkshop
             internal string SpritePath;
             internal string ShapeSignature;
             internal Dictionary<string, SealedTag> Tags;
+            internal BuyerFactorySnapshot BuyerSnapshot;
         }
 
         internal sealed partial class SealedPayload
@@ -692,7 +693,8 @@ namespace ArtisanWorkshop
                     SpriteAtlasPath = sample.spriteAtlasPath,
                     SpritePath = sample.spritePath,
                     ShapeSignature = sample.shape != null ? BuildShapeSignature(sample.shape) : null,
-                    Tags = tags
+                    Tags = tags,
+                    BuyerSnapshot = CaptureBuyerFactory(identifier, sample)
                 };
                 Baselines[identifier] = baseline;
                 return baseline;
@@ -758,6 +760,13 @@ namespace ArtisanWorkshop
                 item.SetShape(new GridShapeBuilder().SetData(entry.Shape.Data, entry.Shape.Width));
             }
 
+            RestoreEntryTagsAndStatus(item, entry);
+            RestoreEntryFeatures(item, entry);
+            item.ValidateShapeState();
+        }
+
+        private static void RestoreEntryTagsAndStatus(GameItem item, SealedEntry entry)
+        {
             if (entry.ItemTypes != null)
                 item.itemTypes = new List<string>(entry.ItemTypes);
 
@@ -800,20 +809,23 @@ namespace ArtisanWorkshop
             else item.DisableTag("FROZEN_KEPT_FROZEN_TAG", skipValidate: true);
             if ((entry.ColdFlags & 4) != 0) item.EnableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
             else item.DisableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
+        }
 
+        private static void RestoreEntryFeatures(GameItem item, SealedEntry entry, bool forBuyer = false)
+        {
             // Match native save loading: attach saved features without replaying condition actions.
             item.itemFeatures.RemoveAll(f => !IsTransientFeature(f));
             if (entry.Features != null)
             {
                 foreach (var sf in entry.Features)
                 {
+                    if (forBuyer && sf.Category != "CATEGORY_CHEMICAL_PURITY" &&
+                        sf.Category != "CATEGORY_WATER_PURITY") continue;
                     var feature = RestoreFeature(sf);
                     feature.parentItemUniqueId = item.GetUniqueID();
                     item.itemFeatures.Add(feature);
                 }
             }
-
-            item.ValidateShapeState();
         }
 
         private static ItemFeature RestoreFeature(SealedFeature sf)
@@ -1190,9 +1202,15 @@ namespace ArtisanWorkshop
         private static bool ClientBuysAllEntries(StoreClient client, SealedPayload payload)
         {
             if (client == null || payload == null || payload.TotalItemCount() <= 0) return false;
+            bool useBuyerSnapshot = CanUseBuyerSnapshot(client);
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
+                if (useBuyerSnapshot && TryCheckBuyerSnapshot(client, entry, out bool accepted))
+                {
+                    if (!accepted) return false;
+                    continue;
+                }
                 if (!ClientBuysEntry(client, entry)) return false;
             }
             return true;
@@ -1254,9 +1272,10 @@ namespace ArtisanWorkshop
 
         private static void InspectSealedPackOnPlace(GameItem targetItem)
         {
-            if (!ModEntry.Enabled || PlayerStore.Instance?.currentClientInstance == null) return;
-            StoreClient client = PlayerStore.Instance.currentClientInstance.GetClientBlueprint();
-            if (client != null && client.IsClientBuyingThisItem(targetItem))
+            if (!ModEntry.Enabled || targetItem == null || LockHelper.IsCurrentlyLocked(targetItem)) return;
+            StoreClient client = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
+            if (client?.canClientExposeFeature != null && TryGetPayload(targetItem, out var payload) &&
+                payload.TotalItemCount() > 0 && client.IsClientBuyingThisItem(targetItem))
                 ExposeSealedPackFeatures(client, targetItem);
         }
 
