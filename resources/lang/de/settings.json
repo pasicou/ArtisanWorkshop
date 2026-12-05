@@ -76,11 +76,11 @@
     },
     {
       "key": "settings_sealed_packs_label",
-      "text": "Neue Pakete versiegeln"
+      "text": "Pakete versiegeln"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Speichert neue Pakete aus Verpackungsmaschine, Konfektionsmodul und von Besuchern als einzelnes versiegeltes Objekt ohne Inneninventar, was Ruckler beim Herstellen, Laden und Überfahren reduziert. Bestehende Pakete bleiben unverändert. Unabhängig vom Doppelklick. Sofort wirksam."
+      "text": "Gilt sofort für neue Werkstattpakete aus Verpackungsmaschine, Konfektionsmodul und von Besuchern. Aktiviere ein versiegeltes Paket, um den gesamten Inhalt auf einmal auszupacken."
     },
     {
       "key": "settings_discard_empty_label",

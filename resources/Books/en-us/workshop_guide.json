@@ -1406,7 +1406,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Path: Esc → Options → Artisan Workshop. Try turning options off first if issues occur.\nOptions on this page and the next apply immediately on Apply.",
+          "text": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1533,7 +1533,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Performance Options (All apply immediately on Apply)",
+          "text": "Performance Options",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1548,7 +1548,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Seal Newly Produced Packs (Off · Performance)",
+          "text": "· Seal Packs (Off)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1563,7 +1563,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Independent from Double-Click to Unpack. New container packs from the Packaging Machine, Chem Finisher, and visitors are stored as single sealed items without inner inventories, reducing crafting, loading, and hover lag. Double-click (activate) to unpack all loose items once space fits. Existing container packs keep their original form.",
+          "text": "Switch beside Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. Activate the pack to unpack everything once there is enough space.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

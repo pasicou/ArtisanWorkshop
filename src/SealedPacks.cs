@@ -15,6 +15,7 @@ namespace ArtisanWorkshop
     {
         internal const string PayloadTag = ModEntry.Id + "_sealed_payload";
         internal const string SealedSuffix = "_sealed";
+        private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
         private const int CurrentVersion = 1;
         private const string PatchId = ModEntry.Id + ".sealed_packs";
 
@@ -83,10 +84,26 @@ namespace ArtisanWorkshop
             [JsonProperty("v")] public int Version = CurrentVersion;
             [JsonProperty("e")] private readonly List<SealedEntry> entries = new List<SealedEntry>();
             private int totalItemCount;
+            private IReadOnlyList<SealedEntry> tooltipEntries;
 
             internal IReadOnlyList<SealedEntry> Entries => entries;
 
             internal int TotalItemCount() => totalItemCount;
+
+            internal IReadOnlyList<SealedEntry> GetTooltipEntries()
+            {
+                if (tooltipEntries != null) return tooltipEntries;
+                if (entries.Count < 2 || !entries.Exists(entry => entry.HasBoughtPriceTag()))
+                    return tooltipEntries = entries;
+
+                var grouped = new SealedPayload();
+                var indexByKey = new Dictionary<string, int>(StringComparer.Ordinal);
+                foreach (var entry in entries)
+                    AddOrMergeEntry(grouped, indexByKey, entry.CopyForTooltip());
+                return tooltipEntries = grouped.Entries;
+            }
+
+            internal void InvalidateTooltipEntries() => tooltipEntries = null;
 
             [OnDeserialized]
             private void CountLoadedEntries(StreamingContext _)
@@ -135,6 +152,19 @@ namespace ArtisanWorkshop
             [JsonProperty("cl")] public int ContrabandLevel;
             [JsonProperty("ch")] public int ColdFlags;
             [JsonProperty("dn")] public string DisplayName;
+
+            internal bool HasBoughtPriceTag() => Tags?.Exists(tag => tag.Key == BoughtPriceTag) == true;
+
+            internal SealedEntry CopyForTooltip()
+            {
+                var entry = (SealedEntry)MemberwiseClone();
+                if (HasBoughtPriceTag())
+                {
+                    entry.Tags = Tags.FindAll(tag => tag.Key != BoughtPriceTag);
+                    if (entry.Tags.Count == 0) entry.Tags = null;
+                }
+                return entry;
+            }
 
             internal bool HasTag(string tag)
             {
@@ -526,6 +556,7 @@ namespace ArtisanWorkshop
         internal static void WritePayload(GameItem pack, SealedPayload payload)
         {
             if (pack == null || payload == null) return;
+            payload.InvalidateTooltipEntries();
             string raw = JsonConvert.SerializeObject(payload, JsonSettings);
             pack.ModifyTag(PayloadTag, tag => tag.Enable().SetString(raw), skipValidate: true);
             bool blendable = payload.Entries.Any(entry =>
@@ -1950,8 +1981,9 @@ namespace ArtisanWorkshop
 
             int total = payload.TotalItemCount();
             bool cjk = Loc.IsCjk;
-            var parts = new List<string>(payload.Entries.Count);
-            foreach (var entry in payload.Entries)
+            var entries = payload.GetTooltipEntries();
+            var parts = new List<string>(entries.Count);
+            foreach (var entry in entries)
             {
                 if (entry.Quantity <= 0) continue;
                 string name = !string.IsNullOrEmpty(entry.DisplayName) ? entry.DisplayName : entry.Identifier;

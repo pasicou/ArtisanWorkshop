@@ -76,11 +76,11 @@
     },
     {
       "key": "settings_sealed_packs_label",
-      "text": "Zapieczętowane nowe paczki"
+      "text": "Pieczętuj paczki"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Zapisuje nowe paczki z maszyny pakującej, wykańczacza chemicznego i od gości jako pojedyncze zapieczętowane przedmioty bez wewnętrznego ekwipunku, zmniejszając spadki płynności. Stare paczki bez zmian. Niezależne od dwukliku. Działa natychmiast."
+      "text": "Działa od razu na nowe paczki warsztatowe z maszyny pakującej, wykańczacza chemicznego i od gości. Użyj zapieczętowanej paczki, aby wypakować całą zawartość naraz."
     },
     {
       "key": "settings_discard_empty_label",

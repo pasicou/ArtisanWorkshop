@@ -49,6 +49,7 @@ namespace ArtisanWorkshop
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
         internal static bool DoubleClickUnpack => doubleClickUnpack?.Value ?? false;
         internal static bool SealedPacks => sealedPacks?.Value ?? false;
+        internal static void SetSealedPacks(bool value) => sealedPacks?.Set(value);
         internal static bool WholePackHeat => wholePackHeat?.Value ?? true;
         internal static bool PackingPremium => packingPremium?.Value ?? false;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
@@ -73,6 +74,7 @@ namespace ArtisanWorkshop
                 DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
             sealedPacks = DefineToggle(config, SealedPacksKey, SealedPacksLabel,
                 SealedPacksTooltip, defaultValue: false, requiresRestart: false);
+            sealedPacks.OnChanged += PackagingMachine.SyncVisibleSealedPackToggles;
             wholePackHeat = DefineToggle(config, WholePackHeatKey, WholePackHeatLabel,
                 WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
             packingPremium = DefineToggle(config, PackingPremiumKey, PackingPremiumLabel,
@@ -101,7 +103,6 @@ namespace ArtisanWorkshop
             AddToggle(RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip, rasTankUpgrade);
             AddToggle(HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip, hardcorePacking);
             AddToggle(DoubleClickUnpackKey, DoubleClickUnpackLabel, DoubleClickUnpackTooltip, doubleClickUnpack);
-            AddToggle(SealedPacksKey, SealedPacksLabel, SealedPacksTooltip, sealedPacks);
             AddToggle(WholePackHeatKey, WholePackHeatLabel, WholePackHeatTooltip, wholePackHeat);
             AddToggle(PackingPremiumKey, PackingPremiumLabel, PackingPremiumTooltip, packingPremium);
             AddToggle(DiscardEmptyPacksKey, DiscardEmptyPacksLabel, DiscardEmptyPacksTooltip, discardEmptyPacks);
@@ -120,6 +121,7 @@ namespace ArtisanWorkshop
             registered = false;
             ResetSession();
             if (packedChemRecipes != null) packedChemRecipes.OnChanged -= PackedChemFinisher.UpdatePackOptions;
+            if (sealedPacks != null) sealedPacks.OnChanged -= PackagingMachine.SyncVisibleSealedPackToggles;
             if (showPackCountBadge != null) showPackCountBadge.OnChanged -= PackCountBadge.OnToggleChanged;
             if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= UpdateContainerEstimate;
             if (onDemandContainerEstimate != null) onDemandContainerEstimate.OnChanged -= UpdateContainerEstimate;
@@ -132,7 +134,6 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(RasTankUpgradeKey);
             RemoveTooltipLink(HardcorePackingKey);
             RemoveTooltipLink(DoubleClickUnpackKey);
-            RemoveTooltipLink(SealedPacksKey);
             RemoveTooltipLink(WholePackHeatKey);
             RemoveTooltipLink(PackingPremiumKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
@@ -250,8 +251,8 @@ namespace ArtisanWorkshop
             "开启后，此后新产出的包装改为双击直接取出全部物品，不再打开内容窗口；已有旧包装保持各自原来的拆包方式。应用后立即生效。",
             "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately.");
 
-        private static string SealedPacksLabel() =>
-            Loc.Get("settings_sealed_packs_label", "新包装改为密封包", "Seal Newly Produced Packs");
+        internal static string SealedPacksLabel() =>
+            Loc.Get("settings_sealed_packs_label", "密封包装", "Seal Packs");
 
         private static string WholePackHeatLabel() =>
             Loc.Get("settings_whole_pack_heat_label", "扒手整包按总价判定热度", "Use Pack Value for Petty Thief Heat");
@@ -268,9 +269,9 @@ namespace ArtisanWorkshop
             "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
             "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately.");
 
-        private static string SealedPacksTooltip() => Loc.Get("settings_sealed_packs_tip",
-            "开启后，此后打包机、压制机与来客新产出的工坊容器包装改为单物品密封包（不建内容窗口与子库存），激活时一次拆出全部散件并销毁外包，减轻大批量制作、读档与悬停卡顿。已有旧容器包保持原样。与「新包装双击拆包」相互独立。应用后立即生效。",
-            "When enabled, newly produced Artisan Workshop container packs from the Packaging Machine, Chemical Finisher, and visitors are stored as single sealed items without inner inventories, unpacking all loose items on activation to reduce crafting, loading, and hover lag. Existing container packs keep their original form. Independent from Double-Click to Unpack. Changes apply immediately.");
+        internal static string SealedPacksTooltip() => Loc.Get("settings_sealed_packs_tip",
+            "全局设置，立即生效。将打包机、化学压制机和来客新产出的工坊容器包装做成密封包，激活时一次拆出全部内货。",
+            "Applies immediately to new Workshop container packs made by Packaging Machines, the Chem Finisher, and visitors. Activate a sealed pack to unpack all contents at once.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");

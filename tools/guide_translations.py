@@ -60,7 +60,7 @@ GUIDE_TRANSLATIONS = {
                 "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。\n\n"
                 "6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。"
             ),
-            "st_intro": "入口：Esc → 选项 → 匠作工坊，兼容异常时先关各选项。\n本页及下一页选项点「应用」后立即生效。",
+            "st_intro": "Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。",
             "st_op_h": "操作方式",
             "st_1": "· 新包装双击拆包（默认关闭）",
             "st_1b": (
@@ -70,12 +70,11 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "· 取空后销毁包装（默认开启）",
             "st_2b": "取出或用完最后一件物品后，自动清理空包装。\n想留着空包反复装货时可关闭。",
-            "st_opt_h": "优化项（以下三项均为性能优化，点「应用」立即生效）",
-            "st_3": "· 新包装改为密封包（默认关闭 · 优化项）",
+            "st_opt_h": "优化项",
+            "st_3": "· 密封包装（默认关闭）",
             "st_3b": (
-                "与「新包装双击拆包」相互独立。开启后，此后打包机、压制机与来客新产出的工坊容器包装改为单物品密封包，"
-                "不建内容窗口与子库存，可减轻大批量制作、读档与悬停卡顿；双击（激活）时全部散件落位后才会消耗外包，"
-                "空间不足不会丢失物品。已有旧容器包保持原样。"
+                "在打包机内「自动打包」旁切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。"
+                "密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。"
             ),
             "st_4": "· 容器悬停估价（默认关闭 · 优化项）",
             "st_4b": "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。",
@@ -202,7 +201,7 @@ GUIDE_TRANSLATIONS = {
                 "emptied source containers are cleared automatically.\n\n"
                 "Six standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots."
             ),
-            "st_intro": "Path: Esc → Options → Artisan Workshop. Try turning options off first if issues occur.\nOptions on this page and the next apply immediately on Apply.",
+            "st_intro": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.",
             "st_op_h": "Controls",
             "st_1": "· Double-Click to Unpack New Packs (Off)",
             "st_1b": (
@@ -212,12 +211,12 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "· Discard Empty Packs (On)",
             "st_2b": "Automatically clears empty workshop packs after the last item is taken or used.\nTurn off to keep empty packs for reuse.",
-            "st_opt_h": "Performance Options (All apply immediately on Apply)",
-            "st_3": "· Seal Newly Produced Packs (Off · Performance)",
+            "st_opt_h": "Performance Options",
+            "st_3": "· Seal Packs (Off)",
             "st_3b": (
-                "Independent from Double-Click to Unpack. New container packs from the Packaging Machine, Chem Finisher, and visitors "
-                "are stored as single sealed items without inner inventories, reducing crafting, loading, and hover lag. "
-                "Double-click (activate) to unpack all loose items once space fits. Existing container packs keep their original form."
+                "Switch beside Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs "
+                "from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. "
+                "Activate the pack to unpack everything once there is enough space."
             ),
             "st_4": "· Container Tooltip Values (Off · Performance)",
             "st_4b": "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers.",
@@ -342,7 +341,7 @@ GUIDE_TRANSLATIONS = {
                 "les contenants vidés sont détruits automatiquement.\n\n"
                 "6 filtres à eau forment un Grand filtre à eau indémontable, prêt à insérer."
             ),
-            "st_intro": "Accès : Échap → Paramètres → Atelier Artisanal. En cas de souci, désactivez d'abord les options.\nCette page et la suivante s'appliquent dès Appliquer.",
+            "st_intro": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer.",
             "st_op_h": "Commandes",
             "st_1": "· Double-clic pour déballer (Désactivé)",
             "st_1b": (
@@ -352,12 +351,11 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "· Détruire les colis vides (Activé)",
             "st_2b": "Supprime automatiquement le colis vide après le retrait du dernier article.\nDésactivez pour réutiliser les colis vides.",
-            "st_opt_h": "Performances (effet immédiat sur Appliquer)",
-            "st_3": "· Sceller les nouveaux colis (Désactivé · Perf.)",
+            "st_opt_h": "Performances",
+            "st_3": "· Sceller les colis (Désactivé)",
             "st_3b": (
-                "Indépendant du double-clic. Les nouveaux colis de la machine, du poste de finition et des visiteurs "
-                "deviennent un seul objet scellé sans sous-inventaire, réduisant les ralentissements. "
-                "Double-cliquez pour tout déballer dès qu'il y a de la place. Les anciens colis ne changent pas."
+                "L’option se trouve à côté de l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis "
+                "de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit."
             ),
             "st_4": "· Cache d'estimation (Désactivé · Perf.)",
             "st_4b": "Met en cache la valeur au survol des colis, réfrigérateurs et contenants pour limiter les saccades.",
@@ -482,7 +480,7 @@ GUIDE_TRANSLATIONS = {
                 "leere Behälter verschwinden automatisch.\n\n"
                 "6 Wasserfilter ergeben einen nicht trennbaren Großen Wasserfilter für Filterplätze."
             ),
-            "st_intro": "Pfad: Esc → Optionen → Handwerkswerkstatt. Bei Problemen Optionen zuerst ausschalten.\nDiese und die nächste Seite gelten sofort nach Übernehmen.",
+            "st_intro": "Esc → Optionen → Handwerkswerkstatt. Die Menüoptionen werden mit Übernehmen wirksam.",
             "st_op_h": "Steuerung",
             "st_1": "· Doppelklick zum Auspacken (Aus)",
             "st_1b": (
@@ -492,12 +490,11 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "· Leere Pakete entfernen (An)",
             "st_2b": "Entfernt leere Werkstatt-Pakete nach dem letzten Artikel automatisch.\nAusschalten, um leere Pakete wiederzuverwenden.",
-            "st_opt_h": "Leistungsoptionen (sofort wirksam nach Übernehmen)",
-            "st_3": "· Neue Pakete versiegeln (Aus · Leistung)",
+            "st_opt_h": "Leistungsoptionen",
+            "st_3": "· Pakete versiegeln (Aus)",
             "st_3b": (
-                "Unabhängig vom Doppelklick. Neue Pakete aus Maschine, Konfektionsmodul und von Besuchern "
-                "werden als einzelnes versiegeltes Objekt ohne Inneninventar gespeichert und senken Ruckler. "
-                "Per Doppelklick alles auspacken, sobald genug Platz ist. Alte Pakete bleiben gleich."
+                "Der Schalter steht neben dem automatischen Verpacken in der Verpackungsmaschine. Er gilt sofort für neue Pakete "
+                "aus Maschine, Konfektionsmodul und von Besuchern. Aktiviere versiegelte Pakete zum Auspacken, sobald genug Platz ist."
             ),
             "st_4": "· Behälter-Wertcache (Aus · Leistung)",
             "st_4b": "Speichert geschätzte Werte beim Überfahren von Paketen, Kühlschränken und Behältern gegen Ruckler.",
@@ -621,7 +618,7 @@ GUIDE_TRANSLATIONS = {
                 "浄水タブレットと水質試験紙は元の瓶や箱のまま投入でき、空になった元容器は自動消去されます。\n\n"
                 "通常のろ過器6個は分解不可の「大型ろ過器」1個に合成され、ろ過器スロットへそのまま装着できます。"
             ),
-            "st_intro": "場所：Esc → 設定 → 匠作工房。競合時はまず各項目をオフにしてください。\nこのページと次ページの項目は「適用」で即時反映されます。",
+            "st_intro": "Esc → 設定 → 匠作工房。メニュー内の設定は「適用」で反映されます。",
             "st_op_h": "操作設定",
             "st_1": "・新規パックをダブルクリックで一括展開（初期オフ）",
             "st_1b": (
@@ -631,11 +628,11 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "・空になったパックを自動破棄（初期オン）",
             "st_2b": "最後の1個を取り出すか使い切ると空パックを自動破棄します。\n空パックを再利用したい場合はオフにします。",
-            "st_opt_h": "最適化項目（「適用」で即時反映）",
-            "st_3": "・新規パックを密封パック化（初期オフ・最適化）",
+            "st_opt_h": "最適化項目",
+            "st_3": "・密封包装（初期オフ）",
             "st_3b": (
-                "ダブルクリック設定とは独立。梱包機・化学フィニッシャー・来客の新規容器パックを内部インベントリなしの単一密封アイテムにし、"
-                "大量製作・ロード・ホバー時の負荷を軽減します。起動時に空きがあれば全展開し、既存パックは維持されます。"
+                "梱包機の自動梱包の隣で切り替えます。梱包機・化学フィニッシャー・来客からの新規容器パックに即時反映されます。"
+                "空きがあれば、密封パックの使用時にすべての中身を取り出します。"
             ),
             "st_4": "・容器ホバー評価の最適化（初期オフ・最適化）",
             "st_4b": "パックや冷蔵庫などのホバー時評価をキャッシュし、カーソル通過時のカクつきを減らします。",
@@ -760,7 +757,7 @@ GUIDE_TRANSLATIONS = {
                 "opróżnione opakowania znikają automatycznie.\n\n"
                 "6 filtrów do wody łączy się w nierozbieralny Duży filtr do wody gotowy do montażu."
             ),
-            "st_intro": "Ścieżka: Esc → Opcje → Warsztat Rzemieślniczy. Przy problemach najpierw wyłącz opcje.\nTa i kolejna strona działają od razu po Zastosuj.",
+            "st_intro": "Esc → Opcje → Warsztat Rzemieślniczy. Opcje menu działają po wybraniu Zastosuj.",
             "st_op_h": "Obsługa",
             "st_1": "· Dwuklik rozpakowuje nowe paczki (Wył.)",
             "st_1b": (
@@ -770,12 +767,11 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "· Usuwaj puste paczki (Wł.)",
             "st_2b": "Automatycznie usuwa pustą paczkę po wyjęciu ostatniego przedmiotu.\nWyłącz, aby zachować puste paczki.",
-            "st_opt_h": "Wydajność (działa od razu po Zastosuj)",
-            "st_3": "· Zapieczętowane nowe paczki (Wył. · Wyd.)",
+            "st_opt_h": "Wydajność",
+            "st_3": "· Pieczętuj paczki (Wył.)",
             "st_3b": (
-                "Niezależne od dwukliku. Nowe paczki z maszyny, wykańczacza chemicznego i od gości są zapisywane "
-                "jako jeden zapieczętowany przedmiot bez wewnętrznego ekwipunku, zmniejszając spadki płynności. "
-                "Dwuklik rozpakowuje wszystko, gdy jest miejsce. Stare paczki bez zmian."
+                "Przełącznik jest w maszynie obok pakowania automatycznego. Działa od razu na nowe paczki z maszyny, "
+                "wykańczacza chemicznego i od gości. Użyj zapieczętowanej paczki, aby rozpakować wszystko, gdy jest miejsce."
             ),
             "st_4": "· Bufor wyceny pojemników (Wył. · Wyd.)",
             "st_4b": "Zapamiętuje wycenę po najechaniu na paczki, lodówki i pojemniki, zmniejszając przycięcia.",
@@ -900,7 +896,7 @@ GUIDE_TRANSLATIONS = {
                 "опустевшая тара удаляется сама.\n\n"
                 "6 фильтров для воды собираются в неразборный Большой фильтр, готовый к установке."
             ),
-            "st_intro": "Путь: Esc → Настройки → Ремесленная мастерская. При сбоях сперва отключите опции.\nЭта и следующая страницы действуют сразу после «Применить».",
+            "st_intro": "Esc → Настройки → Ремесленная мастерская. Настройки меню вступают в силу после «Применить».",
             "st_op_h": "Управление",
             "st_1": "· Двойной клик для распаковки (Выкл.)",
             "st_1b": (
@@ -910,12 +906,11 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "· Удалять пустые упаковки (Вкл.)",
             "st_2b": "Автоматически удаляет пустую упаковку после извлечения последнего предмета.\nВыключите, чтобы сохранять тару.",
-            "st_opt_h": "Оптимизация (действует сразу после «Применить»)",
-            "st_3": "· Запечатывать новые упаковки (Выкл. · Опт.)",
+            "st_opt_h": "Оптимизация",
+            "st_3": "· Запечатывать упаковки (Выкл.)",
             "st_3b": (
-                "Независимо от двойного клика. Новые упаковки из машины, упаковщика химпродукции и от гостей хранятся "
-                "одним запечатанным предметом без внутреннего инвентаря, снижая лаги. "
-                "Двойной клик достанет всё при наличии места. Старые упаковки не меняются."
+                "Переключатель рядом с автопаковкой в упаковочной машине. Сразу действует на новые упаковки из машины, "
+                "упаковщика химпродукции и от гостей. Активируйте упаковку, чтобы достать всё при наличии места."
             ),
             "st_4": "· Кэш оценки контейнеров (Выкл. · Опт.)",
             "st_4b": "Кэширует стоимость при наведении на упаковки, холодильники и контейнеры, убирая подвисания.",
@@ -1040,7 +1035,7 @@ GUIDE_TRANSLATIONS = {
                 "los envases vacíos se limpian solos.\n\n"
                 "6 filtros de agua forman un Filtro de agua grande inseparable, listo para ranuras de filtro."
             ),
-            "st_intro": "Ruta: Esc → Opciones → Taller Artesanal. Si hay problemas, desactiva las opciones primero.\nEsta página y la siguiente aplican al pulsar Aplicar.",
+            "st_intro": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar.",
             "st_op_h": "Controles",
             "st_1": "· Doble clic para abrir nuevos (No)",
             "st_1b": (
@@ -1050,12 +1045,11 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_2": "· Descartar paquetes vacíos (Sí)",
             "st_2b": "Elimina automáticamente el paquete vacío al sacar o usar el último artículo.\nDesactívalo para reutilizar envases vacíos.",
-            "st_opt_h": "Rendimiento (efecto inmediato al pulsar Aplicar)",
-            "st_3": "· Sellar paquetes nuevos (No · Rend.)",
+            "st_opt_h": "Rendimiento",
+            "st_3": "· Sellar paquetes (No)",
             "st_3b": (
-                "Independiente del doble clic. Los paquetes nuevos de la empaquetadora, estación de acabado y visitantes "
-                "se guardan como un solo objeto sellado sin inventario interno, reduciendo el lag. "
-                "Activa con doble clic cuando haya espacio. Los antiguos siguen igual."
+                "El interruptor está junto al empaquetado automático en la máquina. Se aplica de inmediato a los paquetes nuevos "
+                "de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio."
             ),
             "st_4": "· Caché de valor en contenedores (No · Rend.)",
             "st_4b": "Guarda en caché el valor al pasar el cursor sobre paquetes, neveras y contenedores para reducir tirones.",

@@ -76,11 +76,11 @@
     },
     {
       "key": "settings_sealed_packs_label",
-      "text": "Sceller les nouveaux colis"
+      "text": "Sceller les colis"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Stocke les nouveaux colis de la machine d'emballage, du poste de finition et des visiteurs en un seul objet scellé sans sous-inventaire, réduisant les ralentissements de fabrication, chargement et survol. Les anciens colis restent inchangés. Indépendant du double-clic. Effet immédiat."
+      "text": "Effet immédiat sur les nouveaux colis d’atelier de la machine d’emballage, du poste de finition et des visiteurs. Activez un colis scellé pour en sortir tout le contenu à la fois."
     },
     {
       "key": "settings_discard_empty_label",
