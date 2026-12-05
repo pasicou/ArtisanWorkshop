@@ -1,0 +1,149 @@
+﻿param(
+    [Parameter(Mandatory)]
+    [string]$ManagedPath
+)
+
+$ErrorActionPreference = 'Stop'
+Add-Type -Path (Join-Path $ManagedPath 'DseCecil.dll')
+
+function Get-NativeMethod($Type, [string]$Name, [string]$Signature) {
+    $checkSignature = $PSBoundParameters.ContainsKey('Signature')
+    $matches = @($Type.Methods | Where-Object {
+        $_.Name -ceq $Name -and (!$checkSignature -or
+            (($_.Parameters | ForEach-Object { $_.ParameterType.FullName }) -join ',') -ceq $Signature)
+    })
+    if ($matches.Count -ne 1 -or !$matches[0].HasBody) {
+        throw "Expected one native method body for $($Type.FullName)::$Name ($Signature)."
+    }
+    $matches[0]
+}
+
+function Find-Calls($Code, [string]$Target, [string]$Signature, [string]$GenericArgument) {
+    for ($index = 0; $index -lt $Code.Count; $index++) {
+        $instruction = $Code[$index]
+        if ($instruction.OpCode.Code -notin 'Call', 'Callvirt') { continue }
+        $method = $instruction.Operand
+        if ("$($method.DeclaringType.FullName)::$($method.Name)" -cne $Target) { continue }
+        if ($Signature -and (($method.Parameters | ForEach-Object { $_.ParameterType.FullName }) -join ',') -cne $Signature) {
+            continue
+        }
+        if ($GenericArgument -and ($method -isnot [DseCecil.GenericInstanceMethod] -or
+            $method.GenericArguments.Count -ne 1 -or $method.GenericArguments[0].FullName -cne $GenericArgument)) {
+            continue
+        }
+        $index
+    }
+}
+
+function Confirm-Anchor([bool]$Fits, [string]$Contract) {
+    if (!$Fits) { throw "Artisan Workshop native anchor changed: $Contract" }
+}
+
+function Find-NativeCallback($Factory, [string]$Anchor) {
+    $callbacks = @($Factory.Body.Instructions |
+        Where-Object { $_.OpCode.Code -eq 'Ldftn' } |
+        ForEach-Object { $_.Operand.Resolve() } |
+        Sort-Object FullName -Unique |
+        Where-Object { $_.HasBody -and @(Find-Calls $_.Body.Instructions $Anchor).Count -gt 0 })
+    Confirm-Anchor ($callbacks.Count -eq 1) "$($Factory.Name) must define one callback calling $Anchor"
+    $callbacks[0]
+}
+
+function Test-TooltipEstimate($Body, [string]$ValueSignature) {
+    $code = $Body.Instructions
+    $calls = @(Find-Calls $Code 'GameItem::GetCurrentValue' -Signature $ValueSignature)
+    $arguments = @('Ldarg_0', 'Ldc_I4_0', 'Ldc_I4_1', 'Ldc_I4_1', 'Ldc_I4_0', 'Ldc_I4_0', 'Conv_I8')
+    Confirm-Anchor ($calls.Count -eq 3 -and $calls[0] -ge $arguments.Count) 'basic tooltip estimate call count'
+    foreach ($call in $calls) {
+        $before = ($Code[($call - $arguments.Count)..($call - 1)] | ForEach-Object { $_.OpCode.Code }) -join ','
+        Confirm-Anchor ($Code[$call].OpCode.Code -eq 'Call' -and $before -ceq ($arguments -join ',')) 'basic tooltip estimate arguments'
+    }
+    $first, $second, $third = $calls
+    $secondStart = $second - $arguments.Count
+    $estimateLabel = $third - $arguments.Count - 5
+    $base = @(Find-Calls $Code 'GameItem::GetBaseValue')
+    Confirm-Anchor ($first + 4 -lt $secondStart -and $second + 1 -lt $estimateLabel -and
+        $third + 6 -lt $Code.Count -and $Code[$first + 1].OpCode.Code -in 'Brfalse', 'Brfalse_S' -and
+        $Code[$second + 1].OpCode.Code -in 'Brfalse', 'Brfalse_S' -and
+        $Code[$first + 2].OpCode.Code -eq 'Ldloc_2' -and $Code[$first + 3].OpCode.Code -eq 'Ldloc_3' -and
+        $Code[$estimateLabel].OpCode.Code -eq 'Ldstr' -and $Code[$estimateLabel].Operand -ceq 'mech_tooltip_est_value' -and
+        $Code[$third + 1].OpCode.Code -eq 'Box' -and $Code[$third + 5].OpCode.Code -eq 'Ldarg_0' -and
+        $Code[$third + 6].OpCode.Code -eq 'Call' -and ($third + 6) -in $base) 'basic tooltip estimate branch and base value'
+
+    $compare = $Code[$first + 4]
+    $entry = $Code[$secondStart]
+    Confirm-Anchor ($compare.OpCode.Code -in 'Beq', 'Beq_S' -and $compare.Operand -eq $entry) 'basic tooltip repeated estimate entry'
+    $branchTargets = @($Code | ForEach-Object { $_.Operand } | Where-Object { $_ -is [DseCecil.Cil.Instruction] })
+    Confirm-Anchor (@($branchTargets | Where-Object { $_ -eq $entry }).Count -eq 1) 'basic tooltip single repeated estimate entry'
+    $rewritten = $Code[($first - $arguments.Count)..($third + 6)]
+    $inside = $rewritten | Select-Object -Skip 1 | Where-Object { $_ -ne $entry }
+    Confirm-Anchor (@($inside | Where-Object { $_ -in $branchTargets }).Count -eq 0) 'basic tooltip has no other branch into the rewritten block'
+    foreach ($handler in $Body.ExceptionHandlers) {
+        $boundaries = @($handler.TryStart, $handler.TryEnd, $handler.FilterStart, $handler.HandlerStart,
+            $handler.HandlerEnd, $handler.HandlerEnd.Previous)
+        Confirm-Anchor (@($boundaries | Where-Object { $_ -in $rewritten }).Count -eq 0) 'basic tooltip has no exception boundaries in the rewritten block'
+    }
+}
+
+$native = [DseCecil.ModuleDefinition]::ReadModule((Join-Path $ManagedPath 'Assembly-CSharp.dll'))
+try {
+    $itemValueSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Int64'
+    $itemAndBoolean = 'GameItem,System.Boolean'
+
+    $hover = (Get-NativeMethod ($native.GetType('ItemTooltipHandler')) OnEventUpdate -Signature '').Body.Instructions
+    foreach ($target in 'GetTooltip', 'GetTooltipAdvanced') {
+        $calls = @(Find-Calls $hover "TooltipListener::$target")
+        Confirm-Anchor ($calls.Count -eq 1 -and $hover[$calls[0]].OpCode.Code -eq 'Callvirt') "item hover $target virtual call"
+    }
+    $tooltip = Get-NativeMethod ($native.GetType('GameItemElement')) GetTooltipBasic -Signature ''
+    Test-TooltipEstimate $tooltip.Body $itemValueSignature
+
+    $cartel = Get-NativeMethod ($native.GetType('StoreClientListCartel')) CreateCartelHandlerWeekly
+    $delivery = Find-NativeCallback $cartel 'EmporiumEntry::GetCountersItems'
+    Confirm-Anchor (@(Find-Calls $delivery.Body.Instructions 'EmporiumEntry::GetCountersItems').Count -eq 1) 'Cartel weekly counter scan'
+
+    $furnace = Get-NativeMethod ($native.GetType('MachineFurnace')) Furnace
+    $cycle = Find-NativeCallback $furnace 'IngotPurityHelper::SetPurityFromInput'
+    Confirm-Anchor (@(Find-Calls $cycle.Body.Instructions 'GraphUtils::FindAllChildrenType' -GenericArgument GameItem).Count -eq 3) 'furnace ingredient searches'
+
+    foreach ($name in 'AddWater', 'TransferLiquid') {
+        $filter = Get-NativeMethod ($native.GetType('WaterHelper')) $name
+        $targetIndex = [int]($name -eq 'TransferLiquid')
+        Confirm-Anchor (!$filter.HasThis -and $filter.Parameters[$targetIndex].ParameterType.FullName -ceq 'GameItem' -and
+            @(Find-Calls $filter.Body.Instructions 'WaterHelper::GetFilterItem').Count -eq 1 -and
+            @(Find-Calls $filter.Body.Instructions 'WaterHelper::HandleFilter').Count -eq 1) "$name filter calls and target argument"
+    }
+
+    $pure = (Get-NativeMethod ($native.GetType('AchievementTracker')) CheckLabPure).Body.Instructions
+    $conditionCalls = @(Find-Calls $pure 'ChemicalProductHelper::GetCurrentChemicalConditionId')
+    $comparisons = @(Find-Calls $pure 'System.String::op_Equality' -Signature 'System.String,System.String' | Where-Object {
+        $_ -ge 2 -and $pure[$_ - 1].OpCode.Code -eq 'Ldstr' -and $pure[$_ - 1].Operand -ceq 'lab_pure' -and
+        ($_ - 2) -in $conditionCalls
+    })
+    Confirm-Anchor ($comparisons.Count -eq 1) 'lab purity achievement comparison'
+
+    $buying = (Get-NativeMethod ($native.GetType('StoreClient')) IsClientBuyingThisItem $itemAndBoolean).Body.Instructions
+    $refusal = @(Find-Calls $buying 'StoreClient::IsClientRefusingItem' -Signature $itemAndBoolean)
+    $preference = -1
+    $noMatch = -1
+    for ($index = 0; $index -lt $buying.Count; $index++) {
+        if ($buying[$index].OpCode.Code -eq 'Ldfld' -and
+            $buying[$index].Operand.FullName -clike '* StoreClient::willAcceptItemPreference') { $preference = $index }
+        if ($buying[$index].OpCode.Code -eq 'Ldc_I4_0') { $noMatch = $index }
+    }
+    Confirm-Anchor ($refusal.Count -gt 0 -and $refusal[-1] -lt $preference -and $preference -lt $noMatch -and
+        $noMatch + 1 -lt $buying.Count -and $buying[$noMatch + 1].OpCode.Code -eq 'Ret') 'customer refusal, preference, then false return'
+
+    $childSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean'
+    $childValue = (Get-NativeMethod ($native.GetType('GameItem')) GetCurrentChildValue $childSignature).Body.Instructions
+    Confirm-Anchor (@(Find-Calls $childValue 'GameItem::GetCurrentValue' -Signature $itemValueSignature).Count -eq 1) 'nested child value call'
+
+    $decode = (Get-NativeMethod ($native.GetType('SaveManager')) DecodeNodesInternal).Body.Instructions
+    $restore = @(Find-Calls $decode 'StorageExpansionHelper::RestoreTabs')
+    $attach = @(Find-Calls $decode 'GameInventory::UncheckedAccept')
+    Confirm-Anchor ($restore.Count -eq 1 -and $attach.Count -ge 1 -and $restore[0] -lt $attach[0]) 'restore expanded tabs before attaching saved children'
+
+    Write-Output 'Native anchors: 9 transpiler targets and expanded save grids'
+} finally {
+    $native.Dispose()
+}

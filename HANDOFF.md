@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **存档、补丁和性能回归。** 出包时检查 0.1.15 旧箱格位、九个原版补丁目标和扩容库存恢复顺序。密封载荷编码移入独立源码文件，保留现行字段与版本。使用[本轮验收候选](../out/artisan-workshop-regression-candidate/0.1.31/acceptance.md)登记[固定旧档和轻重性能样本](回归用例.md)，游戏内验收待做。
+
 - **发布验收流程试跑，0.1.31。** [当前验收试跑包](../out/artisan-workshop-release-candidate/0.1.31/ArtisanWorkshop-v0.1.31.zip)对应游戏 Build `26525552`。[本包验收记录](../out/artisan-workshop-release-candidate/0.1.31/acceptance.md)标明源码提交和包哈希。实机及 F8 扫描待验，正式出包时沿用[候选验收流程](../tools/workshop/README.md#匠作工坊候选验收)。
 
 - **包装兼容隔离与按需过夜诊断候选**（2026-12-05）。包装兼容补丁按功能独立安装和回滚，搅拌玩法与诊断各用独立归属。报告单列顾客收购适配状态，玩家可预约记录下一夜库存。见[独立候选](dist/patch-diagnostics-isolation-test/ArtisanWorkshop)、[机制说明](项目入口.md#联动与问题反馈)和[实机验收](当前待办.md#patch-diagnostics-isolation)。
