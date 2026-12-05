@@ -3,10 +3,11 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 
 [h2]Save space[/h2]
 [list]
-[*]Dr. Jackson brings the Packaging Machine along with a bilingual Artisan Workshop Guide (covering usage, settings, and an illustrated catalog of all 70 packing recipes). Load food, drinks, household goods, water supplies, medical goods, chemical supplies, seeds, or industrial materials and press Pack to process every full batch; tablet bottles and water test kits can be loaded directly.
+[*]Dr. Jackson brings the Packaging Machine with a bilingual Artisan Workshop Guide and an illustrated recipe catalog. You can also buy your first machine at Jackson's after-hours shop.
+[*]Load food, drinks, household goods, water supplies, medical goods, chemical supplies, seeds, or industrial materials and press Pack to process full batches. Water purification tablet bottles and water test kits can go straight into the machine.
 [*]Standard water filters can be packed into a non-splittable Large Water Filter with higher max durability that fits directly into water filter slots; Common and Restricted Chemical Supplies can also be packed into consumable pro packs that unpack directly into large reagent bottles.
 [*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, Meal Caps, and Dream Caps. Hydroreed Filters and Nightmare Caps can also be bundled.
-[*]The Chemical Finisher adds a Workshop Craft button alongside native Output to press full pill and dust bottles, Nomore injector packs, and Craft Coffee directly.
+[*]In the Chemical Finisher's Workshop Recipe panel, choose full pill or dust bottles, Nomore injector packs, or Craft Coffee, then select Workshop Craft.
 [*]Open packs to take out individual items or sell each pack as a single product; customers check each item inside Workshop packs when buying.
 [*]Eligible Workshop packs can go into the Vending Machine. Hover over a paused pack to see why.
 [*]Hover over a Workshop pack to see the current highest heat among the stolen goods inside.
@@ -15,10 +16,12 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [/list]
 
 [h2]Packs and container prices[/h2]
-Change these settings under ESC → Options → Artisan Workshop. Changes take effect when you select Apply.
+[list]
+[*]Seal Packs is next to Auto Pack on the Packaging Machine and starts off. Turn it on to produce sealed Workshop container packs that you can activate to unpack all at once.
+[/list]
+Change other pack settings under ESC → Options → Artisan Workshop. Changes take effect when you select Apply.
 [list]
 [*]Double-Click to Unpack New Packs (off by default): Double-click newly produced container packs or choose Activate from the right-click menu to unpack them. This also follows the game's single-click activation setting.
-[*]Seal Newly Produced Packs (off by default): Separate from Double-Click to Unpack. Newly produced Workshop container packs are stored as single sealed items and restore all loose items on activation to reduce crafting, loading, and hover lag.
 [*]Discard Empty Packs (on by default): Artisan Workshop packs are discarded when their last item is taken out or used.
 [*]Container Tooltip Values (off by default): Reduces repeated calculations for container contents while hovering.
 [*]Container Estimates on Demand (off by default): Hold Left Alt while hovering to see a container estimate.
