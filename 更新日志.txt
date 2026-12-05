@@ -1,13 +1,21 @@
-[h2]0.1.31[/h2]
+[h2]0.2.0[/h2]
 [list]
-[*]修复开启制药后，新取得的普通酵母和超级酵母有时无法搅拌的问题。
-[*]修复含已鉴定过期针剂的联装免疫宁无法拆包的问题。密封包还原时保留内货的鉴定状态、名称和价格，顾客实际识破后会更新包内记录。
-[*]「问题反馈」现在记录最近一次过夜时工坊物品的位置、数量、包装内货和机器投料及产出的变化。酵母会额外记录可搅拌标签。
+[*]首次购买打包机前，杰克逊博士的打烊商店每次进货都会摆出一台。买过后恢复随机补货。
+[*]化学压制机现在从「工坊配方」面板的「选择配方」选择咖啡、整包和工坊药品。「工坊制作」有自己的配方选择，原版「输出」继续使用原版配置。
+[*]「密封包装」移到打包机的「自动打包」旁，点击立即应用于此后新产出的工坊容器包。密封包悬停时，仅进价不同的同类内货会合并显示数量。
+[*]卡特尔每周收货计入柜台上普通和密封梦尘包的瓶数及纯度。垃圾清理会保留垃圾桶内改装走私柜里的工坊包及其内货。
+[*]工坊功能分别初始化，单项出错时其余独立功能仍可继续。「问题反馈」可查看初始化、至纯级注册和顾客收购适配状态，也可复制 Player.log 路径。
+[*]「问题反馈」中的过夜库存对照改为按需记录。点击「记录下一夜库存」，过夜后再打开报告查看变化。
+[*]已知联装限制。Malo 的料斗优化 0.9.1 改写同一熔炉入口时，工坊的熔炉整包投料适配可能停用。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Fixed newly acquired regular yeast and superyeast sometimes failing to blend with drug recipes enabled.
-[*]Fixed sealed Immunivax packs failing to unpack when they contain an already identified expired injector. Restoring sealed goods preserves their identified state, name, and price. A new inspection updates the contents of the pack.
-[*]Issue reports now show changes across the most recent night, including item locations and quantities, pack contents counts, and machine inputs and outputs. Yeast entries also show whether the yeast can be blended.
+[*]Dr. Jackson's after-hours shop stocks a Packaging Machine every time until you buy your first one. Random restocking resumes after purchase.
+[*]Use Choose Recipe in the Chemical Finisher's Workshop Recipe panel to select coffee, packs, and Workshop medicine. Workshop Craft uses its own recipe selection, and vanilla Output still uses the vanilla configuration.
+[*]Seal Packs is now next to Auto Pack on the Packaging Machine and applies immediately to newly produced Workshop container packs. Sealed-pack tooltips combine counts for contents that differ only in purchase price.
+[*]The Cartel's weekly delivery counts bottles and purity from ordinary and sealed Dream Dust packs on the counter. Trash cleanup preserves Workshop packs and their contents inside the upgraded smuggler's bay in the trash.
+[*]Independent Workshop features can still start when another fails. The Issue report shows initialization, Absolute Pure registration, and customer buying compatibility, and lets you copy the Player.log path.
+[*]Overnight inventory tracking is now on demand. Select Record next night's inventory in the Issue report and reopen it after sleeping to review changes.
+[*]Known compatibility issue. Workshop furnace pack input may be disabled when Malo's hopper optimization mod (0.9.1) patches the same furnace routine.
 [/list]

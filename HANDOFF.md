@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **0.2.0 工坊更新候选**（条目 `3844812991`）。从[正式安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.0/ArtisanWorkshop-v0.2.0.zip)实测，在[同包验收记录](../publish/ArtisanWorkshop/prepared/0.2.0/acceptance.md)填写结果。游戏内 `mod-scan`、存档及联装实测待做。已知 Malo 料斗优化仍可能阻止熔炉整包投料。见[检查记录](../publish/ArtisanWorkshop/prepared/0.2.0/release-checks.txt)和[上传前校验](../tools/workshop/README.md#匠作工坊候选验收)。
+
 - **存档、补丁和性能回归。** 出包时检查 0.1.15 旧箱格位、九个原版补丁目标和扩容库存恢复顺序。密封载荷编码移入独立源码文件，保留现行字段与版本。使用[本轮验收候选](../out/artisan-workshop-regression-candidate/0.1.31/acceptance.md)登记[固定旧档和轻重性能样本](回归用例.md)，游戏内验收待做。
 
 - **发布验收流程试跑，0.1.31。** [当前验收试跑包](../out/artisan-workshop-release-candidate/0.1.31/ArtisanWorkshop-v0.1.31.zip)对应游戏 Build `26525552`。[本包验收记录](../out/artisan-workshop-release-candidate/0.1.31/acceptance.md)标明源码提交和包哈希。实机及 F8 扫描待验，正式出包时沿用[候选验收流程](../tools/workshop/README.md#匠作工坊候选验收)。
