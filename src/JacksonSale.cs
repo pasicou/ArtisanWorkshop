@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
 
 namespace ArtisanWorkshop
 {
@@ -6,7 +8,45 @@ namespace ArtisanWorkshop
     {
         private const string ClientId = "artisan_workshop_jackson_intro";
         private const string CompletedKey = "artisan_workshop_jackson_intro_completed";
+        private const string BoughtKey = "packaging_machine_bought";
+        private const string PatchId = ModEntry.Id + ".jackson_sale";
         private const int RestockChance = 25;
+        private static Harmony harmony;
+
+        internal static void Install()
+        {
+            if (harmony != null) return;
+            var patches = new Harmony(PatchId);
+            patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.OnItemBought),
+                new[] { typeof(GameItem), typeof(int) }),
+                postfix: new HarmonyMethod(typeof(JacksonSale), nameof(RecordPurchase)));
+            harmony = patches;
+        }
+
+        internal static void Uninstall()
+        {
+            harmony?.UnpatchAll(PatchId);
+            harmony = null;
+        }
+
+        private static bool IsPackagingMachine(GameItem item) => item?.identifier == PackagingMachine.Id;
+
+        private static bool HasBought() => ModHelper.GetModDataInt(ModEntry.Id, BoughtKey) != 0;
+
+        private static void RecordPurchase(GameItem __0)
+        {
+            if (IsPackagingMachine(__0) && GeneralHelper.IsItemOwned(__0))
+                ModHelper.SetModDataInt(ModEntry.Id, BoughtKey, 1);
+        }
+
+        internal static void RestorePurchase()
+        {
+            if (HasBought()) return;
+            // Old saves can prove a purchase through the price tag on a machine they still own.
+            if (EmporiumEntry.Instance.GetAllOwnedItems().Any(item =>
+                IsPackagingMachine(item) && item.IsTag("BOUGHT_PRICE_TAG")))
+                ModHelper.SetModDataInt(ModEntry.Id, BoughtKey, 1);
+        }
 
         private static bool IsIntro(StoreClient client)
         {
@@ -78,22 +118,44 @@ namespace ArtisanWorkshop
             }
         }
 
+        internal static void AddGuaranteedStock(List<GameItem> _)
+        {
+            if (AtAfterhoursShop() && !HasBought())
+                TryStockMachine();
+        }
+
         internal static void AddAfterhoursStock(List<GameItem> _)
         {
+            if (AtAfterhoursShop() && HasBought() && RNG.Roll(RestockChance))
+                TryStockMachine();
+        }
+
+        private static bool AtAfterhoursShop()
+        {
             PlayerStore store = PlayerStore.Instance;
-            if (store.storeState != PlayerStore.StoreState.CLOSED ||
-                store.playerLocation != PlayerStore.PlayerLocation.INVENTOR ||
-                MapUIManager.Instance?.Current?.Id != "dr_jackson" ||
-                !Completed(store.storeClientManager) ||
-                !DirectoryMaster.Has<GameItem>(PackagingMachine.Id) || !RNG.Roll(RestockChance)) return;
+            return store.storeState == PlayerStore.StoreState.CLOSED &&
+                store.playerLocation == PlayerStore.PlayerLocation.INVENTOR &&
+                MapUIManager.Instance?.Current?.Id == "dr_jackson" &&
+                DirectoryMaster.Has<GameItem>(PackagingMachine.Id);
+        }
+
+        private static void TryStockMachine()
+        {
+            EmporiumEntry shop = EmporiumEntry.Instance;
+            if (shop.frontInvinvElement.childItems.Any(IsUnsoldMachine) ||
+                shop.backInvinvElement.childItems.Any(IsUnsoldMachine)) return;
+
             GameItem machine = PackagingMachine.CreateWithGuide();
             if (machine == null) return;
-            if (!store.TryAddDirectSellingItemToTable(machine))
+            if (!PlayerStore.Instance.TryAddDirectSellingItemToTable(machine))
             {
                 DestroyContents(machine);
                 machine.Destroy();
             }
         }
+
+        private static bool IsUnsoldMachine(GameItem item) =>
+            IsPackagingMachine(item) && !GeneralHelper.IsItemOwned(item);
 
         private static void DestroyContents(GameItem container)
         {
