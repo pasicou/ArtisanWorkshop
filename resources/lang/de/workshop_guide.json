@@ -1406,7 +1406,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Pfad: Esc → Optionen → Handwerkswerkstatt. Bei Problemen Optionen zuerst ausschalten.\nDiese und die nächste Seite gelten sofort nach Übernehmen.",
+          "text": "Esc → Optionen → Handwerkswerkstatt. Die Menüoptionen werden mit Übernehmen wirksam.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1533,7 +1533,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Leistungsoptionen (sofort wirksam nach Übernehmen)",
+          "text": "Leistungsoptionen",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1548,7 +1548,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Neue Pakete versiegeln (Aus · Leistung)",
+          "text": "· Pakete versiegeln (Aus)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1563,7 +1563,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Unabhängig vom Doppelklick. Neue Pakete aus Maschine, Konfektionsmodul und von Besuchern werden als einzelnes versiegeltes Objekt ohne Inneninventar gespeichert und senken Ruckler. Per Doppelklick alles auspacken, sobald genug Platz ist. Alte Pakete bleiben gleich.",
+          "text": "Der Schalter steht neben dem automatischen Verpacken in der Verpackungsmaschine. Er gilt sofort für neue Pakete aus Maschine, Konfektionsmodul und von Besuchern. Aktiviere versiegelte Pakete zum Auspacken, sobald genug Platz ist.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

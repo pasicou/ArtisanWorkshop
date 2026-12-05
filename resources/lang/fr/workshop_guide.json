@@ -1406,7 +1406,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Accès : Échap → Paramètres → Atelier Artisanal. En cas de souci, désactivez d'abord les options.\nCette page et la suivante s'appliquent dès Appliquer.",
+          "text": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1533,7 +1533,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Performances (effet immédiat sur Appliquer)",
+          "text": "Performances",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1548,7 +1548,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Sceller les nouveaux colis (Désactivé · Perf.)",
+          "text": "· Sceller les colis (Désactivé)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1563,7 +1563,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Indépendant du double-clic. Les nouveaux colis de la machine, du poste de finition et des visiteurs deviennent un seul objet scellé sans sous-inventaire, réduisant les ralentissements. Double-cliquez pour tout déballer dès qu'il y a de la place. Les anciens colis ne changent pas.",
+          "text": "L’option se trouve à côté de l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

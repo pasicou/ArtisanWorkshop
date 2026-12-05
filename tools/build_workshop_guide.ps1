@@ -449,7 +449,7 @@ function Build-BookJson([string]$lang) {
     # ----- CHAPTER 2: SETTINGS (4 pages) -----
     if ($isZh) {
         $s1 = @(New-HeaderElements $hdrText '打包形式') + @(
-            (New-Body 'st_intro' "入口：Esc → 选项 → 匠作工坊，兼容异常时先关各选项。`n本页及下一页选项点「应用」后立即生效。" 70 28 8.0 '#355271'),
+            (New-Body 'st_intro' 'Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。' 70 28 8.0 '#355271'),
             (New-Heading 'st_op_h' '操作方式' 104 10.0 15),
             (New-Heading 'st_1' '· 新包装双击拆包（默认关闭）' 123 9.3 14),
             (New-Body 'st_1b' "普通包装可打开窗口逐件取货。`n开启后，此后新产出的容器包装改为双击直接取出全部物品；已有旧包保持各自原来的拆包方式。若双击后包装仍在，说明附近库存空间不足，腾出空位再试即可。" 139 54 8.2),
@@ -457,9 +457,9 @@ function Build-BookJson([string]$lang) {
             (New-Body 'st_2b' "取出或用完最后一件物品后，自动清理空包装。`n想留着空包反复装货时可关闭。" 214 32 8.2)
         )
         $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
-            (New-Heading 'st_opt_h' '优化项（以下三项均为性能优化，点「应用」立即生效）' 72 9.4 16 '#853737'),
-            (New-Heading 'st_3' '· 新包装改为密封包（默认关闭 · 优化项）' 92 9.3 14 '#853737'),
-            (New-Body 'st_3b' "与「新包装双击拆包」相互独立。开启后，此后打包机、压制机与来客新产出的工坊容器包装改为单物品密封包，不建内容窗口与子库存，可减轻大批量制作、读档与悬停卡顿；双击（激活）时全部散件落位后才会消耗外包，空间不足不会丢失物品。已有旧容器包保持原样。" 108 62 8.2),
+            (New-Heading 'st_opt_h' '优化项' 72 9.4 16 '#853737'),
+            (New-Heading 'st_3' '· 密封包装（默认关闭）' 92 9.3 14 '#853737'),
+            (New-Body 'st_3b' '在打包机内「自动打包」旁切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。' 108 62 8.2),
             (New-Heading 'st_4' '· 容器悬停估价（默认关闭 · 优化项）' 176 9.3 14 '#853737'),
             (New-Body 'st_4b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 192 26 8.2),
             (New-Heading 'st_5' '· 容器按需估价（默认关闭 · 优化项）' 224 9.3 14 '#853737'),
@@ -478,7 +478,7 @@ function Build-BookJson([string]$lang) {
         )
     } else {
         $s1 = @(New-HeaderElements $hdrText 'Packing Modes') + @(
-            (New-Body 'st_intro' "Path: Esc → Options → Artisan Workshop. Try turning options off first if issues occur.`nOptions on this page and the next apply immediately on Apply." 70 30 7.5 '#355271'),
+            (New-Body 'st_intro' 'Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.' 70 30 7.5 '#355271'),
             (New-Heading 'st_op_h' 'Controls' 106 9.6 15),
             (New-Heading 'st_1' '· Double-Click to Unpack New Packs (Off)' 125 8.9 14),
             (New-Body 'st_1b' "Regular packs open a window for taking items out one by one.`nWhen enabled, newly created container packs empty all contents on double-click while older packs keep their original behavior. If a pack stays put, free up inventory space and try again." 141 62 7.6),
@@ -486,9 +486,9 @@ function Build-BookJson([string]$lang) {
             (New-Body 'st_2b' "Automatically clears empty workshop packs after the last item is taken or used.`nTurn off to keep empty packs for reuse." 224 34 7.6)
         )
         $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
-            (New-Heading 'st_opt_h' 'Performance Options (All apply immediately on Apply)' 72 8.9 16 '#853737'),
-            (New-Heading 'st_3' '· Seal Newly Produced Packs (Off · Performance)' 92 8.8 14 '#853737'),
-            (New-Body 'st_3b' "Independent from Double-Click to Unpack. New container packs from the Packaging Machine, Chemical Finisher, and visitors are stored as single sealed items without inner inventories, reducing crafting, loading, and hover lag. Double-click (activate) to unpack all loose items once space fits. Existing container packs keep their original form." 108 82 7.5),
+            (New-Heading 'st_opt_h' 'Performance Options' 72 8.9 16 '#853737'),
+            (New-Heading 'st_3' '· Seal Packs (Off)' 92 8.8 14 '#853737'),
+            (New-Body 'st_3b' 'Switch beside Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. Activate the pack to unpack everything once there is enough space.' 108 82 7.5),
             (New-Heading 'st_4' '· Container Tooltip Values (Off · Performance)' 196 8.8 14 '#853737'),
             (New-Body 'st_4b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 212 28 7.6),
             (New-Heading 'st_5' '· Container Estimates on Demand (Off · Performance)' 246 8.8 14 '#853737'),

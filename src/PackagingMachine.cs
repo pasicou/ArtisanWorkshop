@@ -17,6 +17,8 @@ namespace ArtisanWorkshop
         private const int InventoryRows = 10;
         private static readonly ConditionalWeakTable<GameItem, GameSlotInventory> ManualSlots =
             new ConditionalWeakTable<GameItem, GameSlotInventory>();
+        private static readonly ConditionalWeakTable<PixelWindow, MachineryRadioButton> SealedPackToggles =
+            new ConditionalWeakTable<PixelWindow, MachineryRadioButton>();
 
         private readonly GameGridInventory input;
         private readonly GameGridInventory output;
@@ -145,13 +147,18 @@ namespace ArtisanWorkshop
                 .SetDescription(Loc.Get("machine_auto_pack_desc",
                     "勾选后，投料区放入物品、成品区腾出空位或电池就绪时自动触发打包。",
                     "When checked, automatically packs when items enter Input, Output frees space, or power is restored."));
+            var sealedPackToggle = new MachineryRadioButton(Options.SealedPacksLabel(), Options.SealedPacks, Options.SetSealedPacks)
+                .SetDescription(Options.SealedPacksTooltip());
+            var toggles = MachineryStack.Horizontal(autoPackToggle, sealedPackToggle);
             var inputPanel = MachineHelper.Panel(Loc.Get("machine_panel_input", "投料", "Input"), input, "storage");
-            var controlPanel = MachineHelper.Panel(null, MachineryStack.Vertical(button, autoPackToggle), "control");
+            var controlPanel = MachineHelper.Panel(null, MachineryStack.Vertical(button, toggles), "control");
             var outputPanel = MachineHelper.Panel(Loc.Get("machine_panel_output", "成品", "Output"), output, "output");
             powerPanel = MachineHelper.PowerPanel(battery);
             var notePanel = MachineHelper.NotePanel(manual);
             var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
+            SealedPackToggles.Add(window, sealedPackToggle);
+            window.openCallback += () => sealedPackToggle.SetOn(Options.SealedPacks);
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             ModEntry.SetInventorySprite(machine, "packaging_machine");
             machine.name = Loc.Get("item_packaging_machine_name", "打包机", "Packaging Machine");
@@ -202,6 +209,17 @@ namespace ArtisanWorkshop
                 {
                     if (!Options.HardcorePackingActive) powerPanel.SetHidden(battery.childItem == null);
                 };
+            }
+        }
+
+        internal static void SyncVisibleSealedPackToggles(bool on)
+        {
+            var visibleWindows = WindowsHandler.current?.visibleWindows;
+            if (visibleWindows == null) return;
+            foreach (var window in visibleWindows)
+            {
+                if (SealedPackToggles.TryGetValue(window, out var toggle))
+                    toggle.SetOn(on);
             }
         }
 

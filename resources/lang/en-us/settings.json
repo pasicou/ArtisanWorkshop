@@ -76,11 +76,11 @@
     },
     {
       "key": "settings_sealed_packs_label",
-      "text": "Seal Newly Produced Packs"
+      "text": "Seal Packs"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "When enabled, newly produced Artisan Workshop container packs from the Packaging Machine, Chem Finisher, and visitors are stored as single sealed items without inner inventories, unpacking all loose items on activation to reduce crafting, loading, and hover lag. Existing container packs keep their original form. Independent from Double-Click to Unpack. Changes apply immediately."
+      "text": "Applies immediately to new Workshop container packs made by Packaging Machines, the Chem Finisher, and visitors. Activate a sealed pack to unpack all contents at once."
     },
     {
       "key": "settings_discard_empty_label",

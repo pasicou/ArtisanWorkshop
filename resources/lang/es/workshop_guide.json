@@ -1406,7 +1406,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Ruta: Esc → Opciones → Taller Artesanal. Si hay problemas, desactiva las opciones primero.\nEsta página y la siguiente aplican al pulsar Aplicar.",
+          "text": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1533,7 +1533,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Rendimiento (efecto inmediato al pulsar Aplicar)",
+          "text": "Rendimiento",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1548,7 +1548,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Sellar paquetes nuevos (No · Rend.)",
+          "text": "· Sellar paquetes (No)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1563,7 +1563,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Independiente del doble clic. Los paquetes nuevos de la empaquetadora, estación de acabado y visitantes se guardan como un solo objeto sellado sin inventario interno, reduciendo el lag. Activa con doble clic cuando haya espacio. Los antiguos siguen igual.",
+          "text": "El interruptor está junto al empaquetado automático en la máquina. Se aplica de inmediato a los paquetes nuevos de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

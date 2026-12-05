@@ -76,11 +76,11 @@
     },
     {
       "key": "settings_sealed_packs_label",
-      "text": "Sellar paquetes nuevos"
+      "text": "Sellar paquetes"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Almacena los paquetes nuevos de la empaquetadora, estación de acabado y visitantes como un solo objeto sellado sin inventario interno, reduciendo el lag al fabricar, cargar y pasar el cursor. Los paquetes antiguos no cambian. Independiente del doble clic. Aplica de inmediato."
+      "text": "Se aplica de inmediato a los paquetes nuevos del taller hechos por empaquetadoras, la estación de acabado y los visitantes. Activa un paquete sellado para sacar todo su contenido de una vez."
     },
     {
       "key": "settings_discard_empty_label",
