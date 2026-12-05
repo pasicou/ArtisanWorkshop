@@ -62,6 +62,8 @@ namespace ArtisanWorkshop
         private static GameGridInventory GetStockGrid(GameItem machine) =>
             machine?.identifier == VendingId ? VendingMachineHelper.GetVendingInventory(machine) : null;
 
+        internal static bool IsInstalled => harmony != null;
+
         internal static void AttachToStore()
         {
             var machine = EmporiumEntry.Instance?.vendingMachineElement?.childItem;

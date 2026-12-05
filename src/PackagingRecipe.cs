@@ -97,18 +97,17 @@ namespace ArtisanWorkshop
         {
             if (loadAttempted || string.IsNullOrEmpty(ModHelper.GetModFolder(ModEntry.Id))) return;
             loadAttempted = true;
-            try
+            bool loaded = WorkshopDiagnostics.Initialize("load " + CatalogFile, () =>
             {
                 All = Parse(ModHelper.ReadModFileText(ModEntry.Id, CatalogFile));
                 RebuildIndexes();
-            }
-            catch (Exception error)
+            }, startup: true);
+            if (!loaded)
             {
                 All = Array.Empty<PackagingRecipe>();
                 ClearIndexes();
-                Debug.LogWarning("[ArtisanWorkshop] " + CatalogFile + ": " + error.Message);
             }
-            GridPackingTemplates.Load();
+            WorkshopDiagnostics.Initialize("load " + GridPackingTemplates.FileName, GridPackingTemplates.Load, startup: true);
         }
 
         internal static void Reset()

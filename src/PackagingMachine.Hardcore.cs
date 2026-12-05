@@ -68,6 +68,7 @@ namespace ArtisanWorkshop
             else if (!StartingPerk.IsTinkerer() || !RNG.Roll(20)) ingot.GetSplitItem(1).Destroy();
         }
 
+        // The loader must install this before save decoding restores the contents of the expanded grids.
         [HarmonyPatch(typeof(StorageExpansionHelper), nameof(StorageExpansionHelper.RestoreTabs))]
         private static class RestorePackingMachine
         {
@@ -88,38 +89,40 @@ namespace ArtisanWorkshop
             }
         }
 
-        [HarmonyPatch(typeof(MachineHelper), nameof(MachineHelper.GetBatterySlot))]
-        private static class PackingBatterySlot
+        internal static void InstallHardcoreBattery(Harmony patches) =>
+            patches.Patch(AccessTools.Method(typeof(MachineHelper), nameof(MachineHelper.GetBatterySlot)),
+                postfix: HardcoreHook(nameof(PackingBatterySlot)));
+
+        internal static void InstallHardcoreUpgrades(Harmony patches)
         {
-            private static void Postfix(GameItem machine, ref GameSlotInventory __result)
-            {
-                // Keep the input and output storage indices used by existing saves.
-                if (__result == null && Options.HardcorePackingActive && machine != null &&
-                    HardcoreMachines.TryGetValue(machine, out PackagingMachine instance))
-                    __result = instance.battery;
-            }
+            patches.Patch(AccessTools.Method(typeof(MaterialDirectory), nameof(MaterialDirectory.CanIngotTarget)),
+                postfix: HardcoreHook(nameof(CanTargetPackingMachine)));
+            patches.Patch(AccessTools.Method(typeof(MaterialDirectory), nameof(MaterialDirectory.OnIngotTarget)),
+                postfix: HardcoreHook(nameof(TargetPackingMachine)));
         }
 
-        [HarmonyPatch(typeof(MaterialDirectory), nameof(MaterialDirectory.CanIngotTarget))]
-        private static class CanTargetPackingMachine
+        private static HarmonyMethod HardcoreHook(string name) => new HarmonyMethod(typeof(PackagingMachine), name);
+
+        private static void PackingBatterySlot(GameItem machine, ref GameSlotInventory __result)
         {
-            private static void Postfix(GameItem source, GameItem target, ref bool __result)
-            {
-                if (!__result && Options.HardcorePackingActive && target != null &&
-                    HardcoreMachines.TryGetValue(target, out PackagingMachine instance))
-                    __result = instance.CanUpgrade(source);
-            }
+            // Keep the input and output storage indices used by existing saves.
+            if (ModEntry.Enabled && __result == null && Options.HardcorePackingActive && machine != null &&
+                HardcoreMachines.TryGetValue(machine, out PackagingMachine instance))
+                __result = instance.battery;
         }
 
-        [HarmonyPatch(typeof(MaterialDirectory), nameof(MaterialDirectory.OnIngotTarget))]
-        private static class TargetPackingMachine
+        private static void CanTargetPackingMachine(GameItem source, GameItem target, ref bool __result)
         {
-            private static void Postfix(GameItem source, GameItem target)
-            {
-                if (Options.HardcorePackingActive && target != null &&
-                    HardcoreMachines.TryGetValue(target, out PackagingMachine instance))
-                    instance.Upgrade(source);
-            }
+            if (ModEntry.Enabled && !__result && Options.HardcorePackingActive && target != null &&
+                HardcoreMachines.TryGetValue(target, out PackagingMachine instance))
+                __result = instance.CanUpgrade(source);
+        }
+
+        private static void TargetPackingMachine(GameItem source, GameItem target)
+        {
+            if (ModEntry.Enabled && Options.HardcorePackingActive && target != null &&
+                HardcoreMachines.TryGetValue(target, out PackagingMachine instance))
+                instance.Upgrade(source);
         }
     }
 }

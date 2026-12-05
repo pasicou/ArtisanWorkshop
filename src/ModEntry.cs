@@ -1,4 +1,5 @@
 using System;
+using HarmonyLib;
 using UnityEngine;
 
 namespace ArtisanWorkshop
@@ -6,6 +7,10 @@ namespace ArtisanWorkshop
     public sealed class ModEntry : IMod
     {
         internal const string Id = "artisan_workshop";
+        private const string OptionOrderPatchId = Id + ".option_order";
+        private const string FeedbackPatchId = Id + ".feedback_menu";
+        private const string HardcoreBatteryPatchId = Id + ".hardcore_battery";
+        private const string HardcoreUpgradePatchId = Id + ".hardcore_upgrade";
         internal static bool Enabled { get; private set; }
         internal static int PackingGeneration { get; private set; }
         private static ModItemDirectory liveModDirectory;
@@ -14,11 +19,16 @@ namespace ArtisanWorkshop
 
         public void OnEnable()
         {
+            if (Enabled) return;
             Enabled = true;
-            Loc.Initialize();
-            Options.Register();
-            WorkshopDiagnostics.Register();
-            WorkshopGuide.Register();
+            InstallStartupPatch("settings order", OptionOrderPatchId, OptionsOrderPatch.Install);
+            InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
+            InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
+            InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
+            WorkshopDiagnostics.Initialize("initialize localization", Loc.Initialize, startup: true);
+            WorkshopDiagnostics.Initialize("register settings", Options.Register, startup: true);
+            WorkshopDiagnostics.Initialize("register diagnostics", WorkshopDiagnostics.Register, startup: true);
+            WorkshopDiagnostics.Initialize("register workshop guide", WorkshopGuide.Register, startup: true);
             ModHook.OnModAssetsLoaded += LoadCatalog;
             ModHook.OnModItemDirectoryInit += OnModItemDirectoryInit;
             ModHook.OnGameLoadedInit += PrepareExistingGame;
@@ -38,10 +48,6 @@ namespace ArtisanWorkshop
         {
             Enabled = false;
             PackingGeneration++;
-            WorkshopDiagnostics.Unregister();
-            Loc.Shutdown();
-            Options.Unregister();
-            WorkshopGuide.Unregister();
             ModHook.OnModAssetsLoaded -= LoadCatalog;
             ModHook.OnModItemDirectoryInit -= OnModItemDirectoryInit;
             ModHook.OnGameLoadedInit -= PrepareExistingGame;
@@ -55,83 +61,85 @@ namespace ArtisanWorkshop
             ModHook.OnCreateTooltipLate -= PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate -= SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
-            JacksonSale.RemoveQueuedVisit();
-            JacksonSale.Uninstall();
-            ThiefPackOffers.DetachAll();
-            ThiefPackOffers.Uninstall();
-            SealedPacks.Uninstall();
-            CartelDreamDustPacks.Uninstall();
-            PackTrashProtection.Uninstall();
-            DoubleClickUnpack.Uninstall();
-            PackCountBadge.Uninstall();
-            PackFurnace.Uninstall();
-            PackFeedDispenser.Uninstall();
-            PackBlender.Uninstall();
-            PackCompatibility.Uninstall();
-            PackVending.Uninstall();
-            PackItemUse.Uninstall();
-            SlagRecipe.Uninstall();
-            ContraceptiveRecipe.Uninstall();
-            PackedChemFinisher.Uninstall();
-            FilterContainers.Uninstall();
-            FilterContainers.UninstallRasUpgrade();
-            PureGrade.Uninstall();
-            Unregister(PackagingMachine.Id, PackagingMachine.Create);
-            Unregister(CoffeeRecipe.Id, CoffeeRecipe.Create);
-            Unregister(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
-            Unregister(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
-            Unregister(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
-            Unregister(CommonChemicalPack.Id, CommonChemicalPack.Create);
-            Unregister(CommonChemicalPack.AcidId, CommonChemicalPack.CreateAcidBottle);
-            Unregister(CommonChemicalPack.BaseId, CommonChemicalPack.CreateBaseBottle);
-            Unregister(CommonChemicalPack.LipobondId, CommonChemicalPack.CreateLipobondBottle);
-            Unregister(LargeWaterFilter.Id, LargeWaterFilter.Create);
-            Unregister(SlagRecipe.ChipId, SlagRecipe.CreateChip);
-            Unregister(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
-            foreach (PackagingRecipe recipe in PackagingRecipe.All)
-            {
-                if (!recipe.UsesNativeOutput) Unregister(recipe.OutputId, recipe.CreatePack);
-                if (recipe.SealedOutputId != null) Unregister(recipe.SealedOutputId, recipe.CreateSealedPack);
-                if (recipe.LegacyOutputId != null) Unregister(recipe.LegacyOutputId, recipe.CreateLegacyPack);
-            }
-            PackagingRecipe.Reset();
+            WorkshopDiagnostics.Cleanup("diagnostics", WorkshopDiagnostics.Unregister);
+            WorkshopDiagnostics.Cleanup("localization", Loc.Shutdown);
+            WorkshopDiagnostics.Cleanup("settings", Options.Unregister);
+            WorkshopDiagnostics.Cleanup("workshop guide", WorkshopGuide.Unregister);
+            WorkshopDiagnostics.Cleanup("settings order patch", () => Unpatch(OptionOrderPatchId));
+            WorkshopDiagnostics.Cleanup("feedback menu patch", () => Unpatch(FeedbackPatchId));
+            WorkshopDiagnostics.Cleanup("hardcore packing battery patch", () => Unpatch(HardcoreBatteryPatchId));
+            WorkshopDiagnostics.Cleanup("hardcore packing upgrade patches", () => Unpatch(HardcoreUpgradePatchId));
+            WorkshopDiagnostics.Cleanup("remove queued Jackson visit", JacksonSale.RemoveQueuedVisit);
+            WorkshopDiagnostics.Cleanup("packaging machine purchase patch", JacksonSale.Uninstall);
+            WorkshopDiagnostics.Cleanup("detach thief offers", ThiefPackOffers.DetachAll);
+            WorkshopDiagnostics.Cleanup("thief offer patches", ThiefPackOffers.Uninstall);
+            WorkshopDiagnostics.Cleanup("sealed packs", SealedPacks.Uninstall);
+            WorkshopDiagnostics.Cleanup("cartel dream dust packs", CartelDreamDustPacks.Uninstall);
+            WorkshopDiagnostics.Cleanup("trash protection for packed items", PackTrashProtection.Uninstall);
+            WorkshopDiagnostics.Cleanup("double-click unpack", DoubleClickUnpack.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack count badges", PackCountBadge.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack furnace", PackFurnace.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack feed dispenser", PackFeedDispenser.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack blender", PackBlender.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack compatibility", PackCompatibility.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack vending", PackVending.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack item use", PackItemUse.Uninstall);
+            WorkshopDiagnostics.Cleanup("slag recipe", SlagRecipe.Uninstall);
+            WorkshopDiagnostics.Cleanup("contraceptive recipe", ContraceptiveRecipe.Uninstall);
+            WorkshopDiagnostics.Cleanup("workshop chem finisher", PackedChemFinisher.Uninstall);
+            WorkshopDiagnostics.Cleanup("filter containers", FilterContainers.Uninstall);
+            WorkshopDiagnostics.Cleanup("RAS tank upgrade", FilterContainers.UninstallRasUpgrade);
+            WorkshopDiagnostics.Cleanup("absolute pure grade", PureGrade.Uninstall);
+            VisitItemFactories(Unregister, includeDrugItems: true);
+            WorkshopDiagnostics.Cleanup("packaging catalog", PackagingRecipe.Reset);
             liveModDirectory = null;
         }
+
+        private static void InstallStartupPatch(string step, string patchId, Action<Harmony> install)
+        {
+            WorkshopDiagnostics.Initialize(step, () =>
+            {
+                var patches = new Harmony(patchId);
+                try { install(patches); }
+                catch
+                {
+                    WorkshopDiagnostics.Cleanup("rollback " + step, () => patches.UnpatchAll(patchId));
+                    throw;
+                }
+            }, startup: true);
+        }
+
+        private static void Unpatch(string patchId) => new Harmony(patchId).UnpatchAll(patchId);
 
         private static void OnModItemDirectoryInit(ModItemDirectory directory)
         {
             liveModDirectory = directory;
             if (!Enabled) return;
-            WorkshopDiagnostics.Initialize("item directory hook", () =>
-            {
-                PackagingRecipe.LoadOnce();
-                RegisterItems();
-            }, startup: true);
+            LoadPackagingData();
+            RegisterItems();
         }
 
         private static void LoadCatalog(LoadedMod mod)
         {
             if (mod.Manifest.ID != Id) return;
-            WorkshopDiagnostics.Initialize("assets hook", () =>
-            {
-                PackagingRecipe.LoadOnce();
-                Loc.StartReadyWatcher();
-            }, startup: true);
+            LoadPackagingData();
+            WorkshopDiagnostics.Initialize("start localization watcher", Loc.StartReadyWatcher, startup: true);
         }
+
+        private static void LoadPackagingData() =>
+            WorkshopDiagnostics.Initialize("prepare packaging data", PackagingRecipe.LoadOnce,
+                startup: true, reportSuccess: false);
 
         private static void OnGameLoadedLate()
         {
             WorkshopDiagnostics.Initialize("restore packaging machine purchase", JacksonSale.RestorePurchase);
             WorkshopDiagnostics.Initialize("restore filter pricing", LargeWaterFilter.RestoreFabricPricing);
-            WorkshopDiagnostics.Initialize("attach vending to store", PackVending.AttachToStore);
+            AttachVendingToStore();
             WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
             WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
-            WorkshopDiagnostics.Initialize("restore workshop guides", () =>
-            {
-                WorkshopGuide.RefreshOwnedAfterLoad();
-                WorkshopGuide.GrantLegacyGuideOnce();
-            });
+            WorkshopDiagnostics.Initialize("refresh workshop guide localization", WorkshopGuide.RefreshOwnedAfterLoad);
+            WorkshopDiagnostics.Initialize("grant legacy workshop guide", WorkshopGuide.GrantLegacyGuideOnce);
             WorkshopDiagnostics.Initialize("sealed pack load summary", SealedPacks.LogLoadSummary);
             WorkshopDiagnostics.Record("save loaded");
         }
@@ -139,20 +147,25 @@ namespace ArtisanWorkshop
         private static void PrepareNewGame(string _)
         {
             PrepareGame("new game");
-            WorkshopDiagnostics.Initialize("attach vending to store", PackVending.AttachToStore);
+            AttachVendingToStore();
             WorkshopDiagnostics.Initialize("mark guide granted", WorkshopGuide.MarkLegacyGuideGranted);
             WorkshopDiagnostics.Initialize("attach filters to store items", FilterContainers.AttachToStoreItems,
-                enabled: Options.FilterContainersActive);
-            WorkshopDiagnostics.Initialize("attach scanner support and sync yeast", () =>
-            {
-                ContraceptiveRecipe.AttachToStoreScanners();
-                ContraceptiveRecipe.SyncStoreYeastBlendable();
-            }, enabled: Options.DrugRecipesActive);
+                enabled: Options.FilterContainersActive, blockedBy: Options.FilterContainersActive &&
+                    !FilterContainers.IsInstalled ? "filter containers" : null);
+            WorkshopDiagnostics.Initialize("attach scanner support", ContraceptiveRecipe.AttachToStoreScanners,
+                enabled: Options.DrugRecipesActive, blockedBy: Options.DrugRecipesActive &&
+                    !ContraceptiveRecipe.IsInstalled ? "contraceptive recipe" : null);
+            WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable,
+                enabled: Options.DrugRecipesActive);
             WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Record("new game ready");
         }
 
         private static void PrepareExistingGame() => PrepareGame("existing save");
+
+        private static void AttachVendingToStore() =>
+            WorkshopDiagnostics.Initialize("attach vending to store", PackVending.AttachToStore,
+                blockedBy: PackVending.IsInstalled ? null : "pack vending");
 
         private static void PrepareGame(string session)
         {
@@ -161,9 +174,9 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("start sealed pack load timing", SealedPacks.BeginLoadTiming);
             WorkshopDiagnostics.Initialize("prepare localization", Loc.EnsureReady);
             bool optionsReady = WorkshopDiagnostics.Initialize("lock session settings", Options.LockSession);
-            WorkshopDiagnostics.Initialize("load packaging catalog", PackagingRecipe.LoadOnce);
+            LoadPackagingData();
             WorkshopDiagnostics.Initialize("refresh guide localization", WorkshopGuide.RefreshLocalization);
-            WorkshopDiagnostics.Initialize("register item factories", RegisterItems);
+            RegisterItems();
             WorkshopDiagnostics.Initialize("track packaging machine purchase", JacksonSale.Install);
             WorkshopDiagnostics.Initialize("thief pack offers", ThiefPackOffers.Install);
             WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
@@ -181,42 +194,47 @@ namespace ArtisanWorkshop
 
             string settingsFailure = optionsReady ? null : "lock session settings";
             WorkshopDiagnostics.Initialize("filter containers", FilterContainers.Install,
-                Options.FilterContainersActive, settingsFailure);
+                Options.FilterContainersActive, settingsFailure ?? Options.MissingSessionSetting(Options.FilterContainersKey));
             WorkshopDiagnostics.Initialize("RAS tank upgrade", FilterContainers.InstallRasUpgrade,
-                Options.RasTankUpgradeActive, settingsFailure);
+                Options.RasTankUpgradeActive, settingsFailure ?? Options.MissingSessionSetting(Options.RasTankUpgradeKey));
             WorkshopDiagnostics.Initialize("absolute pure grade", PureGrade.Install,
-                Options.PureGradeActive, settingsFailure);
+                Options.PureGradeActive, settingsFailure ?? Options.MissingSessionSetting(Options.PureGradeKey));
+            string drugSettingsFailure = settingsFailure ?? Options.MissingSessionSetting(Options.DrugRecipesKey);
             WorkshopDiagnostics.Initialize("contraceptive recipe", ContraceptiveRecipe.Install,
-                Options.DrugRecipesActive, settingsFailure);
-            string slagFailure = Options.DrugRecipesActive &&
-                (!DirectoryMaster.Has<GameItem>(SlagRecipe.ChipId) || !DirectoryMaster.Has<GameItem>(SlagRecipe.SlagId))
-                ? "slag item factories" : null;
+                Options.DrugRecipesActive, drugSettingsFailure);
+            bool slagFactoriesReady = WorkshopDiagnostics.Initialize("check slag item factories", () =>
+            {
+                if (!DirectoryMaster.Has<GameItem>(SlagRecipe.ChipId) || !DirectoryMaster.Has<GameItem>(SlagRecipe.SlagId))
+                    throw new InvalidOperationException("Slag recovery chip or yellow crystal slag factory is unavailable.");
+            }, Options.DrugRecipesActive, drugSettingsFailure);
             WorkshopDiagnostics.Initialize("slag recipe", SlagRecipe.Install, Options.DrugRecipesActive,
-                settingsFailure ?? slagFailure);
+                drugSettingsFailure ?? (Options.DrugRecipesActive && !slagFactoriesReady ? "slag item factories" : null));
         }
 
-        internal static void RegisterItems()
+        internal static void RegisterItems() => VisitItemFactories(Register, Options.DrugRecipesActive);
+
+        private static void VisitItemFactories(Action<string, Func<GameItem>> visit, bool includeDrugItems)
         {
-            Register(PackagingMachine.Id, PackagingMachine.Create);
-            Register(CoffeeRecipe.Id, CoffeeRecipe.Create);
-            Register(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
-            Register(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
-            Register(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
-            Register(CommonChemicalPack.Id, CommonChemicalPack.Create);
-            Register(CommonChemicalPack.AcidId, CommonChemicalPack.CreateAcidBottle);
-            Register(CommonChemicalPack.BaseId, CommonChemicalPack.CreateBaseBottle);
-            Register(CommonChemicalPack.LipobondId, CommonChemicalPack.CreateLipobondBottle);
-            Register(LargeWaterFilter.Id, LargeWaterFilter.Create);
-            if (Options.DrugRecipesActive)
+            visit(PackagingMachine.Id, PackagingMachine.Create);
+            visit(CoffeeRecipe.Id, CoffeeRecipe.Create);
+            visit(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
+            visit(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
+            visit(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
+            visit(CommonChemicalPack.Id, CommonChemicalPack.Create);
+            visit(CommonChemicalPack.AcidId, CommonChemicalPack.CreateAcidBottle);
+            visit(CommonChemicalPack.BaseId, CommonChemicalPack.CreateBaseBottle);
+            visit(CommonChemicalPack.LipobondId, CommonChemicalPack.CreateLipobondBottle);
+            visit(LargeWaterFilter.Id, LargeWaterFilter.Create);
+            if (includeDrugItems)
             {
-                Register(SlagRecipe.ChipId, SlagRecipe.CreateChip);
-                Register(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
+                visit(SlagRecipe.ChipId, SlagRecipe.CreateChip);
+                visit(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
             }
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
-                if (!recipe.UsesNativeOutput) Register(recipe.OutputId, recipe.CreatePack);
-                if (recipe.SealedOutputId != null) Register(recipe.SealedOutputId, recipe.CreateSealedPack);
-                if (recipe.LegacyOutputId != null) Register(recipe.LegacyOutputId, recipe.CreateLegacyPack);
+                if (!recipe.UsesNativeOutput) visit(recipe.OutputId, recipe.CreatePack);
+                if (recipe.SealedOutputId != null) visit(recipe.SealedOutputId, recipe.CreateSealedPack);
+                if (recipe.LegacyOutputId != null) visit(recipe.LegacyOutputId, recipe.CreateLegacyPack);
             }
         }
 
@@ -237,23 +255,28 @@ namespace ArtisanWorkshop
 
         private static void Register(string id, Func<GameItem> create)
         {
-            if (DirectoryMaster.Has<GameItem>(id)) return;
-
-            var directory = ResolveModDirectory();
-            if (directory != null && !directory.factoryDictionary.ContainsKey(id))
+            WorkshopDiagnostics.Initialize("register item " + id, () =>
             {
-                directory.Add(id, create);
                 if (DirectoryMaster.Has<GameItem>(id)) return;
-            }
-            Debug.LogWarning("[ArtisanWorkshop] Could not register item in ModItemDirectory: " + id);
+                var directory = ResolveModDirectory();
+                if (directory != null && !directory.factoryDictionary.ContainsKey(id))
+                {
+                    directory.Add(id, create);
+                    if (DirectoryMaster.Has<GameItem>(id)) return;
+                }
+                throw new InvalidOperationException("Item factory is unavailable in the active item directory.");
+            }, startup: true, reportSuccess: false);
         }
 
         private static void Unregister(string id, Func<GameItem> create)
         {
-            var directory = ResolveModDirectory();
-            if (directory != null &&
-                directory.factoryDictionary.TryGetValue(id, out var registered) && registered == create)
-                directory.Remove(id);
+            WorkshopDiagnostics.Cleanup("unregister item " + id, () =>
+            {
+                var directory = ResolveModDirectory();
+                if (directory != null &&
+                    directory.factoryDictionary.TryGetValue(id, out var registered) && registered == create)
+                    directory.Remove(id);
+            });
         }
 
         internal static void SetInventorySprite(GameItem item, string spriteKey)

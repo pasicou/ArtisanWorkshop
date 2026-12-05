@@ -60,6 +60,8 @@ namespace ArtisanWorkshop
             }
         }
 
+        internal static bool IsInstalled => harmony != null;
+
         internal static void AttachToStoreItems()
         {
             if (harmony == null) return;
