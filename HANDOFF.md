@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **杰克逊博士首台打包机候选**（2026-12-05）。每次生成常规或特殊库存时，首次购买前优先摆一台，成交后按存档恢复 25% 补货。构建及离线权限检查通过，游戏内 `mod-scan` 和共装待验。《更好的商人》2.0.6 的水商空包已定位到普通包目录分类和按 ID 进货机制。见[测试包](dist/jackson-first-purchase-test/ArtisanWorkshop)、[验收项](当前待办.md#当前测试包实机验收)和[水商读码记录](项目入口.md#联动与问题反馈)。
+
 - **0.1.30 工坊更新已准备**（2026-12-04，条目 `3844812991`）。包含韧绵织物大滤材的原版耐久估价与可食用继承、普通包与密封包共用内货查询、密封包商人检查耗时记录。共享出包脚本生成 143 个运行文件，ZIP 与运行目录逐文件 SHA-256 一致，ZIP SHA-256 以 `7A1A…4E80` 开头，离线权限扫描通过 1050 个方法体，`<Capabilities />` 为空。包生成于最后一次源码提交之后，源码无变化。游戏内 `mod-scan`、实机与上传待用户执行。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.30/ArtisanWorkshop-v0.1.30.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.30/upload-update.vdf)和[完整检查](../publish/ArtisanWorkshop/prepared/0.1.30/release-checks.txt)。
 
 - **0.1.29 工坊更新已准备**（2026-12-04，条目 `3844812991`）。汇入前五个反馈候选及至纯咖啡修复。打包脚本核对了 143 个运行文件和 ZIP，离线权限扫描通过 1035 个方法体。实机、游戏内 `mod-scan` 和上传待执行。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.1.29/ArtisanWorkshop-v0.1.29.zip)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.1.29/upload-update.vdf)、[完整检查](../publish/ArtisanWorkshop/prepared/0.1.29/release-checks.txt)和[反馈归档](archive/2026-12-04-反馈接续.md)。

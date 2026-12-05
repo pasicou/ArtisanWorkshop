@@ -26,6 +26,7 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
+            ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
             ModHook.OnPlaceInventorInventoryItemLate += JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate += PackHeat.AddTooltip;
             ModHook.OnCreateTooltipLate += PackCountBadge.AddTooltip;
@@ -48,12 +49,14 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
+            ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate -= PackHeat.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate -= SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
             JacksonSale.RemoveQueuedVisit();
+            JacksonSale.Uninstall();
             ThiefPackOffers.DetachAll();
             ThiefPackOffers.Uninstall();
             SealedPacks.Uninstall();
@@ -116,6 +119,7 @@ namespace ArtisanWorkshop
 
         private static void OnGameLoadedLate()
         {
+            WorkshopDiagnostics.Initialize("restore packaging machine purchase", JacksonSale.RestorePurchase);
             WorkshopDiagnostics.Initialize("restore filter pricing", LargeWaterFilter.RestoreFabricPricing);
             WorkshopDiagnostics.Initialize("attach vending to store", PackVending.AttachToStore);
             WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
@@ -158,6 +162,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("load packaging catalog", PackagingRecipe.LoadOnce);
             WorkshopDiagnostics.Initialize("refresh guide localization", WorkshopGuide.RefreshLocalization);
             WorkshopDiagnostics.Initialize("register item factories", RegisterItems);
+            WorkshopDiagnostics.Initialize("track packaging machine purchase", JacksonSale.Install);
             WorkshopDiagnostics.Initialize("thief pack offers", ThiefPackOffers.Install);
             WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
             WorkshopDiagnostics.Initialize("double-click unpack", DoubleClickUnpack.Install);
