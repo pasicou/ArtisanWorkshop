@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory)]
     [string]$GamePath,
     [string]$PythonPath
@@ -16,3 +16,4 @@ if (!$PythonPath) {
 $assets = Join-Path $GamePath 'Probably Stolen_Data\resources.assets'
 & $PythonPath -B (Join-Path $PSScriptRoot 'test_release_inputs.py') --assets $assets
 if ($LASTEXITCODE -ne 0) { throw "Artisan Workshop release input checks failed (Python exit $LASTEXITCODE)." }
+& (Join-Path $PSScriptRoot 'Test-NativeAnchors.ps1') -ManagedPath (Join-Path $GamePath 'Probably Stolen_Data\Managed')

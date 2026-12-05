@@ -19,6 +19,12 @@ CONSUMING_RECIPES = {
     PREFIX + "large_water_filter": ("water_filter", 6),
     PREFIX + "kotton_fabric_pack": ("kotton_fabric", 6),
 }
+# The published 0.1.15 boxes use these saved IDs and inventory dimensions.
+LEGACY_GRIDS = {
+    PREFIX + "raw_meat_pack": (10, 8),
+    PREFIX + "large_fish_fillet_pack": (12, 8),
+    PREFIX + "eel_fillet_pack": (8, 4),
+}
 
 
 def positive_int(text: str, field: str) -> int:
@@ -32,6 +38,7 @@ def positive_int(text: str, field: str) -> int:
 def check_packaging(table: Path) -> None:
     inputs = set()
     outputs = {MACHINE_ID}
+    legacy_grids = {}
     active = 0
     for number, line in enumerate(table.read_text(encoding="utf-8-sig").split("\n"), start=1):
         if not line.strip() or line.lstrip().startswith("#"):
@@ -56,11 +63,12 @@ def check_packaging(table: Path) -> None:
             area = (positive_int(width, "width") if width else 10) * (positive_int(height, "height") if height else 10)
             default_id = f"{PREFIX}{item}_pack"
             if legacy:
-                dimensions = legacy.split("x")
-                if mode or not alternates or not output or len(dimensions) != 2:
+                size = legacy.split("x")
+                if mode or not alternates or not output or len(size) != 2:
                     raise ValueError("invalid legacy grid recipe")
-                for dimension in dimensions:
-                    positive_int(dimension, "legacy dimension")
+                dimensions = tuple(positive_int(dimension, "legacy dimension") for dimension in size)
+                if status == "active":
+                    legacy_grids[default_id] = dimensions
             elif alternates and not mode:
                 raise ValueError("alternate inputs require a grid recipe")
             output = output or default_id
@@ -83,6 +91,10 @@ def check_packaging(table: Path) -> None:
             active += status == "active"
         except ValueError as error:
             raise ValueError(f"{table.name}:{number}: {error}") from None
+    for identifier, expected in LEGACY_GRIDS.items():
+        if legacy_grids.get(identifier) != expected:
+            width, height = expected
+            raise ValueError(f"{table.name}: keep the active saved box {identifier} with its {width}x{height} grid")
     print(f"Packaging recipes: {len(inputs)} rows, {active} active", flush=True)
 
 

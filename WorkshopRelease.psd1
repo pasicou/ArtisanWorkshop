@@ -13,7 +13,7 @@
     AcceptanceTemplate = '发布验收.md'
     CandidateInputs = @(
         'src', 'resources', 'tools', 'build.ps1', 'manifest.xml',
-        '更新日志.txt', '工坊介绍-zh.txt', '工坊介绍-EN.txt', '发布验收.md'
+        '更新日志.txt', '工坊介绍-zh.txt', '工坊介绍-EN.txt', '发布验收.md', '回归用例.md'
     )
     RequiredFiles = @(
         'packaging.tsv', 'grid-packing-templates.tsv', 'Books/workshop_guide.json',
