@@ -24,10 +24,6 @@ namespace ArtisanWorkshop
             ModHook.OnAfterhourArriveLate += AfterArrival;
             ModHook.OnAfterhourLeaveEarly += BeforeReturn;
             ModHook.OnAfterhourLeaveLate += AfterReturn;
-            ModHook.OnGoingSleepEarly += NightInventoryDiagnostics.BeginNight;
-            ModHook.OnHandlingNightlyServicesEarly += BeforeNightServices;
-            ModHook.OnHandlingNightlyServicesLate += AfterNightServices;
-            ModHook.OnGoingSleepLate += AfterSleep;
         }
 
         internal static void Unregister()
@@ -35,10 +31,6 @@ namespace ArtisanWorkshop
             ModHook.OnAfterhourArriveLate -= AfterArrival;
             ModHook.OnAfterhourLeaveEarly -= BeforeReturn;
             ModHook.OnAfterhourLeaveLate -= AfterReturn;
-            ModHook.OnGoingSleepEarly -= NightInventoryDiagnostics.BeginNight;
-            ModHook.OnHandlingNightlyServicesEarly -= BeforeNightServices;
-            ModHook.OnHandlingNightlyServicesLate -= AfterNightServices;
-            ModHook.OnGoingSleepLate -= AfterSleep;
             Startup.Clear();
             ResetReport(null);
             Cleanup("blender diagnostics", BlenderDiagnostics.Reset);
@@ -46,10 +38,6 @@ namespace ArtisanWorkshop
             Cleanup("pack trade timing", PackTradeTiming.Reset);
             Cleanup("feedback window", CloseWindow);
         }
-
-        private static void BeforeNightServices() => NightInventoryDiagnostics.Record("before night services");
-        private static void AfterNightServices() => NightInventoryDiagnostics.Record("after night services");
-        private static void AfterSleep() => NightInventoryDiagnostics.Record("after sleep");
 
         private static void ResetReport(string kind)
         {
@@ -262,6 +250,7 @@ namespace ArtisanWorkshop
                 $"double-click={Options.DoubleClickUnpack}, discard-empty={Options.DiscardEmptyPacks}, " +
                 $"packed-chemistry={Options.PackedChemRecipes}, count-badge={Options.ShowPackCountBadge}, " +
                 $"storage-tooltip={Options.OptimizeStorageTooltip}, on-demand-value={Options.OnDemandContainerEstimate}");
+            report.AppendLine("Pack customer buying: " + PackCompatibility.CustomerBuyingStatus);
             AppendInitialization(report, "Startup and item registration", Startup);
             AppendInitialization(report, "Save initialization", Initialization);
             report.AppendLine("Recent workshop events:");
@@ -305,6 +294,20 @@ namespace ArtisanWorkshop
                 .SetSize(680f, 500f).SetCloseOnEscape();
             builder.AddLabel(Loc.Get("diagnostics_preview", "请预览以下内容，复制后可粘贴到反馈帖。",
                 "Review the report below, then copy it to your feedback post."));
+            if (NightInventoryDiagnostics.CanArm)
+            {
+                string queuedText = Loc.Get("diagnostics_night_queued", "已预约记录下一夜，过夜后重新打开报告。",
+                    "Next night queued. Reopen this report after sleeping.");
+                CustomUIElement captureButton = null;
+                builder.AddButton(Loc.Get("diagnostics_record_night", "记录下一夜库存", "Record next night's inventory"), () =>
+                {
+                    if (NightInventoryDiagnostics.Arm())
+                        captureButton.SetText(queuedText).SetInteractable(false);
+                });
+                captureButton = builder.Last;
+                if (NightInventoryDiagnostics.IsArmed)
+                    captureButton.SetText(queuedText).SetInteractable(false);
+            }
             builder.BeginScrollFlexible().AddLabel("<noparse>" + report + "</noparse>").End();
             builder.AddLabel(" ");
             var copyStatus = builder.Last;

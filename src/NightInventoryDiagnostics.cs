@@ -14,6 +14,9 @@ namespace ArtisanWorkshop
         private static readonly HashSet<int> Tracked = new HashSet<int>();
         private static ConditionalWeakTable<object, Identity> identities = new ConditionalWeakTable<object, Identity>();
         private static int lastIdentity;
+        private static bool started;
+        internal static bool IsArmed { get; private set; }
+        internal static bool CanArm => ModEntry.Enabled && PlayerStore.HasInstance && EmporiumEntry.Instance != null;
 
         private sealed class Identity
         {
@@ -69,22 +72,60 @@ namespace ArtisanWorkshop
 
         internal static void Reset()
         {
+            Disarm();
             Night.Clear();
             Tracked.Clear();
             identities = new ConditionalWeakTable<object, Identity>();
             lastIdentity = 0;
         }
 
-        internal static void BeginNight()
+        internal static bool Arm()
         {
+            if (IsArmed || !CanArm) return false;
+            ModHook.OnGoingSleepEarly += BeginNight;
+            ModHook.OnHandlingNightlyServicesEarly += BeforeNightServices;
+            ModHook.OnHandlingNightlyServicesLate += AfterNightServices;
+            ModHook.OnGoingSleepLate += EndNight;
+            IsArmed = true;
+            return true;
+        }
+
+        private static void Disarm()
+        {
+            if (!IsArmed) return;
+            ModHook.OnGoingSleepEarly -= BeginNight;
+            ModHook.OnHandlingNightlyServicesEarly -= BeforeNightServices;
+            ModHook.OnHandlingNightlyServicesLate -= AfterNightServices;
+            ModHook.OnGoingSleepLate -= EndNight;
+            IsArmed = false;
+            started = false;
+        }
+
+        private static void BeginNight()
+        {
+            if (started)
+            {
+                Disarm();
+                return;
+            }
             Night.Clear();
             Tracked.Clear();
+            started = true;
             Record("before sleep");
         }
 
-        internal static void Record(string phase)
+        private static void BeforeNightServices() => Record("before night services");
+        private static void AfterNightServices() => Record("after night services");
+
+        private static void EndNight()
         {
-            if (ModEntry.Enabled && PlayerStore.HasInstance && EmporiumEntry.Instance != null)
+            try { Record("after sleep"); }
+            finally { Disarm(); }
+        }
+
+        private static void Record(string phase)
+        {
+            if (started && CanArm)
                 Night.Add(Capture(phase));
         }
 
@@ -207,10 +248,11 @@ namespace ArtisanWorkshop
 
         internal static void AppendReport(StringBuilder report)
         {
-            report.AppendLine("Workshop inventory across the most recent night (left = no longer observed):");
+            report.AppendLine("Workshop inventory across the last recorded night (left = no longer observed):");
+            if (IsArmed && !started) report.AppendLine("(next night queued for recording)");
             if (Night.Count == 0)
             {
-                report.AppendLine("(none observed)");
+                report.AppendLine("(no night recorded in this session)");
                 return;
             }
 

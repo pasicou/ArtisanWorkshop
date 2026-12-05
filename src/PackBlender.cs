@@ -21,7 +21,6 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(ChemicalHelper), nameof(ChemicalHelper.BlendInto),
                     new[] { typeof(GameItem), typeof(GameItem), typeof(int) }),
                     prefix: new HarmonyMethod(typeof(PackBlender), nameof(BlendPackInto)) { priority = Priority.First });
-                BlenderDiagnostics.Install(patches);
                 harmony = patches;
             }
             catch

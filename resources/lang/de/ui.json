@@ -11,6 +11,14 @@
       "text": "Problem melden"
     },
     {
+      "key": "diagnostics_record_night",
+      "text": "Bestand der nächsten Nacht erfassen"
+    },
+    {
+      "key": "diagnostics_night_queued",
+      "text": "Aufzeichnung für die nächste Nacht geplant. Öffne den Bericht nach dem Schlafen erneut."
+    },
+    {
       "key": "diagnostics_preview",
       "text": "Prüfe den Bericht unten, bevor du ihn in deinen Beitrag kopierst."
     },

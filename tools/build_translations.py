@@ -46,6 +46,22 @@ STRINGS = {
         "ru": "Проверьте отчёт ниже, прежде чем скопировать его в сообщение.",
         "es": "Revisa el informe antes de copiarlo en tu publicación.",
     }),
+    "diagnostics_record_night": ("ui", {
+        "zh-cn": "记录下一夜库存", "en-us": "Record next night's inventory",
+        "fr": "Relever le stock la nuit prochaine", "de": "Bestand der nächsten Nacht erfassen",
+        "ja": "次の夜の在庫を記録", "pl": "Zapisz stan zapasów następnej nocy",
+        "ru": "Записать состояние запасов следующей ночью", "es": "Registrar el inventario de la próxima noche",
+    }),
+    "diagnostics_night_queued": ("ui", {
+        "zh-cn": "已预约记录下一夜，过夜后重新打开报告。",
+        "en-us": "Next night queued. Reopen this report after sleeping.",
+        "fr": "Relevé prévu la nuit prochaine. Rouvrez ce rapport après avoir dormi.",
+        "de": "Aufzeichnung für die nächste Nacht geplant. Öffne den Bericht nach dem Schlafen erneut.",
+        "ja": "次の夜の記録を予約しました。睡眠後にこのレポートを開き直してください。",
+        "pl": "Zapis zaplanowano na następną noc. Otwórz ponownie raport po przespaniu nocy.",
+        "ru": "Запись запланирована на следующую ночь. Откройте отчёт снова после сна.",
+        "es": "Registro programado para la próxima noche. Vuelve a abrir el informe después de dormir.",
+    }),
     "diagnostics_copy": ("ui", {
         "zh-cn": "复制诊断报告", "en-us": "Copy diagnostic report", "fr": "Copier le rapport de diagnostic",
         "de": "Diagnosebericht kopieren", "ja": "診断レポートをコピー", "pl": "Kopiuj raport diagnostyczny",

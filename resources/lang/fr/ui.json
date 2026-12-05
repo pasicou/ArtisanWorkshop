@@ -11,6 +11,14 @@
       "text": "Signaler un problème"
     },
     {
+      "key": "diagnostics_record_night",
+      "text": "Relever le stock la nuit prochaine"
+    },
+    {
+      "key": "diagnostics_night_queued",
+      "text": "Relevé prévu la nuit prochaine. Rouvrez ce rapport après avoir dormi."
+    },
+    {
       "key": "diagnostics_preview",
       "text": "Vérifiez le rapport ci-dessous avant de le copier dans votre message."
     },
