@@ -110,7 +110,7 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static void MarkYeastBlendable(GameItem __result)
+        internal static void MarkYeastBlendable(GameItem __result)
         {
             // Only WineYeast and WineSuperYeast call this hook. The directory sets identifier later.
             // Leave CHEM_ITEM_TAG and persistent liquid tags to the original item and chemistry mods.
