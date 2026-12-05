@@ -60,6 +60,8 @@ namespace ArtisanWorkshop
             ThiefPackOffers.DetachAll();
             ThiefPackOffers.Uninstall();
             SealedPacks.Uninstall();
+            CartelDreamDustPacks.Uninstall();
+            PackTrashProtection.Uninstall();
             DoubleClickUnpack.Uninstall();
             PackCountBadge.Uninstall();
             PackFurnace.Uninstall();
@@ -165,6 +167,8 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("track packaging machine purchase", JacksonSale.Install);
             WorkshopDiagnostics.Initialize("thief pack offers", ThiefPackOffers.Install);
             WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
+            WorkshopDiagnostics.Initialize("cartel dream dust packs", CartelDreamDustPacks.Install);
+            WorkshopDiagnostics.Initialize("trash protection for packed items", PackTrashProtection.Install);
             WorkshopDiagnostics.Initialize("double-click unpack", DoubleClickUnpack.Install);
             WorkshopDiagnostics.Initialize("pack item use", PackItemUse.Install);
             WorkshopDiagnostics.Initialize("pack compatibility", PackCompatibility.Install);
