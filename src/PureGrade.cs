@@ -19,28 +19,34 @@ namespace ArtisanWorkshop
         {
             if (harmony != null) return;
             var patches = new Harmony(PatchId);
+            string stage = nameof(ChemicalProductHelper.GradeProduct);
             try
             {
                 patches.Patch(AccessTools.Method(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.GradeProduct)),
                     postfix: new HarmonyMethod(typeof(PureGrade), nameof(Apply)));
+                stage = nameof(ChemScannerUIManager.MatchChemLabel);
                 patches.Patch(AccessTools.Method(typeof(ChemScannerUIManager), nameof(ChemScannerUIManager.MatchChemLabel)),
                     prefix: new HarmonyMethod(typeof(PureGrade), nameof(BeginRelabel)),
                     finalizer: new HarmonyMethod(typeof(PureGrade), nameof(EndRelabel)));
+                stage = nameof(ChemicalProductHelper.GetGradeNumber);
                 patches.Patch(AccessTools.Method(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.GetGradeNumber)),
                     postfix: new HarmonyMethod(typeof(PureGrade), nameof(SetGradeNumber)));
+                stage = nameof(AchievementTracker.CheckLabPure);
                 patches.Patch(AccessTools.Method(typeof(AchievementTracker), nameof(AchievementTracker.CheckLabPure)),
                     transpiler: new HarmonyMethod(typeof(PureGrade), nameof(ExtendLabPureCheck)));
-                condition = ItemConditionList.CreateLabPure();
-                condition.identifier = GradeId;
-                condition.modValue = 250;
-                condition.display = Loc.Get("ui_grade_absolute_pure", "至纯级", "Absolute Pure");
-                ItemConditionList.conditionChemicalPurity.Insert(0, condition);
+                stage = "purity condition registration";
+                var grade = ItemConditionList.CreateLabPure();
+                grade.identifier = GradeId;
+                grade.modValue = 250;
+                grade.display = Loc.Get("ui_grade_absolute_pure", "至纯级", "Absolute Pure");
+                ItemConditionList.conditionChemicalPurity.Insert(0, grade);
+                condition = grade;
                 harmony = patches;
             }
-            catch
+            catch (Exception error)
             {
                 patches.UnpatchAll(PatchId);
-                throw;
+                throw new InvalidOperationException($"Absolute Pure failed at {stage}; Workshop grade patches rolled back.", error);
             }
         }
 

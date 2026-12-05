@@ -1768,7 +1768,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Recetas de paquetes de estación de acabado (Sí)\nAñade el botón Taller junto a Producir para fabricar lotes de píldoras, polvo e inyectores.\nDesactivarlo pausa el lote sin perder tu selección.",
+          "text": "· Recetas de paquetes de estación de acabado (Sí)\nPulsa «Elegir receta» en el panel del Taller y luego «Taller» para fabricar el lote.\nDesactivarlo pausa el lote sin perder tu selección.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2162,7 +2162,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n· Café: elígelo en la estación de acabado y pulsa Taller. Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n· Filtro de agua grande: 6 filtros combinados (inseparable); 3600 durabilidad (9×), proporcional si están usados.\n· Chip y escoria de cristal amarillo (requiere opción química): compra el chip a Jackson e instálalo en la fragua.",
+          "text": "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n· Café: usa «Elegir receta» en el panel del Taller y pulsa «Taller». Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n· Filtro de agua grande: 6 filtros combinados (inseparable); 3600 durabilidad (9×), proporcional si están usados.\n· Chip y escoria de cristal amarillo (requiere opción química): compra el chip a Jackson e instálalo en la fragua.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

@@ -21,7 +21,7 @@ namespace ArtisanWorkshop
             WorkshopGuide.Register();
             ModHook.OnModAssetsLoaded += LoadCatalog;
             ModHook.OnModItemDirectoryInit += OnModItemDirectoryInit;
-            ModHook.OnGameLoadedInit += PrepareGame;
+            ModHook.OnGameLoadedInit += PrepareExistingGame;
             ModHook.OnGameLoadedLate += OnGameLoadedLate;
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
@@ -43,7 +43,7 @@ namespace ArtisanWorkshop
             WorkshopGuide.Unregister();
             ModHook.OnModAssetsLoaded -= LoadCatalog;
             ModHook.OnModItemDirectoryInit -= OnModItemDirectoryInit;
-            ModHook.OnGameLoadedInit -= PrepareGame;
+            ModHook.OnGameLoadedInit -= PrepareExistingGame;
             ModHook.OnGameLoadedLate -= OnGameLoadedLate;
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
@@ -97,74 +97,93 @@ namespace ArtisanWorkshop
         {
             liveModDirectory = directory;
             if (!Enabled) return;
-            PackagingRecipe.LoadOnce();
-            RegisterItems();
+            WorkshopDiagnostics.Initialize("item directory hook", () =>
+            {
+                PackagingRecipe.LoadOnce();
+                RegisterItems();
+            }, startup: true);
         }
 
         private static void LoadCatalog(LoadedMod mod)
         {
             if (mod.Manifest.ID != Id) return;
-            PackagingRecipe.LoadOnce();
-            Loc.StartReadyWatcher();
+            WorkshopDiagnostics.Initialize("assets hook", () =>
+            {
+                PackagingRecipe.LoadOnce();
+                Loc.StartReadyWatcher();
+            }, startup: true);
         }
 
         private static void OnGameLoadedLate()
         {
-            LargeWaterFilter.RestoreFabricPricing();
-            PackVending.AttachToStore();
-            ContraceptiveRecipe.SyncStoreYeastBlendable();
-            PackBlender.SyncStorePacks();
-            PackCountBadge.RefreshAllStorePacks();
-            WorkshopGuide.RefreshOwnedAfterLoad();
-            WorkshopGuide.GrantLegacyGuideOnce();
-            SealedPacks.LogLoadSummary();
+            WorkshopDiagnostics.Initialize("restore filter pricing", LargeWaterFilter.RestoreFabricPricing);
+            WorkshopDiagnostics.Initialize("attach vending to store", PackVending.AttachToStore);
+            WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
+            WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
+            WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
+            WorkshopDiagnostics.Initialize("restore workshop guides", () =>
+            {
+                WorkshopGuide.RefreshOwnedAfterLoad();
+                WorkshopGuide.GrantLegacyGuideOnce();
+            });
+            WorkshopDiagnostics.Initialize("sealed pack load summary", SealedPacks.LogLoadSummary);
             WorkshopDiagnostics.Record("save loaded");
         }
 
         private static void PrepareNewGame(string _)
         {
-            PrepareGame();
-            PackVending.AttachToStore();
-            WorkshopGuide.MarkLegacyGuideGranted();
-            if (Options.FilterContainersActive) FilterContainers.AttachToStoreItems();
-            if (Options.DrugRecipesActive)
+            PrepareGame("new game");
+            WorkshopDiagnostics.Initialize("attach vending to store", PackVending.AttachToStore);
+            WorkshopDiagnostics.Initialize("mark guide granted", WorkshopGuide.MarkLegacyGuideGranted);
+            WorkshopDiagnostics.Initialize("attach filters to store items", FilterContainers.AttachToStoreItems,
+                enabled: Options.FilterContainersActive);
+            WorkshopDiagnostics.Initialize("attach scanner support and sync yeast", () =>
             {
                 ContraceptiveRecipe.AttachToStoreScanners();
                 ContraceptiveRecipe.SyncStoreYeastBlendable();
-            }
-            PackBlender.SyncStorePacks();
+            }, enabled: Options.DrugRecipesActive);
+            WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Record("new game ready");
         }
 
-        private static void PrepareGame()
+        private static void PrepareExistingGame() => PrepareGame("existing save");
+
+        private static void PrepareGame(string session)
         {
-            WorkshopDiagnostics.Reset();
+            WorkshopDiagnostics.BeginInitialization(session);
             // A mod with asynchronous asset loading can reach this hook first.
-            SealedPacks.BeginLoadTiming();
-            Loc.EnsureReady();
-            Options.LockSession();
-            PackagingRecipe.LoadOnce();
-            WorkshopGuide.RefreshLocalization();
-            RegisterItems();
-            ThiefPackOffers.Install();
-            SealedPacks.Install();
-            DoubleClickUnpack.Install();
-            PackItemUse.Install();
-            PackCompatibility.Install();
-            PackBlender.Install();
-            PackFeedDispenser.Install();
-            PackFurnace.Install();
-            PackCountBadge.Install();
-            PackVending.Install();
-            PackedChemFinisher.Install();
-            if (Options.FilterContainersActive) FilterContainers.Install();
-            if (Options.RasTankUpgradeActive) FilterContainers.InstallRasUpgrade();
-            if (Options.PureGradeActive) PureGrade.Install();
-            if (Options.DrugRecipesActive)
-            {
-                ContraceptiveRecipe.Install();
-                SlagRecipe.Install();
-            }
+            WorkshopDiagnostics.Initialize("start sealed pack load timing", SealedPacks.BeginLoadTiming);
+            WorkshopDiagnostics.Initialize("prepare localization", Loc.EnsureReady);
+            bool optionsReady = WorkshopDiagnostics.Initialize("lock session settings", Options.LockSession);
+            WorkshopDiagnostics.Initialize("load packaging catalog", PackagingRecipe.LoadOnce);
+            WorkshopDiagnostics.Initialize("refresh guide localization", WorkshopGuide.RefreshLocalization);
+            WorkshopDiagnostics.Initialize("register item factories", RegisterItems);
+            WorkshopDiagnostics.Initialize("thief pack offers", ThiefPackOffers.Install);
+            WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
+            WorkshopDiagnostics.Initialize("double-click unpack", DoubleClickUnpack.Install);
+            WorkshopDiagnostics.Initialize("pack item use", PackItemUse.Install);
+            WorkshopDiagnostics.Initialize("pack compatibility", PackCompatibility.Install);
+            WorkshopDiagnostics.Initialize("pack blender", PackBlender.Install);
+            WorkshopDiagnostics.Initialize("pack feed dispenser", PackFeedDispenser.Install);
+            WorkshopDiagnostics.Initialize("pack furnace", PackFurnace.Install);
+            WorkshopDiagnostics.Initialize("pack count badges", PackCountBadge.Install);
+            WorkshopDiagnostics.Initialize("pack vending", PackVending.Install);
+            WorkshopDiagnostics.Initialize("workshop chem finisher", PackedChemFinisher.Install);
+
+            string settingsFailure = optionsReady ? null : "lock session settings";
+            WorkshopDiagnostics.Initialize("filter containers", FilterContainers.Install,
+                Options.FilterContainersActive, settingsFailure);
+            WorkshopDiagnostics.Initialize("RAS tank upgrade", FilterContainers.InstallRasUpgrade,
+                Options.RasTankUpgradeActive, settingsFailure);
+            WorkshopDiagnostics.Initialize("absolute pure grade", PureGrade.Install,
+                Options.PureGradeActive, settingsFailure);
+            WorkshopDiagnostics.Initialize("contraceptive recipe", ContraceptiveRecipe.Install,
+                Options.DrugRecipesActive, settingsFailure);
+            string slagFailure = Options.DrugRecipesActive &&
+                (!DirectoryMaster.Has<GameItem>(SlagRecipe.ChipId) || !DirectoryMaster.Has<GameItem>(SlagRecipe.SlagId))
+                ? "slag item factories" : null;
+            WorkshopDiagnostics.Initialize("slag recipe", SlagRecipe.Install, Options.DrugRecipesActive,
+                settingsFailure ?? slagFailure);
         }
 
         internal static void RegisterItems()

@@ -1768,7 +1768,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Chem Finisher Pack Recipes (On)\nAdds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.\nTurning this off pauses packs and keeps your selection.",
+          "text": "· Chem Finisher Pack Recipes (On)\nIn Workshop Recipe, use Choose Recipe, then Workshop Craft to press a pack.\nTurning this off pauses packs and keeps your selection.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2162,7 +2162,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: Select it in the Chem Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore.",
+          "text": "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: In the Chem Finisher, use Choose Recipe under Workshop Recipe, then Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

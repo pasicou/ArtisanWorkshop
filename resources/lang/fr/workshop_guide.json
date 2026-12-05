@@ -1768,7 +1768,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Recettes de lots du poste de finition (Activé)\nAjoute un bouton Atelier près de Résultat pour produire flacons et lots de seringues.\nDésactiver met la sélection en pause sans la perdre.",
+          "text": "· Recettes de lots du poste de finition (Activé)\nDans le panneau de l’Atelier, utilisez « Choisir une recette », puis « Atelier ».\nDésactiver met la sélection en pause sans la perdre.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2162,7 +2162,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n· Café : sélectionnez-le au poste de finition puis cliquez sur Atelier. Mélange humide : 5 eau / 3 caféine (200 mL).\n· Grand filtre à eau : 6 filtres combinés (indémontable) ; durabilité max 3600 (×9), ajustée si filtres usagés.\n· Puce de récupération & scories (option chimie requise) : achetez la puce chez Jackson et placez-la dans un four.",
+          "text": "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n· Café : utilisez « Choisir une recette » dans le panneau de l’Atelier, puis « Atelier ». Mélange humide : 5 eau / 3 caféine (200 mL).\n· Grand filtre à eau : 6 filtres combinés (indémontable) ; durabilité max 3600 (×9), ajustée si filtres usagés.\n· Puce de récupération & scories (option chimie requise) : achetez la puce chez Jackson et placez-la dans un four.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

@@ -15,6 +15,18 @@
       "text": "请预览以下内容，复制后可粘贴到反馈帖。"
     },
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "复制 Player.log 路径"
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity 未提供当前日志路径。"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "已复制日志路径，可粘贴到上传窗口的文件名栏。"
+    },
+    {
       "key": "diagnostics_copy",
       "text": "复制诊断报告"
     },
@@ -57,6 +69,14 @@
     {
       "key": "ui_workshop_craft",
       "text": "工坊制作"
+    },
+    {
+      "key": "ui_choose_workshop_recipe",
+      "text": "选择配方"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "当前没有可用的工坊配方。"
     },
     {
       "key": "ui_workshop_recipe",

@@ -1768,7 +1768,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Receptury paczek wykańczacza (Wł.)\nDodaje przycisk Warsztat obok Wyjścia do produkcji paczek tabletek, proszku i strzykawek.\nWyłączenie pauzuje paczki bez utraty wyboru.",
+          "text": "· Receptury paczek wykańczacza (Wł.)\nW panelu warsztatu kliknij „Wybierz recepturę”, a potem „Warsztat”.\nWyłączenie pauzuje paczki bez utraty wyboru.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2162,7 +2162,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Maszyna pakująca: przynosi dr Jackson przy 1. wizycie; potem losowo w jego sklepie.\n· Kawa: wybierz w wykańczaczu chemicznym i kliknij Warsztat. Mokry miks: 5 wody : 3 kofeiny (200 mL).\n· Duży filtr do wody: z 6 filtrów (nierozbieralny); wytrzymałość 3600 (9×), skalowana przy zużytych.\n· Moduł odzysku żużla i żużel (wymaga opcji chemii): kup moduł u Jacksona i zamontuj w piecu.",
+          "text": "· Maszyna pakująca: przynosi dr Jackson przy 1. wizycie; potem losowo w jego sklepie.\n· Kawa: w panelu warsztatu kliknij „Wybierz recepturę”, a potem „Warsztat”. Mokry miks: 5 wody : 3 kofeiny (200 mL).\n· Duży filtr do wody: z 6 filtrów (nierozbieralny); wytrzymałość 3600 (9×), skalowana przy zużytych.\n· Moduł odzysku żużla i żużel (wymaga opcji chemii): kup moduł u Jacksona i zamontuj w piecu.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
