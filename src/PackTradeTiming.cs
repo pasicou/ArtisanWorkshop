@@ -23,6 +23,17 @@ namespace ArtisanWorkshop
         }
 
         private static Sample current, worst;
+        private struct ExposureSample
+        {
+            internal int Entries, DirectGroups, Probes, Confrontations;
+            internal long Elapsed;
+
+            internal void Append(StringBuilder report, string label) =>
+                report.AppendLine(FormattableString.Invariant(
+                    $"{label}: entries={Entries}, directGroups={DirectGroups}, probes={Probes}, confrontations={Confrontations}, elapsedMs={Elapsed * 1000.0 / Stopwatch.Frequency:F3}"));
+        }
+
+        private static ExposureSample latestExposure, peakExposure;
         private static StoreClient buyer;
         private static readonly HashSet<int> packIds = new HashSet<int>();
 
@@ -64,21 +75,37 @@ namespace ArtisanWorkshop
 
         internal static void AddPreviewHit() => current.PreviewHits++;
 
+        internal static void RecordExposure(long elapsed, int entries, int directGroups, int probes, int confrontations)
+        {
+            latestExposure = new ExposureSample
+            {
+                Elapsed = elapsed, Entries = entries, DirectGroups = directGroups, Probes = probes,
+                Confrontations = confrontations
+            };
+            if (elapsed >= peakExposure.Elapsed) peakExposure = latestExposure;
+        }
+
         internal static void AppendReport(StringBuilder report)
         {
             if (current.Calls == 0)
-            {
                 report.AppendLine("Sealed buyer checks: none observed");
-                return;
+            else
+            {
+                current.Append(report, "Latest sealed buyer checks");
+                var peak = current.Total >= worst.Total ? current : worst;
+                peak.Append(report, "Highest measured sealed buyer time");
             }
-            current.Append(report, "Latest sealed buyer checks");
-            var peak = current.Total >= worst.Total ? current : worst;
-            peak.Append(report, "Highest measured sealed buyer time");
+            if (peakExposure.Elapsed > 0)
+            {
+                latestExposure.Append(report, "Latest sealed exposure check");
+                peakExposure.Append(report, "Highest measured sealed exposure time");
+            }
         }
 
         internal static void Reset()
         {
             current = worst = default;
+            latestExposure = peakExposure = default;
             buyer = null;
             packIds.Clear();
         }
