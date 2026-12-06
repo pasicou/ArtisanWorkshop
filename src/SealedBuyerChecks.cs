@@ -231,7 +231,8 @@ namespace ArtisanWorkshop
                 callback.Method.Module == typeof(StoreClient).Module && !HasExternalPatches(callback.Method));
         }
 
-        private static bool CanUseDirectBuyerRules() => HasUnmodifiedBuyerRules(DirectBuyerRules);
+        private static bool CanUseDirectBuyerRules() =>
+            HasUnmodifiedBuyerRules(DirectBuyerRules) && CanUseTradePermitRules();
 
         private static bool CanReuseBuyerResults() =>
             HasUnmodifiedBuyerRules(DetailedBuyerRules) && HasUnmodifiedBuyerRules(PurityBuyerRules);
@@ -258,17 +259,22 @@ namespace ArtisanWorkshop
             patch.PatchMethod.DeclaringType != typeof(SealedPacks) &&
             patch.PatchMethod.DeclaringType != typeof(PackCompatibility);
 
+        private static BuyerFactorySnapshot GetTradeSnapshot(SealedEntry entry)
+        {
+            if (string.IsNullOrEmpty(entry.Identifier) || entry.Descendants != null || entry.ItemClass != null)
+                return null;
+            var factory = GetAuditedBuyerFactory(entry.Identifier);
+            var snapshot = factory == null ? null : GetBaseline(entry.Identifier)?.BuyerSnapshot;
+            return snapshot != null && snapshot.Factory == factory ? snapshot : null;
+        }
+
         private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, bool useBuyerRules,
             Func<GameItem, bool> preference, ref bool? usePurityRules, out bool accepted)
         {
             accepted = false;
-            if (string.IsNullOrEmpty(entry.Identifier) || entry.Descendants != null || entry.ItemClass != null) return false;
             long start = Stopwatch.GetTimestamp();
-            var factory = GetAuditedBuyerFactory(entry.Identifier);
-            if (factory == null) return false;
-
-            var snapshot = GetBaseline(entry.Identifier)?.BuyerSnapshot;
-            if (snapshot == null || snapshot.Factory != factory) return false;
+            var snapshot = GetTradeSnapshot(entry);
+            if (snapshot == null) return false;
             if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, preference, ref usePurityRules, out accepted))
             {
                 PackTradeTiming.AddDirect(Stopwatch.GetTimestamp() - start);
@@ -300,16 +306,17 @@ namespace ArtisanWorkshop
             Func<GameItem, bool> preference, ref bool? usePurityRules, out bool accepted)
         {
             accepted = false;
-            // Permits can change both raw tags and the type list before a buyer sees the item.
-            if (IsWorkshopYeast(entry.Identifier) || entry.ContrabandLevel > 0 ||
-                snapshot.Tags.IsTag("CONTRABAND_ITEM_TAG") || HasBuyerTag(entry, snapshot, "CONTRABAND_ITEM_TAG") ||
-                HasBuyerTag(entry, snapshot, PayloadTag))
+            if (IsWorkshopYeast(entry.Identifier) || HasBuyerTag(entry, snapshot, PayloadTag) ||
+                !TryProjectTradePermit(entry, snapshot, out var effective))
                 return false;
+            entry = effective;
 
             if (HasBuyerTag(entry, snapshot, "NOT_FOR_RESALE") || client.clientBlackIdList.Contains(entry.Identifier))
                 return true;
             foreach (string type in entry.ItemTypes ?? snapshot.Types)
                 if (client.clientBlackTagList.Contains(type)) return true;
+            if (client.noAcceptingContraband && HasBuyerTag(entry, snapshot, ContrabandItemTag))
+                return true;
             if (client.isRequireVariety && client.varietyTrackingList.Contains(entry.Identifier))
                 return true;
 
@@ -340,7 +347,7 @@ namespace ArtisanWorkshop
             }
             if (buyingTags.Contains("ALL_TYPE_EXCEPT_CONTRABAND"))
             {
-                accepted = !HasBuyerTag(entry, snapshot, "CONTRABAND");
+                accepted = !HasBuyerTag(entry, snapshot, ContrabandType);
                 return true;
             }
             foreach (string tag in buyingTags)

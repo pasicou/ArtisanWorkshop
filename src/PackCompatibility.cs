@@ -323,25 +323,30 @@ namespace ArtisanWorkshop
                 return false;
 
             if (__0.IsTag("STOLEN_TAG"))
-            {
-                int heat = __0.GetTagReadonly("STOLEN_VALUE_INT").GetInt();
-                int fencing = RNG.MultiplyAndRound(effectiveValue, heat / 100f);
-                fencing = __instance.ApplyCrimeModifier(__1, fencing);
-                __instance.CommitCrime("FENCING", fencing);
-            }
+                RecordFencing(__instance, __1, effectiveValue, __0.GetTagReadonly("STOLEN_VALUE_INT").GetInt());
             if (__0.IsTag("CONTRABAND_ITEM_TAG"))
-            {
-                int amount = __1 != null ? __instance.ApplyCrimeModifier(__1, effectiveValue) : effectiveValue;
-                if (__0.IsGameItemType("SUBSTANCE"))
-                    __instance.CommitCrime("DRUG_TRAFFICKING", amount);
-                else if (__0.IsGameItemType("WEAPON"))
-                    __instance.CommitCrime("WEAPON_TRAFFICKING", amount);
-                else if (__0.IsGameItemType("ACCESS_CARD"))
-                    __instance.CommitCrime("CARD_TRAFFICKING", amount);
-                else
-                    __instance.CommitCrime("CONTRABAND_TRAFFICKING", amount);
-            }
+                RecordTrafficking(__instance, __1, effectiveValue, GetTraffickingCrime(__0.IsGameItemType));
             return false;
+        }
+
+        internal static string GetTraffickingCrime(Func<string, bool> hasType)
+        {
+            if (hasType("SUBSTANCE")) return "DRUG_TRAFFICKING";
+            if (hasType("WEAPON")) return "WEAPON_TRAFFICKING";
+            if (hasType("ACCESS_CARD")) return "CARD_TRAFFICKING";
+            return "CONTRABAND_TRAFFICKING";
+        }
+
+        internal static void RecordFencing(SecData secData, StoreClient client, int soldValue, int heat)
+        {
+            int fencing = RNG.MultiplyAndRound(soldValue, heat / 100f);
+            secData.CommitCrime("FENCING", secData.ApplyCrimeModifier(client, fencing));
+        }
+
+        internal static void RecordTrafficking(SecData secData, StoreClient client, int soldValue, string crime)
+        {
+            int amount = client == null ? soldValue : secData.ApplyCrimeModifier(client, soldValue);
+            secData.CommitCrime(crime, amount);
         }
 
         private static bool HandlePackEndangermentCrime(SecData __instance, GameItem __0, StoreClient __1)

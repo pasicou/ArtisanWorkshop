@@ -1493,15 +1493,24 @@ namespace ArtisanWorkshop
                 ? StoreStation.Instance.storeEventManager.GetActiveEvents()
                 : null;
 
+            long start = Stopwatch.GetTimestamp();
+            bool useSaleEffects = CanApplySealedSaleEffects();
+            int directGroups = 0, probes = 0;
             foreach (var entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
                 long preFinal = EvaluateSingleEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
                     applyContrabandMarkup, applyStolenDiscount: false);
                 int entrySoldValue = (int)GameItem.CheckValueSafe((long)Math.Round(preFinal * outerFinalFactor));
+                if (useSaleEffects && TryApplySealedSaleEffects(secData, currentClient, isBarter, entry, entrySoldValue))
+                {
+                    directGroups++;
+                    continue;
+                }
                 GameItem probe = null;
                 try
                 {
+                    probes++;
                     probe = InstantiateEntry(entry, isOwned: false);
                     if (probe == null) continue;
                     ApplySealedSaleChecks(secData, currentClient, isBarter, probe, entrySoldValue, entry.Quantity);
@@ -1521,6 +1530,7 @@ namespace ArtisanWorkshop
                     probe?.Destroy();
                 }
             }
+            PackTradeTiming.RecordSale(Stopwatch.GetTimestamp() - start, directGroups, probes);
         }
 
         private static void ApplySealedSaleChecks(SecData secData, StoreClient client, bool isBarter, GameItem probe,
@@ -1825,6 +1835,14 @@ namespace ArtisanWorkshop
             if (entry == null || string.IsNullOrEmpty(itemType)) return false;
             if (entry.ItemTypes != null && entry.ItemTypes.Contains(itemType)) return true;
 
+            if (CanUseDirectBuyerRules() && !IsWorkshopYeast(entry.Identifier))
+            {
+                var snapshot = GetTradeSnapshot(entry);
+                if (snapshot != null && TryProjectTradePermit(entry, snapshot, out var effective))
+                    return (effective.ItemTypes ?? snapshot.Types).Contains(itemType) ||
+                        (itemType == "FIREARM" && HasBuyerTag(effective, snapshot, GunFrameTag));
+            }
+
             GameItem probe = null;
             try
             {
@@ -1872,9 +1890,13 @@ namespace ArtisanWorkshop
                     if (!IsEntryCoveredByPermit(entry, __1)) continue;
 
                     entry.ContrabandLevel = 0;
-                    if (entry.ItemTypes == null) entry.ItemTypes = new List<string>();
-                    entry.ItemTypes.Remove("CONTRABAND");
-                    if (!entry.ItemTypes.Contains(restrictedTag)) entry.ItemTypes.Add(restrictedTag);
+                    entry.ItemTypes ??= new List<string>();
+                    ApplyTradePermitTypes(entry.ItemTypes, __0, granted: true);
+                    if (entry.ExactState)
+                    {
+                        Baselines.TryGetValue(entry.Identifier, out var baseline);
+                        ApplyTradePermitTags(entry, baseline?.BuyerSnapshot, __0, granted: true);
+                    }
                     changed = true;
                 }
                 if (changed) WritePayload(item, payload);
@@ -1898,9 +1920,13 @@ namespace ArtisanWorkshop
                     if (entry.Quantity <= 0 || entry.ItemTypes == null || !entry.ItemTypes.Contains(restrictedTag)) continue;
                     if (!IsEntryCoveredByPermit(entry, __1)) continue;
 
-                    entry.ItemTypes.Remove(restrictedTag);
                     entry.ContrabandLevel = __0;
-                    if (!entry.ItemTypes.Contains("CONTRABAND")) entry.ItemTypes.Add("CONTRABAND");
+                    ApplyTradePermitTypes(entry.ItemTypes, __0, granted: false);
+                    if (entry.ExactState)
+                    {
+                        Baselines.TryGetValue(entry.Identifier, out var baseline);
+                        ApplyTradePermitTags(entry, baseline?.BuyerSnapshot, __0, granted: false, revoked: true);
+                    }
                     changed = true;
                 }
                 if (changed) WritePayload(item, payload);
