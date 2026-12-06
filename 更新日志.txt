@@ -1,21 +1,17 @@
-[h2]0.2.0[/h2]
+[h2]0.2.1[/h2]
 [list]
-[*]首次购买打包机前，杰克逊博士的打烊商店每次进货都会摆出一台。买过后恢复随机补货。
-[*]化学压制机现在从「工坊配方」面板的「选择配方」选择咖啡、整包和工坊药品。「工坊制作」有自己的配方选择，原版「输出」继续使用原版配置。
-[*]「密封包装」移到打包机的「自动打包」旁，点击立即应用于此后新产出的工坊容器包。密封包悬停时，仅进价不同的同类内货会合并显示数量。
-[*]卡特尔每周收货计入柜台上普通和密封梦尘包的瓶数及纯度。垃圾清理会保留垃圾桶内改装走私柜里的工坊包及其内货。
-[*]工坊功能分别初始化，单项出错时其余独立功能仍可继续。「问题反馈」可查看初始化、至纯级注册和顾客收购适配状态，也可复制 Player.log 路径。
-[*]「问题反馈」中的过夜库存对照改为按需记录。点击「记录下一夜库存」，过夜后再打开报告查看变化。
-[*]已知联装限制。Malo 的料斗优化 0.9.1 改写同一熔炉入口时，工坊的熔炉整包投料适配可能停用。
+[*]优化密封包上柜台时的收购检查。内置配方可密封的原版内货继续按顾客的收购规则判断，并减少判断时临时创建实物的开销。
+[*]新密封包角标可以直接读取内货件数，旧版密封包仍可查看和拆开。
+[*]密封包装更完整地保留内货的标签、商品分类、鉴定状态和物品形状。
+[*]配方允许密封带有内货的容器时，拆包会恢复各层格位和朝向。空间不足或库存无法恢复时会保留原包。
+[*]温度或化学纯度差值小于 0.0001 时，等效内货可以合并记录。跨反应温度、纯度等级不同或液体组成不同的内货继续分开记录。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Dr. Jackson's after-hours shop stocks a Packaging Machine every time until you buy your first one. Random restocking resumes after purchase.
-[*]Use Choose Recipe in the Chemical Finisher's Workshop Recipe panel to select coffee, packs, and Workshop medicine. Workshop Craft uses its own recipe selection, and vanilla Output still uses the vanilla configuration.
-[*]Seal Packs is now next to Auto Pack on the Packaging Machine and applies immediately to newly produced Workshop container packs. Sealed-pack tooltips combine counts for contents that differ only in purchase price.
-[*]The Cartel's weekly delivery counts bottles and purity from ordinary and sealed Dream Dust packs on the counter. Trash cleanup preserves Workshop packs and their contents inside the upgraded smuggler's bay in the trash.
-[*]Independent Workshop features can still start when another fails. The Issue report shows initialization, Absolute Pure registration, and customer buying compatibility, and lets you copy the Player.log path.
-[*]Overnight inventory tracking is now on demand. Select Record next night's inventory in the Issue report and reopen it after sleeping to review changes.
-[*]Known compatibility issue. Workshop furnace pack input may be disabled when Malo's hopper optimization mod (0.9.1) patches the same furnace routine.
+[*]Optimized customer checks when sealed packs go on the counter. Vanilla items from built-in sealing recipes still follow customer buying rules, with less work spent creating temporary items.
+[*]New sealed packs display their item count directly. You can still inspect and open sealed packs from older versions.
+[*]Sealed packs preserve more of each item's tags, trade categories, appraisal state, and shape.
+[*]When a recipe allows sealing a filled container, unpacking restores the contents to their saved slots and orientations. The pack stays intact if space runs out or its inventory cannot be restored.
+[*]Sealed packs can group otherwise identical items when their temperature or chemical purity differs by less than 0.0001. Items stay separate across reaction temperature thresholds or when purity grades or liquid composition differ.
 [/list]

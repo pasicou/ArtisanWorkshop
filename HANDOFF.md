@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **0.2.1 工坊更新候选**（2026-12-06，条目 `3844812991`）。用[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.1/ArtisanWorkshop-v0.2.1.zip)复测密封包柜台性能和旧包读取、v2 存档往返、子库存及合并边界，在[同包验收](../publish/ArtisanWorkshop/prepared/0.2.1/acceptance.md)记录实机和 F8 扫描结果。[检查记录](../publish/ArtisanWorkshop/prepared/0.2.1/release-checks.txt) · [上传前校验](../tools/workshop/README.md#匠作工坊候选验收)
+
 - **密封载荷 v2 候选**（2026-12-06）。新增标签删除、完整鉴定条件、子库存恢复、独立件数及浮点合并规则，保留旧载荷读取。候选使用 0.2.0 清单，见[测试目录](dist/sealed-state-v2-test/ArtisanWorkshop)及[存档回归](回归用例.md#密封存档协议)。该候选的原版游戏内验证待做。后续第三方专属兼容按[独立补丁发布约定](项目入口.md#联动与问题反馈)处理。
 
 - **密封包收购候选**（2026-12-06）。扩展到内置配方可密封的 76 种内货，复用原版顾客判断，跳过临时实物的渲染和销毁。原版 Build 26525552 的工厂映射与离线权限已核对，成交对照和耗时待实机。见[独立候选](dist/sealed-buyer-all-materials-test/ArtisanWorkshop)及[对照用例](回归用例.md#密封包收购)。
