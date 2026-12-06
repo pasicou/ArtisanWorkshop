@@ -40,7 +40,7 @@ namespace ArtisanWorkshop
             }
 
             foreach (var entry in Entries)
-                if (entry.Quantity > 0 && sealedMatch(entry)) return true;
+                if (entry.Quantity > 0 && entry.Descendants == null && sealedMatch(entry)) return true;
             return false;
         }
 

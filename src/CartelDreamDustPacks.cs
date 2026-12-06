@@ -89,7 +89,7 @@ namespace ArtisanWorkshop
             var bottles = new List<GameItem>();
             foreach (var entry in payload.Entries)
             {
-                if (entry.Identifier != DustId || entry.Quantity <= 0) continue;
+                if (entry.Identifier != DustId || entry.Quantity <= 0 || entry.Descendants != null) continue;
                 // Restore against the item factory; the snapshot can omit the default purity tag.
                 GameItem sample = SealedPacks.InstantiateEntry(entry);
                 if (sample == null) return false;
@@ -156,7 +156,7 @@ namespace ArtisanWorkshop
                     string.Equals(pack.GetTagReadonly(SealedPacks.PayloadTag).GetString(), snapshot, StringComparison.Ordinal))
                 {
                     foreach (var entry in payload.Entries)
-                        if (entry.Identifier == DustId) payload.SetQuantity(entry, 0);
+                        if (entry.Identifier == DustId && entry.Descendants == null) payload.SetQuantity(entry, 0);
                     payload.RemoveDepletedEntries();
                     if (payload.TotalItemCount() == 0)
                     {

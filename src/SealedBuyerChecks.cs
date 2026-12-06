@@ -223,7 +223,7 @@ namespace ArtisanWorkshop
         private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, out bool accepted)
         {
             accepted = false;
-            if (string.IsNullOrEmpty(entry.Identifier)) return false;
+            if (string.IsNullOrEmpty(entry.Identifier) || entry.Descendants != null || entry.ItemClass != null) return false;
             long start = Stopwatch.GetTimestamp();
             var factory = GetAuditedBuyerFactory(entry.Identifier);
             if (factory == null) return false;

@@ -33,5 +33,13 @@ namespace ArtisanWorkshop
                 if (child != null) count += Math.Max(1, child.unitCount);
             return count;
         }
+
+        internal static bool TryCount(GameItem item, out int count)
+        {
+            if (SealedPacks.TryGetItemCount(item, out count)) return true;
+            if (item == null || !PackItemUse.TryGetContents(item, out var inventory)) return false;
+            count = new PackContentsView(inventory, null).CountUnits();
+            return true;
+        }
     }
 }

@@ -667,7 +667,13 @@ namespace ArtisanWorkshop
                 if (!hasOutputSlot) return false;
 
                 long captureStarted = Stopwatch.GetTimestamp();
-                var payload = SealedPacks.BuildPayloadFromItems(ExtractItems(batch));
+                SealedPacks.SealedPayload payload;
+                try { payload = SealedPacks.BuildPayloadFromItems(ExtractItems(batch)); }
+                catch (InvalidOperationException error)
+                {
+                    Debug.LogWarning("[ArtisanWorkshop] Seal cancelled: " + error.Message);
+                    return false;
+                }
                 if (payload.TotalItemCount() != batch.Count) return false;
                 SealedPacks.WritePayload(pack, payload);
                 timing.MoveTicks += Stopwatch.GetTimestamp() - captureStarted;
