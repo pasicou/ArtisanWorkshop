@@ -1,17 +1,13 @@
-[h2]0.2.1[/h2]
+[h2]0.2.2[/h2]
 [list]
-[*]优化密封包上柜台时的收购检查。内置配方可密封的原版内货继续按顾客的收购规则判断，并减少判断时临时创建实物的开销。
-[*]新密封包角标可以直接读取内货件数，旧版密封包仍可查看和拆开。
-[*]密封包装更完整地保留内货的标签、商品分类、鉴定状态和物品形状。
-[*]配方允许密封带有内货的容器时，拆包会恢复各层格位和朝向。空间不足或库存无法恢复时会保留原包。
-[*]温度或化学纯度差值小于 0.0001 时，等效内货可以合并记录。跨反应温度、纯度等级不同或液体组成不同的内货继续分开记录。
+[*]交易面板一次刷新内复用同一顾客对同一密封包的收购判断，成交时按当前顾客和内货复核。
+[*]优化密封包内药品的纯度、水质及武器和弹药等专用收购检查，也减少顾客识破和售货机判断危险误标时临时创建内货的次数。
+[*]优化密封包的卖后结算，按内货件数处理走私、销赃、危险品证据、水质误标和针剂声望。密封内货会随许可证授予和撤销更新违禁状态。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Optimized customer checks when sealed packs go on the counter. Vanilla items from built-in sealing recipes still follow customer buying rules, with less work spent creating temporary items.
-[*]New sealed packs display their item count directly. You can still inspect and open sealed packs from older versions.
-[*]Sealed packs preserve more of each item's tags, trade categories, appraisal state, and shape.
-[*]When a recipe allows sealing a filled container, unpacking restores the contents to their saved slots and orientations. The pack stays intact if space runs out or its inventory cannot be restored.
-[*]Sealed packs can group otherwise identical items when their temperature or chemical purity differs by less than 0.0001. Items stay separate across reaction temperature thresholds or when purity grades or liquid composition differ.
+[*]The trade panel reuses the same customer's decision about a sealed pack during a single refresh. Completing the sale checks the current customer and pack contents again.
+[*]Streamlined sealed-pack checks for drug purity, water quality, weapons, and ammunition. Customers exposing hidden traits and vending machines checking dangerous mislabels also create fewer temporary items.
+[*]Streamlined per-item sale effects for sealed packs, including trafficking, fencing, endangerment evidence, mislabeled water, and injector reputation. Sealed contents update their contraband status when a permit is granted or revoked.
 [/list]
