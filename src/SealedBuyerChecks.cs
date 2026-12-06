@@ -217,24 +217,24 @@ namespace ArtisanWorkshop
             };
         }
 
-        private static bool CanUseBuyerSnapshot(StoreClient client, out bool hasPreference)
+        private static bool CanUseBuyerSnapshot(StoreClient client, out Func<GameItem, bool> preference)
         {
-            hasPreference = false;
+            preference = null;
             if (client == null || !AuditedBuyerAssembly || BuyerPreference == null ||
                 HasExternalPatches(BuyingItem) || HasExternalPatches(BuyingItemWithContents) ||
                 HasExternalPatches(RefusingItem) || HasExternalPatches(CreateOwnedItem) ||
                 HasExternalPatches(ApplyPermit) || HasExternalPatches(PermitCoveredType))
                 return false;
 
-            var preference = (Func<GameItem, bool>)BuyerPreference.GetValue(client);
-            hasPreference = preference != null;
+            preference = (Func<GameItem, bool>)BuyerPreference.GetValue(client);
             return preference == null || preference.GetInvocationList().All(callback =>
                 callback.Method.Module == typeof(StoreClient).Module && !HasExternalPatches(callback.Method));
         }
 
         private static bool CanUseDirectBuyerRules() => HasUnmodifiedBuyerRules(DirectBuyerRules);
 
-        private static bool CanReuseBuyerResults() => HasUnmodifiedBuyerRules(DetailedBuyerRules);
+        private static bool CanReuseBuyerResults() =>
+            HasUnmodifiedBuyerRules(DetailedBuyerRules) && HasUnmodifiedBuyerRules(PurityBuyerRules);
 
         private static bool HasUnmodifiedBuyerRules(MethodBase[] rules)
         {
@@ -259,7 +259,7 @@ namespace ArtisanWorkshop
             patch.PatchMethod.DeclaringType != typeof(PackCompatibility);
 
         private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, bool useBuyerRules,
-            bool hasPreference, out bool accepted)
+            Func<GameItem, bool> preference, ref bool? usePurityRules, out bool accepted)
         {
             accepted = false;
             if (string.IsNullOrEmpty(entry.Identifier) || entry.Descendants != null || entry.ItemClass != null) return false;
@@ -269,7 +269,7 @@ namespace ArtisanWorkshop
 
             var snapshot = GetBaseline(entry.Identifier)?.BuyerSnapshot;
             if (snapshot == null || snapshot.Factory != factory) return false;
-            if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, hasPreference, out accepted))
+            if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, preference, ref usePurityRules, out accepted))
             {
                 PackTradeTiming.AddDirect(Stopwatch.GetTimestamp() - start);
                 return true;
@@ -297,7 +297,7 @@ namespace ArtisanWorkshop
         }
 
         private static bool TryCheckBuyerRules(StoreClient client, SealedEntry entry, BuyerFactorySnapshot snapshot,
-            bool hasPreference, out bool accepted)
+            Func<GameItem, bool> preference, ref bool? usePurityRules, out bool accepted)
         {
             accepted = false;
             // Permits can change both raw tags and the type list before a buyer sees the item.
@@ -313,10 +313,21 @@ namespace ArtisanWorkshop
             if (client.isRequireVariety && client.varietyTrackingList.Contains(entry.Identifier))
                 return true;
 
-            if (HasBuyerTag(entry, snapshot, "CHEMICAL_PRODUCT_TAG")) return false;
+            bool chemical = HasBuyerTag(entry, snapshot, "CHEMICAL_PRODUCT_TAG");
+            string chemicalGrade = null;
+            if (chemical)
+            {
+                if (!(usePurityRules ??= CanReuseBuyerResults()) ||
+                    !TryGetCurrentChemicalGrade(entry, out chemicalGrade)) return false;
+                if (!AcceptsChemicalGrade(chemicalGrade, client.acceptedChemicalProductGrade)) return true;
+            }
             if (HasBuyerTag(entry, snapshot, "HAZARDOUS_WASTE_TAG")) return true;
-            if (client.refusesHazardousWaterLabel && HasBuyerTag(entry, snapshot, "LIQUID_CONTAINER_TAG"))
-                return false;
+            if (!chemical && client.refusesHazardousWaterLabel && HasBuyerTag(entry, snapshot, "LIQUID_CONTAINER_TAG"))
+            {
+                if (!(usePurityRules ??= CanReuseBuyerResults()) ||
+                    !TryRefuseHazardousWater(entry, snapshot, out bool refused)) return false;
+                if (refused) return true;
+            }
 
             var buyingTags = client.clientBuyingTagList;
             if (HasBuyerTag(entry, snapshot, "LUXURY_ITEM") && buyingTags.Contains("WATER") &&
@@ -340,7 +351,9 @@ namespace ArtisanWorkshop
                 accepted = true;
                 return true;
             }
-            return !hasPreference;
+            return preference == null ||
+                ((usePurityRules ??= CanReuseBuyerResults()) &&
+                    TryCheckPurityPreference(preference, entry, snapshot, chemicalGrade, out accepted));
         }
 
         private static bool IsLegacyBuyerStatusTag(string tag) =>
@@ -349,16 +362,18 @@ namespace ArtisanWorkshop
 
         private static bool HasBuyerTag(SealedEntry entry, BuyerFactorySnapshot snapshot, string key)
         {
-            if (entry.Tags != null)
-            {
-                for (int i = entry.Tags.Count - 1; i >= 0; i--)
-                {
-                    var tag = entry.Tags[i];
-                    if (string.Equals(tag.Key, key, StringComparison.Ordinal)) return !tag.Removed && tag.Enabled;
-                }
-            }
+            var tag = FindSavedBuyerTag(entry, key);
+            if (tag != null) return !tag.Removed && tag.Enabled;
             if (entry.FullTags && !TransientTagExclusions.Contains(key)) return false;
             return key == "IS_OWNED_TAG" || snapshot.Tags.IsTag(key);
+        }
+
+        private static SealedTag FindSavedBuyerTag(SealedEntry entry, string key)
+        {
+            if (entry.Tags != null)
+                for (int i = entry.Tags.Count - 1; i >= 0; i--)
+                    if (string.Equals(entry.Tags[i].Key, key, StringComparison.Ordinal)) return entry.Tags[i];
+            return null;
         }
     }
 }

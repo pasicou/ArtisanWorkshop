@@ -1289,13 +1289,15 @@ namespace ArtisanWorkshop
 
         private static bool CheckEntriesForBuyer(StoreClient client, SealedPayload payload, out bool reusable)
         {
-            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out bool hasPreference);
+            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
             bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
+            bool? usePurityRules = null;
             reusable = useBuyerRules;
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
-                if (useBuyerSnapshot && TryCheckBuyerSnapshot(client, entry, useBuyerRules, hasPreference, out bool accepted))
+                if (useBuyerSnapshot &&
+                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref usePurityRules, out bool accepted))
                 {
                     if (!accepted) return false;
                     continue;
@@ -1332,28 +1334,30 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static bool CanClientExposeSealedFeature(StoreClient client, SealedFeature sf)
-        {
-            if (client?.canClientExposeFeature == null || sf.Disabled || sf.Exposed || sf.IsMatchEffective())
-                return false;
-            if (sf.UseCondition && !sf.IsRealCheaperEffective()) return false;
-            if (!sf.UseCondition && (!sf.Exposable || sf.IsRealCheaperEffective())) return false;
+        private static bool MayExposeSealedFeature(SealedFeature sf) =>
+            !sf.Disabled && !sf.Exposed && !sf.IsMatchEffective() &&
+            (sf.UseCondition ? sf.IsRealCheaperEffective() : sf.Exposable && !sf.IsRealCheaperEffective());
 
-            var probeFeature = RestoreFeature(sf);
-            return client.CanClientExposeThisFeature(probeFeature);
+        private static bool CanClientExposeSealedFeature(StoreClient client, PurityExposure rule,
+            SealedEntry entry, SealedFeature sf)
+        {
+            if (client.canClientExposeFeature == null) return false;
+            if (TryCheckPurityExposure(client, rule, entry, sf, out bool expose)) return expose;
+            return MayExposeSealedFeature(sf) && client.CanClientExposeThisFeature(RestoreFeature(sf));
         }
 
         private static void CheckSealedClientCanExpose(StoreClient __instance, GameItem __0, ref bool __result)
         {
             if (__result || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
-            if (!TryGetPayload(__0, out var payload)) return;
+            if (__instance.canClientExposeFeature == null || !TryGetPayload(__0, out var payload)) return;
 
+            var rule = GetPurityExposure(__instance);
             foreach (var entry in payload.Entries)
             {
                 if (entry.Quantity <= 0 || entry.Features == null) continue;
                 foreach (var sf in entry.Features)
                 {
-                    if (CanClientExposeSealedFeature(__instance, sf))
+                    if (CanClientExposeSealedFeature(__instance, rule, entry, sf))
                     {
                         __result = true;
                         return;
@@ -1376,43 +1380,76 @@ namespace ArtisanWorkshop
 
         private static void ExposeSealedPackFeatures(StoreClient client, GameItem pack)
         {
-            if (!ModEntry.Enabled || client == null || pack == null || LockHelper.IsCurrentlyLocked(pack)) return;
+            if (!ModEntry.Enabled || client?.canClientExposeFeature == null ||
+                pack == null || LockHelper.IsCurrentlyLocked(pack)) return;
+            long start = Stopwatch.GetTimestamp();
             if (!TryGetPayload(pack, out var payload)) return;
 
-            var revealed = new SealedPayload { Version = payload.Version };
+            var rule = GetPurityExposure(client);
+            SealedPayload revealed = null;
             var confrontations = new List<Dialogue>();
             bool isOwned = GeneralHelper.IsItemOwned(pack);
-            foreach (var entry in payload.Entries)
+            int directGroups = 0, probes = 0;
+            for (int index = 0; index < payload.Entries.Count; index++)
             {
-                revealed.AddEntry(RevealEntry(client, entry, isOwned, confrontations));
-            }
-            if (confrontations.Count == 0) return;
+                var entry = payload.Entries[index];
+                if (entry.Quantity <= 0 || entry.Features == null)
+                {
+                    revealed?.AddEntry(entry);
+                    continue;
+                }
 
-            WritePayload(pack, revealed);
-            foreach (Dialogue confront in confrontations)
-            {
-                if (confront != null)
-                    DialogUIManager.Instance.StartDialogue(client.AttachConfrontResume(confront));
-                if (!client.isAug)
-                    StoreReputation.ModReputation(client.clientFaction, -4);
-                EmporiumAudioPlayer.Instance?.audioExposeScam?.Play();
+                SealedEntry updated;
+                if (rule != PurityExposure.NativeFallback &&
+                    TryRevealPurityEntry(client, rule, entry, confrontations, out updated))
+                {
+                    if (updated != entry) directGroups++;
+                }
+                else
+                {
+                    updated = RevealEntry(client, rule, entry, isOwned, confrontations, ref probes);
+                }
+                if (revealed == null && updated != entry)
+                {
+                    revealed = new SealedPayload { Version = payload.Version };
+                    for (int previous = 0; previous < index; previous++)
+                        revealed.AddEntry(payload.Entries[previous]);
+                }
+                revealed?.AddEntry(updated);
             }
-            NegociationUIManager.Instance?.RefreshUI();
+
+            if (confrontations.Count > 0)
+            {
+                WritePayload(pack, revealed);
+                foreach (Dialogue confront in confrontations)
+                {
+                    if (confront != null)
+                        DialogUIManager.Instance.StartDialogue(client.AttachConfrontResume(confront));
+                    if (!client.isAug)
+                        StoreReputation.ModReputation(client.clientFaction, -4);
+                    EmporiumAudioPlayer.Instance?.audioExposeScam?.Play();
+                }
+                NegociationUIManager.Instance?.RefreshUI();
+            }
+            PackTradeTiming.RecordExposure(Stopwatch.GetTimestamp() - start, payload.Entries.Count,
+                directGroups, probes, confrontations.Count);
         }
 
-        private static SealedEntry RevealEntry(StoreClient client, SealedEntry entry, bool isOwned,
-            List<Dialogue> confrontations)
+        private static SealedEntry RevealEntry(StoreClient client, PurityExposure rule, SealedEntry entry,
+            bool isOwned, List<Dialogue> confrontations, ref int probes)
         {
-            if (entry.Quantity <= 0 || entry.Features == null) return entry;
-
             GameItem probe = null;
             bool changed = false;
             try
             {
                 foreach (var saved in entry.Features)
                 {
-                    if (!CanClientExposeSealedFeature(client, saved)) continue;
-                    probe ??= InstantiateEntry(entry, isOwned);
+                    if (!CanClientExposeSealedFeature(client, rule, entry, saved)) continue;
+                    if (probe == null)
+                    {
+                        probes++;
+                        probe = InstantiateEntry(entry, isOwned);
+                    }
                     if (probe == null) return entry;
                     var feature = probe.FindItemFeatureByID(saved.Id);
                     if (feature == null || feature.IsExposed()) continue;

@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **密封化学品与水质柜台候选**（2026-12-06）。已核对的原版顾客从密封数据判断收购和识破，v2 的无动作特征可直接更新。沿用同一密封记录整组揭示的行为，差异及样本见[密封包识破](回归用例.md#密封包识破)。[独立测试目录](dist/sealed-purity-trade-test/ArtisanWorkshop)已编译并通过离线扫描，实机和 F8 待验。
+
 - **密封包收购刷新候选**（2026-12-06）。见[独立测试目录](dist/sealed-buyer-refresh-test/ArtisanWorkshop)及[收购和缓存用例](回归用例.md#密封包收购)。对已核对的原版规则直接读密封内货，交易面板每次同步刷新按包去重，成交前重新判断。性能及交易对照待实机。
 
 - **0.2.1 工坊更新候选**（2026-12-06，条目 `3844812991`）。用[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.1/ArtisanWorkshop-v0.2.1.zip)复测密封包柜台性能和旧包读取、v2 存档往返、子库存及合并边界，在[同包验收](../publish/ArtisanWorkshop/prepared/0.2.1/acceptance.md)记录实机和 F8 扫描结果。[检查记录](../publish/ArtisanWorkshop/prepared/0.2.1/release-checks.txt) · [上传前校验](../tools/workshop/README.md#匠作工坊候选验收)
