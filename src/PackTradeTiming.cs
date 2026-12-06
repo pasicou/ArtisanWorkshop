@@ -34,6 +34,8 @@ namespace ArtisanWorkshop
         }
 
         private static ExposureSample latestExposure, peakExposure;
+        private static int latestSaleDirectGroups, latestSaleProbes;
+        private static long latestSaleElapsed;
         private static StoreClient buyer;
         private static readonly HashSet<int> packIds = new HashSet<int>();
 
@@ -85,6 +87,13 @@ namespace ArtisanWorkshop
             if (elapsed >= peakExposure.Elapsed) peakExposure = latestExposure;
         }
 
+        internal static void RecordSale(long elapsed, int directGroups, int probes)
+        {
+            latestSaleElapsed = elapsed;
+            latestSaleDirectGroups = directGroups;
+            latestSaleProbes = probes;
+        }
+
         internal static void AppendReport(StringBuilder report)
         {
             if (current.Calls == 0)
@@ -100,12 +109,17 @@ namespace ArtisanWorkshop
                 latestExposure.Append(report, "Latest sealed exposure check");
                 peakExposure.Append(report, "Highest measured sealed exposure time");
             }
+            if (latestSaleElapsed > 0)
+                report.AppendLine(FormattableString.Invariant(
+                    $"Latest sealed sale checks: directGroups={latestSaleDirectGroups}, probes={latestSaleProbes}, elapsedMs={latestSaleElapsed * 1000.0 / Stopwatch.Frequency:F3}"));
         }
 
         internal static void Reset()
         {
             current = worst = default;
             latestExposure = peakExposure = default;
+            latestSaleDirectGroups = latestSaleProbes = 0;
+            latestSaleElapsed = 0;
             buyer = null;
             packIds.Clear();
         }
