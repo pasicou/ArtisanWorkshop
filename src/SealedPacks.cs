@@ -1289,15 +1289,16 @@ namespace ArtisanWorkshop
 
         private static bool CheckEntriesForBuyer(StoreClient client, SealedPayload payload, out bool reusable)
         {
-            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
+            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference, out int preferenceToken);
             bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
-            bool? usePurityRules = null;
+            bool? useDetailedRules = null;
             reusable = useBuyerRules;
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
                 if (useBuyerSnapshot &&
-                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref usePurityRules, out bool accepted))
+                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, preferenceToken, ref useDetailedRules,
+                        out bool accepted))
                 {
                     if (!accepted) return false;
                     continue;
@@ -1969,6 +1970,7 @@ namespace ArtisanWorkshop
         private static void CheckSealedDangerousMislabel(GameItem item, ref bool __result)
         {
             if (__result || !ModEntry.Enabled || item == null || !TryGetPayload(item, out var payload)) return;
+            bool? useToxicityRules = null;
             foreach (var entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
@@ -1978,22 +1980,27 @@ namespace ArtisanWorkshop
                     __result = true;
                     return;
                 }
-                if (entry.HasTag("CHEMICAL_PRODUCT_TAG"))
+                if (!entry.HasTag("CHEMICAL_PRODUCT_TAG")) continue;
+                if ((useToxicityRules ??= CanCheckSealedToxicity()) && TryCheckSealedToxicity(entry, out bool dangerous))
                 {
-                    GameItem probe = null;
-                    try
+                    if (!dangerous) continue;
+                    __result = true;
+                    return;
+                }
+
+                GameItem probe = null;
+                try
+                {
+                    probe = InstantiateEntry(entry, isOwned: true);
+                    if (probe != null && (ChemicalFeedbackHelper.IsToxic(probe) || ChemicalFeedbackHelper.IsLethal(probe)))
                     {
-                        probe = InstantiateEntry(entry, isOwned: true);
-                        if (probe != null && (ChemicalFeedbackHelper.IsToxic(probe) || ChemicalFeedbackHelper.IsLethal(probe)))
-                        {
-                            __result = true;
-                            return;
-                        }
+                        __result = true;
+                        return;
                     }
-                    finally
-                    {
-                        probe?.Destroy();
-                    }
+                }
+                finally
+                {
+                    probe?.Destroy();
                 }
             }
         }

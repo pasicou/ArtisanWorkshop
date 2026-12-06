@@ -14,6 +14,10 @@ namespace ArtisanWorkshop
             typeof(StoreClient).Module.ModuleVersionId == new Guid("911508a6-e0eb-4cc0-91e8-e14b16ea28d7");
         private static readonly FieldInfo BuyerPreference =
             AccessTools.Field(typeof(StoreClient), "willAcceptItemPreference");
+        private static readonly FieldInfo RequestedAmmoCaliber = AuditedBuyerAssembly
+            ? typeof(StoreClientListGun).GetNestedType("<>c__DisplayClass27_0", BindingFlags.NonPublic)
+                ?.GetField("ammoCaliber", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            : null;
         private static readonly MethodInfo BuyingItem =
             AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientBuyingThisItem), new[] { typeof(GameItem) });
         private static readonly MethodInfo BuyingItemWithContents =
@@ -49,6 +53,7 @@ namespace ArtisanWorkshop
             AccessTools.DeclaredMethod(typeof(ItemFeature), nameof(ItemFeature.GetCurrentItemCondition), Type.EmptyTypes),
             AccessTools.DeclaredMethod(typeof(WaterHelper), nameof(WaterHelper.GetWaterPurity), new[] { typeof(GameItem) }),
             AccessTools.DeclaredMethod(typeof(WaterHelper), nameof(WaterHelper.IsEmpty), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(GunHelper), nameof(GunHelper.IsAmmunitionOfCaliber), new[] { typeof(GameItem), typeof(int) }),
             AccessTools.DeclaredMethod(typeof(LockHelper), nameof(LockHelper.IsCurrentlyLocked), new[] { typeof(GameItem) })
         };
 
@@ -217,9 +222,10 @@ namespace ArtisanWorkshop
             };
         }
 
-        private static bool CanUseBuyerSnapshot(StoreClient client, out Func<GameItem, bool> preference)
+        private static bool CanUseBuyerSnapshot(StoreClient client, out Func<GameItem, bool> preference, out int preferenceToken)
         {
             preference = null;
+            preferenceToken = 0;
             if (client == null || !AuditedBuyerAssembly || BuyerPreference == null ||
                 HasExternalPatches(BuyingItem) || HasExternalPatches(BuyingItemWithContents) ||
                 HasExternalPatches(RefusingItem) || HasExternalPatches(CreateOwnedItem) ||
@@ -227,8 +233,13 @@ namespace ArtisanWorkshop
                 return false;
 
             preference = (Func<GameItem, bool>)BuyerPreference.GetValue(client);
-            return preference == null || preference.GetInvocationList().All(callback =>
-                callback.Method.Module == typeof(StoreClient).Module && !HasExternalPatches(callback.Method));
+            if (preference == null) return true;
+            var callbacks = preference.GetInvocationList();
+            if (!callbacks.All(callback =>
+                callback.Method.Module == typeof(StoreClient).Module && !HasExternalPatches(callback.Method)))
+                return false;
+            if (callbacks.Length == 1) preferenceToken = preference.Method.MetadataToken;
+            return true;
         }
 
         private static bool CanUseDirectBuyerRules() =>
@@ -269,13 +280,13 @@ namespace ArtisanWorkshop
         }
 
         private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, bool useBuyerRules,
-            Func<GameItem, bool> preference, ref bool? usePurityRules, out bool accepted)
+            Func<GameItem, bool> preference, int preferenceToken, ref bool? useDetailedRules, out bool accepted)
         {
             accepted = false;
             long start = Stopwatch.GetTimestamp();
             var snapshot = GetTradeSnapshot(entry);
             if (snapshot == null) return false;
-            if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, preference, ref usePurityRules, out accepted))
+            if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, preference, preferenceToken, ref useDetailedRules, out accepted))
             {
                 PackTradeTiming.AddDirect(Stopwatch.GetTimestamp() - start);
                 return true;
@@ -303,7 +314,7 @@ namespace ArtisanWorkshop
         }
 
         private static bool TryCheckBuyerRules(StoreClient client, SealedEntry entry, BuyerFactorySnapshot snapshot,
-            Func<GameItem, bool> preference, ref bool? usePurityRules, out bool accepted)
+            Func<GameItem, bool> preference, int preferenceToken, ref bool? useDetailedRules, out bool accepted)
         {
             accepted = false;
             if (IsWorkshopYeast(entry.Identifier) || HasBuyerTag(entry, snapshot, PayloadTag) ||
@@ -322,17 +333,18 @@ namespace ArtisanWorkshop
 
             bool chemical = HasBuyerTag(entry, snapshot, "CHEMICAL_PRODUCT_TAG");
             string chemicalGrade = null;
+            var water = new BuyerWaterState();
             if (chemical)
             {
-                if (!(usePurityRules ??= CanReuseBuyerResults()) ||
+                if (!(useDetailedRules ??= CanReuseBuyerResults()) ||
                     !TryGetCurrentChemicalGrade(entry, out chemicalGrade)) return false;
                 if (!AcceptsChemicalGrade(chemicalGrade, client.acceptedChemicalProductGrade)) return true;
             }
             if (HasBuyerTag(entry, snapshot, "HAZARDOUS_WASTE_TAG")) return true;
             if (!chemical && client.refusesHazardousWaterLabel && HasBuyerTag(entry, snapshot, "LIQUID_CONTAINER_TAG"))
             {
-                if (!(usePurityRules ??= CanReuseBuyerResults()) ||
-                    !TryRefuseHazardousWater(entry, snapshot, out bool refused)) return false;
+                if (!(useDetailedRules ??= CanReuseBuyerResults()) ||
+                    !TryRefuseHazardousWater(entry, snapshot, ref water, out bool refused)) return false;
                 if (refused) return true;
             }
 
@@ -359,9 +371,42 @@ namespace ArtisanWorkshop
                 return true;
             }
             return preference == null ||
-                ((usePurityRules ??= CanReuseBuyerResults()) &&
-                    TryCheckPurityPreference(preference, entry, snapshot, chemicalGrade, out accepted));
+                ((useDetailedRules ??= CanReuseBuyerResults()) &&
+                    TryCheckBuyerPreference(preferenceToken, preference.Target, entry, snapshot, chemicalGrade, ref water, out accepted));
         }
+
+        private static bool TryCheckBuyerPreference(int token, object target, SealedEntry entry, BuyerFactorySnapshot snapshot,
+            string chemicalGrade, ref BuyerWaterState water, out bool accepted)
+        {
+            // These callbacks and the captured caliber field are tied to the audited native MVID.
+            switch (token)
+            {
+                case 0x06005768: // Scavenger
+                case 0x0600576a: // Self-defense enthusiast
+                    accepted = HasBuyerTag(entry, snapshot, "WEAPON") || HasBuyerTag(entry, snapshot, "AMMUNITION") ||
+                        HasBuyerTag(entry, snapshot, "ARMOR");
+                    return true;
+                case 0x0600576c: // Private security contractor
+                    var types = entry.ItemTypes ?? snapshot.Types;
+                    accepted = !types.Contains("MAKESHIFT") && !types.Contains("HOUSEHOLD_GOOD") &&
+                        (types.Contains("WEAPON") || types.Contains("AMMUNITION") || types.Contains("ARMOR"));
+                    return true;
+                case 0x06005614: // Gun order converted to an ammo buyer
+                    accepted = false;
+                    if (RequestedAmmoCaliber?.FieldType != typeof(int) || target?.GetType() != RequestedAmmoCaliber.DeclaringType)
+                        return false;
+                    if (!HasBuyerTag(entry, snapshot, "AMMUNITION")) return true;
+                    int caliber = (int)RequestedAmmoCaliber.GetValue(target);
+                    accepted = MatchesBuyerCaliber(entry, snapshot, "GUN_CALIBER_TAG", caliber) ||
+                        MatchesBuyerCaliber(entry, snapshot, "AMMO_BOX_CONTENT_CALIBER_TAG", caliber);
+                    return true;
+                default:
+                    return TryCheckPurityPreference(token, entry, snapshot, chemicalGrade, ref water, out accepted);
+            }
+        }
+
+        private static bool MatchesBuyerCaliber(SealedEntry entry, BuyerFactorySnapshot snapshot, string tag, int caliber) =>
+            HasBuyerTag(entry, snapshot, tag) && BuyerTagInt(entry, snapshot, tag) == caliber;
 
         private static bool IsLegacyBuyerStatusTag(string tag) =>
             tag == "STOLEN_TAG" || tag == "STOLEN_VALUE_INT" || tag == "CHILLED_KEPT_COLD_TAG" ||

@@ -24,14 +24,19 @@ namespace ArtisanWorkshop
             AccessTools.DeclaredMethod(typeof(ItemConditionList), nameof(ItemConditionList.CreateBaseWater)),
             AccessTools.DeclaredMethod(typeof(ItemFeature), nameof(ItemFeature.GetBaseFakeDisplay)),
             AccessTools.DeclaredMethod(typeof(AmmoBoxHelper), nameof(AmmoBoxHelper.CheckSoldAmmoBox)),
-            AccessTools.DeclaredMethod(typeof(AmmoBoxHelper), nameof(AmmoBoxHelper.IsPackageAccurate)),
+            AccessTools.DeclaredMethod(typeof(AmmoBoxHelper), nameof(AmmoBoxHelper.IsPackageAccurate))
+        };
+
+        private static readonly MethodBase[] PhysicalTradeStateRules =
+        {
             AccessTools.DeclaredMethod(typeof(GameItem), nameof(GameItem.ValidateShapeState)),
             AccessTools.DeclaredMethod(typeof(GameItem), nameof(GameItem.ComputeModifiedShapeState)),
             AccessTools.DeclaredMethod(typeof(GameItemElement), nameof(GameItemElement.Validate))
         };
 
         private static bool CanApplySealedSaleEffects() => CanUseDirectBuyerRules() &&
-            HasUnmodifiedBuyerRules(SealedSaleRules) && HasUnmodifiedBuyerRules(PurityExposureRules);
+            HasUnmodifiedBuyerRules(SealedSaleRules) && HasUnmodifiedBuyerRules(PurityExposureRules) &&
+            HasUnmodifiedBuyerRules(PhysicalTradeStateRules);
 
         private static bool TryApplySealedSaleEffects(SecData secData, StoreClient client, bool isBarter,
             SealedEntry entry, int soldValue)
