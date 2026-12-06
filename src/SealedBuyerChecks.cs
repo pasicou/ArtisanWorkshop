@@ -14,10 +14,6 @@ namespace ArtisanWorkshop
             typeof(StoreClient).Module.ModuleVersionId == new Guid("911508a6-e0eb-4cc0-91e8-e14b16ea28d7");
         private static readonly FieldInfo BuyerPreference =
             AccessTools.Field(typeof(StoreClient), "willAcceptItemPreference");
-        private static readonly FieldInfo RequestedAmmoCaliber = AuditedBuyerAssembly
-            ? typeof(StoreClientListGun).GetNestedType("<>c__DisplayClass27_0", BindingFlags.NonPublic)
-                ?.GetField("ammoCaliber", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            : null;
         private static readonly MethodInfo BuyingItem =
             AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientBuyingThisItem), new[] { typeof(GameItem) });
         private static readonly MethodInfo BuyingItemWithContents =
@@ -372,13 +368,13 @@ namespace ArtisanWorkshop
             }
             return preference == null ||
                 ((useDetailedRules ??= CanReuseBuyerResults()) &&
-                    TryCheckBuyerPreference(preferenceToken, preference.Target, entry, snapshot, chemicalGrade, ref water, out accepted));
+                    TryCheckBuyerPreference(preferenceToken, entry, snapshot, chemicalGrade, ref water, out accepted));
         }
 
-        private static bool TryCheckBuyerPreference(int token, object target, SealedEntry entry, BuyerFactorySnapshot snapshot,
+        private static bool TryCheckBuyerPreference(int token, SealedEntry entry, BuyerFactorySnapshot snapshot,
             string chemicalGrade, ref BuyerWaterState water, out bool accepted)
         {
-            // These callbacks and the captured caliber field are tied to the audited native MVID.
+            // The native callback handles captured order parameters, including the requested ammo caliber.
             switch (token)
             {
                 case 0x06005768: // Scavenger
@@ -391,22 +387,10 @@ namespace ArtisanWorkshop
                     accepted = !types.Contains("MAKESHIFT") && !types.Contains("HOUSEHOLD_GOOD") &&
                         (types.Contains("WEAPON") || types.Contains("AMMUNITION") || types.Contains("ARMOR"));
                     return true;
-                case 0x06005614: // Gun order converted to an ammo buyer
-                    accepted = false;
-                    if (RequestedAmmoCaliber?.FieldType != typeof(int) || target?.GetType() != RequestedAmmoCaliber.DeclaringType)
-                        return false;
-                    if (!HasBuyerTag(entry, snapshot, "AMMUNITION")) return true;
-                    int caliber = (int)RequestedAmmoCaliber.GetValue(target);
-                    accepted = MatchesBuyerCaliber(entry, snapshot, "GUN_CALIBER_TAG", caliber) ||
-                        MatchesBuyerCaliber(entry, snapshot, "AMMO_BOX_CONTENT_CALIBER_TAG", caliber);
-                    return true;
                 default:
                     return TryCheckPurityPreference(token, entry, snapshot, chemicalGrade, ref water, out accepted);
             }
         }
-
-        private static bool MatchesBuyerCaliber(SealedEntry entry, BuyerFactorySnapshot snapshot, string tag, int caliber) =>
-            HasBuyerTag(entry, snapshot, tag) && BuyerTagInt(entry, snapshot, tag) == caliber;
 
         private static bool IsLegacyBuyerStatusTag(string tag) =>
             tag == "STOLEN_TAG" || tag == "STOLEN_VALUE_INT" || tag == "CHILLED_KEPT_COLD_TAG" ||

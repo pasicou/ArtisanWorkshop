@@ -4,7 +4,7 @@
 
 ## 当前版本与验收
 
-- **0.2.2 工坊更新候选**（2026-12-06，条目 `3844812991`）。本机 Steam 订阅版 0.2.1 的 143 个运行文件与原发布候选一致。0.2.2 汇总柜台刷新、专用顾客、识破、成交与许可证及危险误标的优化。以[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.2/ArtisanWorkshop-v0.2.2.zip)完成[同包验收](../publish/ArtisanWorkshop/prepared/0.2.2/acceptance.md)和 F8 扫描。[检查记录](../publish/ArtisanWorkshop/prepared/0.2.2/release-checks.txt) · [上传前校验](../tools/workshop/README.md#匠作工坊候选验收)
+- **0.2.2 权限修正版候选**（2026-12-06，条目 `3844812991`）。初版候选用动态类型查找读取指定弹药口径，原版扫描会报 `reflection-external`。修正版复用原版口径回调和已有快照，离线预检用旧候选复现命中。实机以[修正版 ZIP](../publish/ArtisanWorkshop/prepared/0.2.2/ArtisanWorkshop-v0.2.2.zip)完成[同包验收](../publish/ArtisanWorkshop/prepared/0.2.2/acceptance.md)和 F8 扫描。[检查记录](../publish/ArtisanWorkshop/prepared/0.2.2/release-checks.txt) · [上传前校验](../tools/workshop/README.md#匠作工坊候选验收)
 
 - **密封包危险误标与专用顾客候选**（2026-12-06）。已核对的化学品直接用密封成分判断危险误标，四个原版武器与弹药偏好读取密封标签和分类。同一次收购共用已算过的水质及空瓶判断。Build 26525552 构建、原版回调和离线扫描通过，实机待验。见[独立测试目录](dist/sealed-special-trade-test/ArtisanWorkshop)、[收购样本](回归用例.md#密封包收购)及[误标样本](回归用例.md#密封包危险误标)。
 
