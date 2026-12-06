@@ -10,6 +10,13 @@ namespace ArtisanWorkshop
         private const string WaterPurity = "CATEGORY_WATER_PURITY";
         private const string LiquidContainer = "LIQUID_CONTAINER_TAG";
 
+        // One record, after permit projection, for the current buyer check only.
+        private struct BuyerWaterState
+        {
+            internal bool? Empty;
+            internal int? LabelledPurity;
+        }
+
         private static readonly MethodBase[] PurityBuyerRules =
         {
             AccessTools.DeclaredMethod(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.GetChemicalFeature)),
@@ -27,6 +34,16 @@ namespace ArtisanWorkshop
             AccessTools.DeclaredMethod(typeof(ItemConditionList), nameof(ItemConditionList.CreateBaseWater)),
             AccessTools.DeclaredMethod(typeof(ItemFeature), nameof(ItemFeature.IsExposed)),
             AccessTools.DeclaredMethod(typeof(Liquid), nameof(Liquid.GetCurrentPartFromId))
+        };
+
+        private static readonly MethodBase[] SealedToxicityRules =
+        {
+            AccessTools.DeclaredMethod(typeof(VendingMachineHelper), "IsDangerousMislabel", new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(ChemicalFeedbackHelper), nameof(ChemicalFeedbackHelper.IsToxic), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(ChemicalFeedbackHelper), nameof(ChemicalFeedbackHelper.IsLethal), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(TagSystem), nameof(TagSystem.GetTag), new[] { typeof(string) }),
+            AccessTools.DeclaredMethod(typeof(TagSystem), nameof(TagSystem.Clone), Type.EmptyTypes),
+            AccessTools.DeclaredMethod(typeof(TagState), nameof(TagState.GetInt), Type.EmptyTypes)
         };
 
         private static bool TryGetCurrentChemicalGrade(SealedEntry entry, out string grade)
@@ -58,6 +75,24 @@ namespace ArtisanWorkshop
             return snapshot.Tags.dict.TryGetValue(key, out var state) ? state.GetInt() : 0;
         }
 
+        private static bool CanCheckSealedToxicity() => CanUseDirectBuyerRules() &&
+            HasUnmodifiedBuyerRules(SealedToxicityRules) && HasUnmodifiedBuyerRules(PhysicalTradeStateRules);
+
+        private static bool TryCheckSealedToxicity(SealedEntry entry, out bool dangerous)
+        {
+            dangerous = false;
+            if (IsWorkshopYeast(entry.Identifier)) return false;
+            var snapshot = GetTradeSnapshot(entry);
+            if (snapshot == null) return false;
+
+            // Both native checks use the same ordered sum. The toxic threshold includes the lethal range.
+            double total = 0;
+            foreach (Liquid liquid in Liquid.Liquids)
+                total += (double)BuyerTagInt(entry, snapshot, liquid.currentPart) * liquid.lethality;
+            dangerous = total >= 750.0;
+            return true;
+        }
+
         private static bool IsSealedLiquidEmpty(SealedEntry entry, BuyerFactorySnapshot snapshot)
         {
             if (!HasBuyerTag(entry, snapshot, LiquidContainer)) return true;
@@ -76,22 +111,25 @@ namespace ArtisanWorkshop
         }
 
         private static bool TryGetLabelledWaterPurity(SealedEntry entry, BuyerFactorySnapshot snapshot,
-            SealedFeature feature, out int purity)
+            SealedFeature feature, ref BuyerWaterState water, out int purity)
         {
-            purity = 0;
+            purity = water.LabelledPurity.GetValueOrDefault();
+            if (water.LabelledPurity.HasValue) return true;
             if (feature.Exposed) purity = GetSealedWaterPurity(entry, snapshot);
             else if (feature.ExactState && feature.Fake != null) purity = feature.Fake.CustomValue;
             else if (!feature.ExactState && feature.UseCondition) purity = ResolveSavedCondition(feature, real: false).customValue;
             else return false;
+            water.LabelledPurity = purity;
             return true;
         }
 
-        private static bool TryRefuseHazardousWater(SealedEntry entry, BuyerFactorySnapshot snapshot, out bool refused)
+        private static bool TryRefuseHazardousWater(SealedEntry entry, BuyerFactorySnapshot snapshot,
+            ref BuyerWaterState water, out bool refused)
         {
             refused = false;
             var feature = entry.FindFeatureByCategory(WaterPurity);
-            if (feature == null || feature.Disabled || IsSealedLiquidEmpty(entry, snapshot)) return true;
-            if (!TryGetLabelledWaterPurity(entry, snapshot, feature, out int purity)) return false;
+            if (feature == null || feature.Disabled || (water.Empty ??= IsSealedLiquidEmpty(entry, snapshot))) return true;
+            if (!TryGetLabelledWaterPurity(entry, snapshot, feature, ref water, out int purity)) return false;
             refused = purity < 9800;
             return true;
         }
@@ -105,14 +143,10 @@ namespace ArtisanWorkshop
             Ghost = 8
         }
 
-        private static bool TryCheckPurityPreference(Func<GameItem, bool> preference, SealedEntry entry,
-            BuyerFactorySnapshot snapshot, string grade, out bool accepted)
+        private static bool TryCheckPurityPreference(int token, SealedEntry entry,
+            BuyerFactorySnapshot snapshot, string grade, ref BuyerWaterState water, out bool accepted)
         {
             accepted = false;
-            if (preference.GetInvocationList().Length != 1) return false;
-
-            // These callback tokens are valid only under the native MVID check.
-            int token = preference.Method.MetadataToken;
             if (token == 0x0600575a || token == 0x0600575c || token == 0x0600575e)
             {
                 accepted = grade == null
@@ -125,40 +159,41 @@ namespace ArtisanWorkshop
             const WaterDisplays clean = baseAndHigh | WaterDisplays.Pure;
             return token switch
             {
-                0x0600552d or 0x06005641 => CheckFoodOrWater(entry, snapshot, out accepted), // Scav Blood, Annoyed Engineer
-                0x06005646 => CheckOldScavWater(entry, snapshot, out accepted),
-                0x060055f4 => CheckWaterPreference(entry, snapshot, clean | WaterDisplays.Ghost, out accepted, ration: true),
-                0x060055f6 => CheckWaterPreference(entry, snapshot, clean, out accepted, ration: true, premium: true),
-                0x060055f8 => CheckWaterPreference(entry, snapshot, baseAndHigh, out accepted, ration: true),
-                0x0600563a => CheckWaterPreference(entry, snapshot, WaterDisplays.High, out accepted),
-                0x060056d4 or 0x060056d6 => CheckWaterPreference(entry, snapshot, WaterDisplays.Base, out accepted, ration: true),
-                0x06005730 => CheckWaterPreference(entry, snapshot, WaterDisplays.Base | WaterDisplays.Ghost, out accepted,
+                0x0600552d or 0x06005641 => CheckFoodOrWater(entry, snapshot, ref water, out accepted), // Scav Blood, Annoyed Engineer
+                0x06005646 => CheckOldScavWater(entry, snapshot, ref water, out accepted),
+                0x060055f4 => CheckWaterPreference(entry, snapshot, clean | WaterDisplays.Ghost, ref water, out accepted, ration: true),
+                0x060055f6 => CheckWaterPreference(entry, snapshot, clean, ref water, out accepted, ration: true, premium: true),
+                0x060055f8 => CheckWaterPreference(entry, snapshot, baseAndHigh, ref water, out accepted, ration: true),
+                0x0600563a => CheckWaterPreference(entry, snapshot, WaterDisplays.High, ref water, out accepted),
+                0x060056d4 or 0x060056d6 => CheckWaterPreference(entry, snapshot, WaterDisplays.Base, ref water, out accepted, ration: true),
+                0x06005730 => CheckWaterPreference(entry, snapshot, WaterDisplays.Base | WaterDisplays.Ghost, ref water, out accepted,
                     ration: true, requireContents: true),
-                0x06005732 => CheckWaterPreference(entry, snapshot, baseAndHigh | WaterDisplays.Ghost, out accepted,
+                0x06005732 => CheckWaterPreference(entry, snapshot, baseAndHigh | WaterDisplays.Ghost, ref water, out accepted,
                     ration: true, requireContents: true),
-                0x06005734 => CheckWaterPreference(entry, snapshot, clean, out accepted, ration: true, requireContents: true),
-                0x06005736 => CheckWaterPreference(entry, snapshot, baseAndHigh, out accepted, ration: true, requireContents: true),
-                0x06005738 => CheckWaterPreference(entry, snapshot, WaterDisplays.High | WaterDisplays.Pure, out accepted,
+                0x06005734 => CheckWaterPreference(entry, snapshot, clean, ref water, out accepted, ration: true, requireContents: true),
+                0x06005736 => CheckWaterPreference(entry, snapshot, baseAndHigh, ref water, out accepted, ration: true, requireContents: true),
+                0x06005738 => CheckWaterPreference(entry, snapshot, WaterDisplays.High | WaterDisplays.Pure, ref water, out accepted,
                     premium: true, requireContents: true),
                 _ => false
             };
         }
 
-        private static bool CheckFoodOrWater(SealedEntry entry, BuyerFactorySnapshot snapshot, out bool accepted)
+        private static bool CheckFoodOrWater(SealedEntry entry, BuyerFactorySnapshot snapshot, ref BuyerWaterState water, out bool accepted)
         {
             accepted = HasBuyerTag(entry, snapshot, "FOOD");
             return accepted || CheckWaterPreference(entry, snapshot,
-                WaterDisplays.Base | WaterDisplays.High | WaterDisplays.Pure, out accepted, ration: true);
+                WaterDisplays.Base | WaterDisplays.High | WaterDisplays.Pure, ref water, out accepted, ration: true);
         }
 
-        private static bool CheckOldScavWater(SealedEntry entry, BuyerFactorySnapshot snapshot, out bool accepted)
+        private static bool CheckOldScavWater(SealedEntry entry, BuyerFactorySnapshot snapshot, ref BuyerWaterState water, out bool accepted)
         {
             accepted = HasBuyerTag(entry, snapshot, "BREVAGE") || HasBuyerTag(entry, snapshot, "HOUSEHOLD_GOOD");
-            return accepted || CheckFoodOrWater(entry, snapshot, out accepted);
+            return accepted || CheckFoodOrWater(entry, snapshot, ref water, out accepted);
         }
 
         private static bool CheckWaterPreference(SealedEntry entry, BuyerFactorySnapshot snapshot,
-            WaterDisplays displays, out bool accepted, bool ration = false, bool premium = false, bool requireContents = false)
+            WaterDisplays displays, ref BuyerWaterState water, out bool accepted,
+            bool ration = false, bool premium = false, bool requireContents = false)
         {
             accepted = ration && (entry.ItemTypes ?? snapshot.Types).Contains("WATER_RATION");
             if (accepted) return true;
@@ -174,7 +209,7 @@ namespace ArtisanWorkshop
                 accepted = true;
                 return true;
             }
-            if (requireContents && IsSealedLiquidEmpty(entry, snapshot)) return true;
+            if (requireContents && (water.Empty ??= IsSealedLiquidEmpty(entry, snapshot))) return true;
 
             string display = "";
             if (HasBuyerTag(entry, snapshot, LiquidContainer))
@@ -183,7 +218,7 @@ namespace ArtisanWorkshop
                 int purity;
                 if (feature == null || HasBuyerTag(entry, snapshot, "WINE_CONTAINER_TAG"))
                     purity = ItemConditionList.CreateBaseWater().customValue;
-                else if (!TryGetLabelledWaterPurity(entry, snapshot, feature, out purity))
+                else if (!TryGetLabelledWaterPurity(entry, snapshot, feature, ref water, out purity))
                     return false;
                 display = WaterFeatureHelper.GetWaterDisplayName(purity);
             }
