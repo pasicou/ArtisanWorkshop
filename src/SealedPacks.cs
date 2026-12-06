@@ -360,9 +360,15 @@ namespace ArtisanWorkshop
 
         internal static bool TryGetPayload(GameItem item, out SealedPayload payload)
         {
+            return TryGetPayload(item, out payload, out _);
+        }
+
+        private static bool TryGetPayload(GameItem item, out SealedPayload payload, out string raw)
+        {
             payload = null;
+            raw = null;
             if (item == null || !item.IsTag(PayloadTag)) return false;
-            string raw = item.GetTagReadonly(PayloadTag).GetString();
+            raw = item.GetTagReadonly(PayloadTag).GetString();
             if (string.IsNullOrEmpty(raw)) return false;
 
             if (PayloadCache.TryGetValue(item, out var cached) && string.Equals(cached.Raw, raw, StringComparison.Ordinal))
@@ -1254,25 +1260,47 @@ namespace ArtisanWorkshop
         private static void CheckSealedClientRefusal(StoreClient __instance, GameItem __0, bool __1, ref bool __result)
         {
             if (__result || __1 || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
-            if (TryGetPayload(__0, out var payload) && payload.TotalItemCount() > 0)
+            if (TryGetPayload(__0, out var payload, out string raw) && payload.TotalItemCount() > 0)
             {
                 PackTradeTiming.Begin(__instance, __0);
-                __result = !ClientBuysAllEntries(__instance, payload);
+                __result = !ClientBuysAllEntries(__instance, __0, raw, payload);
             }
         }
 
-        private static bool ClientBuysAllEntries(StoreClient client, SealedPayload payload)
+        private static bool ClientBuysAllEntries(StoreClient client, GameItem pack, string raw, SealedPayload payload)
         {
-            if (client == null || payload == null || payload.TotalItemCount() <= 0) return false;
-            bool useBuyerSnapshot = CanUseBuyerSnapshot(client);
+            var preview = buyerPreview;
+            if (preview?.Results != null && preview.Results.TryGetValue(pack, out var previous) &&
+                ReferenceEquals(previous.Client, client) && string.Equals(previous.Raw, raw, StringComparison.Ordinal))
+            {
+                PackTradeTiming.AddPreviewHit();
+                return previous.Accepted;
+            }
+
+            bool accepted = CheckEntriesForBuyer(client, payload, out bool reusable);
+            if (reusable && preview != null && !preview.Disabled && ReferenceEquals(buyerPreview, preview) &&
+                CanReuseBuyerResults())
+            {
+                preview.Results ??= new Dictionary<GameItem, BuyerPreviewResult>();
+                preview.Results[pack] = new BuyerPreviewResult(client, raw, accepted);
+            }
+            return accepted;
+        }
+
+        private static bool CheckEntriesForBuyer(StoreClient client, SealedPayload payload, out bool reusable)
+        {
+            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out bool hasPreference);
+            bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
+            reusable = useBuyerRules;
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
-                if (useBuyerSnapshot && TryCheckBuyerSnapshot(client, entry, out bool accepted))
+                if (useBuyerSnapshot && TryCheckBuyerSnapshot(client, entry, useBuyerRules, hasPreference, out bool accepted))
                 {
                     if (!accepted) return false;
                     continue;
                 }
+                reusable = false;
                 if (!ClientBuysEntry(client, entry)) return false;
             }
             return true;
