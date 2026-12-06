@@ -73,6 +73,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("packaging machine purchase patch", JacksonSale.Uninstall);
             WorkshopDiagnostics.Cleanup("detach thief offers", ThiefPackOffers.DetachAll);
             WorkshopDiagnostics.Cleanup("thief offer patches", ThiefPackOffers.Uninstall);
+            WorkshopDiagnostics.Cleanup("sealed buyer preview", SealedPacks.UninstallBuyerPreview);
             WorkshopDiagnostics.Cleanup("sealed packs", SealedPacks.Uninstall);
             WorkshopDiagnostics.Cleanup("cartel dream dust packs", CartelDreamDustPacks.Uninstall);
             WorkshopDiagnostics.Cleanup("trash protection for packed items", PackTrashProtection.Uninstall);
@@ -178,7 +179,9 @@ namespace ArtisanWorkshop
             RegisterItems();
             WorkshopDiagnostics.Initialize("track packaging machine purchase", JacksonSale.Install);
             WorkshopDiagnostics.Initialize("thief pack offers", ThiefPackOffers.Install);
-            WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
+            bool sealedPacksReady = WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
+            WorkshopDiagnostics.Initialize("sealed buyer preview", SealedPacks.InstallBuyerPreview,
+                blockedBy: sealedPacksReady ? null : "sealed packs");
             WorkshopDiagnostics.Initialize("cartel dream dust packs", CartelDreamDustPacks.Install);
             WorkshopDiagnostics.Initialize("trash protection for packed items", PackTrashProtection.Install);
             WorkshopDiagnostics.Initialize("double-click unpack", DoubleClickUnpack.Install);

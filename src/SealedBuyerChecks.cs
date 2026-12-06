@@ -26,6 +26,31 @@ namespace ArtisanWorkshop
             AccessTools.Method(typeof(PermitHelper), nameof(PermitHelper.OnNewItemCreated), new[] { typeof(GameItem) });
         private static readonly MethodInfo PermitCoveredType =
             AccessTools.Method(typeof(PermitHelper), nameof(PermitHelper.IsCoveredType), new[] { typeof(GameItem), typeof(string) });
+        private static readonly MethodBase[] DirectBuyerRules =
+        {
+            AccessTools.DeclaredMethod(typeof(GameItem), nameof(GameItem.IsTag), new[] { typeof(string) }),
+            AccessTools.DeclaredMethod(typeof(TagSystem), nameof(TagSystem.IsTag), new[] { typeof(string) }),
+            AccessTools.DeclaredMethod(typeof(GameItem), nameof(GameItem.GetGameItemType), Type.EmptyTypes),
+            AccessTools.DeclaredMethod(typeof(GameItem), nameof(GameItem.EnableTag), new[] { typeof(string), typeof(bool) }),
+            AccessTools.DeclaredMethod(typeof(GameItem), nameof(GameItem.DisableTag), new[] { typeof(string), typeof(bool) }),
+            AccessTools.DeclaredMethod(typeof(GameItem), nameof(GameItem.ModifyTag), new[] { typeof(string), typeof(Action<TagState>), typeof(bool) }),
+            AccessTools.DeclaredMethod(typeof(GeneralHelper), nameof(GeneralHelper.SetItemOwned), new[] { typeof(GameItem), typeof(bool) }),
+            AccessTools.DeclaredMethod(typeof(ContrabandHelper), nameof(ContrabandHelper.IsContraband), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(StoreClient), nameof(StoreClient.IsItemInVarietyList), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.HasChemicalPurity), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(GeneralHelper), nameof(GeneralHelper.IsHazardousWaste), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(WaterFeatureHelper), nameof(WaterFeatureHelper.IsLabelledHazardousWater), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(StoreClient), nameof(StoreClient.IsRefusingLuxuryItem), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(StoreClient), nameof(StoreClient.IsFaction), new[] { typeof(string) })
+        };
+        private static readonly MethodBase[] DetailedBuyerRules =
+        {
+            AccessTools.DeclaredMethod(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.WillAcceptNarcotic), new[] { typeof(GameItem), typeof(int) }),
+            AccessTools.DeclaredMethod(typeof(ItemFeature), nameof(ItemFeature.GetCurrentItemCondition), Type.EmptyTypes),
+            AccessTools.DeclaredMethod(typeof(WaterHelper), nameof(WaterHelper.GetWaterPurity), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(WaterHelper), nameof(WaterHelper.IsEmpty), new[] { typeof(GameItem) }),
+            AccessTools.DeclaredMethod(typeof(LockHelper), nameof(LockHelper.IsCurrentlyLocked), new[] { typeof(GameItem) })
+        };
 
         private static readonly MethodInfo YeastFactoryPostfix = AccessTools.DeclaredMethod(
             typeof(ContraceptiveRecipe), nameof(ContraceptiveRecipe.MarkYeastBlendable));
@@ -192,17 +217,30 @@ namespace ArtisanWorkshop
             };
         }
 
-        private static bool CanUseBuyerSnapshot(StoreClient client)
+        private static bool CanUseBuyerSnapshot(StoreClient client, out bool hasPreference)
         {
-            if (!AuditedBuyerAssembly || BuyerPreference == null ||
+            hasPreference = false;
+            if (client == null || !AuditedBuyerAssembly || BuyerPreference == null ||
                 HasExternalPatches(BuyingItem) || HasExternalPatches(BuyingItemWithContents) ||
                 HasExternalPatches(RefusingItem) || HasExternalPatches(CreateOwnedItem) ||
                 HasExternalPatches(ApplyPermit) || HasExternalPatches(PermitCoveredType))
                 return false;
 
             var preference = (Func<GameItem, bool>)BuyerPreference.GetValue(client);
+            hasPreference = preference != null;
             return preference == null || preference.GetInvocationList().All(callback =>
                 callback.Method.Module == typeof(StoreClient).Module && !HasExternalPatches(callback.Method));
+        }
+
+        private static bool CanUseDirectBuyerRules() => HasUnmodifiedBuyerRules(DirectBuyerRules);
+
+        private static bool CanReuseBuyerResults() => HasUnmodifiedBuyerRules(DetailedBuyerRules);
+
+        private static bool HasUnmodifiedBuyerRules(MethodBase[] rules)
+        {
+            foreach (var method in rules)
+                if (HasExternalPatches(method)) return false;
+            return true;
         }
 
         private static bool HasExternalPatches(MethodBase method, MethodInfo allowedPostfix = null)
@@ -220,7 +258,8 @@ namespace ArtisanWorkshop
             patch.PatchMethod.DeclaringType != typeof(SealedPacks) &&
             patch.PatchMethod.DeclaringType != typeof(PackCompatibility);
 
-        private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, out bool accepted)
+        private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, bool useBuyerRules,
+            bool hasPreference, out bool accepted)
         {
             accepted = false;
             if (string.IsNullOrEmpty(entry.Identifier) || entry.Descendants != null || entry.ItemClass != null) return false;
@@ -230,6 +269,12 @@ namespace ArtisanWorkshop
 
             var snapshot = GetBaseline(entry.Identifier)?.BuyerSnapshot;
             if (snapshot == null || snapshot.Factory != factory) return false;
+            if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, hasPreference, out accepted))
+            {
+                PackTradeTiming.AddDirect(Stopwatch.GetTimestamp() - start);
+                return true;
+            }
+
             var item = new DetachedBuyerItem(entry.Identifier, snapshot) { unitCount = Math.Max(1, entry.UnitCount) };
             if (IsWorkshopYeast(entry.Identifier)) ContraceptiveRecipe.MarkYeastBlendable(item);
             GeneralHelper.SetItemOwned(item);
@@ -249,6 +294,71 @@ namespace ArtisanWorkshop
             {
                 PackTradeTiming.AddSnapshot(start, restored, Stopwatch.GetTimestamp());
             }
+        }
+
+        private static bool TryCheckBuyerRules(StoreClient client, SealedEntry entry, BuyerFactorySnapshot snapshot,
+            bool hasPreference, out bool accepted)
+        {
+            accepted = false;
+            // Permits can change both raw tags and the type list before a buyer sees the item.
+            if (IsWorkshopYeast(entry.Identifier) || entry.ContrabandLevel > 0 ||
+                snapshot.Tags.IsTag("CONTRABAND_ITEM_TAG") || HasBuyerTag(entry, snapshot, "CONTRABAND_ITEM_TAG") ||
+                HasBuyerTag(entry, snapshot, PayloadTag))
+                return false;
+
+            if (HasBuyerTag(entry, snapshot, "NOT_FOR_RESALE") || client.clientBlackIdList.Contains(entry.Identifier))
+                return true;
+            foreach (string type in entry.ItemTypes ?? snapshot.Types)
+                if (client.clientBlackTagList.Contains(type)) return true;
+            if (client.isRequireVariety && client.varietyTrackingList.Contains(entry.Identifier))
+                return true;
+
+            if (HasBuyerTag(entry, snapshot, "CHEMICAL_PRODUCT_TAG")) return false;
+            if (HasBuyerTag(entry, snapshot, "HAZARDOUS_WASTE_TAG")) return true;
+            if (client.refusesHazardousWaterLabel && HasBuyerTag(entry, snapshot, "LIQUID_CONTAINER_TAG"))
+                return false;
+
+            var buyingTags = client.clientBuyingTagList;
+            if (HasBuyerTag(entry, snapshot, "LUXURY_ITEM") && buyingTags.Contains("WATER") &&
+                !client.IsFaction("FACTION_TOURIST") && !client.IsFaction("FACTION_UPPER_LEVEL"))
+                return true;
+            if (buyingTags.Contains("ALL_TYPE") || client.clientBuyingIdList.Contains(entry.Identifier))
+            {
+                accepted = true;
+                return true;
+            }
+            if (buyingTags.Contains("ALL_TYPE_EXCEPT_CONTRABAND"))
+            {
+                accepted = !HasBuyerTag(entry, snapshot, "CONTRABAND");
+                return true;
+            }
+            foreach (string tag in buyingTags)
+            {
+                // v1 restores these statuses after applying the saved tag differences.
+                if (!entry.ExactState && IsLegacyBuyerStatusTag(tag)) return false;
+                if (!HasBuyerTag(entry, snapshot, tag)) continue;
+                accepted = true;
+                return true;
+            }
+            return !hasPreference;
+        }
+
+        private static bool IsLegacyBuyerStatusTag(string tag) =>
+            tag == "STOLEN_TAG" || tag == "STOLEN_VALUE_INT" || tag == "CHILLED_KEPT_COLD_TAG" ||
+            tag == "FROZEN_KEPT_FROZEN_TAG" || tag == "ICE_COLD_KEPT_TAG";
+
+        private static bool HasBuyerTag(SealedEntry entry, BuyerFactorySnapshot snapshot, string key)
+        {
+            if (entry.Tags != null)
+            {
+                for (int i = entry.Tags.Count - 1; i >= 0; i--)
+                {
+                    var tag = entry.Tags[i];
+                    if (string.Equals(tag.Key, key, StringComparison.Ordinal)) return !tag.Removed && tag.Enabled;
+                }
+            }
+            if (entry.FullTags && !TransientTagExclusions.Contains(key)) return false;
+            return key == "IS_OWNED_TAG" || snapshot.Tags.IsTag(key);
         }
     }
 }
