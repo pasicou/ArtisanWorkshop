@@ -8,7 +8,7 @@ namespace ArtisanWorkshop
     internal static partial class SealedPacks
     {
         // Stored in the item payload tag. Keep field names and serializer defaults compatible with saved packs.
-        private const int CurrentVersion = 1;
+        private const int CurrentVersion = 2;
 
         private static readonly JsonSerializerSettings JsonSettings = new JsonSerializerSettings
         {
@@ -82,16 +82,30 @@ namespace ArtisanWorkshop
             [JsonProperty("cl")] public int ContrabandLevel;
             [JsonProperty("ch")] public int ColdFlags;
             [JsonProperty("dn")] public string DisplayName;
+            [JsonProperty("x")] public bool ExactState;
+            [JsonProperty("all")] public bool FullTags;
+            [JsonProperty("ic")] public string ItemClass;
+            [JsonProperty("lf")] public int LabelOverrides;
+            [JsonProperty("ms")] public SealedShape ModifiedShape;
+            [JsonProperty("ox")] public int ModifiedXOrigin;
+            [JsonProperty("oy")] public int ModifiedYOrigin;
+            [JsonProperty("kids")] public string Descendants;
         }
 
         internal sealed class SealedShape
         {
             [JsonProperty("w")] public int Width;
             [JsonProperty("h")] public int Height;
-            [JsonProperty("d")] public string Data;
+            [JsonProperty("d")] public string Data { get; set; }
+            [JsonProperty("b")] public byte[] Cells;
+            [JsonProperty("x")] public int X;
+            [JsonProperty("y")] public int Y;
+            [JsonProperty("o")] public int Orientation;
+            [JsonProperty("f")] public bool Flipped;
+            [JsonProperty("out")] public byte Outside;
         }
 
-        internal sealed class SealedTag
+        internal sealed partial class SealedTag
         {
             [JsonProperty("k")] public string Key;
             [JsonProperty("en")] public bool Enabled;
@@ -101,12 +115,16 @@ namespace ArtisanWorkshop
             [JsonProperty("lv")] public long LongValue;
             [JsonProperty("dv")] public double DoubleValue;
             [JsonProperty("bv")] public bool BoolValue;
+            [JsonProperty("del")] public bool Removed;
+            [JsonProperty("id")] public string Identifier;
+            [JsonProperty("label")] public string Display;
 
             internal bool ValueEquals(SealedTag other)
             {
                 if (other == null) return false;
-                return Enabled == other.Enabled &&
-                    (StringValue ?? "") == (other.StringValue ?? "") &&
+                return Enabled == other.Enabled && Removed == other.Removed &&
+                    Identifier == other.Identifier && Display == other.Display &&
+                    StringValue == other.StringValue &&
                     IntValue == other.IntValue &&
                     FloatValue.Equals(other.FloatValue) &&
                     LongValue == other.LongValue &&
@@ -128,14 +146,14 @@ namespace ArtisanWorkshop
             [JsonProperty("pvm")] public int PreExposeValueModifier;
             [JsonProperty("upe")] public bool UsePreExposeValue;
             [JsonProperty("uc")] public bool UseCondition;
-            [JsonProperty("rc")] public string RealConditionId;
-            [JsonProperty("fc")] public string FakeConditionId;
-            [JsonProperty("rm")] public int RealConditionMod;
-            [JsonProperty("fm")] public int FakeConditionMod;
-            [JsonProperty("rd")] public string RealConditionDisplay;
-            [JsonProperty("fd")] public string FakeConditionDisplay;
-            [JsonProperty("rcmp")] public int RealConditionCompare;
-            [JsonProperty("fcmp")] public int FakeConditionCompare;
+            [JsonProperty("rc")] private string LegacyRealId { get; set; }
+            [JsonProperty("fc")] private string LegacyFakeId { get; set; }
+            [JsonProperty("rm")] private int LegacyRealMod { get; set; }
+            [JsonProperty("fm")] private int LegacyFakeMod { get; set; }
+            [JsonProperty("rd")] private string LegacyRealDisplay { get; set; }
+            [JsonProperty("fd")] private string LegacyFakeDisplay { get; set; }
+            [JsonProperty("rcmp")] private int LegacyRealCompare { get; set; }
+            [JsonProperty("fcmp")] private int LegacyFakeCompare { get; set; }
             [JsonProperty("ex")] public bool Exposed;
             [JsonProperty("di")] public bool Discovered;
             [JsonProperty("fmch")] public bool FeatureMatch;
@@ -143,6 +161,44 @@ namespace ArtisanWorkshop
             [JsonProperty("ph")] public bool PublicHidden;
             [JsonProperty("c1")] public int CustomInt1;
             [JsonProperty("dis")] public bool Disabled;
+            [JsonProperty("xr")] public bool ExactState;
+            [JsonProperty("ih")] public bool InitiallyHidden;
+            [JsonProperty("ie")] public bool IsExposing;
+            [JsonProperty("r")] public SealedCondition Real;
+            [JsonProperty("f")] public SealedCondition Fake;
+
+            internal string RealConditionId => ExactState ? Real?.Identifier : LegacyRealId;
+            internal string FakeConditionId => ExactState ? Fake?.Identifier : LegacyFakeId;
+            internal int RealConditionMod => ExactState ? Real?.ModValue ?? 0 : LegacyRealMod;
+            internal int FakeConditionMod => ExactState ? Fake?.ModValue ?? 0 : LegacyFakeMod;
+            internal string RealConditionDisplay => ExactState ? Real?.Display : LegacyRealDisplay;
+            internal string FakeConditionDisplay => ExactState ? Fake?.Display : LegacyFakeDisplay;
+            internal int RealConditionCompare => ExactState ? Real?.CompareValue ?? 0 : LegacyRealCompare;
+            internal int FakeConditionCompare => ExactState ? Fake?.CompareValue ?? 0 : LegacyFakeCompare;
+        }
+
+        internal sealed class SealedCondition
+        {
+            [JsonProperty("d")] public string Display;
+            [JsonProperty("i")] public string Identifier;
+            [JsonProperty("v")] public int ModValue;
+            [JsonProperty("vd")] public int ModValueDisplay;
+            [JsonProperty("t")] public bool Transformative;
+            [JsonProperty("ct")] public string Category;
+            [JsonProperty("h")] public bool HiddenAsPublic;
+            [JsonProperty("c")] public int CustomValue;
+            [JsonProperty("a")] public string ActionId;
+            [JsonProperty("cp")] public int CompareValue;
+        }
+
+        internal sealed class SealedChild
+        {
+            // Parent zero means the root; other parents are one-based indices earlier in this list.
+            [JsonProperty("p")] public int Parent;
+            [JsonProperty("s")] public int Slot;
+            [JsonProperty("t")] public string InventoryType;
+            [JsonProperty("l")] public bool BehindLock;
+            [JsonProperty("e")] public SealedEntry Entry;
         }
     }
 }

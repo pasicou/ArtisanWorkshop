@@ -145,7 +145,7 @@ namespace ArtisanWorkshop
                 foreach (MachinePackInput pack in cycle.Packs)
                 foreach (var entry in pack.Entries)
                 {
-                    if (!IsPackMaterial(entry.Identifier)) continue;
+                    if (entry.Descendants != null || !IsPackMaterial(entry.Identifier)) continue;
                     for (int i = 0; i < entry.Quantity; i++)
                     {
                         GameItem probe = SealedPacks.InstantiateEntry(entry);

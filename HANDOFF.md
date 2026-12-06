@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **密封载荷 v2 候选**（2026-12-06）。新增标签删除、完整鉴定条件、子库存恢复、独立件数及浮点合并规则，保留旧载荷读取。候选使用 0.2.0 清单，见[测试目录](dist/sealed-state-v2-test/ArtisanWorkshop)及[存档回归](回归用例.md#密封存档协议)。该候选的原版游戏内验证待做。后续第三方专属兼容按[独立补丁发布约定](项目入口.md#联动与问题反馈)处理。
+
 - **密封包收购候选**（2026-12-06）。扩展到内置配方可密封的 76 种内货，复用原版顾客判断，跳过临时实物的渲染和销毁。原版 Build 26525552 的工厂映射与离线权限已核对，成交对照和耗时待实机。见[独立候选](dist/sealed-buyer-all-materials-test/ArtisanWorkshop)及[对照用例](回归用例.md#密封包收购)。
 
 - **0.2.0 工坊更新候选**（条目 `3844812991`）。从[正式安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.0/ArtisanWorkshop-v0.2.0.zip)实测，在[同包验收记录](../publish/ArtisanWorkshop/prepared/0.2.0/acceptance.md)填写结果。游戏内 `mod-scan`、存档及联装实测待做。已知 Malo 料斗优化仍可能阻止熔炉整包投料。见[检查记录](../publish/ArtisanWorkshop/prepared/0.2.0/release-checks.txt)和[上传前校验](../tools/workshop/README.md#匠作工坊候选验收)。

@@ -534,7 +534,7 @@ namespace ArtisanWorkshop
                     if (useSealed)
                     {
                         var payload = new SealedPacks.SealedPayload();
-                        var mergeIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+                        var merge = new SealedPacks.SealedEntryMerge(payload);
                         foreach (BatchGroup group in plan.Groups)
                         {
                             GameItem sample = DirectoryMaster.Item(recipe.identifier);
@@ -545,7 +545,7 @@ namespace ArtisanWorkshop
                             ChemicalProductHelper.GradeProduct(sample);
                             customize?.Invoke(sample);
                             var entry = SealedPacks.CaptureEntry(sample, group.Count);
-                            SealedPacks.AddOrMergeEntry(payload, mergeIndex, entry);
+                            merge.Add(entry);
                         }
                         SealedPacks.WritePayload(pack, payload);
                     }

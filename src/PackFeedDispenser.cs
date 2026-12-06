@@ -107,7 +107,7 @@ namespace ArtisanWorkshop
             bool anyBlended = false;
             foreach (var entry in input.Entries)
             {
-                if (entry.Quantity <= 0 || !entry.HasTag("CALORIE_VALUE_TAG")) continue;
+                if (entry.Quantity <= 0 || entry.Descendants != null || !entry.HasTag("CALORIE_VALUE_TAG")) continue;
 
                 int calories = 0;
                 string tagName = null;

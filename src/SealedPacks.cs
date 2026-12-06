@@ -12,6 +12,7 @@ namespace ArtisanWorkshop
     internal static partial class SealedPacks
     {
         internal const string PayloadTag = ModEntry.Id + "_sealed_payload";
+        private const string ItemCountTag = ModEntry.Id + "_sealed_count";
         internal const string SealedSuffix = "_sealed";
         private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
         private const string PatchId = ModEntry.Id + ".sealed_packs";
@@ -20,14 +21,7 @@ namespace ArtisanWorkshop
         {
             "IS_OWNED_TAG",
             "ALREADY_CONFRONTED_TAG",
-            "JUST_SOLD_TAG",
-            "STOLEN_TAG",
-            "STOLEN_VALUE_INT",
-            "CONTRABAND_ITEM_TAG",
-            "CONTRABAND_LEVEL",
-            "CHILLED_KEPT_COLD_TAG",
-            "FROZEN_KEPT_FROZEN_TAG",
-            "ICE_COLD_KEPT_TAG"
+            "JUST_SOLD_TAG"
         };
 
         private static readonly ConditionalWeakTable<GameItem, CachedPayload> PayloadCache =
@@ -64,7 +58,7 @@ namespace ArtisanWorkshop
             internal string FlavorText;
             internal string SpriteAtlasPath;
             internal string SpritePath;
-            internal string ShapeSignature;
+            internal GridShape Shape;
             internal Dictionary<string, SealedTag> Tags;
             internal BuyerFactorySnapshot BuyerSnapshot;
         }
@@ -80,9 +74,9 @@ namespace ArtisanWorkshop
                     return tooltipEntries = entries;
 
                 var grouped = new SealedPayload();
-                var indexByKey = new Dictionary<string, int>(StringComparer.Ordinal);
+                var merge = new SealedEntryMerge(grouped, compareDescendantValues: false);
                 foreach (var entry in entries)
-                    AddOrMergeEntry(grouped, indexByKey, entry.CopyForTooltip());
+                    merge.Add(entry.CopyForTooltip());
                 return tooltipEntries = grouped.Entries;
             }
 
@@ -118,6 +112,7 @@ namespace ArtisanWorkshop
                     foreach (var t in Tags)
                         if (t.Key == tag) return t.Enabled;
                 }
+                if (FullTags) return false;
                 var baseline = GetBaseline(Identifier);
                 if (baseline?.Tags != null && baseline.Tags.TryGetValue(tag, out var baseTag))
                     return baseTag.Enabled;
@@ -131,6 +126,7 @@ namespace ArtisanWorkshop
                     foreach (var t in Tags)
                         if (t.Key == tag) return t.StringValue ?? "";
                 }
+                if (FullTags) return "";
                 var baseline = GetBaseline(Identifier);
                 if (baseline?.Tags != null && baseline.Tags.TryGetValue(tag, out var baseTag))
                     return baseTag.StringValue ?? "";
@@ -377,15 +373,15 @@ namespace ArtisanWorkshop
 
             try
             {
-                payload = DecodePayload(raw);
-                if (payload == null) return false;
+                var decoded = DecodePayload(raw);
+                if (decoded == null || decoded.Version < 1 || decoded.Version > CurrentVersion) return false;
                 if (cached == null)
                 {
                     cached = new CachedPayload();
                     PayloadCache.Add(item, cached);
                 }
                 cached.Raw = raw;
-                cached.Payload = payload;
+                cached.Payload = payload = decoded;
                 return true;
             }
             catch (Exception error)
@@ -395,14 +391,30 @@ namespace ArtisanWorkshop
             }
         }
 
+        internal static bool TryGetItemCount(GameItem pack, out int count)
+        {
+            count = 0;
+            if (!IsSealedPack(pack)) return false;
+            if (pack.IsTag(ItemCountTag))
+            {
+                count = pack.GetTagReadonly(ItemCountTag).GetInt();
+                return count >= 0;
+            }
+            if (!TryGetPayload(pack, out var payload)) return false;
+            count = payload.TotalItemCount();
+            return true;
+        }
+
         internal static void WritePayload(GameItem pack, SealedPayload payload)
         {
             if (pack == null || payload == null) return;
             payload.InvalidateTooltipEntries();
+            payload.Version = CurrentVersion;
             string raw = EncodePayload(payload);
+            bool blendable = payload.Entries.Any(entry => entry.Quantity > 0 && entry.Descendants == null &&
+                entry.HasTag(ChemicalHelper.BLENDABLE_TAG));
             pack.ModifyTag(PayloadTag, tag => tag.Enable().SetString(raw), skipValidate: true);
-            bool blendable = payload.Entries.Any(entry =>
-                entry.Quantity > 0 && entry.HasTag(ChemicalHelper.BLENDABLE_TAG));
+            pack.ModifyTag(ItemCountTag, tag => tag.Enable().SetInt(payload.TotalItemCount()), skipValidate: true);
             if (blendable) pack.EnableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             else pack.DisableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             pack.SyncModifiedState();
@@ -475,42 +487,35 @@ namespace ArtisanWorkshop
         internal static SealedPayload BuildPayloadFromItems(IEnumerable<GameItem> items)
         {
             var payload = new SealedPayload();
-            var indexByKey = new Dictionary<string, int>(StringComparer.Ordinal);
+            var merge = new SealedEntryMerge(payload);
             foreach (GameItem item in items)
             {
                 if (item == null) continue;
                 var entry = CaptureEntry(item, 1);
-                AddOrMergeEntry(payload, indexByKey, entry);
+                merge.Add(entry);
             }
             return payload;
         }
 
-        internal static void AddOrMergeEntry(SealedPayload payload, Dictionary<string, int> indexByKey, SealedEntry entry)
-        {
-            if (entry == null || entry.Quantity <= 0) return;
-            int qty = entry.Quantity;
-            entry.Quantity = 1;
-            string key = EncodeEntryKey(entry);
-            entry.Quantity = qty;
-
-            if (indexByKey.TryGetValue(key, out int idx))
-            {
-                SealedEntry existing = payload.Entries[idx];
-                payload.SetQuantity(existing, existing.Quantity + qty);
-            }
-            else
-            {
-                indexByKey.Add(key, payload.Entries.Count);
-                payload.AddEntry(entry);
-            }
-        }
-
         internal static SealedEntry CaptureEntry(GameItem item, int quantity)
         {
-            var baseline = GetBaseline(item.identifier);
+            var entry = CaptureItem(item, quantity, preservePosition: false);
+            entry.Descendants = CaptureDescendants(item);
+            return entry;
+        }
+
+        private static SealedEntry CaptureItem(GameItem item, int quantity, bool preservePosition)
+        {
+            if (!DirectoryMaster.Has<GameItem>(item.identifier))
+                throw new InvalidOperationException("Sealed item has no ordinary item factory: " + item.identifier);
+            var baseline = GetAuditedBuyerFactory(item.identifier) != null ? GetBaseline(item.identifier) : null;
+            if (baseline?.BuyerSnapshot == null) baseline = null;
             var entry = new SealedEntry
             {
                 Quantity = quantity,
+                ExactState = true,
+                FullTags = baseline == null,
+                ItemClass = item.GetType() == typeof(GameItemElement) ? null : item.GetType().FullName,
                 Identifier = item.identifier,
                 UnitCount = item.unitCount,
                 UnitValue = item.unitValue,
@@ -528,35 +533,40 @@ namespace ArtisanWorkshop
                     (item.IsTag("ICE_COLD_KEPT_TAG") ? 4 : 0)
             };
 
-            if (baseline == null || item.name != baseline.Name) entry.Name = item.name;
-            if (baseline == null || item.shortDescription != baseline.ShortDescription) entry.ShortDescription = item.shortDescription;
-            if (baseline == null || item.flavorText != baseline.FlavorText) entry.FlavorText = item.flavorText;
+            if (baseline == null || item.name != baseline.Name)
+            {
+                entry.LabelOverrides |= 1;
+                entry.Name = item.name;
+            }
+            if (baseline == null || item.shortDescription != baseline.ShortDescription)
+            {
+                entry.LabelOverrides |= 2;
+                entry.ShortDescription = item.shortDescription;
+            }
+            if (baseline == null || item.flavorText != baseline.FlavorText)
+            {
+                entry.LabelOverrides |= 4;
+                entry.FlavorText = item.flavorText;
+            }
             if (baseline == null || item.spriteAtlasPath != baseline.SpriteAtlasPath || item.spritePath != baseline.SpritePath)
             {
                 entry.SpriteAtlasPath = item.spriteAtlasPath;
                 entry.SpritePath = item.spritePath;
             }
 
-            if (item.shape != null)
+            if (item.shape != null && !SameSavedShape(item.shape, baseline?.Shape))
+                entry.Shape = CaptureShape(item.shape, preservePosition: true);
+            if (item.modifiedShape != null &&
+                (preservePosition || item.modifiedShape.orientation != 0 || item.modifiedShape.flipped ||
+                 item.modifiedXOrigin != 0 || item.modifiedYOrigin != 0 ||
+                 !SameSavedShape(item.modifiedShape, item.shape, comparePosition: false)))
             {
-                string sig = BuildShapeSignature(item.shape);
-                if (baseline == null || sig != baseline.ShapeSignature)
-                {
-                    entry.Shape = new SealedShape
-                    {
-                        Width = item.shape.width,
-                        Height = item.shape.height,
-                        Data = sig
-                    };
-                }
+                entry.ModifiedShape = CaptureShape(item.modifiedShape, preservePosition);
+                entry.ModifiedXOrigin = item.modifiedXOrigin;
+                entry.ModifiedYOrigin = item.modifiedYOrigin;
             }
-
             if (item.itemTypes != null)
-            {
-                var types = item.itemTypes.Where(t => !string.IsNullOrEmpty(t)).Distinct(StringComparer.Ordinal).ToList();
-                types.Sort(StringComparer.Ordinal);
-                entry.ItemTypes = types;
-            }
+                entry.ItemTypes = new List<string>(item.itemTypes);
 
             // Capture tag diffs vs factory baseline (deterministic sorted key order for reliable merging).
             if (item.state?.dict != null)
@@ -568,7 +578,8 @@ namespace ArtisanWorkshop
                     if (TransientTagExclusions.Contains(key)) continue;
                     TagState state = item.state.dict[key];
                     var captured = CaptureTag(key, state);
-                    if (baseline?.Tags != null && baseline.Tags.TryGetValue(key, out var baseTag) && captured.ValueEquals(baseTag))
+                    if (baseline?.Tags != null && !KeepExplicitTag(key) &&
+                        baseline.Tags.TryGetValue(key, out var baseTag) && captured.ValueEquals(baseTag))
                         continue;
                     diffs.Add(captured);
                 }
@@ -578,9 +589,12 @@ namespace ArtisanWorkshop
                     {
                         if (TransientTagExclusions.Contains(pair.Key)) continue;
                         if (item.state.dict.ContainsKey(pair.Key)) continue;
-                        if (pair.Value.Enabled)
-                            diffs.Add(new SealedTag { Key = pair.Key, Enabled = false });
+                        diffs.Add(new SealedTag { Key = pair.Key, Removed = true });
                     }
+                    // Native creation may temporarily legalize an item before its saved state is applied.
+                    foreach (string key in FactoryPermitTags)
+                        if (!item.state.dict.ContainsKey(key) && !baseline.Tags.ContainsKey(key))
+                            diffs.Add(new SealedTag { Key = key, Removed = true });
                 }
                 if (diffs.Count > 0) entry.Tags = diffs;
             }
@@ -611,8 +625,10 @@ namespace ArtisanWorkshop
         private static SealedTag CaptureTag(string key, TagState state) => new SealedTag
         {
             Key = key,
+            Identifier = state.identifier,
+            Display = state.identifierName,
             Enabled = state.IsEnabled(),
-            StringValue = string.IsNullOrEmpty(state.valueString) ? null : state.valueString,
+            StringValue = state.valueString,
             IntValue = state.valueInt,
             FloatValue = state.valueFloat,
             LongValue = state.valueLong,
@@ -620,23 +636,20 @@ namespace ArtisanWorkshop
             BoolValue = state.valueBool
         };
 
-        private static SealedFeature CaptureFeature(ItemFeature f)
-        {
-            int fakeMod = f.GetFakeValueModifier();
-            int curMod = f.GetCurrentValueMod();
-            bool usePre = !f.useCondition && (f.IsExposed() ? fakeMod != 0 : (fakeMod != 0 && curMod == fakeMod));
-            var sf = new SealedFeature
+        private static SealedFeature CaptureFeature(ItemFeature f) =>
+            new SealedFeature
             {
+                ExactState = true,
                 Id = f.identifier,
                 Category = f.category,
                 FeatureType = (int)f.featureType,
                 ValueStage = (int)f.valueStage,
-                PublicDisplay = f.useCondition ? null : f.GetBaseFakeDisplay(),
-                ActualDisplay = f.useCondition ? null : f.GetBaseRealDisplay(),
-                Tool = string.IsNullOrEmpty(f.GetToolNeeded()) ? null : f.GetToolNeeded(),
-                ValueModifier = f.useCondition ? 0 : f.GetActualValueModifier(),
-                PreExposeValueModifier = f.useCondition ? 0 : fakeMod,
-                UsePreExposeValue = usePre,
+                PublicDisplay = (string)FeaturePublicDisplay.GetValue(f),
+                ActualDisplay = (string)FeatureActualDisplay.GetValue(f),
+                Tool = f.GetToolNeeded(),
+                ValueModifier = (int)FeatureValueModifier.GetValue(f),
+                PreExposeValueModifier = (int)FeaturePreExposeValueModifier.GetValue(f),
+                UsePreExposeValue = (bool)FeatureUsePreExposeValue.GetValue(f),
                 UseCondition = f.useCondition,
                 Exposed = f.IsExposed(),
                 Discovered = f.IsFeatureDiscovered(),
@@ -644,28 +657,12 @@ namespace ArtisanWorkshop
                 Exposable = f.isExposable,
                 PublicHidden = f.isPublicHidden,
                 CustomInt1 = f.customIntValue1,
-                Disabled = f.isDisabled
+                Disabled = f.isDisabled,
+                InitiallyHidden = !f.IsInitiallyShown(),
+                IsExposing = f.isExposing,
+                Real = CaptureCondition(f.realCondition),
+                Fake = CaptureCondition(f.fakeCondition)
             };
-            if (f.useCondition)
-            {
-                if (f.realCondition != null)
-                {
-                    sf.RealConditionId = f.realCondition.identifier;
-                    sf.RealConditionMod = f.realCondition.modValue;
-                    sf.RealConditionDisplay = f.realCondition.display;
-                    sf.RealConditionCompare = f.realCondition.compareValue;
-                }
-                if (f.fakeCondition != null)
-                {
-                    sf.FakeConditionId = f.fakeCondition.identifier;
-                    sf.FakeConditionMod = f.fakeCondition.modValue;
-                    sf.FakeConditionDisplay = f.fakeCondition.display;
-                    sf.FakeConditionCompare = f.fakeCondition.compareValue;
-                }
-            }
-            return sf;
-        }
-
         private static FactoryBaseline GetBaseline(string identifier)
         {
             if (string.IsNullOrEmpty(identifier)) return null;
@@ -692,7 +689,7 @@ namespace ArtisanWorkshop
                     FlavorText = sample.flavorText,
                     SpriteAtlasPath = sample.spriteAtlasPath,
                     SpritePath = sample.spritePath,
-                    ShapeSignature = sample.shape != null ? BuildShapeSignature(sample.shape) : null,
+                    Shape = sample.shape == null ? null : new GridShapeBuilder(sample.shape).Build(),
                     Tags = tags,
                     BuyerSnapshot = CaptureBuyerFactory(identifier, sample)
                 };
@@ -711,27 +708,19 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static string BuildShapeSignature(GridShape shape)
-        {
-            int w = shape.width;
-            int h = shape.height;
-            var chars = new char[w * h];
-            int idx = 0;
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
-                    chars[idx++] = shape.GetLocal(x, y) != 0 ? '1' : '0';
-            return new string(chars);
-        }
-
         internal static GameItem InstantiateEntry(SealedEntry entry, bool isOwned = true)
         {
+            if (entry.ExactState && !DirectoryMaster.Has<GameItem>(entry.Identifier)) return null;
             GameItem item = DirectoryMaster.Item(entry.Identifier, isOwned);
             if (item == null) return null;
 
             bool restored = false;
             try
             {
+                if (entry.ExactState && item.GetType().FullName != (entry.ItemClass ?? typeof(GameItemElement).FullName))
+                    throw new InvalidOperationException("Sealed item factory type changed: " + entry.Identifier);
                 RestoreEntryState(item, entry);
+                RestoreDescendants(item, entry, isOwned);
                 restored = true;
                 return item;
             }
@@ -744,9 +733,9 @@ namespace ArtisanWorkshop
         private static void RestoreEntryState(GameItem item, SealedEntry entry)
         {
             item.unitCount = Math.Max(1, entry.UnitCount);
-            if (entry.Name != null) item.name = entry.Name;
-            if (entry.ShortDescription != null) item.shortDescription = entry.ShortDescription;
-            if (entry.FlavorText != null) item.flavorText = entry.FlavorText;
+            if (entry.Name != null || (entry.LabelOverrides & 1) != 0) item.name = entry.Name;
+            if (entry.ShortDescription != null || (entry.LabelOverrides & 2) != 0) item.shortDescription = entry.ShortDescription;
+            if (entry.FlavorText != null || (entry.LabelOverrides & 4) != 0) item.flavorText = entry.FlavorText;
             item.unitValue = entry.UnitValue;
             item.unitBaseValue = entry.UnitBaseValue;
             item.lateUnitValue = entry.LateUnitValue;
@@ -755,13 +744,21 @@ namespace ArtisanWorkshop
             if (!string.IsNullOrEmpty(entry.SpriteAtlasPath) && !string.IsNullOrEmpty(entry.SpritePath))
                 item.SetSprite(entry.SpriteAtlasPath, entry.SpritePath);
 
-            if (entry.Shape != null && entry.Shape.Width > 0 && entry.Shape.Height > 0 &&
+            if (entry.Shape?.Cells != null)
+                item.SetShape(RestoreShape(entry.Shape));
+            else if (entry.Shape != null && entry.Shape.Width > 0 && entry.Shape.Height > 0 &&
                 !string.IsNullOrEmpty(entry.Shape.Data) &&
                 entry.Shape.Data.Length == entry.Shape.Width * entry.Shape.Height)
             {
                 item.SetShape(new GridShapeBuilder().SetData(entry.Shape.Data, entry.Shape.Width));
             }
 
+            if (entry.ModifiedShape != null)
+            {
+                item.modifiedShape = RestoreShape(entry.ModifiedShape);
+                item.modifiedXOrigin = entry.ModifiedXOrigin;
+                item.modifiedYOrigin = entry.ModifiedYOrigin;
+            }
             RestoreEntryTagsAndStatus(item, entry);
             RestoreEntryFeatures(item, entry);
             item.ValidateShapeState();
@@ -772,10 +769,36 @@ namespace ArtisanWorkshop
             if (entry.ItemTypes != null)
                 item.itemTypes = new List<string>(entry.ItemTypes);
 
+            if (entry.FullTags)
+            {
+                var state = new TagSystem();
+                foreach (string key in TransientTagExclusions)
+                    if (item.state.dict.TryGetValue(key, out var tag))
+                        state.dict.Add(key, tag);
+                item.state = state;
+            }
             if (entry.Tags != null)
             {
                 foreach (var t in entry.Tags)
                 {
+                    if (t.Removed)
+                    {
+                        item.state.dict.Remove(t.Key);
+                        continue;
+                    }
+                    if (entry.ExactState)
+                    {
+                        item.state.dict[t.Key] = new TagState(t.Identifier, t.Display)
+                        {
+                            valueString = t.StringValue,
+                            valueInt = t.IntValue,
+                            valueFloat = t.FloatValue,
+                            valueLong = t.LongValue,
+                            valueDouble = t.DoubleValue,
+                            valueBool = t.BoolValue
+                        }.SetEnabled(t.Enabled);
+                        continue;
+                    }
                     item.ModifyTag(t.Key, state =>
                     {
                         if (t.Enabled) state.Enable();
@@ -788,6 +811,14 @@ namespace ArtisanWorkshop
                         state.SetBool(t.BoolValue);
                     }, skipValidate: true);
                 }
+            }
+
+            if (entry.ExactState)
+            {
+                item.modifiedState = item.state;
+                if (ContrabandHelper.IsContraband(item) && ContrabandHelper.GetContrabandLevel(item) > 0)
+                    PermitHelper.OnNewItemCreated(item);
+                return;
             }
 
             if (entry.StolenHeat > 0)
@@ -834,8 +865,8 @@ namespace ArtisanWorkshop
         {
             var feature = new ItemFeature((ItemFeature.FeatureType)sf.FeatureType)
             {
-                identifier = sf.Id ?? "",
-                category = sf.Category ?? "",
+                identifier = sf.ExactState ? sf.Id : sf.Id ?? "",
+                category = sf.ExactState ? sf.Category : sf.Category ?? "",
                 valueStage = (ItemFeature.ValueStage)sf.ValueStage,
                 isFeatureMatch = sf.FeatureMatch,
                 isExposable = sf.Exposable,
@@ -848,6 +879,20 @@ namespace ArtisanWorkshop
 
             // Set the saved flag while the feature has no condition action to execute.
             if (sf.Exposed) feature.SetExposed(true);
+            if (sf.ExactState)
+            {
+                feature.SetPublicDisplay(sf.PublicDisplay);
+                feature.SetActualDisplay(sf.ActualDisplay);
+                feature.SetValueModifier(sf.ValueModifier);
+                feature.SetPreExposedValueMod(sf.PreExposeValueModifier, sf.UsePreExposeValue);
+                feature.SetTool(sf.Tool);
+                FeatureInitiallyShown.SetValue(feature, !sf.InitiallyHidden);
+                feature.isExposing = sf.IsExposing;
+                feature.useCondition = sf.UseCondition;
+                feature.realCondition = RestoreCondition(sf.Real);
+                feature.fakeCondition = RestoreCondition(sf.Fake);
+                return feature;
+            }
             if (sf.UseCondition)
             {
                 ItemCondition real = ResolveCondition(sf.Category, sf.RealConditionId, sf.RealConditionDisplay,
@@ -1107,12 +1152,27 @@ namespace ArtisanWorkshop
             {
                 if (entry.Quantity <= 0) continue;
                 total += EvaluateEntryValue(entry, activeEvents, applyRetailMarkup: false, extraMarketMod: 0L,
-                    applyContrabandMarkup, applyStolenDiscount: false) * entry.Quantity;
+                    applyContrabandMarkup, applyStolenDiscount: false, includeLockedChildren: true) * entry.Quantity;
             }
             return total;
         }
 
         private static long EvaluateEntryValue(SealedEntry entry, List<StoreEvent> activeEvents,
+            bool applyRetailMarkup, long extraMarketMod, bool applyContrabandMarkup, bool applyStolenDiscount,
+            bool includeLockedChildren = false)
+        {
+            long value = EvaluateSingleEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
+                applyContrabandMarkup, applyStolenDiscount);
+            // Native child pricing visits the flat child tree and checks the lock tag on each item.
+            if (entry.Descendants != null)
+                foreach (SealedChild child in ReadDescendants(entry))
+                    if (includeLockedChildren || !child.BehindLock)
+                        value += EvaluateSingleEntryValue(child.Entry, activeEvents, applyRetailMarkup, extraMarketMod,
+                            applyContrabandMarkup, applyStolenDiscount);
+            return value;
+        }
+
+        private static long EvaluateSingleEntryValue(SealedEntry entry, List<StoreEvent> activeEvents,
             bool applyRetailMarkup, long extraMarketMod, bool applyContrabandMarkup, bool applyStolenDiscount)
         {
             long totalBase = entry.UnitValue + entry.ComplexValue;
@@ -1229,6 +1289,11 @@ namespace ArtisanWorkshop
                 probe = InstantiateEntry(entry, isOwned: true);
                 restored = Stopwatch.GetTimestamp();
                 return probe != null && client.IsClientBuyingThisItem(probe);
+            }
+            catch (Exception error) when (probe == null && entry.ExactState)
+            {
+                Debug.LogWarning("[ArtisanWorkshop] Cannot restore a sealed item for buyer inspection: " + error.Message);
+                return false;
             }
             finally
             {
@@ -1366,7 +1431,7 @@ namespace ArtisanWorkshop
             foreach (var entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
-                long preFinal = EvaluateEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
+                long preFinal = EvaluateSingleEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
                     applyContrabandMarkup, applyStolenDiscount: false);
                 int entrySoldValue = (int)GameItem.CheckValueSafe((long)Math.Round(preFinal * outerFinalFactor));
                 GameItem probe = null;
@@ -1374,17 +1439,15 @@ namespace ArtisanWorkshop
                 {
                     probe = InstantiateEntry(entry, isOwned: false);
                     if (probe == null) continue;
-                    PackCompatibility.SetActiveSealedProbe(probe, entrySoldValue);
-                    for (int i = 0; i < entry.Quantity; i++)
+                    ApplySealedSaleChecks(secData, currentClient, isBarter, probe, entrySoldValue, entry.Quantity);
+                    if (entry.Descendants == null) continue;
+                    foreach (GameItem child in probe.FindAllChildItems())
                     {
-                        if (!isBarter) StoreReputation.CheckSoldNaloxgone(probe);
-                        secData.CheckSoldContraband(probe, currentClient);
-                        secData.CheckSoldDirtyWater(probe, currentClient);
-                        if (!isBarter)
-                        {
-                            secData.CheckSoldEndangermentItem(probe, currentClient);
-                            AmmoBoxHelper.CheckSoldAmmoBox(probe, currentClient);
-                        }
+                        if (child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
+                        long childValue = child.GetCurrentValue(useRetailMarkup: applyRetailMarkup, withChild: false,
+                            includeEvents: !isVending, forceMarkup: applyRetailMarkup, extraMarketMod: extraMarketMod);
+                        int soldValue = (int)GameItem.CheckValueSafe((long)Math.Round(childValue * outerFinalFactor));
+                        ApplySealedSaleChecks(secData, currentClient, isBarter, child, soldValue, entry.Quantity);
                     }
                 }
                 finally
@@ -1392,6 +1455,21 @@ namespace ArtisanWorkshop
                     PackCompatibility.ClearActiveSealedProbe();
                     probe?.Destroy();
                 }
+            }
+        }
+
+        private static void ApplySealedSaleChecks(SecData secData, StoreClient client, bool isBarter, GameItem probe,
+            int soldValue, int quantity)
+        {
+            PackCompatibility.SetActiveSealedProbe(probe, soldValue);
+            for (int i = 0; i < quantity; i++)
+            {
+                if (!isBarter) StoreReputation.CheckSoldNaloxgone(probe);
+                secData.CheckSoldContraband(probe, client);
+                secData.CheckSoldDirtyWater(probe, client);
+                if (isBarter) continue;
+                secData.CheckSoldEndangermentItem(probe, client);
+                AmmoBoxHelper.CheckSoldAmmoBox(probe, client);
             }
         }
 
@@ -1403,7 +1481,9 @@ namespace ArtisanWorkshop
             foreach (var entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
-                if (entry.StolenHeat > 0 || entry.ContrabandLevel > 0)
+                if (entry.StolenHeat > 0 || entry.ContrabandLevel > 0 ||
+                    (entry.Descendants != null && ReadDescendants(entry).Any(child =>
+                        child.Entry.StolenHeat > 0 || child.Entry.ContrabandLevel > 0)))
                 {
                     PlayerStore.Instance.soldStolenOrContrabandThisRun = true;
                     return;

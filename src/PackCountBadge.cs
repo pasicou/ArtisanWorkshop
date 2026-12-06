@@ -93,8 +93,7 @@ namespace ArtisanWorkshop
             capacity = 0;
             if (item == null || item.isDebugMenu) return false;
 
-            if (!PackContentsView.TryRead(item, out var view)) return false;
-            count = view.CountUnits();
+            if (!PackContentsView.TryCount(item, out count)) return false;
             var recipe = PackagingRecipe.FindByOutputId(item.identifier);
             capacity = recipe != null && !recipe.UsesGridPacking ? recipe.Count : 0;
             return true;

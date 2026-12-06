@@ -74,7 +74,7 @@ namespace ArtisanWorkshop
                     bool hasBlendable = false;
                     foreach (var entry in payload.Entries)
                     {
-                        if (entry.Quantity > 0 && entry.HasTag(ChemicalHelper.BLENDABLE_TAG))
+                        if (entry.Quantity > 0 && entry.Descendants == null && entry.HasTag(ChemicalHelper.BLENDABLE_TAG))
                         {
                             hasBlendable = true;
                             break;
@@ -100,7 +100,7 @@ namespace ArtisanWorkshop
             if (SealedPacks.TryGetPayload(item, out var payload))
             {
                 foreach (var entry in payload.Entries)
-                    if (entry.Quantity > 0 && entry.HasTag(ChemicalHelper.BLENDABLE_TAG)) return true;
+                    if (entry.Quantity > 0 && entry.Descendants == null && entry.HasTag(ChemicalHelper.BLENDABLE_TAG)) return true;
                 return false;
             }
             return false;
@@ -211,7 +211,7 @@ namespace ArtisanWorkshop
 
             foreach (var entry in payload.Entries)
             {
-                if (entry.Quantity <= 0 || !entry.HasTag(ChemicalHelper.BLENDABLE_TAG)) continue;
+                if (entry.Quantity <= 0 || entry.Descendants != null || !entry.HasTag(ChemicalHelper.BLENDABLE_TAG)) continue;
 
                 var unitParts = new List<(string id, int amount)>();
                 long unitVolume = 0L;

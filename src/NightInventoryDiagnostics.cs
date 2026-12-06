@@ -231,7 +231,7 @@ namespace ArtisanWorkshop
 
         private static int? CountPack(GameItem item)
         {
-            if (PackContentsView.TryRead(item, out var view)) return view.CountUnits();
+            if (PackContentsView.TryCount(item, out int count)) return count;
             if (SealedPacks.IsRegisteredSealedId(item.identifier))
                 return item.IsTag(SealedPacks.PayloadTag) ? (int?)null : 0;
             return PackHeat.IsWorkshopNativePack(item) ? (int?)CountUnits(item.FindAllChildItems()) : null;
