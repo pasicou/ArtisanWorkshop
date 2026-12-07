@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "El interruptor está junto al empaquetado automático en la máquina. Se aplica de inmediato a los paquetes nuevos de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio.",
+          "text": "El interruptor está debajo del empaquetado automático. Se aplica de inmediato a los paquetes nuevos de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

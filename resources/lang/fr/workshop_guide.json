@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "L’option se trouve à côté de l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit.",
+          "text": "L’option se trouve sous l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

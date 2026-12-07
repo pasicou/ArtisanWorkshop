@@ -469,7 +469,7 @@ function Build-BookJson([string]$lang) {
         $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
             (New-Heading 'st_opt_h' '优化项' 72 9.4 16 '#853737'),
             (New-Heading 'st_3' '· 密封包装（默认关闭）' 92 9.3 14 '#853737'),
-            (New-Body 'st_3b' '在打包机内「自动打包」旁切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。' 108 62 8.2),
+            (New-Body 'st_3b' '在打包机内「自动打包」下方切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。' 108 62 8.2),
             (New-Heading 'st_4' '· 容器悬停估价（默认关闭 · 优化项）' 176 9.3 14 '#853737'),
             (New-Body 'st_4b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 192 26 8.2),
             (New-Heading 'st_5' '· 容器按需估价（默认关闭 · 优化项）' 224 9.3 14 '#853737'),
@@ -498,7 +498,7 @@ function Build-BookJson([string]$lang) {
         $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
             (New-Heading 'st_opt_h' 'Performance Options' 72 8.9 16 '#853737'),
             (New-Heading 'st_3' '· Seal Packs (Off)' 92 8.8 14 '#853737'),
-            (New-Body 'st_3b' 'Switch beside Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. Activate the pack to unpack everything once there is enough space.' 108 82 7.5),
+            (New-Body 'st_3b' 'Switch below Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. Activate the pack to unpack everything once there is enough space.' 108 82 7.5),
             (New-Heading 'st_4' '· Container Tooltip Values (Off · Performance)' 196 8.8 14 '#853737'),
             (New-Body 'st_4b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 212 28 7.6),
             (New-Heading 'st_5' '· Container Estimates on Demand (Off · Performance)' 246 8.8 14 '#853737'),
