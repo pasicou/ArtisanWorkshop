@@ -79,16 +79,12 @@
       "text": "Sortie"
     },
     {
-      "key": "machine_panel_upgrade",
-      "text": "Extension"
-    },
-    {
       "key": "machine_upgrade_pure_ingot",
       "text": "Lingot de métal (pureté très élevée ou supérieure)"
     },
     {
       "key": "machine_upgrade_material_tip",
-      "text": "À placer d’abord dans l’emplacement Extension"
+      "text": "À glisser aussi sur la machine"
     },
     {
       "key": "machine_hardcore_power_desc",
