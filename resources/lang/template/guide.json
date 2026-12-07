@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "locale": "en-us",
+  "strings": [
+    {
+      "key": "guide.book.title",
+      "text": "Artisan Workshop Guide"
+    },
+    {
+      "key": "guide.item.name",
+      "text": "Artisan Workshop Guide"
+    },
+    {
+      "key": "guide.item.description",
+      "text": "Covers the Packaging Machine, workshop settings, and an illustrated recipe catalog."
+    },
+    {
+      "key": "guide.text.chapter_tab_hint",
+      "text": "Switch here"
+    },
+    {
+      "key": "guide.text.chapter_quickstart_label",
+      "text": "Quick Start"
+    },
+    {
+      "key": "guide.text.chapter_settings_label",
+      "text": "Settings"
+    },
+    {
+      "key": "guide.text.chapter_catalog_label",
+      "text": "Catalog"
+    },
+    {
+      "key": "guide.text.header",
+      "text": "Artisan Workshop Manual"
+    },
+    {
+      "key": "guide.title.qs_h1",
+      "text": "Quick Start"
+    },
+    {
+      "key": "guide.text.qs_h1",
+      "text": "Getting & Using the Machine"
+    },
+    {
+      "key": "guide.text.qs_b1",
+      "text": "Dr. Jackson brings a Packaging Machine on his first visit; if missed, it restocks randomly at his shop.\n\nLoad loose goods into Input on the left, press Pack once a batch is ready, and take finished packs from Output on the right. Packs can be sold whole, opened for loose items, or dragged onto targets to use materials one at a time.\n\nUse the right tabs to switch chapters and bottom arrows to turn pages."
+    },
+    {
+      "key": "guide.title.qs_h2",
+      "text": "Quick Start"
+    },
+    {
+      "key": "guide.text.qs_h2",
+      "text": "Fixed & Mixed Packing"
+    },
+    {
+      "key": "guide.text.qs_b2",
+      "text": "Fixed-count recipes pack by item count—for example, 6 rolls of toilet paper make one bundle.\n\nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.\nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;\non a tie, larger pieces are preferred."
+    },
+    {
+      "key": "guide.text.qs_h3",
+      "text": "Container Input & Crafting"
+    },
+    {
+      "key": "guide.text.qs_b3",
+      "text": "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; emptied source containers are cleared automatically.\n\nSix standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots."
+    },
+    {
+      "key": "guide.title.st_intro",
+      "text": "Packing Modes"
+    },
+    {
+      "key": "guide.text.st_intro",
+      "text": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply."
+    },
+    {
+      "key": "guide.text.st_op_h",
+      "text": "Controls"
+    },
+    {
+      "key": "guide.text.st_1",
+      "text": "· Double-Click to Unpack New Packs (Off)"
+    },
+    {
+      "key": "guide.text.st_1b",
+      "text": "Regular packs open a window for taking items out one by one.\nWhen enabled, newly created container packs empty all contents on double-click while older packs keep their original behavior. If a pack stays put, free up inventory space and try again."
+    },
+    {
+      "key": "guide.text.st_2",
+      "text": "· Discard Empty Packs (On)"
+    },
+    {
+      "key": "guide.text.st_2b",
+      "text": "Automatically clears empty workshop packs after the last item is taken or used.\nTurn off to keep empty packs for reuse."
+    },
+    {
+      "key": "guide.title.st_opt_h",
+      "text": "Packing Modes"
+    },
+    {
+      "key": "guide.text.st_opt_h",
+      "text": "Performance Options"
+    },
+    {
+      "key": "guide.text.st_3",
+      "text": "· Seal Packs (Off)"
+    },
+    {
+      "key": "guide.text.st_3b",
+      "text": "Switch beside Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. Activate the pack to unpack everything once there is enough space."
+    },
+    {
+      "key": "guide.text.st_4",
+      "text": "· Container Tooltip Values (Off · Performance)"
+    },
+    {
+      "key": "guide.text.st_4b",
+      "text": "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers."
+    },
+    {
+      "key": "guide.text.st_5",
+      "text": "· Container Estimates on Demand (Off · Performance)"
+    },
+    {
+      "key": "guide.text.st_5b",
+      "text": "Stronger optimization. Hold Left Alt while hovering to show estimated value; barter quotes still display normally.\nOverrides the option above when both are enabled."
+    },
+    {
+      "key": "guide.title.hc_1",
+      "text": "Hardcore Packaging"
+    },
+    {
+      "key": "guide.text.hc_1",
+      "text": "Off by default. Main menu changes apply on load; in-game changes require restarting.\n\nStandard mode costs 150 with 18×10 grids. Hardcore mode costs 550 and starts at 6×6 on both sides.\n\n· Power: Insert a battery or power source (including Current Converter) left of Pack; each pack uses 2 power.\n· Upgrades: Drag any Metal Ingot onto the machine (1 per upgrade, 8 times to 18×10). Steps 4 and 8 add 2 rows; the rest add 2 columns."
+    },
+    {
+      "key": "guide.text.hc_warn",
+      "text": "Before Switching: Empty Input, Output, and Battery slots (and remove the guide if slotted) on every Packaging Machine, then save."
+    },
+    {
+      "key": "guide.title.ot_h1",
+      "text": "Other Features"
+    },
+    {
+      "key": "guide.text.ot_h1",
+      "text": "Immediate (on Apply)"
+    },
+    {
+      "key": "guide.text.ot_b1",
+      "text": "· Chem Finisher Pack Recipes (On)\nAdds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.\nTurning this off pauses packs and keeps your selection."
+    },
+    {
+      "key": "guide.text.ot_h2",
+      "text": "Before Loading Save (All Off; Restart In-Game)"
+    },
+    {
+      "key": "guide.text.ot_b2",
+      "text": "· Absolute Pure Grade\n100% pure medicine and brewed coffee can earn Absolute Pure (+250% value, Luxury tag).\n\n· Zyanide & Birth Control Crafting\nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n\n· Multi-Filter Water Containers\nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n\n· RAS Water Tank Expansion\nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled."
+    },
+    {
+      "key": "guide.title.toc_intro",
+      "text": "Index"
+    },
+    {
+      "key": "guide.text.toc_intro",
+      "text": "Select a category below to jump to its first page, or use the bottom arrows to browse.\nPacking pages show 1 sample input (count badge) → output; mixed-size packs show largest size + MAX."
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_original",
+      "text": "1. Original Items"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_vanilla",
+      "text": "2. Vanilla Item Recipes"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_food",
+      "text": "3. Food (13)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_drinks",
+      "text": "4. Drinks (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_produce",
+      "text": "5. Produce (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_farming",
+      "text": "6. Farming & Brewing (10)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_household",
+      "text": "7. Household (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_water",
+      "text": "8. Water Supplies (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_medical",
+      "text": "9. Medical (23)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_industrial",
+      "text": "10. Industrial Materials (12)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_weapons",
+      "text": "11. Weapons & Ammunition (9)"
+    },
+    {
+      "key": "guide.title.orig_txt",
+      "text": "1. Original Items"
+    },
+    {
+      "key": "guide.text.orig_txt",
+      "text": "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: Select it in the Chem Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore."
+    },
+    {
+      "key": "guide.title.van_note",
+      "text": "2. Vanilla Item Recipes"
+    },
+    {
+      "key": "guide.text.van_note",
+      "text": "Requires Zyanide & Birth Control Crafting. Opening the shop also delivers formula notes on the counter (flowchart on next page)."
+    },
+    {
+      "key": "guide.text.van_h1",
+      "text": "Zyanide Pills"
+    },
+    {
+      "key": "guide.text.van_b1",
+      "text": "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.\n2. Blend slag, add acid, heat to 85–95°C for Yellow Crystal Extract.\n3. Cool to 45–55°C and add base (some base must remain after neutralizing acid).\n4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill)."
+    },
+    {
+      "key": "guide.text.van_h2",
+      "text": "Birth Control Pills"
+    },
+    {
+      "key": "guide.text.van_b2",
+      "text": "1. Blend Yeast (2 mL) or Super Yeast (4 mL); prepare plant matter liquid (e.g. meal caps).\n2. Mix plant matter and yeast component at ~8:1; ferment at 28–40°C.\n3. Heat the same container to 45–55°C to convert into contraceptive.\n4. Filter with a standard water filter, dry in evaporator, press (0.1 mL/pill)."
+    },
+    {
+      "key": "guide.title.van_fig",
+      "text": "2. Vanilla Recipes · Flow"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p1_img",
+      "text": "3. Food (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p2_img",
+      "text": "3. Food (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p3_img",
+      "text": "3. Food (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p1_img",
+      "text": "4. Drinks"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p1_img",
+      "text": "5. Produce (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p2_img",
+      "text": "5. Produce (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p1_img",
+      "text": "6. Farming & Brewing (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p2_img",
+      "text": "6. Farming & Brewing (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p1_img",
+      "text": "7. Household (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p2_img",
+      "text": "7. Household (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p1_img",
+      "text": "8. Water Supplies"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p1_img",
+      "text": "9. Medical (1/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p2_img",
+      "text": "9. Medical (2/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p3_img",
+      "text": "9. Medical (3/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p4_img",
+      "text": "9. Medical (4/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p5_img",
+      "text": "9. Medical (5/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p1_img",
+      "text": "10. Industrial Materials (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p2_img",
+      "text": "10. Industrial Materials (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p3_img",
+      "text": "10. Industrial Materials (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p1_img",
+      "text": "11. Weapons & Ammunition (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p2_img",
+      "text": "11. Weapons & Ammunition (2/2)"
+    }
+  ]
+}

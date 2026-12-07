@@ -1306,6 +1306,66 @@ STRINGS = {
 # Official-aligned pack names for all 70 active recipes in packaging.tsv
 # Keyed by output_id (resolved from TSV: col[9] or f"artisan_workshop_{input}_pack")
 PACK_NAMES = {
+    "artisan_workshop_heavy_pistol_ammo_pack": {
+        "zh-cn": "10毫米弹药箱", "en-us": "10mm Ammo Box", "fr": "Boîte de munitions de 10 mm",
+        "de": "10-mm-Munitionsschachtel", "ja": "10mm弾薬箱", "pl": "Pudełko amunicji 10 mm",
+        "ru": "Коробка патронов 10 мм", "es": "Caja de munición de 10 mm",
+    },
+    "artisan_workshop_heavy_pistol_ammo_p_pack": {
+        "zh-cn": "10毫米弹药箱（穿甲）", "en-us": "10mm Ammo Box (AP)", "fr": "Boîte de munitions perforantes de 10 mm",
+        "de": "10-mm-Munitionsschachtel (panzerbrechend)", "ja": "10mm弾薬箱（徹甲）", "pl": "Pudełko amunicji przeciwpancernej 10 mm",
+        "ru": "Коробка бронебойных патронов 10 мм", "es": "Caja de munición perforante de 10 mm",
+    },
+    "artisan_workshop_heavy_pistol_ammo_nl_pack": {
+        "zh-cn": "10毫米弹药箱（非致命）", "en-us": "10mm Ammo Box (Non-Lethal)", "fr": "Boîte de munitions non létales de 10 mm",
+        "de": "10-mm-Munitionsschachtel (nicht tödlich)", "ja": "10mm弾薬箱（非致死）", "pl": "Pudełko amunicji nieśmiercionośnej 10 mm",
+        "ru": "Коробка нелетальных патронов 10 мм", "es": "Caja de munición no letal de 10 mm",
+    },
+    "artisan_workshop_small_pistol_ammo_pack": {
+        "zh-cn": "22 SR弹药盒", "en-us": "22 SR Ammo Box", "fr": "Boîte de munitions 22 SR",
+        "de": "22-SR-Munitionsschachtel", "ja": "22 SR弾薬箱", "pl": "Pudełko amunicji 22 SR",
+        "ru": "Коробка патронов 22 SR", "es": "Caja de munición 22 SR",
+    },
+    "artisan_workshop_small_pistol_ammo_p_pack": {
+        "zh-cn": "22 SR弹药盒（穿甲）", "en-us": "22 SR Ammo Box (AP)", "fr": "Boîte de munitions perforantes 22 SR",
+        "de": "22-SR-Munitionsschachtel (panzerbrechend)", "ja": "22 SR弾薬箱（徹甲）", "pl": "Pudełko amunicji przeciwpancernej 22 SR",
+        "ru": "Коробка бронебойных патронов 22 SR", "es": "Caja de munición perforante 22 SR",
+    },
+    "artisan_workshop_small_pistol_ammo_nl_pack": {
+        "zh-cn": "22 SR弹药盒（非致命）", "en-us": "22 SR Ammo Box (Non-Lethal)", "fr": "Boîte de munitions non létales 22 SR",
+        "de": "22-SR-Munitionsschachtel (nicht tödlich)", "ja": "22 SR弾薬箱（非致死）", "pl": "Pudełko amunicji nieśmiercionośnej 22 SR",
+        "ru": "Коробка нелетальных патронов 22 SR", "es": "Caja de munición no letal 22 SR",
+    },
+    "artisan_workshop_yellow_crystal_slag_pack": {
+        "zh-cn": "袋装黄晶矿渣", "en-us": "Bag of Yellow Crystal Slag", "fr": "Sac de scories de cristal jaune",
+        "de": "Beutel mit Gelbkristallschlacke", "ja": "黄晶スラグの袋詰め", "pl": "Worek żużlu z żółtych kryształów",
+        "ru": "Мешок шлака жёлтых кристаллов", "es": "Saco de escoria de cristal amarillo",
+    },
+    "artisan_workshop_junk_pack": {
+        "zh-cn": "垃圾堆", "en-us": "Pile of Junk", "fr": "Tas de rebuts",
+        "de": "Schrotthaufen", "ja": "ガラクタの山", "pl": "Stos rupieci",
+        "ru": "Куча хлама", "es": "Montón de chatarra",
+    },
+    "artisan_workshop_pipe_weapon_pack": {
+        "zh-cn": "一捆水管", "en-us": "Bundle of Water Pipes", "fr": "Fagot de tuyaux",
+        "de": "Bündel Wasserrohre", "ja": "水道管の束", "pl": "Wiązka rur wodnych",
+        "ru": "Связка водопроводных труб", "es": "Atado de tuberías de agua",
+    },
+    "artisan_workshop_combat_knife_pack": {
+        "zh-cn": "战斗匕首连鞘", "en-us": "Sheathed Combat Knives", "fr": "Couteaux de combat avec étuis",
+        "de": "Kampfmesser in Scheiden", "ja": "鞘付きコンバットナイフ", "pl": "Noże bojowe w pochwach",
+        "ru": "Боевые ножи в ножнах", "es": "Cuchillos de combate con funda",
+    },
+    "artisan_workshop_combat_machete_pack": {
+        "zh-cn": "战斗砍刀连鞘", "en-us": "Sheathed Combat Machetes", "fr": "Machettes de combat avec étuis",
+        "de": "Kampfmacheten in Scheiden", "ja": "鞘付きコンバットマチェテ", "pl": "Maczety bojowe w pochwach",
+        "ru": "Боевые мачете в ножнах", "es": "Machetes de combate con funda",
+    },
+    "artisan_workshop_common_medical_pack": {
+        "zh-cn": "专业医疗用品（普通）", "en-us": "Pro Medical Supplies (Common)", "fr": "Matériel médical pro (courant)",
+        "de": "Profi-Medizinbedarf (regulär)", "ja": "業務用医療用品（一般）", "pl": "Profesjonalne środki medyczne (zwykłe)",
+        "ru": "Профессиональные медматериалы (обычные)", "es": "Suministros médicos profesionales (comunes)",
+    },
     "artisan_workshop_fat_meat_pack": {
         "zh-cn": "五花肉", "en-us": "Pack of Animal Fat", "fr": "Paquet de graisse animale",
         "de": "Packung Tierfett", "ja": "動物性脂肪パック", "pl": "Paczka tłuszczu zwierzęcego",
@@ -1703,22 +1763,21 @@ Community translations can be added without modifying the mod DLL.
 ## Translation packs
 
 The mod's `Localization/en.csv` lists the game text keys, including item names,
-pack names, menu labels, and settings. Keep the keys and format placeholders
+pack names, menu labels, settings, and the manual's `guide.*` keys. Keep the keys and format placeholders
 such as `{0}` and `{1}` intact when translating. The game loads its mod CSV files
 by locale. A translation pack can supply these keys to the `artisan_workshop`
 localization table (Steam Workshop ID `3844812991`). For example, Probably Stolen
 Korean Translation Pack uses its own `pskb__` catalogs to populate that table.
 
 ## Personal translations and overrides
-1. Copy `ui.json`, `items.json`, `packs.json`, and `settings.json` from `lang/template/` into your game's mod data folder:
+1. Copy the JSON catalogs you want to translate, including `guide.json` for the manual, from `lang/template/` into your game's mod data folder:
    `ModData/artisan_workshop/lang/<locale_code>/`
    (for example `ko`, `pt-br`, `it`, or any built-in code to override strings).
 2. Translate the `"text"` fields only; keep `"key"` and `{0}`, `{1}`, `{2}` placeholders intact.
-3. Optional: copy `lang/en-us/workshop_guide.json` to `ModData/artisan_workshop/lang/<locale_code>/workshop_guide.json` to translate the in-game manual as well.
+3. Optional: copy `lang/en-us/workshop_guide.json` to `ModData/artisan_workshop/lang/<locale_code>/workshop_guide.json` if you also need to adjust the manual's layout.
 
 Personal JSON takes priority over the mod's game localization table. Use the exact
-selected locale code for a new locale. The manual uses its own JSON because it also
-defines page layout and illustrations.
+selected locale code for a new locale.
 """
 
 
@@ -1784,8 +1843,8 @@ def validate() -> None:
                 raise ValueError(f"Empty pack name: {pid} [{loc}]")
 
 
-def locale_groups(locale: str, active_packs: list) -> dict:
-    groups = {"ui": {}, "items": {}, "settings": {}, "packs": {}}
+def locale_groups(locale: str, active_packs: list, guide: dict) -> dict:
+    groups = {"ui": {}, "items": {}, "settings": {}, "packs": {}, "guide": guide}
     for key, (group, locs) in STRINGS.items():
         groups[group][key] = locs[locale]
     groups["packs"] = {f"pack.{pid}": PACK_NAMES[pid][locale] for pid in active_packs}
@@ -1793,9 +1852,11 @@ def locale_groups(locale: str, active_packs: list) -> dict:
 
 
 def check_lang_files(active_packs: list) -> None:
+    guides = build_guides()
     for directory in (*LOCALES, "template"):
         locale = "en-us" if directory == "template" else directory
-        for group, expected in locale_groups(locale, active_packs).items():
+        book, guide = guides[locale]
+        for group, expected in locale_groups(locale, active_packs, guide).items():
             path = LANG_OUT / directory / f"{group}.json"
             payload = json.loads(path.read_text(encoding="utf-8-sig"))
             entries = payload["strings"]
@@ -1808,7 +1869,12 @@ def check_lang_files(active_packs: list) -> None:
                     f"Stale language catalog {path}: missing={sorted(expected.keys() - actual.keys())}, "
                     f"extra={sorted(actual.keys() - expected.keys())}, changed={changed}"
                 )
-    print(f"Translation catalogs: {len(LOCALES)} locales + template, {len(STRINGS)} strings + {len(active_packs)} pack names each")
+        if directory != "template":
+            path = LANG_OUT / directory / "workshop_guide.json"
+            if json.loads(path.read_text(encoding="utf-8-sig")) != book:
+                raise ValueError(f"Stale guide layout or localization keys: {path}")
+    print(f"Translation catalogs: {len(LOCALES)} locales + template, {len(STRINGS)} core strings + "
+          f"{len(active_packs)} pack names + {len(guides['en-us'][1])} guide keys each")
 
 
 def build_guide_for_locale(locale: str, base_zh: dict, base_en: dict) -> dict:
@@ -1849,6 +1915,53 @@ def build_guide_for_locale(locale: str, base_zh: dict, base_en: dict) -> dict:
     return book
 
 
+def key_guide_text(book: dict) -> dict:
+    strings = {}
+
+    def key_field(data, field, key, loc_field="loc"):
+        text = data[field]
+        if not text or strings.setdefault(key, text) != text:
+            raise ValueError(f"Missing or conflicting guide text for {key}")
+        data[loc_field] = key
+
+    def key_elements(elements, title_key=None):
+        for element in elements:
+            if not element.get("text"):
+                continue
+            identifier = element["id"]
+            key = title_key if identifier == "title" else f"guide.text.{identifier}"
+            key_field(element, "text", key)
+
+    key_field(book, "title", "guide.book.title", "titleLoc")
+    key_field(book["item"], "name", "guide.item.name", "nameLoc")
+    key_field(book["item"], "description", "guide.item.description", "descriptionLoc")
+    key_elements(book["chrome"])
+    for template in book["templates"]:
+        key_elements(template["elements"])
+    for page in book["pages"]:
+        # Derive the title key from a stable content ID, so inserting a page does not renumber keys.
+        content_id = next(element["id"] for element in page["elements"] if element["id"] not in ("header", "title"))
+        key_elements(page["elements"], f"guide.title.{content_id}")
+    return strings
+
+
+def build_guides() -> dict:
+    base_zh = json.loads((BOOKS_DIR / "zh-cn" / "workshop_guide.json").read_text(encoding="utf-8-sig"))
+    base_en = json.loads((BOOKS_DIR / "en-us" / "workshop_guide.json").read_text(encoding="utf-8-sig"))
+    guides = {}
+    for locale in LOCALES:
+        book = build_guide_for_locale(locale, base_zh, base_en)
+        guides[locale] = (book, key_guide_text(book))
+    reference = guides["en-us"][1]
+    for locale, (_, strings) in guides.items():
+        if strings.keys() != reference.keys():
+            raise ValueError(f"Guide keys differ from English for {locale}")
+        for key, text in strings.items():
+            if placeholders(text) != placeholders(reference[key]):
+                raise ValueError(f"Guide placeholder mismatch for {key} [{locale}]")
+    return guides
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check generated language catalogs without writing files")
@@ -1859,26 +1972,27 @@ def main() -> None:
         check_lang_files(active_packs)
         return
 
-    base_zh = json.loads((BOOKS_DIR / "zh-cn" / "workshop_guide.json").read_text(encoding="utf-8-sig"))
-    base_en = json.loads((BOOKS_DIR / "en-us" / "workshop_guide.json").read_text(encoding="utf-8-sig"))
+    guides = build_guides()
 
     for loc in LOCALES:
         loc_dir = LANG_OUT / loc
-        for group, mapping in locale_groups(loc, active_packs).items():
+        guide, strings = guides[loc]
+        for group, mapping in locale_groups(loc, active_packs, strings).items():
             write_lang_file(loc_dir / f"{group}.json", loc, mapping)
 
-        guide = build_guide_for_locale(loc, base_zh, base_en)
         write_json(loc_dir / "workshop_guide.json", guide)
         if loc in ("zh-cn", "en-us"):
             write_json(BOOKS_DIR / loc / "workshop_guide.json", guide)
 
     # Write contributor template folder (English reference)
     tpl_dir = LANG_OUT / "template"
-    for group, mapping in locale_groups("en-us", active_packs).items():
+    english, english_strings = guides["en-us"]
+    for group, mapping in locale_groups("en-us", active_packs, english_strings).items():
         write_lang_file(tpl_dir / f"{group}.json", "en-us", mapping)
     (tpl_dir / "README.md").write_text(TEMPLATE_README, encoding="utf-8")
 
-    print(f"Generated {len(LOCALES)} locales ({len(STRINGS)} core strings + {len(active_packs)} packs + {len(base_en['pages'])}-page guide each) + template OK.")
+    print(f"Generated {len(LOCALES)} locales ({len(STRINGS)} core strings + {len(active_packs)} packs + "
+          f"{len(english['pages'])}-page guide, {len(english_strings)} guide keys each) + template OK.")
 
 
 if __name__ == "__main__":

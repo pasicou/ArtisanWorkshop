@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "locale": "ja",
+  "strings": [
+    {
+      "key": "guide.book.title",
+      "text": "匠作工房ガイド"
+    },
+    {
+      "key": "guide.item.name",
+      "text": "匠作工房ガイド"
+    },
+    {
+      "key": "guide.item.description",
+      "text": "梱包機の使い方、工房設定、全レシピ図鑑をまとめたガイド。"
+    },
+    {
+      "key": "guide.text.chapter_tab_hint",
+      "text": "ここで切替"
+    },
+    {
+      "key": "guide.text.chapter_quickstart_label",
+      "text": "基本ガイド"
+    },
+    {
+      "key": "guide.text.chapter_settings_label",
+      "text": "設定"
+    },
+    {
+      "key": "guide.text.chapter_catalog_label",
+      "text": "レシピ図鑑"
+    },
+    {
+      "key": "guide.text.header",
+      "text": "匠作工房マニュアル"
+    },
+    {
+      "key": "guide.title.qs_h1",
+      "text": "基本ガイド"
+    },
+    {
+      "key": "guide.text.qs_h1",
+      "text": "入手と基本操作"
+    },
+    {
+      "key": "guide.text.qs_b1",
+      "text": "ジャックソン博士が初回来店時に梱包機を持参します。逃した場合は博士の店にランダムで入荷します。\n\n左の「投入」に品物を入れ、中央の「梱包」を押して右の「出力」から受け取ります。パックは丸ごと販売・開封できるほか、素材パックは対象へドラッグして1個ずつ消費できます。\n\n右タブで章を切り替え、下部矢印でページ送りします。"
+    },
+    {
+      "key": "guide.title.qs_h2",
+      "text": "基本ガイド"
+    },
+    {
+      "key": "guide.text.qs_h2",
+      "text": "固定個数と混載梱包"
+    },
+    {
+      "key": "guide.text.qs_b2",
+      "text": "通常レシピは個数単位で梱包します（例：トイレットペーパー6個で1パック）。\n\n生肉・魚切り身・ウナギや一部農産物は同系統のサイズ違いを混載でき、90%以上埋まると梱包可能です。\n例：6×6は33マス以上、4×4ウナギは15マス以上。同率時は大きい品物を優先します。"
+    },
+    {
+      "key": "guide.text.qs_h3",
+      "text": "容器ごと投入と合成"
+    },
+    {
+      "key": "guide.text.qs_b3",
+      "text": "浄水タブレットと水質試験紙は元の瓶や箱のまま投入でき、空になった元容器は自動消去されます。\n\n通常のろ過器6個は分解不可の「大型ろ過器」1個に合成され、ろ過器スロットへそのまま装着できます。"
+    },
+    {
+      "key": "guide.title.st_intro",
+      "text": "梱包モード"
+    },
+    {
+      "key": "guide.text.st_intro",
+      "text": "Esc → 設定 → 匠作工房。メニュー内の設定は「適用」で反映されます。"
+    },
+    {
+      "key": "guide.text.st_op_h",
+      "text": "操作設定"
+    },
+    {
+      "key": "guide.text.st_1",
+      "text": "・新規パックをダブルクリックで一括展開（初期オフ）"
+    },
+    {
+      "key": "guide.text.st_1b",
+      "text": "通常パックはウィンドウを開いて1個ずつ取り出します。\nオンにすると以降の容器パックはダブルクリックで全展開されます（既存パックは維持）。展開されない時は空きスペースを確保してください。"
+    },
+    {
+      "key": "guide.text.st_2",
+      "text": "・空になったパックを自動破棄（初期オン）"
+    },
+    {
+      "key": "guide.text.st_2b",
+      "text": "最後の1個を取り出すか使い切ると空パックを自動破棄します。\n空パックを再利用したい場合はオフにします。"
+    },
+    {
+      "key": "guide.title.st_opt_h",
+      "text": "梱包モード"
+    },
+    {
+      "key": "guide.text.st_opt_h",
+      "text": "最適化項目"
+    },
+    {
+      "key": "guide.text.st_3",
+      "text": "・密封包装（初期オフ）"
+    },
+    {
+      "key": "guide.text.st_3b",
+      "text": "梱包機の自動梱包の隣で切り替えます。梱包機・化学フィニッシャー・来客からの新規容器パックに即時反映されます。空きがあれば、密封パックの使用時にすべての中身を取り出します。"
+    },
+    {
+      "key": "guide.text.st_4",
+      "text": "・容器ホバー評価の最適化（初期オフ・最適化）"
+    },
+    {
+      "key": "guide.text.st_4b",
+      "text": "パックや冷蔵庫などのホバー時評価をキャッシュし、カーソル通過時のカクつきを減らします。"
+    },
+    {
+      "key": "guide.text.st_5",
+      "text": "・容器のオンデマンド評価（初期オフ・最適化）"
+    },
+    {
+      "key": "guide.text.st_5b",
+      "text": "より強力な最適化。左Altを押している間のみ評価額を表示します（交渉価格は常時表示）。\n上の項目と併用時は本項目が優先されます。"
+    },
+    {
+      "key": "guide.title.hc_1",
+      "text": "ハードコアモード"
+    },
+    {
+      "key": "guide.text.hc_1",
+      "text": "初期オフ。メインメニュー変更はロード時反映、ゲーム内変更は再起動が必要です。\n\n通常は価格150・18×10。ハードコアは価格550で両方6×6から開始します。\n\n・電源：「梱包」左に電源（電池・電流コンバーター等）を装着。1梱包ごとに2エネルギー消費。\n・拡張：インゴットを本体へドラッグ（1個で同時拡張、計8回で18×10。4・8回目は+2行、他は+2列）。"
+    },
+    {
+      "key": "guide.text.hc_warn",
+      "text": "切替前の注意：オン／オフ前に全梱包機の投入・出力・電源・説明書スロットを空にしてセーブしてください。"
+    },
+    {
+      "key": "guide.title.ot_h1",
+      "text": "その他の機能"
+    },
+    {
+      "key": "guide.text.ot_h1",
+      "text": "即時反映（「適用」で反映）"
+    },
+    {
+      "key": "guide.text.ot_b1",
+      "text": "・化学フィニッシャーのパックレシピ（初期オン）\nバニラ「出力」の横に「工房製作」ボタンを追加し、錠剤瓶・粉末瓶・注射器パックを直接製作できます。\nオフの間は選択を保持したまま一時停止します。"
+    },
+    {
+      "key": "guide.text.ot_h2",
+      "text": "ロード前反映（初期オフ・ゲーム内変更は再起動）"
+    },
+    {
+      "key": "guide.text.ot_b2",
+      "text": "・「至純級」グレード\n純度100%の薬品とコーヒーが「至純級」（価値+250%、贅沢品）になります。\n\n・ジアン化物錠剤＆避妊薬の製作\n2系統の化学反応とレシピメモを追加。オフ前に既存セーブの関連品と液体を処分してください。\n\n・大容量ろ過水容器\n水差しに2枠、貯水タンクに3枠のろ過器スロットを追加。オフ前に装着済みろ過器を外してください。\n\n・循環式養殖システム水タンク拡張\n金属くずやインゴットで最大50 Lまで拡張可。オフ後も拡張済み容量は維持されます。"
+    },
+    {
+      "key": "guide.title.toc_intro",
+      "text": "目次"
+    },
+    {
+      "key": "guide.text.toc_intro",
+      "text": "下のカテゴリをクリックして移動、または下部矢印で全ページを閲覧できます。\n代表素材1種（右下個数）→完成品を表示。混載レシピは最大サイズとMAX上限で表記します。"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_original",
+      "text": "1. オリジナルアイテム"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_vanilla",
+      "text": "2. バニラアイテムレシピ"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_food",
+      "text": "3. 食料（13）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_drinks",
+      "text": "4. 飲料（4）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_produce",
+      "text": "5. 農産物（7）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_farming",
+      "text": "6. 栽培・醸造素材（10）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_household",
+      "text": "7. 日用品（7）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_water",
+      "text": "8. 浄水用品（4）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_medical",
+      "text": "9. 医薬品・医療品（23）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_industrial",
+      "text": "10. 工業素材（12）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_weapons",
+      "text": "11. 武器・弾薬 (9)"
+    },
+    {
+      "key": "guide.title.orig_txt",
+      "text": "1. オリジナルアイテム"
+    },
+    {
+      "key": "guide.text.orig_txt",
+      "text": "・梱包機：ジャックソン博士の初回訪問時に持参。逃すと店でランダム入荷。\n・コーヒー：化学フィニッシャーで選択し「工房製作」。湿潤液対応、1杯200 mL（水5：カフェイン3）。\n・大型ろ過器：ろ過器6個から合成（分解不可）。最大耐久3600（9倍）、中古混用時は残量按分。\n・スラグ回収チップ＆黄晶スラグ（製薬オン必須）：博士の店で購入し溶鉱炉へ装着して副産物を回収。"
+    },
+    {
+      "key": "guide.title.van_note",
+      "text": "2. バニラアイテムレシピ"
+    },
+    {
+      "key": "guide.text.van_note",
+      "text": "「ジアン化物錠剤＆避妊薬の製作」オンが必要です。開店時にカウンターへレシピメモも届きます（次頁に手順図）。"
+    },
+    {
+      "key": "guide.text.van_h1",
+      "text": "ジアン化物錠剤"
+    },
+    {
+      "key": "guide.text.van_b1",
+      "text": "1. 溶鉱炉にスラグ回収チップを装着し、鉱石を製錬して黄晶スラグを得る。\n2. スラグをブレンダーで処理し、酸を加えて85〜95°Cに加熱（黄晶抽出液）。\n3. 45〜55°Cへ冷やし塩基を加える（中和後に塩基が残る必要あり）。\n4. コットン生地でろ過→エバポレーターで乾燥→化学フィニッシャーで成形（0.6 mL/錠）。"
+    },
+    {
+      "key": "guide.text.van_h2",
+      "text": "避妊薬"
+    },
+    {
+      "key": "guide.text.van_b2",
+      "text": "1. 酵母(2 mL)または超酵母(4 mL)を処理し、植物性物質液（ミールキノコ等）を用意。\n2. 植物性物質と酵母成分を約8:1で混ぜ、28〜40°Cで発酵（ステロイド中間体）。\n3. 同じ容器を45〜55°Cへ加熱し避妊薬成分へ転化。\n4. 通常のろ過器でろ過→エバポレーターで乾燥→成形（0.1 mL/錠）。"
+    },
+    {
+      "key": "guide.title.van_fig",
+      "text": "2. バニラレシピ・手順図"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p1_img",
+      "text": "3. 食料 (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p2_img",
+      "text": "3. 食料 (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p3_img",
+      "text": "3. 食料 (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p1_img",
+      "text": "4. 飲料"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p1_img",
+      "text": "5. 農産物 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p2_img",
+      "text": "5. 農産物 (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p1_img",
+      "text": "6. 栽培・醸造素材 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p2_img",
+      "text": "6. 栽培・醸造素材 (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p1_img",
+      "text": "7. 日用品 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p2_img",
+      "text": "7. 日用品 (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p1_img",
+      "text": "8. 浄水用品"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p1_img",
+      "text": "9. 医薬品・医療品 (1/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p2_img",
+      "text": "9. 医薬品・医療品 (2/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p3_img",
+      "text": "9. 医薬品・医療品 (3/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p4_img",
+      "text": "9. 医薬品・医療品 (4/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p5_img",
+      "text": "9. 医薬品・医療品 (5/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p1_img",
+      "text": "10. 工業素材 (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p2_img",
+      "text": "10. 工業素材 (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p3_img",
+      "text": "10. 工業素材 (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p1_img",
+      "text": "11. 武器・弾薬 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p2_img",
+      "text": "11. 武器・弾薬 (2/2)"
+    }
+  ]
+}

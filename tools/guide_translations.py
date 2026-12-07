@@ -37,8 +37,11 @@ GUIDE_TRANSLATIONS = {
             "9. 药品与医疗用品 (3/5)",
             "9. 药品与医疗用品 (4/5)",
             "9. 药品与医疗用品 (5/5)",
-            "10. 工业材料 (1/2)",
-            "10. 工业材料 (2/2)",
+            "10. 工业材料 (1/3)",
+            "10. 工业材料 (2/3)",
+            "10. 工业材料 (3/3)",
+            "11. 武器与弹药 (1/2)",
+            "11. 武器与弹药 (2/2)",
         ],
         "elements": {
             "qs_h1": "获取与操作",
@@ -117,8 +120,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. 种植与发酵原料（10）",
             "toc_lbl_sec_household": "7. 日用品（7）",
             "toc_lbl_sec_water": "8. 净水用品（4）",
-            "toc_lbl_sec_medical": "9. 药品与医疗用品（22）",
-            "toc_lbl_sec_industrial": "10. 工业材料（10）",
+            "toc_lbl_sec_medical": "9. 药品与医疗用品（23）",
+            "toc_lbl_sec_industrial": "10. 工业材料（12）",
+            "toc_lbl_sec_weapons": "11. 武器与弹药 (9)",
             "orig_txt": (
                 "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。\n"
                 "· 咖啡：压制机选配方后点「工坊制作」。可用湿料，每杯 200 mL，水与咖啡因按 5 ∶ 3 消耗，按纯度分级。\n"
@@ -177,8 +181,11 @@ GUIDE_TRANSLATIONS = {
             "9. Medical (3/5)",
             "9. Medical (4/5)",
             "9. Medical (5/5)",
-            "10. Industrial Materials (1/2)",
-            "10. Industrial Materials (2/2)",
+            "10. Industrial Materials (1/3)",
+            "10. Industrial Materials (2/3)",
+            "10. Industrial Materials (3/3)",
+            "11. Weapons & Ammunition (1/2)",
+            "11. Weapons & Ammunition (2/2)",
         ],
         "elements": {
             "qs_h1": "Getting & Using the Machine",
@@ -258,8 +265,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. Farming & Brewing (10)",
             "toc_lbl_sec_household": "7. Household (7)",
             "toc_lbl_sec_water": "8. Water Supplies (4)",
-            "toc_lbl_sec_medical": "9. Medical (22)",
-            "toc_lbl_sec_industrial": "10. Industrial Materials (10)",
+            "toc_lbl_sec_medical": "9. Medical (23)",
+            "toc_lbl_sec_industrial": "10. Industrial Materials (12)",
+            "toc_lbl_sec_weapons": "11. Weapons & Ammunition (9)",
             "orig_txt": (
                 "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n"
                 "· Coffee: Select it in the Chem Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n"
@@ -318,8 +326,11 @@ GUIDE_TRANSLATIONS = {
             "9. Médical (3/5)",
             "9. Médical (4/5)",
             "9. Médical (5/5)",
-            "10. Industrie (1/2)",
-            "10. Industrie (2/2)",
+            "10. Industrie (1/3)",
+            "10. Industrie (2/3)",
+            "10. Industrie (3/3)",
+            "11. Armes et munitions (1/2)",
+            "11. Armes et munitions (2/2)",
         ],
         "elements": {
             "qs_h1": "Obtenir et utiliser la machine",
@@ -397,8 +408,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. Culture & brassage (10)",
             "toc_lbl_sec_household": "7. Quotidien (7)",
             "toc_lbl_sec_water": "8. Traitement de l'eau (4)",
-            "toc_lbl_sec_medical": "9. Médical (22)",
-            "toc_lbl_sec_industrial": "10. Industrie (10)",
+            "toc_lbl_sec_medical": "9. Médical (23)",
+            "toc_lbl_sec_industrial": "10. Industrie (12)",
+            "toc_lbl_sec_weapons": "11. Armes et munitions (9)",
             "orig_txt": (
                 "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n"
                 "· Café : sélectionnez-le au poste de finition puis cliquez sur Atelier. Mélange humide : 5 eau / 3 caféine (200 mL).\n"
@@ -457,8 +469,11 @@ GUIDE_TRANSLATIONS = {
             "9. Medizin (3/5)",
             "9. Medizin (4/5)",
             "9. Medizin (5/5)",
-            "10. Industrie (1/2)",
-            "10. Industrie (2/2)",
+            "10. Industrie (1/3)",
+            "10. Industrie (2/3)",
+            "10. Industrie (3/3)",
+            "11. Waffen und Munition (1/2)",
+            "11. Waffen und Munition (2/2)",
         ],
         "elements": {
             "qs_h1": "Beschaffung & Bedienung",
@@ -536,8 +551,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. Anbau & Brauen (10)",
             "toc_lbl_sec_household": "7. Haushalt (7)",
             "toc_lbl_sec_water": "8. Wasserbedarf (4)",
-            "toc_lbl_sec_medical": "9. Medizin (22)",
-            "toc_lbl_sec_industrial": "10. Industrie (10)",
+            "toc_lbl_sec_medical": "9. Medizin (23)",
+            "toc_lbl_sec_industrial": "10. Industrie (12)",
+            "toc_lbl_sec_weapons": "11. Waffen und Munition (9)",
             "orig_txt": (
                 "· Verpackungsmaschine: Von Dr. Jackson beim 1. Besuch; sonst zufällig in seinem Laden.\n"
                 "· Kaffee: Im Konfektionsmodul wählen und Werkstatt drücken. Nassmix: 5 Wasser : 3 Koffein (200 mL).\n"
@@ -596,8 +612,11 @@ GUIDE_TRANSLATIONS = {
             "9. 医薬品・医療品 (3/5)",
             "9. 医薬品・医療品 (4/5)",
             "9. 医薬品・医療品 (5/5)",
-            "10. 工業素材 (1/2)",
-            "10. 工業素材 (2/2)",
+            "10. 工業素材 (1/3)",
+            "10. 工業素材 (2/3)",
+            "10. 工業素材 (3/3)",
+            "11. 武器・弾薬 (1/2)",
+            "11. 武器・弾薬 (2/2)",
         ],
         "elements": {
             "qs_h1": "入手と基本操作",
@@ -674,8 +693,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. 栽培・醸造素材（10）",
             "toc_lbl_sec_household": "7. 日用品（7）",
             "toc_lbl_sec_water": "8. 浄水用品（4）",
-            "toc_lbl_sec_medical": "9. 医薬品・医療品（22）",
-            "toc_lbl_sec_industrial": "10. 工業素材（10）",
+            "toc_lbl_sec_medical": "9. 医薬品・医療品（23）",
+            "toc_lbl_sec_industrial": "10. 工業素材（12）",
+            "toc_lbl_sec_weapons": "11. 武器・弾薬 (9)",
             "orig_txt": (
                 "・梱包機：ジャックソン博士の初回訪問時に持参。逃すと店でランダム入荷。\n"
                 "・コーヒー：化学フィニッシャーで選択し「工房製作」。湿潤液対応、1杯200 mL（水5：カフェイン3）。\n"
@@ -734,8 +754,11 @@ GUIDE_TRANSLATIONS = {
             "9. Medyczne (3/5)",
             "9. Medyczne (4/5)",
             "9. Medyczne (5/5)",
-            "10. Przemysłowe (1/2)",
-            "10. Przemysłowe (2/2)",
+            "10. Przemysłowe (1/3)",
+            "10. Przemysłowe (2/3)",
+            "10. Przemysłowe (3/3)",
+            "11. Broń i amunicja (1/2)",
+            "11. Broń i amunicja (2/2)",
         ],
         "elements": {
             "qs_h1": "Zdobywanie i obsługa",
@@ -813,8 +836,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. Uprawa i warzenie (10)",
             "toc_lbl_sec_household": "7. Domowe (7)",
             "toc_lbl_sec_water": "8. Uzdatnianie wody (4)",
-            "toc_lbl_sec_medical": "9. Medyczne (22)",
-            "toc_lbl_sec_industrial": "10. Przemysłowe (10)",
+            "toc_lbl_sec_medical": "9. Medyczne (23)",
+            "toc_lbl_sec_industrial": "10. Przemysłowe (12)",
+            "toc_lbl_sec_weapons": "11. Broń i amunicja (9)",
             "orig_txt": (
                 "· Maszyna pakująca: przynosi dr Jackson przy 1. wizycie; potem losowo w jego sklepie.\n"
                 "· Kawa: wybierz w wykańczaczu chemicznym i kliknij Warsztat. Mokry miks: 5 wody : 3 kofeiny (200 mL).\n"
@@ -873,8 +897,11 @@ GUIDE_TRANSLATIONS = {
             "9. Медицина (3/5)",
             "9. Медицина (4/5)",
             "9. Медицина (5/5)",
-            "10. Промматериалы (1/2)",
-            "10. Промматериалы (2/2)",
+            "10. Промматериалы (1/3)",
+            "10. Промматериалы (2/3)",
+            "10. Промматериалы (3/3)",
+            "11. Оружие и боеприпасы (1/2)",
+            "11. Оружие и боеприпасы (2/2)",
         ],
         "elements": {
             "qs_h1": "Получение и работа",
@@ -952,8 +979,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. Выращивание и брожение (10)",
             "toc_lbl_sec_household": "7. Хозтовары (7)",
             "toc_lbl_sec_water": "8. Очистка воды (4)",
-            "toc_lbl_sec_medical": "9. Медицина (22)",
-            "toc_lbl_sec_industrial": "10. Промматериалы (10)",
+            "toc_lbl_sec_medical": "9. Медицина (23)",
+            "toc_lbl_sec_industrial": "10. Промматериалы (12)",
+            "toc_lbl_sec_weapons": "11. Оружие и боеприпасы (9)",
             "orig_txt": (
                 "· Упаковочная машина: приносит доктор Джексон в 1-й визит; иначе случайно в его лавке.\n"
                 "· Кофе: выберите в упаковщике химпродукции → «Мастерская». Жидкая смесь: 5 воды : 3 кофеина (200 мл).\n"
@@ -1012,8 +1040,11 @@ GUIDE_TRANSLATIONS = {
             "9. Medicina (3/5)",
             "9. Medicina (4/5)",
             "9. Medicina (5/5)",
-            "10. Industria (1/2)",
-            "10. Industria (2/2)",
+            "10. Industria (1/3)",
+            "10. Industria (2/3)",
+            "10. Industria (3/3)",
+            "11. Armas y munición (1/2)",
+            "11. Armas y munición (2/2)",
         ],
         "elements": {
             "qs_h1": "Cómo conseguirla y usarla",
@@ -1091,8 +1122,9 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_farming": "6. Cultivo y fermentación (10)",
             "toc_lbl_sec_household": "7. Hogar (7)",
             "toc_lbl_sec_water": "8. Agua (4)",
-            "toc_lbl_sec_medical": "9. Medicina (22)",
-            "toc_lbl_sec_industrial": "10. Industria (10)",
+            "toc_lbl_sec_medical": "9. Medicina (23)",
+            "toc_lbl_sec_industrial": "10. Industria (12)",
+            "toc_lbl_sec_weapons": "11. Armas y munición (9)",
             "orig_txt": (
                 "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n"
                 "· Café: elígelo en la estación de acabado y pulsa Taller. Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n"

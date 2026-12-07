@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **第八批贴图与指南词条候选**（2026-12-07）。加入 12 种包装，打包机配方合计 89 条。八种指南各 31 页、82 个词条键。编译、配方和布局重现、离线权限检查通过；安装测试、指南切换和 F8 扫描见[当前待办](当前待办.md#当前测试包实机验收)。[独立候选](../out/artisan-batch8/ArtisanWorkshop)
+
 - **0.2.2 权限修正版候选**（2026-12-06，条目 `3844812991`）。初版候选用动态类型查找读取指定弹药口径，原版扫描会报 `reflection-external`。修正版复用原版口径回调和已有快照，离线预检用旧候选复现命中。实机以[修正版 ZIP](../publish/ArtisanWorkshop/prepared/0.2.2/ArtisanWorkshop-v0.2.2.zip)完成[同包验收](../publish/ArtisanWorkshop/prepared/0.2.2/acceptance.md)和 F8 扫描。[检查记录](../publish/ArtisanWorkshop/prepared/0.2.2/release-checks.txt) · [上传前校验](../tools/workshop/README.md#匠作工坊候选验收)
 
 - **密封包危险误标与专用顾客候选**（2026-12-06）。已核对的化学品直接用密封成分判断危险误标，四个原版武器与弹药偏好读取密封标签和分类。同一次收购共用已算过的水质及空瓶判断。Build 26525552 构建、原版回调和离线扫描通过，实机待验。见[独立测试目录](dist/sealed-special-trade-test/ArtisanWorkshop)、[收购样本](回归用例.md#密封包收购)及[误标样本](回归用例.md#密封包危险误标)。

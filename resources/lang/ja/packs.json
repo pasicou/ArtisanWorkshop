@@ -243,6 +243,54 @@
       "text": "ワイヤーの束"
     },
     {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "黄晶スラグの袋詰め"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "ガラクタの山"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "業務用医療用品（一般）"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "10mm弾薬箱"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "10mm弾薬箱（徹甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "10mm弾薬箱（非致死）"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "22 SR弾薬箱"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "22 SR弾薬箱（徹甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "22 SR弾薬箱（非致死）"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "水道管の束"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "鞘付きコンバットナイフ"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "鞘付きコンバットマチェテ"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "コーヒー豆の袋"
     },

@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "locale": "es",
+  "strings": [
+    {
+      "key": "guide.book.title",
+      "text": "Guía del Taller Artesanal"
+    },
+    {
+      "key": "guide.item.name",
+      "text": "Guía del Taller Artesanal"
+    },
+    {
+      "key": "guide.item.description",
+      "text": "Explica la empaquetadora, las opciones del taller y el catálogo ilustrado de recetas."
+    },
+    {
+      "key": "guide.text.chapter_tab_hint",
+      "text": "Cambiar aquí"
+    },
+    {
+      "key": "guide.text.chapter_quickstart_label",
+      "text": "Inicio"
+    },
+    {
+      "key": "guide.text.chapter_settings_label",
+      "text": "Opciones"
+    },
+    {
+      "key": "guide.text.chapter_catalog_label",
+      "text": "Catálogo"
+    },
+    {
+      "key": "guide.text.header",
+      "text": "Manual del Taller"
+    },
+    {
+      "key": "guide.title.qs_h1",
+      "text": "Inicio rápido"
+    },
+    {
+      "key": "guide.text.qs_h1",
+      "text": "Cómo conseguirla y usarla"
+    },
+    {
+      "key": "guide.text.qs_b1",
+      "text": "El Dr. Jackson trae una empaquetadora en su primera visita; si la pierdes, reaparece al azar en su tienda.\n\nCarga artículos en Entrada a la izquierda, pulsa Empaquetar y recoge los paquetes en Salida a la derecha. Puedes venderlos enteros, abrirlos o arrastrarlos sobre objetivos para usar piezas una a una.\n\nUsa las pestañas derechas para cambiar de capítulo y las flechas abajo para pasar página."
+    },
+    {
+      "key": "guide.title.qs_h2",
+      "text": "Inicio rápido"
+    },
+    {
+      "key": "guide.text.qs_h2",
+      "text": "Cantidad fija y mezcla"
+    },
+    {
+      "key": "guide.text.qs_b2",
+      "text": "Las recetas fijas empaquetan por cantidad, p. ej., 6 rollos de papel higiénico.\n\nCarne fresca, filetes de pescado, anguila y ciertas cosechas mezclan tamaños al alcanzar el 90 %.\nEj.: 6×6 requiere mín. 33 celdas, anguila 4×4 mín. 15; en empate, prioriza piezas grandes."
+    },
+    {
+      "key": "guide.text.qs_h3",
+      "text": "Recipientes y combinación"
+    },
+    {
+      "key": "guide.text.qs_b3",
+      "text": "Las pastillas potabilizadoras y tiras reactivas pueden cargarse dentro de sus frascos o cajas; los envases vacíos se limpian solos.\n\n6 filtros de agua forman un Filtro de agua grande inseparable, listo para ranuras de filtro."
+    },
+    {
+      "key": "guide.title.st_intro",
+      "text": "Modos de empaquetado"
+    },
+    {
+      "key": "guide.text.st_intro",
+      "text": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar."
+    },
+    {
+      "key": "guide.text.st_op_h",
+      "text": "Controles"
+    },
+    {
+      "key": "guide.text.st_1",
+      "text": "· Doble clic para abrir nuevos (No)"
+    },
+    {
+      "key": "guide.text.st_1b",
+      "text": "Los paquetes normales abren una ventana para sacar artículos de uno en uno.\nAl activarlo, los paquetes nuevos vacían todo con doble clic; los antiguos no cambian. Si no se abre, haz hueco en el inventario."
+    },
+    {
+      "key": "guide.text.st_2",
+      "text": "· Descartar paquetes vacíos (Sí)"
+    },
+    {
+      "key": "guide.text.st_2b",
+      "text": "Elimina automáticamente el paquete vacío al sacar o usar el último artículo.\nDesactívalo para reutilizar envases vacíos."
+    },
+    {
+      "key": "guide.title.st_opt_h",
+      "text": "Modos de empaquetado"
+    },
+    {
+      "key": "guide.text.st_opt_h",
+      "text": "Rendimiento"
+    },
+    {
+      "key": "guide.text.st_3",
+      "text": "· Sellar paquetes (No)"
+    },
+    {
+      "key": "guide.text.st_3b",
+      "text": "El interruptor está junto al empaquetado automático en la máquina. Se aplica de inmediato a los paquetes nuevos de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio."
+    },
+    {
+      "key": "guide.text.st_4",
+      "text": "· Caché de valor en contenedores (No · Rend.)"
+    },
+    {
+      "key": "guide.text.st_4b",
+      "text": "Guarda en caché el valor al pasar el cursor sobre paquetes, neveras y contenedores para reducir tirones."
+    },
+    {
+      "key": "guide.text.st_5",
+      "text": "· Valoración bajo demanda (No · Rend.)"
+    },
+    {
+      "key": "guide.text.st_5b",
+      "text": "Optimización mayor. Mantén Alt izq. al señalar para ver el valor estimado; el regateo no cambia.\nPrevalece sobre la opción anterior."
+    },
+    {
+      "key": "guide.title.hc_1",
+      "text": "Modo hardcore"
+    },
+    {
+      "key": "guide.text.hc_1",
+      "text": "Desactivado por defecto. Menú principal: al cargar; en partida: requiere reiniciar.\n\nEstándar: 150, cuadrículas 18×10. Hardcore: 550, empieza en 6×6 por lado.\n\n· Energía: inserta una batería o fuente (incluido Convertidor de corriente) a la izq. de Empaquetar; 2 energía/paq.\n· Mejoras: arrastra Lingotes de metal a la máquina (8 veces hasta 18×10; pasos 4 y 8 +2 filas, resto +2 columnas)."
+    },
+    {
+      "key": "guide.text.hc_warn",
+      "text": "Antes de cambiar: vacía Entrada, Salida, energía y manual de cada empaquetadora y guarda la partida."
+    },
+    {
+      "key": "guide.title.ot_h1",
+      "text": "Otras funciones"
+    },
+    {
+      "key": "guide.text.ot_h1",
+      "text": "Inmediato (al pulsar Aplicar)"
+    },
+    {
+      "key": "guide.text.ot_b1",
+      "text": "· Recetas de paquetes de estación de acabado (Sí)\nAñade el botón Taller junto a Producir para fabricar lotes de píldoras, polvo e inyectores.\nDesactivarlo pausa el lote sin perder tu selección."
+    },
+    {
+      "key": "guide.text.ot_h2",
+      "text": "Antes de cargar (No; reiniciar en partida)"
+    },
+    {
+      "key": "guide.text.ot_b2",
+      "text": "· Grado «Pureza absoluta»\nMedicamentos y café al 100 % obtienen Pureza absoluta (+250 % valor, Lujo).\n\n· Fabricación de zianirina y anticonceptivos\nActiva ambas cadenas y notas. Limpia objetos y líquidos antes de desactivar.\n\n· Recipientes de agua multifiltro\n+2 ranuras a la Jarra de agua y +3 al Depósito de agua. Retira filtros antes de desactivar.\n\n· Ampliación del depósito SAR\nAmplía el depósito SAR hasta 50 L con ferralla o lingotes. La capacidad se conserva."
+    },
+    {
+      "key": "guide.title.toc_intro",
+      "text": "Índice"
+    },
+    {
+      "key": "guide.text.toc_intro",
+      "text": "Elige una categoría abajo para saltar a su primera página, o usa las flechas para explorar.\nMuestra 1 entrada modelo (cantidad) → paquete; las mezclas muestran tamaño mayor + MAX."
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_original",
+      "text": "1. Objetos originales"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_vanilla",
+      "text": "2. Recetas base"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_food",
+      "text": "3. Comida (13)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_drinks",
+      "text": "4. Bebidas (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_produce",
+      "text": "5. Cosechas (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_farming",
+      "text": "6. Cultivo y fermentación (10)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_household",
+      "text": "7. Hogar (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_water",
+      "text": "8. Agua (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_medical",
+      "text": "9. Medicina (23)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_industrial",
+      "text": "10. Industria (12)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_weapons",
+      "text": "11. Armas y munición (9)"
+    },
+    {
+      "key": "guide.title.orig_txt",
+      "text": "1. Objetos originales"
+    },
+    {
+      "key": "guide.text.orig_txt",
+      "text": "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n· Café: elígelo en la estación de acabado y pulsa Taller. Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n· Filtro de agua grande: 6 filtros combinados (inseparable); 3600 durabilidad (9×), proporcional si están usados.\n· Chip y escoria de cristal amarillo (requiere opción química): compra el chip a Jackson e instálalo en la fragua."
+    },
+    {
+      "key": "guide.title.van_note",
+      "text": "2. Recetas base"
+    },
+    {
+      "key": "guide.text.van_note",
+      "text": "Requiere «Fabricación de zianirina y anticonceptivos». Al abrir la tienda aparecen notas en el mostrador (esquema siguiente)."
+    },
+    {
+      "key": "guide.text.van_h1",
+      "text": "Píldoras de zianirina"
+    },
+    {
+      "key": "guide.text.van_b1",
+      "text": "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n2. Tritura en la mezcladora, añade ácido y calienta a 85–95 °C (extracto amarillo).\n3. Enfría a 45–55 °C y añade base (debe sobrar base tras neutralizar).\n4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.)."
+    },
+    {
+      "key": "guide.text.van_h2",
+      "text": "Píldoras anticonceptivas"
+    },
+    {
+      "key": "guide.text.van_b2",
+      "text": "1. Mezcla levadura (2 mL) o superlevadura (4 mL); prepara líquido con materia vegetal (amanita comestible).\n2. Mezcla materia vegetal y componente de levadura ~8:1; fermenta a 28–40 °C.\n3. Calienta el mismo recipiente a 45–55 °C para convertir en anticonceptivo.\n4. Filtra con filtro de agua estándar, seca en el vaporizador y prensa (0,1 mL/píld.)."
+    },
+    {
+      "key": "guide.title.van_fig",
+      "text": "2. Recetas · Esquema"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p1_img",
+      "text": "3. Comida (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p2_img",
+      "text": "3. Comida (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p3_img",
+      "text": "3. Comida (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p1_img",
+      "text": "4. Bebidas"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p1_img",
+      "text": "5. Cosechas (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p2_img",
+      "text": "5. Cosechas (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p1_img",
+      "text": "6. Cultivo y fermentación (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p2_img",
+      "text": "6. Cultivo y fermentación (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p1_img",
+      "text": "7. Hogar (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p2_img",
+      "text": "7. Hogar (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p1_img",
+      "text": "8. Agua"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p1_img",
+      "text": "9. Medicina (1/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p2_img",
+      "text": "9. Medicina (2/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p3_img",
+      "text": "9. Medicina (3/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p4_img",
+      "text": "9. Medicina (4/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p5_img",
+      "text": "9. Medicina (5/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p1_img",
+      "text": "10. Industria (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p2_img",
+      "text": "10. Industria (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p3_img",
+      "text": "10. Industria (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p1_img",
+      "text": "11. Armas y munición (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p2_img",
+      "text": "11. Armas y munición (2/2)"
+    }
+  ]
+}

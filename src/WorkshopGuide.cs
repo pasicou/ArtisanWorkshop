@@ -15,6 +15,7 @@ namespace ArtisanWorkshop
 
         private static bool registered;
         private static string requestedLanguage;
+        private static int requestedRevision;
         private static string appliedLanguage;
         private static bool warned;
         private static readonly Dictionary<string, PaperBookData> Editions =
@@ -48,11 +49,12 @@ namespace ArtisanWorkshop
         {
             if (!ModEntry.Enabled) return;
             string code = TryGetLocaleCode();
-            if (string.IsNullOrEmpty(code) || requestedLanguage == code) return;
+            if (string.IsNullOrEmpty(code) || (requestedLanguage == code && requestedRevision == Loc.Revision)) return;
             try
             {
                 Apply(code);
                 requestedLanguage = code;
+                requestedRevision = Loc.Revision;
             }
             catch (Exception error)
             {
@@ -90,9 +92,10 @@ namespace ArtisanWorkshop
             foreach (string locale in candidates)
             {
                 if (string.IsNullOrEmpty(locale) || !seen.Add(locale)) continue;
-                if (appliedLanguage == locale) return;
-                PaperBookData book = LoadEdition(locale);
-                if (book == null) continue;
+                PaperBookData edition = LoadEdition(locale);
+                if (edition == null) continue;
+                PaperBookData book = edition.Clone();
+                Localize(book);
 
                 string previous = appliedLanguage;
                 appliedLanguage = locale;
@@ -122,6 +125,31 @@ namespace ArtisanWorkshop
             if (data == null || data.id != BookId) return null;
             Editions[path] = data;
             return data;
+        }
+
+        private static void Localize(PaperBookData book)
+        {
+            if (book.Extra != null && book.Extra.TryGetValue("titleLoc", out JToken titleLoc))
+                book.title = Loc.Get((string)titleLoc, book.title, book.title);
+            if (book.item != null)
+            {
+                ResolveGuideField(ref book.item.nameLoc, ref book.item.name);
+                ResolveGuideField(ref book.item.descriptionLoc, ref book.item.description);
+            }
+            foreach (PaperElementData element in book.AllElements())
+            {
+                if (ResolveGuideField(ref element.loc, ref element.text))
+                    element.translations = null;
+            }
+        }
+
+        private static bool ResolveGuideField(ref string key, ref string text)
+        {
+            if (key == null || !key.StartsWith("guide.", StringComparison.Ordinal)) return false;
+            // Store the resolved text so PaperUI can display personal overrides.
+            text = Loc.Get(key, text, text);
+            key = null;
+            return true;
         }
 
         internal static void MarkLegacyGuideGranted()

@@ -243,6 +243,54 @@
       "text": "Rollo de cables"
     },
     {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "Saco de escoria de cristal amarillo"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "Montón de chatarra"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "Suministros médicos profesionales (comunes)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "Caja de munición de 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "Caja de munición perforante de 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "Caja de munición no letal de 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "Caja de munición 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "Caja de munición perforante 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "Caja de munición no letal 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "Atado de tuberías de agua"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "Cuchillos de combate con funda"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "Machetes de combate con funda"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Bolsa de granos de café"
     },

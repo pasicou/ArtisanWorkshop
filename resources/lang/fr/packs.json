@@ -243,6 +243,54 @@
       "text": "Botte de câbles"
     },
     {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "Sac de scories de cristal jaune"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "Tas de rebuts"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "Matériel médical pro (courant)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "Boîte de munitions de 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "Boîte de munitions perforantes de 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "Boîte de munitions non létales de 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "Boîte de munitions 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "Boîte de munitions perforantes 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "Boîte de munitions non létales 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "Fagot de tuyaux"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "Couteaux de combat avec étuis"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "Machettes de combat avec étuis"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Sac de grains de café"
     },

@@ -29,7 +29,7 @@ $enBook = Join-Path $langSource 'en-us\workshop_guide.json'
 if (!(Test-Path -LiteralPath $zhBook -PathType Leaf)) { throw "Missing zh-cn book: $zhBook" }
 if (!(Test-Path -LiteralPath $enBook -PathType Leaf)) { throw "Missing en-us book: $enBook" }
 $locales = @('zh-cn', 'en-us', 'fr', 'de', 'ja', 'pl', 'ru', 'es')
-$translationGroups = @('ui.json', 'items.json', 'packs.json', 'settings.json')
+$translationGroups = @('ui.json', 'items.json', 'packs.json', 'settings.json', 'guide.json')
 $nativeTables = @{}
 foreach ($locale in $locales) {
     $keys = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
