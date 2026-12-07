@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.\n2. Blend slag, add acid, heat to 85–95°C for Yellow Crystal Extract.\n3. Cool to 45–55°C and add base (some base must remain after neutralizing acid).\n4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill).",
+          "text": "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.\n2. Blend slag, match powder volume with acid, and extract at 85–95°C.\n3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.\n4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

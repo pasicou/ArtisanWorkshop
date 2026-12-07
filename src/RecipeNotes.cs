@@ -29,10 +29,10 @@ namespace ArtisanWorkshop
             "第1步：回收炉渣\n" +
             "- 在熔炉装上炉渣回收芯片，用普通矿石炼锭，取出黄晶炉渣\n" +
             "第2步：酸萃取\n" +
-            "- 用搅拌机处理炉渣，向所得混合物加入酸\n" +
+            "- 用搅拌机处理炉渣，按黄晶粉体积等量加酸\n" +
             "- 加热至85–95°C，制成黄晶萃取液\n" +
             "第3步：转制\n" +
-            "- 降至45–55°C，再加碱。等残酸中和后仍有碱剩余，萃取液才会转成山奈德\n" +
+            "- 降至45–55°C，再加碱。中和残酸后，碱的体积须与萃取液等量才能全部转制\n" +
             "第4步：过滤和蒸发\n" +
             "- 用韧棉织物滤去不溶性碎屑，再用蒸发器干燥\n" +
             "第5步：成型\n" +
@@ -40,9 +40,9 @@ namespace ArtisanWorkshop
             "Step 1: Recover slag\n" +
             "- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\n" +
             "Step 2: Acid extraction\n" +
-            "- Blend the slag, add acid, and heat to 85–95°C to make Yellow Crystal Extract.\n" +
+            "- Blend the slag, add acid to match the powder volume, and heat to 85–95°C to make Yellow Crystal Extract.\n" +
             "Step 3: Conversion\n" +
-            "- Cool to 45–55°C and add base. Some base must remain after neutralizing the leftover acid.\n" +
+            "- Cool to 45–55°C and add base. For full conversion, match the extract volume with the base left after neutralization.\n" +
             "Step 4: Filter and evaporate\n" +
             "- Filter out insoluble debris with kotton fabric. Dry the mixture in the evaporator.\n" +
             "Step 5: Press\n" +

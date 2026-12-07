@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n2. Passez au mixeur, ajoutez de l'acide, chauffez à 85–95 °C (extrait de cristal jaune).\n3. Refroidissez à 45–55 °C et ajoutez de la base (un excès de base doit rester).\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule).",
+          "text": "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,
