@@ -1,15 +1,13 @@
-[h2]0.2.4[/h2]
+[h2]0.2.5[/h2]
 [list]
-[*]化学压制机整包制作会把微升余量分摊给多件成品。每件剂量和整批各成分总量照旧，压制前每件的杂质总量最多相差 1 微升。
-[*]打包机新增「同规格满包」，默认关闭。开启后，按格装箱的商品必须是同一款、同一规格，并填满所有格子。手动和自动打包、普通包和密封包都适用。
-[*]普通和硬核打包机的投料区、成品区最多可扩到 18×15。从 18×10 起，把极高纯度或以上的金属锭和 3D 打印耗材分别拖到机身，两种材料各累计一份即增加一行。适用原版巧手节材，扩容成功时播放原版音效。
-[*]悬浮打包机可查看扩容材料进度。硬核前八级显示累计金属锭进度，之后分别显示金属锭和打印耗材进度。
+[*]罗非鱼卵、阴沟罗非鱼卵和植皮罗非鱼卵各有自己的小盒。同种受精卵和未受精卵可以混装，满 9 件出盒，按件数打包。
+[*]9 个荧光莓打成一桶荧光果，6 件鱼类边角料打成一堆鱼杂。游戏内指南已加入五种配方的原料、数量和成品图。
+[*]修正商人可能出售空工坊包装的问题。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Full-batch chemistry crafting spreads leftover microliters across the batch. Each piece keeps its prescribed dose and the batch keeps the same amount of each ingredient. Before pressing, total impurities differ by at most 1 microliter between pieces.
-[*]The Packaging Machine has a new Same Size, Full Pack toggle, off by default. Grid packs must contain the same item in the same size and fill every cell. This applies to manual and automatic packing, for both normal and sealed packs.
-[*]Normal and hardcore machines can expand both their input and output grids to 18×15. From 18×10, apply Very High or better Metal Ingots and 3D printer filament to the machine separately. One of each adds a row. The vanilla Tinkerer perk can save materials, and successful expansions play the vanilla sound.
-[*]Hover over the machine to see upgrade material progress. The first eight hardcore upgrades share a cumulative Metal Ingot bar, followed by separate bars for ingots and filament.
+[*]Tilapia, Gutter Tilapia, and Graft Tilapia roe each have their own box. Mix fertilized and unfertilized roe of one species. Exactly 9 pieces fill a box.
+[*]Pack 9 BloomBerries into a bucket or 6 pieces of Fish Scrap into a pile. The in-game guide illustrates all five recipes and their counts.
+[*]Fixed merchants occasionally stocking empty Workshop packs.
 [/list]

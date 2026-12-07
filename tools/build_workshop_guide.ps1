@@ -189,7 +189,7 @@ function E([string]$in, [string]$out, [string]$badge, [bool]$isMax = $false) {
 # Packing catalog, auto-paginated at five recipes per page.
 $catalogCategories = @(
     @{
-        Slug = 'sec_food'; Zh = '食品'; En = 'Food'; Count = 13
+        Slug = 'sec_food'; Zh = '食品'; En = 'Food'; Count = 17
         Items = @(
             (E (Van '食品饮品\繁星果糊.png')           (ModTex 'galaxy_blend_pack.png')    'x6'),
             (E (Van '食品饮品\合成奶酪.png')           (ModTex 'processed_cheese_pack.png') 'x6'),
@@ -203,7 +203,11 @@ $catalogCategories = @(
             (E (Van '水产养殖\鱼子酱.png')             (ModTex 'caviar_pack.png')           'x6'),
             (E (Van '药品\一板零嚼.png')               (ModTex 'zerochew_pack.png')         'x8'),
             (E (Van '食品饮品\动物脂肪.png')           (ModTex 'fat_meat_pack.png')         'x6'),
-            (E (Van '食品饮品\速食拉面.png')           (ModTex 'cup_noodle_pack.png')       'x6')
+            (E (Van '食品饮品\速食拉面.png')           (ModTex 'cup_noodle_pack.png')       'x6'),
+            (E (Van '水产养殖\鱼籽（1）.png') (ModTex 'tilapia_roe_pack.png') 'x9'),
+            (E (Van '水产养殖\鱼籽（3）.png') (ModTex 'gutter_tilapia_roe_pack.png') 'x9'),
+            (E (Van '水产养殖\鱼籽（2）.png') (ModTex 'graft_tilapia_roe_pack.png') 'x9'),
+            (E (Van '水产养殖\鱼类边角料.png') (ModTex 'fish_scrap_pack.png') 'x6')
         )
     },
     @{
@@ -216,7 +220,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_produce'; Zh = '农产品'; En = 'Produce'; Count = 7
+        Slug = 'sec_produce'; Zh = '农产品'; En = 'Produce'; Count = 8
         Items = @(
             (E (Van '种植用品\营养果（加大）.png') (ModTex 'nutrifruit_pack.png')       'MAX 4'  $true),
             (E (Van '种植用品\填料草（标准）.png') (ModTex 'fillerweed_pack.png')       'MAX 18' $true),
@@ -224,7 +228,8 @@ $catalogCategories = @(
             (E (Van '种植用品\水培芦苇滤芯.png')   (ModTex 'hydroreed_filter_pack.png') 'x18'),
             (E (Van '种植用品\食帽菇（大）.png')   (ModTex 'meal_cap_pack.png')         'MAX 9'  $true),
             (E (Van '种植用品\梦帽菇（大）.png')   (ModTex 'dream_cap_pack.png')        'MAX 9'  $true),
-            (E (Van '种植用品\梦魇帽菇.png')       (ModTex 'nightmare_cap_pack.png')    'x18')
+            (E (Van '种植用品\梦魇帽菇.png')       (ModTex 'nightmare_cap_pack.png')    'x18'),
+            (E (Van '酿酒用品\荧光莓.png') (ModTex 'wine_berry_pack.png') 'x9')
         )
     },
     @{
@@ -436,7 +441,7 @@ function Build-BookJson([string]$lang) {
         )
         $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h2' '固定件数与混装' 72 11.0 16),
-            (New-Body 'qs_b2' "常规配方按件打包，例如 6 卷厕纸打成一大包。`n`n鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货`n例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；`n可填格数相同时，优先装入更多大件。" 94 114 8.6),
+            (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货`n例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；`n可填格数相同时，优先装入更多大件。" 94 114 8.6),
             (New-Heading 'qs_h3' '容器投料与合成' 216 11.0 16),
             (New-Body 'qs_b3' "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。`n`n6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。" 238 112 8.6)
         )
@@ -448,7 +453,7 @@ function Build-BookJson([string]$lang) {
         )
         $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h2' 'Fixed & Mixed Packing' 72 10.5 16),
-            (New-Body 'qs_b2' "Fixed-count recipes pack by item count—for example, 6 rolls of toilet paper make one bundle.`n`nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.`nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;`non a tie, larger pieces are preferred." 94 116 8.0),
+            (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.`nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;`non a tie, larger pieces are preferred." 94 116 8.0),
             (New-Heading 'qs_h3' 'Container Input & Crafting' 218 10.5 16),
             (New-Body 'qs_b3' "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; emptied source containers are cleared automatically.`n`nSix standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots." 240 112 8.0)
         )
@@ -525,9 +530,9 @@ function Build-BookJson([string]$lang) {
     $tocItems = @(
         @('sec_original',   $(if($isZh){'1. 原创物品'}else{'1. Original Items'})),
         @('sec_vanilla',    $(if($isZh){'2. 原版物品配方'}else{'2. Vanilla Item Recipes'})),
-        @('sec_food',       $(if($isZh){'3. 食品（13）'}else{'3. Food (13)'})),
+        @('sec_food',       $(if($isZh){'3. 食品（17）'}else{'3. Food (17)'})),
         @('sec_drinks',     $(if($isZh){'4. 饮品（4）'}else{'4. Drinks (4)'})),
-        @('sec_produce',    $(if($isZh){'5. 农产品（7）'}else{'5. Produce (7)'})),
+        @('sec_produce',    $(if($isZh){'5. 农产品（8）'}else{'5. Produce (8)'})),
         @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（10）'}else{'6. Farming & Brewing (10)'})),
         @('sec_household',  $(if($isZh){'7. 日用品（7）'}else{'7. Household (7)'})),
         @('sec_water',      $(if($isZh){'8. 净水用品（4）'}else{'8. Water Supplies (4)'})),

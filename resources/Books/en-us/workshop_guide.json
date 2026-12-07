@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Fixed-count recipes pack by item count—for example, 6 rolls of toilet paper make one bundle.\n\nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.\nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;\non a tie, larger pieces are preferred.",
+          "text": "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.\nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;\non a tie, larger pieces are preferred.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -2098,7 +2098,7 @@
         {
           "type": "text",
           "id": "toc_lbl_sec_food",
-          "text": "3. Food (13)",
+          "text": "3. Food (17)",
           "style": "section",
           "x": 43.3,
           "y": 204,
@@ -2152,7 +2152,7 @@
         {
           "type": "text",
           "id": "toc_lbl_sec_produce",
-          "text": "5. Produce (7)",
+          "text": "5. Produce (8)",
           "style": "section",
           "x": 43.3,
           "y": 284,
@@ -2593,7 +2593,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "3. Food (1/3)",
+          "text": "3. Food (1/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -2643,7 +2643,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "3. Food (2/3)",
+          "text": "3. Food (2/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -2693,7 +2693,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "3. Food (3/3)",
+          "text": "3. Food (3/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -2707,9 +2707,59 @@
           "id": "aw_sec_food_p3_img",
           "sprite": "artisan_workshop:aw_sec_food_p3",
           "x": 39.3,
-          "y": 155.0,
+          "y": 122.0,
           "w": 253.0,
-          "h": 130.0,
+          "h": 196.0,
+          "fit": "fit",
+          "raycast": false
+        }
+      ]
+    },
+    {
+      "template": "catalog",
+      "guideChapter": "catalog",
+      "guideRole": "page",
+      "elements": [
+        {
+          "type": "text",
+          "id": "header",
+          "x": 77,
+          "y": 23,
+          "w": 172.7,
+          "h": 18,
+          "text": "Artisan Workshop Manual",
+          "style": "header",
+          "color": "#355271",
+          "fontSize": 11.8,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.text.header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 32.6,
+          "y": 50,
+          "w": 261.9,
+          "h": 17,
+          "text": "3. Food (4/4)",
+          "style": "title",
+          "color": "#2B3340",
+          "fontSize": 10.4,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.title.aw_sec_food_p4_img"
+        },
+        {
+          "type": "image",
+          "id": "aw_sec_food_p4_img",
+          "sprite": "artisan_workshop:aw_sec_food_p4",
+          "x": 39.3,
+          "y": 177.5,
+          "w": 253.0,
+          "h": 85.0,
           "fit": "fit",
           "raycast": false
         }
@@ -2857,9 +2907,9 @@
           "id": "aw_sec_produce_p2_img",
           "sprite": "artisan_workshop:aw_sec_produce_p2",
           "x": 39.3,
-          "y": 161.5,
+          "y": 131.0,
           "w": 253.0,
-          "h": 117.0,
+          "h": 178.0,
           "fit": "fit",
           "raycast": false
         }

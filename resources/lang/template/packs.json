@@ -55,6 +55,22 @@
       "text": "Case of Cup Noodles"
     },
     {
+      "key": "pack.artisan_workshop_tilapia_roe_pack",
+      "text": "Small Box of Tilapia Roe"
+    },
+    {
+      "key": "pack.artisan_workshop_gutter_tilapia_roe_pack",
+      "text": "Small Box of Gutter Tilapia Roe"
+    },
+    {
+      "key": "pack.artisan_workshop_graft_tilapia_roe_pack",
+      "text": "Small Box of Graft Tilapia Roe"
+    },
+    {
+      "key": "pack.artisan_workshop_fish_scrap_pack",
+      "text": "Pile of Fish Scrap"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Case of Pilk"
     },
@@ -357,6 +373,10 @@
     {
       "key": "pack.artisan_workshop_nightmare_cap_pack",
       "text": "Jar of Nightmare Caps"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_berry_pack",
+      "text": "Bucket of BloomBerries"
     }
   ]
 }

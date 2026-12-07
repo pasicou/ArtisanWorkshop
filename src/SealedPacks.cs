@@ -725,6 +725,9 @@ namespace ArtisanWorkshop
             {
                 if (entry.ExactState && item.GetType().FullName != (entry.ItemClass ?? typeof(GameItemElement).FullName))
                     throw new InvalidOperationException("Sealed item factory type changed: " + entry.Identifier);
+                // The native roe factory starts unfertilized. Set its use callbacks before restoring the saved age and shape.
+                if (item.IsTag("FISH_ROE_TAG") && entry.HasTag("FISH_FERTILIZED_TAG"))
+                    AquacultureHelper.SetFertilized(item);
                 RestoreEntryState(item, entry);
                 RestoreDescendants(item, entry, isOwned);
                 PackagingRecipe.ClearEmptyShellMetadata(item);

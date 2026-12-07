@@ -55,6 +55,22 @@
       "text": "カップ麺の箱詰め"
     },
     {
+      "key": "pack.artisan_workshop_tilapia_roe_pack",
+      "text": "ティラピアの卵の小箱"
+    },
+    {
+      "key": "pack.artisan_workshop_gutter_tilapia_roe_pack",
+      "text": "ガターティラピアの卵の小箱"
+    },
+    {
+      "key": "pack.artisan_workshop_graft_tilapia_roe_pack",
+      "text": "グラフトティラピアの卵の小箱"
+    },
+    {
+      "key": "pack.artisan_workshop_fish_scrap_pack",
+      "text": "魚の内臓の山"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "PILKのケース"
     },
@@ -357,6 +373,10 @@
     {
       "key": "pack.artisan_workshop_nightmare_cap_pack",
       "text": "ナイトメアキノコの瓶詰め"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_berry_pack",
+      "text": "ブルームベリーのバケツ"
     }
   ]
 }

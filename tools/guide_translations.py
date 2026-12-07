@@ -21,9 +21,10 @@ GUIDE_TRANSLATIONS = {
             "1. 原创物品",
             "2. 原版物品配方",
             "2. 原版物品配方 · 流程",
-            "3. 食品 (1/3)",
-            "3. 食品 (2/3)",
-            "3. 食品 (3/3)",
+            "3. 食品 (1/4)",
+            "3. 食品 (2/4)",
+            "3. 食品 (3/4)",
+            "3. 食品 (4/4)",
             "4. 饮品",
             "5. 农产品 (1/2)",
             "5. 农产品 (2/2)",
@@ -53,7 +54,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "固定件数与混装",
             "qs_b2": (
-                "常规配方按件打包，例如 6 卷厕纸打成一大包。\n\n"
+                "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n"
                 "鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货\n"
                 "例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；\n"
                 "可填格数相同时，优先装入更多大件。"
@@ -114,9 +115,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. 原创物品",
             "toc_lbl_sec_vanilla": "2. 原版物品配方",
-            "toc_lbl_sec_food": "3. 食品（13）",
+            "toc_lbl_sec_food": "3. 食品（17）",
             "toc_lbl_sec_drinks": "4. 饮品（4）",
-            "toc_lbl_sec_produce": "5. 农产品（7）",
+            "toc_lbl_sec_produce": "5. 农产品（8）",
             "toc_lbl_sec_farming": "6. 种植与发酵原料（10）",
             "toc_lbl_sec_household": "7. 日用品（7）",
             "toc_lbl_sec_water": "8. 净水用品（4）",
@@ -165,9 +166,10 @@ GUIDE_TRANSLATIONS = {
             "1. Original Items",
             "2. Vanilla Item Recipes",
             "2. Vanilla Recipes · Flow",
-            "3. Food (1/3)",
-            "3. Food (2/3)",
-            "3. Food (3/3)",
+            "3. Food (1/4)",
+            "3. Food (2/4)",
+            "3. Food (3/4)",
+            "3. Food (4/4)",
             "4. Drinks",
             "5. Produce (1/2)",
             "5. Produce (2/2)",
@@ -197,7 +199,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Fixed & Mixed Packing",
             "qs_b2": (
-                "Fixed-count recipes pack by item count—for example, 6 rolls of toilet paper make one bundle.\n\n"
+                "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\n"
                 "Fresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.\n"
                 "Example: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;\n"
                 "on a tie, larger pieces are preferred."
@@ -259,9 +261,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. Original Items",
             "toc_lbl_sec_vanilla": "2. Vanilla Item Recipes",
-            "toc_lbl_sec_food": "3. Food (13)",
+            "toc_lbl_sec_food": "3. Food (17)",
             "toc_lbl_sec_drinks": "4. Drinks (4)",
-            "toc_lbl_sec_produce": "5. Produce (7)",
+            "toc_lbl_sec_produce": "5. Produce (8)",
             "toc_lbl_sec_farming": "6. Farming & Brewing (10)",
             "toc_lbl_sec_household": "7. Household (7)",
             "toc_lbl_sec_water": "8. Water Supplies (4)",
@@ -310,9 +312,10 @@ GUIDE_TRANSLATIONS = {
             "1. Objets originaux",
             "2. Recettes du jeu",
             "2. Recettes · Schéma",
-            "3. Aliments (1/3)",
-            "3. Aliments (2/3)",
-            "3. Aliments (3/3)",
+            "3. Aliments (1/4)",
+            "3. Aliments (2/4)",
+            "3. Aliments (3/4)",
+            "3. Aliments (4/4)",
             "4. Boissons",
             "5. Récoltes (1/2)",
             "5. Récoltes (2/2)",
@@ -342,7 +345,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Quantité fixe et assortiments",
             "qs_b2": (
-                "Les recettes fixes emballent un nombre précis, ex. 6 rouleaux de papier toilette.\n\n"
+                "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\n"
                 "Viande fraîche, filets de poisson, anguilles et certains produits agricoles mélangent les tailles dès 90 % de remplissage.\n"
                 "Ex. : 33 cases min. pour 6×6, 15 pour l'anguille 4×4 ; à égalité, les grosses pièces priment."
             ),
@@ -402,9 +405,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. Objets originaux",
             "toc_lbl_sec_vanilla": "2. Recettes du jeu",
-            "toc_lbl_sec_food": "3. Aliments (13)",
+            "toc_lbl_sec_food": "3. Aliments (17)",
             "toc_lbl_sec_drinks": "4. Boissons (4)",
-            "toc_lbl_sec_produce": "5. Récoltes (7)",
+            "toc_lbl_sec_produce": "5. Récoltes (8)",
             "toc_lbl_sec_farming": "6. Culture & brassage (10)",
             "toc_lbl_sec_household": "7. Quotidien (7)",
             "toc_lbl_sec_water": "8. Traitement de l'eau (4)",
@@ -453,9 +456,10 @@ GUIDE_TRANSLATIONS = {
             "1. Neue Gegenstände",
             "2. Basisspiel-Rezepte",
             "2. Rezepte · Ablauf",
-            "3. Lebensmittel (1/3)",
-            "3. Lebensmittel (2/3)",
-            "3. Lebensmittel (3/3)",
+            "3. Lebensmittel (1/4)",
+            "3. Lebensmittel (2/4)",
+            "3. Lebensmittel (3/4)",
+            "3. Lebensmittel (4/4)",
             "4. Getränke",
             "5. Ernte (1/2)",
             "5. Ernte (2/2)",
@@ -485,7 +489,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Feste Menge & Mischpakete",
             "qs_b2": (
-                "Feste Rezepte packen nach Stückzahl, z. B. 6 Rollen Toilettenpapier.\n\n"
+                "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\n"
                 "Frischfleisch, Fischfilets, Aalfilets und bestimmte Ernten mischen Größen ab 90 % Füllgrad.\n"
                 "Beispiel: 6×6 braucht mind. 33 Felder, 4×4 Aal mind. 15; bei Gleichstand zählen größere Stücke zuerst."
             ),
@@ -545,9 +549,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. Neue Gegenstände",
             "toc_lbl_sec_vanilla": "2. Basisspiel-Rezepte",
-            "toc_lbl_sec_food": "3. Lebensmittel (13)",
+            "toc_lbl_sec_food": "3. Lebensmittel (17)",
             "toc_lbl_sec_drinks": "4. Getränke (4)",
-            "toc_lbl_sec_produce": "5. Ernte (7)",
+            "toc_lbl_sec_produce": "5. Ernte (8)",
             "toc_lbl_sec_farming": "6. Anbau & Brauen (10)",
             "toc_lbl_sec_household": "7. Haushalt (7)",
             "toc_lbl_sec_water": "8. Wasserbedarf (4)",
@@ -596,9 +600,10 @@ GUIDE_TRANSLATIONS = {
             "1. オリジナルアイテム",
             "2. バニラアイテムレシピ",
             "2. バニラレシピ・手順図",
-            "3. 食料 (1/3)",
-            "3. 食料 (2/3)",
-            "3. 食料 (3/3)",
+            "3. 食料 (1/4)",
+            "3. 食料 (2/4)",
+            "3. 食料 (3/4)",
+            "3. 食料 (4/4)",
             "4. 飲料",
             "5. 農産物 (1/2)",
             "5. 農産物 (2/2)",
@@ -628,7 +633,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "固定個数と混載梱包",
             "qs_b2": (
-                "通常レシピは個数単位で梱包します（例：トイレットペーパー6個で1パック）。\n\n"
+                "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n\n"
                 "生肉・魚切り身・ウナギや一部農産物は同系統のサイズ違いを混載でき、90%以上埋まると梱包可能です。\n"
                 "例：6×6は33マス以上、4×4ウナギは15マス以上。同率時は大きい品物を優先します。"
             ),
@@ -687,9 +692,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. オリジナルアイテム",
             "toc_lbl_sec_vanilla": "2. バニラアイテムレシピ",
-            "toc_lbl_sec_food": "3. 食料（13）",
+            "toc_lbl_sec_food": "3. 食料（17）",
             "toc_lbl_sec_drinks": "4. 飲料（4）",
-            "toc_lbl_sec_produce": "5. 農産物（7）",
+            "toc_lbl_sec_produce": "5. 農産物（8）",
             "toc_lbl_sec_farming": "6. 栽培・醸造素材（10）",
             "toc_lbl_sec_household": "7. 日用品（7）",
             "toc_lbl_sec_water": "8. 浄水用品（4）",
@@ -738,9 +743,10 @@ GUIDE_TRANSLATIONS = {
             "1. Nowe przedmioty",
             "2. Receptury z gry",
             "2. Receptury · Schemat",
-            "3. Żywność (1/3)",
-            "3. Żywność (2/3)",
-            "3. Żywność (3/3)",
+            "3. Żywność (1/4)",
+            "3. Żywność (2/4)",
+            "3. Żywność (3/4)",
+            "3. Żywność (4/4)",
             "4. Napoje",
             "5. Plony (1/2)",
             "5. Plony (2/2)",
@@ -770,7 +776,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Stała liczba i mieszane paczki",
             "qs_b2": (
-                "Zwykłe receptury pakują stałą liczbę sztuk, np. 6 rolek papieru toaletowego.\n\n"
+                "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\n"
                 "Świeże mięso, filety, węgorz i część plonów łączą różne rozmiary od 90% zapełnienia.\n"
                 "Np. 6×6 wymaga min. 33 pól, 4×4 węgorz min. 15; przy remisie pierwszeństwo mają większe sztuki."
             ),
@@ -830,9 +836,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. Nowe przedmioty",
             "toc_lbl_sec_vanilla": "2. Receptury z gry",
-            "toc_lbl_sec_food": "3. Żywność (13)",
+            "toc_lbl_sec_food": "3. Żywność (17)",
             "toc_lbl_sec_drinks": "4. Napoje (4)",
-            "toc_lbl_sec_produce": "5. Plony (7)",
+            "toc_lbl_sec_produce": "5. Plony (8)",
             "toc_lbl_sec_farming": "6. Uprawa i warzenie (10)",
             "toc_lbl_sec_household": "7. Domowe (7)",
             "toc_lbl_sec_water": "8. Uzdatnianie wody (4)",
@@ -881,9 +887,10 @@ GUIDE_TRANSLATIONS = {
             "1. Новые предметы",
             "2. Рецепты базовой игры",
             "2. Рецепты · Схема",
-            "3. Еда (1/3)",
-            "3. Еда (2/3)",
-            "3. Еда (3/3)",
+            "3. Еда (1/4)",
+            "3. Еда (2/4)",
+            "3. Еда (3/4)",
+            "3. Еда (4/4)",
             "4. Напитки",
             "5. Урожай (1/2)",
             "5. Урожай (2/2)",
@@ -913,7 +920,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Фиксированный счёт и сборка",
             "qs_b2": (
-                "Обычные рецепты требуют точное число штук (напр., 6 рулонов туалетной бумаги).\n\n"
+                "В коробке 9 порций икры одного вида, оплодотворённой или нет. В ведре 9 цветоягод, в кучке 6 рыбных отходов.\n\n"
                 "Свежее мясо, филе рыбы, угря и часть урожая смешивают разные размеры от 90% заполнения.\n"
                 "Напр.: для 6×6 нужно мин. 33 клетки, для угря 4×4 — мин. 15; при равенстве берутся крупные куски."
             ),
@@ -973,9 +980,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. Новые предметы",
             "toc_lbl_sec_vanilla": "2. Рецепты базовой игры",
-            "toc_lbl_sec_food": "3. Еда (13)",
+            "toc_lbl_sec_food": "3. Еда (17)",
             "toc_lbl_sec_drinks": "4. Напитки (4)",
-            "toc_lbl_sec_produce": "5. Урожай (7)",
+            "toc_lbl_sec_produce": "5. Урожай (8)",
             "toc_lbl_sec_farming": "6. Выращивание и брожение (10)",
             "toc_lbl_sec_household": "7. Хозтовары (7)",
             "toc_lbl_sec_water": "8. Очистка воды (4)",
@@ -1024,9 +1031,10 @@ GUIDE_TRANSLATIONS = {
             "1. Objetos originales",
             "2. Recetas base",
             "2. Recetas · Esquema",
-            "3. Comida (1/3)",
-            "3. Comida (2/3)",
-            "3. Comida (3/3)",
+            "3. Comida (1/4)",
+            "3. Comida (2/4)",
+            "3. Comida (3/4)",
+            "3. Comida (4/4)",
             "4. Bebidas",
             "5. Cosechas (1/2)",
             "5. Cosechas (2/2)",
@@ -1056,7 +1064,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Cantidad fija y mezcla",
             "qs_b2": (
-                "Las recetas fijas empaquetan por cantidad, p. ej., 6 rollos de papel higiénico.\n\n"
+                "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\n"
                 "Carne fresca, filetes de pescado, anguila y ciertas cosechas mezclan tamaños al alcanzar el 90 %.\n"
                 "Ej.: 6×6 requiere mín. 33 celdas, anguila 4×4 mín. 15; en empate, prioriza piezas grandes."
             ),
@@ -1116,9 +1124,9 @@ GUIDE_TRANSLATIONS = {
             ),
             "toc_lbl_sec_original": "1. Objetos originales",
             "toc_lbl_sec_vanilla": "2. Recetas base",
-            "toc_lbl_sec_food": "3. Comida (13)",
+            "toc_lbl_sec_food": "3. Comida (17)",
             "toc_lbl_sec_drinks": "4. Bebidas (4)",
-            "toc_lbl_sec_produce": "5. Cosechas (7)",
+            "toc_lbl_sec_produce": "5. Cosechas (8)",
             "toc_lbl_sec_farming": "6. Cultivo y fermentación (10)",
             "toc_lbl_sec_household": "7. Hogar (7)",
             "toc_lbl_sec_water": "8. Agua (4)",

@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "常规配方按件打包，例如 6 卷厕纸打成一大包。\n\n鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货\n例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；\n可填格数相同时，优先装入更多大件。",
+          "text": "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货\n例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；\n可填格数相同时，优先装入更多大件。",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -2098,7 +2098,7 @@
         {
           "type": "text",
           "id": "toc_lbl_sec_food",
-          "text": "3. 食品（13）",
+          "text": "3. 食品（17）",
           "style": "section",
           "x": 43.3,
           "y": 204,
@@ -2152,7 +2152,7 @@
         {
           "type": "text",
           "id": "toc_lbl_sec_produce",
-          "text": "5. 农产品（7）",
+          "text": "5. 农产品（8）",
           "style": "section",
           "x": 43.3,
           "y": 284,
@@ -2593,7 +2593,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "3. 食品 (1/3)",
+          "text": "3. 食品 (1/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -2643,7 +2643,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "3. 食品 (2/3)",
+          "text": "3. 食品 (2/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -2693,7 +2693,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "3. 食品 (3/3)",
+          "text": "3. 食品 (3/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -2707,9 +2707,59 @@
           "id": "aw_sec_food_p3_img",
           "sprite": "artisan_workshop:aw_sec_food_p3",
           "x": 39.3,
-          "y": 155.0,
+          "y": 122.0,
           "w": 253.0,
-          "h": 130.0,
+          "h": 196.0,
+          "fit": "fit",
+          "raycast": false
+        }
+      ]
+    },
+    {
+      "template": "catalog",
+      "guideChapter": "catalog",
+      "guideRole": "page",
+      "elements": [
+        {
+          "type": "text",
+          "id": "header",
+          "x": 77,
+          "y": 23,
+          "w": 172.7,
+          "h": 18,
+          "text": "匠作工坊手册",
+          "style": "header",
+          "color": "#355271",
+          "fontSize": 11.8,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.text.header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 32.6,
+          "y": 50,
+          "w": 261.9,
+          "h": 17,
+          "text": "3. 食品 (4/4)",
+          "style": "title",
+          "color": "#2B3340",
+          "fontSize": 10.4,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.title.aw_sec_food_p4_img"
+        },
+        {
+          "type": "image",
+          "id": "aw_sec_food_p4_img",
+          "sprite": "artisan_workshop:aw_sec_food_p4",
+          "x": 39.3,
+          "y": 177.5,
+          "w": 253.0,
+          "h": 85.0,
           "fit": "fit",
           "raycast": false
         }
@@ -2857,9 +2907,9 @@
           "id": "aw_sec_produce_p2_img",
           "sprite": "artisan_workshop:aw_sec_produce_p2",
           "x": 39.3,
-          "y": 161.5,
+          "y": 131.0,
           "w": 253.0,
-          "h": 117.0,
+          "h": 178.0,
           "fit": "fit",
           "raycast": false
         }

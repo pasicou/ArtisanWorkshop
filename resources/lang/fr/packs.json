@@ -55,6 +55,22 @@
       "text": "Caisse de nouilles instantanées"
     },
     {
+      "key": "pack.artisan_workshop_tilapia_roe_pack",
+      "text": "Petite boîte d’œufs de tilapia"
+    },
+    {
+      "key": "pack.artisan_workshop_gutter_tilapia_roe_pack",
+      "text": "Petite boîte d’œufs de tilapia d’égout"
+    },
+    {
+      "key": "pack.artisan_workshop_graft_tilapia_roe_pack",
+      "text": "Petite boîte d’œufs de tilapia-greffon"
+    },
+    {
+      "key": "pack.artisan_workshop_fish_scrap_pack",
+      "text": "Tas de déchets de poisson"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Caisse de Presque-lait"
     },
@@ -357,6 +373,10 @@
     {
       "key": "pack.artisan_workshop_nightmare_cap_pack",
       "text": "Bocal d'amanites cauchemardesques"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_berry_pack",
+      "text": "Seau de floraisins"
     }
   ]
 }

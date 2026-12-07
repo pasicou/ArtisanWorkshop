@@ -13,6 +13,10 @@
 食品	zerochew	一板零嚼	ZeroChew	active	8	4	2	zerochew_pack		FOOD,HOUSEHOLD_GOOD	一盒“零嚼”
 食品	fat_meat	动物脂肪	Animal Fat	active	6	6	4	fat_meat_pack		FOOD	五花肉
 食品	cup_noodle	速食拉面	Cup Noodles	active	6	9	4	cup_noodle_pack		FOOD	箱装速食拉面
+食品	tilapia_roe	罗非鱼卵	Tilapia Roe	active	9	3	3	tilapia_roe_pack		FOOD	小盒罗非鱼卵
+食品	gutter_tilapia_roe	阴沟罗非鱼卵	Gutter Tilapia Roe	active	9	3	3	gutter_tilapia_roe_pack		FOOD	小盒阴沟罗非鱼卵
+食品	graft_tilapia_roe	植皮罗非鱼卵	Graft Tilapia Roe	active	9	3	3	graft_tilapia_roe_pack		FOOD	小盒植皮罗非鱼卵
+食品	fish_scrap	鱼类边角料	Fish Scrap	active	6	4	3	fish_scrap_pack		FOOD	鱼杂堆
 饮品	processed_milk	碳酸代乳	Processed Milk	active	8	8	6	processed_milk_pack	artisan_workshop_processed_milk_pack	PROCESSED_FOOD,BREVAGE,FOOD	箱装碳酸代乳
 饮品	processed_juice	代糖果汁	Processed Juice	active	8	8	6	processed_juice_pack		PROCESSED_FOOD,BREVAGE,FOOD	箱装代糖果汁
 饮品	soda_red	汽水	Soda	active	9	3	6	soda_red_pack		TREAT,BREVAGE,FOOD	箱装汽水
@@ -91,6 +95,7 @@
 农产品	meal_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇	dream_cap		food_grid
 农产品	dream_cap	梦帽菇	Dream Caps	active		6	6	dream_cap_pack	artisan_workshop_dream_cap_chem_grid_pack	CHEMICAL_SUPPLIES	罐装梦帽菇			nonfood_grid
 农产品	nightmare_cap	梦魇帽菇	Nightmare Caps	active	18	6	6	nightmare_cap_pack	artisan_workshop_nightmare_cap_pack	CHEMICAL_SUPPLIES,POISON	罐装梦魇菇
+农产品	wine_berry	荧光莓	BloomBerry	active	9	6	6	wine_berry_pack		FOOD	桶装荧光果
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
