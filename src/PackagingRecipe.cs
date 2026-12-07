@@ -314,15 +314,21 @@ namespace ArtisanWorkshop
             return pack;
         }
 
-        internal GameItem CreateSealedForProduction()
+        internal GameItem CreateForProduction(bool sealedPack = false)
         {
-            GameItem pack = DirectoryMaster.Item(SealedOutputId);
-            if (pack == null) return null;
-            pack.EnableTag("STORABLE_PACKAGE_TAG");
-            ApplyPackTypes(pack);
-            // DirectoryMaster applies permits before we add the actual commodity metadata.
-            PermitHelper.OnNewItemCreated(pack);
-            return pack;
+            GameItem pack = DirectoryMaster.Item(sealedPack ? SealedOutputId : OutputId);
+            if (pack == null || UsesNativeOutput || ConsumesInputs) return pack;
+            try
+            {
+                if (sealedPack) pack.EnableTag("STORABLE_PACKAGE_TAG");
+                ApplyFilledPackMetadata(pack);
+                return pack;
+            }
+            catch
+            {
+                pack.Destroy();
+                throw;
+            }
         }
 
         private GameItem CreatePack(int width, int height)
@@ -345,22 +351,21 @@ namespace ArtisanWorkshop
             contents.onSlotAddItemEndFunc += (_, inventory, __) =>
             {
                 if (SaveManager.IsDecoding) return;
+                if (!pack.IsTag(ContainerHelper.PRE_CONTAINER_TAG)) ApplyFilledPackMetadata(pack);
                 PackBlender.SyncContainerBlendable(pack, inventory);
                 pack.Validate();
             };
             contents.onSlotRemoveItemEndFunc += (_, inventory, __) =>
             {
-                if (!SaveManager.IsDecoding)
-                {
-                    PackBlender.SyncContainerBlendable(pack, inventory);
-                    pack.Validate();
-                }
-                if (CanDiscardEmptyPack(pack, inventory) && PlayerStore.HasInstance)
-                    ModHelper.StartCoroutine(ModEntry.Id, DiscardEmptyPackNextFrame(pack, inventory, PlayerStore.Instance));
+                if (SaveManager.IsDecoding) return;
+                PackBlender.SyncContainerBlendable(pack, inventory);
+                pack.Validate();
+                if (inventory.childItems.Count == 0 && PlayerStore.HasInstance)
+                    ModHelper.StartCoroutine(ModEntry.Id,
+                        HandleEmptyPackNextFrame(pack, inventory, PlayerStore.Instance, CanDiscardEmptyPack(pack, inventory)));
             };
             pack.EnableTag("STORABLE_PACKAGE_TAG");
             PackItemUse.Track(pack, contents);
-            ApplyPackTypes(pack);
             return pack;
         }
 
@@ -370,12 +375,14 @@ namespace ArtisanWorkshop
             pack is GameItemElement element && !element.IsDestroyed() &&
             inventory.childItems.Count == 0 && GeneralHelper.IsItemEffectivelyOwned(pack);
 
-        private static IEnumerator DiscardEmptyPackNextFrame(GameItem pack, GameInventory inventory, PlayerStore store)
+        private static IEnumerator HandleEmptyPackNextFrame(GameItem pack, GameInventory inventory, PlayerStore store, bool discard)
         {
             // A move within the same inventory also expels the item before reinserting it.
             yield return null;
-            if (PlayerStore.HasInstance && ReferenceEquals(store, PlayerStore.Instance) && CanDiscardEmptyPack(pack, inventory))
-                pack.Destroy();
+            if (!ModEntry.Enabled || !PlayerStore.HasInstance || !ReferenceEquals(store, PlayerStore.Instance) ||
+                inventory.childItems.Count != 0 || !(pack is GameItemElement element) || element.IsDestroyed()) yield break;
+            if (discard && CanDiscardEmptyPack(pack, inventory)) pack.Destroy();
+            else ClearFilledPackMetadata(pack);
         }
 
         private void ApplyDefaultSprite(GameItem pack)
@@ -397,9 +404,9 @@ namespace ArtisanWorkshop
             }
         }
 
-        private void ApplyPackTypes(GameItem pack)
+        private void ApplyFilledPackMetadata(GameItem pack)
         {
-            pack.EnableTag("PRE_CONTAINER_TAG");
+            pack.EnableTag(ContainerHelper.PRE_CONTAINER_TAG);
             foreach (string itemType in itemTypes)
             {
                 string type = itemType.Trim();
@@ -407,6 +414,30 @@ namespace ArtisanWorkshop
             }
             // Creating a sample ticket would reserve a new number in the current lottery.
             if (InputId != LotteryTicketId) ApplyInheritedMetadata(pack);
+            // A catalog shell has no commodity metadata when DirectoryMaster initializes permits.
+            PermitHelper.OnNewItemCreated(pack);
+        }
+
+        internal static void ClearEmptyShellMetadata(GameItem pack)
+        {
+            if (pack == null || (!pack.IsTag(ContainerHelper.PRE_CONTAINER_TAG) && pack.itemTypes.Count == 0)) return;
+            if (PackItemUse.TryGetContents(pack, out var contents) && contents.childItems.Count == 0)
+                ClearFilledPackMetadata(pack);
+            else if (SealedPacks.IsRegisteredSealedId(pack.identifier) &&
+                (!pack.IsTag(SealedPacks.PayloadTag) || (SealedPacks.TryGetItemCount(pack, out int count) && count == 0)))
+                ClearFilledPackMetadata(pack);
+        }
+
+        private static void ClearFilledPackMetadata(GameItem pack)
+        {
+            if (!pack.IsTag(ContainerHelper.PRE_CONTAINER_TAG) && pack.itemTypes.Count == 0) return;
+            if (ContrabandHelper.IsContraband(pack)) ContrabandHelper.RemoveContrabandStatus(pack);
+            pack.RemoveAllGameItemType();
+            pack.RemoveContrabandFeature();
+            pack.itemFeatures.RemoveAll(feature => feature.category == "restritedMarkUp");
+            pack.DisableTag("manufacturer");
+            pack.DisableTag(ChemicalHelper.BLENDABLE_TAG);
+            pack.DisableTag(ContainerHelper.PRE_CONTAINER_TAG);
         }
 
         internal string SampleInputId =>

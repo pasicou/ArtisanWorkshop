@@ -40,6 +40,9 @@ namespace ArtisanWorkshop
             InstallGroup("shell_value", patches => patches.Patch(AccessTools.Method(typeof(StorageExpansionHelper),
                 nameof(StorageExpansionHelper.RestoreTabs), new[] { typeof(GameItem) }),
                 postfix: Hook(nameof(RestorePackShellValue))));
+            InstallGroup("empty_shell_metadata", patches => patches.Patch(AccessTools.Method(typeof(SaveManager),
+                nameof(SaveManager.DecodeNodes), new[] { typeof(List<SaveItemNode>) }),
+                postfix: Hook(nameof(ClearLoadedEmptyPackMetadata))));
             InstallGroup("hydroponic_slots", patches => patches.Patch(AccessTools.Method(typeof(MachineHydroponic),
                 "SetupInputSlot", new[] { typeof(GameSlotInventory) }), postfix: Hook(nameof(BlockSealedPacksInSeedSlot))));
             InstallGroup("item_type_tooltip", patches => patches.Patch(AccessTools.Method(typeof(CommonTooltipHelper),
@@ -142,6 +145,13 @@ namespace ArtisanWorkshop
             // Decode has already restored the old shell price from the save.
             if (PackItemUse.TryGetContents(__0, out _) || SealedPacks.IsRegisteredSealedId(__0.identifier))
                 __0.unitValue = 0L;
+        }
+
+        private static void ClearLoadedEmptyPackMetadata(List<SaveItemNode> __0)
+        {
+            if (!ModEntry.Enabled) return;
+            foreach (SaveItemNode node in __0)
+                PackagingRecipe.ClearEmptyShellMetadata(node.tempLink);
         }
 
         private static void BlockSealedPacksInSeedSlot(GameSlotInventory __0)
