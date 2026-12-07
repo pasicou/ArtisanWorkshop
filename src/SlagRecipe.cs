@@ -184,31 +184,17 @@ namespace ArtisanWorkshop
             double temperature = container.GetTagReadonly(ChemicalHelper.CONTAINER_TEMP_TAG).GetDouble();
             if (temperature >= 85 && temperature <= 95)
             {
-                if (!ReactWithReagent(container, powder.currentPart, "CURRENT_PART_ACID",
-                    extract.currentPart, "CURRENT_PART_DEBRIS", 5, 4)) return;
+                if (!ConvertLiquid(container, powder.currentPart, extract.currentPart,
+                    "CURRENT_PART_DEBRIS", MinimumReactionRate, 5, 4, reagent: "CURRENT_PART_ACID")) return;
             }
             else if (temperature >= 45 && temperature <= 55)
             {
-                if (!ReactWithReagent(container, extract.currentPart, "CURRENT_PART_BASE",
-                    "CURRENT_PART_ZYANIDE", "CURRENT_PART_WATER", 4, 3)) return;
+                if (!ConvertLiquid(container, extract.currentPart, "CURRENT_PART_ZYANIDE",
+                    "CURRENT_PART_WATER", MinimumReactionRate, 4, 3, reagent: "CURRENT_PART_BASE")) return;
             }
             else return;
 
             Refresh(container);
-        }
-
-        private static bool ReactWithReagent(GameItem container, string input, string reagent,
-            string product, string byproduct, int inputRatio, int productRatio)
-        {
-            int reagentAvailable = Amount(container, reagent);
-            int available = Math.Min(Amount(container, input), reagentAvailable);
-            int proportionalRate = (int)(available * 2L / 5);
-            int consumed = Math.Min(available, Math.Max(MinimumReactionRate, proportionalRate));
-            if (!ConvertLiquid(container, input, product, byproduct, consumed, inputRatio, productRatio))
-                return false;
-
-            SetAmount(container, reagent, reagentAvailable - consumed);
-            return true;
         }
 
     }
