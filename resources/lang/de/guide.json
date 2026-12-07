@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Feste Rezepte packen nach Stückzahl, z. B. 6 Rollen Toilettenpapier.\n\nFrischfleisch, Fischfilets, Aalfilets und bestimmte Ernten mischen Größen ab 90 % Füllgrad.\nBeispiel: 6×6 braucht mind. 33 Felder, 4×4 Aal mind. 15; bei Gleichstand zählen größere Stücke zuerst."
+      "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nFrischfleisch, Fischfilets, Aalfilets und bestimmte Ernten mischen Größen ab 90 % Füllgrad.\nBeispiel: 6×6 braucht mind. 33 Felder, 4×4 Aal mind. 15; bei Gleichstand zählen größere Stücke zuerst."
     },
     {
       "key": "guide.text.qs_h3",
@@ -176,7 +176,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_food",
-      "text": "3. Lebensmittel (13)"
+      "text": "3. Lebensmittel (17)"
     },
     {
       "key": "guide.text.toc_lbl_sec_drinks",
@@ -184,7 +184,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_produce",
-      "text": "5. Ernte (7)"
+      "text": "5. Ernte (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_farming",
@@ -248,15 +248,19 @@
     },
     {
       "key": "guide.title.aw_sec_food_p1_img",
-      "text": "3. Lebensmittel (1/3)"
+      "text": "3. Lebensmittel (1/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p2_img",
-      "text": "3. Lebensmittel (2/3)"
+      "text": "3. Lebensmittel (2/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p3_img",
-      "text": "3. Lebensmittel (3/3)"
+      "text": "3. Lebensmittel (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p4_img",
+      "text": "3. Lebensmittel (4/4)"
     },
     {
       "key": "guide.title.aw_sec_drinks_p1_img",

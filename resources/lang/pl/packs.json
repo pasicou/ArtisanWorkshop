@@ -55,6 +55,22 @@
       "text": "Karton zupek błyskawicznych"
     },
     {
+      "key": "pack.artisan_workshop_tilapia_roe_pack",
+      "text": "Małe pudełko ikry tilapii"
+    },
+    {
+      "key": "pack.artisan_workshop_gutter_tilapia_roe_pack",
+      "text": "Małe pudełko ikry tilapii ściekowej"
+    },
+    {
+      "key": "pack.artisan_workshop_graft_tilapia_roe_pack",
+      "text": "Małe pudełko ikry tilapii przeszczepowej"
+    },
+    {
+      "key": "pack.artisan_workshop_fish_scrap_pack",
+      "text": "Sterta odpadków rybnych"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Skrzynka Pleka"
     },
@@ -357,6 +373,10 @@
     {
       "key": "pack.artisan_workshop_nightmare_cap_pack",
       "text": "Słoik koszmarówek"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_berry_pack",
+      "text": "Wiadro KwiatoGód"
     }
   ]
 }

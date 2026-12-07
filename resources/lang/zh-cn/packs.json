@@ -55,6 +55,22 @@
       "text": "箱装速食拉面"
     },
     {
+      "key": "pack.artisan_workshop_tilapia_roe_pack",
+      "text": "小盒罗非鱼卵"
+    },
+    {
+      "key": "pack.artisan_workshop_gutter_tilapia_roe_pack",
+      "text": "小盒阴沟罗非鱼卵"
+    },
+    {
+      "key": "pack.artisan_workshop_graft_tilapia_roe_pack",
+      "text": "小盒植皮罗非鱼卵"
+    },
+    {
+      "key": "pack.artisan_workshop_fish_scrap_pack",
+      "text": "鱼杂堆"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "箱装碳酸代乳"
     },
@@ -357,6 +373,10 @@
     {
       "key": "pack.artisan_workshop_nightmare_cap_pack",
       "text": "罐装梦魇菇"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_berry_pack",
+      "text": "桶装荧光果"
     }
   ]
 }

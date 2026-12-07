@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "通常レシピは個数単位で梱包します（例：トイレットペーパー6個で1パック）。\n\n生肉・魚切り身・ウナギや一部農産物は同系統のサイズ違いを混載でき、90%以上埋まると梱包可能です。\n例：6×6は33マス以上、4×4ウナギは15マス以上。同率時は大きい品物を優先します。"
+      "text": "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n\n生肉・魚切り身・ウナギや一部農産物は同系統のサイズ違いを混載でき、90%以上埋まると梱包可能です。\n例：6×6は33マス以上、4×4ウナギは15マス以上。同率時は大きい品物を優先します。"
     },
     {
       "key": "guide.text.qs_h3",
@@ -176,7 +176,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_food",
-      "text": "3. 食料（13）"
+      "text": "3. 食料（17）"
     },
     {
       "key": "guide.text.toc_lbl_sec_drinks",
@@ -184,7 +184,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_produce",
-      "text": "5. 農産物（7）"
+      "text": "5. 農産物（8）"
     },
     {
       "key": "guide.text.toc_lbl_sec_farming",
@@ -248,15 +248,19 @@
     },
     {
       "key": "guide.title.aw_sec_food_p1_img",
-      "text": "3. 食料 (1/3)"
+      "text": "3. 食料 (1/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p2_img",
-      "text": "3. 食料 (2/3)"
+      "text": "3. 食料 (2/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p3_img",
-      "text": "3. 食料 (3/3)"
+      "text": "3. 食料 (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p4_img",
+      "text": "3. 食料 (4/4)"
     },
     {
       "key": "guide.title.aw_sec_drinks_p1_img",

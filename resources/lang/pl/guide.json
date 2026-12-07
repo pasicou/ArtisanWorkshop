@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Zwykłe receptury pakują stałą liczbę sztuk, np. 6 rolek papieru toaletowego.\n\nŚwieże mięso, filety, węgorz i część plonów łączą różne rozmiary od 90% zapełnienia.\nNp. 6×6 wymaga min. 33 pól, 4×4 węgorz min. 15; przy remisie pierwszeństwo mają większe sztuki."
+      "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nŚwieże mięso, filety, węgorz i część plonów łączą różne rozmiary od 90% zapełnienia.\nNp. 6×6 wymaga min. 33 pól, 4×4 węgorz min. 15; przy remisie pierwszeństwo mają większe sztuki."
     },
     {
       "key": "guide.text.qs_h3",
@@ -176,7 +176,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_food",
-      "text": "3. Żywność (13)"
+      "text": "3. Żywność (17)"
     },
     {
       "key": "guide.text.toc_lbl_sec_drinks",
@@ -184,7 +184,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_produce",
-      "text": "5. Plony (7)"
+      "text": "5. Plony (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_farming",
@@ -248,15 +248,19 @@
     },
     {
       "key": "guide.title.aw_sec_food_p1_img",
-      "text": "3. Żywność (1/3)"
+      "text": "3. Żywność (1/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p2_img",
-      "text": "3. Żywność (2/3)"
+      "text": "3. Żywność (2/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p3_img",
-      "text": "3. Żywność (3/3)"
+      "text": "3. Żywność (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p4_img",
+      "text": "3. Żywność (4/4)"
     },
     {
       "key": "guide.title.aw_sec_drinks_p1_img",

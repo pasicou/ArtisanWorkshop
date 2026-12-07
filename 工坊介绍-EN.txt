@@ -7,6 +7,7 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [*]Load food, drinks, household goods, water supplies, medical goods, chemical supplies, seeds, or industrial materials and press Pack to process full batches. Water purification tablet bottles and water test kits can go straight into the machine.
 [*]Standard water filters can be packed into a non-splittable Large Water Filter with higher max durability that fits directly into water filter slots; Common and Restricted Chemical Supplies can also be packed into consumable pro packs that unpack directly into large reagent bottles.
 [*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, Meal Caps, and Dream Caps. Hydroreed Filters and Nightmare Caps can also be bundled.
+[*]Box roe by tilapia species, mixing fertilized and unfertilized roe. Pack BloomBerries into buckets and fish scraps into piles.
 [*]In the Chemical Finisher's Workshop Recipe panel, choose full pill or dust bottles, Nomore injector packs, or Craft Coffee, then select Workshop Craft.
 [*]Open packs to take out individual items or sell each pack as a single product; customers check each item inside Workshop packs when buying.
 [*]Eligible Workshop packs can go into the Vending Machine. Hover over a paused pack to see why.

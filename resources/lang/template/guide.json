@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Fixed-count recipes pack by item count—for example, 6 rolls of toilet paper make one bundle.\n\nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.\nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;\non a tie, larger pieces are preferred."
+      "text": "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.\nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;\non a tie, larger pieces are preferred."
     },
     {
       "key": "guide.text.qs_h3",
@@ -176,7 +176,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_food",
-      "text": "3. Food (13)"
+      "text": "3. Food (17)"
     },
     {
       "key": "guide.text.toc_lbl_sec_drinks",
@@ -184,7 +184,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_produce",
-      "text": "5. Produce (7)"
+      "text": "5. Produce (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_farming",
@@ -248,15 +248,19 @@
     },
     {
       "key": "guide.title.aw_sec_food_p1_img",
-      "text": "3. Food (1/3)"
+      "text": "3. Food (1/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p2_img",
-      "text": "3. Food (2/3)"
+      "text": "3. Food (2/4)"
     },
     {
       "key": "guide.title.aw_sec_food_p3_img",
-      "text": "3. Food (3/3)"
+      "text": "3. Food (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p4_img",
+      "text": "3. Food (4/4)"
     },
     {
       "key": "guide.title.aw_sec_drinks_p1_img",

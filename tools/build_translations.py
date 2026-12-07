@@ -1486,6 +1486,36 @@ PACK_NAMES = {
         "de": "Aalfilet-Stapel", "ja": "ウナギの切り身タワー", "pl": "Zestaw filetów z węgorza",
         "ru": "Набор филе угря", "es": "Torre de filetes de anguila",
     },
+    "artisan_workshop_tilapia_roe_pack": {
+        "zh-cn": "小盒罗非鱼卵", "en-us": "Small Box of Tilapia Roe",
+        "fr": "Petite boîte d’œufs de tilapia", "de": "Kleine Schachtel Tilapialaich",
+        "ja": "ティラピアの卵の小箱", "pl": "Małe pudełko ikry tilapii",
+        "ru": "Коробочка икры тиляпии", "es": "Cajita de huevas de tilapia",
+    },
+    "artisan_workshop_gutter_tilapia_roe_pack": {
+        "zh-cn": "小盒阴沟罗非鱼卵", "en-us": "Small Box of Gutter Tilapia Roe",
+        "fr": "Petite boîte d’œufs de tilapia d’égout", "de": "Kleine Schachtel Abwassertilapialaich",
+        "ja": "ガターティラピアの卵の小箱", "pl": "Małe pudełko ikry tilapii ściekowej",
+        "ru": "Коробочка икры канализационной тиляпии", "es": "Cajita de huevas de alcantilapia",
+    },
+    "artisan_workshop_graft_tilapia_roe_pack": {
+        "zh-cn": "小盒植皮罗非鱼卵", "en-us": "Small Box of Graft Tilapia Roe",
+        "fr": "Petite boîte d’œufs de tilapia-greffon", "de": "Kleine Schachtel Transgen-Tilapia-Laich",
+        "ja": "グラフトティラピアの卵の小箱", "pl": "Małe pudełko ikry tilapii przeszczepowej",
+        "ru": "Коробочка икры модифицированной тиляпии", "es": "Cajita de huevas de tilapia injerto",
+    },
+    "artisan_workshop_fish_scrap_pack": {
+        "zh-cn": "鱼杂堆", "en-us": "Pile of Fish Scrap",
+        "fr": "Tas de déchets de poisson", "de": "Haufen Fischreste",
+        "ja": "魚の内臓の山", "pl": "Sterta odpadków rybnych",
+        "ru": "Кучка рыбных отходов", "es": "Montón de restos de pescado",
+    },
+    "artisan_workshop_wine_berry_pack": {
+        "zh-cn": "桶装荧光果", "en-us": "Bucket of BloomBerries",
+        "fr": "Seau de floraisins", "de": "Eimer Blühbeeren",
+        "ja": "ブルームベリーのバケツ", "pl": "Wiadro KwiatoGód",
+        "ru": "Ведро цветоягод", "es": "Cubo de bayaúvas",
+    },
     "artisan_workshop_caviar_pack": {
         "zh-cn": "精装鱼子酱", "en-us": "Case of Caviar", "fr": "Coffret de caviar",
         "de": "Kaviarkiste", "ja": "キャビアの化粧箱", "pl": "Zestaw kawioru",

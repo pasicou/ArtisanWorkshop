@@ -55,6 +55,22 @@
       "text": "Ящик лапши быстрого приготовления"
     },
     {
+      "key": "pack.artisan_workshop_tilapia_roe_pack",
+      "text": "Коробочка икры тиляпии"
+    },
+    {
+      "key": "pack.artisan_workshop_gutter_tilapia_roe_pack",
+      "text": "Коробочка икры канализационной тиляпии"
+    },
+    {
+      "key": "pack.artisan_workshop_graft_tilapia_roe_pack",
+      "text": "Коробочка икры модифицированной тиляпии"
+    },
+    {
+      "key": "pack.artisan_workshop_fish_scrap_pack",
+      "text": "Кучка рыбных отходов"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Ящик PILK"
     },
@@ -357,6 +373,10 @@
     {
       "key": "pack.artisan_workshop_nightmare_cap_pack",
       "text": "Банка кошмарников"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_berry_pack",
+      "text": "Ведро цветоягод"
     }
   ]
 }
