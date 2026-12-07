@@ -133,8 +133,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "山奈德片",
             "van_b1": (
                 "1. 熔炉装入炉渣回收芯片，冶炼普通矿石得黄晶炉渣。\n"
-                "2. 搅拌黄晶炉渣，加酸并加热至 85–95°C 得黄晶萃取液。\n"
-                "3. 降温至 45–55°C 加碱（中和残酸后须仍有碱余量）转为山奈德。\n"
+                "2. 搅拌炉渣，按黄晶粉体积等量加酸，85–95°C 萃取。\n"
+                "3. 降至 45–55°C 加碱，中和残酸后须有与萃取液等量的碱。\n"
                 "4. 韧棉织物过滤并蒸发至干，化学制剂成型机成型（0.6 mL/片，整瓶 4.8 mL）。"
             ),
             "van_h2": "避孕药",
@@ -278,8 +278,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "Zyanide Pills",
             "van_b1": (
                 "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.\n"
-                "2. Blend slag, add acid, heat to 85–95°C for Yellow Crystal Extract.\n"
-                "3. Cool to 45–55°C and add base (some base must remain after neutralizing acid).\n"
+                "2. Blend slag, match powder volume with acid, and extract at 85–95°C.\n"
+                "3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.\n"
                 "4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill)."
             ),
             "van_h2": "Birth Control Pills",
@@ -421,8 +421,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "Pilules de Zyanide",
             "van_b1": (
                 "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n"
-                "2. Passez au mixeur, ajoutez de l'acide, chauffez à 85–95 °C (extrait de cristal jaune).\n"
-                "3. Refroidissez à 45–55 °C et ajoutez de la base (un excès de base doit rester).\n"
+                "2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n"
+                "3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n"
                 "4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule)."
             ),
             "van_h2": "Pilules contraceptives",
@@ -564,8 +564,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "Zyanid-Pillen",
             "van_b1": (
                 "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Erz zu Gelbkristallschlacke schmelzen.\n"
-                "2. Schlacke mixen, Säure zugeben, auf 85–95 °C erhitzen (Gelbkristallextrakt).\n"
-                "3. Auf 45–55 °C abkühlen, Base zugeben (nach Neutralisation muss Base übrig sein).\n"
+                "2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n"
+                "3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n"
                 "4. Mit Kaumwollstoff filtern, verdampfen, im Konfektionsmodul pressen (0,6 mL/Pille)."
             ),
             "van_h2": "Antibabypillen",
@@ -706,8 +706,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "ジアン化物錠剤",
             "van_b1": (
                 "1. 溶鉱炉にスラグ回収チップを装着し、鉱石を製錬して黄晶スラグを得る。\n"
-                "2. スラグをブレンダーで処理し、酸を加えて85〜95°Cに加熱（黄晶抽出液）。\n"
-                "3. 45〜55°Cへ冷やし塩基を加える（中和後に塩基が残る必要あり）。\n"
+                "2. スラグを粉砕し、黄晶粉と同じ体積の酸を加え、85〜95°Cで抽出。\n"
+                "3. 45〜55°Cに冷やして塩基を加え、中和後の塩基を抽出液と同量にする。\n"
                 "4. コットン生地でろ過→エバポレーターで乾燥→化学フィニッシャーで成形（0.6 mL/錠）。"
             ),
             "van_h2": "避妊薬",
@@ -849,8 +849,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "Tabletki zyjanku",
             "van_b1": (
                 "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę na żółtokrystaliczny żużel.\n"
-                "2. Zblenduj żużel, dodaj kwasu, podgrzej do 85–95°C (ekstrakt żółtokrystaliczny).\n"
-                "3. Ostudź do 45–55°C i dodaj zasady (po neutralizacji musi zostać nadmiar zasady).\n"
+                "2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n"
+                "3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n"
                 "4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.)."
             ),
             "van_h2": "Tabletki antykoncepcyjne",
@@ -992,8 +992,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "Таблетки зианида",
             "van_b1": (
                 "1. Установите чип извлечения шлака в горн и переплавьте руду в жёлтокристаллический шлак.\n"
-                "2. Измельчите шлак в блендере, добавьте кислоту, нагрейте до 85–95°C (экстракт).\n"
-                "3. Остудите до 45–55°C, добавьте щёлочь (после нейтрализации щёлочь должна остаться).\n"
+                "2. Измельчите шлак, добавьте кислоту в объёме порошка и экстрагируйте при 85–95°C.\n"
+                "3. Остудите до 45–55°C. После нейтрализации объём щёлочи должен равняться объёму экстракта.\n"
                 "4. Отфильтруйте коттоновой тканью, высушите в испарителе, спрессуйте в упаковщике (0,6 мл/шт.)."
             ),
             "van_h2": "Противозачаточные таблетки",
@@ -1135,8 +1135,8 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "Píldoras de zianirina",
             "van_b1": (
                 "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n"
-                "2. Tritura en la mezcladora, añade ácido y calienta a 85–95 °C (extracto amarillo).\n"
-                "3. Enfría a 45–55 °C y añade base (debe sobrar base tras neutralizar).\n"
+                "2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n"
+                "3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n"
                 "4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.)."
             ),
             "van_h2": "Píldoras anticonceptivas",

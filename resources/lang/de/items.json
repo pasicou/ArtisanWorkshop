@@ -124,7 +124,7 @@
     },
     {
       "key": "note_zyanide_body",
-      "text": "Schritt 1: Schlacke gewinnen\n- Schlacken-Rückgewinnungschip in den Schmelzofen einsetzen und Metallerz einschmelzen.\nSchritt 2: Säureextraktion\n- Schlacke im Mixer zerkleinern, Säure zugeben und auf 85–95 °C erhitzen (ergibt Gelbkristallextrakt).\nSchritt 3: Umwandlung\n- Auf 45–55 °C abkühlen und Base zugeben (nach Neutralisation der Restsäure muss noch Base übrig sein).\nSchritt 4: Filtern und verdampfen\n- Rückstände mit Kaumwollstoff filtern und im Verdampfer trocknen.\nSchritt 5: Pressen\n- Im Chemikalien-Konfektionsmodul Zyanid-Pille wählen (0,6 mL Trockenmasse pro Pille)."
+      "text": "Schritt 1: Schlacke gewinnen\n- Schlacken-Rückgewinnungschip in den Schmelzofen einsetzen und Metallerz einschmelzen.\nSchritt 2: Säureextraktion\n- Schlacke im Mixer zerkleinern, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\nSchritt 3: Umwandlung\n- Auf 45–55 °C abkühlen und Base zugeben. Für die vollständige Umwandlung muss das Basenvolumen nach der Neutralisation dem Extrakt entsprechen.\nSchritt 4: Filtern und verdampfen\n- Rückstände mit Kaumwollstoff filtern und im Verdampfer trocknen.\nSchritt 5: Pressen\n- Im Chemikalien-Konfektionsmodul Zyanid-Pille wählen (0,6 mL Trockenmasse pro Pille)."
     },
     {
       "key": "note_birth_control_body",

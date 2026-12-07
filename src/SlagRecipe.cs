@@ -16,6 +16,7 @@ namespace ArtisanWorkshop
         private const string ExtractId = ModEntry.Id + "_yellow_crystal_extract";
         private const string PatchId = ModEntry.Id + ".slag";
         private const string IngotId = "metal_ingot";
+        private const int MinimumReactionRate = 1000; // µL per game second
 
         private static Harmony harmony;
         private static Liquid powder;
@@ -183,19 +184,31 @@ namespace ArtisanWorkshop
             double temperature = container.GetTagReadonly(ChemicalHelper.CONTAINER_TEMP_TAG).GetDouble();
             if (temperature >= 85 && temperature <= 95)
             {
-                if (Amount(container, "CURRENT_PART_ACID") <= 0 ||
-                    !ConvertLiquid(container, powder.currentPart, extract.currentPart,
-                        "CURRENT_PART_DEBRIS", 1000, 5, 4)) return;
+                if (!ReactWithReagent(container, powder.currentPart, "CURRENT_PART_ACID",
+                    extract.currentPart, "CURRENT_PART_DEBRIS", 5, 4)) return;
             }
             else if (temperature >= 45 && temperature <= 55)
             {
-                if (Amount(container, "CURRENT_PART_BASE") <= 0 ||
-                    !ConvertLiquid(container, extract.currentPart, "CURRENT_PART_ZYANIDE",
-                        "CURRENT_PART_WATER", 1000, 4, 3)) return;
+                if (!ReactWithReagent(container, extract.currentPart, "CURRENT_PART_BASE",
+                    "CURRENT_PART_ZYANIDE", "CURRENT_PART_WATER", 4, 3)) return;
             }
             else return;
 
             Refresh(container);
+        }
+
+        private static bool ReactWithReagent(GameItem container, string input, string reagent,
+            string product, string byproduct, int inputRatio, int productRatio)
+        {
+            int reagentAvailable = Amount(container, reagent);
+            int available = Math.Min(Amount(container, input), reagentAvailable);
+            int proportionalRate = (int)(available * 2L / 5);
+            int consumed = Math.Min(available, Math.Max(MinimumReactionRate, proportionalRate));
+            if (!ConvertLiquid(container, input, product, byproduct, consumed, inputRatio, productRatio))
+                return false;
+
+            SetAmount(container, reagent, reagentAvailable - consumed);
+            return true;
         }
 
     }

@@ -124,7 +124,7 @@
     },
     {
       "key": "note_zyanide_body",
-      "text": "Step 1: Recover slag\n- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\nStep 2: Acid extraction\n- Blend the slag, add acid, and heat to 85–95°C to make Yellow Crystal Extract.\nStep 3: Conversion\n- Cool to 45–55°C and add base. Some base must remain after neutralizing the leftover acid.\nStep 4: Filter and evaporate\n- Filter out insoluble debris with kotton fabric. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Zyanide Pill on the Chem Finisher. Each pill takes 0.6 mL of dry material."
+      "text": "Step 1: Recover slag\n- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\nStep 2: Acid extraction\n- Blend the slag, add acid to match the powder volume, and heat to 85–95°C to make Yellow Crystal Extract.\nStep 3: Conversion\n- Cool to 45–55°C and add base. For full conversion, match the extract volume with the base left after neutralization.\nStep 4: Filter and evaporate\n- Filter out insoluble debris with kotton fabric. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Zyanide Pill on the Chem Finisher. Each pill takes 0.6 mL of dry material."
     },
     {
       "key": "note_birth_control_body",

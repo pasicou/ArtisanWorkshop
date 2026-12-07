@@ -124,7 +124,7 @@
     },
     {
       "key": "note_zyanide_body",
-      "text": "Étape 1 : Récupérer les scories\n- Installez une puce de récupération de scories dans le four et fondez du minerai de métal.\nÉtape 2 : Extraction acide\n- Passez les scories au mixeur, ajoutez de l'acide et chauffez à 85–95 °C pour obtenir l'extrait de cristal jaune.\nÉtape 3 : Conversion\n- Refroidissez à 45–55 °C et ajoutez de la base (il doit rester de la base après neutralisation de l'acide).\nÉtape 4 : Filtration et évaporation\n- Filtrez les débris avec du koton tissé, puis séchez à l'évaporateur.\nÉtape 5 : Finition\n- Sélectionnez Zyanide au poste de finition (0,6 mL de matière sèche par pilule)."
+      "text": "Étape 1 : Récupérer les scories\n- Installez une puce de récupération de scories dans le four et fondez du minerai de métal.\nÉtape 2 : Extraction acide\n- Mixez les scories, ajoutez autant d'acide que de poudre en volume et chauffez à 85–95 °C pour obtenir l'extrait.\nÉtape 3 : Conversion\n- À 45–55 °C, ajoutez de la base. Pour tout convertir, il doit en rester autant que d'extrait après neutralisation.\nÉtape 4 : Filtration et évaporation\n- Filtrez les débris avec du koton tissé, puis séchez à l'évaporateur.\nÉtape 5 : Finition\n- Sélectionnez Zyanide au poste de finition (0,6 mL de matière sèche par pilule)."
     },
     {
       "key": "note_birth_control_body",

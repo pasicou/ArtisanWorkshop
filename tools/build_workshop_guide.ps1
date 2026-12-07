@@ -574,7 +574,7 @@ function Build-BookJson([string]$lang) {
         $vanTxtEls = @(New-HeaderElements $hdrText '2. 原版物品配方') + @(
             (New-Body 'van_note' "以下流程需开启「山奈德片与避孕药制作」；开门营业后顾客柜台也会发放对应配方便签（流程图见下一页）。" 70 30 8.0 '#853737'),
             (New-Heading 'van_h1' '山奈德片' 104 10.2 16),
-            (New-Body 'van_b1' "1. 熔炉装入炉渣回收模组，冶炼普通矿石得黄晶炉渣。`n2. 搅拌黄晶炉渣，加酸并加热至 85–95°C 得黄晶萃取液。`n3. 降温至 45–55°C 加碱（中和残酸后须仍有碱余量）转为山奈德。`n4. 韧棉织物过滤并蒸发至干，化学压制机成型（0.6 mL/片，整瓶 4.8 mL）。" 122 104 8.2),
+            (New-Body 'van_b1' "1. 熔炉装入炉渣回收模组，冶炼普通矿石得黄晶炉渣。`n2. 搅拌炉渣，按黄晶粉体积等量加酸，85–95°C 萃取。`n3. 降至 45–55°C 加碱，中和残酸后须有与萃取液等量的碱。`n4. 韧棉织物过滤并蒸发至干，化学压制机成型（0.6 mL/片，整瓶 4.8 mL）。" 122 104 8.2),
             (New-Heading 'van_h2' '避孕药' 232 10.2 16),
             (New-Body 'van_b2' "1. 搅拌普通酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。`n2. 植物质与酵母成分按约 8∶1 混合，28–40°C 发酵得甾体中间体。`n3. 同容器升温至 45–55°C 转制为避孕药成分。`n4. 普通滤水器过滤并蒸发至干，化学压制机成型（0.1 mL/片，整瓶 0.8 mL）。" 250 112 8.2)
         )
@@ -585,7 +585,7 @@ function Build-BookJson([string]$lang) {
         $vanTxtEls = @(New-HeaderElements $hdrText '2. Vanilla Item Recipes') + @(
             (New-Body 'van_note' "Requires Zyanide & Birth Control Crafting. Opening the shop also delivers formula notes on the counter (flowchart on next page)." 70 30 7.6 '#853737'),
             (New-Heading 'van_h1' 'Zyanide Pills' 104 9.8 16),
-            (New-Body 'van_b1' "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.`n2. Blend slag, add acid, heat to 85–95°C for Yellow Crystal Extract.`n3. Cool to 45–55°C and add base (some base must remain after neutralizing acid).`n4. Filter with kotton fabric, dry in evaporator, press in Chemical Finisher (0.6 mL/pill)." 122 106 7.6),
+            (New-Body 'van_b1' "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.`n2. Blend slag, match powder volume with acid, and extract at 85–95°C.`n3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.`n4. Filter with kotton fabric, dry in evaporator, press in Chemical Finisher (0.6 mL/pill)." 122 106 7.6),
             (New-Heading 'van_h2' 'Birth Control Pills' 234 9.8 16),
             (New-Body 'van_b2' "1. Blend Yeast (2 mL) or Super Yeast (4 mL); prepare plant matter liquid (e.g. meal caps).`n2. Mix plant matter and yeast component at ~8:1; ferment at 28–40°C.`n3. Heat the same container to 45–55°C to convert into contraceptive.`n4. Filter with a standard water filter, dry in evaporator, press (0.1 mL/pill)." 252 110 7.6)
         )
