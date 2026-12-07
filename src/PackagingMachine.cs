@@ -149,9 +149,10 @@ namespace ArtisanWorkshop
                     "When checked, automatically packs when items enter Input, Output frees space, or power is restored."));
             var sealedPackToggle = new MachineryRadioButton(Options.SealedPacksLabel(), Options.SealedPacks, Options.SetSealedPacks)
                 .SetDescription(Options.SealedPacksTooltip());
-            var toggles = MachineryStack.Horizontal(autoPackToggle, sealedPackToggle);
+            var controls = MachineryStack.Vertical(button, autoPackToggle, sealedPackToggle)
+                .SetAlign(MachineryStack.Align.Start);
             var inputPanel = MachineHelper.Panel(Loc.Get("machine_panel_input", "投料", "Input"), input, "storage");
-            var controlPanel = MachineHelper.Panel(null, MachineryStack.Vertical(button, toggles), "control");
+            var controlPanel = MachineHelper.Panel(null, controls, "control");
             var outputPanel = MachineHelper.Panel(Loc.Get("machine_panel_output", "成品", "Output"), output, "output");
             powerPanel = MachineHelper.PowerPanel(battery);
             var notePanel = MachineHelper.NotePanel(manual);

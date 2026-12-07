@@ -76,7 +76,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "优化项",
             "st_3": "· 密封包装（默认关闭）",
             "st_3b": (
-                "在打包机内「自动打包」旁切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。"
+                "在打包机内「自动打包」下方切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。"
                 "密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。"
             ),
             "st_4": "· 容器悬停估价（默认关闭 · 优化项）",
@@ -221,7 +221,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "Performance Options",
             "st_3": "· Seal Packs (Off)",
             "st_3b": (
-                "Switch beside Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs "
+                "Switch below Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs "
                 "from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. "
                 "Activate the pack to unpack everything once there is enough space."
             ),
@@ -365,7 +365,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "Performances",
             "st_3": "· Sceller les colis (Désactivé)",
             "st_3b": (
-                "L’option se trouve à côté de l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis "
+                "L’option se trouve sous l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis "
                 "de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit."
             ),
             "st_4": "· Cache d'estimation (Désactivé · Perf.)",
@@ -508,7 +508,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "Leistungsoptionen",
             "st_3": "· Pakete versiegeln (Aus)",
             "st_3b": (
-                "Der Schalter steht neben dem automatischen Verpacken in der Verpackungsmaschine. Er gilt sofort für neue Pakete "
+                "Der Schalter befindet sich unter dem automatischen Verpacken. Er gilt sofort für neue Pakete "
                 "aus Maschine, Konfektionsmodul und von Besuchern. Aktiviere versiegelte Pakete zum Auspacken, sobald genug Platz ist."
             ),
             "st_4": "· Behälter-Wertcache (Aus · Leistung)",
@@ -650,7 +650,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "最適化項目",
             "st_3": "・密封包装（初期オフ）",
             "st_3b": (
-                "梱包機の自動梱包の隣で切り替えます。梱包機・化学フィニッシャー・来客からの新規容器パックに即時反映されます。"
+                "梱包機の自動梱包の下で切り替えます。梱包機・化学フィニッシャー・来客からの新規容器パックに即時反映されます。"
                 "空きがあれば、密封パックの使用時にすべての中身を取り出します。"
             ),
             "st_4": "・容器ホバー評価の最適化（初期オフ・最適化）",
@@ -793,7 +793,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "Wydajność",
             "st_3": "· Pieczętuj paczki (Wył.)",
             "st_3b": (
-                "Przełącznik jest w maszynie obok pakowania automatycznego. Działa od razu na nowe paczki z maszyny, "
+                "Przełącznik jest w maszynie pod pakowaniem automatycznym. Działa od razu na nowe paczki z maszyny, "
                 "wykańczacza chemicznego i od gości. Użyj zapieczętowanej paczki, aby rozpakować wszystko, gdy jest miejsce."
             ),
             "st_4": "· Bufor wyceny pojemników (Wył. · Wyd.)",
@@ -936,7 +936,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "Оптимизация",
             "st_3": "· Запечатывать упаковки (Выкл.)",
             "st_3b": (
-                "Переключатель рядом с автопаковкой в упаковочной машине. Сразу действует на новые упаковки из машины, "
+                "Переключатель под автопаковкой в упаковочной машине. Сразу действует на новые упаковки из машины, "
                 "упаковщика химпродукции и от гостей. Активируйте упаковку, чтобы достать всё при наличии места."
             ),
             "st_4": "· Кэш оценки контейнеров (Выкл. · Опт.)",
@@ -1079,7 +1079,7 @@ GUIDE_TRANSLATIONS = {
             "st_opt_h": "Rendimiento",
             "st_3": "· Sellar paquetes (No)",
             "st_3b": (
-                "El interruptor está junto al empaquetado automático en la máquina. Se aplica de inmediato a los paquetes nuevos "
+                "El interruptor está debajo del empaquetado automático. Se aplica de inmediato a los paquetes nuevos "
                 "de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio."
             ),
             "st_4": "· Caché de valor en contenedores (No · Rend.)",

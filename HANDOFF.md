@@ -4,7 +4,7 @@
 
 ## 当前版本与验收
 
-- **第八批贴图与指南词条候选**（2026-12-07）。加入 12 种包装，打包机配方合计 89 条。八种指南各 31 页、82 个词条键。编译、配方和布局重现、离线权限检查通过；安装测试、指南切换和 F8 扫描见[当前待办](当前待办.md#当前测试包实机验收)。[独立候选](../out/artisan-batch8/ArtisanWorkshop)
+- **第八批贴图与指南词条候选**（2026-12-07）。加入 12 种包装，打包机配方合计 89 条。八种指南各 31 页、82 个词条键。打包机选项改为上「自动打包」、下「密封包装」，标签横排，八种指南同步更新位置说明。编译、配方和布局重现、离线权限检查通过；游戏内界面、指南切换和 F8 扫描见[当前待办](当前待办.md#当前测试包实机验收)。[最新候选](../out/artisan-batch8-controls/ArtisanWorkshop)
 
 - **0.2.2 权限修正版候选**（2026-12-06，条目 `3844812991`）。初版候选用动态类型查找读取指定弹药口径，原版扫描会报 `reflection-external`。修正版复用原版口径回调和已有快照，离线预检用旧候选复现命中。实机以[修正版 ZIP](../publish/ArtisanWorkshop/prepared/0.2.2/ArtisanWorkshop-v0.2.2.zip)完成[同包验收](../publish/ArtisanWorkshop/prepared/0.2.2/acceptance.md)和 F8 扫描。[检查记录](../publish/ArtisanWorkshop/prepared/0.2.2/release-checks.txt) · [上传前校验](../tools/workshop/README.md#匠作工坊候选验收)
 
