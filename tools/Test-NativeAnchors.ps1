@@ -146,17 +146,29 @@ try {
     $dragType = $native.GetType('ItemMouseDragHandler')
     $drag = (Get-NativeMethod $dragType Drag -Signature 'UnityEngine.Vector3').Body.Instructions
     foreach ($field in 'lastItem', 'isDragging') {
-        Confirm-Anchor (@($dragType.Fields | Where-Object { $_.Name -ceq $field }).Count -eq 1) "ingot drag field $field"
+        Confirm-Anchor (@($dragType.Fields | Where-Object { $_.Name -ceq $field }).Count -eq 1) "upgrade material drag field $field"
     }
     Confirm-Anchor (@(Find-Calls $drag 'OverlayHandler::ShowTooltip').Count -gt 0) 'drag tooltip before expansion postfix'
     $drop = (Get-NativeMethod $dragType EndDrag -Signature 'System.Boolean').Body.Instructions
     $load = @(Find-Calls $drop 'GameItem::MayHaveValidInventorySlot' -Signature 'GameItem')
     $target = @(Find-Calls $drop 'GameItem::Target' -Signature 'GameItem')
-    Confirm-Anchor ($load.Count -eq 1 -and $target.Count -eq 1 -and $load[0] -lt $target[0]) 'body loading before using the ingot on the machine'
+    Confirm-Anchor ($load.Count -eq 1 -and $target.Count -eq 1 -and $load[0] -lt $target[0]) 'body loading before using materials on the machine'
+    $materials = $native.GetType('MaterialDirectory')
+    Confirm-Anchor ((Get-NativeMethod $materials PrinterPlastic -Signature '').ReturnType.FullName -ceq 'GameItem') 'printer plastic factory'
+    $item = $native.GetType('GameItem')
+    foreach ($use in 'MayTarget', 'CanTarget', 'Target') {
+        $code = (Get-NativeMethod $item $use -Signature 'GameItem').Body.Instructions
+        $callback = switch ($use) {
+            'MayTarget' { 'mayThisTargetItemFunc' }
+            'CanTarget' { 'canThisTargetItemFunc' }
+            'Target' { 'onItemTargetThisFunc' }
+        }
+        Confirm-Anchor (@(Find-Calls $code "GameItemFunc::get_$callback").Count -eq 1) "upgrade item route through $use"
+    }
     $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
-    Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected ingot tooltip route'
+    Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected upgrade material tooltip route'
 
-    Write-Output 'Native anchors: 9 transpiler targets, expanded save grids, and ingot upgrade and tooltip routes'
+    Write-Output 'Native anchors: 9 transpiler targets, expanded save grids, upgrade materials and tooltip routes'
 } finally {
     $native.Dispose()
 }

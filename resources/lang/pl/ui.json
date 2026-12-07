@@ -79,16 +79,12 @@
       "text": "Wyjście"
     },
     {
-      "key": "machine_panel_upgrade",
-      "text": "Rozbudowa"
-    },
-    {
       "key": "machine_upgrade_pure_ingot",
       "text": "Sztabka metalu (bardzo wysoka czystość lub wyższa)"
     },
     {
       "key": "machine_upgrade_material_tip",
-      "text": "Najpierw włóż do gniazda rozbudowy"
+      "text": "Przeciągnij również na maszynę"
     },
     {
       "key": "machine_hardcore_power_desc",

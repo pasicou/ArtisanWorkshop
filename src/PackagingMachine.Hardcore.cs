@@ -13,6 +13,7 @@ namespace ArtisanWorkshop
         private const int MaxHardcoreLevel = 8;
         private const int MaxExtraRows = 5;
         private const int MinimumIngotPurity = 9;
+        private const string IngotId = "metal_ingot";
         private const string FilamentId = "printer_plastic";
         private const string UpgradeLevelTag = "artisan_workshop_packaging_capacity_level";
         private const string ExtraRowsTag = "artisan_workshop_packaging_capacity_extra_rows";
@@ -21,8 +22,7 @@ namespace ArtisanWorkshop
 
         private readonly bool hardcore;
         private readonly GameSlotInventory battery;
-        private readonly GameSlotInventory filament;
-        private readonly MachineryPanel filamentPanel;
+        private GameItem pendingUpgradeMaterial;
         private bool upgrading;
 
         private static string Description(bool hardcore) => hardcore
@@ -70,22 +70,23 @@ namespace ArtisanWorkshop
             ((MachineryPanelRow)machine.contentWindow.childElement).Validate();
         }
 
-        private static bool CanUseMaterial(GameItem item, string id) => item != null && item.IsID(id) &&
+        private static bool CanUseMaterial(GameItem item, string id) =>
+            item is GameItemElement element && !element.IsDestroyed() && item.IsID(id) && item.unitCount > 0 &&
             GeneralHelper.IsItemEffectivelyOwned(item) && item.MayRemove() && item.MaxNumRemove() > 0;
 
         private static bool CanUseIngot(GameItem ingot, bool requireVeryHighPurity)
         {
-            if (!CanUseMaterial(ingot, "metal_ingot")) return false;
+            if (!CanUseMaterial(ingot, IngotId)) return false;
             if (!requireVeryHighPurity) return true;
             string purity = IngotPurityHelper.GetPurity(ingot);
             return !string.IsNullOrEmpty(purity) && IngotPurityHelper.ingotPurities.TryGetValue(purity, out var grade) &&
                 grade.PurityLevel >= MinimumIngotPurity;
         }
 
-        private bool CanUpgrade(GameItem ingot, GameItem plastic, bool needsHardcoreUpgrade) =>
+        private bool CanApplyUpgradeMaterial(GameItem material) =>
             ModEntry.Enabled && !SaveManager.IsDecoding && !upgrading && GeneralHelper.IsItemEffectivelyOwned(machine) &&
-            (needsHardcoreUpgrade || (ExtraRows < MaxExtraRows && CanUseMaterial(plastic, FilamentId))) &&
-            CanUseIngot(ingot, requireVeryHighPurity: !needsHardcoreUpgrade);
+            HasUpgrade && (CanUseIngot(material, requireVeryHighPurity: !NeedsHardcoreUpgrade) ||
+                (!NeedsHardcoreUpgrade && CanUseMaterial(material, FilamentId)));
 
         private static void ConsumeOneUpgradeMaterial(GameItem material)
         {
@@ -105,12 +106,23 @@ namespace ArtisanWorkshop
             }
         }
 
-        private void Upgrade(GameItem ingot)
+        private void ApplyUpgradeMaterial(GameItem material)
         {
-            GameItem plastic = filament.childItem;
+            if (!CanApplyUpgradeMaterial(material)) return;
             bool needsHardcoreUpgrade = NeedsHardcoreUpgrade;
-            if (!CanUpgrade(ingot, plastic, needsHardcoreUpgrade)) return;
+            bool usingIngot = material.IsID(IngotId);
+            GameItem ingot = usingIngot ? material : pendingUpgradeMaterial;
+            GameItem plastic = usingIngot ? pendingUpgradeMaterial : material;
+            if (!needsHardcoreUpgrade && (!CanUseIngot(ingot, requireVeryHighPurity: true) ||
+                !CanUseMaterial(plastic, FilamentId)))
+            {
+                // Keep the first material in its original inventory until both qualify.
+                pendingUpgradeMaterial = material;
+                return;
+            }
+
             upgrading = true;
+            pendingUpgradeMaterial = null;
             try
             {
                 string tag = needsHardcoreUpgrade ? UpgradeLevelTag : ExtraRowsTag;
@@ -119,19 +131,12 @@ namespace ArtisanWorkshop
                 ApplyCapacity();
                 ConsumeOneUpgradeMaterial(ingot);
                 if (!needsHardcoreUpgrade) ConsumeOneUpgradeMaterial(plastic);
-                RefreshFilamentPanel();
                 EmporiumAudioPlayer.Instance.ratchet.Play();
             }
             finally
             {
                 upgrading = false;
             }
-        }
-
-        private void RefreshFilamentPanel()
-        {
-            bool hidden = filament.childItem == null && (NeedsHardcoreUpgrade || ExtraRows == MaxExtraRows);
-            if (filamentPanel.isHidden != hidden) filamentPanel.SetHidden(hidden);
         }
 
         internal static void AddUpgradeTooltip(RichTextBuilder builder, GameItem item)
@@ -146,12 +151,14 @@ namespace ArtisanWorkshop
             if (!HasUpgrade) return false;
             string ingotName = needsHardcoreUpgrade ? LocHelper.GetLocalizedItem("item_metal_ingot_name") :
                 Loc.Get("machine_upgrade_pure_ingot", "金属锭（极高纯度或以上）", "Metal Ingot (Very High purity or better)");
-            AddMaterialProgress(builder, ingotName, CanUseIngot(held, requireVeryHighPurity: !needsHardcoreUpgrade));
+            GameItem ingot = held != null && held.IsID(IngotId) ? held : pendingUpgradeMaterial;
+            AddMaterialProgress(builder, ingotName, CanUseIngot(ingot, requireVeryHighPurity: !needsHardcoreUpgrade));
             if (!needsHardcoreUpgrade)
             {
+                GameItem plastic = held != null && held.IsID(FilamentId) ? held : pendingUpgradeMaterial;
                 AddMaterialProgress(builder, LocHelper.GetLocalizedItem("item_printer_plastic_name"),
-                    CanUseMaterial(filament.childItem, FilamentId),
-                    Loc.Get("machine_upgrade_material_tip", "先放入扩容槽", "Load in the Upgrade slot first"));
+                    CanUseMaterial(plastic, FilamentId),
+                    Loc.Get("machine_upgrade_material_tip", "同样拖到机身", "Drag onto the machine too"));
             }
             return true;
         }
@@ -196,14 +203,14 @@ namespace ArtisanWorkshop
         {
             patches.Patch(AccessTools.Method(typeof(MaterialDirectory), nameof(MaterialDirectory.CanIngotTarget)),
                 postfix: HardcoreHook(nameof(CanTargetPackingMachine)));
-            patches.Patch(AccessTools.Method(typeof(MaterialDirectory), nameof(MaterialDirectory.OnIngotTarget)),
-                postfix: HardcoreHook(nameof(TargetPackingMachine)));
+            patches.Patch(AccessTools.Method(typeof(MaterialDirectory), "PrinterPlastic"),
+                postfix: HardcoreHook(nameof(ConfigureFilamentUse)));
             patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.MayHaveValidInventorySlot)),
                 postfix: HardcoreHook(nameof(PrioritizeUpgradeOverLoading)));
             patches.Patch(AccessTools.Method(typeof(ItemMouseDragHandler), "Drag"),
-                postfix: HardcoreHook(nameof(DraggedIngotTooltip)));
+                postfix: HardcoreHook(nameof(DraggedMaterialTooltip)));
             patches.Patch(AccessTools.Method(typeof(ItemBehaviourManager), nameof(ItemBehaviourManager.TargetTooltip)),
-                postfix: HardcoreHook(nameof(SelectedIngotTooltip)));
+                postfix: HardcoreHook(nameof(SelectedMaterialTooltip)));
         }
 
         private static HarmonyMethod HardcoreHook(string name) => new HarmonyMethod(typeof(PackagingMachine), name);
@@ -218,47 +225,52 @@ namespace ArtisanWorkshop
 
         private static void CanTargetPackingMachine(GameItem source, GameItem target, ref bool __result)
         {
-            if (!__result && target != null && Machines.TryGetValue(target, out PackagingMachine instance))
-                __result = instance.CanUpgrade(source, instance.filament.childItem, instance.NeedsHardcoreUpgrade);
+            if (!__result && source != null && source.IsID(IngotId))
+                __result = CanApplyMaterialToTarget(source, target);
         }
 
-        private static void TargetPackingMachine(GameItem source, GameItem target)
+        private static void ConfigureFilamentUse(GameItem __result)
         {
-            if (target != null && Machines.TryGetValue(target, out PackagingMachine instance))
-                instance.Upgrade(source);
+            __result.maySelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
+            __result.canSelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
+            __result.mayThisTargetItemFunc += CanApplyMaterialToTarget;
+            __result.canThisTargetItemFunc += CanApplyMaterialToTarget;
         }
+
+        private static bool CanApplyMaterialToTarget(GameItem source, GameItem target) =>
+            TryGetMaterialTarget(source, target, out PackagingMachine instance) && instance.CanApplyUpgradeMaterial(source);
 
         private static void PrioritizeUpgradeOverLoading(GameItem __instance, GameItem item, ref bool __result)
         {
             // Vanilla loads into a container before using the held item on its body.
-            if (__result && TryGetIngotTarget(item, __instance, out PackagingMachine instance) && instance.HasUpgrade)
+            if (__result && TryGetMaterialTarget(item, __instance, out PackagingMachine instance) && instance.HasUpgrade)
                 __result = false;
         }
 
-        private static void DraggedIngotTooltip(ItemMouseDragHandler __instance, bool ___isDragging, GameItem ___lastItem)
+        private static void DraggedMaterialTooltip(ItemMouseDragHandler __instance, bool ___isDragging, GameItem ___lastItem)
         {
-            if (!___isDragging || !(__instance.GetCurrentItem() is GameItemElement ingot) ||
-                !TryGetIngotTarget(ingot, ___lastItem, out PackagingMachine instance)) return;
+            if (!___isDragging || !(__instance.GetCurrentItem() is GameItemElement material) ||
+                !TryGetMaterialTarget(material, ___lastItem, out PackagingMachine instance)) return;
             var builder = new RichTextBuilder(40);
-            if (instance.AddUpgradeMaterials(builder, ingot))
+            if (instance.AddUpgradeMaterials(builder, material))
             {
-                var translation = __instance.tooltipTranslation + new Vector2(ingot.tempShape.globalWidth * UISettings.current.gridSize / 2, 0f);
+                var translation = __instance.tooltipTranslation + new Vector2(material.tempShape.globalWidth * UISettings.current.gridSize / 2, 0f);
                 OverlayHandler.current.ShowTooltip(Input.mousePosition, translation, builder.Build());
             }
         }
 
-        private static void SelectedIngotTooltip(GameItem source, GameItem target, ref RichTextBuilder __result)
+        private static void SelectedMaterialTooltip(GameItem source, GameItem target, ref RichTextBuilder __result)
         {
-            if (!TryGetIngotTarget(source, target, out PackagingMachine instance)) return;
+            if (!TryGetMaterialTarget(source, target, out PackagingMachine instance)) return;
             var builder = __result ?? new RichTextBuilder(40);
             if (instance.AddUpgradeMaterials(builder, source)) __result = builder;
         }
 
-        private static bool TryGetIngotTarget(GameItem source, GameItem target, out PackagingMachine instance)
+        private static bool TryGetMaterialTarget(GameItem source, GameItem target, out PackagingMachine instance)
         {
             instance = null;
-            return ModEntry.Enabled && source != null && source.IsID("metal_ingot") && target != null &&
-                Machines.TryGetValue(target, out instance);
+            return ModEntry.Enabled && source != null && target != null && Machines.TryGetValue(target, out instance) &&
+                (source.IsID(IngotId) || (source.IsID(FilamentId) && !instance.NeedsHardcoreUpgrade));
         }
     }
 }

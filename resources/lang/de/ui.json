@@ -79,16 +79,12 @@
       "text": "Ausgabe"
     },
     {
-      "key": "machine_panel_upgrade",
-      "text": "Ausbau"
-    },
-    {
       "key": "machine_upgrade_pure_ingot",
       "text": "Metallbarren (sehr hohe Reinheit oder besser)"
     },
     {
       "key": "machine_upgrade_material_tip",
-      "text": "Zuerst ins Ausbaufach legen"
+      "text": "Ebenfalls auf die Maschine ziehen"
     },
     {
       "key": "machine_hardcore_power_desc",

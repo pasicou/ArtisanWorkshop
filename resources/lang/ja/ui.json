@@ -79,16 +79,12 @@
       "text": "出力"
     },
     {
-      "key": "machine_panel_upgrade",
-      "text": "拡張"
-    },
-    {
       "key": "machine_upgrade_pure_ingot",
       "text": "金属インゴット（純度：非常に高い以上）"
     },
     {
       "key": "machine_upgrade_material_tip",
-      "text": "先に拡張スロットに入れる"
+      "text": "これも機械本体にドラッグ"
     },
     {
       "key": "machine_hardcore_power_desc",

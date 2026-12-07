@@ -79,16 +79,12 @@
       "text": "Выход"
     },
     {
-      "key": "machine_panel_upgrade",
-      "text": "Расширение"
-    },
-    {
       "key": "machine_upgrade_pure_ingot",
       "text": "Металлический слиток (очень высокой чистоты или выше)"
     },
     {
       "key": "machine_upgrade_material_tip",
-      "text": "Сначала поместите в ячейку расширения"
+      "text": "Также перетащите на машину"
     },
     {
       "key": "machine_hardcore_power_desc",

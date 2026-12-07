@@ -196,7 +196,6 @@ namespace ArtisanWorkshop
             output = new GameGridInventory(width, height);
             battery = new GameSlotInventory();
             manual = new GameSlotInventory();
-            filament = new GameSlotInventory();
             var button = new MachineryButton(Loc.Get("machine_btn_pack", "打包", "Pack"));
             autoPackToggle = new MachineryRadioButton(Loc.Get("machine_auto_pack", "自动打包", "Auto Pack"), false, OnAutoPackToggled)
                 .SetDescription(Loc.Get("machine_auto_pack_desc",
@@ -215,14 +214,13 @@ namespace ArtisanWorkshop
             var outputPanel = MachineHelper.Panel(Loc.Get("machine_panel_output", "成品", "Output"), output, "output");
             powerPanel = MachineHelper.PowerPanel(battery);
             var notePanel = MachineHelper.NotePanel(manual);
-            filamentPanel = MachineHelper.Panel(Loc.Get("machine_panel_upgrade", "扩容", "Upgrade"), filament, "upgrade");
-            // Append storage to preserve the saved indices of input, output, battery and manual.
-            var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 5, 1, 2, 4 },
-                inputPanel, controlPanel, outputPanel, powerPanel, notePanel, filamentPanel);
+            var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
+                inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
             SealedPackToggles.Add(window, sealedPackToggle);
             window.openCallback += () => sealedPackToggle.SetOn(Options.SealedPacks);
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             Machines.Add(machine, this);
+            machine.onItemTargetThisFunc += (source, _) => ApplyUpgradeMaterial(source);
             ModEntry.SetInventorySprite(machine, "packaging_machine");
             machine.name = Loc.Get("item_packaging_machine_name", "打包机", "Packaging Machine");
             machine.shortDescription = Description(hardcore);
@@ -253,15 +251,8 @@ namespace ArtisanWorkshop
             manual.mayInventoryAddItemFunc = (item, _) =>
                 item != null && item.identifier == WorkshopGuide.Id && GeneralHelper.IsItemOwned(machine, item);
             ManualSlots.Add(machine, manual);
-            filament.SetBackgroundFadeSprite("Items/items_material", FilamentId);
-            filament.mayInventoryAddItemFunc = (item, _) => !NeedsHardcoreUpgrade && ExtraRows < MaxExtraRows &&
-                item != null && item.IsID(FilamentId) && GeneralHelper.IsItemOwned(machine, item);
-            filament.maxSlotAmountItemFunc = (_, __, ___) => 1;
-            filament.onSlotRemoveItemEndFunc += (_, __, ___) => RefreshFilamentPanel();
-            RefreshFilamentPanel();
             machine.onLoaded += _ => SyncAutoPackToggle();
             machine.onLoaded += _ => sameSpecToggle.SetOn(IsSameSpecEnabled(), notify: false);
-            machine.onLoaded += _ => RefreshFilamentPanel();
 
             button.SetCallback(Pack);
             if (hardcore)
