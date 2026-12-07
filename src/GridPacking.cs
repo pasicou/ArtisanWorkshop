@@ -101,7 +101,7 @@ namespace ArtisanWorkshop
         }
 
         // A null step means the caller can yield. A non-null step is the best feasible layout.
-        internal IEnumerable<Placement[]> FindBest(int[] available)
+        internal IEnumerable<Placement[]> FindBest(int[] available, bool requireFull = false)
         {
             var reachable = new ulong[areas.Length + 1];
             reachable[areas.Length] = 1;
@@ -109,7 +109,7 @@ namespace ArtisanWorkshop
                 for (int n = 0; n <= Math.Min(available[i], capacity / areas[i]); n++)
                     reachable[i] |= reachable[i + 1] << (n * areas[i]);
 
-            int minimum = (capacity * 9 + 9) / 10;
+            int minimum = requireFull ? capacity : (capacity * 9 + 9) / 10;
             var counts = new int[areas.Length];
             for (int fill = capacity; fill >= minimum; fill--)
             {

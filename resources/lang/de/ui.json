@@ -63,12 +63,32 @@
       "text": "Wenn aktiviert, wird automatisch verpackt, sobald Ware eingeht, der Ausgang frei wird oder Strom verfügbar ist."
     },
     {
+      "key": "machine_same_spec_pack",
+      "text": "Volle Packung, gleiche Größe"
+    },
+    {
+      "key": "machine_same_spec_pack_desc",
+      "text": "Bei Rasterpackungen müssen Artikel und Größe übereinstimmen und alle Felder belegt sein."
+    },
+    {
       "key": "machine_panel_input",
       "text": "Eingabe"
     },
     {
       "key": "machine_panel_output",
       "text": "Ausgabe"
+    },
+    {
+      "key": "machine_panel_upgrade",
+      "text": "Ausbau"
+    },
+    {
+      "key": "machine_upgrade_pure_ingot",
+      "text": "Metallbarren (sehr hohe Reinheit oder besser)"
+    },
+    {
+      "key": "machine_upgrade_material_tip",
+      "text": "Zuerst ins Ausbaufach legen"
     },
     {
       "key": "machine_hardcore_power_desc",
