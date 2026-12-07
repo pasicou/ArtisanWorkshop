@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **0.2.5 工坊更新包已准备**（2026-12-08，条目 `3844812991`）。三种罗非鱼卵分品种每盒 9 件，同种受精与未受精可混装。荧光莓每桶 9 件，鱼类边角料每堆 6 件。五种贴图、八语名称及 32 页图鉴已随包，日语版已从 ZIP 核对。本机订阅清单为 0.2.4。候选 `ArtisanWorkshop-0.2.5-26525552-3104DB5A706E3246` 由 `2c1c377` 构建，165 个运行文件和 ZIP 已校验，离线权限扫描通过 1400 个方法体。实机、F8 扫描和上传待做。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.5/ArtisanWorkshop-v0.2.5.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.5/acceptance.md)和[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.5/upload-update.vdf)。
+
 - **空包商品分类候选**（2026-12-08）。普通和密封目录空壳均无商品分类，实际生产恢复分类及原版许可证。普通包保留时可重新装填，旧档确认空壳后清除遗留分类。构建及离线检查通过，实机共装待验。见[独立测试目录](dist/empty-pack-catalog-test/ArtisanWorkshop)和[验收项](当前待办.md#当前测试包实机验收)。
 
 - **0.2.4 工坊更新包已准备**（2026-12-08，条目 `3844812991`）。本机订阅的 0.2.3 与四段反应修订包的 159 个运行文件逐一一致。新版包含化学整包均摊余数、「同规格满包」、两种材料独立累计扩至 18×15，以及硬核前八级的材料进度。候选 `ArtisanWorkshop-0.2.4-26525552-ADE56A88AE8CA6B4` 由 `f20cb11` 构建，159 个运行文件、ZIP 和 VDF 校验通过，离线权限扫描通过 1395 个方法体。游戏内验收、F8 扫描及上传待做。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.4/ArtisanWorkshop-v0.2.4.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.4/acceptance.md)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.4/upload-update.vdf)与[检查记录](../publish/ArtisanWorkshop/prepared/0.2.4/release-checks.txt)。
