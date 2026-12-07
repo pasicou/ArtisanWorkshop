@@ -17,12 +17,13 @@ namespace ArtisanWorkshop
         private const string FilamentId = "printer_plastic";
         private const string UpgradeLevelTag = "artisan_workshop_packaging_capacity_level";
         private const string ExtraRowsTag = "artisan_workshop_packaging_capacity_extra_rows";
+        private const string IngotProgressTag = "artisan_workshop_packaging_capacity_ingot_progress";
+        private const string FilamentProgressTag = "artisan_workshop_packaging_capacity_filament_progress";
         private static readonly ConditionalWeakTable<GameItem, PackagingMachine> Machines =
             new ConditionalWeakTable<GameItem, PackagingMachine>();
 
         private readonly bool hardcore;
         private readonly GameSlotInventory battery;
-        private GameItem pendingUpgradeMaterial;
         private bool upgrading;
 
         private static string Description(bool hardcore) => hardcore
@@ -50,8 +51,12 @@ namespace ArtisanWorkshop
 
         private int HardcoreLevel => Math.Max(0, Math.Min(MaxHardcoreLevel, machine.GetTagReadonly(UpgradeLevelTag).GetInt()));
         private int ExtraRows => Math.Max(0, Math.Min(MaxExtraRows, machine.GetTagReadonly(ExtraRowsTag).GetInt()));
+        private int RemainingExtraRows => MaxExtraRows - ExtraRows;
         private bool NeedsHardcoreUpgrade => hardcore && HardcoreLevel < MaxHardcoreLevel;
-        private bool HasUpgrade => NeedsHardcoreUpgrade || ExtraRows < MaxExtraRows;
+        private bool HasUpgrade => NeedsHardcoreUpgrade || RemainingExtraRows > 0;
+
+        private int GetMaterialProgress(string tag) =>
+            Math.Max(0, Math.Min(RemainingExtraRows, machine.GetTagReadonly(tag).GetInt()));
 
         private void ApplyCapacity()
         {
@@ -83,10 +88,15 @@ namespace ArtisanWorkshop
                 grade.PurityLevel >= MinimumIngotPurity;
         }
 
-        private bool CanApplyUpgradeMaterial(GameItem material) =>
-            ModEntry.Enabled && !SaveManager.IsDecoding && !upgrading && GeneralHelper.IsItemEffectivelyOwned(machine) &&
-            HasUpgrade && (CanUseIngot(material, requireVeryHighPurity: !NeedsHardcoreUpgrade) ||
-                (!NeedsHardcoreUpgrade && CanUseMaterial(material, FilamentId)));
+        private bool CanApplyUpgradeMaterial(GameItem material)
+        {
+            if (!ModEntry.Enabled || SaveManager.IsDecoding || upgrading || !GeneralHelper.IsItemEffectivelyOwned(machine))
+                return false;
+            if (NeedsHardcoreUpgrade) return CanUseIngot(material, requireVeryHighPurity: false);
+            if (RemainingExtraRows == 0) return false;
+            return (GetMaterialProgress(IngotProgressTag) < RemainingExtraRows && CanUseIngot(material, requireVeryHighPurity: true)) ||
+                (GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows && CanUseMaterial(material, FilamentId));
+        }
 
         private static void ConsumeOneUpgradeMaterial(GameItem material)
         {
@@ -109,28 +119,38 @@ namespace ArtisanWorkshop
         private void ApplyUpgradeMaterial(GameItem material)
         {
             if (!CanApplyUpgradeMaterial(material)) return;
-            bool needsHardcoreUpgrade = NeedsHardcoreUpgrade;
-            bool usingIngot = material.IsID(IngotId);
-            GameItem ingot = usingIngot ? material : pendingUpgradeMaterial;
-            GameItem plastic = usingIngot ? pendingUpgradeMaterial : material;
-            if (!needsHardcoreUpgrade && (!CanUseIngot(ingot, requireVeryHighPurity: true) ||
-                !CanUseMaterial(plastic, FilamentId)))
-            {
-                // Keep the first material in its original inventory until both qualify.
-                pendingUpgradeMaterial = material;
-                return;
-            }
 
             upgrading = true;
-            pendingUpgradeMaterial = null;
             try
             {
-                string tag = needsHardcoreUpgrade ? UpgradeLevelTag : ExtraRowsTag;
-                int next = (needsHardcoreUpgrade ? HardcoreLevel : ExtraRows) + 1;
-                machine.ModifyTag(tag, state => state.Enable().SetInt(next));
+                if (NeedsHardcoreUpgrade)
+                {
+                    int next = HardcoreLevel + 1;
+                    machine.ModifyTag(UpgradeLevelTag, state => state.Enable().SetInt(next));
+                    ApplyCapacity();
+                    ConsumeOneUpgradeMaterial(material);
+                    EmporiumAudioPlayer.Instance.ratchet.Play();
+                    return;
+                }
+
+                // Settle the applied unit once, even if the vanilla perk saves the item.
+                bool usingIngot = material.IsID(IngotId);
+                int ingots = GetMaterialProgress(IngotProgressTag) + (usingIngot ? 1 : 0);
+                int filament = GetMaterialProgress(FilamentProgressTag) + (usingIngot ? 0 : 1);
+                ConsumeOneUpgradeMaterial(material);
+
+                int rows = Math.Min(ingots, filament);
+                machine.ModifyTag(IngotProgressTag, state => state.Enable().SetInt(ingots - rows), skipValidate: true);
+                machine.ModifyTag(FilamentProgressTag, state => state.Enable().SetInt(filament - rows), skipValidate: true);
+                if (rows == 0)
+                {
+                    machine.SyncModifiedState();
+                    return;
+                }
+
+                int nextRows = ExtraRows + rows;
+                machine.ModifyTag(ExtraRowsTag, state => state.Enable().SetInt(nextRows));
                 ApplyCapacity();
-                ConsumeOneUpgradeMaterial(ingot);
-                if (!needsHardcoreUpgrade) ConsumeOneUpgradeMaterial(plastic);
                 EmporiumAudioPlayer.Instance.ratchet.Play();
             }
             finally
@@ -151,23 +171,25 @@ namespace ArtisanWorkshop
             if (!HasUpgrade) return false;
             string ingotName = needsHardcoreUpgrade ? LocHelper.GetLocalizedItem("item_metal_ingot_name") :
                 Loc.Get("machine_upgrade_pure_ingot", "金属锭（极高纯度或以上）", "Metal Ingot (Very High purity or better)");
-            GameItem ingot = held != null && held.IsID(IngotId) ? held : pendingUpgradeMaterial;
-            AddMaterialProgress(builder, ingotName, CanUseIngot(ingot, requireVeryHighPurity: !needsHardcoreUpgrade));
-            if (!needsHardcoreUpgrade)
+            if (needsHardcoreUpgrade)
             {
-                GameItem plastic = held != null && held.IsID(FilamentId) ? held : pendingUpgradeMaterial;
-                AddMaterialProgress(builder, LocHelper.GetLocalizedItem("item_printer_plastic_name"),
-                    CanUseMaterial(plastic, FilamentId),
-                    Loc.Get("machine_upgrade_material_tip", "同样拖到机身", "Drag onto the machine too"));
+                AddMaterialProgress(builder, ingotName, CanUseIngot(held, requireVeryHighPurity: false) ? 1 : 0, 1);
+                return true;
             }
+
+            int remainingRows = RemainingExtraRows;
+            AddMaterialProgress(builder, ingotName, GetMaterialProgress(IngotProgressTag), remainingRows);
+            AddMaterialProgress(builder, LocHelper.GetLocalizedItem("item_printer_plastic_name"),
+                GetMaterialProgress(FilamentProgressTag), remainingRows,
+                Loc.Get("machine_upgrade_material_tip", "同样拖到机身", "Drag onto the machine too"));
             return true;
         }
 
-        private static void AddMaterialProgress(RichTextBuilder builder, string name, bool ready, string note = null)
+        private static void AddMaterialProgress(RichTextBuilder builder, string name, int count, int required, string note = null)
         {
-            builder.AddProgressBar(ready ? 1f : 0f, 10, RenderHandler.ColorPalette.LightCyan,
+            builder.AddProgressBar((float)count / required, 10, RenderHandler.ColorPalette.LightCyan,
                 RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
-            string progress = $" {name} {(ready ? 1 : 0)}/1";
+            string progress = $" {name} {count}/{required}";
             if (note == null)
             {
                 builder.AddLine(progress, ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
