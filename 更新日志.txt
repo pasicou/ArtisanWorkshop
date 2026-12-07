@@ -1,15 +1,15 @@
-[h2]0.2.3[/h2]
+[h2]0.2.4[/h2]
 [list]
-[*]打包机新增 12 种带独立贴图的包装，共 89 种配方。10 毫米和 22 SR 的普通、穿甲、非致命弹药各按 9 发打包。其余新增包装用于黄晶炉渣、垃圾、铅管、战斗匕首、战斗砍刀和普通医疗用品。
-[*]普通和硬核打包机的「自动打包」与「密封包装」改为上下排列，标签保持横排。
-[*]《匠作工坊指南》补上新包装图鉴。书名、导航和正文使用本地化词条，第三方翻译可以为指南补充译文。
-[*]黄晶与避孕药的四段容器反应按可反应余量的 40% 计速，原有每秒上限改为速率下限。黄晶两段按 1∶1 扣除试剂，避孕药发酵按植物质与酵母成分的 8∶1 配比换算余量。转化过程按整份结算，最后处理微量尾料，避免逐秒舍入损失。
+[*]化学压制机整包制作会把微升余量分摊给多件成品。每件剂量和整批各成分总量照旧，压制前每件的杂质总量最多相差 1 微升。
+[*]打包机新增「同规格满包」，默认关闭。开启后，按格装箱的商品必须是同一款、同一规格，并填满所有格子。手动和自动打包、普通包和密封包都适用。
+[*]普通和硬核打包机的投料区、成品区最多可扩到 18×15。从 18×10 起，把极高纯度或以上的金属锭和 3D 打印耗材分别拖到机身，两种材料各累计一份即增加一行。适用原版巧手节材，扩容成功时播放原版音效。
+[*]悬浮打包机可查看扩容材料进度。硬核前八级显示累计金属锭进度，之后分别显示金属锭和打印耗材进度。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Added 12 recipes with new sprites to the Packaging Machine, bringing the total to 89. Standard, armor-piercing, and non-lethal 10mm and 22 SR rounds pack in sets of nine. The other new recipes pack Yellow Crystal Slag, Junk, Lead Pipes, Combat Knives, Combat Machetes, and Common Medical Supplies.
-[*]Auto Pack now sits above Seal Packs on both normal and hardcore Packaging Machines. Labels remain horizontal.
-[*]The Artisan Workshop Guide now lists the new packs. Its title, navigation, and text use localization keys so translation mods can add their own guide translations.
-[*]All four Yellow Crystal and contraceptive reaction steps process 40% of the available reactants per game second, with the previous caps now serving as minimum rates. Yellow Crystal reactions use equal volumes of reagent and precursor. Fermentation uses an 8:1 ratio of plant matter to yeast component. Conversions process whole portions until the final tick to avoid repeated rounding losses.
+[*]Full-batch chemistry crafting spreads leftover microliters across the batch. Each piece keeps its prescribed dose and the batch keeps the same amount of each ingredient. Before pressing, total impurities differ by at most 1 microliter between pieces.
+[*]The Packaging Machine has a new Same Size, Full Pack toggle, off by default. Grid packs must contain the same item in the same size and fill every cell. This applies to manual and automatic packing, for both normal and sealed packs.
+[*]Normal and hardcore machines can expand both their input and output grids to 18×15. From 18×10, apply Very High or better Metal Ingots and 3D printer filament to the machine separately. One of each adds a row. The vanilla Tinkerer perk can save materials, and successful expansions play the vanilla sound.
+[*]Hover over the machine to see upgrade material progress. The first eight hardcore upgrades share a cumulative Metal Ingot bar, followed by separate bars for ingots and filament.
 [/list]
