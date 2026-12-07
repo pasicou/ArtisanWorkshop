@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "locale": "fr",
+  "strings": [
+    {
+      "key": "guide.book.title",
+      "text": "Guide de l'Atelier Artisanal"
+    },
+    {
+      "key": "guide.item.name",
+      "text": "Guide de l'Atelier Artisanal"
+    },
+    {
+      "key": "guide.item.description",
+      "text": "Présente la machine d'emballage, les options et le catalogue complet des recettes."
+    },
+    {
+      "key": "guide.text.chapter_tab_hint",
+      "text": "Changer ici"
+    },
+    {
+      "key": "guide.text.chapter_quickstart_label",
+      "text": "Démarrer"
+    },
+    {
+      "key": "guide.text.chapter_settings_label",
+      "text": "Options"
+    },
+    {
+      "key": "guide.text.chapter_catalog_label",
+      "text": "Recettes"
+    },
+    {
+      "key": "guide.text.header",
+      "text": "Manuel de l'Atelier"
+    },
+    {
+      "key": "guide.title.qs_h1",
+      "text": "Démarrage rapide"
+    },
+    {
+      "key": "guide.text.qs_h1",
+      "text": "Obtenir et utiliser la machine"
+    },
+    {
+      "key": "guide.text.qs_b1",
+      "text": "Le Pr Jackson apporte une machine d'emballage lors de sa première visite ; sinon, elle réapparaît aléatoirement dans sa boutique.\n\nPlacez les articles dans Entrée à gauche, cliquez sur Emballer, puis récupérez les colis en Sortie à droite. Vendez-les entiers, ouvrez-les ou glissez un colis sur une cible pour consommer ses pièces une par une.\n\nUtilisez les onglets à droite pour changer de chapitre et les flèches en bas pour tourner les pages."
+    },
+    {
+      "key": "guide.title.qs_h2",
+      "text": "Démarrage rapide"
+    },
+    {
+      "key": "guide.text.qs_h2",
+      "text": "Quantité fixe et assortiments"
+    },
+    {
+      "key": "guide.text.qs_b2",
+      "text": "Les recettes fixes emballent un nombre précis, ex. 6 rouleaux de papier toilette.\n\nViande fraîche, filets de poisson, anguilles et certains produits agricoles mélangent les tailles dès 90 % de remplissage.\nEx. : 33 cases min. pour 6×6, 15 pour l'anguille 4×4 ; à égalité, les grosses pièces priment."
+    },
+    {
+      "key": "guide.text.qs_h3",
+      "text": "Contenants et assemblage"
+    },
+    {
+      "key": "guide.text.qs_b3",
+      "text": "Les tablettes assainissantes et bandelettes de test peuvent entrer avec leur flacon ou boîte d'origine ; les contenants vidés sont détruits automatiquement.\n\n6 filtres à eau forment un Grand filtre à eau indémontable, prêt à insérer."
+    },
+    {
+      "key": "guide.title.st_intro",
+      "text": "Modes d'emballage"
+    },
+    {
+      "key": "guide.text.st_intro",
+      "text": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer."
+    },
+    {
+      "key": "guide.text.st_op_h",
+      "text": "Commandes"
+    },
+    {
+      "key": "guide.text.st_1",
+      "text": "· Double-clic pour déballer (Désactivé)"
+    },
+    {
+      "key": "guide.text.st_1b",
+      "text": "Les colis classiques ouvrent une fenêtre pour retirer les articles un par un.\nUne fois activé, les nouveaux colis libèrent tout au double-clic ; les anciens restent inchangés. Si le colis reste fermé, libérez de l'espace."
+    },
+    {
+      "key": "guide.text.st_2",
+      "text": "· Détruire les colis vides (Activé)"
+    },
+    {
+      "key": "guide.text.st_2b",
+      "text": "Supprime automatiquement le colis vide après le retrait du dernier article.\nDésactivez pour réutiliser les colis vides."
+    },
+    {
+      "key": "guide.title.st_opt_h",
+      "text": "Modes d'emballage"
+    },
+    {
+      "key": "guide.text.st_opt_h",
+      "text": "Performances"
+    },
+    {
+      "key": "guide.text.st_3",
+      "text": "· Sceller les colis (Désactivé)"
+    },
+    {
+      "key": "guide.text.st_3b",
+      "text": "L’option se trouve à côté de l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit."
+    },
+    {
+      "key": "guide.text.st_4",
+      "text": "· Cache d'estimation (Désactivé · Perf.)"
+    },
+    {
+      "key": "guide.text.st_4b",
+      "text": "Met en cache la valeur au survol des colis, réfrigérateurs et contenants pour limiter les saccades."
+    },
+    {
+      "key": "guide.text.st_5",
+      "text": "· Estimation à la demande (Désactivé · Perf.)"
+    },
+    {
+      "key": "guide.text.st_5b",
+      "text": "Optimisation renforcée. Maintenez Alt gauche au survol pour afficher la valeur ; les offres de troc restent intactes.\nPrioritaire sur l'option ci-dessus."
+    },
+    {
+      "key": "guide.title.hc_1",
+      "text": "Mode hardcore"
+    },
+    {
+      "key": "guide.text.hc_1",
+      "text": "Désactivé par défaut. Menu principal : au chargement ; en partie : redémarrage requis.\n\nStandard : 150, grilles 18×10. Hardcore : 550, grilles 6×6 au départ.\n\n· Énergie : insérez une pile ou source (y compris Convertisseur de courant) à gauche d'Emballer ; 2 énergie/colis.\n· Extension : glissez un Lingot de métal sur la machine (8 fois jusqu'à 18×10 ; +2 lignes aux étapes 4 et 8, +2 colonnes sinon)."
+    },
+    {
+      "key": "guide.text.hc_warn",
+      "text": "Avant de basculer : videz Entrée, Sortie, pile et manuel de chaque machine d'emballage, puis sauvegardez."
+    },
+    {
+      "key": "guide.title.ot_h1",
+      "text": "Autres fonctions"
+    },
+    {
+      "key": "guide.text.ot_h1",
+      "text": "Effet immédiat (sur Appliquer)"
+    },
+    {
+      "key": "guide.text.ot_b1",
+      "text": "· Recettes de lots du poste de finition (Activé)\nAjoute un bouton Atelier près de Résultat pour produire flacons et lots de seringues.\nDésactiver met la sélection en pause sans la perdre."
+    },
+    {
+      "key": "guide.text.ot_h2",
+      "text": "Avant chargement (Désactivés ; redémarrer)"
+    },
+    {
+      "key": "guide.text.ot_b2",
+      "text": "· Grade « Pureté absolue »\nLes médicaments et le café purs à 100 % gagnent Pureté absolue (+250 % valeur, Luxe).\n\n· Fabrication : Zyanide & contraceptifs\nActive les deux chaînes et notes. Retirez objets et liquides avant de désactiver.\n\n· Contenants d'eau multi-filtres\n+2 filtres sur le Bidon d'eau, +3 sur le Réservoir d'eau. Retirez les filtres avant de désactiver.\n\n· Extension du réservoir SRC\nAgrandissez le réservoir du SRC jusqu'à 50 L avec ferraille ou lingots. Capacité conservée après désactivation."
+    },
+    {
+      "key": "guide.title.toc_intro",
+      "text": "Sommaire"
+    },
+    {
+      "key": "guide.text.toc_intro",
+      "text": "Cliquez sur une catégorie pour y aller directement, ou feuilletez avec les flèches.\nChaque ligne montre 1 entrée type (quantité) → colis ; les assortiments indiquent la taille max + MAX."
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_original",
+      "text": "1. Objets originaux"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_vanilla",
+      "text": "2. Recettes du jeu"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_food",
+      "text": "3. Aliments (13)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_drinks",
+      "text": "4. Boissons (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_produce",
+      "text": "5. Récoltes (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_farming",
+      "text": "6. Culture & brassage (10)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_household",
+      "text": "7. Quotidien (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_water",
+      "text": "8. Traitement de l'eau (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_medical",
+      "text": "9. Médical (23)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_industrial",
+      "text": "10. Industrie (12)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_weapons",
+      "text": "11. Armes et munitions (9)"
+    },
+    {
+      "key": "guide.title.orig_txt",
+      "text": "1. Objets originaux"
+    },
+    {
+      "key": "guide.text.orig_txt",
+      "text": "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n· Café : sélectionnez-le au poste de finition puis cliquez sur Atelier. Mélange humide : 5 eau / 3 caféine (200 mL).\n· Grand filtre à eau : 6 filtres combinés (indémontable) ; durabilité max 3600 (×9), ajustée si filtres usagés.\n· Puce de récupération & scories (option chimie requise) : achetez la puce chez Jackson et placez-la dans un four."
+    },
+    {
+      "key": "guide.title.van_note",
+      "text": "2. Recettes du jeu"
+    },
+    {
+      "key": "guide.text.van_note",
+      "text": "Requiert « Fabrication : Zyanide & contraceptifs ». Des notes de formule apparaissent aussi au comptoir (schéma page suivante)."
+    },
+    {
+      "key": "guide.text.van_h1",
+      "text": "Pilules de Zyanide"
+    },
+    {
+      "key": "guide.text.van_b1",
+      "text": "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n2. Passez au mixeur, ajoutez de l'acide, chauffez à 85–95 °C (extrait de cristal jaune).\n3. Refroidissez à 45–55 °C et ajoutez de la base (un excès de base doit rester).\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule)."
+    },
+    {
+      "key": "guide.text.van_h2",
+      "text": "Pilules contraceptives"
+    },
+    {
+      "key": "guide.text.van_b2",
+      "text": "1. Mixez levure (2 mL) ou super levure (4 mL) ; préparez un liquide de matière végétale (amanite comestible).\n2. Mélangez matière végétale et extrait de levure à ~8:1 ; fermentez à 28–40 °C.\n3. Chauffez le même récipient à 45–55 °C pour convertir en contraceptif.\n4. Filtrez avec un filtre à eau, séchez à l'évaporateur, pressez (0,1 mL/pilule)."
+    },
+    {
+      "key": "guide.title.van_fig",
+      "text": "2. Recettes · Schéma"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p1_img",
+      "text": "3. Aliments (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p2_img",
+      "text": "3. Aliments (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p3_img",
+      "text": "3. Aliments (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p1_img",
+      "text": "4. Boissons"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p1_img",
+      "text": "5. Récoltes (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p2_img",
+      "text": "5. Récoltes (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p1_img",
+      "text": "6. Culture & brassage (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p2_img",
+      "text": "6. Culture & brassage (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p1_img",
+      "text": "7. Quotidien (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p2_img",
+      "text": "7. Quotidien (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p1_img",
+      "text": "8. Traitement de l'eau"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p1_img",
+      "text": "9. Médical (1/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p2_img",
+      "text": "9. Médical (2/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p3_img",
+      "text": "9. Médical (3/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p4_img",
+      "text": "9. Médical (4/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p5_img",
+      "text": "9. Médical (5/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p1_img",
+      "text": "10. Industrie (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p2_img",
+      "text": "10. Industrie (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p3_img",
+      "text": "10. Industrie (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p1_img",
+      "text": "11. Armes et munitions (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p2_img",
+      "text": "11. Armes et munitions (2/2)"
+    }
+  ]
+}

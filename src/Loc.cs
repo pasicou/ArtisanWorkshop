@@ -26,7 +26,7 @@ namespace ArtisanWorkshop
             public LangPair[] strings = null;
         }
 
-        private static readonly string[] Groups = { "ui.json", "items.json", "packs.json", "settings.json" };
+        private static readonly string[] Groups = { "ui.json", "items.json", "packs.json", "settings.json", "guide.json" };
         private static readonly Dictionary<string, Dictionary<string, string>> Registered =
             new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
 

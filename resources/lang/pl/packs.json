@@ -243,6 +243,54 @@
       "text": "Wiązka przewodów"
     },
     {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "Worek żużlu z żółtych kryształów"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "Stos rupieci"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "Profesjonalne środki medyczne (zwykłe)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "Pudełko amunicji 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "Pudełko amunicji przeciwpancernej 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "Pudełko amunicji nieśmiercionośnej 10 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "Pudełko amunicji 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "Pudełko amunicji przeciwpancernej 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "Pudełko amunicji nieśmiercionośnej 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "Wiązka rur wodnych"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "Noże bojowe w pochwach"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "Maczety bojowe w pochwach"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Torba ziaren kawy"
     },

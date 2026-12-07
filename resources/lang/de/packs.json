@@ -243,6 +243,54 @@
       "text": "Kabelbündel"
     },
     {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "Beutel mit Gelbkristallschlacke"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "Schrotthaufen"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "Profi-Medizinbedarf (regulär)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "10-mm-Munitionsschachtel"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "10-mm-Munitionsschachtel (panzerbrechend)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "10-mm-Munitionsschachtel (nicht tödlich)"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "22-SR-Munitionsschachtel"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "22-SR-Munitionsschachtel (panzerbrechend)"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "22-SR-Munitionsschachtel (nicht tödlich)"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "Bündel Wasserrohre"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "Kampfmesser in Scheiden"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "Kampfmacheten in Scheiden"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Beutel Kaffeebohnen"
     },

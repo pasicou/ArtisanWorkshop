@@ -243,6 +243,54 @@
       "text": "Bundle of Wire"
     },
     {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "Bag of Yellow Crystal Slag"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "Pile of Junk"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "Pro Medical Supplies (Common)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "10mm Ammo Box"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "10mm Ammo Box (AP)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "10mm Ammo Box (Non-Lethal)"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "22 SR Ammo Box"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "22 SR Ammo Box (AP)"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "22 SR Ammo Box (Non-Lethal)"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "Bundle of Water Pipes"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "Sheathed Combat Knives"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "Sheathed Combat Machetes"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Bag of Coffee Beans"
     },

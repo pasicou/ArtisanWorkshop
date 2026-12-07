@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "locale": "pl",
+  "strings": [
+    {
+      "key": "guide.book.title",
+      "text": "Poradnik Warsztatu Rzemieślniczego"
+    },
+    {
+      "key": "guide.item.name",
+      "text": "Poradnik Warsztatu Rzemieślniczego"
+    },
+    {
+      "key": "guide.item.description",
+      "text": "Opisuje maszynę pakującą, ustawienia warsztatu oraz ilustrowany katalog receptur."
+    },
+    {
+      "key": "guide.text.chapter_tab_hint",
+      "text": "Przełącz tutaj"
+    },
+    {
+      "key": "guide.text.chapter_quickstart_label",
+      "text": "Start"
+    },
+    {
+      "key": "guide.text.chapter_settings_label",
+      "text": "Opcje"
+    },
+    {
+      "key": "guide.text.chapter_catalog_label",
+      "text": "Katalog"
+    },
+    {
+      "key": "guide.text.header",
+      "text": "Podręcznik Warsztatu"
+    },
+    {
+      "key": "guide.title.qs_h1",
+      "text": "Szybki start"
+    },
+    {
+      "key": "guide.text.qs_h1",
+      "text": "Zdobywanie i obsługa"
+    },
+    {
+      "key": "guide.text.qs_b1",
+      "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie; później pojawia się losowo w jego sklepie.\n\nWłóż towar na Wejście po lewej, kliknij Pakuj i odbierz paczki z Wyjścia po prawej. Paczki można sprzedać w całości, otworzyć lub przeciągać na cele, aby zużywać po sztuce.\n\nZakładki po prawej zmieniają rozdział, strzałki na dole przewijają strony."
+    },
+    {
+      "key": "guide.title.qs_h2",
+      "text": "Szybki start"
+    },
+    {
+      "key": "guide.text.qs_h2",
+      "text": "Stała liczba i mieszane paczki"
+    },
+    {
+      "key": "guide.text.qs_b2",
+      "text": "Zwykłe receptury pakują stałą liczbę sztuk, np. 6 rolek papieru toaletowego.\n\nŚwieże mięso, filety, węgorz i część plonów łączą różne rozmiary od 90% zapełnienia.\nNp. 6×6 wymaga min. 33 pól, 4×4 węgorz min. 15; przy remisie pierwszeństwo mają większe sztuki."
+    },
+    {
+      "key": "guide.text.qs_h3",
+      "text": "Pojemniki i łączenie"
+    },
+    {
+      "key": "guide.text.qs_b3",
+      "text": "Tabletki do uzdatniania wody i papierki wskaźnikowe można wkładać razem z fiolką lub pudełkiem; opróżnione opakowania znikają automatycznie.\n\n6 filtrów do wody łączy się w nierozbieralny Duży filtr do wody gotowy do montażu."
+    },
+    {
+      "key": "guide.title.st_intro",
+      "text": "Tryby pakowania"
+    },
+    {
+      "key": "guide.text.st_intro",
+      "text": "Esc → Opcje → Warsztat Rzemieślniczy. Opcje menu działają po wybraniu Zastosuj."
+    },
+    {
+      "key": "guide.text.st_op_h",
+      "text": "Obsługa"
+    },
+    {
+      "key": "guide.text.st_1",
+      "text": "· Dwuklik rozpakowuje nowe paczki (Wył.)"
+    },
+    {
+      "key": "guide.text.st_1b",
+      "text": "Zwykłe paczki otwierają okno do wyjmowania po sztuce.\nPo włączeniu nowe paczki wypakowują wszystko dwuklikiem; stare działają po dawnemu. Jeśli paczka nie znika, zwolnij miejsce."
+    },
+    {
+      "key": "guide.text.st_2",
+      "text": "· Usuwaj puste paczki (Wł.)"
+    },
+    {
+      "key": "guide.text.st_2b",
+      "text": "Automatycznie usuwa pustą paczkę po wyjęciu ostatniego przedmiotu.\nWyłącz, aby zachować puste paczki."
+    },
+    {
+      "key": "guide.title.st_opt_h",
+      "text": "Tryby pakowania"
+    },
+    {
+      "key": "guide.text.st_opt_h",
+      "text": "Wydajność"
+    },
+    {
+      "key": "guide.text.st_3",
+      "text": "· Pieczętuj paczki (Wył.)"
+    },
+    {
+      "key": "guide.text.st_3b",
+      "text": "Przełącznik jest w maszynie obok pakowania automatycznego. Działa od razu na nowe paczki z maszyny, wykańczacza chemicznego i od gości. Użyj zapieczętowanej paczki, aby rozpakować wszystko, gdy jest miejsce."
+    },
+    {
+      "key": "guide.text.st_4",
+      "text": "· Bufor wyceny pojemników (Wył. · Wyd.)"
+    },
+    {
+      "key": "guide.text.st_4b",
+      "text": "Zapamiętuje wycenę po najechaniu na paczki, lodówki i pojemniki, zmniejszając przycięcia."
+    },
+    {
+      "key": "guide.text.st_5",
+      "text": "· Wycena na żądanie (Wył. · Wyd.)"
+    },
+    {
+      "key": "guide.text.st_5b",
+      "text": "Mocniejsza optymalizacja. Przytrzymaj lewy Alt nad pojemnikiem, aby zobaczyć cenę; handel działa normalnie.\nMa pierwszeństwo nad opcją wyżej."
+    },
+    {
+      "key": "guide.title.hc_1",
+      "text": "Tryb hardcore"
+    },
+    {
+      "key": "guide.text.hc_1",
+      "text": "Domyślnie wył. W menu głównym działa po wczytaniu; w grze wymaga restartu.\n\nStandard: 150, siatki 18×10. Hardcore: 550, start od 6×6 po obu stronach.\n\n· Zasilanie: włóż baterię lub źródło prądu (w tym Konwerter prądu) na lewo od Pakuj; 2 energii/paczkę.\n· Rozbudowa: przeciągnij Sztabkę metalu na maszynę (8× do 18×10; kroki 4 i 8 +2 wiersze, reszta +2 kolumny)."
+    },
+    {
+      "key": "guide.text.hc_warn",
+      "text": "Przed przełączeniem: opróżnij Wejście, Wyjście, slot zasilania i poradnika każdej maszyny pakującej, potem zapisz."
+    },
+    {
+      "key": "guide.title.ot_h1",
+      "text": "Inne funkcje"
+    },
+    {
+      "key": "guide.text.ot_h1",
+      "text": "Natychmiastowe (po Zastosuj)"
+    },
+    {
+      "key": "guide.text.ot_b1",
+      "text": "· Receptury paczek wykańczacza (Wł.)\nDodaje przycisk Warsztat obok Wyjścia do produkcji paczek tabletek, proszku i strzykawek.\nWyłączenie pauzuje paczki bez utraty wyboru."
+    },
+    {
+      "key": "guide.text.ot_h2",
+      "text": "Przed wczytaniem (Wył.; w grze restart)"
+    },
+    {
+      "key": "guide.text.ot_b2",
+      "text": "· Klasa «Absolutna czystość»\nLeki i kawa o czystości 100% otrzymują Absolutną czystość (+250% wartości, Luksus).\n\n· Wytwarzanie zyjanku i antykoncepcji\nWłącza oba łańcuchy i notatki. Usuń przedmioty i płyny przed wyłączeniem.\n\n· Wielofiltrowe pojemniki na wodę\n+2 sloty filtrów w Dzbanku wody, +3 w Zbiorniku na wodę. Wyjmij filtry przed wyłączeniem.\n\n· Rozbudowa zbiornika RAS\nPowiększ zbiornik RAS do 50 L złomem lub sztabkami metalu. Pojemność pozostaje po wyłączeniu."
+    },
+    {
+      "key": "guide.title.toc_intro",
+      "text": "Spis treści"
+    },
+    {
+      "key": "guide.text.toc_intro",
+      "text": "Wybierz kategorię poniżej, aby przejść na jej pierwszą stronę, lub przeglądaj strzałkami.\nKażdy wiersz pokazuje 1 wzorzec wejścia (liczba) → paczkę; mieszane pokazują maks. rozmiar + MAX."
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_original",
+      "text": "1. Nowe przedmioty"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_vanilla",
+      "text": "2. Receptury z gry"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_food",
+      "text": "3. Żywność (13)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_drinks",
+      "text": "4. Napoje (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_produce",
+      "text": "5. Plony (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_farming",
+      "text": "6. Uprawa i warzenie (10)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_household",
+      "text": "7. Domowe (7)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_water",
+      "text": "8. Uzdatnianie wody (4)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_medical",
+      "text": "9. Medyczne (23)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_industrial",
+      "text": "10. Przemysłowe (12)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_weapons",
+      "text": "11. Broń i amunicja (9)"
+    },
+    {
+      "key": "guide.title.orig_txt",
+      "text": "1. Nowe przedmioty"
+    },
+    {
+      "key": "guide.text.orig_txt",
+      "text": "· Maszyna pakująca: przynosi dr Jackson przy 1. wizycie; potem losowo w jego sklepie.\n· Kawa: wybierz w wykańczaczu chemicznym i kliknij Warsztat. Mokry miks: 5 wody : 3 kofeiny (200 mL).\n· Duży filtr do wody: z 6 filtrów (nierozbieralny); wytrzymałość 3600 (9×), skalowana przy zużytych.\n· Moduł odzysku żużla i żużel (wymaga opcji chemii): kup moduł u Jacksona i zamontuj w piecu."
+    },
+    {
+      "key": "guide.title.van_note",
+      "text": "2. Receptury z gry"
+    },
+    {
+      "key": "guide.text.van_note",
+      "text": "Wymaga opcji «Wytwarzanie zyjanku i antykoncepcji». Po otwarciu sklepu notatki pojawią się też na ladzie (schemat obok)."
+    },
+    {
+      "key": "guide.text.van_h1",
+      "text": "Tabletki zyjanku"
+    },
+    {
+      "key": "guide.text.van_b1",
+      "text": "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę na żółtokrystaliczny żużel.\n2. Zblenduj żużel, dodaj kwasu, podgrzej do 85–95°C (ekstrakt żółtokrystaliczny).\n3. Ostudź do 45–55°C i dodaj zasady (po neutralizacji musi zostać nadmiar zasady).\n4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.)."
+    },
+    {
+      "key": "guide.text.van_h2",
+      "text": "Tabletki antykoncepcyjne"
+    },
+    {
+      "key": "guide.text.van_b2",
+      "text": "1. Zblenduj drożdże (2 mL) lub superdrożdże (4 mL); przygotuj płyn z materią roślinną (np. jedzeniówka).\n2. Zmieszaj materię roślinną i składnik drożdżowy ~8:1; fermentuj w 28–40°C.\n3. Podgrzej ten sam pojemnik do 45–55°C, aby uzyskać środek antykoncepcyjny.\n4. Przefiltruj zwykłym filtrem do wody, wysusz w parowniku, uformuj (0,1 mL/szt.)."
+    },
+    {
+      "key": "guide.title.van_fig",
+      "text": "2. Receptury · Schemat"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p1_img",
+      "text": "3. Żywność (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p2_img",
+      "text": "3. Żywność (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p3_img",
+      "text": "3. Żywność (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p1_img",
+      "text": "4. Napoje"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p1_img",
+      "text": "5. Plony (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p2_img",
+      "text": "5. Plony (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p1_img",
+      "text": "6. Uprawa i warzenie (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p2_img",
+      "text": "6. Uprawa i warzenie (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p1_img",
+      "text": "7. Domowe (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p2_img",
+      "text": "7. Domowe (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p1_img",
+      "text": "8. Uzdatnianie wody"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p1_img",
+      "text": "9. Medyczne (1/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p2_img",
+      "text": "9. Medyczne (2/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p3_img",
+      "text": "9. Medyczne (3/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p4_img",
+      "text": "9. Medyczne (4/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p5_img",
+      "text": "9. Medyczne (5/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p1_img",
+      "text": "10. Przemysłowe (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p2_img",
+      "text": "10. Przemysłowe (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p3_img",
+      "text": "10. Przemysłowe (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p1_img",
+      "text": "11. Broń i amunicja (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p2_img",
+      "text": "11. Broń i amunicja (2/2)"
+    }
+  ]
+}

@@ -12,7 +12,9 @@
     "description": "Covers the Packaging Machine, workshop settings, and an illustrated recipe catalog.",
     "sprite": "workshop_guide",
     "value": 0,
-    "important": false
+    "important": false,
+    "nameLoc": "guide.item.name",
+    "descriptionLoc": "guide.item.description"
   },
   "chrome": [
     {
@@ -84,7 +86,8 @@
       "valign": "middle",
       "wrap": false,
       "raycast": false,
-      "guideRotation": -15
+      "guideRotation": -15,
+      "loc": "guide.text.chapter_tab_hint"
     },
     {
       "type": "image",
@@ -127,7 +130,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -153,7 +157,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -179,7 +184,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -211,7 +217,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -237,7 +244,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -263,7 +271,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -295,7 +304,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -321,7 +331,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -347,7 +358,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -379,7 +391,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -405,7 +418,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -431,7 +445,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -463,7 +478,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -489,7 +505,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -515,7 +532,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -547,7 +565,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -573,7 +592,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -599,7 +619,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -631,7 +652,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -657,7 +679,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -683,7 +706,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -715,7 +739,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -741,7 +766,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -767,7 +793,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -799,7 +826,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -825,7 +853,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -851,7 +880,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -883,7 +913,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -909,7 +940,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -935,7 +967,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -967,7 +1000,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -993,7 +1027,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -1019,7 +1054,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -1051,7 +1087,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -1077,7 +1114,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -1103,7 +1141,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     },
@@ -1135,7 +1174,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
         },
         {
           "type": "button",
@@ -1161,7 +1201,8 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
         },
         {
           "type": "button",
@@ -1187,7 +1228,95 @@
           "align": "center",
           "valign": "middle",
           "wrap": false,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
+        }
+      ]
+    },
+    {
+      "id": "sec_weapons",
+      "name": "sec_weapons",
+      "elements": [
+        {
+          "type": "button",
+          "id": "chapter_quickstart",
+          "action": "chapter_quickstart",
+          "sprite": "artisan_workshop:aw_guide_side_tab",
+          "x": 314,
+          "y": 58,
+          "w": 47,
+          "h": 16
+        },
+        {
+          "type": "text",
+          "id": "chapter_quickstart_label",
+          "text": "Quick Start",
+          "style": "label",
+          "x": 314,
+          "y": 58,
+          "w": 47,
+          "h": 16,
+          "color": "#F6EAD6",
+          "fontSize": 8.2,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "raycast": false,
+          "loc": "guide.text.chapter_quickstart_label"
+        },
+        {
+          "type": "button",
+          "id": "chapter_settings",
+          "action": "chapter_settings",
+          "sprite": "artisan_workshop:aw_guide_side_tab",
+          "x": 314,
+          "y": 80,
+          "w": 47,
+          "h": 16
+        },
+        {
+          "type": "text",
+          "id": "chapter_settings_label",
+          "text": "Settings",
+          "style": "label",
+          "x": 314,
+          "y": 80,
+          "w": 47,
+          "h": 16,
+          "color": "#F6EAD6",
+          "fontSize": 8.2,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "raycast": false,
+          "loc": "guide.text.chapter_settings_label"
+        },
+        {
+          "type": "button",
+          "id": "chapter_catalog",
+          "action": "chapter_catalog",
+          "sprite": "artisan_workshop:aw_guide_side_tab_active",
+          "x": 314,
+          "y": 102,
+          "w": 47,
+          "h": 16
+        },
+        {
+          "type": "text",
+          "id": "chapter_catalog_label",
+          "text": "Catalog",
+          "style": "label",
+          "x": 314,
+          "y": 102,
+          "w": 47,
+          "h": 16,
+          "color": "#F6EAD6",
+          "fontSize": 8.2,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "raycast": false,
+          "loc": "guide.text.chapter_catalog_label"
         }
       ]
     }
@@ -1211,7 +1340,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -1226,7 +1356,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.qs_h1"
         },
         {
           "type": "text",
@@ -1241,7 +1372,8 @@
           "fontSize": 10.5,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.qs_h1"
         },
         {
           "type": "text",
@@ -1256,7 +1388,8 @@
           "fontSize": 8.0,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.qs_b1"
         },
         {
           "type": "image",
@@ -1289,7 +1422,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -1304,7 +1438,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.qs_h2"
         },
         {
           "type": "text",
@@ -1319,7 +1454,8 @@
           "fontSize": 10.5,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.qs_h2"
         },
         {
           "type": "text",
@@ -1334,7 +1470,8 @@
           "fontSize": 8.0,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.qs_b2"
         },
         {
           "type": "text",
@@ -1349,7 +1486,8 @@
           "fontSize": 10.5,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.qs_h3"
         },
         {
           "type": "text",
@@ -1364,7 +1502,8 @@
           "fontSize": 8.0,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.qs_b3"
         }
       ]
     },
@@ -1386,7 +1525,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -1401,7 +1541,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.st_intro"
         },
         {
           "type": "text",
@@ -1416,7 +1557,8 @@
           "fontSize": 7.5,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_intro"
         },
         {
           "type": "text",
@@ -1431,7 +1573,8 @@
           "fontSize": 9.6,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_op_h"
         },
         {
           "type": "text",
@@ -1446,7 +1589,8 @@
           "fontSize": 8.9,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_1"
         },
         {
           "type": "text",
@@ -1461,7 +1605,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_1b"
         },
         {
           "type": "text",
@@ -1476,7 +1621,8 @@
           "fontSize": 8.9,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_2"
         },
         {
           "type": "text",
@@ -1491,7 +1637,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_2b"
         }
       ]
     },
@@ -1513,7 +1660,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -1528,7 +1676,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.st_opt_h"
         },
         {
           "type": "text",
@@ -1543,7 +1692,8 @@
           "fontSize": 8.9,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_opt_h"
         },
         {
           "type": "text",
@@ -1558,7 +1708,8 @@
           "fontSize": 8.8,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_3"
         },
         {
           "type": "text",
@@ -1573,7 +1724,8 @@
           "fontSize": 7.5,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_3b"
         },
         {
           "type": "text",
@@ -1588,7 +1740,8 @@
           "fontSize": 8.8,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_4"
         },
         {
           "type": "text",
@@ -1603,7 +1756,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_4b"
         },
         {
           "type": "text",
@@ -1618,7 +1772,8 @@
           "fontSize": 8.8,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_5"
         },
         {
           "type": "text",
@@ -1633,7 +1788,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.st_5b"
         }
       ]
     },
@@ -1655,7 +1811,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -1670,7 +1827,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.hc_1"
         },
         {
           "type": "text",
@@ -1685,7 +1843,8 @@
           "fontSize": 7.7,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.hc_1"
         },
         {
           "type": "image",
@@ -1711,7 +1870,8 @@
           "fontSize": 7.8,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.hc_warn"
         }
       ]
     },
@@ -1733,7 +1893,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -1748,7 +1909,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.ot_h1"
         },
         {
           "type": "text",
@@ -1763,12 +1925,13 @@
           "fontSize": 9.6,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.ot_h1"
         },
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Chem Finisher Pack Recipes (On)\nIn Workshop Recipe, use Choose Recipe, then Workshop Craft to press a pack.\nTurning this off pauses packs and keeps your selection.",
+          "text": "· Chem Finisher Pack Recipes (On)\nAdds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.\nTurning this off pauses packs and keeps your selection.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -1778,7 +1941,8 @@
           "fontSize": 7.7,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.ot_b1"
         },
         {
           "type": "text",
@@ -1793,7 +1957,8 @@
           "fontSize": 9.2,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.ot_h2"
         },
         {
           "type": "text",
@@ -1808,7 +1973,8 @@
           "fontSize": 7.7,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.ot_b2"
         }
       ]
     },
@@ -1830,7 +1996,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -1845,7 +2012,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.toc_intro"
         },
         {
           "type": "text",
@@ -1860,7 +2028,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.toc_intro"
         },
         {
           "type": "button",
@@ -1886,7 +2055,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_original"
         },
         {
           "type": "button",
@@ -1894,7 +2064,7 @@
           "action": "section_sec_vanilla",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 39.3,
-          "y": 168,
+          "y": 164,
           "w": 122,
           "h": 30
         },
@@ -1904,7 +2074,7 @@
           "text": "2. Vanilla Item Recipes",
           "style": "section",
           "x": 43.3,
-          "y": 168,
+          "y": 164,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -1912,7 +2082,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_vanilla"
         },
         {
           "type": "button",
@@ -1920,7 +2091,7 @@
           "action": "section_sec_food",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 39.3,
-          "y": 212,
+          "y": 204,
           "w": 122,
           "h": 30
         },
@@ -1930,7 +2101,7 @@
           "text": "3. Food (13)",
           "style": "section",
           "x": 43.3,
-          "y": 212,
+          "y": 204,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -1938,7 +2109,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_food"
         },
         {
           "type": "button",
@@ -1946,7 +2118,7 @@
           "action": "section_sec_drinks",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 39.3,
-          "y": 256,
+          "y": 244,
           "w": 122,
           "h": 30
         },
@@ -1956,7 +2128,7 @@
           "text": "4. Drinks (4)",
           "style": "section",
           "x": 43.3,
-          "y": 256,
+          "y": 244,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -1964,7 +2136,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_drinks"
         },
         {
           "type": "button",
@@ -1972,7 +2145,7 @@
           "action": "section_sec_produce",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 39.3,
-          "y": 300,
+          "y": 284,
           "w": 122,
           "h": 30
         },
@@ -1982,7 +2155,7 @@
           "text": "5. Produce (7)",
           "style": "section",
           "x": 43.3,
-          "y": 300,
+          "y": 284,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -1990,15 +2163,16 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_produce"
         },
         {
           "type": "button",
           "id": "toc_btn_sec_farming",
           "action": "section_sec_farming",
           "sprite": "artisan_workshop:aw_guide_text_link",
-          "x": 169.3,
-          "y": 124,
+          "x": 39.3,
+          "y": 324,
           "w": 122,
           "h": 30
         },
@@ -2007,8 +2181,8 @@
           "id": "toc_lbl_sec_farming",
           "text": "6. Farming & Brewing (10)",
           "style": "section",
-          "x": 173.3,
-          "y": 124,
+          "x": 43.3,
+          "y": 324,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -2016,7 +2190,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_farming"
         },
         {
           "type": "button",
@@ -2024,7 +2199,7 @@
           "action": "section_sec_household",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 169.3,
-          "y": 168,
+          "y": 124,
           "w": 122,
           "h": 30
         },
@@ -2034,7 +2209,7 @@
           "text": "7. Household (7)",
           "style": "section",
           "x": 173.3,
-          "y": 168,
+          "y": 124,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -2042,7 +2217,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_household"
         },
         {
           "type": "button",
@@ -2050,7 +2226,7 @@
           "action": "section_sec_water",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 169.3,
-          "y": 212,
+          "y": 164,
           "w": 122,
           "h": 30
         },
@@ -2060,7 +2236,7 @@
           "text": "8. Water Supplies (4)",
           "style": "section",
           "x": 173.3,
-          "y": 212,
+          "y": 164,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -2068,7 +2244,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_water"
         },
         {
           "type": "button",
@@ -2076,17 +2253,17 @@
           "action": "section_sec_medical",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 169.3,
-          "y": 256,
+          "y": 204,
           "w": 122,
           "h": 30
         },
         {
           "type": "text",
           "id": "toc_lbl_sec_medical",
-          "text": "9. Medical (22)",
+          "text": "9. Medical (23)",
           "style": "section",
           "x": 173.3,
-          "y": 256,
+          "y": 204,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -2094,7 +2271,8 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_medical"
         },
         {
           "type": "button",
@@ -2102,17 +2280,17 @@
           "action": "section_sec_industrial",
           "sprite": "artisan_workshop:aw_guide_text_link",
           "x": 169.3,
-          "y": 300,
+          "y": 244,
           "w": 122,
           "h": 30
         },
         {
           "type": "text",
           "id": "toc_lbl_sec_industrial",
-          "text": "10. Industrial Materials (10)",
+          "text": "10. Industrial Materials (12)",
           "style": "section",
           "x": 173.3,
-          "y": 300,
+          "y": 244,
           "w": 114,
           "h": 30,
           "color": "#355271",
@@ -2120,7 +2298,35 @@
           "align": "left",
           "valign": "middle",
           "wrap": true,
-          "raycast": false
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_industrial"
+        },
+        {
+          "type": "button",
+          "id": "toc_btn_sec_weapons",
+          "action": "section_sec_weapons",
+          "sprite": "artisan_workshop:aw_guide_text_link",
+          "x": 169.3,
+          "y": 284,
+          "w": 122,
+          "h": 30
+        },
+        {
+          "type": "text",
+          "id": "toc_lbl_sec_weapons",
+          "text": "11. Weapons & Ammunition (9)",
+          "style": "section",
+          "x": 173.3,
+          "y": 284,
+          "w": 114,
+          "h": 30,
+          "color": "#355271",
+          "fontSize": 8.0,
+          "align": "left",
+          "valign": "middle",
+          "wrap": true,
+          "raycast": false,
+          "loc": "guide.text.toc_lbl_sec_weapons"
         }
       ]
     },
@@ -2142,7 +2348,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2157,12 +2364,13 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.orig_txt"
         },
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: In the Chem Finisher, use Choose Recipe under Workshop Recipe, then Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore.",
+          "text": "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: Select it in the Chem Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2172,7 +2380,8 @@
           "fontSize": 7.5,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.orig_txt"
         },
         {
           "type": "image",
@@ -2205,7 +2414,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2220,7 +2430,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.van_note"
         },
         {
           "type": "text",
@@ -2235,7 +2446,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.van_note"
         },
         {
           "type": "text",
@@ -2250,7 +2462,8 @@
           "fontSize": 9.8,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.van_h1"
         },
         {
           "type": "text",
@@ -2265,7 +2478,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.van_b1"
         },
         {
           "type": "text",
@@ -2280,7 +2494,8 @@
           "fontSize": 9.8,
           "align": "left",
           "valign": "middle",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.van_h2"
         },
         {
           "type": "text",
@@ -2295,7 +2510,8 @@
           "fontSize": 7.6,
           "align": "left",
           "valign": "top",
-          "wrap": true
+          "wrap": true,
+          "loc": "guide.text.van_b2"
         }
       ]
     },
@@ -2317,7 +2533,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2332,7 +2549,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.van_fig"
         },
         {
           "type": "image",
@@ -2365,7 +2583,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2380,7 +2599,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_food_p1_img"
         },
         {
           "type": "image",
@@ -2413,7 +2633,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2428,7 +2649,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_food_p2_img"
         },
         {
           "type": "image",
@@ -2461,7 +2683,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2476,7 +2699,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_food_p3_img"
         },
         {
           "type": "image",
@@ -2509,7 +2733,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2524,7 +2749,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_drinks_p1_img"
         },
         {
           "type": "image",
@@ -2557,7 +2783,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2572,7 +2799,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_produce_p1_img"
         },
         {
           "type": "image",
@@ -2605,7 +2833,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2620,7 +2849,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_produce_p2_img"
         },
         {
           "type": "image",
@@ -2653,7 +2883,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2668,7 +2899,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_farming_p1_img"
         },
         {
           "type": "image",
@@ -2701,7 +2933,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2716,7 +2949,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_farming_p2_img"
         },
         {
           "type": "image",
@@ -2749,7 +2983,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2764,7 +2999,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_household_p1_img"
         },
         {
           "type": "image",
@@ -2797,7 +3033,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2812,7 +3049,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_household_p2_img"
         },
         {
           "type": "image",
@@ -2845,7 +3083,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2860,7 +3099,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_water_p1_img"
         },
         {
           "type": "image",
@@ -2893,7 +3133,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2908,7 +3149,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_medical_p1_img"
         },
         {
           "type": "image",
@@ -2941,7 +3183,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -2956,7 +3199,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_medical_p2_img"
         },
         {
           "type": "image",
@@ -2989,7 +3233,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -3004,7 +3249,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_medical_p3_img"
         },
         {
           "type": "image",
@@ -3037,7 +3283,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -3052,7 +3299,8 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_medical_p4_img"
         },
         {
           "type": "image",
@@ -3085,7 +3333,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -3100,16 +3349,17 @@
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_medical_p5_img"
         },
         {
           "type": "image",
           "id": "aw_sec_medical_p5_img",
           "sprite": "artisan_workshop:aw_sec_medical_p5",
           "x": 39.3,
-          "y": 177.5,
+          "y": 147.0,
           "w": 253.0,
-          "h": 85.0,
+          "h": 146.0,
           "fit": "fit",
           "raycast": false
         }
@@ -3133,7 +3383,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -3142,13 +3393,14 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "10. Industrial Materials (1/2)",
+          "text": "10. Industrial Materials (1/3)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_industrial_p1_img"
         },
         {
           "type": "image",
@@ -3181,7 +3433,8 @@
           "fontSize": 11.8,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.text.header"
         },
         {
           "type": "text",
@@ -3190,13 +3443,14 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "10. Industrial Materials (2/2)",
+          "text": "10. Industrial Materials (2/3)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
           "align": "center",
           "valign": "middle",
-          "wrap": false
+          "wrap": false,
+          "loc": "guide.title.aw_sec_industrial_p2_img"
         },
         {
           "type": "image",
@@ -3210,6 +3464,157 @@
           "raycast": false
         }
       ]
+    },
+    {
+      "template": "catalog",
+      "guideChapter": "catalog",
+      "guideRole": "page",
+      "elements": [
+        {
+          "type": "text",
+          "id": "header",
+          "x": 77,
+          "y": 23,
+          "w": 172.7,
+          "h": 18,
+          "text": "Artisan Workshop Manual",
+          "style": "header",
+          "color": "#355271",
+          "fontSize": 11.8,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.text.header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 32.6,
+          "y": 50,
+          "w": 261.9,
+          "h": 17,
+          "text": "10. Industrial Materials (3/3)",
+          "style": "title",
+          "color": "#2B3340",
+          "fontSize": 10.4,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.title.aw_sec_industrial_p3_img"
+        },
+        {
+          "type": "image",
+          "id": "aw_sec_industrial_p3_img",
+          "sprite": "artisan_workshop:aw_sec_industrial_p3",
+          "x": 39.3,
+          "y": 169.5,
+          "w": 253.0,
+          "h": 101.0,
+          "fit": "fit",
+          "raycast": false
+        }
+      ]
+    },
+    {
+      "template": "sec_weapons",
+      "guideChapter": "catalog",
+      "guideRole": "subsection",
+      "elements": [
+        {
+          "type": "text",
+          "id": "header",
+          "x": 77,
+          "y": 23,
+          "w": 172.7,
+          "h": 18,
+          "text": "Artisan Workshop Manual",
+          "style": "header",
+          "color": "#355271",
+          "fontSize": 11.8,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.text.header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 32.6,
+          "y": 50,
+          "w": 261.9,
+          "h": 17,
+          "text": "11. Weapons & Ammunition (1/2)",
+          "style": "title",
+          "color": "#2B3340",
+          "fontSize": 10.4,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.title.aw_sec_weapons_p1_img"
+        },
+        {
+          "type": "image",
+          "id": "aw_sec_weapons_p1_img",
+          "sprite": "artisan_workshop:aw_sec_weapons_p1",
+          "x": 39.3,
+          "y": 122.0,
+          "w": 253.0,
+          "h": 196.0,
+          "fit": "fit",
+          "raycast": false
+        }
+      ]
+    },
+    {
+      "template": "catalog",
+      "guideChapter": "catalog",
+      "guideRole": "page",
+      "elements": [
+        {
+          "type": "text",
+          "id": "header",
+          "x": 77,
+          "y": 23,
+          "w": 172.7,
+          "h": 18,
+          "text": "Artisan Workshop Manual",
+          "style": "header",
+          "color": "#355271",
+          "fontSize": 11.8,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.text.header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 32.6,
+          "y": 50,
+          "w": 261.9,
+          "h": 17,
+          "text": "11. Weapons & Ammunition (2/2)",
+          "style": "title",
+          "color": "#2B3340",
+          "fontSize": 10.4,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.title.aw_sec_weapons_p2_img"
+        },
+        {
+          "type": "image",
+          "id": "aw_sec_weapons_p2_img",
+          "sprite": "artisan_workshop:aw_sec_weapons_p2",
+          "x": 39.3,
+          "y": 133.0,
+          "w": 253.0,
+          "h": 174.0,
+          "fit": "fit",
+          "raycast": false
+        }
+      ]
     }
-  ]
+  ],
+  "titleLoc": "guide.book.title"
 }

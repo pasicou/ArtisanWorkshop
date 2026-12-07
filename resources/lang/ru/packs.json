@@ -243,6 +243,54 @@
       "text": "Бухта проводов"
     },
     {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "Мешок шлака жёлтых кристаллов"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "Куча хлама"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "Профессиональные медматериалы (обычные)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "Коробка патронов 10 мм"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "Коробка бронебойных патронов 10 мм"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "Коробка нелетальных патронов 10 мм"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "Коробка патронов 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "Коробка бронебойных патронов 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "Коробка нелетальных патронов 22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "Связка водопроводных труб"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "Боевые ножи в ножнах"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "Боевые мачете в ножнах"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Пакет кофейных зёрен"
     },

@@ -62,6 +62,18 @@
 工业材料	metal_ingot	金属锭	Metal Ingots	active	8	6	8	metal_ingot_pack		MATERIAL	金属锭堆垛
 工业材料	nuts_metal	金属螺丝	Metal Screws	active	6	6	4	nuts_metal_pack		MATERIAL	螺丝盒
 工业材料	wire	线缆	Wires	active	6	6	4	wire_pack		MATERIAL,BASIC_MATERIAL	线缆捆
+工业材料	artisan_workshop_yellow_crystal_slag	黄晶炉渣	Yellow Crystal Slag	active	9	3	3	yellow_crystal_slag_pack	artisan_workshop_yellow_crystal_slag_pack	MATERIAL	袋装黄晶矿渣
+工业材料	junk	垃圾	Junk	active	8	6	8	junk_pack		MATERIAL,BASIC_MATERIAL,JUNK	垃圾堆
+药品与医疗用品	common_medical	医疗用品（普通）	Common Medical Supplies	active	4	6	4	common_medical_pack		MEDICAL	专业医疗用品（普通）
+武器与弹药	heavy_pistol_ammo	10毫米弹药	10mm Rounds	active	9	3	3	heavy_pistol_ammo_pack		AMMUNITION	10毫米弹药箱
+武器与弹药	heavy_pistol_ammo_p	10毫米弹药（穿甲）	10mm Armor-Piercing Rounds	active	9	3	3	heavy_pistol_ammo_p_pack		AMMUNITION	10毫米弹药箱（穿甲）
+武器与弹药	heavy_pistol_ammo_nl	10毫米弹药（非致命）	10mm Non-Lethal Rounds	active	9	3	3	heavy_pistol_ammo_nl_pack		AMMUNITION	10毫米弹药箱（非致命）
+武器与弹药	small_pistol_ammo	22 SR弹药	22 SR Rounds	active	9	3	3	small_pistol_ammo_pack		AMMUNITION	22 SR弹药盒
+武器与弹药	small_pistol_ammo_p	22 SR弹药（穿甲）	22 SR Armor-Piercing Rounds	active	9	3	3	small_pistol_ammo_p_pack		AMMUNITION	22 SR弹药盒（穿甲）
+武器与弹药	small_pistol_ammo_nl	22 SR弹药（非致命）	22 SR Non-Lethal Rounds	active	9	3	3	small_pistol_ammo_nl_pack		AMMUNITION	22 SR弹药盒（非致命）
+武器与弹药	pipe_weapon	铅管	Lead Pipes	active	8	10	8	pipe_weapon_pack		WEAPON,MELEE_WEAPON,MAKESHIFT,JUNK	一捆水管
+武器与弹药	combat_knife	战斗匕首	Combat Knives	active	8	10	4	combat_knife_pack		WEAPON,MELEE_WEAPON	战斗匕首连鞘
+武器与弹药	combat_machete	战斗砍刀	Combat Machetes	active	6	9	6	combat_machete_pack		WEAPON,MELEE_WEAPON	战斗砍刀连鞘
 种植与发酵原料	coffee_bean	咖啡豆	Coffee Beans	active	9	3	3	coffee_bean_pack		HOUSEHOLD_GOOD,SEED	袋装咖啡豆
 种植与发酵原料	nutrifruit_seed	营养果种子	Nutrifruit Seeds	active	9	3	3		nutrifruit_seed_packet	SEED
 种植与发酵原料	dream_cap_seed	梦帽菇种子	Dream Cap Seeds	active	9	3	3	dream_cap_seed_pack		SEED	梦帽菇种子包

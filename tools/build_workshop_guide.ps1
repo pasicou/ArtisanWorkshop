@@ -70,7 +70,7 @@ try {
     $srcIcon.Dispose(); $dstIcon.Dispose()
 }
 
-# 3. Render all 14 pure-art packing catalog pages (all 56 active recipes from packaging.tsv)
+# 3. Render illustrated packing catalog pages
 function Van($rel) { return (Join-Path $vanRoot $rel) }
 function ModTex($name) { return (Join-Path $texRoot $name) }
 
@@ -142,44 +142,40 @@ function Draw-CornerBadge($g, [int]$rightX, [int]$bottomY, [string]$text, [bool]
 }
 
 function Render-CatalogImage([object[]]$entries, [string]$outFile) {
-    # Measure tallest item per row and pick clean vertical spacing fitting within 540px (270 design units)
-    $rowH = @()
-    foreach ($e in $entries) {
-        $im1 = [System.Drawing.Bitmap]::new([string]$e.In); $h1 = $im1.Height * 2; $im1.Dispose()
-        $im2 = [System.Drawing.Bitmap]::new([string]$e.Out); $h2 = $im2.Height * 2; $im2.Dispose()
-        $rowH += [Math]::Max($h1, $h2)
+    $arrowX1 = 194; $arrowX2 = 260
+    $rows = foreach ($entry in $entries) {
+        $inputImage = [System.Drawing.Bitmap]::new([string]$entry.In)
+        $outputImage = [System.Drawing.Bitmap]::new([string]$entry.Out)
+        try {
+            # Keep wide sprites clear of the arrow at integer pixel scales.
+            $inputScale = if ($inputImage.Width * 2 -le $arrowX1 - 22) { 2 } else { 1 }
+            $outputScale = if ($outputImage.Width * 2 -le 498 - $arrowX2 - 26) { 2 } else { 1 }
+            $inputHeight = $inputImage.Height * $inputScale
+            $outputHeight = $outputImage.Height * $outputScale
+            @{
+                Entry = $entry; InScale = $inputScale; OutScale = $outputScale
+                InWidth = $inputImage.Width * $inputScale; InHeight = $inputHeight
+                OutHeight = $outputHeight; Height = [Math]::Max($inputHeight, $outputHeight)
+            }
+        } finally { $inputImage.Dispose(); $outputImage.Dispose() }
     }
     $gapY = if ($entries.Count -le 3) { 26 } elseif ($entries.Count -eq 4) { 20 } else { 14 }
-    $totalH = 16
-    for ($i = 0; $i -lt $rowH.Count; $i++) {
-        $totalH += $rowH[$i]
-        if ($i -gt 0) { $totalH += $gapY }
-    }
+    $totalH = 16 + ($rows | Measure-Object -Property Height -Sum).Sum + ($entries.Count - 1) * $gapY
     $bArt = [System.Drawing.Bitmap]::new(506, $totalH, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($bArt)
     try {
         $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-        $arrowX1 = 194; $arrowX2 = 260
         $curY = 8
-        for ($i = 0; $i -lt $entries.Count; $i++) {
-            $inPath = [string]$entries[$i].In
-            $outPath = [string]$entries[$i].Out
-            $badge = [string]$entries[$i].Badge
-            $isMax = [bool]$entries[$i].Max
-            $im1 = [System.Drawing.Bitmap]::new($inPath); $iw = $im1.Width * 2; $ih = $im1.Height * 2; $im1.Dispose()
-            $im2 = [System.Drawing.Bitmap]::new($outPath); $ow = $im2.Width * 2; $oh = $im2.Height * 2; $im2.Dispose()
-            $cy = $curY + [int][Math]::Floor($rowH[$i] / 2)
-            $inX = $arrowX1 - 28 - $iw
-            if ($inX -lt 10) { $inX = 10 }
-            $inY = [int][Math]::Floor($cy - $ih / 2)
-            $outX = $arrowX2 + 26
-            if ($outX + $ow -gt 498) { $outX = 498 - $ow }
-            $outY = [int][Math]::Floor($cy - $oh / 2)
-            Draw-Sprite $g $inPath $inX $inY 2
-            Draw-CornerBadge $g ($inX + $iw) ($inY + $ih) $badge $isMax
+        foreach ($row in $rows) {
+            $cy = $curY + [int][Math]::Floor($row.Height / 2)
+            $inX = [Math]::Max(10, $arrowX1 - 28 - $row.InWidth)
+            $inY = [int][Math]::Floor($cy - $row.InHeight / 2)
+            $outY = [int][Math]::Floor($cy - $row.OutHeight / 2)
+            Draw-Sprite $g $row.Entry.In $inX $inY $row.InScale
+            Draw-CornerBadge $g ($inX + $row.InWidth) ($inY + $row.InHeight) $row.Entry.Badge $row.Entry.Max
             Draw-HandArrow $g $arrowX1 $cy $arrowX2 $cy $C_INK_BLUE 3.8
-            Draw-Sprite $g $outPath $outX $outY 2
-            $curY += $rowH[$i] + $gapY
+            Draw-Sprite $g $row.Entry.Out ($arrowX2 + 26) $outY $row.OutScale
+            $curY += $row.Height + $gapY
         }
         $bArt.Save($outFile, [System.Drawing.Imaging.ImageFormat]::Png)
     } finally { $g.Dispose(); $bArt.Dispose() }
@@ -268,7 +264,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 22
+        Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 23
         Items = @(
             (E (Van '药品\咖啡因药片.png')         (ModTex 'caffeine_pack_x8.png')               'x8'),
             (E (Van '药品\避孕药.png')             (ModTex 'birth_control_pill_pack.png')        'x8'),
@@ -291,11 +287,12 @@ $catalogCategories = @(
             (E (Van '药品\血袋.png')               (ModTex 'blood_bag_pack.png')                 'x5'),
             (E (Van '药品\一袋“蓝血”.png')         (ModTex 'blue_blood_bag_pack.png')            'x5'),
             (E (Van '药品\嗅盐.png')               (ModTex 'smelling_salt_pack.png')             'x8'),
-            (E (Van '药品\医用酒精.png') (ModTex 'large_alcohol_bottle.png') 'x4')
+            (E (Van '药品\医用酒精.png') (ModTex 'large_alcohol_bottle.png') 'x4'),
+            (E (Van '基础材料\医疗用品（普通）.png') (ModTex 'common_medical_pack.png') 'x4')
         )
     },
     @{
-        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 10
+        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 12
         Items = @(
             (E (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')   'x8'),
             (E (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')         'x8'),
@@ -306,13 +303,26 @@ $catalogCategories = @(
             (E (Van '基础材料\普通矿石.png')         (ModTex 'common_ore_pack.png')          'x8'),
             (E (Van '基础材料\金属锭.png')           (ModTex 'metal_ingot_pack.png')         'x8'),
             (E (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')          'x6'),
-            (E (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')                'x6')
+            (E (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')                'x6'),
+            (E (ModTex 'yellow_crystal_slag.png')     (ModTex 'yellow_crystal_slag_pack.png') 'x9'),
+            (E (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png')              'x8')
+        )
+    },
+    @{
+        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 9
+        Items = @(
+            (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')    'x9'),
+            (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png') 'x9'),
+            (E (Van '安保装备\10毫米弹药（非致命）.png') (ModTex 'heavy_pistol_ammo_nl_pack.png') 'x9'),
+            (E (Van '安保装备\22 SR弹药.png')        (ModTex 'small_pistol_ammo_pack.png')    'x9'),
+            (E (Van '安保装备\22 SR弹药（穿甲）.png') (ModTex 'small_pistol_ammo_p_pack.png')  'x9'),
+            (E (Van '安保装备\22 SR弹药（非致命）.png') (ModTex 'small_pistol_ammo_nl_pack.png') 'x9'),
+            (E (Van '近战武器\铅管.png')             (ModTex 'pipe_weapon_pack.png')         'x8'),
+            (E (Van '近战武器\战斗匕首.png')         (ModTex 'combat_knife_pack.png')         'x8'),
+            (E (Van '近战武器\战斗砍刀.png')         (ModTex 'combat_machete_pack.png')       'x6')
         )
     }
 )
-
-# Clean old auto-generated catalog PNGs so removed page numbers do not linger
-Get-ChildItem -LiteralPath $paperOut -Filter 'aw_sec_*.png' -ErrorAction SilentlyContinue | Remove-Item -Force
 
 $pageSize = 5
 $renderedRecipeCount = 0
@@ -410,7 +420,7 @@ function Build-BookJson([string]$lang) {
         [ordered]@{ id='settings';   name=$(if($isZh){'设置'}else{'Settings'});          elements=(New-TabElements 'settings' $lang) },
         [ordered]@{ id='catalog';    name=$(if($isZh){'配方图鉴'}else{'Catalog'});       elements=(New-TabElements 'catalog' $lang) }
     )
-    $subSlugs = @('sec_original','sec_vanilla','sec_food','sec_drinks','sec_produce','sec_farming','sec_household','sec_water','sec_medical','sec_industrial')
+    $subSlugs = @('sec_original', 'sec_vanilla') + @($catalogCategories | ForEach-Object { $_.Slug })
     foreach ($slug in $subSlugs) {
         $templates += [ordered]@{ id=$slug; name=$slug; elements=(New-TabElements 'catalog' $lang) }
     }
@@ -521,8 +531,9 @@ function Build-BookJson([string]$lang) {
         @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（10）'}else{'6. Farming & Brewing (10)'})),
         @('sec_household',  $(if($isZh){'7. 日用品（7）'}else{'7. Household (7)'})),
         @('sec_water',      $(if($isZh){'8. 净水用品（4）'}else{'8. Water Supplies (4)'})),
-        @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（22）'}else{'9. Medical (22)'})),
-        @('sec_industrial', $(if($isZh){'10. 工业材料（10）'}else{'10. Industrial Materials (10)'}))
+        @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（23）'}else{'9. Medical (23)'})),
+        @('sec_industrial', $(if($isZh){'10. 工业材料（12）'}else{'10. Industrial Materials (12)'})),
+        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（9）'}else{'11. Weapons & Ammunition (9)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {
@@ -531,12 +542,13 @@ function Build-BookJson([string]$lang) {
         "Select a category below to jump to its first page, or use the bottom arrows to browse.`nPacking pages show 1 sample input (count badge) → output; mixed-size packs show largest size + MAX."
     }
     $tocEls += (New-Body 'toc_intro' $tocIntro 70 40 $(if($isZh){8.1}else{7.6}) '#355271')
+    $tocRows = [int][Math]::Ceiling($tocItems.Count / 2.0)
     for ($ti = 0; $ti -lt $tocItems.Count; $ti++) {
         $slug = $tocItems[$ti][0]; $label = $tocItems[$ti][1]
-        $col = if ($ti -lt 5) { 0 } else { 1 }
-        $row = $ti % 5
+        $col = if ($ti -lt $tocRows) { 0 } else { 1 }
+        $row = $ti % $tocRows
         $bx = if ($col -eq 0) { 39.3 } else { 169.3 }
-        $by = 124 + $row * 44
+        $by = 124 + $row * 40
         $bw = 122; $bh = 30
         $tocEls += [ordered]@{ type='button'; id="toc_btn_$slug"; action="section_$slug"; sprite='artisan_workshop:aw_guide_text_link'; x=$bx; y=$by; w=$bw; h=$bh }
         $tocEls += [ordered]@{ type='text'; id="toc_lbl_$slug"; text=$label; style='section'; x=($bx + 4); y=$by; w=($bw - 8); h=$bh; color='#355271'; fontSize=$(if($isZh){9.2}else{8.0}); align='left'; valign='middle'; wrap=$true; raycast=$false }
@@ -584,7 +596,7 @@ function Build-BookJson([string]$lang) {
     $pages += [ordered]@{ template='sec_vanilla'; guideChapter='catalog'; guideRole='subsection'; elements=$vanTxtEls }
     $pages += [ordered]@{ template='catalog';     guideChapter='catalog'; guideRole='page';       elements=$vanFigEls }
 
-    # 3..10 Packing Catalog pure-art pages
+    # Packing catalog illustrations
     $catNum = 3
     foreach ($cat in $catalogCategories) {
         $sprites = $catalogMeta[$cat.Slug]

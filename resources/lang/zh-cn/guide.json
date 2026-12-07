@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "locale": "zh-cn",
+  "strings": [
+    {
+      "key": "guide.book.title",
+      "text": "匠作工坊指南"
+    },
+    {
+      "key": "guide.item.name",
+      "text": "匠作工坊指南"
+    },
+    {
+      "key": "guide.item.description",
+      "text": "记录打包机用法、工坊设置与全部配方图鉴。"
+    },
+    {
+      "key": "guide.text.chapter_tab_hint",
+      "text": "在这里切换"
+    },
+    {
+      "key": "guide.text.chapter_quickstart_label",
+      "text": "快速上手"
+    },
+    {
+      "key": "guide.text.chapter_settings_label",
+      "text": "设置"
+    },
+    {
+      "key": "guide.text.chapter_catalog_label",
+      "text": "配方图鉴"
+    },
+    {
+      "key": "guide.text.header",
+      "text": "匠作工坊手册"
+    },
+    {
+      "key": "guide.title.qs_h1",
+      "text": "快速上手"
+    },
+    {
+      "key": "guide.text.qs_h1",
+      "text": "获取与操作"
+    },
+    {
+      "key": "guide.text.qs_b1",
+      "text": "杰克逊首次上门时会带来一台打包机；错过后打包机将在杰克逊的商店随机刷新。\n\n把散货放进左侧「投料」，凑足一批后点中间「打包」，再从右侧「成品」取走。包装可整件出售、拆开取货，材料整包还能直接拖到目标物品上逐件使用。\n\n用右侧页签切换章节，底部箭头在本章内翻页；各类开关与硬核模式见「设置」章。"
+    },
+    {
+      "key": "guide.title.qs_h2",
+      "text": "快速上手"
+    },
+    {
+      "key": "guide.text.qs_h2",
+      "text": "固定件数与混装"
+    },
+    {
+      "key": "guide.text.qs_b2",
+      "text": "常规配方按件打包，例如 6 卷厕纸打成一大包。\n\n鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货\n例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；\n可填格数相同时，优先装入更多大件。"
+    },
+    {
+      "key": "guide.text.qs_h3",
+      "text": "容器投料与合成"
+    },
+    {
+      "key": "guide.text.qs_b3",
+      "text": "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。\n\n6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。"
+    },
+    {
+      "key": "guide.title.st_intro",
+      "text": "打包形式"
+    },
+    {
+      "key": "guide.text.st_intro",
+      "text": "Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。"
+    },
+    {
+      "key": "guide.text.st_op_h",
+      "text": "操作方式"
+    },
+    {
+      "key": "guide.text.st_1",
+      "text": "· 新包装双击拆包（默认关闭）"
+    },
+    {
+      "key": "guide.text.st_1b",
+      "text": "普通包装可打开窗口逐件取货。\n开启后，此后新产出的容器包装改为双击直接取出全部物品；已有旧包保持各自原来的拆包方式。若双击后包装仍在，说明附近库存空间不足，腾出空位再试即可。"
+    },
+    {
+      "key": "guide.text.st_2",
+      "text": "· 取空后销毁包装（默认开启）"
+    },
+    {
+      "key": "guide.text.st_2b",
+      "text": "取出或用完最后一件物品后，自动清理空包装。\n想留着空包反复装货时可关闭。"
+    },
+    {
+      "key": "guide.title.st_opt_h",
+      "text": "打包形式"
+    },
+    {
+      "key": "guide.text.st_opt_h",
+      "text": "优化项"
+    },
+    {
+      "key": "guide.text.st_3",
+      "text": "· 密封包装（默认关闭）"
+    },
+    {
+      "key": "guide.text.st_3b",
+      "text": "在打包机内「自动打包」旁切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。"
+    },
+    {
+      "key": "guide.text.st_4",
+      "text": "· 容器悬停估价（默认关闭 · 优化项）"
+    },
+    {
+      "key": "guide.text.st_4b",
+      "text": "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。"
+    },
+    {
+      "key": "guide.text.st_5",
+      "text": "· 容器按需估价（默认关闭 · 优化项）"
+    },
+    {
+      "key": "guide.text.st_5b",
+      "text": "更强效的优化。悬停容器时按住左 Alt 才显示估价，议价报价不受影响。\n与上一项同时开启时，以本项为准。"
+    },
+    {
+      "key": "guide.title.hc_1",
+      "text": "打包机硬核模式"
+    },
+    {
+      "key": "guide.text.hc_1",
+      "text": "默认关闭。在主菜单修改后进档生效；进档后修改需重启游戏。\n\n普通模式下打包机售价 150，投料区与成品区各为 18×10。开启硬核模式后售价提高至 550，两侧均从 6×6 起步。\n\n· 供电：在「打包」按钮左侧装入电源（电池、电流转换器等均可），每成功出一包消耗 2 点电。\n· 扩容：将任意纯度的金属锭拖到机身上，每次消耗 1 锭，两侧同步扩容，共 8 次升至 18×10。第 4 次与第 8 次各增加 2 行，其余各增加 2 列。"
+    },
+    {
+      "key": "guide.text.hc_warn",
+      "text": "切换提醒：开启或关闭硬核模式前，请先清空所有打包机的投料区、成品区与电池槽（若有说明书一并取出），再保存存档。"
+    },
+    {
+      "key": "guide.title.ot_h1",
+      "text": "其他工坊功能"
+    },
+    {
+      "key": "guide.text.ot_h1",
+      "text": "即时生效（点「应用」立即生效）"
+    },
+    {
+      "key": "guide.text.ot_b1",
+      "text": "· 化学压制机整包配方（默认开启）\n在原版「输出」旁提供独立的「工坊制作」按钮，可整包压制药片瓶、药粉瓶与联装注射器。\n关闭时暂停整包并保留选择，重新开启后恢复。"
+    },
+    {
+      "key": "guide.text.ot_h2",
+      "text": "进档前生效（均默认关闭，进档后修改需重启）"
+    },
+    {
+      "key": "guide.text.ot_b2",
+      "text": "· 「至纯级」纯度分级\n100% 纯度的药品和精萃咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。\n\n· 山奈德片与避孕药制作\n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。\n\n· 大容量滤水容器\n为桶装水增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。\n\n· RAS 水箱扩容\n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。"
+    },
+    {
+      "key": "guide.title.toc_intro",
+      "text": "目录"
+    },
+    {
+      "key": "guide.text.toc_intro",
+      "text": "点击下方分类直达该类首页，底部箭头可连续翻阅全部图鉴。\n打包配方页均为单件代表原料（右下角标件数）→ 成品；混装以最大规格与 MAX 上限示意。"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_original",
+      "text": "1. 原创物品"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_vanilla",
+      "text": "2. 原版物品配方"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_food",
+      "text": "3. 食品（13）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_drinks",
+      "text": "4. 饮品（4）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_produce",
+      "text": "5. 农产品（7）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_farming",
+      "text": "6. 种植与发酵原料（10）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_household",
+      "text": "7. 日用品（7）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_water",
+      "text": "8. 净水用品（4）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_medical",
+      "text": "9. 药品与医疗用品（23）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_industrial",
+      "text": "10. 工业材料（12）"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_weapons",
+      "text": "11. 武器与弹药 (9)"
+    },
+    {
+      "key": "guide.title.orig_txt",
+      "text": "1. 原创物品"
+    },
+    {
+      "key": "guide.text.orig_txt",
+      "text": "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。\n· 咖啡：压制机选配方后点「工坊制作」。可用湿料，每杯 200 mL，水与咖啡因按 5 ∶ 3 消耗，按纯度分级。\n· 大型滤水器：打包机 6 合 1 合成，不可拆分；耐久上限 3600（9 倍），混用旧滤芯按比例折算。\n· 炉渣回收芯片 & 黄晶炉渣（需开启制药开关）：芯片购自杰克逊商店，装熔炉炼普通矿石副产黄晶炉渣。"
+    },
+    {
+      "key": "guide.title.van_note",
+      "text": "2. 原版物品配方"
+    },
+    {
+      "key": "guide.text.van_note",
+      "text": "以下流程需开启「山奈德片与避孕药制作」；开门营业后顾客柜台也会发放对应配方便签（流程图见下一页）。"
+    },
+    {
+      "key": "guide.text.van_h1",
+      "text": "山奈德片"
+    },
+    {
+      "key": "guide.text.van_b1",
+      "text": "1. 熔炉装入炉渣回收芯片，冶炼普通矿石得黄晶炉渣。\n2. 搅拌黄晶炉渣，加酸并加热至 85–95°C 得黄晶萃取液。\n3. 降温至 45–55°C 加碱（中和残酸后须仍有碱余量）转为山奈德。\n4. 韧棉织物过滤并蒸发至干，化学制剂成型机成型（0.6 mL/片，整瓶 4.8 mL）。"
+    },
+    {
+      "key": "guide.text.van_h2",
+      "text": "避孕药"
+    },
+    {
+      "key": "guide.text.van_b2",
+      "text": "1. 搅拌普通酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。\n2. 植物质与酵母成分按约 8∶1 混合，28–40°C 发酵得甾体中间体。\n3. 同容器升温至 45–55°C 转制为避孕药成分。\n4. 普通滤水器过滤并蒸发至干，化学制剂成型机成型（0.1 mL/片，整瓶 0.8 mL）。"
+    },
+    {
+      "key": "guide.title.van_fig",
+      "text": "2. 原版物品配方 · 流程"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p1_img",
+      "text": "3. 食品 (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p2_img",
+      "text": "3. 食品 (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p3_img",
+      "text": "3. 食品 (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p1_img",
+      "text": "4. 饮品"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p1_img",
+      "text": "5. 农产品 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p2_img",
+      "text": "5. 农产品 (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p1_img",
+      "text": "6. 种植与发酵原料 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p2_img",
+      "text": "6. 种植与发酵原料 (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p1_img",
+      "text": "7. 日用品 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p2_img",
+      "text": "7. 日用品 (2/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p1_img",
+      "text": "8. 净水用品"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p1_img",
+      "text": "9. 药品与医疗用品 (1/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p2_img",
+      "text": "9. 药品与医疗用品 (2/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p3_img",
+      "text": "9. 药品与医疗用品 (3/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p4_img",
+      "text": "9. 药品与医疗用品 (4/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p5_img",
+      "text": "9. 药品与医疗用品 (5/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p1_img",
+      "text": "10. 工业材料 (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p2_img",
+      "text": "10. 工业材料 (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p3_img",
+      "text": "10. 工业材料 (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p1_img",
+      "text": "11. 武器与弹药 (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p2_img",
+      "text": "11. 武器与弹药 (2/2)"
+    }
+  ]
+}
