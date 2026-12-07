@@ -3,7 +3,7 @@
 [*]打包机新增 12 种带独立贴图的包装，共 89 种配方。10 毫米和 22 SR 的普通、穿甲、非致命弹药各按 9 发打包。其余新增包装用于黄晶炉渣、垃圾、铅管、战斗匕首、战斗砍刀和普通医疗用品。
 [*]普通和硬核打包机的「自动打包」与「密封包装」改为上下排列，标签保持横排。
 [*]《匠作工坊指南》补上新包装图鉴。书名、导航和正文使用本地化词条，第三方翻译可以为指南补充译文。
-[*]黄晶萃取与转制各按 1∶1 消耗酸或碱。每秒处理较少一方的 40%，最低速率为 1 mL，余量不足 1 mL 时按实际余量结算。
+[*]黄晶与避孕药的四段容器反应按可反应余量的 40% 计速，原有每秒上限改为速率下限。黄晶两段按 1∶1 扣除试剂，避孕药发酵按植物质与酵母成分的 8∶1 配比换算余量。转化过程按整份结算，最后处理微量尾料，避免逐秒舍入损失。
 [/list]
 
 [h2]English[/h2]
@@ -11,5 +11,5 @@
 [*]Added 12 recipes with new sprites to the Packaging Machine, bringing the total to 89. Standard, armor-piercing, and non-lethal 10mm and 22 SR rounds pack in sets of nine. The other new recipes pack Yellow Crystal Slag, Junk, Lead Pipes, Combat Knives, Combat Machetes, and Common Medical Supplies.
 [*]Auto Pack now sits above Seal Packs on both normal and hardcore Packaging Machines. Labels remain horizontal.
 [*]The Artisan Workshop Guide now lists the new packs. Its title, navigation, and text use localization keys so translation mods can add their own guide translations.
-[*]Yellow Crystal extraction and conversion now consume equal volumes of reagent and precursor. Each game second processes 40% of the smaller available volume, with a 1 mL minimum rate capped by what remains.
+[*]All four Yellow Crystal and contraceptive reaction steps process 40% of the available reactants per game second, with the previous caps now serving as minimum rates. Yellow Crystal reactions use equal volumes of reagent and precursor. Fermentation uses an 8:1 ratio of plant matter to yeast component. Conversions process whole portions until the final tick to avoid repeated rounding losses.
 [/list]

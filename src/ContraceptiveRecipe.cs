@@ -274,7 +274,8 @@ namespace ArtisanWorkshop
                 int yeastAmount = Amount(container, yeast.currentPart);
                 if (yeastAmount <= 0) return;
                 int plantAmount = Amount(container, PlantMatter);
-                int portions = Math.Min(100, Math.Min(plantAmount / 8, yeastAmount));
+                int availablePortions = Math.Min(plantAmount / 8, yeastAmount);
+                int portions = ReactionAmount(availablePortions, minimumRate: 100, portionSize: 1);
                 if (portions <= 0) return;
 
                 SetAmount(container, PlantMatter, plantAmount - 8 * portions);
