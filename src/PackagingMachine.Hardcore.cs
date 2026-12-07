@@ -162,10 +162,10 @@ namespace ArtisanWorkshop
         internal static void AddUpgradeTooltip(RichTextBuilder builder, GameItem item)
         {
             if (!ModEntry.Enabled || item == null || !Machines.TryGetValue(item, out PackagingMachine instance)) return;
-            instance.AddUpgradeMaterials(builder, null);
+            instance.AddUpgradeMaterials(builder);
         }
 
-        private bool AddUpgradeMaterials(RichTextBuilder builder, GameItem held)
+        private bool AddUpgradeMaterials(RichTextBuilder builder)
         {
             bool needsHardcoreUpgrade = NeedsHardcoreUpgrade;
             if (!HasUpgrade) return false;
@@ -173,7 +173,7 @@ namespace ArtisanWorkshop
                 Loc.Get("machine_upgrade_pure_ingot", "金属锭（极高纯度或以上）", "Metal Ingot (Very High purity or better)");
             if (needsHardcoreUpgrade)
             {
-                AddMaterialProgress(builder, ingotName, CanUseIngot(held, requireVeryHighPurity: false) ? 1 : 0, 1);
+                AddMaterialProgress(builder, ingotName, HardcoreLevel, MaxHardcoreLevel, segments: MaxHardcoreLevel);
                 return true;
             }
 
@@ -185,9 +185,10 @@ namespace ArtisanWorkshop
             return true;
         }
 
-        private static void AddMaterialProgress(RichTextBuilder builder, string name, int count, int required, string note = null)
+        private static void AddMaterialProgress(RichTextBuilder builder, string name, int count, int required,
+            string note = null, int segments = 10)
         {
-            builder.AddProgressBar((float)count / required, 10, RenderHandler.ColorPalette.LightCyan,
+            builder.AddProgressBar((float)count / required, segments, RenderHandler.ColorPalette.LightCyan,
                 RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
             string progress = $" {name} {count}/{required}";
             if (note == null)
@@ -274,7 +275,7 @@ namespace ArtisanWorkshop
             if (!___isDragging || !(__instance.GetCurrentItem() is GameItemElement material) ||
                 !TryGetMaterialTarget(material, ___lastItem, out PackagingMachine instance)) return;
             var builder = new RichTextBuilder(40);
-            if (instance.AddUpgradeMaterials(builder, material))
+            if (instance.AddUpgradeMaterials(builder))
             {
                 var translation = __instance.tooltipTranslation + new Vector2(material.tempShape.globalWidth * UISettings.current.gridSize / 2, 0f);
                 OverlayHandler.current.ShowTooltip(Input.mousePosition, translation, builder.Build());
@@ -285,7 +286,7 @@ namespace ArtisanWorkshop
         {
             if (!TryGetMaterialTarget(source, target, out PackagingMachine instance)) return;
             var builder = __result ?? new RichTextBuilder(40);
-            if (instance.AddUpgradeMaterials(builder, source)) __result = builder;
+            if (instance.AddUpgradeMaterials(builder)) __result = builder;
         }
 
         private static bool TryGetMaterialTarget(GameItem source, GameItem target, out PackagingMachine instance)
