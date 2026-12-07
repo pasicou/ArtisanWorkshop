@@ -727,6 +727,7 @@ namespace ArtisanWorkshop
                     throw new InvalidOperationException("Sealed item factory type changed: " + entry.Identifier);
                 RestoreEntryState(item, entry);
                 RestoreDescendants(item, entry, isOwned);
+                PackagingRecipe.ClearEmptyShellMetadata(item);
                 restored = true;
                 return item;
             }

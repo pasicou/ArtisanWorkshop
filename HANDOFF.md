@@ -4,6 +4,8 @@
 
 ## 当前版本与验收
 
+- **空包商品分类候选**（2026-12-08）。普通和密封目录空壳均无商品分类，实际生产恢复分类及原版许可证。普通包保留时可重新装填，旧档确认空壳后清除遗留分类。构建及离线检查通过，实机共装待验。见[独立测试目录](dist/empty-pack-catalog-test/ArtisanWorkshop)和[验收项](当前待办.md#当前测试包实机验收)。
+
 - **0.2.4 工坊更新包已准备**（2026-12-08，条目 `3844812991`）。本机订阅的 0.2.3 与四段反应修订包的 159 个运行文件逐一一致。新版包含化学整包均摊余数、「同规格满包」、两种材料独立累计扩至 18×15，以及硬核前八级的材料进度。候选 `ArtisanWorkshop-0.2.4-26525552-ADE56A88AE8CA6B4` 由 `f20cb11` 构建，159 个运行文件、ZIP 和 VDF 校验通过，离线权限扫描通过 1395 个方法体。游戏内验收、F8 扫描及上传待做。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.4/ArtisanWorkshop-v0.2.4.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.4/acceptance.md)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.4/upload-update.vdf)与[检查记录](../publish/ArtisanWorkshop/prepared/0.2.4/release-checks.txt)。
 
 - **0.2.3 四段反应修订包已准备**（2026-12-07，条目 `3844812991`）。黄晶和避孕药四段按可反应余量的 40% 计速，转换按整份结算以避免逐秒舍入损耗。候选 `ArtisanWorkshop-0.2.3-26525552-EB72F0FE6F95CA35` 核对了 159 个运行文件和 ZIP，离线权限检查通过 1356 个方法体。游戏内验收与 F8 扫描待做。[安装 ZIP](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/ArtisanWorkshop-v0.2.3.zip) · [同包验收](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/acceptance.md) · [上传 VDF](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/upload-update.vdf) · [检查记录](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/release-checks.txt)

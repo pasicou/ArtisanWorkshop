@@ -523,7 +523,7 @@ namespace ArtisanWorkshop
                 producing = true;
                 try
                 {
-                    pack = useSealed ? packaging.CreateSealedForProduction() : DirectoryMaster.Item(packaging.OutputId);
+                    pack = packaging.CreateForProduction(useSealed);
                     if (pack == null) return;
                     pendingOutput = pack;
                     SlotMarker slot = output.TryFindOneValidInventorySlot(pack);

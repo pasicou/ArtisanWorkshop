@@ -617,7 +617,7 @@ namespace ArtisanWorkshop
                 DirectoryMaster.Has<GameItem>(recipe.SealedOutputId);
             if (useSealed) return PackSealedBatch(recipe, batch, ref timing);
 
-            GameItem pack = DirectoryMaster.Item(recipe.OutputId);
+            GameItem pack = recipe.CreateForProduction();
             if (pack == null) return false;
             bool finished = false;
             try
@@ -732,7 +732,7 @@ namespace ArtisanWorkshop
 
         private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)
         {
-            GameItem pack = recipe.CreateSealedForProduction();
+            GameItem pack = recipe.CreateForProduction(sealedPack: true);
             if (pack == null) return false;
             bool finished = false;
             try

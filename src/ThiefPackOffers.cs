@@ -275,7 +275,7 @@ namespace ArtisanWorkshop
             if (Options.SealedPacks && recipe.SupportsSealed && DirectoryMaster.Has<GameItem>(recipe.SealedOutputId))
                 return TryPlaceSealedPack(store, recipe, profile);
 
-            GameItem pack = DirectoryMaster.Item(recipe.OutputId);
+            GameItem pack = recipe.CreateForProduction();
             if (pack == null) return false;
 
             // Native containers accept owned contents. The offer marks the root unowned.
@@ -325,7 +325,7 @@ namespace ArtisanWorkshop
 
         private static bool TryPlaceSealedPack(PlayerStore store, PackagingRecipe recipe, VisitorProfile profile)
         {
-            GameItem pack = recipe.CreateSealedForProduction();
+            GameItem pack = recipe.CreateForProduction(sealedPack: true);
             if (pack == null) return false;
 
             GameItem sample = null;
