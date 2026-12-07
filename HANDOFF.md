@@ -4,7 +4,7 @@
 
 ## 当前版本与验收
 
-- **0.2.3 黄晶反应修订包已准备**（2026-12-07，条目 `3844812991`）。黄晶两段按 1∶1 消耗试剂，按较少余量的 40% 计速，每方最低 1 mL/s，受可用量限制。沿用第八批 12 种包装、竖排开关及八种语言 31 页指南。159 个运行文件与 ZIP 核对一致，离线权限检查通过 1356 个方法体。游戏内验收与 F8 扫描待做。[安装 ZIP](../publish/ArtisanWorkshop/prepared-slag-rates/0.2.3/ArtisanWorkshop-v0.2.3.zip) · [同包验收](../publish/ArtisanWorkshop/prepared-slag-rates/0.2.3/acceptance.md) · [上传 VDF](../publish/ArtisanWorkshop/prepared-slag-rates/0.2.3/upload-update.vdf) · [检查记录](../publish/ArtisanWorkshop/prepared-slag-rates/0.2.3/release-checks.txt)
+- **0.2.3 四段反应修订包已准备**（2026-12-07，条目 `3844812991`）。黄晶和避孕药四段按可反应余量的 40% 计速，转换按整份结算以避免逐秒舍入损耗。候选 `ArtisanWorkshop-0.2.3-26525552-EB72F0FE6F95CA35` 核对了 159 个运行文件和 ZIP，离线权限检查通过 1356 个方法体。游戏内验收与 F8 扫描待做。[安装 ZIP](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/ArtisanWorkshop-v0.2.3.zip) · [同包验收](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/acceptance.md) · [上传 VDF](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/upload-update.vdf) · [检查记录](../publish/ArtisanWorkshop/prepared-reaction-rates/0.2.3/release-checks.txt)
 
 - **0.2.2 权限修正版候选**（2026-12-06，条目 `3844812991`）。初版候选用动态类型查找读取指定弹药口径，原版扫描会报 `reflection-external`。修正版复用原版口径回调和已有快照，离线预检用旧候选复现命中。实机以[修正版 ZIP](../publish/ArtisanWorkshop/prepared/0.2.2/ArtisanWorkshop-v0.2.2.zip)完成[同包验收](../publish/ArtisanWorkshop/prepared/0.2.2/acceptance.md)和 F8 扫描。[检查记录](../publish/ArtisanWorkshop/prepared/0.2.2/release-checks.txt) · [上传前校验](../tools/workshop/README.md#匠作工坊候选验收)
 
