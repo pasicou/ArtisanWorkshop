@@ -63,12 +63,32 @@
       "text": "When checked, automatically packs when items enter Input, Output frees space, or power is restored."
     },
     {
+      "key": "machine_same_spec_pack",
+      "text": "Same Size, Full Pack"
+    },
+    {
+      "key": "machine_same_spec_pack_desc",
+      "text": "Grid-packed goods must be the same item and size, and fill every cell in the pack."
+    },
+    {
       "key": "machine_panel_input",
       "text": "Input"
     },
     {
       "key": "machine_panel_output",
       "text": "Output"
+    },
+    {
+      "key": "machine_panel_upgrade",
+      "text": "Upgrade"
+    },
+    {
+      "key": "machine_upgrade_pure_ingot",
+      "text": "Metal Ingot (Very High purity or better)"
+    },
+    {
+      "key": "machine_upgrade_material_tip",
+      "text": "Load in the Upgrade slot first"
     },
     {
       "key": "machine_hardcore_power_desc",

@@ -143,7 +143,20 @@ try {
     $attach = @(Find-Calls $decode 'GameInventory::UncheckedAccept')
     Confirm-Anchor ($restore.Count -eq 1 -and $attach.Count -ge 1 -and $restore[0] -lt $attach[0]) 'restore expanded tabs before attaching saved children'
 
-    Write-Output 'Native anchors: 9 transpiler targets and expanded save grids'
+    $dragType = $native.GetType('ItemMouseDragHandler')
+    $drag = (Get-NativeMethod $dragType Drag -Signature 'UnityEngine.Vector3').Body.Instructions
+    foreach ($field in 'lastItem', 'isDragging') {
+        Confirm-Anchor (@($dragType.Fields | Where-Object { $_.Name -ceq $field }).Count -eq 1) "ingot drag field $field"
+    }
+    Confirm-Anchor (@(Find-Calls $drag 'OverlayHandler::ShowTooltip').Count -gt 0) 'drag tooltip before expansion postfix'
+    $drop = (Get-NativeMethod $dragType EndDrag -Signature 'System.Boolean').Body.Instructions
+    $load = @(Find-Calls $drop 'GameItem::MayHaveValidInventorySlot' -Signature 'GameItem')
+    $target = @(Find-Calls $drop 'GameItem::Target' -Signature 'GameItem')
+    Confirm-Anchor ($load.Count -eq 1 -and $target.Count -eq 1 -and $load[0] -lt $target[0]) 'body loading before using the ingot on the machine'
+    $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
+    Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected ingot tooltip route'
+
+    Write-Output 'Native anchors: 9 transpiler targets, expanded save grids, and ingot upgrade and tooltip routes'
 } finally {
     $native.Dispose()
 }

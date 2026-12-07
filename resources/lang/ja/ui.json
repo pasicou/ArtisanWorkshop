@@ -63,12 +63,32 @@
       "text": "オンにすると、投入・出力の空き・電源復帰時に自動で梱包を実行します。"
     },
     {
+      "key": "machine_same_spec_pack",
+      "text": "同じ規格で満杯"
+    },
+    {
+      "key": "machine_same_spec_pack_desc",
+      "text": "マスを使う梱包では、同じ種類・規格の品物で全てのマスを埋めます。"
+    },
+    {
       "key": "machine_panel_input",
       "text": "投入"
     },
     {
       "key": "machine_panel_output",
       "text": "出力"
+    },
+    {
+      "key": "machine_panel_upgrade",
+      "text": "拡張"
+    },
+    {
+      "key": "machine_upgrade_pure_ingot",
+      "text": "金属インゴット（純度：非常に高い以上）"
+    },
+    {
+      "key": "machine_upgrade_material_tip",
+      "text": "先に拡張スロットに入れる"
     },
     {
       "key": "machine_hardcore_power_desc",

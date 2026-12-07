@@ -42,6 +42,7 @@ namespace ArtisanWorkshop
             ModHook.OnCreateTooltipLate += PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate += SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate += PackVending.AddTooltip;
+            ModHook.OnCreateTooltipLate += PackagingMachine.AddUpgradeTooltip;
         }
 
         public void OnDisable()
@@ -61,6 +62,7 @@ namespace ArtisanWorkshop
             ModHook.OnCreateTooltipLate -= PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate -= SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
+            ModHook.OnCreateTooltipLate -= PackagingMachine.AddUpgradeTooltip;
             WorkshopDiagnostics.Cleanup("diagnostics", WorkshopDiagnostics.Unregister);
             WorkshopDiagnostics.Cleanup("localization", Loc.Shutdown);
             WorkshopDiagnostics.Cleanup("settings", Options.Unregister);

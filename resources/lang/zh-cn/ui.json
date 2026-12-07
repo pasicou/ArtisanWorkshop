@@ -63,12 +63,32 @@
       "text": "勾选后，投料区放入物品、成品区腾出空位或电池就绪时自动触发打包。"
     },
     {
+      "key": "machine_same_spec_pack",
+      "text": "同规格满包"
+    },
+    {
+      "key": "machine_same_spec_pack_desc",
+      "text": "按格装箱的商品必须是同一款、同一规格，并填满包装内的所有格子。"
+    },
+    {
       "key": "machine_panel_input",
       "text": "投料"
     },
     {
       "key": "machine_panel_output",
       "text": "成品"
+    },
+    {
+      "key": "machine_panel_upgrade",
+      "text": "扩容"
+    },
+    {
+      "key": "machine_upgrade_pure_ingot",
+      "text": "金属锭（极高纯度或以上）"
+    },
+    {
+      "key": "machine_upgrade_material_tip",
+      "text": "先放入扩容槽"
     },
     {
       "key": "machine_hardcore_power_desc",

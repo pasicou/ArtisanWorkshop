@@ -63,12 +63,32 @@
       "text": "Si coché, emballe automatiquement dès que des articles entrent, que la sortie se libère ou que le courant revient."
     },
     {
+      "key": "machine_same_spec_pack",
+      "text": "Colis plein, même taille"
+    },
+    {
+      "key": "machine_same_spec_pack_desc",
+      "text": "Les articles emballés sur grille doivent être du même type et de la même taille, et remplir toutes les cases du colis."
+    },
+    {
       "key": "machine_panel_input",
       "text": "Entrée"
     },
     {
       "key": "machine_panel_output",
       "text": "Sortie"
+    },
+    {
+      "key": "machine_panel_upgrade",
+      "text": "Extension"
+    },
+    {
+      "key": "machine_upgrade_pure_ingot",
+      "text": "Lingot de métal (pureté très élevée ou supérieure)"
+    },
+    {
+      "key": "machine_upgrade_material_tip",
+      "text": "À placer d’abord dans l’emplacement Extension"
     },
     {
       "key": "machine_hardcore_power_desc",

@@ -656,65 +656,45 @@ namespace ArtisanWorkshop
         internal static List<BatchGroup> DistributeBatch(int[] batchParts, int unitDose, int count, int activeIndex)
         {
             int liquidCount = batchParts.Length;
-            var pieces = new int[count][];
-            var capacity = new int[count];
-            for (int p = 0; p < count; p++)
-            {
-                pieces[p] = new int[liquidCount];
-                capacity[p] = unitDose;
-            }
-
-            // First evenly divide each impurity across all pieces.
+            var baseShares = new int[liquidCount];
+            var starts = new int[liquidCount];
+            var ends = new int[liquidCount];
+            var boundaries = new SortedSet<int> { 0, count };
+            int cursor = 0;
+            // Index zero is the last piece. All impurities share one cursor across their remainder intervals.
             for (int k = 0; k < liquidCount; k++)
             {
                 if (k == activeIndex || batchParts[k] <= 0) continue;
-                int baseShare = batchParts[k] / count;
-                if (baseShare <= 0) continue;
-                for (int p = 0; p < count; p++)
-                {
-                    pieces[p][k] = baseShare;
-                    capacity[p] -= baseShare;
-                }
-            }
-
-            // Concentrate impurity remainders into the last piece first, spilling backward if full.
-            for (int k = 0; k < liquidCount; k++)
-            {
-                if (k == activeIndex || batchParts[k] <= 0) continue;
+                baseShares[k] = batchParts[k] / count;
                 int remainder = batchParts[k] % count;
-                for (int p = count - 1; p >= 0 && remainder > 0; p--)
-                {
-                    if (capacity[p] <= 0) continue;
-                    int take = Math.Min(remainder, capacity[p]);
-                    pieces[p][k] += take;
-                    capacity[p] -= take;
-                    remainder -= take;
-                }
+                if (remainder == 0) continue;
+                starts[k] = cursor;
+                boundaries.Add(cursor);
+                cursor = (int)(((long)cursor + remainder) % count);
+                ends[k] = cursor;
+                boundaries.Add(cursor);
             }
 
-            // Fill remaining dose capacity with the active ingredient so every piece has exact unitDose.
-            if (activeIndex >= 0 && activeIndex < liquidCount)
+            // Each interval has one composition. Walk backward to emit pieces in physical order.
+            var groups = new List<BatchGroup>(boundaries.Count - 1);
+            int right = count;
+            foreach (int left in boundaries.Reverse())
             {
-                for (int p = 0; p < count; p++)
+                if (left == right) continue;
+                var ingredients = (int[])baseShares.Clone();
+                int remainingDose = unitDose;
+                for (int k = 0; k < liquidCount; k++)
                 {
-                    pieces[p][activeIndex] = capacity[p];
-                    capacity[p] = 0;
+                    int start = starts[k];
+                    int end = ends[k];
+                    if (start <= end ? start <= left && left < end : left >= start || left < end)
+                        ingredients[k]++;
+                    remainingDose -= ingredients[k];
                 }
-            }
-
-            // Merge identical compositions while preserving front-to-back order.
-            var groups = new List<BatchGroup>();
-            for (int p = 0; p < count; p++)
-            {
-                int[] current = pieces[p];
-                if (groups.Count > 0 && groups[groups.Count - 1].Ingredients.SequenceEqual(current))
-                {
-                    groups[groups.Count - 1].Count++;
-                }
-                else
-                {
-                    groups.Add(new BatchGroup(current, 1));
-                }
+                if (activeIndex >= 0 && activeIndex < liquidCount)
+                    ingredients[activeIndex] = remainingDose;
+                groups.Add(new BatchGroup(ingredients, right - left));
+                right = left;
             }
             return groups;
         }
@@ -734,7 +714,7 @@ namespace ArtisanWorkshop
         internal sealed class BatchGroup
         {
             internal readonly int[] Ingredients;
-            internal int Count;
+            internal readonly int Count;
 
             internal BatchGroup(int[] ingredients, int count)
             {

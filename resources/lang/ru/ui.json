@@ -63,12 +63,32 @@
       "text": "Если включено, автоматически упаковывает при загрузке сырья, освобождении выхода или подаче питания."
     },
     {
+      "key": "machine_same_spec_pack",
+      "text": "Полная упаковка одного размера"
+    },
+    {
+      "key": "machine_same_spec_pack_desc",
+      "text": "При упаковке по сетке все ячейки должны быть заполнены товарами одного вида и размера."
+    },
+    {
       "key": "machine_panel_input",
       "text": "Загрузка"
     },
     {
       "key": "machine_panel_output",
       "text": "Выход"
+    },
+    {
+      "key": "machine_panel_upgrade",
+      "text": "Расширение"
+    },
+    {
+      "key": "machine_upgrade_pure_ingot",
+      "text": "Металлический слиток (очень высокой чистоты или выше)"
+    },
+    {
+      "key": "machine_upgrade_material_tip",
+      "text": "Сначала поместите в ячейку расширения"
     },
     {
       "key": "machine_hardcore_power_desc",
