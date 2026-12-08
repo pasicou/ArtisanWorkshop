@@ -71,6 +71,14 @@
       "text": "Przy pakowaniu na siatce przedmioty tego samego rodzaju i rozmiaru muszą zapełnić wszystkie pola."
     },
     {
+      "key": "machine_packaging_change_notice",
+      "text": "Ważne: planowane zmiany w pakowaniu\n\nW jednej z przyszłych aktualizacji Artisan Workshop zmieni się sposób działania paczek. Przed jej instalacją zrób kopię zapasową zapisu gry. Szczególnie cenne przedmioty możesz wcześniej wyjąć z paczek i przechować osobno."
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "Rozumiem"
+    },
+    {
       "key": "machine_panel_input",
       "text": "Wejście"
     },

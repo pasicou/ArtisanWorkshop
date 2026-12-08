@@ -71,6 +71,14 @@
       "text": "マスを使う梱包では、同じ種類・規格の品物で全てのマスを埋めます。"
     },
     {
+      "key": "machine_packaging_change_notice",
+      "text": "【重要】梱包の仕様変更について\n\n匠作工坊では今後のアップデートで梱包の仕組みを変更する予定です。変更が実施される前に、セーブデータのバックアップを取ってください。特に大切なアイテムは、あらかじめ取り出して別に保管しておけます。"
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "確認しました"
+    },
+    {
       "key": "machine_panel_input",
       "text": "投入"
     },

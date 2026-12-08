@@ -13,6 +13,7 @@ namespace ArtisanWorkshop
         internal const string Id = "artisan_workshop_packaging_machine";
         private const string AutoPackTag = ModEntry.Id + "_auto_pack";
         private const string SameSpecTag = ModEntry.Id + "_same_spec_pack";
+        private const string PackagingChangeNoticeReadKey = "packaging_change_notice_read";
         private const long Price = 150;
         private const int InventoryColumns = 18;
         private const int InventoryRows = 10;
@@ -218,6 +219,7 @@ namespace ArtisanWorkshop
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
             SealedPackToggles.Add(window, sealedPackToggle);
             window.openCallback += () => sealedPackToggle.SetOn(Options.SealedPacks);
+            window.openCallback += ShowPackagingChangeNotice;
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             Machines.Add(machine, this);
             machine.onItemTargetThisFunc += (source, _) => ApplyUpgradeMaterial(source);
@@ -272,6 +274,25 @@ namespace ArtisanWorkshop
                     if (!Options.HardcorePackingActive) powerPanel.SetHidden(battery.childItem == null);
                 };
             }
+        }
+
+        private static void ShowPackagingChangeNotice()
+        {
+            if (!ModEntry.Enabled || SaveManager.IsDecoding || !PlayerStore.HasInstance ||
+                ModHelper.GetModDataInt(ModEntry.Id, PackagingChangeNoticeReadKey, 0) != 0) return;
+
+            var dialog = GenericConfirmationUIManager.Instance;
+            if (dialog == null || dialog.panel == null || dialog.panel.activeSelf) return;
+
+            var store = PlayerStore.Instance;
+            dialog.OpenPanelSingleButton(Loc.Get("machine_packaging_change_notice",
+                "【重要】包装调整预告\n\n匠作工坊将在后续版本调整包装。请在安装包装改版前备份存档。如果包里有特别想保留的物品，可以提前取出，单独存放。",
+                "Important: Upcoming packaging changes\n\nArtisan Workshop will change how packs work in a future update. Back up your save before installing that update. If a pack holds something you especially want to keep, you can unpack it and store it separately beforehand."),
+                Loc.Get("machine_packaging_change_acknowledge", "知道了", "Got it"), () =>
+                {
+                    if (ModEntry.Enabled && PlayerStore.HasInstance && ReferenceEquals(store, PlayerStore.Instance))
+                        ModHelper.SetModDataInt(ModEntry.Id, PackagingChangeNoticeReadKey, 1);
+                });
         }
 
         internal static void SyncVisibleSealedPackToggles(bool on)

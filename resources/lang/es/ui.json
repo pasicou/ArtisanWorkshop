@@ -71,6 +71,14 @@
       "text": "Al empaquetar por cuadrícula, llena todas las casillas con artículos del mismo tipo y tamaño."
     },
     {
+      "key": "machine_packaging_change_notice",
+      "text": "Importante: próximos cambios en el embalaje\n\nUna futura actualización de Artisan Workshop cambiará el funcionamiento de los paquetes. Haz una copia de seguridad de tu partida antes de instalarla. Si hay algún objeto que te interese conservar en especial, puedes sacarlo del paquete y guardarlo aparte de antemano."
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "Entendido"
+    },
+    {
       "key": "machine_panel_input",
       "text": "Entrada"
     },
