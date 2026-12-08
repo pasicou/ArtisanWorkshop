@@ -1,16 +1,55 @@
 using System;
-using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
+using HarmonyLib;
 using UnityEngine;
 
 namespace ArtisanWorkshop
 {
     internal static partial class SealedPacks
     {
-        private static CustomUIWindow withdrawalWindow;
+        private static SealedWithdrawalPanel withdrawalWindow;
+        private static int withdrawalEscapeFrame = -1;
 
-        internal static void CloseWithdrawal() => withdrawalWindow?.Close();
+        internal static void CloseWithdrawal()
+        {
+            var panel = withdrawalWindow;
+            withdrawalWindow = null;
+            if (panel != null)
+            {
+                panel.gameObject.SetActive(false);
+                UnityEngine.Object.Destroy(panel.gameObject);
+            }
+        }
+
+        internal static void InstallWithdrawal(Harmony patches)
+        {
+            patches.Patch(AccessTools.Method(typeof(StoreUIManager), nameof(StoreUIManager.CheckRaycast), Type.EmptyTypes),
+                postfix: Hook(nameof(WithdrawalRaycast)));
+            patches.Patch(AccessTools.Method(typeof(StoreUIManager), nameof(StoreUIManager.ResolveEscape), Type.EmptyTypes),
+                prefix: Hook(nameof(WithdrawalEscape)));
+            patches.Patch(AccessTools.Method(typeof(PixelWindow), nameof(PixelWindow.NextFocusStamp), Type.EmptyTypes),
+                postfix: Hook(nameof(WithdrawalFocusChanged)));
+        }
+
+        private static void WithdrawalRaycast(StoreUIManager __instance)
+        {
+            if (withdrawalWindow != null && withdrawalWindow.ContainsPointer())
+                __instance.hoveringStoreUI = true;
+        }
+
+        private static bool WithdrawalEscape(ref bool __result)
+        {
+            if (withdrawalWindow == null && withdrawalEscapeFrame != Time.frameCount) return true;
+            withdrawalEscapeFrame = Time.frameCount;
+            CloseWithdrawal();
+            __result = true;
+            return false;
+        }
+
+        private static void WithdrawalFocusChanged()
+        {
+            if (withdrawalWindow != null && Input.anyKeyDown) withdrawalWindow.ObserveNativeFocus();
+        }
 
         private static GridShape GetEntryShape(SealedEntry entry)
         {
@@ -49,112 +88,118 @@ namespace ArtisanWorkshop
             return (entry.Identifier, defaults?.SpriteAtlasPath, defaults?.SpritePath, cells);
         }
 
-        private static void OpenWithdrawalWindow(GameItem pack,
-            (string Id, string Atlas, string Sprite, int Cells)? desiredGroup = null)
+        private static int WithdrawalSize(string id, string sprite)
+        {
+            switch (id)
+            {
+                case "large_fish_fillet": return 4;
+                case "fish_fillet":
+                case "raw_meat":
+                case "eel_fillet": return 3;
+                case "small_fish_fillet":
+                case "small_raw_meat":
+                case "small_eel_fillet": return 2;
+                case "tiny_fish_fillet": return 1;
+                case "nutrifruit":
+                case "fillerweed":
+                case "kotton_fiber":
+                case "meal_cap":
+                case "dream_cap":
+                    if (sprite == null) return 0;
+                    if (sprite.EndsWith("_xl", StringComparison.Ordinal)) return 5;
+                    if (sprite.EndsWith("_l", StringComparison.Ordinal)) return 4;
+                    return sprite.EndsWith("_s", StringComparison.Ordinal) ? 2 : 3;
+                default: return 0;
+            }
+        }
+
+        private static string WithdrawalSizeLabel(int size)
+        {
+            switch (size)
+            {
+                case 5: return Loc.Get("ui_sealed_size_huge", "超大", "XL");
+                case 4: return Loc.Get("ui_sealed_size_large", "大", "L");
+                case 3: return Loc.Get("ui_sealed_size_medium", "中", "M");
+                case 2: return Loc.Get("ui_sealed_size_small", "小", "S");
+                case 1: return Loc.Get("ui_sealed_size_tiny", "极小", "XS");
+                default: return "";
+            }
+        }
+
+        private static void OpenWithdrawalWindow(GameItem pack)
         {
             var manager = CustomUIManager.Instance;
-            if (manager == null || !TryGetUnpackablePayload(pack, out var payload)) return;
-            string raw = pack.GetTagReadonly(PayloadTag).GetString();
-            var groups = payload.Entries.Where(entry => entry.Quantity > 0).GroupBy(GetSpecification).ToArray();
-            if (groups.Length == 0) return;
-            int selected = desiredGroup.HasValue
-                ? Math.Max(0, Array.FindIndex(groups, group => group.Key.Equals(desiredGroup.Value)))
-                : 0;
-            int quantity = 1;
-            bool updating = false;
-            CustomUIElement slider = null;
-            CustomUIElement input = null;
+            if (manager == null || !(pack is GameItemElement item) ||
+                !TryGetUnpackablePayload(pack, out _)) return;
+            var layer = manager.GetLayerRoot("overlay");
+            if (layer == null) return;
 
-            int Available() => groups[selected].Sum(entry => entry.Quantity);
-
-            void SetQuantity(int value, bool writeInput)
+            IGrouping<(string Id, string Atlas, string Sprite, int Cells), SealedEntry>[] groups = null;
+            string raw = null;
+            SealedWithdrawalPanel panel = null;
+            bool Refresh()
             {
-                if (updating || input?.input == null) return;
-                updating = true;
-                try
+                if (!TryGetUnpackablePayload(pack, out var current)) return false;
+                string latest = pack.GetTagReadonly(PayloadTag).GetString();
+                if (groups != null && string.Equals(raw, latest, StringComparison.Ordinal)) return true;
+
+                var previous = panel.Selected;
+                var key = groups != null && previous >= 0 ? groups[previous].Key : default;
+                var oldQuantity = groups == null ? 1 : panel.Quantity;
+                var fresh = current.Entries.Where(entry => entry.Quantity > 0).GroupBy(GetSpecification)
+                    .OrderByDescending(group => WithdrawalSize(group.Key.Id, group.Key.Sprite)).ToArray();
+                if (fresh.Length == 0) return false;
+                var sizes = fresh.Select(group => WithdrawalSize(group.Key.Id, group.Key.Sprite)).ToArray();
+                var labels = fresh.Select((group, index) =>
                 {
-                    quantity = Math.Max(1, Math.Min(value, Available()));
-                    if (slider?.slider != null)
+                    int size = sizes[index];
+                    if (size > 0 && Array.IndexOf(sizes, size) == Array.LastIndexOf(sizes, size))
+                        return WithdrawalSizeLabel(size);
+                    var entry = group.First();
+                    return string.IsNullOrEmpty(entry.DisplayName) ? entry.Name ?? entry.Identifier : entry.DisplayName;
+                }).ToArray();
+                var distinctLabels = (string[])labels.Clone();
+                for (int i = 0; i < labels.Length; i++)
+                {
+                    if (Array.IndexOf(labels, labels[i]) == Array.LastIndexOf(labels, labels[i])) continue;
+                    string id = fresh[i].Key.Id;
+                    if (id == "meal_cap" || id == "dream_cap")
                     {
-                        slider.slider.maxValue = Available();
-                        slider.SetFloat(quantity, notify: false);
+                        distinctLabels[i] += id == "meal_cap"
+                            ? Loc.Get("ui_sealed_source_catalog", " · 目录", " · Catalog")
+                            : Loc.Get("ui_sealed_source_hydro", " · 水培", " · Hydroponic");
                     }
-                    if (writeInput) input.SetString(quantity.ToString(CultureInfo.InvariantCulture), notify: false);
+                    else
+                    {
+                        distinctLabels[i] += " · " + fresh[i].Key.Cells;
+                    }
                 }
-                finally { updating = false; }
+                int selected = groups == null ? 0 : Array.FindIndex(fresh, group => group.Key.Equals(key));
+                int quantity = selected < 0 ? 0 : oldQuantity;
+                groups = fresh;
+                raw = latest;
+                panel.ShowGroups(distinctLabels, groups.Select(group => group.Sum(entry => entry.Quantity)).ToArray(),
+                    Math.Max(0, selected), quantity);
+                return true;
             }
 
             void Confirm()
             {
-                if (!TryGetUnpackablePayload(pack, out var current))
+                string before = raw;
+                if (!Refresh())
                 {
                     CloseWithdrawal();
                     return;
                 }
-                var key = groups[selected].Key;
-                if (!ReferenceEquals(current, payload) ||
-                    !string.Equals(raw, pack.GetTagReadonly(PayloadTag).GetString(), StringComparison.Ordinal))
-                {
-                    OpenWithdrawalWindow(pack, key);
-                    return;
-                }
-                if (input?.input == null || !int.TryParse(input.input.text, out int requested) ||
-                    requested < 1 || requested > Available())
-                {
-                    SetQuantity(quantity, true);
-                    return;
-                }
-                if (!TryWithdraw(pack, current, groups[selected], requested)) return;
-                if (TryGetUnpackablePayload(pack, out _)) OpenWithdrawalWindow(pack, key);
-                else CloseWithdrawal();
+                if (!string.Equals(before, raw, StringComparison.Ordinal) || panel.Quantity <= 0 ||
+                    !TryGetUnpackablePayload(pack, out var current)) return;
+                if (TryWithdraw(pack, current, groups[panel.Selected], panel.Quantity) && !Refresh()) CloseWithdrawal();
             }
-
-            string Label(SealedEntry entry) => string.IsNullOrEmpty(entry.DisplayName)
-                ? entry.Name ?? entry.Identifier
-                : entry.DisplayName;
 
             CloseWithdrawal();
-            var builder = manager.CreateWindow(ModEntry.Id + "_sealed_withdrawal", pack.GetDisplayName())
-                .SetSize(425f, groups.Length > 1 ? 132f : 100f).SetCloseOnEscape();
-            if (groups.Length > 1)
-            {
-                var labels = groups.Select(group => Label(group.First())).ToArray();
-                var choices = groups.Select((group, index) =>
-                {
-                    string label = labels[index];
-                    if (group.Key.Cells > 0 && Array.IndexOf(labels, label) != Array.LastIndexOf(labels, label))
-                        label += " · " + Loc.Get("ui_sealed_cells", "占格", "Cells") + " " + group.Key.Cells;
-                    return label + " ×" + group.Sum(entry => entry.Quantity);
-                }).ToArray();
-                builder.AddDropdown(choices, selected, index =>
-                {
-                    if (updating || input?.input == null || index < 0 || index >= groups.Length) return;
-                    selected = index;
-                    SetQuantity(quantity, true);
-                });
-            }
-
-            builder.BeginRow();
-            if (manager.GetPrefab(CustomUIManager.ElementKind.Slider, meta: false) != null)
-            {
-                builder.AddSlider(1, Available(), 1, value => SetQuantity((int)value, true), wholeNumbers: true);
-                slider = builder.Last;
-            }
-            builder.AddInput("", "1", onChanged: value =>
-            {
-                if (input != null) SetQuantity(int.TryParse(value, out int parsed) ? parsed : quantity, true);
-            }, onTyping: value =>
-            {
-                if (input != null && int.TryParse(value, out int parsed)) SetQuantity(parsed, false);
-            });
-            input = builder.Last?.SetFixedWidth(56f);
-            builder.AddButton(Loc.Get("ui_sealed_take", "取出", "Take Out"), Confirm).End();
-            CustomUIWindow window = null;
-            window = builder.OnClose(() =>
-            {
-                if (ReferenceEquals(withdrawalWindow, window)) withdrawalWindow = null;
-            }).Show();
-            withdrawalWindow = window;
+            panel = SealedWithdrawalPanel.Create(layer, item, Refresh, Confirm, CloseWithdrawal);
+            withdrawalWindow = panel;
+            if (!Refresh()) CloseWithdrawal();
         }
     }
 }

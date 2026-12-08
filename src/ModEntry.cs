@@ -12,6 +12,7 @@ namespace ArtisanWorkshop
         private const string HardcoreBatteryPatchId = Id + ".hardcore_battery";
         private const string HardcoreUpgradePatchId = Id + ".hardcore_upgrade";
         private const string FilamentSpoolPatchId = Id + ".filament_spool";
+        private const string WithdrawalPatchId = Id + ".withdrawal";
         internal static bool Enabled { get; private set; }
         internal static int PackingGeneration { get; private set; }
         private static ModItemDirectory liveModDirectory;
@@ -26,6 +27,7 @@ namespace ArtisanWorkshop
             InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
             InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
+            InstallStartupPatch("sealed withdrawal input", WithdrawalPatchId, SealedPacks.InstallWithdrawal);
             if (Version.TryParse(Application.version, out var gameVersion) && gameVersion >= new Version(1, 0, 1, 2))
                 InstallStartupPatch("filament spool upgrades", FilamentSpoolPatchId, PackagingMachine.InstallFilamentSpool);
             WorkshopDiagnostics.Initialize("initialize localization", Loc.Initialize, startup: true);
@@ -75,6 +77,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("hardcore packing battery patch", () => Unpatch(HardcoreBatteryPatchId));
             WorkshopDiagnostics.Cleanup("filament spool upgrades", () => Unpatch(FilamentSpoolPatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing upgrade patches", () => Unpatch(HardcoreUpgradePatchId));
+            WorkshopDiagnostics.Cleanup("sealed withdrawal input", () => Unpatch(WithdrawalPatchId));
             WorkshopDiagnostics.Cleanup("remove queued Jackson visit", JacksonSale.RemoveQueuedVisit);
             WorkshopDiagnostics.Cleanup("packaging machine purchase patch", JacksonSale.Uninstall);
             WorkshopDiagnostics.Cleanup("detach thief offers", ThiefPackOffers.DetachAll);

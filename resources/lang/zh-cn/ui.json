@@ -107,6 +107,34 @@
       "text": "取出"
     },
     {
+      "key": "ui_sealed_size_huge",
+      "text": "超大"
+    },
+    {
+      "key": "ui_sealed_size_large",
+      "text": "大"
+    },
+    {
+      "key": "ui_sealed_size_medium",
+      "text": "中"
+    },
+    {
+      "key": "ui_sealed_size_small",
+      "text": "小"
+    },
+    {
+      "key": "ui_sealed_size_tiny",
+      "text": "极小"
+    },
+    {
+      "key": "ui_sealed_source_catalog",
+      "text": " · 目录"
+    },
+    {
+      "key": "ui_sealed_source_hydro",
+      "text": " · 水培"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "工坊制作"
     },

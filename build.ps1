@@ -111,6 +111,9 @@ try {
     foreach ($sprite in $spriteFiles) {
         Copy-Item -LiteralPath (Join-Path $textures $sprite) -Destination $outputTextures -Force
     }
+    foreach ($texture in (Get-ChildItem -LiteralPath $textures -Filter 'withdraw_*.png' -File)) {
+        Copy-Item -LiteralPath $texture.FullName -Destination (Join-Path $output 'Textures') -Force
+    }
     if (Test-Path -LiteralPath $outputPaper) {
         Get-ChildItem -LiteralPath $outputPaper -Filter '*.png' -File | Remove-Item -Force
     }
