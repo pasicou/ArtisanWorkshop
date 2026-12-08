@@ -43,12 +43,14 @@ namespace ArtisanWorkshop
             ModHook.OnCreateTooltipLate += SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate += PackVending.AddTooltip;
             ModHook.OnCreateTooltipLate += PackagingMachine.AddUpgradeTooltip;
+            WorkshopDiagnostics.Initialize("expose packaging API", PackagingApi.Register, startup: true);
         }
 
         public void OnDisable()
         {
             Enabled = false;
             PackingGeneration++;
+            WorkshopDiagnostics.Cleanup("packaging API", PackagingApi.Unregister);
             ModHook.OnModAssetsLoaded -= LoadCatalog;
             ModHook.OnModItemDirectoryInit -= OnModItemDirectoryInit;
             ModHook.OnGameLoadedInit -= PrepareExistingGame;

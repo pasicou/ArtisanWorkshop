@@ -27,6 +27,7 @@ namespace ArtisanWorkshop
         internal const string NativeSeedPacketId = "nutrifruit_seed_packet";
         internal const string LotteryTicketId = "lottery_ticket";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
+        internal static bool IsLoaded { get; private set; }
         private static readonly Dictionary<string, PackagingRecipe> ByOutputId =
             new Dictionary<string, PackagingRecipe>(StringComparer.Ordinal);
         private static readonly Dictionary<string, List<PackagingRecipe>> ByInputId =
@@ -97,12 +98,12 @@ namespace ArtisanWorkshop
         {
             if (loadAttempted || string.IsNullOrEmpty(ModHelper.GetModFolder(ModEntry.Id))) return;
             loadAttempted = true;
-            bool loaded = WorkshopDiagnostics.Initialize("load " + CatalogFile, () =>
+            IsLoaded = WorkshopDiagnostics.Initialize("load " + CatalogFile, () =>
             {
                 All = Parse(ModHelper.ReadModFileText(ModEntry.Id, CatalogFile));
                 RebuildIndexes();
             }, startup: true);
-            if (!loaded)
+            if (!IsLoaded)
             {
                 All = Array.Empty<PackagingRecipe>();
                 ClearIndexes();
@@ -115,6 +116,7 @@ namespace ArtisanWorkshop
             All = Array.Empty<PackagingRecipe>();
             ClearIndexes();
             loadAttempted = false;
+            IsLoaded = false;
             GridPackingTemplates.Reset();
         }
 
@@ -156,10 +158,11 @@ namespace ArtisanWorkshop
         internal static bool TryFindForItem(GameItem item, out PackagingRecipe recipe)
         {
             recipe = null;
-            if (item == null || string.IsNullOrEmpty(item.identifier) ||
-                !ByInputId.TryGetValue(item.identifier, out var candidates)) return false;
-            foreach (PackagingRecipe candidate in candidates)
+            if (item == null) return false;
+            var candidates = InputRecipes(item.identifier);
+            for (int i = 0; i < candidates.Count; i++)
             {
+                PackagingRecipe candidate = candidates[i];
                 if (candidate.Matches(item))
                 {
                     recipe = candidate;
@@ -168,6 +171,10 @@ namespace ArtisanWorkshop
             }
             return false;
         }
+
+        internal static IReadOnlyList<PackagingRecipe> InputRecipes(string id) =>
+            !string.IsNullOrEmpty(id) && ByInputId.TryGetValue(id, out var recipes)
+                ? (IReadOnlyList<PackagingRecipe>)recipes : Array.Empty<PackagingRecipe>();
 
         internal static IReadOnlyList<PackagingRecipe> SourceContainerRecipes(string id) =>
             id != null && BySourceContainer.TryGetValue(id, out var recipes)
