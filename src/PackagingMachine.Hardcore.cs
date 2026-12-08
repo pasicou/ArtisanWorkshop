@@ -77,7 +77,7 @@ namespace ArtisanWorkshop
 
         private static bool CanUseMaterial(GameItem item, string id) =>
             item is GameItemElement element && !element.IsDestroyed() && item.IsID(id) && item.unitCount > 0 &&
-            GeneralHelper.IsItemEffectivelyOwned(item) && item.MayRemove() && item.MaxNumRemove() > 0;
+            GeneralHelper.IsItemEffectivelyOwned(item);
 
         private static bool CanUseIngot(GameItem ingot, bool requireVeryHighPurity)
         {
@@ -96,8 +96,7 @@ namespace ArtisanWorkshop
             if (RemainingExtraRows == 0) return false;
             return (GetMaterialProgress(IngotProgressTag) < RemainingExtraRows && CanUseIngot(material, requireVeryHighPurity: true)) ||
                 (GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows &&
-                 (CanUseMaterial(material, FilamentId) || IsDetachedSpoolUnit(material) ||
-                  (fromSpool && CanUseMaterial(material, FilamentSpoolId))));
+                 CanUseMaterial(material, fromSpool ? FilamentSpoolId : FilamentId));
         }
 
         private static void ConsumeOneUpgradeMaterial(GameItem material)
@@ -256,7 +255,6 @@ namespace ArtisanWorkshop
 
         private static void ConfigureFilamentUse(GameItem __result)
         {
-            if (spoolUse.Machine != null) spoolUse.Unit = __result;
             __result.maySelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
             __result.canSelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
             __result.mayThisTargetItemFunc += CanApplyMaterialToTarget;
