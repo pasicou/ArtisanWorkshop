@@ -218,18 +218,26 @@ namespace ArtisanWorkshop
                 captureQuality(printer, chip, tray);
                 return;
             }
-            var temporary = new List<GameItem>();
-            var selected = new List<GameItem>();
+            Dictionary<SealedPacks.SealedEntry, GameItem> temporary = null;
+            var selected = new List<GameItem>(current.Selection.Count);
+            bool readsPurity = chip.IsTag("PRINTER_GUN_PART_CHIP_TAG") ||
+                chip.IsTag("PRINTER_MELEE_CHIP_TAG") || chip.IsTag("PRINTER_FRAME_CHIP_TAG") ||
+                (chip.IsTag("PRINTER_RELOAD_CHIP_TAG") && chip.IsTag("RELOAD_CHIP_INGOT_SCALED_TAG"));
             try
             {
                 foreach (Ingredient ingredient in current.Selection)
                 {
                     if (ingredient.Native != null) selected.Add(ingredient.Native);
-                    else if (ingredient.Entry.HasTag("INGOT_PURITY_TAG"))
+                    else if (readsPurity && ingredient.Entry.HasTag("INGOT_PURITY_TAG"))
                     {
-                        GameItem probe = SealedPacks.InstantiateEntry(ingredient.Entry);
-                        if (probe == null) throw new InvalidOperationException("Printer could not restore a selected ingot.");
-                        temporary.Add(probe);
+                        temporary ??= new Dictionary<SealedPacks.SealedEntry, GameItem>();
+                        if (!temporary.TryGetValue(ingredient.Entry, out GameItem probe))
+                        {
+                            probe = SealedPacks.InstantiateEntry(ingredient.Entry);
+                            if (probe == null) throw new InvalidOperationException("Printer could not restore a selected ingot.");
+                            temporary.Add(ingredient.Entry, probe);
+                        }
+                        // The native quality calculation reads only the tag, but counts each selected share.
                         selected.Add(probe);
                     }
                 }
@@ -241,7 +249,8 @@ namespace ArtisanWorkshop
             {
                 current.ActiveTray = null;
                 current.ActiveSelection = null;
-                foreach (GameItem probe in temporary) probe.Destroy();
+                if (temporary != null)
+                    foreach (GameItem probe in temporary.Values) probe.Destroy();
             }
         }
 

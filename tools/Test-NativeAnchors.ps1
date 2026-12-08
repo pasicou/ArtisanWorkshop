@@ -199,7 +199,25 @@ try {
         })
         Confirm-Anchor (!$night.HasThis -and !$enter.HasThis -and !$recipe.HasThis -and
             $inputs.Count -eq 1 -and @(Find-Calls $enter.Body.Instructions 'RecyclerHelper::FindRecipe').Count -eq 1) 'recycler night input sequence and paired admission'
-        $recyclerStatus = 'recycler night anchor verified'
+        $getEnumerator = $code[$inputs[0] + 2]
+        $store = $code[$inputs[0] + 3]
+        Confirm-Anchor ($getEnumerator.Operand.Name -ceq 'GetEnumerator' -and
+            $getEnumerator.Operand.DeclaringType.FullName.StartsWith('System.Collections.Generic.List') -and
+            $store.OpCode.Code -in 'Stloc_S', 'Stloc' -and
+            $store.Operand.VariableType.FullName.Contains('/Enumerator<GameItem>')) 'recycler list enumerator local'
+        $addresses = @(for ($i = 0; $i -lt $code.Count; $i++) {
+            if ($code[$i].Operand -is [DseCecil.Cil.VariableDefinition] -and
+                $code[$i].Operand.Index -eq $store.Operand.Index -and $i -ne ($inputs[0] + 3)) {
+                $i
+            }
+        })
+        Confirm-Anchor ($addresses.Count -eq 3 -and
+            @($addresses | Where-Object { $code[$_].OpCode.Code -notin 'Ldloca_S', 'Ldloca' }).Count -eq 0 -and
+            $code[$addresses[0] + 1].Operand.Name -ceq 'get_Current' -and
+            $code[$addresses[1] + 1].Operand.Name -ceq 'MoveNext' -and
+            $code[$addresses[2] + 1].OpCode.Code -eq 'Constrained' -and
+            $code[$addresses[2] + 2].Operand.FullName -ceq 'System.Void System.IDisposable::Dispose()') 'recycler current, move and dispose sequence'
+        $recyclerStatus = 'recycler night lazy enumeration anchors verified'
     }
 
     foreach ($name in 'AddWater', 'TransferLiquid') {

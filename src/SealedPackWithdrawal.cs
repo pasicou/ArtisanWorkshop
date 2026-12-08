@@ -52,7 +52,8 @@ namespace ArtisanWorkshop
         private static void OpenWithdrawalWindow(GameItem pack,
             (string Id, string Atlas, string Sprite, int Cells)? desiredGroup = null)
         {
-            if (CustomUIManager.Instance == null || !TryGetUnpackablePayload(pack, out var payload)) return;
+            var manager = CustomUIManager.Instance;
+            if (manager == null || !TryGetUnpackablePayload(pack, out var payload)) return;
             string raw = pack.GetTagReadonly(PayloadTag).GetString();
             var groups = payload.Entries.Where(entry => entry.Quantity > 0).GroupBy(GetSpecification).ToArray();
             if (groups.Length == 0) return;
@@ -68,13 +69,16 @@ namespace ArtisanWorkshop
 
             void SetQuantity(int value, bool writeInput)
             {
-                if (updating || slider == null || input == null) return;
+                if (updating || input?.input == null) return;
                 updating = true;
                 try
                 {
                     quantity = Math.Max(1, Math.Min(value, Available()));
-                    slider.slider.maxValue = Available();
-                    slider.SetFloat(quantity, notify: false);
+                    if (slider?.slider != null)
+                    {
+                        slider.slider.maxValue = Available();
+                        slider.SetFloat(quantity, notify: false);
+                    }
                     if (writeInput) input.SetString(quantity.ToString(CultureInfo.InvariantCulture), notify: false);
                 }
                 finally { updating = false; }
@@ -94,7 +98,8 @@ namespace ArtisanWorkshop
                     OpenWithdrawalWindow(pack, key);
                     return;
                 }
-                if (!int.TryParse(input.input.text, out int requested) || requested < 1 || requested > Available())
+                if (input?.input == null || !int.TryParse(input.input.text, out int requested) ||
+                    requested < 1 || requested > Available())
                 {
                     SetQuantity(quantity, true);
                     return;
@@ -109,7 +114,7 @@ namespace ArtisanWorkshop
                 : entry.DisplayName;
 
             CloseWithdrawal();
-            var builder = CustomUIManager.Instance.CreateWindow(ModEntry.Id + "_sealed_withdrawal", pack.GetDisplayName())
+            var builder = manager.CreateWindow(ModEntry.Id + "_sealed_withdrawal", pack.GetDisplayName())
                 .SetSize(425f, groups.Length > 1 ? 132f : 100f).SetCloseOnEscape();
             if (groups.Length > 1)
             {
@@ -123,14 +128,18 @@ namespace ArtisanWorkshop
                 }).ToArray();
                 builder.AddDropdown(choices, selected, index =>
                 {
-                    if (updating || slider == null || input == null || index < 0 || index >= groups.Length) return;
+                    if (updating || input?.input == null || index < 0 || index >= groups.Length) return;
                     selected = index;
                     SetQuantity(quantity, true);
                 });
             }
 
-            builder.BeginRow().AddSlider(1, Available(), 1, value => SetQuantity((int)value, true), wholeNumbers: true);
-            slider = builder.Last;
+            builder.BeginRow();
+            if (manager.GetPrefab(CustomUIManager.ElementKind.Slider, meta: false) != null)
+            {
+                builder.AddSlider(1, Available(), 1, value => SetQuantity((int)value, true), wholeNumbers: true);
+                slider = builder.Last;
+            }
             builder.AddInput("", "1", onChanged: value =>
             {
                 if (input != null) SetQuantity(int.TryParse(value, out int parsed) ? parsed : quantity, true);
@@ -138,7 +147,7 @@ namespace ArtisanWorkshop
             {
                 if (input != null && int.TryParse(value, out int parsed)) SetQuantity(parsed, false);
             });
-            input = builder.Last.SetFixedWidth(56f);
+            input = builder.Last?.SetFixedWidth(56f);
             builder.AddButton(Loc.Get("ui_sealed_take", "取出", "Take Out"), Confirm).End();
             CustomUIWindow window = null;
             window = builder.OnClose(() =>

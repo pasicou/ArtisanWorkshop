@@ -50,11 +50,19 @@ namespace ArtisanWorkshop
                 Consume(entry, 1);
                 return;
             }
-            if (probe.unitCount >= initialUnits) return;
-            var remainder = entry.Copy(1);
-            remainder.UnitCount = probe.unitCount;
+            if (probe.unitCount < initialUnits) ReplaceOneWithRemainder(entry, probe.unitCount);
+        }
+
+        internal void ConsumeOneUnit(SealedPacks.SealedEntry entry) =>
+            ReplaceOneWithRemainder(entry, entry.UnitCount - 1);
+
+        private void ReplaceOneWithRemainder(SealedPacks.SealedEntry entry, int remaining)
+        {
             Consume(entry, 1);
-            if (remainder.UnitCount > 0) payload.AddEntry(remainder);
+            if (remaining <= 0) return;
+            var remainder = entry.Copy(1);
+            remainder.UnitCount = remaining;
+            payload.AddEntry(remainder);
         }
 
         internal bool Any(Func<GameItem, bool> containerMatch, Func<SealedPacks.SealedEntry, bool> sealedMatch)
