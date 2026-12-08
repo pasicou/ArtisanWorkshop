@@ -60,6 +60,15 @@ namespace ArtisanWorkshop
 
         internal sealed partial class SealedEntry
         {
+            [JsonProperty("a")] public int OccupiedCells;
+
+            internal SealedEntry Copy(int quantity)
+            {
+                var copy = (SealedEntry)MemberwiseClone();
+                copy.Quantity = quantity;
+                return copy;
+            }
+
             [JsonProperty("q")] public int Quantity = 1;
             [JsonProperty("i")] public string Identifier;
             [JsonProperty("uc")] public int UnitCount = 1;

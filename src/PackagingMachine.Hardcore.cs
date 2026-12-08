@@ -267,7 +267,9 @@ namespace ArtisanWorkshop
         private static void PrioritizeUpgradeOverLoading(GameItem __instance, GameItem item, ref bool __result)
         {
             // Vanilla loads into a container before using the held item on its body.
-            if (__result && TryGetMaterialTarget(item, __instance, out PackagingMachine instance) && instance.HasUpgrade)
+            if (__result && (TryGetMaterialTarget(item, __instance, out PackagingMachine instance) && instance.HasUpgrade ||
+                (__instance.IsID(Id) && item != null && SealedPacks.IsRegisteredSealedId(item.identifier) &&
+                 item.MayTarget(__instance) && item.CanTarget(__instance))))
                 __result = false;
         }
 

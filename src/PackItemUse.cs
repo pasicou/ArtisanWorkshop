@@ -68,6 +68,11 @@ namespace ArtisanWorkshop
 
         private static bool MayTarget(GameItem __instance, GameItem __0, ref bool __result)
         {
+            if (TryUseSealed(__instance, __0, requireCan: false, apply: false))
+            {
+                __result = true;
+                return false;
+            }
             if (!TryGetContents(__instance, __0, out var inventory)) return true;
             foreach (GameItem item in inventory.childItems)
             {
@@ -80,6 +85,11 @@ namespace ArtisanWorkshop
 
         private static bool CanTarget(GameItem __instance, GameItem __0, ref bool __result)
         {
+            if (TryUseSealed(__instance, __0, requireCan: true, apply: false))
+            {
+                __result = true;
+                return false;
+            }
             if (!TryGetContents(__instance, __0, out var inventory)) return true;
             foreach (GameItem item in inventory.childItems)
             {
@@ -92,6 +102,7 @@ namespace ArtisanWorkshop
 
         private static bool Target(GameItem __instance, GameItem __0)
         {
+            if (TryUseSealed(__instance, __0, requireCan: true, apply: true)) return false;
             if (!TryGetContents(__instance, __0, out var inventory)) return true;
             bool usedContents = false;
             // childItems is a snapshot. Only revisit a stack when the previous use reduced its count.
@@ -109,6 +120,68 @@ namespace ArtisanWorkshop
                 }
             }
             return !usedContents;
+        }
+
+        private static bool IsEquipmentUse(string id, GameItem target)
+        {
+            switch (id)
+            {
+                case "scrap_metal":
+                    return !target.IsID("small_bottled_water");
+                case "junk":
+                    return ReactorHelper.IsReactor(target);
+                case "common_electronic":
+                case "metal_ingot":
+                    return true;
+                case "printer_plastic":
+                    return target.IsID(PackagingMachine.Id);
+                default:
+                    return false;
+            }
+        }
+
+        private static bool TryUseSealed(GameItem item, GameItem target, bool requireCan, bool apply)
+        {
+            if (!ModEntry.Enabled || SaveManager.IsDecoding || !IsLive(item) || !IsLive(target) ||
+                item.forceDisableUse || ReferenceEquals(item, target) || !GeneralHelper.IsItemEffectivelyOwned(target) ||
+                !MachinePackInput.TryOpen(item, out var pack))
+                return false;
+
+            foreach (var entry in pack.Entries)
+            {
+                if (entry.Quantity <= 0 || !IsEquipmentUse(entry.Identifier, target)) continue;
+                GameItem restored = SealedPacks.InstantiateEntry(entry);
+                if (!(restored is GameItemElement probe))
+                {
+                    restored?.Destroy();
+                    continue;
+                }
+                try
+                {
+                    if (!probe.MayTarget(target) || (requireCan && !probe.CanTarget(target))) continue;
+                    if (apply)
+                    {
+                        int before = probe.unitCount;
+                        ItemBehaviourManager.current?.Target(probe, target);
+                        try
+                        {
+                            if (!probe.IsDestroyed() && IsLive(target) && probe.MayTarget(target) && probe.CanTarget(target))
+                                probe.Target(target);
+                        }
+                        finally
+                        {
+                            pack.SettleProbe(entry, probe, before);
+                            pack.Finish();
+                        }
+                    }
+                    return true;
+                }
+                finally
+                {
+                    if (!probe.IsDestroyed()) probe.Destroy();
+                }
+            }
+            return false;
         }
     }
 }

@@ -48,6 +48,28 @@ namespace ArtisanWorkshop
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
             OutputId == LargeWaterFilter.FabricId;
         internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
+        internal int SealedCapacity
+        {
+            get
+            {
+                switch (InputId)
+                {
+                    case "nuts_metal":
+                    case "wire":
+                    case "printer_plastic":
+                        return 24;
+                    case "common_electronic":
+                    case "gun_part":
+                    case "scrap_metal":
+                    case "common_ore":
+                    case "junk":
+                        return 12;
+                    default:
+                        return UsesGridPacking ? Width * Height : Count;
+                }
+            }
+        }
+
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
         private readonly int legacyWidth;
         private readonly int legacyHeight;

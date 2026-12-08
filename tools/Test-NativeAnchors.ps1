@@ -166,6 +166,42 @@ try {
     $cycle = Find-NativeCallback $furnace 'IngotPurityHelper::SetPurityFromInput'
     Confirm-Anchor (@(Find-Calls $cycle.Body.Instructions 'GraphUtils::FindAllChildrenType' -GenericArgument GameItem).Count -eq 3) 'furnace ingredient searches'
 
+    $printerType = $native.GetType('MachinePrinter')
+    $progressType = $native.GetType('MachineProgressHelper')
+    $printer = Get-NativeMethod $printerType Printer -Signature ''
+    $printerCycle = Find-NativeCallback $printer 'MachinePrinter::CaptureIngotQuality'
+    $traySignature = 'GameItem,System.Collections.Generic.List`1<GameItem>'
+    $qualitySignature = "GameItem,$traySignature"
+    $code = $printerCycle.Body.Instructions
+    $check = @(Find-Calls $code 'MachineProgressHelper::HasRequiredAdditionalItems' -Signature $traySignature)
+    $quality = @(Find-Calls $code 'MachinePrinter::CaptureIngotQuality' -Signature $qualitySignature)
+    $debit = @(Find-Calls $code 'MachineProgressHelper::ConsumeRequiredAdditionalItems' -Signature $traySignature)
+    Confirm-Anchor ($check.Count -eq 1 -and $quality.Count -eq 1 -and $debit.Count -eq 1 -and
+        $check[0] -lt $quality[0] -and $quality[0] -lt $debit[0]) 'printer check, quality and debit in one cycle'
+    $printerConsumers = @(
+        (Get-NativeMethod $printerType CaptureIngotQuality -Signature $qualitySignature)
+        (Get-NativeMethod $progressType ConsumeRequiredAdditionalItems -Signature $traySignature)
+    )
+    foreach ($consumer in $printerConsumers) {
+        Confirm-Anchor (@(Find-Calls $consumer.Body.Instructions 'MachineProgressHelper::GetItemsToConsume' -Signature $traySignature).Count -eq 1) "printer selection in $($consumer.Name)"
+    }
+
+    $recycler = $native.GetType('RecyclerHelper')
+    $recyclerStatus = 'recycler night interface absent'
+    if ($recycler) {
+        $night = Get-NativeMethod $recycler RunNight -Signature 'GameItem,GameSlotInventory,GameInventory,GameInventory,GameInventory'
+        $enter = Get-NativeMethod $recycler MayEnterInput -Signature 'GameItem,GameInventory'
+        $recipe = Get-NativeMethod $recycler FindRecipe -Signature 'GameItem'
+        $code = $night.Body.Instructions
+        $inputs = @(Find-Calls $code 'GameInventory::get_childItems' | Where-Object {
+            $_ -gt 0 -and $code[$_ - 1].OpCode.Code -eq 'Ldarg_3' -and
+            (@(Find-Calls $code 'System.Linq.Enumerable::ToList' -GenericArgument GameItem) -contains ($_ + 1))
+        })
+        Confirm-Anchor (!$night.HasThis -and !$enter.HasThis -and !$recipe.HasThis -and
+            $inputs.Count -eq 1 -and @(Find-Calls $enter.Body.Instructions 'RecyclerHelper::FindRecipe').Count -eq 1) 'recycler night input sequence and paired admission'
+        $recyclerStatus = 'recycler night anchor verified'
+    }
+
     foreach ($name in 'AddWater', 'TransferLiquid') {
         $filter = Get-NativeMethod ($native.GetType('WaterHelper')) $name
         $targetIndex = [int]($name -eq 'TransferLiquid')
@@ -228,7 +264,7 @@ try {
     $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
     Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected upgrade material tooltip route'
 
-    Write-Output 'Native anchors: 9 transpiler targets, expanded save grids, upgrade materials and tooltip routes'
+    Write-Output "Native anchors: existing 9 transpiler targets, save grids, upgrade and tooltip routes, printer ingredient cycle, $recyclerStatus"
 } finally {
     $native.Dispose()
 }

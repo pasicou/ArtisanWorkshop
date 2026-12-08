@@ -99,6 +99,14 @@
       "text": "Insert a power source with at least 2 energy per pack."
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "Cells"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "Take Out"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "Workshop Craft"
     },

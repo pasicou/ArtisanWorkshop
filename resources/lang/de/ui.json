@@ -99,6 +99,14 @@
       "text": "Lege eine Stromquelle mit mindestens 2 Energie pro Paket ein."
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "Felder"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "Entnehmen"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "Werkstatt"
     },
