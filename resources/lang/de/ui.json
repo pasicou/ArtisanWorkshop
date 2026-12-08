@@ -83,6 +83,14 @@
       "text": "Verpackung aktualisiert\n\nVorhandene Pakete bleiben nutzbar. Mit Versiegeln reicht ein Gegenstand für ein Paket. Fülle ein Teilpaket in der Ausgabe mit losen Waren oder einem passenden Paket in der Eingabe auf. Beim Aktivieren wählst du Größe und Menge."
     },
     {
+      "key": "machine_packaging_change_reason",
+      "text": "Die versiegelten Werkstattpakete ähneln den neuen Presswaren der Beta. Deshalb wurden sie zuletzt umfassend überarbeitet."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Änderungslog"
+    },
+    {
       "key": "machine_packaging_change_acknowledge",
       "text": "Verstanden"
     },

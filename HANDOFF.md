@@ -17,12 +17,14 @@
 
 ## 0.2.6 工业容量发布候选
 
+- 打包机公告按当前存档和清单版本记录已读，旧版一次性记录不用于新公告。使用原版双按钮确认框，红字说明 beta 压缩品的背景，左下打开带主要变化和完整条目的滚动日志。[安装 ZIP](../publish/ArtisanWorkshop/prepared-notice/0.2.6/ArtisanWorkshop-v0.2.6.zip) · [同包验收](../publish/ArtisanWorkshop/prepared-notice/0.2.6/acceptance.md)。之前的工业容量候选留存为对照。
+
 - 普通与密封共用配方件数。金属螺丝、线缆、打印耗材每包 24 件，普通电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。普通包继续移动实际原件到实体库存，内格保留 6 格宽并分别扩为 6×16 和 6×12。旧包 ID、原版读档还原入口与保存格位的处理沿用。密封包首件成包，旧包可按新上限补装。
 - 正式 Build `26525552` 的原版图集已用来生成和校验 290 条固定布局。八语运行手册、工业图鉴和中英工坊介绍已同步当前容量与用法。用独立[安装 ZIP](../publish/ArtisanWorkshop/prepared-capacity/0.2.6/ArtisanWorkshop-v0.2.6.zip)和[同包验收](../publish/ArtisanWorkshop/prepared-capacity/0.2.6/acceptance.md)接续。旧 0.2.6 候选在原目录保留。本机正式版和 open_beta 的同包实机与 F8 待登记。
 
 ## 早期版本与测试记录
 
-- 2026-12-08 包装改版预告曾用于[早期打包机测试包](dist/packaging-change-notice-test/ArtisanWorkshop)。0.2.6 发布候选沿用每档的已读状态，并将文字换成新用法。见[待实机项目](当前待办.md#打包机包装改版提示)。
+- 2026-12-08 的一次性包装改版预告见[早期打包机测试包](dist/packaging-change-notice-test/ArtisanWorkshop)。后续按存档及版本显示公告。见[待实机项目](当前待办.md#打包机包装改版提示)。
 
 - **本机订阅已同步到 0.2.5**（2026-12-08，条目 `3844812991`），165 个运行文件与正式候选一致。三种罗非鱼卵分品种每盒 9 件，同种受精与未受精可混装。荧光莓每桶 9 件，鱼类边角料每堆 6 件。五种贴图、八语名称及 32 页图鉴已随包，日语版已从 ZIP 核对。候选 `ArtisanWorkshop-0.2.5-26525552-3104DB5A706E3246` 由 `2c1c377` 构建，ZIP 已校验，离线权限扫描通过 1400 个方法体。实机与 F8 结果待登记。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.5/ArtisanWorkshop-v0.2.5.zip)和[同包验收](../publish/ArtisanWorkshop/prepared/0.2.5/acceptance.md)。
 

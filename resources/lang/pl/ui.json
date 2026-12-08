@@ -83,6 +83,14 @@
       "text": "Zaktualizowano pakowanie\n\nDotychczasowe paczki nadal działają. Jedna sztuka wystarczy do utworzenia paczki. Uzupełnij częściową paczkę w wyjściu luźnymi rzeczami lub zgodną paczką z wejścia. Po aktywacji wybierz rozmiar i liczbę sztuk."
     },
     {
+      "key": "machine_packaging_change_reason",
+      "text": "Zapieczętowane paczki warsztatu przypominają nowe sprasowane przedmioty z bety, dlatego ostatnio sporo się zmieniły."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Lista zmian"
+    },
+    {
       "key": "machine_packaging_change_acknowledge",
       "text": "Rozumiem"
     },

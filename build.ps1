@@ -21,6 +21,17 @@ $paperTextures = Join-Path $PSScriptRoot 'resources\Paper'
 $langSource = Join-Path $PSScriptRoot 'resources\lang'
 $table = Join-Path $PSScriptRoot 'resources\packaging.tsv'
 $templates = Join-Path $PSScriptRoot 'resources\grid-packing-templates.tsv'
+$manifestPath = Join-Path $PSScriptRoot 'manifest.xml'
+$version = ([xml]([IO.File]::ReadAllText($manifestPath))).Manifest.ModVersion
+$changelog = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '更新日志.txt'))
+$changelogSections = $changelog.Trim() -csplit '(?m)^\[h2\]English\[/h2\][ \t]*\r?$', 2
+$versionHeading = '[h2]' + $version + '[/h2]'
+$firstLine = ($changelogSections[0] -split '\r?\n', 2)[0]
+if ($changelogSections.Count -ne 2 -or $firstLine -cne $versionHeading -or
+    [string]::IsNullOrWhiteSpace($changelogSections[1])) {
+    throw "Update 更新日志.txt to include the current manifest version ($version) and an English section."
+}
+$changelogSections[0] = $changelogSections[0].Substring($versionHeading.Length)
 if (!(Test-Path -LiteralPath $templates -PathType Leaf)) { throw "Missing template table: $templates" }
 if (!(Test-Path -LiteralPath $paperTextures -PathType Container)) { throw "Missing paper textures: $paperTextures" }
 if (!(Test-Path -LiteralPath $langSource -PathType Container)) { throw "Missing lang resources: $langSource" }
@@ -103,9 +114,19 @@ try {
     $outputBooks = Join-Path $output 'Books'
     $outputLang = Join-Path $output 'lang'
     $outputLocalization = Join-Path $output 'Localization'
+    $outputChangelog = Join-Path $output 'changelog'
     New-Item -ItemType Directory -Path $outputTextures, $outputPaper, $outputBooks, $outputLang, $outputLocalization -Force | Out-Null
+    New-Item -ItemType Directory -Path $outputChangelog -Force | Out-Null
     [IO.File]::WriteAllBytes((Join-Path $output 'ArtisanWorkshop.dll'), $binary.ToArray())
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'manifest.xml') -Destination $output -Force
+    Copy-Item -LiteralPath $manifestPath -Destination $output -Force
+    $logLocales = @('zh-cn', 'en-us')
+    for ($i = 0; $i -lt $logLocales.Count; $i++) {
+        $plain = $changelogSections[$i] -creplace '(?m)^\[/?list\][ \t]*(?:\r?\n|\z)', ''
+        $plain = $plain -creplace '(?m)^\[h[23]\](.*?)\[/h[23]\][ \t]*(?=\r?$)', '$1'
+        $plain = $plain -creplace '(?m)^\[\*\]', '• '
+        [IO.File]::WriteAllText((Join-Path $outputChangelog ($logLocales[$i] + '.txt')),
+            $plain.Trim(), [Text.UTF8Encoding]::new($false))
+    }
     Copy-Item -LiteralPath $table -Destination $output -Force
     Copy-Item -LiteralPath $templates -Destination $output -Force
     foreach ($sprite in $spriteFiles) {

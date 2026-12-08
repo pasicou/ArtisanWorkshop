@@ -83,6 +83,14 @@
       "text": "Emballage mis à jour\n\nLes anciens colis restent utilisables. Un article suffit pour créer un colis scellé. Placez un colis entamé en sortie pour le remplir avec des articles ou un colis compatible en entrée. Activez un colis pour choisir le format et la quantité."
     },
     {
+      "key": "machine_packaging_change_reason",
+      "text": "Les colis scellés de l’atelier ressemblent aux nouveaux objets compactés de la bêta. Ils ont donc beaucoup changé récemment."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Notes de version"
+    },
+    {
       "key": "machine_packaging_change_acknowledge",
       "text": "Compris"
     },

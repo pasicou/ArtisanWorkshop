@@ -1,4 +1,12 @@
 [h2]0.2.6[/h2]
+[h3]主要变化[/h3]
+[list]
+[*]密封包一件即可成包。半包可补货或合包，也可按规格和数量取出。
+[*]普通包与密封包容量统一。螺丝、线缆、打印耗材每包 24 件，金属锭等六种材料每包 12 件。
+[*]密封材料可按份用于支持的 3D 打印配方、beta 回收配方及部分设备的维修和升级。
+[/list]
+
+[h3]完整更新日志[/h3]
 [list]
 [*]密封包一件即可成包。成品区的半包可用散件或同配方密封包补装，硬核模式仅在成功新建包装时耗电。
 [*]激活密封包可选规格和取出数量。「同规格填充」可让按格密封包按同款同规格补装。
@@ -7,10 +15,18 @@
 [*]同一个安装包支持正式版和 open_beta。适配两版原版悬停估价和打包布局。
 [*]beta 的原版耗材卷可以直接用于打包机扩容，按原版规则逐份使用。
 [*]beta 的基础专业化学用品额外拆出 4 小瓶硫磺和 4 小瓶催化培养物，管制专业化学用品额外拆出 4 小瓶硝石。请为全部产物留出空间。
-[*]尚未确认过包装提示的存档，首次打开打包机可查看新用法。
+[*]每次匠作工坊更新后，各存档首次打开打包机时都会显示公告。可从左下角查看本版更新日志，点「知道了」后本档本版不再显示。
 [/list]
 
 [h2]English[/h2]
+[h3]Highlights[/h3]
+[list]
+[*]Start a sealed pack with one item. Refill or merge partial packs, and take out the size and quantity you need.
+[*]Regular and sealed packs now share capacities. Screws, wires and printer plastic fit 24 per pack. Metal ingots and five other industrial materials fit 12.
+[*]Use sealed materials by the unit in supported 3D printer and beta recycler recipes, and for some equipment repairs and upgrades.
+[/list]
+
+[h3]Full changelog[/h3]
 [list]
 [*]Start a sealed pack with one item. Refill partial packs in Output using loose goods or seals of the same recipe. Hardcore machines use power when a new pack is successfully made.
 [*]Activate a sealed pack to choose a size and quantity. Same Size Filling limits grid-based sealed pack refills to matching items.
@@ -19,5 +35,5 @@
 [*]The same package supports the public and open_beta branches. Adapted vanilla hover valuation and packing layouts for both branches.
 [*]Use the beta's vanilla Filament Spools directly on the Packaging Machine to expand it. The game uses one unit at a time.
 [*]On beta, Basic Professional Chemical Supplies also unpack into four small bottles each of sulfur and catalytic culture. Restricted supplies also give four small bottles of saltpeter. Leave room for all outputs.
-[*]Saves that have yet to acknowledge the packaging notice can read the updated instructions when opening the Packaging Machine.
+[*]After each Artisan Workshop update, the notice appears the first time you open a Packaging Machine in each save. Open Changelog from the lower-left button for this version’s notes. Select Got it to dismiss the notice for this version in that save.
 [/list]

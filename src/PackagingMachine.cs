@@ -13,7 +13,6 @@ namespace ArtisanWorkshop
         internal const string Id = "artisan_workshop_packaging_machine";
         private const string AutoPackTag = ModEntry.Id + "_auto_pack";
         private const string SameSpecTag = ModEntry.Id + "_same_spec_pack";
-        private const string PackagingChangeNoticeReadKey = "packaging_change_notice_read";
         private const long Price = 150;
         private const int InventoryColumns = 18;
         private const int InventoryRows = 10;
@@ -167,7 +166,7 @@ namespace ArtisanWorkshop
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
             SealedPackToggles.Add(window, sealedPackToggle);
             window.openCallback += () => sealedPackToggle.SetOn(Options.SealedPacks);
-            window.openCallback += ShowPackagingChangeNotice;
+            window.openCallback += () => PackagingChangeNotice.Show(window);
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             Machines.Add(machine, this);
             PackingInputs.Add(input, machine);
@@ -231,25 +230,6 @@ namespace ArtisanWorkshop
                     if (!Options.HardcorePackingActive) powerPanel.SetHidden(battery.childItem == null);
                 };
             }
-        }
-
-        private static void ShowPackagingChangeNotice()
-        {
-            if (!ModEntry.Enabled || SaveManager.IsDecoding || !PlayerStore.HasInstance ||
-                ModHelper.GetModDataInt(ModEntry.Id, PackagingChangeNoticeReadKey, 0) != 0) return;
-
-            var dialog = GenericConfirmationUIManager.Instance;
-            if (dialog == null || dialog.panel == null || dialog.panel.activeSelf) return;
-
-            var store = PlayerStore.Instance;
-            dialog.OpenPanelSingleButton(Loc.Get("machine_packaging_change_notice",
-                "包装已更新\n\n旧包装可以继续使用。开启「密封包装」后，一件即可成包。把半包放在成品区，就能用散件或投料区的同配方密封包补货。激活密封包可按规格和数量取出。",
-                "Packaging updated\n\nExisting packs still work. With Seal Packs on, one item can start a pack. Put a partial pack in Output to refill it with loose goods or a matching sealed pack in Input. Activate a sealed pack to choose a size and quantity."),
-                Loc.Get("machine_packaging_change_acknowledge", "知道了", "Got it"), () =>
-                {
-                    if (ModEntry.Enabled && PlayerStore.HasInstance && ReferenceEquals(store, PlayerStore.Instance))
-                        ModHelper.SetModDataInt(ModEntry.Id, PackagingChangeNoticeReadKey, 1);
-                });
         }
 
         internal static void SyncVisibleSealedPackToggles(bool on)

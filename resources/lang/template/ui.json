@@ -83,6 +83,14 @@
       "text": "Packaging updated\n\nExisting packs still work. With Seal Packs on, one item can start a pack. Put a partial pack in Output to refill it with loose goods or a matching sealed pack in Input. Activate a sealed pack to choose a size and quantity."
     },
     {
+      "key": "machine_packaging_change_reason",
+      "text": "Workshop sealed packs are similar to the new beta compacted items, so sealed packs have changed quite a bit recently."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Changelog"
+    },
+    {
       "key": "machine_packaging_change_acknowledge",
       "text": "Got it"
     },
