@@ -64,11 +64,11 @@
     },
     {
       "key": "machine_same_spec_pack",
-      "text": "同じ規格で満杯"
+      "text": "同じ規格で補充"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "マスを使う梱包では、同じ種類・規格の品物で全てのマスを埋めます。"
+      "text": "マスを使う密封包装は、同じ品目・規格の品物だけで補充します。合う包装がなければ、規格ごとに新しく包装します。"
     },
     {
       "key": "machine_packaging_change_notice",

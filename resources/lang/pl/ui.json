@@ -64,11 +64,11 @@
     },
     {
       "key": "machine_same_spec_pack",
-      "text": "Pełna paczka, ten sam rozmiar"
+      "text": "Uzupełniaj tym samym rozmiarem"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Przy pakowaniu na siatce przedmioty tego samego rodzaju i rozmiaru muszą zapełnić wszystkie pola."
+      "text": "Uzupełnia zapieczętowane paczki siatkowe tylko przedmiotami tego samego rodzaju i rozmiaru. Gdy nie ma pasującej paczki, pakuje osobno według rozmiaru."
     },
     {
       "key": "machine_packaging_change_notice",

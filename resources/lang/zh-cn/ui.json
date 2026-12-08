@@ -64,11 +64,11 @@
     },
     {
       "key": "machine_same_spec_pack",
-      "text": "同规格满包"
+      "text": "同规格填充"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "按格装箱的商品必须是同一款、同一规格，并填满包装内的所有格子。"
+      "text": "按格密封包装只补入同款同规格的内货。没有合适的半包时，按规格分别出新包。"
     },
     {
       "key": "machine_packaging_change_notice",

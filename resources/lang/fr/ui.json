@@ -64,11 +64,11 @@
     },
     {
       "key": "machine_same_spec_pack",
-      "text": "Colis plein, même taille"
+      "text": "Compléter à taille identique"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Les articles emballés sur grille doivent être du même type et de la même taille, et remplir toutes les cases du colis."
+      "text": "Complète les colis scellés sur grille seulement avec des articles du même type et de la même taille. En l’absence de colis adapté, crée des colis séparés par taille."
     },
     {
       "key": "machine_packaging_change_notice",

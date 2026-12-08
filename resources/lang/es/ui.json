@@ -64,11 +64,11 @@
     },
     {
       "key": "machine_same_spec_pack",
-      "text": "Paquete lleno, mismo tamaño"
+      "text": "Rellenar con el mismo tamaño"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Al empaquetar por cuadrícula, llena todas las casillas con artículos del mismo tipo y tamaño."
+      "text": "Rellena los paquetes sellados de cuadrícula solo con artículos del mismo tipo y tamaño. Si no hay un paquete adecuado, crea paquetes separados por tamaño."
     },
     {
       "key": "machine_packaging_change_notice",

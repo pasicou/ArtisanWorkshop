@@ -64,11 +64,11 @@
     },
     {
       "key": "machine_same_spec_pack",
-      "text": "Volle Packung, gleiche Größe"
+      "text": "Mit gleicher Größe auffüllen"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Bei Rasterpackungen müssen Artikel und Größe übereinstimmen und alle Felder belegt sein."
+      "text": "Versiegelte Rasterpackungen nur mit Artikeln gleicher Art und Größe auffüllen. Ist keine passende Packung vorhanden, nach Größe getrennt verpacken."
     },
     {
       "key": "machine_packaging_change_notice",

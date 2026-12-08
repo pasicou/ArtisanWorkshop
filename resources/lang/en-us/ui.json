@@ -64,11 +64,11 @@
     },
     {
       "key": "machine_same_spec_pack",
-      "text": "Same Size, Full Pack"
+      "text": "Fill with Same Size"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Grid-packed goods must be the same item and size, and fill every cell in the pack."
+      "text": "Fill a grid-based sealed pack only with matching items of the same size. If none fits, make separate packs by size."
     },
     {
       "key": "machine_packaging_change_notice",

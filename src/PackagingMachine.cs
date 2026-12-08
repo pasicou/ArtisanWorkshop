@@ -12,6 +12,7 @@ namespace ArtisanWorkshop
     {
         internal const string Id = "artisan_workshop_packaging_machine";
         private const string AutoPackTag = ModEntry.Id + "_auto_pack";
+        private const string SameSpecTag = ModEntry.Id + "_same_spec_pack";
         private const string PackagingChangeNoticeReadKey = "packaging_change_notice_read";
         private const long Price = 150;
         private const int InventoryColumns = 18;
@@ -150,7 +151,12 @@ namespace ArtisanWorkshop
                     "When checked, automatically packs when items enter Input, Output frees space, or power is restored."));
             var sealedPackToggle = new MachineryRadioButton(Options.SealedPacksLabel(), Options.SealedPacks, Options.SetSealedPacks)
                 .SetDescription(Options.SealedPacksTooltip());
-            var controls = MachineryStack.Vertical(button, autoPackToggle, sealedPackToggle)
+            var sameSpecToggle = new MachineryRadioButton(
+                Loc.Get("machine_same_spec_pack", "同规格填充", "Fill with Same Size"), false, OnSameSpecToggled)
+                .SetDescription(Loc.Get("machine_same_spec_pack_desc",
+                    "按格密封包装只补入同款同规格的内货。没有合适的半包时，按规格分别出新包。",
+                    "Fill a grid-based sealed pack only with matching items of the same size. If none fits, make separate packs by size."));
+            var controls = MachineryStack.Vertical(button, autoPackToggle, sealedPackToggle, sameSpecToggle)
                 .SetAlign(MachineryStack.Align.Start);
             var inputPanel = MachineHelper.Panel(Loc.Get("machine_panel_input", "投料", "Input"), input, "storage");
             var controlPanel = MachineHelper.Panel(null, controls, "control");
@@ -201,7 +207,11 @@ namespace ArtisanWorkshop
             manual.mayInventoryAddItemFunc = (item, _) =>
                 item != null && item.identifier == WorkshopGuide.Id && GeneralHelper.IsItemOwned(machine, item);
             ManualSlots.Add(machine, manual);
-            machine.onLoaded += _ => SyncAutoPackToggle();
+            machine.onLoaded += _ =>
+            {
+                SyncAutoPackToggle();
+                sameSpecToggle.SetOn(IsSameSpecEnabled(), notify: false);
+            };
 
             button.SetCallback(Pack);
             if (hardcore)
@@ -267,6 +277,17 @@ namespace ArtisanWorkshop
             if (machine == null || SaveManager.IsDecoding) return;
             machine.ModifyTag(AutoPackTag, state => state.Enable().SetBool(on));
             if (on) ScheduleAutoPack();
+        }
+
+        private bool IsSameSpecEnabled() =>
+            machine.IsTag(SameSpecTag) && machine.GetTagReadonly(SameSpecTag).GetBool();
+
+        private void OnSameSpecToggled(bool on)
+        {
+            if (SaveManager.IsDecoding) return;
+            machine.ModifyTag(SameSpecTag, state => state.Enable().SetBool(on));
+            inputRevision++;
+            ScheduleAutoPack();
         }
 
         private void ScheduleAutoPack()
@@ -380,7 +401,8 @@ namespace ArtisanWorkshop
                 long frameStarted = Stopwatch.GetTimestamp();
                 while (CanPack(store, generation))
                 {
-                    if (TryRefillSealedPack())
+                    bool sameSpec = IsSameSpecEnabled();
+                    if (TryRefillSealedPack(sameSpec))
                     {
                         yield return null;
                         frameStarted = Stopwatch.GetTimestamp();
@@ -409,7 +431,8 @@ namespace ArtisanWorkshop
                             DirectoryMaster.Has<GameItem>(recipe.SealedOutputId);
                         if (useSealed)
                         {
-                            batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity);
+                            batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity,
+                                sameSpec && recipe.UsesGridPacking);
                         }
                         else if (recipe.UsesGridPacking)
                         {
