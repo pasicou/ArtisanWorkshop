@@ -94,12 +94,13 @@ namespace ArtisanWorkshop
 
             var skins = ModLoader.Mods.Find(mod => mod.Manifest.ID == ModEntry.Id)?.Textures;
             Sprite Skin(string key, int corner, int fill, int edge) => CreateSkin(skins, key, corner, fill, edge);
+            Image(Stretch("Panel background", panel), Skin("panel", Em(.70f), 0x2B2F36, 0x4A5765), false);
             var blocker = TreeNodeRender.InstantiateAsRoot(panel);
             blocker.rectTransform.anchorMin = Vector2.zero;
             blocker.rectTransform.anchorMax = Vector2.one;
             blocker.rectTransform.offsetMin = blocker.rectTransform.offsetMax = Vector2.zero;
-            blocker.image.sprite = Skin("panel", Em(.70f), 0x2B2F36, 0x4A5765);
-            blocker.image.type = UnityEngine.UI.Image.Type.Sliced;
+            blocker.image.color = Color.clear;
+            blocker.image.canvasRenderer.cullTransparentMesh = false;
             blocker.image.raycastTarget = true;
             option = Skin("size", radius, 0x22262C, 0x3E4853);
             optionSelected = Skin("size_selected", radius, 0x3B5A7A, 0x5A7FA3);
@@ -140,10 +141,14 @@ namespace ArtisanWorkshop
             Image(fill, Skin("track_fill", 1, 0x426487, 0x426487), false);
             var slideArea = Stretch("Handle area", rail);
             int thumbWidth = Em(1f);
-            slideArea.offsetMin = new Vector2(thumbWidth / 2f, 0f);
-            slideArea.offsetMax = new Vector2(-thumbWidth / 2f, 0f);
-            var handle = Box("Handle", slideArea, new Vector2(0f, .5f), new Vector2(.5f, .5f));
-            handle.sizeDelta = new Vector2(thumbWidth, Em(1.45f));
+            float thumbInset = (rowHeight - Em(1.45f)) / 2f;
+            // Unity Slider stretches the handle vertically between its parent anchors.
+            var handleInset = new Vector2(thumbWidth / 2f, thumbInset);
+            slideArea.offsetMin = handleInset;
+            slideArea.offsetMax = -handleInset;
+            var handle = Box("Handle", slideArea, Vector2.zero, new Vector2(.5f, .5f));
+            handle.anchorMax = Vector2.up;
+            handle.sizeDelta = new Vector2(thumbWidth, 0f);
             var thumb = Image(handle, thumbIdle);
             slider = rail.gameObject.AddComponent<Slider>();
             slider.fillRect = fill;
