@@ -506,7 +506,7 @@ STRINGS = {
         "es": "[Cantidad] Quedan {0}",
     }),
     "tooltip_packable_count": ("ui", {
-        "zh-cn": "【可打包】打包件数：{0} 件/包",
+        "zh-cn": "【可打包】：{0} 件/包",
         "en-us": "[Packable] Batch size: {0} / pack",
         "fr": "[Emballable] Lot de {0} / colis",
         "de": "[Verpackbar] {0} Stk. / Paket",
