@@ -83,6 +83,14 @@
       "text": "梱包が更新されました\n\n既存の梱包は引き続き使えます。密封梱包は1個から作れます。出力欄の途中まで入ったパックに、入力欄のばら品や同じレシピの密封パックから補充できます。使用時に規格と数量を選べます。"
     },
     {
+      "key": "machine_packaging_change_reason",
+      "text": "工房の密封梱包はベータ版の新しい圧縮品に似ているため、最近さまざまな変更が加わりました。"
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "更新履歴"
+    },
+    {
       "key": "machine_packaging_change_acknowledge",
       "text": "確認しました"
     },

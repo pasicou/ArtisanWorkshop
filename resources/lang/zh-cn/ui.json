@@ -83,6 +83,14 @@
       "text": "包装已更新\n\n旧包装可以继续使用。开启「密封包装」后，一件即可成包。把半包放在成品区，就能用散件或投料区的同配方密封包补货。激活密封包可按规格和数量取出。"
     },
     {
+      "key": "machine_packaging_change_reason",
+      "text": "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。"
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "更新日志"
+    },
+    {
       "key": "machine_packaging_change_acknowledge",
       "text": "知道了"
     },

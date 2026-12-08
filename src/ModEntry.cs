@@ -14,10 +14,11 @@ namespace ArtisanWorkshop
         private const string FilamentSpoolPatchId = Id + ".filament_spool";
         private const string WithdrawalPatchId = Id + ".withdrawal";
         internal static bool Enabled { get; private set; }
+        internal static string ModVersion { get; private set; }
         internal static int PackingGeneration { get; private set; }
         private static ModItemDirectory liveModDirectory;
 
-        public void Init(ModManifest manifest) { }
+        public void Init(ModManifest manifest) => ModVersion = manifest.ModVersion;
 
         public void OnEnable()
         {
@@ -69,6 +70,7 @@ namespace ArtisanWorkshop
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackagingMachine.AddUpgradeTooltip;
             WorkshopDiagnostics.Cleanup("diagnostics", WorkshopDiagnostics.Unregister);
+            WorkshopDiagnostics.Cleanup("packaging change notice", PackagingChangeNotice.Close);
             WorkshopDiagnostics.Cleanup("localization", Loc.Shutdown);
             WorkshopDiagnostics.Cleanup("settings", Options.Unregister);
             WorkshopDiagnostics.Cleanup("workshop guide", WorkshopGuide.Unregister);
