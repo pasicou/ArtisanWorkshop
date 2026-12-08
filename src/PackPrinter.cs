@@ -53,9 +53,10 @@ namespace ArtisanWorkshop
                 captureQuality = (Action<GameItem, GameItem, List<GameItem>>)Delegate.CreateDelegate(
                     typeof(Action<GameItem, GameItem, List<GameItem>>), quality);
                 var countSignature = new[] { typeof(GameItem), typeof(string) };
-                nativeUnits = AccessTools.TypeByName("MaterialCompactorHelper") == null
+                var compactor = ModReflect.FindType("MaterialCompactorHelper");
+                nativeUnits = compactor == null
                     ? null
-                    : BindCount(AccessTools.Method("MaterialCompactorHelper:UnitsOf", countSignature));
+                    : BindCount(ModReflect.Target(compactor, "UnitsOf", countSignature) as MethodInfo);
                 nativeUses = BindCount(AccessTools.Method(typeof(MachineProgressHelper), "UsesOf", countSignature));
                 var cycle = WorkshopChemistry.FindCallbackWithCall(factory, quality);
                 patches.Patch(get, prefix: Hook(nameof(SelectIngredients)));

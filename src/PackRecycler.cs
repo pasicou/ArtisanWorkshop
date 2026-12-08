@@ -31,13 +31,14 @@ namespace ArtisanWorkshop
         {
             if (harmony != null) return;
             // The original recycler on older game builds can have a different factory and no night hook.
-            if (AccessTools.TypeByName("RecyclerHelper") == null) return;
-            var run = AccessTools.Method("RecyclerHelper:RunNight", new[]
+            var recycler = ModReflect.FindType("RecyclerHelper");
+            if (recycler == null) return;
+            var run = ModReflect.Target(recycler, "RunNight", new[]
             {
                 typeof(GameItem), typeof(GameSlotInventory), typeof(GameInventory), typeof(GameInventory), typeof(GameInventory)
-            });
-            var enter = AccessTools.Method("RecyclerHelper:MayEnterInput", new[] { typeof(GameItem), typeof(GameInventory) });
-            findRecipe = AccessTools.Method("RecyclerHelper:FindRecipe", new[] { typeof(GameItem) });
+            }) as MethodInfo;
+            var enter = ModReflect.Target(recycler, "MayEnterInput", new[] { typeof(GameItem), typeof(GameInventory) }) as MethodInfo;
+            findRecipe = ModReflect.Target(recycler, "FindRecipe", new[] { typeof(GameItem) }) as MethodInfo;
             if (run == null || !run.IsStatic || run.ReturnType != typeof(void) ||
                 enter == null || !enter.IsStatic || enter.ReturnType != typeof(bool) ||
                 findRecipe == null || !findRecipe.IsStatic || findRecipe.ReturnType.IsValueType) return;

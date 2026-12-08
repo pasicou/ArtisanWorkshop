@@ -9,12 +9,11 @@ namespace ArtisanWorkshop
 
         internal static void InstallFilamentSpool(Harmony patches)
         {
-            // Resolve the beta-only method without a direct assembly reference.
-            var signature = new[] { typeof(GameItem), typeof(GameItem) };
-            var canUse = AccessTools.Method("MaterialCompactorHelper:CanUseUnitOn", signature);
-            if (canUse == null)
+            var compactor = ModReflect.FindType("MaterialCompactorHelper");
+            if (compactor == null)
                 throw new MissingMethodException("Missing native compacted material targeting callback.");
 
+            var canUse = ModReflect.Target(compactor, "CanUseUnitOn", new[] { typeof(GameItem), typeof(GameItem) });
             patches.Patch(canUse, postfix: HardcoreHook(nameof(CanUseSpoolOnMachine)));
         }
 
