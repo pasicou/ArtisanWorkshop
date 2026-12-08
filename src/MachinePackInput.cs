@@ -30,6 +30,33 @@ namespace ArtisanWorkshop
             return input != null;
         }
 
+        internal static bool TryOpen(GameItem pack, out MachinePackInput input)
+        {
+            input = null;
+            if (pack == null || pack.parentInventory == null ||
+                (pack is GameItemElement element && element.IsDestroyed()) ||
+                !SealedPacks.IsRegisteredSealedId(pack.identifier) ||
+                !GeneralHelper.IsItemEffectivelyOwned(pack) ||
+                !SealedPacks.TryGetPayload(pack, out var payload) || payload.TotalItemCount() <= 0)
+                return false;
+            input = new MachinePackInput(pack, null, payload);
+            return true;
+        }
+
+        internal void SettleProbe(SealedPacks.SealedEntry entry, GameItemElement probe, int initialUnits)
+        {
+            if (probe.IsDestroyed())
+            {
+                Consume(entry, 1);
+                return;
+            }
+            if (probe.unitCount >= initialUnits) return;
+            var remainder = entry.Copy(1);
+            remainder.UnitCount = probe.unitCount;
+            Consume(entry, 1);
+            if (remainder.UnitCount > 0) payload.AddEntry(remainder);
+        }
+
         internal bool Any(Func<GameItem, bool> containerMatch, Func<SealedPacks.SealedEntry, bool> sealedMatch)
         {
             if (Contents != null)

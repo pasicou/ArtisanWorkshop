@@ -86,6 +86,8 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("double-click unpack", DoubleClickUnpack.Uninstall);
             WorkshopDiagnostics.Cleanup("pack count badges", PackCountBadge.Uninstall);
             WorkshopDiagnostics.Cleanup("pack furnace", PackFurnace.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack printer", PackPrinter.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack recycler", PackRecycler.Uninstall);
             WorkshopDiagnostics.Cleanup("pack feed dispenser", PackFeedDispenser.Uninstall);
             WorkshopDiagnostics.Cleanup("blender diagnostics patches", BlenderDiagnostics.Uninstall);
             WorkshopDiagnostics.Cleanup("pack blender", PackBlender.Uninstall);
@@ -197,6 +199,8 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("blender diagnostics patches", BlenderDiagnostics.Install);
             WorkshopDiagnostics.Initialize("pack feed dispenser", PackFeedDispenser.Install);
             WorkshopDiagnostics.Initialize("pack furnace", PackFurnace.Install);
+            WorkshopDiagnostics.Initialize("pack printer", PackPrinter.Install);
+            WorkshopDiagnostics.Initialize("pack recycler", PackRecycler.Install);
             WorkshopDiagnostics.Initialize("pack count badges", PackCountBadge.Install);
             WorkshopDiagnostics.Initialize("pack vending", PackVending.Install);
             WorkshopDiagnostics.Initialize("workshop chem finisher", PackedChemFinisher.Install);

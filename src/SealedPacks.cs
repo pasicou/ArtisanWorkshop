@@ -333,6 +333,7 @@ namespace ArtisanWorkshop
 
         internal static void Uninstall()
         {
+            CloseWithdrawal();
             harmony?.UnpatchAll(PatchId);
             harmony = null;
             Baselines.Clear();
@@ -346,7 +347,7 @@ namespace ArtisanWorkshop
             pack.activateDefault = false;
             pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
-            pack.onActivateSlotItemFunc = (item, _, __) => TryUnpack(item);
+            pack.onActivateSlotItemFunc = (item, _, __) => OpenWithdrawalWindow(item);
         }
 
         internal static bool IsRegisteredSealedId(string id) =>
@@ -507,6 +508,7 @@ namespace ArtisanWorkshop
         {
             var entry = CaptureItem(item, quantity, preservePosition: false);
             entry.Descendants = CaptureDescendants(item);
+            entry.OccupiedCells = item.modifiedShape == null ? 0 : GridPacking.GetArea(item.modifiedShape);
             return entry;
         }
 
@@ -958,50 +960,63 @@ namespace ArtisanWorkshop
                 TryGetPayload(pack, out payload) && payload.TotalItemCount() > 0;
         }
 
-        internal static void TryUnpack(GameItem pack)
+        private static bool TryWithdraw(GameItem pack, SealedPayload payload,
+            IEnumerable<SealedEntry> entries, int quantity)
         {
-            if (!TryGetUnpackablePayload(pack, out var payload)) return;
             long started = Stopwatch.GetTimestamp();
 
             var destinations = BuildDestinations(pack);
             if (destinations.Count == 0)
             {
                 WorkshopDiagnostics.Record($"sealed unpack blocked id={pack.identifier} reason=no-destination");
-                return;
+                return false;
             }
 
-            var created = new List<GameItem>(payload.TotalItemCount());
+            var created = new List<GameItem>(quantity);
+            var removed = new Dictionary<SealedEntry, int>();
             bool committed = false;
             unpacking = true;
             try
             {
-                foreach (SealedEntry entry in payload.Entries)
+                foreach (SealedEntry entry in entries)
                 {
-                    for (int i = 0; i < entry.Quantity; i++)
+                    int count = Math.Min(entry.Quantity, quantity - created.Count);
+                    if (count <= 0) break;
+                    removed.Add(entry, count);
+                    for (int i = 0; i < count; i++)
                     {
                         GameItem item = InstantiateEntry(entry, isOwned: true);
                         if (item == null)
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=missing-item");
-                            return;
+                            return false;
                         }
                         created.Add(item);
                         if (!TryPlaceItem(destinations, item))
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=no-space");
-                            return;
+                            return false;
                         }
                     }
                 }
 
+                if (created.Count != quantity || !TryGetPayload(pack, out var current) ||
+                    !ReferenceEquals(current, payload)) return false;
+                var remainder = new SealedPayload();
+                foreach (SealedEntry entry in payload.Entries)
+                {
+                    removed.TryGetValue(entry, out int count);
+                    if (entry.Quantity > count) remainder.AddEntry(entry.Copy(entry.Quantity - count));
+                }
+                if (remainder.TotalItemCount() == 0) pack.Destroy();
+                else WritePayload(pack, remainder);
                 committed = true;
-                pack.Destroy();
             }
             catch (Exception error)
             {
                 WorkshopDiagnostics.Record($"sealed unpack exception id={pack.identifier} type={error.GetType().Name}");
                 Debug.LogWarning("[ArtisanWorkshop] Sealed unpack failed: " + error.Message);
-                return;
+                return false;
             }
             finally
             {
@@ -1026,6 +1041,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Record($"sealed unpack id={pack.identifier} contents={created.Count}");
             Debug.Log(FormattableString.Invariant(
                 $"[ArtisanWorkshop] Unpack mode=sealed id={pack.identifier} items={created.Count} entries={payload.Entries.Count} unpackMs={unpackMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
+            return true;
         }
 
         private static List<GraphNodeStorage> BuildDestinations(GameItem pack)
@@ -1047,7 +1063,8 @@ namespace ArtisanWorkshop
 
         private static void AddDestination(List<GraphNodeStorage> destinations, GraphNodeStorage candidate, GameItem pack)
         {
-            if (candidate == null || ReferenceEquals(candidate, pack)) return;
+            if (candidate == null || ReferenceEquals(candidate, pack) ||
+                (candidate is GameInventory inventory && PackagingMachine.IsPackingInput(inventory))) return;
             if (!destinations.Contains(candidate)) destinations.Add(candidate);
         }
 
@@ -1056,7 +1073,8 @@ namespace ArtisanWorkshop
             foreach (GraphNodeStorage destination in destinations)
             {
                 SlotMarker slot = destination.TryFindOneValidInventorySlot(item);
-                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null)
+                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null ||
+                    PackagingMachine.IsPackingInput(slot.inventory))
                     continue;
                 int count = item.unitCount;
                 if (slot.TryAcceptOnce(count) == count && ReferenceEquals(item.parentInventory, slot.inventory))

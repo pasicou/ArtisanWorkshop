@@ -99,6 +99,14 @@
       "text": "Włóż źródło zasilania zapewniające co najmniej 2 energii na paczkę."
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "Pola"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "Wyjmij"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "Warsztat"
     },

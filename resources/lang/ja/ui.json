@@ -99,6 +99,14 @@
       "text": "1梱包につき2エネルギー以上供給できる電源を入れてください。"
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "マス"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "取り出す"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "工房製作"
     },

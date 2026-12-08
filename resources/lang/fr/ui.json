@@ -99,6 +99,14 @@
       "text": "Insérez une source d'alimentation fournissant au moins 2 d'énergie par colis."
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "Cases"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "Retirer"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "Atelier"
     },

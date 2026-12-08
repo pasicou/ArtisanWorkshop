@@ -99,6 +99,14 @@
       "text": "打包需要可供电的电源，每包耗电 2 点。"
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "占格"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "取出"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "工坊制作"
     },
