@@ -51,6 +51,10 @@
       "text": "Actívalo para sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base y 600 mL de coagulante de grasas. Deja espacio para los cuatro."
     },
     {
+      "key": "item_common_chem_pack_beta_desc",
+      "text": "Actívalo para sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base, 600 mL de coagulante de grasas y 4 frascos pequeños de cada uno: azufre y cultivo catalítico. Deja espacio para los 12 recipientes."
+    },
+    {
       "key": "item_large_alcohol_bottle_name",
       "text": "Bote grande de alcohol"
     },
@@ -73,6 +77,10 @@
     {
       "key": "item_restricted_chem_pack_desc",
       "text": "Actívalo para sacar 2 L de solución de n-metilol y 1 L de agente reductor. Deja espacio para ambos."
+    },
+    {
+      "key": "item_restricted_chem_pack_beta_desc",
+      "text": "Actívalo para sacar 2 L de solución de N-metilol, 1 L de agente reductor y 4 frascos pequeños de salitre. Deja espacio para los seis recipientes."
     },
     {
       "key": "item_large_precursor_bottle_name",

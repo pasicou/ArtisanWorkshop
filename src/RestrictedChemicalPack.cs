@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using HarmonyLib;
 
 namespace ArtisanWorkshop
 {
@@ -9,21 +11,29 @@ namespace ArtisanWorkshop
         internal const int InputCount = 4;
         internal const string PrecursorId = ModEntry.Id + "_large_precursor_bottle";
         internal const string ReducingAgentId = ModEntry.Id + "_large_reducing_agent_bottle";
+        private static readonly Func<GameItem> SaltpeterFactory = ResolveNativeBottle("CreateSaltpeterBottle");
+
+        internal static string Description() => SaltpeterFactory != null
+            ? Loc.Get("item_restricted_chem_pack_beta_desc",
+                "激活后取出一瓶 2 L N-羟甲基碱溶液、一瓶 1 L 还原剂与 4 小瓶硝石。请先留出 6 瓶的空间。",
+                "Activate to unpack a 2 L N-methylol base bottle, a 1 L reducing agent bottle, and four small bottles of saltpeter. Leave room for all six.")
+            : Loc.Get("item_restricted_chem_pack_desc",
+                "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
+                "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both.");
 
         internal static GameItem Create()
         {
             GameItem pack = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(pack, "restricted_chemical_pack");
             pack.name = Loc.Get("item_restricted_chem_pack_name", "专业化学用品（管制）", "Pro Restricted Chemical Supplies");
-            pack.shortDescription = Loc.Get("item_restricted_chem_pack_desc",
-                "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
-                "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both.");
+            pack.shortDescription = Description();
             pack.SetGameItemType("CHEMICAL_SUPPLIES");
             ContrabandHelper.InitContrabandItem(pack, 2);
             pack.SetValue(100L * InputCount);
             pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
-            pack.onActivateSlotItemFunc = (item, _, __) => ConfirmOrUnpack(item, () => Unpack(item));
+            pack.onActivateSlotItemFunc = (item, _, __) =>
+                ConfirmOrUnpack(item, () => UnpackBottles(item, CreateBottles));
             return pack;
         }
 
@@ -80,38 +90,65 @@ namespace ArtisanWorkshop
                 () => { prompt.ClosePanel(); unpack(); }, () => prompt.ClosePanel());
         }
 
-        private static void Unpack(GameItem pack)
+        private static bool CreateBottles(List<GameItem> bottles) =>
+            TryAddFilledBottle(bottles, PrecursorId, PreBuildChemHelper.CreateFantaPrecusorBottle) &&
+            TryAddFilledBottle(bottles, ReducingAgentId, PreBuildChemHelper.CreateReducingAgentBottle) &&
+            (SaltpeterFactory == null || TryAddNativeBottles(bottles, SaltpeterFactory, InputCount));
+
+        internal static Func<GameItem> ResolveNativeBottle(string name)
+        {
+            var factory = AccessTools.Method(typeof(PreBuildChemHelper), name, Type.EmptyTypes);
+            return factory != null && factory.IsStatic && factory.ReturnType == typeof(GameItem)
+                ? (Func<GameItem>)factory.CreateDelegate(typeof(Func<GameItem>))
+                : null;
+        }
+
+        internal static void UnpackBottles(GameItem pack, Func<List<GameItem>, bool> createBottles)
         {
             if (!CanUnpack(pack)) return;
 
-            GameItem precursor = null;
-            GameItem reducingAgent = null;
+            var bottles = new List<GameItem>();
             bool placed = false;
             try
             {
-                precursor = DirectoryMaster.Item(PrecursorId);
-                reducingAgent = DirectoryMaster.Item(ReducingAgentId);
-                if (precursor == null || reducingAgent == null) return;
-
-                if (!FillFromNativeBottle(precursor, PreBuildChemHelper.CreateFantaPrecusorBottle()) ||
-                    !FillFromNativeBottle(reducingAgent, PreBuildChemHelper.CreateReducingAgentBottle())) return;
-                CopyStolenHeat(pack, precursor, reducingAgent);
-
-                placed = TryPlaceBottle(pack, precursor) && TryPlaceBottle(pack, reducingAgent);
-                if (placed) pack.Destroy();
+                if (!createBottles(bottles)) return;
+                CopyStolenHeat(pack, bottles);
+                foreach (GameItem bottle in bottles)
+                    if (!TryPlaceBottle(pack, bottle)) return;
+                pack.Destroy();
+                placed = true;
             }
             finally
             {
                 // A generated bottle can safely be removed even after it has been placed.
                 if (!placed)
-                {
-                    precursor?.Destroy();
-                    reducingAgent?.Destroy();
-                }
+                    foreach (GameItem bottle in bottles)
+                        bottle.Destroy();
             }
         }
 
-        internal static bool FillFromNativeBottle(GameItem bottle, GameItem sample)
+        internal static bool TryAddNativeBottles(List<GameItem> bottles, Func<GameItem> factory, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                GameItem bottle = factory();
+                if (bottle == null) return false;
+                bottles.Add(bottle);
+            }
+            return true;
+        }
+
+        internal static bool TryAddFilledBottle(List<GameItem> bottles, string id, Func<GameItem> sampleFactory,
+            string name = null)
+        {
+            GameItem bottle = DirectoryMaster.Item(id);
+            if (bottle == null) return false;
+            bottles.Add(bottle);
+            if (name != null) bottle.name = name;
+            return FillFromNativeBottle(bottle, sampleFactory());
+        }
+
+        private static bool FillFromNativeBottle(GameItem bottle, GameItem sample)
         {
             if (sample == null) return false;
             try
@@ -136,15 +173,15 @@ namespace ArtisanWorkshop
             }
         }
 
-        internal static void CopyStolenHeat(GameItem pack, params GameItem[] bottles)
+        private static void CopyStolenHeat(GameItem pack, List<GameItem> bottles)
         {
             if (!StolenHelper.IsStolenItem(pack)) return;
             int heat = StolenHelper.GetFoundChance(pack);
             foreach (GameItem bottle in bottles)
-                if (bottle != null) StolenHelper.SetHeat(bottle, heat);
+                StolenHelper.SetHeat(bottle, heat);
         }
 
-        internal static bool TryPlaceBottle(GameItem pack, GameItem bottle)
+        private static bool TryPlaceBottle(GameItem pack, GameItem bottle)
         {
             if (PackagingMachine.TryMoveWholeItem(pack.parentInventory, bottle)) return true;
             var store = EmporiumEntry.Instance;

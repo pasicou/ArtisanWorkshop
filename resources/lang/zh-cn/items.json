@@ -51,6 +51,10 @@
       "text": "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。"
     },
     {
+      "key": "item_common_chem_pack_beta_desc",
+      "text": "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液、一瓶 600 mL 脂合剂，以及硫磺和催化培养物各 4 小瓶。请先留出 12 瓶的空间。"
+    },
+    {
       "key": "item_large_alcohol_bottle_name",
       "text": "一大瓶酒精"
     },
@@ -73,6 +77,10 @@
     {
       "key": "item_restricted_chem_pack_desc",
       "text": "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。"
+    },
+    {
+      "key": "item_restricted_chem_pack_beta_desc",
+      "text": "激活后取出一瓶 2 L N-羟甲基碱溶液、一瓶 1 L 还原剂与 4 小瓶硝石。请先留出 6 瓶的空间。"
     },
     {
       "key": "item_large_precursor_bottle_name",

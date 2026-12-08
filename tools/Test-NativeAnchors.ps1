@@ -49,14 +49,19 @@ function Find-NativeCallback($Factory, [string]$Anchor) {
     $callbacks[0]
 }
 
-function Test-TooltipEstimate($Body, [string]$ValueSignature) {
+function Test-TooltipEstimate($Body, [string]$ValueSignature, [bool]$CachedHover) {
     $code = $Body.Instructions
     $calls = @(Find-Calls $Code 'GameItem::GetCurrentValue' -Signature $ValueSignature)
     $arguments = @('Ldarg_0', 'Ldc_I4_0', 'Ldc_I4_1', 'Ldc_I4_1', 'Ldc_I4_0', 'Ldc_I4_0', 'Conv_I8')
-    Confirm-Anchor ($calls.Count -eq 3 -and $calls[0] -ge $arguments.Count) 'basic tooltip estimate call count'
+    $expectedCalls = if ($CachedHover) { 1 } else { 3 }
+    Confirm-Anchor ($calls.Count -eq $expectedCalls -and $calls[0] -ge $arguments.Count) 'basic tooltip estimate call count'
     foreach ($call in $calls) {
         $before = ($Code[($call - $arguments.Count)..($call - 1)] | ForEach-Object { $_.OpCode.Code }) -join ','
         Confirm-Anchor ($Code[$call].OpCode.Code -eq 'Call' -and $before -ceq ($arguments -join ',')) 'basic tooltip estimate arguments'
+    }
+    if ($CachedHover) {
+        Test-CachedTooltipEstimate $Body $calls[0] $arguments.Count
+        return
     }
     $first, $second, $third = $calls
     $secondStart = $second - $arguments.Count
@@ -85,18 +90,73 @@ function Test-TooltipEstimate($Body, [string]$ValueSignature) {
     }
 }
 
+function Test-CachedTooltipEstimate($Body, [int]$Call, [int]$ArgumentCount) {
+    $code = $Body.Instructions
+    $store = $code[$Call + 1]
+    $load = $code[$Call + 2]
+    $compare = $code[$Call + 6]
+    Confirm-Anchor ($store.OpCode.Code -in 'Stloc', 'Stloc_S' -and
+        $load.OpCode.Code -in 'Ldloc', 'Ldloc_S' -and $store.Operand -eq $load.Operand -and
+        $store.Operand.VariableType.FullName -ceq 'System.Int64' -and
+        $code[$Call + 3].OpCode.Code -in 'Brfalse', 'Brfalse_S' -and
+        $code[$Call + 4].OpCode.Code -eq 'Ldloc_2' -and $code[$Call + 5].OpCode.Code -eq 'Ldloc_3' -and
+        $Body.Variables[2].VariableType.FullName -ceq 'System.Int64' -and
+        $Body.Variables[3].VariableType.FullName -ceq 'System.Int64' -and
+        $compare.OpCode.Code -in 'Beq', 'Beq_S') 'cached tooltip estimate local and barter comparison'
+
+    $line = $code.IndexOf($compare.Operand)
+    Confirm-Anchor ($line -ge $Call + 8 -and $line + 12 -lt $code.Count -and
+        $code[$line].OpCode.Code -eq 'Ldloc_1' -and $code[$line + 1].Operand -ceq 'mech_tooltip_est_value' -and
+        ($line + 12) -in @(Find-Calls $code 'GameItem::GetBaseValue') -and
+        $code[$line - 1].OpCode.Code -in 'Br', 'Br_S') 'cached tooltip estimate line'
+    $purchase = $code.IndexOf($code[$line - 1].Operand)
+    Confirm-Anchor ($purchase -ge $line + 13 -and $purchase + 3 -lt $code.Count -and
+        $code[$purchase].OpCode.Code -in 'Ldloc', 'Ldloc_S', 'Ldloc_0', 'Ldloc_1', 'Ldloc_2', 'Ldloc_3' -and
+        $code[$purchase + 1].OpCode.Code -in 'Brfalse', 'Brfalse_S' -and
+        $code[$purchase + 3].Operand -ceq 'mech_tooltip_bought_at') 'cached tooltip purchase-history branch'
+
+    $targets = @($code | ForEach-Object { $_.Operand } | Where-Object { $_ -is [DseCecil.Cil.Instruction] })
+    $rewritten = $code[($Call - $ArgumentCount)..$purchase]
+    $inside = $rewritten | Select-Object -Skip 1 | Where-Object { $_ -ne $code[$line] -and $_ -ne $code[$purchase] }
+    Confirm-Anchor (@($targets | Where-Object { $_ -eq $code[$line] }).Count -eq 1 -and
+        @($inside | Where-Object { $_ -in $targets }).Count -eq 0) 'cached tooltip has no other branch into the rewritten block'
+    foreach ($handler in $Body.ExceptionHandlers) {
+        $boundaries = @($handler.TryStart, $handler.TryEnd, $handler.FilterStart, $handler.HandlerStart,
+            $handler.HandlerEnd, $handler.HandlerEnd.Previous)
+        Confirm-Anchor (@($boundaries | Where-Object { $_ -in $rewritten }).Count -eq 0) 'cached tooltip has no exception boundaries in the rewritten block'
+    }
+}
+
 $native = [DseCecil.ModuleDefinition]::ReadModule((Join-Path $ManagedPath 'Assembly-CSharp.dll'))
 try {
     $itemValueSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Int64'
     $itemAndBoolean = 'GameItem,System.Boolean'
 
-    $hover = (Get-NativeMethod ($native.GetType('ItemTooltipHandler')) OnEventUpdate -Signature '').Body.Instructions
+    $handlerType = $native.GetType('ItemTooltipHandler')
+    $hover = (Get-NativeMethod $handlerType OnEventUpdate -Signature '').Body.Instructions
+    $cachedHover = @(Find-Calls $hover 'ItemTooltipHandler::BuildOrReuseTooltip' -Signature 'TooltipListener').Count -eq 1
+    if ($cachedHover) {
+        $builder = Get-NativeMethod $handlerType BuildOrReuseTooltip -Signature 'TooltipListener'
+        Confirm-Anchor ($builder.HasThis -and $builder.ReturnType.FullName -ceq 'RichText') 'cached hover builder signature'
+        $hover = $builder.Body.Instructions
+    }
     foreach ($target in 'GetTooltip', 'GetTooltipAdvanced') {
         $calls = @(Find-Calls $hover "TooltipListener::$target")
         Confirm-Anchor ($calls.Count -eq 1 -and $hover[$calls[0]].OpCode.Code -eq 'Callvirt') "item hover $target virtual call"
     }
     $tooltip = Get-NativeMethod ($native.GetType('GameItemElement')) GetTooltipBasic -Signature ''
-    Test-TooltipEstimate $tooltip.Body $itemValueSignature
+    Test-TooltipEstimate $tooltip.Body $itemValueSignature $cachedHover
+
+    $chemicalFactories = @('CreateSulfurBottle', 'CreateCatalyticCultureBottle', 'CreateSaltpeterBottle')
+    $chemHelper = $native.GetType('PreBuildChemHelper')
+    $nativeFactories = @($chemHelper.Methods | Where-Object { $_.Name -cin $chemicalFactories -and $_.Parameters.Count -eq 0 })
+    if ($cachedHover -or $nativeFactories.Count -gt 0) {
+        Confirm-Anchor ($nativeFactories.Count -eq $chemicalFactories.Count) 'chemical supply bottle factories'
+        foreach ($name in $chemicalFactories) {
+            $factory = Get-NativeMethod $chemHelper $name -Signature ''
+            Confirm-Anchor ($factory.IsStatic -and $factory.ReturnType.FullName -ceq 'GameItem') "$name factory signature"
+        }
+    }
 
     $cartel = Get-NativeMethod ($native.GetType('StoreClientListCartel')) CreateCartelHandlerWeekly
     $delivery = Find-NativeCallback $cartel 'EmporiumEntry::GetCountersItems'
