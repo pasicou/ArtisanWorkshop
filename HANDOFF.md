@@ -17,7 +17,7 @@
 
 ## 0.2.6 工业容量发布候选
 
-- 打包机公告按当前存档和清单版本记录已读，旧版一次性记录不用于新公告。使用原版双按钮确认框，红字说明 beta 压缩品的背景，左下打开带主要变化和完整条目的滚动日志。[安装 ZIP](../publish/ArtisanWorkshop/prepared-notice/0.2.6/ArtisanWorkshop-v0.2.6.zip) · [同包验收](../publish/ArtisanWorkshop/prepared-notice/0.2.6/acceptance.md)。之前的工业容量候选留存为对照。
+- 打包机公告按当前存档和清单版本记录已读，旧版一次性记录不用于新公告。使用原版双按钮确认框，红字说明 beta 压缩品的背景，左下打开带主要变化和完整条目的滚动日志。[安装 ZIP](../publish/ArtisanWorkshop/prepared-tooltip/0.2.6/ArtisanWorkshop-v0.2.6.zip) · [同包验收](../publish/ArtisanWorkshop/prepared-tooltip/0.2.6/acceptance.md)。中文版散件的可打包悬停行简化为「【可打包】：24 件/包」等。之前的候选留存为对照。
 
 - 普通与密封共用配方件数。金属螺丝、线缆、打印耗材每包 24 件，普通电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。普通包继续移动实际原件到实体库存，内格保留 6 格宽并分别扩为 6×16 和 6×12。旧包 ID、原版读档还原入口与保存格位的处理沿用。密封包首件成包，旧包可按新上限补装。
 - 正式 Build `26525552` 的原版图集已用来生成和校验 290 条固定布局。八语运行手册、工业图鉴和中英工坊介绍已同步当前容量与用法。用独立[安装 ZIP](../publish/ArtisanWorkshop/prepared-capacity/0.2.6/ArtisanWorkshop-v0.2.6.zip)和[同包验收](../publish/ArtisanWorkshop/prepared-capacity/0.2.6/acceptance.md)接续。旧 0.2.6 候选在原目录保留。本机正式版和 open_beta 的同包实机与 F8 待登记。
