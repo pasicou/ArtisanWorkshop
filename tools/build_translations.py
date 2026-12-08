@@ -701,6 +701,16 @@ STRINGS = {
         "ru": "Активируйте, чтобы достать 2 л алкоголя, 1 л кислотного раствора, 1 л щелочного раствора и 600 мл жиросвязывающего агента. Освободите место для всех четырёх.",
         "es": "Actívalo para sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base y 600 mL de coagulante de grasas. Deja espacio para los cuatro.",
     }),
+    "item_common_chem_pack_beta_desc": ("items", {
+        "zh-cn": "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液、一瓶 600 mL 脂合剂，以及硫磺和催化培养物各 4 小瓶。请先留出 12 瓶的空间。",
+        "en-us": "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, a 600 mL lipobond bottle, and four small bottles each of sulfur and catalytic culture. Leave room for all 12.",
+        "fr": "Activez pour obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique, 600 mL d'agent lipo-agglomérant, ainsi que 4 petits flacons de soufre et 4 de culture catalytique. Prévoyez de la place pour les 12 flacons.",
+        "de": "Aktivieren, um 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder und je 4 kleine Flaschen Schwefel und katalytische Kultur auszupacken. Platz für alle 12 Flaschen freihalten.",
+        "ja": "起動するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mL、硫黄と触媒培養物の小瓶各4本を取り出します。合計12本分の空きが必要です。",
+        "pl": "Aktywuj, aby wypakować 2 L alkoholu, 1 L roztworu kwasowego, 1 L zasadowego, 600 mL czynnika wiążącego lipidy oraz po 4 małe butelki siarki i kultury katalitycznej. Zostaw miejsce na wszystkie 12 butelek.",
+        "ru": "Активируйте, чтобы достать 2 л алкоголя, 1 л кислотного раствора, 1 л щелочного раствора, 600 мл жиросвязывающего агента и по 4 маленьких флакона серы и каталитической культуры. Освободите место для всех 12 ёмкостей.",
+        "es": "Actívalo para sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base, 600 mL de coagulante de grasas y 4 frascos pequeños de cada uno: azufre y cultivo catalítico. Deja espacio para los 12 recipientes.",
+    }),
     "item_large_alcohol_bottle_name": ("items", {
         "zh-cn": "一大瓶酒精",
         "en-us": "Large Alcohol Bottle",
@@ -760,6 +770,16 @@ STRINGS = {
         "pl": "Aktywuj, aby wypakować 2 L bazy N-metylolowej i 1 L reduktora. Zostaw miejsce na obie butelki.",
         "ru": "Активируйте, чтобы достать 2 л N-метилолового основания и 1 л восстановителя. Освободите место для обеих.",
         "es": "Actívalo para sacar 2 L de solución de n-metilol y 1 L de agente reductor. Deja espacio para ambos.",
+    }),
+    "item_restricted_chem_pack_beta_desc": ("items", {
+        "zh-cn": "激活后取出一瓶 2 L N-羟甲基碱溶液、一瓶 1 L 还原剂与 4 小瓶硝石。请先留出 6 瓶的空间。",
+        "en-us": "Activate to unpack a 2 L N-methylol base bottle, a 1 L reducing agent bottle, and four small bottles of saltpeter. Leave room for all six.",
+        "fr": "Activez pour obtenir 2 L de N-méthylol basique, 1 L d'agent réducteur et 4 petits flacons de salpêtre. Prévoyez de la place pour les six flacons.",
+        "de": "Aktivieren, um 2 L N-Methylol-Base, 1 L Reduktionsmittel und 4 kleine Flaschen Salpeter auszupacken. Platz für alle sechs Flaschen freihalten.",
+        "ja": "起動するとN-メチロール塩基2L、還元剤1L、硝石の小瓶4本を取り出します。合計6本分の空きが必要です。",
+        "pl": "Aktywuj, aby wypakować 2 L bazy N-metylolowej, 1 L reduktora i 4 małe butelki saletry. Zostaw miejsce na wszystkie sześć butelek.",
+        "ru": "Активируйте, чтобы достать 2 л N-метилолового основания, 1 л восстановителя и 4 маленьких флакона селитры. Освободите место для всех шести ёмкостей.",
+        "es": "Actívalo para sacar 2 L de solución de N-metilol, 1 L de agente reductor y 4 frascos pequeños de salitre. Deja espacio para los seis recipientes.",
     }),
     "item_large_precursor_bottle_name": ("items", {
         "zh-cn": "大号N-羟甲基碱溶液瓶",

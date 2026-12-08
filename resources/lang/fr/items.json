@@ -51,6 +51,10 @@
       "text": "Activez pour obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique et 600 mL d'agent lipo-agglomérant. Prévoyez de la place pour les quatre."
     },
     {
+      "key": "item_common_chem_pack_beta_desc",
+      "text": "Activez pour obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique, 600 mL d'agent lipo-agglomérant, ainsi que 4 petits flacons de soufre et 4 de culture catalytique. Prévoyez de la place pour les 12 flacons."
+    },
+    {
       "key": "item_large_alcohol_bottle_name",
       "text": "Grande bouteille d'alcool"
     },
@@ -73,6 +77,10 @@
     {
       "key": "item_restricted_chem_pack_desc",
       "text": "Activez pour obtenir 2 L de N-Methylol basique et 1 L d'agent réducteur. Prévoyez de la place pour les deux."
+    },
+    {
+      "key": "item_restricted_chem_pack_beta_desc",
+      "text": "Activez pour obtenir 2 L de N-méthylol basique, 1 L d'agent réducteur et 4 petits flacons de salpêtre. Prévoyez de la place pour les six flacons."
     },
     {
       "key": "item_large_precursor_bottle_name",

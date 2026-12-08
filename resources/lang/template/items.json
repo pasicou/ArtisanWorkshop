@@ -51,6 +51,10 @@
       "text": "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, and a 600 mL lipobond bottle. Leave room for all four."
     },
     {
+      "key": "item_common_chem_pack_beta_desc",
+      "text": "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, a 600 mL lipobond bottle, and four small bottles each of sulfur and catalytic culture. Leave room for all 12."
+    },
+    {
       "key": "item_large_alcohol_bottle_name",
       "text": "Large Alcohol Bottle"
     },
@@ -73,6 +77,10 @@
     {
       "key": "item_restricted_chem_pack_desc",
       "text": "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both."
+    },
+    {
+      "key": "item_restricted_chem_pack_beta_desc",
+      "text": "Activate to unpack a 2 L N-methylol base bottle, a 1 L reducing agent bottle, and four small bottles of saltpeter. Leave room for all six."
     },
     {
       "key": "item_large_precursor_bottle_name",

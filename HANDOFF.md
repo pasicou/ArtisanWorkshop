@@ -1,20 +1,20 @@
 # 匠作工坊 · 交接
 
-更新于 2026-12-02。工作目录：`D:\work\G\DSH-Mods\匠作工坊`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md) · [本轮对话归档](对话归档-2026-11-24.md)。
+更新于 2026-12-08。工作目录：`D:\work\G\DSH-Mods\匠作工坊`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md) · [本轮对话归档](对话归档-2026-11-24.md)。
 
-## 2026-12-08 open-beta 耗材卷交接
+## 2026-12-08 正式版与 open-beta 共用 DLL
 
-继续开发请打开本地分支 `codex/artisan-open-beta` 的独立工作树 `C:/Users/Pasicou.DESKTOP-AL0VLQ2/.codex/worktrees/artisan-open-beta/DSH-Mods`。主目录 `D:/work/G/DSH-Mods` 在 `main`，含其他未提交工作。共同基线为 `8925191`，第一版耗材卷适配为 `83e1db6`。当前分支已简化机身升级，后续从分支最新提交接续。
+继续开发请打开本地分支 `codex/artisan-open-beta` 的独立工作树 `C:/Users/Pasicou.DESKTOP-AL0VLQ2/.codex/worktrees/artisan-open-beta/DSH-Mods`，从分支最新提交接续。共同基线为 `8925191`，第一版耗材卷适配为 `83e1db6`。
 
 - 原版水箱升级检查归属与目标条件。工坊沿用机身使用和原版节材，另按升级阶段、材料类别、纯度、剩余进度判定。机身直接接受原版耗材卷分出的一份散件，整卷只参与目标判定，逐份扣料、节材及末份销毁由原版处理。
-- 本轮测试包位于 `D:/work/G/DSH-Mods/匠作工坊/dist/open-beta-filament-spool-test/ArtisanWorkshop`。本机 beta Build `27211094`，游戏版本 `1.0.1.2`。下一步按[双版本回归用例](回归用例.md#正式版与-open-beta-共用一个-dll)实机验证耗材卷、散件和堆叠材料，记录结果后再决定合并。正式版候选仍在主分支。
-- beta 的容器悬停估价补丁和固定箱布局表校验另待适配。官方耗材卷、螺丝盒、垃圾块各容纳 20 份，工坊商品包装改版仍是预告。进度见[当前待办](当前待办.md)与[回归用例](回归用例.md)。
+- 本轮测试包位于 `D:/work/G/DSH-Mods/匠作工坊/dist/open-beta-shared-dll-test/ArtisanWorkshop`。本机 beta Build `27211094`，游戏版本 `1.0.1.2`。共用 DLL 按原版方法签名切换悬停入口，打包表包含两版共 280 条固定布局。
+- beta 基础专业化学用品拆出四个原有大瓶及硫磺、催化培养物各四个原版小瓶。管制用品拆出两个原有大瓶及四个原版硝石小瓶。三种小瓶的合并大瓶方案等新贴图。按[双版本回归用例](回归用例.md#正式版与-open-beta-共用一个-dll)登记测试和 F8 扫描结果。正式 Build `26525552` 的原版安装需另备。
 
 ## 当前版本与验收
 
-- 2026-12-08 包装改版预告已加入[打包机测试包](dist/packaging-change-notice-test/ArtisanWorkshop)。新旧档首次打开普通或硬核打包机时提示未来改版前备份，确认后随存档保存。open-beta Build 27211094 已编译，八语公告及离线权限检查通过。整包预检仍有两处与现有 0.2.5 基线的差异：固定布局复算 279 条（原 273 条），悬停 `GetTooltip` 调用校验失败。见[待实机项目](当前待办.md#打包机包装改版预告)。
+- 2026-12-08 包装改版预告已加入[打包机测试包](dist/packaging-change-notice-test/ArtisanWorkshop)。新旧档首次打开普通或硬核打包机时提示未来改版前备份，确认后随存档保存。八语公告及离线权限检查通过，布局表和悬停预检从共用 DLL 测试包接续。见[待实机项目](当前待办.md#打包机包装改版预告)。
 
-- **0.2.5 工坊更新包已准备**（2026-12-08，条目 `3844812991`）。三种罗非鱼卵分品种每盒 9 件，同种受精与未受精可混装。荧光莓每桶 9 件，鱼类边角料每堆 6 件。五种贴图、八语名称及 32 页图鉴已随包，日语版已从 ZIP 核对。本机订阅清单为 0.2.4。候选 `ArtisanWorkshop-0.2.5-26525552-3104DB5A706E3246` 由 `2c1c377` 构建，165 个运行文件和 ZIP 已校验，离线权限扫描通过 1400 个方法体。实机、F8 扫描和上传待做。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.5/ArtisanWorkshop-v0.2.5.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.5/acceptance.md)和[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.5/upload-update.vdf)。
+- **本机订阅已同步到 0.2.5**（2026-12-08，条目 `3844812991`），165 个运行文件与正式候选一致。三种罗非鱼卵分品种每盒 9 件，同种受精与未受精可混装。荧光莓每桶 9 件，鱼类边角料每堆 6 件。五种贴图、八语名称及 32 页图鉴已随包，日语版已从 ZIP 核对。候选 `ArtisanWorkshop-0.2.5-26525552-3104DB5A706E3246` 由 `2c1c377` 构建，ZIP 已校验，离线权限扫描通过 1400 个方法体。实机与 F8 结果待登记。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.5/ArtisanWorkshop-v0.2.5.zip)和[同包验收](../publish/ArtisanWorkshop/prepared/0.2.5/acceptance.md)。
 
 - **空包商品分类候选**（2026-12-08）。普通和密封目录空壳均无商品分类，实际生产恢复分类及原版许可证。普通包保留时可重新装填，旧档确认空壳后清除遗留分类。构建及离线检查通过，实机共装待验。见[独立测试目录](dist/empty-pack-catalog-test/ArtisanWorkshop)和[验收项](当前待办.md#当前测试包实机验收)。
 
