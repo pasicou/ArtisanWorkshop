@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nŚwieże mięso, filety, węgorz i część plonów łączą różne rozmiary od 90% zapełnienia.\nNp. 6×6 wymaga min. 33 pól, 4×4 węgorz min. 15; przy remisie pierwszeństwo mają większe sztuki."
+      "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nZwykłe mieszane paczki wymagają 90% zapełnienia. Paczki szczelne liczą zajęte pola.\n\nOba rodzaje paczek mieszczą po 24 śruby, przewody lub filament, albo po 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
     },
     {
       "key": "guide.text.qs_h3",
@@ -108,7 +108,7 @@
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Przełącznik jest w maszynie pod pakowaniem automatycznym. Działa od razu na nowe paczki z maszyny, wykańczacza chemicznego i od gości. Użyj zapieczętowanej paczki, aby rozpakować wszystko, gdy jest miejsce."
+      "text": "Pod pakowaniem automatycznym. Jedna sztuka wystarczy. Uzupełniaj częściowe paczki w wyjściu. Po aktywacji wybierz rozmiar i liczbę sztuk. Ustawienie rozmiaru ogranicza uzupełnianie do pasujących rzeczy."
     },
     {
       "key": "guide.text.st_4",

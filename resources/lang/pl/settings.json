@@ -11,6 +11,14 @@
       "text": "Podnosi o 5% cenę pełnych paczek warsztatu, zwykłych lub zapieczętowanych, sprzedawanych przy ladzie. Działa od razu."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Ryzyko dla paczek kieszonkowca według wartości zestawu"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Dla każdej nowej paczki kieszonkowca łączna wartość bazowa przed rabatami wyznacza jeden poziom ryzyka dla całej zawartości. Wyłącz, aby liczyć wartość każdego przedmiotu osobno."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "ponownego uruchomienia gry"
     },
@@ -67,20 +75,12 @@
       "text": "Po włączeniu nowe paczki wypakowują całą zawartość po dwukliku zamiast otwierać okno; stare paczki działają jak wcześniej. Działa natychmiast."
     },
     {
-      "key": "settings_whole_pack_heat_label",
-      "text": "Ryzyko dla paczek kieszonkowca według wartości zestawu"
-    },
-    {
-      "key": "settings_whole_pack_heat_tip",
-      "text": "Dla każdej nowej paczki kieszonkowca łączna wartość bazowa przed rabatami wyznacza jeden poziom ryzyka dla całej zawartości. Wyłącz, aby liczyć wartość każdego przedmiotu osobno."
-    },
-    {
       "key": "settings_sealed_packs_label",
       "text": "Pieczętuj paczki"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Działa od razu na nowe paczki warsztatowe z maszyny pakującej, wykańczacza chemicznego i od gości. Użyj zapieczętowanej paczki, aby wypakować całą zawartość naraz."
+      "text": "Dotyczy nowych paczek z maszyny, wykańczacza chemicznego i od gości. Aktywuj zapieczętowaną paczkę, aby wybrać rozmiar i liczbę sztuk."
     },
     {
       "key": "settings_discard_empty_label",

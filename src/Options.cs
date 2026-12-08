@@ -279,8 +279,8 @@ namespace ArtisanWorkshop
             "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately.");
 
         internal static string SealedPacksTooltip() => Loc.Get("settings_sealed_packs_tip",
-            "全局设置，立即生效。将打包机、化学压制机和来客新产出的工坊容器包装做成密封包，激活时一次拆出全部内货。",
-            "Applies immediately to new Workshop container packs made by Packaging Machines, the Chem Finisher, and visitors. Activate a sealed pack to unpack all contents at once.");
+            "全局设置，立即对打包机、化学压制机和来客新产出的工坊容器包装生效。激活密封包可选规格和取出数量。",
+            "Applies to new Workshop container packs from the Packaging Machine, Chem Finisher and visitors. Activate a sealed pack to choose a size and quantity.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");

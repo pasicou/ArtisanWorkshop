@@ -24,7 +24,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "密封包装。激活后直接取出里面的全部物品。"
+      "text": "密封包装。激活后选择规格和取出数量。"
     },
     {
       "key": "item_double_click_pack_desc",

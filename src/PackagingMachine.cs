@@ -243,8 +243,8 @@ namespace ArtisanWorkshop
 
             var store = PlayerStore.Instance;
             dialog.OpenPanelSingleButton(Loc.Get("machine_packaging_change_notice",
-                "【重要】包装调整预告\n\n匠作工坊将在后续版本调整包装。请在安装包装改版前备份存档。如果包里有特别想保留的物品，可以提前取出，单独存放。",
-                "Important: Upcoming packaging changes\n\nArtisan Workshop will change how packs work in a future update. Back up your save before installing that update. If a pack holds something you especially want to keep, you can unpack it and store it separately beforehand."),
+                "包装已更新\n\n旧包装可以继续使用。开启「密封包装」后，一件即可成包。把半包放在成品区，就能用散件或投料区的同配方密封包补货。激活密封包可按规格和数量取出。",
+                "Packaging updated\n\nExisting packs still work. With Seal Packs on, one item can start a pack. Put a partial pack in Output to refill it with loose goods or a matching sealed pack in Input. Activate a sealed pack to choose a size and quantity."),
                 Loc.Get("machine_packaging_change_acknowledge", "知道了", "Got it"), () =>
                 {
                     if (ModEntry.Enabled && PlayerStore.HasInstance && ReferenceEquals(store, PlayerStore.Instance))

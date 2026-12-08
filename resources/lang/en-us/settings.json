@@ -11,6 +11,14 @@
       "text": "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Use Pack Value for Petty Thief Heat"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Each new Petty Thief pack uses its total base value before discounts to assign one vanilla heat tier to its contents. Disable to use individual item values."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "restarting the game"
     },
@@ -67,20 +75,12 @@
       "text": "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately."
     },
     {
-      "key": "settings_whole_pack_heat_label",
-      "text": "Use Pack Value for Petty Thief Heat"
-    },
-    {
-      "key": "settings_whole_pack_heat_tip",
-      "text": "Each new Petty Thief pack uses its total base value before discounts to assign one vanilla heat tier to its contents. Disable to use individual item values."
-    },
-    {
       "key": "settings_sealed_packs_label",
       "text": "Seal Packs"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Applies immediately to new Workshop container packs made by Packaging Machines, the Chem Finisher, and visitors. Activate a sealed pack to unpack all contents at once."
+      "text": "Applies to new Workshop container packs from the Packaging Machine, Chem Finisher and visitors. Activate a sealed pack to choose a size and quantity."
     },
     {
       "key": "settings_discard_empty_label",
