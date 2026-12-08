@@ -4,6 +4,7 @@
 
 ## 当前版本与验收
 
+- 2026-12-09 [包装兼容 API v1](包装兼容%20API.md)已加入[独立测试包](dist/packaging-api-test/ArtisanWorkshop)。正式版 Build `26525552` 离线检查通过，[共装待验](当前待办.md#包装兼容-api)。
 - 2026-12-08 包装改版预告已加入[打包机测试包](dist/packaging-change-notice-test/ArtisanWorkshop)。新旧档首次打开普通或硬核打包机时提示未来改版前备份，确认后随存档保存。open-beta Build 27211094 已编译，八语公告及离线权限检查通过。整包预检仍有两处与现有 0.2.5 基线的差异：固定布局复算 279 条（原 273 条），悬停 `GetTooltip` 调用校验失败。见[待实机项目](当前待办.md#打包机包装改版预告)。
 
 - **0.2.5 工坊更新包已准备**（2026-12-08，条目 `3844812991`）。三种罗非鱼卵分品种每盒 9 件，同种受精与未受精可混装。荧光莓每桶 9 件，鱼类边角料每堆 6 件。五种贴图、八语名称及 32 页图鉴已随包，日语版已从 ZIP 核对。本机订阅清单为 0.2.4。候选 `ArtisanWorkshop-0.2.5-26525552-3104DB5A706E3246` 由 `2c1c377` 构建，165 个运行文件和 ZIP 已校验，离线权限扫描通过 1400 个方法体。实机、F8 扫描和上传待做。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.5/ArtisanWorkshop-v0.2.5.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.5/acceptance.md)和[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.5/upload-update.vdf)。
