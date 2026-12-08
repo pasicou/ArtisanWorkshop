@@ -29,7 +29,8 @@ namespace ArtisanWorkshop
             IsPackableItem(recipe, item) && item.unitCount > 0 && item.MayRemove() &&
             item.MaxNumRemove() >= item.unitCount && DirectoryMaster.Has<GameItem>(item.identifier);
 
-        private List<BatchEntry> CollectSealedBatch(PackagingRecipe recipe, List<GameItem> sources, int free)
+        private List<BatchEntry> CollectSealedBatch(PackagingRecipe recipe, List<GameItem> sources, int free,
+            bool sameSpec, (string Id, string Atlas, string Sprite, int Cells)? specification = null)
         {
             var batch = new List<BatchEntry>();
             foreach (GameItem source in sources)
@@ -39,32 +40,40 @@ namespace ArtisanWorkshop
                 {
                     foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(source))
                     {
-                        TakeLooseForSealing(recipe, item, source, batch, ref free);
+                        TakeLoose(item, source);
                         if (free == 0) return batch;
                     }
                 }
                 else
                 {
-                    TakeLooseForSealing(recipe, source, null, batch, ref free);
+                    TakeLoose(source, null);
                     if (free == 0) break;
                 }
             }
             return batch.Count == 0 ? null : batch;
+
+            void TakeLoose(GameItem item, GameItem source)
+            {
+                if (!CanSeal(recipe, item, item.parentInventory)) return;
+                int cost = 1;
+                if (recipe.UsesGridPacking)
+                    cost = item.modifiedShape == null ? 0 : GridPacking.GetArea(item.modifiedShape);
+                if (cost <= 0 || cost > free) return;
+
+                if (sameSpec)
+                {
+                    if (string.IsNullOrEmpty(item.spriteAtlasPath) || string.IsNullOrEmpty(item.spritePath)) return;
+                    var itemSpec = (item.identifier, item.spriteAtlasPath, item.spritePath, cost);
+                    if (specification.HasValue && !specification.Value.Equals(itemSpec)) return;
+                    specification = itemSpec;
+                }
+
+                free -= cost;
+                batch.Add(new BatchEntry(item, item.parentInventory, source));
+            }
         }
 
-        private static void TakeLooseForSealing(PackagingRecipe recipe, GameItem item, GameItem source,
-            List<BatchEntry> batch, ref int free)
-        {
-            if (!CanSeal(recipe, item, item.parentInventory)) return;
-            int cost = 1;
-            if (recipe.UsesGridPacking)
-                cost = item.modifiedShape == null ? 0 : GridPacking.GetArea(item.modifiedShape);
-            if (cost <= 0 || cost > free) return;
-            free -= cost;
-            batch.Add(new BatchEntry(item, item.parentInventory, source));
-        }
-
-        private bool TryRefillSealedPack()
+        private bool TryRefillSealedPack(bool sameSpec)
         {
             List<GameItem> sources = input.childItems;
             if (sources.Count == 0) return false;
@@ -78,9 +87,14 @@ namespace ArtisanWorkshop
                     continue;
 
                 int free = recipe.SealedCapacity - used;
+                bool matchSpec = sameSpec && recipe.UsesGridPacking;
+                var specification = matchSpec ? GetSingleSpecification(original) : null;
+                if (matchSpec && !specification.HasValue) continue;
+
                 var result = new SealedPacks.SealedPayload();
                 foreach (var entry in original.Entries)
                     if (entry.Quantity > 0) result.AddEntry(entry.Copy(entry.Quantity));
+
                 foreach (GameItem source in sources)
                 {
                     if (source.identifier != target.identifier || !ReferenceEquals(source.parentInventory, input) ||
@@ -92,7 +106,8 @@ namespace ArtisanWorkshop
                     foreach (var entry in donor.Entries)
                     {
                         if (entry.Quantity <= 0) continue;
-                        int cost = EntryCapacity(recipe, entry);
+                        int cost = !matchSpec || specification.Value.Equals(SealedPacks.GetSpecification(entry))
+                            ? EntryCapacity(recipe, entry) : 0;
                         int count = cost <= 0 ? 0 : Math.Min(entry.Quantity, free / cost);
                         if (count > 0)
                         {
@@ -108,7 +123,7 @@ namespace ArtisanWorkshop
                     return true;
                 }
 
-                var batch = CollectSealedBatch(recipe, sources, free);
+                var batch = CollectSealedBatch(recipe, sources, free, matchSpec, specification);
                 if (batch == null) continue;
                 try
                 {
@@ -127,6 +142,20 @@ namespace ArtisanWorkshop
                 return true;
             }
             return false;
+        }
+
+        private static (string Id, string Atlas, string Sprite, int Cells)? GetSingleSpecification(SealedPacks.SealedPayload payload)
+        {
+            (string Id, string Atlas, string Sprite, int Cells)? specification = null;
+            foreach (var entry in payload.Entries)
+            {
+                if (entry.Quantity <= 0) continue;
+                var entrySpec = SealedPacks.GetSpecification(entry);
+                if (entrySpec.Cells <= 0 || string.IsNullOrEmpty(entrySpec.Atlas) || string.IsNullOrEmpty(entrySpec.Sprite) ||
+                    (specification.HasValue && !specification.Value.Equals(entrySpec))) return null;
+                specification = entrySpec;
+            }
+            return specification;
         }
 
         private static int EntryCapacity(PackagingRecipe recipe, SealedPacks.SealedEntry entry) =>

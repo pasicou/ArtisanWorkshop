@@ -39,11 +39,14 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static (string Id, string Atlas, string Sprite, int Cells) WithdrawalGroup(SealedEntry entry)
+        internal static (string Id, string Atlas, string Sprite, int Cells) GetSpecification(SealedEntry entry)
         {
-            var defaults = string.IsNullOrEmpty(entry.SpritePath) ? GetBaseline(entry.Identifier) : null;
-            return (entry.Identifier, entry.SpriteAtlasPath ?? defaults?.SpriteAtlasPath,
-                entry.SpritePath ?? defaults?.SpritePath, GetOccupiedCells(entry));
+            int cells = GetOccupiedCells(entry);
+            if (!string.IsNullOrEmpty(entry.SpriteAtlasPath) && !string.IsNullOrEmpty(entry.SpritePath))
+                return (entry.Identifier, entry.SpriteAtlasPath, entry.SpritePath, cells);
+
+            var defaults = GetBaseline(entry.Identifier);
+            return (entry.Identifier, defaults?.SpriteAtlasPath, defaults?.SpritePath, cells);
         }
 
         private static void OpenWithdrawalWindow(GameItem pack,
@@ -51,7 +54,7 @@ namespace ArtisanWorkshop
         {
             if (CustomUIManager.Instance == null || !TryGetUnpackablePayload(pack, out var payload)) return;
             string raw = pack.GetTagReadonly(PayloadTag).GetString();
-            var groups = payload.Entries.Where(entry => entry.Quantity > 0).GroupBy(WithdrawalGroup).ToArray();
+            var groups = payload.Entries.Where(entry => entry.Quantity > 0).GroupBy(GetSpecification).ToArray();
             if (groups.Length == 0) return;
             int selected = desiredGroup.HasValue
                 ? Math.Max(0, Array.FindIndex(groups, group => group.Key.Equals(desiredGroup.Value)))
