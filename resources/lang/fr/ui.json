@@ -71,6 +71,14 @@
       "text": "Les articles emballés sur grille doivent être du même type et de la même taille, et remplir toutes les cases du colis."
     },
     {
+      "key": "machine_packaging_change_notice",
+      "text": "Important — Changement à venir pour les emballages\n\nUne future mise à jour d’Artisan Workshop modifiera le fonctionnement des emballages. Faites une copie de votre sauvegarde avant de l’installer. Si un objet vous tient à cœur, vous pouvez le sortir de son emballage et le ranger à part dès maintenant."
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "Compris"
+    },
+    {
       "key": "machine_panel_input",
       "text": "Entrée"
     },

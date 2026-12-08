@@ -71,6 +71,14 @@
       "text": "Grid-packed goods must be the same item and size, and fill every cell in the pack."
     },
     {
+      "key": "machine_packaging_change_notice",
+      "text": "Important: Upcoming packaging changes\n\nArtisan Workshop will change how packs work in a future update. Back up your save before installing that update. If a pack holds something you especially want to keep, you can unpack it and store it separately beforehand."
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "Got it"
+    },
+    {
       "key": "machine_panel_input",
       "text": "Input"
     },

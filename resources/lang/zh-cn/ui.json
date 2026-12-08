@@ -71,6 +71,14 @@
       "text": "按格装箱的商品必须是同一款、同一规格，并填满包装内的所有格子。"
     },
     {
+      "key": "machine_packaging_change_notice",
+      "text": "【重要】包装调整预告\n\n匠作工坊将在后续版本调整包装。请在安装包装改版前备份存档。如果包里有特别想保留的物品，可以提前取出，单独存放。"
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "知道了"
+    },
+    {
       "key": "machine_panel_input",
       "text": "投料"
     },

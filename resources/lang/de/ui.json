@@ -71,6 +71,14 @@
       "text": "Bei Rasterpackungen müssen Artikel und Größe übereinstimmen und alle Felder belegt sein."
     },
     {
+      "key": "machine_packaging_change_notice",
+      "text": "Wichtig: Änderungen an Packungen geplant\n\nEin künftiges Update von Artisan Workshop wird die Funktionsweise von Packungen ändern. Sichere deinen Spielstand, bevor du dieses Update installierst. Gegenstände, die dir besonders wichtig sind, kannst du vorher auspacken und separat lagern."
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "Verstanden"
+    },
+    {
       "key": "machine_panel_input",
       "text": "Eingabe"
     },
