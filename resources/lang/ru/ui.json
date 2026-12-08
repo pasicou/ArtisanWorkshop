@@ -3,12 +3,36 @@
   "locale": "ru",
   "strings": [
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "Копировать путь к Player.log"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "Путь скопирован. Вставьте его в поле имени файла при загрузке."
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity не предоставил путь к журналу."
+    },
+    {
       "key": "tooltip_partial_types",
       "text": "Часть содержимого:"
     },
     {
+      "key": "ui_choose_workshop_recipe",
+      "text": "Выбрать рецепт"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "Нет доступных рецептов мастерской."
+    },
+    {
       "key": "diagnostics_title",
       "text": "Сообщить о проблеме"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Проверьте отчёт ниже, прежде чем скопировать его в сообщение."
     },
     {
       "key": "diagnostics_record_night",
@@ -17,22 +41,6 @@
     {
       "key": "diagnostics_night_queued",
       "text": "Запись запланирована на следующую ночь. Откройте отчёт снова после сна."
-    },
-    {
-      "key": "diagnostics_preview",
-      "text": "Проверьте отчёт ниже, прежде чем скопировать его в сообщение."
-    },
-    {
-      "key": "diagnostics_copy_log_path",
-      "text": "Копировать путь к Player.log"
-    },
-    {
-      "key": "diagnostics_log_path_unavailable",
-      "text": "Unity не предоставил путь к журналу."
-    },
-    {
-      "key": "diagnostics_log_path_copied",
-      "text": "Путь скопирован. Вставьте его в поле имени файла при загрузке."
     },
     {
       "key": "diagnostics_copy",
@@ -72,7 +80,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Важно: предстоящие изменения упаковки\n\nВ одном из будущих обновлений Artisan Workshop изменится принцип работы упаковок. Перед установкой этого обновления сделайте резервную копию сохранения. Особо ценные предметы можно заранее вынуть из упаковок и хранить отдельно."
+      "text": "Упаковка обновлена\n\nСтарые упаковки по-прежнему работают. Для запечатанной упаковки достаточно одного предмета. Положите неполную упаковку в выходной отсек и пополните её отдельными предметами или подходящей упаковкой из входного. При активации выберите размер и количество."
     },
     {
       "key": "machine_packaging_change_acknowledge",
@@ -137,14 +145,6 @@
     {
       "key": "ui_workshop_craft",
       "text": "Мастерская"
-    },
-    {
-      "key": "ui_choose_workshop_recipe",
-      "text": "Выбрать рецепт"
-    },
-    {
-      "key": "ui_workshop_no_recipes",
-      "text": "Нет доступных рецептов мастерской."
     },
     {
       "key": "ui_workshop_recipe",

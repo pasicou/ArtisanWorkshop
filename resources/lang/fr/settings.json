@@ -11,6 +11,14 @@
       "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins, ordinaires ou scellés. S’applique immédiatement."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Calculer le risque du Petit Voleur par lot"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Chaque nouveau lot du Petit Voleur utilise sa valeur de base totale avant remise pour appliquer le même niveau de risque à son contenu. Désactivez pour utiliser la valeur de chaque objet."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "de redémarrer le jeu"
     },
@@ -67,20 +75,12 @@
       "text": "Si activé, les nouveaux colis libèrent tout leur contenu au double-clic au lieu d'ouvrir une fenêtre ; les anciens colis gardent leur comportement. Effet immédiat."
     },
     {
-      "key": "settings_whole_pack_heat_label",
-      "text": "Calculer le risque du Petit Voleur par lot"
-    },
-    {
-      "key": "settings_whole_pack_heat_tip",
-      "text": "Chaque nouveau lot du Petit Voleur utilise sa valeur de base totale avant remise pour appliquer le même niveau de risque à son contenu. Désactivez pour utiliser la valeur de chaque objet."
-    },
-    {
       "key": "settings_sealed_packs_label",
       "text": "Sceller les colis"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Effet immédiat sur les nouveaux colis d’atelier de la machine d’emballage, du poste de finition et des visiteurs. Activez un colis scellé pour en sortir tout le contenu à la fois."
+      "text": "S’applique aux nouveaux colis de la machine, du poste de finition et des visiteurs. Activez un colis scellé pour choisir le format et la quantité."
     },
     {
       "key": "settings_discard_empty_label",

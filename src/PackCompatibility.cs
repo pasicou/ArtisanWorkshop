@@ -158,6 +158,8 @@ namespace ArtisanWorkshop
                     item.shortDescription = CommonChemicalPack.Description();
                 else if (item?.identifier == RestrictedChemicalPack.Id)
                     item.shortDescription = RestrictedChemicalPack.Description();
+                else if (SealedPacks.IsRegisteredSealedId(item?.identifier))
+                    item.shortDescription = PackagingRecipe.SealedPackDescription();
             }
         }
 

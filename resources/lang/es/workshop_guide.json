@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nCarne fresca, filetes de pescado, anguila y ciertas cosechas mezclan tamaños al alcanzar el 90 %.\nEj.: 6×6 requiere mín. 33 celdas, anguila 4×4 mín. 15; en empate, prioriza piezas grandes.",
+          "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes mixtos normales requieren el 90 %. Los sellados cuentan celdas ocupadas.\n\nAmbos tipos admiten 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "El interruptor está debajo del empaquetado automático. Se aplica de inmediato a los paquetes nuevos de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio.",
+          "text": "Debajo del empaquetado automático. Basta un artículo. Rellena paquetes parciales en la salida. Al activarlos, elige tamaño y cantidad. El ajuste de tamaño limita el relleno a artículos compatibles.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

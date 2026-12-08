@@ -11,6 +11,14 @@
       "text": "Añade un 5 % al precio de los paquetes llenos del taller, abiertos o sellados, al venderlos en el mostrador. Se aplica de inmediato."
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Riesgo de los lotes del carterista según su valor total"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Para cada lote nuevo del carterista, el valor base total antes de los descuentos determina un único nivel de riesgo para su contenido. Desactívalo para usar el valor de cada artículo por separado."
+    },
+    {
       "key": "settings_warn_restart",
       "text": "reiniciar el juego"
     },
@@ -67,20 +75,12 @@
       "text": "Los paquetes nuevos vacían todo su contenido con doble clic en lugar de abrir ventana; los antiguos mantienen su comportamiento. Aplica de inmediato."
     },
     {
-      "key": "settings_whole_pack_heat_label",
-      "text": "Riesgo de los lotes del carterista según su valor total"
-    },
-    {
-      "key": "settings_whole_pack_heat_tip",
-      "text": "Para cada lote nuevo del carterista, el valor base total antes de los descuentos determina un único nivel de riesgo para su contenido. Desactívalo para usar el valor de cada artículo por separado."
-    },
-    {
       "key": "settings_sealed_packs_label",
       "text": "Sellar paquetes"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Se aplica de inmediato a los paquetes nuevos del taller hechos por empaquetadoras, la estación de acabado y los visitantes. Activa un paquete sellado para sacar todo su contenido de una vez."
+      "text": "Se aplica a los paquetes nuevos de la máquina, la estación de acabado y los visitantes. Activa un paquete sellado para elegir el tamaño y la cantidad."
     },
     {
       "key": "settings_discard_empty_label",

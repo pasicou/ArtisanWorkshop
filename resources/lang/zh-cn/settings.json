@@ -11,6 +11,14 @@
       "text": "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。"
     },
     {
+      "key": "settings_whole_pack_heat_label",
+      "text": "扒手整包按总价判定热度"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "新摆出的扒手整包按折扣前的整包基础价判定一次，内货共用原版热度档位。关闭后按单件基础价判定。"
+    },
+    {
       "key": "settings_warn_restart",
       "text": "重启游戏"
     },
@@ -67,20 +75,12 @@
       "text": "开启后，此后新产出的包装改为双击直接取出全部物品，不再打开内容窗口；已有旧包装保持各自原来的拆包方式。应用后立即生效。"
     },
     {
-      "key": "settings_whole_pack_heat_label",
-      "text": "扒手整包按总价判定热度"
-    },
-    {
-      "key": "settings_whole_pack_heat_tip",
-      "text": "新摆出的扒手整包按折扣前的整包基础价判定一次，内货共用原版热度档位。关闭后按单件基础价判定。"
-    },
-    {
       "key": "settings_sealed_packs_label",
       "text": "密封包装"
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "全局设置，立即生效。将打包机、化学压制机和来客新产出的工坊容器包装做成密封包，激活时一次拆出全部内货。"
+      "text": "全局设置，立即对打包机、化学压制机和来客新产出的工坊容器包装生效。激活密封包可选规格和取出数量。"
     },
     {
       "key": "settings_discard_empty_label",
