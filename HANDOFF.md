@@ -10,7 +10,7 @@
 - 本轮测试包位于 `D:/work/G/DSH-Mods/匠作工坊/dist/open-beta-shared-dll-test/ArtisanWorkshop`。本机 beta Build `27211094`，游戏版本 `1.0.1.2`。共用 DLL 按原版方法签名切换悬停入口，打包表包含两版共 280 条固定布局。
 - beta 基础专业化学用品拆出四个原有大瓶及硫磺、催化培养物各四个原版小瓶。管制用品拆出两个原有大瓶及四个原版硝石小瓶。三种小瓶的合并大瓶方案等新贴图。按[双版本回归用例](回归用例.md#正式版与-open-beta-共用一个-dll)登记测试和 F8 扫描结果。正式 Build `26525552` 的原版安装需另备。
 - 0.2.6 候选 `ArtisanWorkshop-0.2.6-27211094-C3BC16C63C31DEBB` 由 `af11d02` 构建，165 个运行文件和 ZIP 已复核，离线权限扫描通过 1430 个方法体。DLL 与共用 DLL 测试包装内的 DLL 相同。两版实机与 F8 待登记，工坊条目仍以本机已同步的 0.2.5 为准。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.6/ArtisanWorkshop-v0.2.6.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.6/acceptance.md)和[检查记录](../publish/ArtisanWorkshop/prepared/0.2.6/release-checks.txt)。
-- 包装改版继续产出工坊自己的包装。原版压缩品供交互对照，工坊旧包按原 ID 读档。密封包与原版的拆取、数据及机器使用差异见[包装改版待办](当前待办.md#包装改版与原版压缩品对照)。
+- 包装改版沿用工坊密封包。已定首件成包、打包机两侧接纳密封包、补包与合包，以及同种内货的数量取出界面。逐件状态沿用密封记录，直接投料待按原版入口比较后决定。见[包装改版待办](当前待办.md#包装改版与原版压缩品对照)。
 
 ## 当前版本与验收
 
