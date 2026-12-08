@@ -1,13 +1,15 @@
-[h2]0.2.5[/h2]
+[h2]0.2.6[/h2]
 [list]
-[*]罗非鱼卵、阴沟罗非鱼卵和植皮罗非鱼卵各有自己的小盒。同种受精卵和未受精卵可以混装，满 9 件出盒，按件数打包。
-[*]9 个荧光莓打成一桶荧光果，6 件鱼类边角料打成一堆鱼杂。游戏内指南已加入五种配方的原料、数量和成品图。
-[*]修正商人可能出售空工坊包装的问题。
+[*]同一个安装包支持正式版和 open_beta。修正 beta 物品悬停估价与部分打包布局的适配。
+[*]beta 的原版耗材卷可以直接用于打包机扩容，按原版规则逐份使用。
+[*]beta 的基础专业化学用品额外拆出 4 小瓶硫磺和 4 小瓶催化培养物，管制专业化学用品额外拆出 4 小瓶硝石。请为全部产物留出空间。
+[*]每个存档首次打开打包机时会显示包装改版预告，确认后该存档会记住。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Tilapia, Gutter Tilapia, and Graft Tilapia roe each have their own box. Mix fertilized and unfertilized roe of one species. Exactly 9 pieces fill a box.
-[*]Pack 9 BloomBerries into a bucket or 6 pieces of Fish Scrap into a pile. The in-game guide illustrates all five recipes and their counts.
-[*]Fixed merchants occasionally stocking empty Workshop packs.
+[*]The same package supports the public and open_beta branches. Updated item hover valuation and packing layouts for the beta.
+[*]Use the beta's vanilla Filament Spools directly on the Packaging Machine to expand it. The game uses one unit at a time.
+[*]On beta, Basic Professional Chemical Supplies also unpack into four small bottles each of sulfur and catalytic culture. Restricted supplies also give four small bottles of saltpeter. Leave room for all outputs.
+[*]The Packaging Machine shows a notice about upcoming packaging changes the first time it is opened in each save. The save remembers when you acknowledge it.
 [/list]
