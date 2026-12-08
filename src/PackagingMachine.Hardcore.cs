@@ -88,14 +88,16 @@ namespace ArtisanWorkshop
                 grade.PurityLevel >= MinimumIngotPurity;
         }
 
-        private bool CanApplyUpgradeMaterial(GameItem material)
+        private bool CanApplyUpgradeMaterial(GameItem material, bool fromSpool = false)
         {
             if (!ModEntry.Enabled || SaveManager.IsDecoding || upgrading || !GeneralHelper.IsItemEffectivelyOwned(machine))
                 return false;
             if (NeedsHardcoreUpgrade) return CanUseIngot(material, requireVeryHighPurity: false);
             if (RemainingExtraRows == 0) return false;
             return (GetMaterialProgress(IngotProgressTag) < RemainingExtraRows && CanUseIngot(material, requireVeryHighPurity: true)) ||
-                (GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows && CanUseMaterial(material, FilamentId));
+                (GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows &&
+                 (CanUseMaterial(material, FilamentId) || IsDetachedSpoolUnit(material) ||
+                  (fromSpool && CanUseMaterial(material, FilamentSpoolId))));
         }
 
         private static void ConsumeOneUpgradeMaterial(GameItem material)
@@ -254,6 +256,7 @@ namespace ArtisanWorkshop
 
         private static void ConfigureFilamentUse(GameItem __result)
         {
+            if (spoolUse.Machine != null) spoolUse.Unit = __result;
             __result.maySelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
             __result.canSelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
             __result.mayThisTargetItemFunc += CanApplyMaterialToTarget;
@@ -293,7 +296,7 @@ namespace ArtisanWorkshop
         {
             instance = null;
             return ModEntry.Enabled && source != null && target != null && Machines.TryGetValue(target, out instance) &&
-                (source.IsID(IngotId) || (source.IsID(FilamentId) && !instance.NeedsHardcoreUpgrade));
+                (source.IsID(IngotId) || ((source.IsID(FilamentId) || IsFilamentSpool(source)) && !instance.NeedsHardcoreUpgrade));
         }
     }
 }
