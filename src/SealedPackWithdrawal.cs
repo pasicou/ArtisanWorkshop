@@ -9,6 +9,7 @@ namespace ArtisanWorkshop
     {
         private static SealedWithdrawalPanel withdrawalWindow;
         private static int withdrawalEscapeFrame = -1;
+        private static GameItem doubleClickWithdrawalTarget;
 
         internal static void CloseWithdrawal()
         {
@@ -23,6 +24,13 @@ namespace ArtisanWorkshop
 
         internal static void InstallWithdrawal(Harmony patches)
         {
+            patches.Patch(AccessTools.Method(typeof(ItemMouseDoubleClickHandler), "DoubleClickAction",
+                new[] { typeof(GameItem), typeof(Vector2) }),
+                prefix: Hook(nameof(BeginDoubleClickWithdrawal)),
+                finalizer: Hook(nameof(EndDoubleClickWithdrawal)));
+            patches.Patch(AccessTools.Method(typeof(ItemMouseDoubleClickHandler), "ClickAction",
+                new[] { typeof(GameItem), typeof(Vector2), typeof(bool), typeof(bool) }),
+                prefix: Hook(nameof(RouteSealedClick)));
             patches.Patch(AccessTools.Method(typeof(StoreUIManager), nameof(StoreUIManager.CheckRaycast), Type.EmptyTypes),
                 postfix: Hook(nameof(WithdrawalRaycast)));
             patches.Patch(AccessTools.Method(typeof(StoreUIManager), nameof(StoreUIManager.ResolveEscape), Type.EmptyTypes),
@@ -30,6 +38,38 @@ namespace ArtisanWorkshop
             patches.Patch(AccessTools.Method(typeof(PixelWindow), nameof(PixelWindow.NextFocusStamp), Type.EmptyTypes),
                 postfix: Hook(nameof(WithdrawalFocusChanged)));
         }
+
+        private static bool UsesDoubleClickWithdrawal(GameItem item) =>
+            ModEntry.Enabled && Options.DoubleClickUnpack && IsSealedPack(item);
+
+        private static void BeginDoubleClickWithdrawal(GameItem __0, out GameItem __state)
+        {
+            __state = doubleClickWithdrawalTarget;
+            doubleClickWithdrawalTarget = UsesDoubleClickWithdrawal(__0) ? __0 : null;
+        }
+
+        private static void EndDoubleClickWithdrawal(GameItem __state) =>
+            doubleClickWithdrawalTarget = __state;
+
+        private static void RouteSealedClick(GameItem __0, ref bool __2, ref bool __3)
+        {
+            if (!UsesDoubleClickWithdrawal(__0)) return;
+            // The game's single-click activation can run before the second click arrives.
+            __3 = ReferenceEquals(doubleClickWithdrawalTarget, __0);
+            if (__3) __2 = false;
+        }
+
+        private static void ActivateWithdrawal(GameItem pack)
+        {
+            if (ReferenceEquals(doubleClickWithdrawalTarget, pack))
+                TryWithdrawAll(pack, fromActivation: true);
+            else
+                OpenWithdrawalWindow(pack);
+        }
+
+        private static bool TryWithdrawAll(GameItem pack, bool fromActivation = false) =>
+            TryGetUnpackablePayload(pack, out var payload) &&
+            TryWithdraw(pack, payload, payload.Entries, payload.TotalItemCount(), fromActivation);
 
         private static void WithdrawalRaycast(StoreUIManager __instance)
         {
@@ -197,7 +237,10 @@ namespace ArtisanWorkshop
             }
 
             CloseWithdrawal();
-            panel = SealedWithdrawalPanel.Create(layer, item, Refresh, Confirm, CloseWithdrawal);
+            panel = SealedWithdrawalPanel.Create(layer, item, Refresh, Confirm, () =>
+            {
+                if (TryWithdrawAll(pack) || !Refresh()) CloseWithdrawal();
+            }, CloseWithdrawal);
             withdrawalWindow = panel;
             if (!Refresh()) CloseWithdrawal();
         }

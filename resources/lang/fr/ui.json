@@ -139,6 +139,10 @@
       "text": "Retirer"
     },
     {
+      "key": "ui_sealed_take_all",
+      "text": "Tout retirer"
+    },
+    {
       "key": "ui_sealed_size_huge",
       "text": "XL"
     },

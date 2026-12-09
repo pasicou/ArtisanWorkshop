@@ -347,7 +347,7 @@ namespace ArtisanWorkshop
             pack.activateDefault = false;
             pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
-            pack.onActivateSlotItemFunc = (item, _, __) => OpenWithdrawalWindow(item);
+            pack.onActivateSlotItemFunc = (item, _, __) => ActivateWithdrawal(item);
         }
 
         internal static bool IsRegisteredSealedId(string id) =>
@@ -962,7 +962,7 @@ namespace ArtisanWorkshop
         }
 
         private static bool TryWithdraw(GameItem pack, SealedPayload payload,
-            IEnumerable<SealedEntry> entries, int quantity)
+            IEnumerable<SealedEntry> entries, int quantity, bool fromActivation = false)
         {
             long started = Stopwatch.GetTimestamp();
 
@@ -981,8 +981,10 @@ namespace ArtisanWorkshop
             {
                 foreach (SealedEntry entry in entries)
                 {
-                    int count = Math.Min(entry.Quantity, quantity - created.Count);
-                    if (count <= 0) break;
+                    int remaining = quantity - created.Count;
+                    if (remaining <= 0) break;
+                    if (entry.Quantity <= 0) continue;
+                    int count = Math.Min(entry.Quantity, remaining);
                     removed.Add(entry, count);
                     for (int i = 0; i < count; i++)
                     {
@@ -1035,8 +1037,11 @@ namespace ArtisanWorkshop
                 }
             }
 
-            AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
-            OverlayHandler.current?.UpdateInventoryStateUI();
+            if (!fromActivation)
+            {
+                AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
+                OverlayHandler.current?.UpdateInventoryStateUI();
+            }
 
             double unpackMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
             WorkshopDiagnostics.Record($"sealed unpack id={pack.identifier} contents={created.Count}");
@@ -1074,6 +1079,13 @@ namespace ArtisanWorkshop
             foreach (GraphNodeStorage destination in destinations)
             {
                 SlotMarker slot = destination.TryFindOneValidInventorySlot(item);
+                if (slot?.targetItem != null && slot.inventory != null && !PackagingMachine.IsPackingInput(slot.inventory))
+                {
+                    if (slot.inventory is GameGridInventory grid)
+                        slot = FindEmptyWithdrawalSlot(grid, item, grid.inventoryShape.width, grid.inventoryShape.height);
+                    else if (slot.inventory is GameGridScrollableInventory scrollable)
+                        slot = FindEmptyWithdrawalSlot(scrollable, item, scrollable.width, scrollable.height);
+                }
                 if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null ||
                     PackagingMachine.IsPackingInput(slot.inventory))
                     continue;
@@ -1082,6 +1094,22 @@ namespace ArtisanWorkshop
                     return true;
             }
             return false;
+        }
+
+        private static SlotMarker FindEmptyWithdrawalSlot(GameInventory grid, GameItem item, int width, int height)
+        {
+            // Native lookup returns a stack before trying empty cells. Keep the stack untouched for rollback.
+            var shape = new GridShapeBuilder(item.modifiedShape);
+            for (int flip = 0; flip < 2; flip++)
+            for (int rotation = 4; rotation > 0; rotation--)
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                shape.SetTransform(x, y, flip != 0, rotation);
+                SlotMarker slot = grid.TryInventorySlot(item, item.unitCount, shape);
+                if (PackagingMachine.CanMoveWholeItem(slot, item)) return slot;
+            }
+            return null;
         }
 
         // --- Valuation ---

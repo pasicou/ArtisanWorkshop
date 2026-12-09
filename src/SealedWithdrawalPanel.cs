@@ -56,7 +56,7 @@ namespace ArtisanWorkshop
         private static int Em(float multiplier) => Mathf.RoundToInt(FontSize * multiplier);
 
         internal static SealedWithdrawalPanel Create(RectTransform layer, GameItemElement item,
-            Func<bool> refresh, Action confirm, Action close)
+            Func<bool> refresh, Action confirm, Action confirmAll, Action close)
         {
             var panel = Box("Sealed pack withdrawal", layer, Vector2.up, Vector2.up);
             var view = panel.gameObject.AddComponent<SealedWithdrawalPanel>();
@@ -75,12 +75,12 @@ namespace ArtisanWorkshop
             view.refresh = refresh;
             view.close = close;
             view.openingFrame = Time.frameCount;
-            view.Build(confirm);
+            view.Build(confirm, confirmAll);
             view.Position();
             return view;
         }
 
-        private void Build(Action confirm)
+        private void Build(Action confirm, Action confirmAll)
         {
             float left = Em(.80f);
             float top = Em(.65f);
@@ -89,7 +89,6 @@ namespace ArtisanWorkshop
             float rowHeight = Em(2.15f);
             float fieldWidth = Em(3.9f);
             float gap = Em(.65f);
-            float panelWidth = Em(28f);
             int radius = Em(.45f);
 
             var skins = ModLoader.Mods.Find(mod => mod.Manifest.ID == ModEntry.Id)?.Textures;
@@ -112,21 +111,21 @@ namespace ArtisanWorkshop
             thumbIdle = Skin("thumb", Em(.30f), 0x476A8F, 0x1C2026);
             thumbPressed = Skin("thumb_pressed", Em(.30f), 0x8D3E3E, 0x1C2026);
 
+            float rowTop = top + optionHeight + spacing;
+            take = MakeTakeButton("Take out", Loc.Get("ui_sealed_take", "取出", "Take Out"), confirm, rowTop, rowHeight);
+            var takeAll = MakeTakeButton("Take all", Loc.Get("ui_sealed_take_all", "全部取出", "Take All"),
+                confirmAll, rowTop, rowHeight);
+            var takeRect = (RectTransform)take.transform;
+            var allRect = (RectTransform)takeAll.transform;
+            float controlsWidth = 2 * left + fieldWidth + takeRect.sizeDelta.x + allRect.sizeDelta.x + 3 * gap;
+            float panelWidth = Mathf.Max(Em(28f), controlsWidth + Em(8f));
+            float allLeft = panelWidth - left - allRect.sizeDelta.x;
+            allRect.anchoredPosition = new Vector2(allLeft, -rowTop);
+            takeRect.anchoredPosition = new Vector2(allLeft - gap - takeRect.sizeDelta.x, -rowTop);
             panel.sizeDelta = new Vector2(panelWidth, 2 * top + optionHeight + spacing + rowHeight);
             optionRow = RowBox("Specifications", panel, left, top, panelWidth - 2 * left, optionHeight);
-            float rowTop = top + optionHeight + spacing;
-            var action = RowBox("Take out", panel, 0f, rowTop, panelWidth, rowHeight);
-            take = MakeButton(action, takeIdle, Loc.Get("ui_sealed_take", "取出", "Take Out"), Em(.95f), TakeLabel);
-            var actionText = take.GetComponentInChildren<TextMeshProUGUI>();
-            float takeWidth = Mathf.Ceil(actionText.GetPreferredValues().x) + 2 * Em(1f);
-            action.sizeDelta = new Vector2(takeWidth, rowHeight);
-            action.anchoredPosition = new Vector2(panelWidth - left - takeWidth, -rowTop);
-            take.transition = Selectable.Transition.SpriteSwap;
-            take.spriteState = new SpriteState { highlightedSprite = takeHover, pressedSprite = takeHover,
-                selectedSprite = takeIdle, disabledSprite = takeDisabled };
-            take.onClick.AddListener(() => confirm());
 
-            float sliderWidth = panelWidth - 2 * left - fieldWidth - takeWidth - 2 * gap;
+            float sliderWidth = panelWidth - controlsWidth;
             RectTransform rail = RowBox("Quantity slider", panel, left, rowTop, sliderWidth, rowHeight);
             var railSurface = rail.gameObject.AddComponent<Image>();
             railSurface.color = Color.clear;
@@ -184,6 +183,19 @@ namespace ArtisanWorkshop
             input.onValueChanged.AddListener(ReadQuantity);
             input.onEndEdit.AddListener(_ => SetQuantity(Quantity));
 
+        }
+
+        private Button MakeTakeButton(string name, string label, Action confirm, float top, float height)
+        {
+            var rect = RowBox(name, panel, 0f, top, 0f, height);
+            var button = MakeButton(rect, takeIdle, label, Em(.95f), TakeLabel);
+            var text = button.GetComponentInChildren<TextMeshProUGUI>();
+            rect.sizeDelta = new Vector2(Mathf.Ceil(text.GetPreferredValues().x) + 2 * Em(1f), height);
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState { highlightedSprite = takeHover, pressedSprite = takeHover,
+                selectedSprite = takeIdle, disabledSprite = takeDisabled };
+            button.onClick.AddListener(() => confirm());
+            return button;
         }
 
         internal void ShowGroups(string[] labels, int[] counts, int selected, int quantity)

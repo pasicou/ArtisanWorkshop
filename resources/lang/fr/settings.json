@@ -68,11 +68,11 @@
     },
     {
       "key": "settings_double_click_label",
-      "text": "Double-clic pour déballer les nouveaux colis"
+      "text": "Double-clic pour déballer"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Si activé, les nouveaux colis libèrent tout leur contenu au double-clic au lieu d'ouvrir une fenêtre ; les anciens colis gardent leur comportement. Effet immédiat."
+      "text": "Double-cliquez sur un colis scellé pour tout retirer. Le menu contextuel permet toujours d’ouvrir la fenêtre de retrait. Les nouveaux colis ordinaires se vident à l’activation. Les colis ordinaires existants gardent leur comportement. Effet immédiat."
     },
     {
       "key": "settings_sealed_packs_label",
