@@ -80,7 +80,7 @@
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Applies to new Workshop container packs from the Packaging Machine, Chem Finisher and visitors. Activate a sealed pack to choose a size and quantity."
+      "text": "Applies to new Workshop container packs from\nthe Packaging Machine, Chem Finisher and visitors.\nActivate a sealed pack to choose a size and quantity."
     },
     {
       "key": "settings_discard_empty_label",

@@ -68,7 +68,7 @@
     },
     {
       "key": "machine_auto_pack_desc",
-      "text": "When checked, automatically packs when items enter Input, Output frees space, or power is restored."
+      "text": "When checked, automatically packs when items enter Input,\nOutput frees space, or power is restored."
     },
     {
       "key": "machine_full_pack",
@@ -76,7 +76,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "New packs require the recipe count. Mixed grid packs must fit at least 90% of cells; matching sealed packs must fill every cell."
+      "text": "New packs require the recipe count.\nMixed grid packs must fit at least 90% of cells;\nmatching sealed packs must fill every cell."
     },
     {
       "key": "machine_block_packaged_input",
@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "When checked, Input rejects regular and sealed packs. Uncheck to feed packs back in for merging."
+      "text": "When checked, Input rejects regular and sealed packs.\nUncheck to feed packs back in for merging."
     },
     {
       "key": "machine_same_spec_pack",
@@ -92,7 +92,7 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Fill a grid-based sealed pack only with matching items of the same size. If none fits, make separate packs by size."
+      "text": "Fill a grid-based sealed pack only\nwith matching items of the same size.\nIf none fits, make separate packs by size."
     },
     {
       "key": "machine_packaging_change_notice",

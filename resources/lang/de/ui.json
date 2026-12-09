@@ -68,7 +68,7 @@
     },
     {
       "key": "machine_auto_pack_desc",
-      "text": "Wenn aktiviert, wird automatisch verpackt, sobald Ware eingeht, der Ausgang frei wird oder Strom verfügbar ist."
+      "text": "Wenn aktiviert, wird automatisch verpackt,\nsobald Ware eingeht, der Ausgang frei wird\noder Strom verfügbar ist."
     },
     {
       "key": "machine_full_pack",
@@ -76,7 +76,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "Neue Pakete brauchen die Rezeptmenge. Gemischte Rasterpakete müssen mindestens 90 % der Felder füllen, versiegelte Pakete gleicher Größe alle Felder."
+      "text": "Neue Pakete brauchen die Rezeptmenge.\nGemischte Rasterpakete müssen\nmindestens 90 % der Felder füllen,\nversiegelte Pakete gleicher Größe alle Felder."
     },
     {
       "key": "machine_block_packaged_input",
@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "Der Eingang lehnt normale und versiegelte Pakete ab. Zum Zusammenführen von Paketen wieder deaktivieren."
+      "text": "Der Eingang lehnt normale und versiegelte Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren."
     },
     {
       "key": "machine_same_spec_pack",
@@ -92,7 +92,7 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Versiegelte Rasterpackungen nur mit Artikeln gleicher Art und Größe auffüllen. Ist keine passende Packung vorhanden, nach Größe getrennt verpacken."
+      "text": "Versiegelte Rasterpackungen nur mit Artikeln\ngleicher Art und Größe auffüllen.\nIst keine passende Packung vorhanden,\nnach Größe getrennt verpacken."
     },
     {
       "key": "machine_packaging_change_notice",
