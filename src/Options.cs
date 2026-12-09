@@ -10,7 +10,7 @@ namespace ArtisanWorkshop
         internal const string FilterContainersKey = "enable_filter_containers";
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
         internal const string DoubleClickUnpackKey = "double_click_unpack_new_packs";
-        internal const string SealedPacksKey = "sealed_new_packs";
+        internal const string SealedPacksKey = "produce_sealed_packs";
         internal const string WholePackHeatKey = "whole_pack_thief_heat";
         internal const string PackingPremiumKey = "packing_premium";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
@@ -79,7 +79,8 @@ namespace ArtisanWorkshop
             doubleClickUnpack = RegisterToggle(config, showInSettings, DoubleClickUnpackKey, DoubleClickUnpackLabel,
                 DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
             sealedPacks = RegisterToggle(config, false, SealedPacksKey, SealedPacksLabel,
-                SealedPacksTooltip, requiresRestart: false, onChanged: PackagingMachine.SyncVisibleSealedPackToggles);
+                SealedPacksTooltip, defaultValue: true, requiresRestart: false,
+                onChanged: PackagingMachine.SyncVisibleSealedPackToggles);
             wholePackHeat = RegisterToggle(config, showInSettings, WholePackHeatKey, WholePackHeatLabel,
                 WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
             packingPremium = RegisterToggle(config, showInSettings, PackingPremiumKey, PackingPremiumLabel,

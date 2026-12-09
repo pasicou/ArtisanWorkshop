@@ -75,6 +75,7 @@ namespace ArtisanWorkshop
 
         private bool TryRefillSealedPack(bool sameSpec)
         {
+            if (!SealedPacks.IsReady) return false;
             List<GameItem> sources = input.childItems;
             if (sources.Count == 0) return false;
             foreach (GameItem target in output.childItems)

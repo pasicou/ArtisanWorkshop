@@ -514,8 +514,7 @@ namespace ArtisanWorkshop
                 int activeIndex = ResolveActiveIngredientIndex(recipe);
                 if (!TryPlanPackBatch(originalParts, recipe.requiredVolume, packaging.Count, activeIndex, out var plan)) return;
 
-                bool useSealed = Options.SealedPacks && packaging.SupportsSealed &&
-                    DirectoryMaster.Has<GameItem>(packaging.SealedOutputId);
+                bool useSealed = packaging.ProducesSealedPack;
                 long started = Stopwatch.GetTimestamp();
                 var products = new List<GameItem>(useSealed ? plan.Groups.Count : packaging.Count);
                 GameItem pack = null;

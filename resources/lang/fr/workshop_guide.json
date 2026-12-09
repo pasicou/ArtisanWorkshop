@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Sceller les colis (Désactivé)",
+          "text": "· Sceller les colis (Activé)",
           "style": "section",
           "x": 36,
           "y": 92.0,

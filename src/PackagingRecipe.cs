@@ -52,6 +52,8 @@ namespace ArtisanWorkshop
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
+        internal bool ProducesSealedPack => SealedPacks.IsReady && Options.SealedPacks && SupportsSealed &&
+            DirectoryMaster.Has<GameItem>(SealedOutputId);
         private readonly int legacyWidth;
         private readonly int legacyHeight;
         private readonly string sprite;
@@ -328,6 +330,7 @@ namespace ArtisanWorkshop
 
         internal GameItem CreateForProduction(bool sealedPack = false)
         {
+            if (sealedPack && !ProducesSealedPack) return null;
             GameItem pack = DirectoryMaster.Item(sealedPack ? SealedOutputId : OutputId);
             if (pack == null || UsesNativeOutput || ConsumesInputs) return pack;
             try

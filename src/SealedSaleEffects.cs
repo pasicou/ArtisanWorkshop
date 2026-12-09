@@ -48,11 +48,8 @@ namespace ArtisanWorkshop
                 return false;
 
             bool contributes = client == null || !client.isNoContributeToEvidence;
-            bool stolen = contributes && (effective.ExactState
-                ? HasBuyerTag(effective, snapshot, "STOLEN_TAG") : effective.StolenHeat > 0);
-            int heat = stolen
-                ? (effective.ExactState ? BuyerTagInt(effective, snapshot, "STOLEN_VALUE_INT") : effective.StolenHeat)
-                : 0;
+            bool stolen = contributes && effective.StolenHeat > 0;
+            int heat = stolen ? effective.StolenHeat : 0;
             string trafficking = null;
             if (contributes && HasBuyerTag(effective, snapshot, ContrabandItemTag))
                 trafficking = PackCompatibility.GetTraffickingCrime((effective.ItemTypes ?? snapshot.Types).Contains);
