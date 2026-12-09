@@ -333,6 +333,7 @@ namespace ArtisanWorkshop
 
         internal static void Uninstall()
         {
+            CloseWithdrawal();
             harmony?.UnpatchAll(PatchId);
             harmony = null;
             Baselines.Clear();
@@ -346,7 +347,7 @@ namespace ArtisanWorkshop
             pack.activateDefault = false;
             pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
-            pack.onActivateSlotItemFunc = (item, _, __) => TryUnpack(item);
+            pack.onActivateSlotItemFunc = (item, _, __) => ActivateWithdrawal(item);
         }
 
         internal static bool IsRegisteredSealedId(string id) =>
@@ -507,6 +508,7 @@ namespace ArtisanWorkshop
         {
             var entry = CaptureItem(item, quantity, preservePosition: false);
             entry.Descendants = CaptureDescendants(item);
+            entry.OccupiedCells = item.modifiedShape == null ? 0 : GridPacking.GetArea(item.modifiedShape);
             return entry;
         }
 
@@ -560,7 +562,8 @@ namespace ArtisanWorkshop
                 entry.SpritePath = item.spritePath;
             }
 
-            if (item.shape != null && !SameSavedShape(item.shape, baseline?.Shape))
+            // Native default shapes can differ between game branches.
+            if (item.shape != null)
                 entry.Shape = CaptureShape(item.shape, preservePosition: true);
             if (item.modifiedShape != null &&
                 (preservePosition || item.modifiedShape.orientation != 0 || item.modifiedShape.flipped ||
@@ -958,50 +961,65 @@ namespace ArtisanWorkshop
                 TryGetPayload(pack, out payload) && payload.TotalItemCount() > 0;
         }
 
-        internal static void TryUnpack(GameItem pack)
+        private static bool TryWithdraw(GameItem pack, SealedPayload payload,
+            IEnumerable<SealedEntry> entries, int quantity, bool fromActivation = false)
         {
-            if (!TryGetUnpackablePayload(pack, out var payload)) return;
             long started = Stopwatch.GetTimestamp();
 
             var destinations = BuildDestinations(pack);
             if (destinations.Count == 0)
             {
                 WorkshopDiagnostics.Record($"sealed unpack blocked id={pack.identifier} reason=no-destination");
-                return;
+                return false;
             }
 
-            var created = new List<GameItem>(payload.TotalItemCount());
+            var created = new List<GameItem>(quantity);
+            var removed = new Dictionary<SealedEntry, int>();
             bool committed = false;
             unpacking = true;
             try
             {
-                foreach (SealedEntry entry in payload.Entries)
+                foreach (SealedEntry entry in entries)
                 {
-                    for (int i = 0; i < entry.Quantity; i++)
+                    int remaining = quantity - created.Count;
+                    if (remaining <= 0) break;
+                    if (entry.Quantity <= 0) continue;
+                    int count = Math.Min(entry.Quantity, remaining);
+                    removed.Add(entry, count);
+                    for (int i = 0; i < count; i++)
                     {
                         GameItem item = InstantiateEntry(entry, isOwned: true);
                         if (item == null)
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=missing-item");
-                            return;
+                            return false;
                         }
                         created.Add(item);
                         if (!TryPlaceItem(destinations, item))
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=no-space");
-                            return;
+                            return false;
                         }
                     }
                 }
 
+                if (created.Count != quantity || !TryGetPayload(pack, out var current) ||
+                    !ReferenceEquals(current, payload)) return false;
+                var remainder = new SealedPayload();
+                foreach (SealedEntry entry in payload.Entries)
+                {
+                    removed.TryGetValue(entry, out int count);
+                    if (entry.Quantity > count) remainder.AddEntry(entry.Copy(entry.Quantity - count));
+                }
+                if (remainder.TotalItemCount() == 0) pack.Destroy();
+                else WritePayload(pack, remainder);
                 committed = true;
-                pack.Destroy();
             }
             catch (Exception error)
             {
                 WorkshopDiagnostics.Record($"sealed unpack exception id={pack.identifier} type={error.GetType().Name}");
                 Debug.LogWarning("[ArtisanWorkshop] Sealed unpack failed: " + error.Message);
-                return;
+                return false;
             }
             finally
             {
@@ -1019,13 +1037,17 @@ namespace ArtisanWorkshop
                 }
             }
 
-            AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
-            OverlayHandler.current?.UpdateInventoryStateUI();
+            if (!fromActivation)
+            {
+                AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
+                OverlayHandler.current?.UpdateInventoryStateUI();
+            }
 
             double unpackMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
             WorkshopDiagnostics.Record($"sealed unpack id={pack.identifier} contents={created.Count}");
             Debug.Log(FormattableString.Invariant(
                 $"[ArtisanWorkshop] Unpack mode=sealed id={pack.identifier} items={created.Count} entries={payload.Entries.Count} unpackMs={unpackMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
+            return true;
         }
 
         private static List<GraphNodeStorage> BuildDestinations(GameItem pack)
@@ -1047,7 +1069,8 @@ namespace ArtisanWorkshop
 
         private static void AddDestination(List<GraphNodeStorage> destinations, GraphNodeStorage candidate, GameItem pack)
         {
-            if (candidate == null || ReferenceEquals(candidate, pack)) return;
+            if (candidate == null || ReferenceEquals(candidate, pack) ||
+                (candidate is GameInventory inventory && PackagingMachine.IsPackingInput(inventory))) return;
             if (!destinations.Contains(candidate)) destinations.Add(candidate);
         }
 
@@ -1056,13 +1079,37 @@ namespace ArtisanWorkshop
             foreach (GraphNodeStorage destination in destinations)
             {
                 SlotMarker slot = destination.TryFindOneValidInventorySlot(item);
-                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null)
+                if (slot?.targetItem != null && slot.inventory != null && !PackagingMachine.IsPackingInput(slot.inventory))
+                {
+                    if (slot.inventory is GameGridInventory grid)
+                        slot = FindEmptyWithdrawalSlot(grid, item, grid.inventoryShape.width, grid.inventoryShape.height);
+                    else if (slot.inventory is GameGridScrollableInventory scrollable)
+                        slot = FindEmptyWithdrawalSlot(scrollable, item, scrollable.width, scrollable.height);
+                }
+                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null ||
+                    PackagingMachine.IsPackingInput(slot.inventory))
                     continue;
                 int count = item.unitCount;
                 if (slot.TryAcceptOnce(count) == count && ReferenceEquals(item.parentInventory, slot.inventory))
                     return true;
             }
             return false;
+        }
+
+        private static SlotMarker FindEmptyWithdrawalSlot(GameInventory grid, GameItem item, int width, int height)
+        {
+            // Native lookup returns a stack before trying empty cells. Keep the stack untouched for rollback.
+            var shape = new GridShapeBuilder(item.modifiedShape);
+            for (int flip = 0; flip < 2; flip++)
+            for (int rotation = 4; rotation > 0; rotation--)
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                shape.SetTransform(x, y, flip != 0, rotation);
+                SlotMarker slot = grid.TryInventorySlot(item, item.unitCount, shape);
+                if (PackagingMachine.CanMoveWholeItem(slot, item)) return slot;
+            }
+            return null;
         }
 
         // --- Valuation ---
@@ -1293,7 +1340,7 @@ namespace ArtisanWorkshop
 
         private static bool CheckEntriesForBuyer(StoreClient client, SealedPayload payload, out bool reusable)
         {
-            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference, out int preferenceToken);
+            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
             bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
             bool? useDetailedRules = null;
             reusable = useBuyerRules;
@@ -1301,9 +1348,10 @@ namespace ArtisanWorkshop
             {
                 if (entry.Quantity <= 0) continue;
                 if (useBuyerSnapshot &&
-                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, preferenceToken, ref useDetailedRules,
-                        out bool accepted))
+                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref useDetailedRules,
+                        out bool accepted, out bool direct))
                 {
+                    reusable &= direct;
                     if (!accepted) return false;
                     continue;
                 }

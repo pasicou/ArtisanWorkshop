@@ -1,8 +1,10 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿param([string]$AssetRoot)
+
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
 $modRoot  = Split-Path $PSScriptRoot -Parent
-$wsRoot   = Split-Path $modRoot -Parent
+$wsRoot   = if ($AssetRoot) { (Resolve-Path -LiteralPath $AssetRoot).Path } else { Split-Path $modRoot -Parent }
 $vanRoot  = Join-Path $wsRoot '原版解包素材'
 $texRoot  = Join-Path $modRoot 'resources\Textures'
 $paperOut = Join-Path $modRoot 'resources\Paper'
@@ -186,6 +188,18 @@ function E([string]$in, [string]$out, [string]$badge, [bool]$isMax = $false) {
     return @{ In = $in; Out = $out; Badge = $badge; Max = $isMax }
 }
 
+$fixedCounts = @{}
+foreach ($line in [IO.File]::ReadLines((Join-Path $modRoot 'resources\packaging.tsv'))) {
+    if ($line.StartsWith('#') -or [string]::IsNullOrWhiteSpace($line)) { continue }
+    $fields = $line.Split([char]9)
+    if ($fields[4] -eq 'active' -and $fields[5] -match '^\d+$') { $fixedCounts[$fields[1]] = $fields[5] }
+}
+
+function IndustrialEntry([string]$item, [string]$in, [string]$out) {
+    if (!$fixedCounts.ContainsKey($item)) { throw "Missing fixed count for $item" }
+    return (E $in $out ('x' + $fixedCounts[$item]))
+}
+
 # Packing catalog, auto-paginated at five recipes per page.
 $catalogCategories = @(
     @{
@@ -299,18 +313,18 @@ $catalogCategories = @(
     @{
         Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 12
         Items = @(
-            (E (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')   'x8'),
-            (E (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')         'x8'),
-            (E (Van '基础材料\化学用品（普通）.png') (ModTex 'common_chemical_pack.png')     'x4'),
-            (E (Van '基础材料\化学用品（管制）.png') (ModTex 'restricted_chemical_pack.png') 'x4'),
-            (E (Van '基础材料\3D打印耗材.png')       (ModTex 'printer_plastic_pack.png')     'x6'),
-            (E (Van '基础材料\枪械零件.png')         (ModTex 'gun_part_pack.png')            'x8'),
-            (E (Van '基础材料\普通矿石.png')         (ModTex 'common_ore_pack.png')          'x8'),
-            (E (Van '基础材料\金属锭.png')           (ModTex 'metal_ingot_pack.png')         'x8'),
-            (E (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')          'x6'),
-            (E (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')                'x6'),
-            (E (ModTex 'yellow_crystal_slag.png')     (ModTex 'yellow_crystal_slag_pack.png') 'x9'),
-            (E (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png')              'x8')
+            (IndustrialEntry 'common_electronic' (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')),
+            (IndustrialEntry 'scrap_metal' (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')),
+            (IndustrialEntry 'common_chemical' (Van '基础材料\化学用品（普通）.png') (ModTex 'common_chemical_pack.png')),
+            (IndustrialEntry 'restricted_chemical' (Van '基础材料\化学用品（管制）.png') (ModTex 'restricted_chemical_pack.png')),
+            (IndustrialEntry 'printer_plastic' (Van '基础材料\3D打印耗材.png')       (ModTex 'printer_plastic_pack.png')),
+            (IndustrialEntry 'gun_part' (Van '基础材料\枪械零件.png')         (ModTex 'gun_part_pack.png')),
+            (IndustrialEntry 'common_ore' (Van '基础材料\普通矿石.png')         (ModTex 'common_ore_pack.png')),
+            (IndustrialEntry 'metal_ingot' (Van '基础材料\金属锭.png')           (ModTex 'metal_ingot_pack.png')),
+            (IndustrialEntry 'nuts_metal' (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')),
+            (IndustrialEntry 'wire' (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')),
+            (IndustrialEntry 'artisan_workshop_yellow_crystal_slag' (ModTex 'yellow_crystal_slag.png')     (ModTex 'yellow_crystal_slag_pack.png')),
+            (IndustrialEntry 'junk' (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png'))
         )
     },
     @{
@@ -441,7 +455,7 @@ function Build-BookJson([string]$lang) {
         )
         $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h2' '固定件数与混装' 72 11.0 16),
-            (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货`n例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；`n可填格数相同时，优先装入更多大件。" 94 114 8.6),
+            (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片等普通混装包须填满至少 90%。密封包按实占格算容量。`n`n普通包和密封包的工业容量相同。螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。" 94 114 8.6),
             (New-Heading 'qs_h3' '容器投料与合成' 216 11.0 16),
             (New-Body 'qs_b3' "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。`n`n6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。" 238 112 8.6)
         )
@@ -453,7 +467,7 @@ function Build-BookJson([string]$lang) {
         )
         $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h2' 'Fixed & Mixed Packing' 72 10.5 16),
-            (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nFresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.`nExample: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;`non a tie, larger pieces are preferred." 94 116 8.0),
+            (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nRegular mixed packs need 90% fill. Sealed packs count occupied cells.`n`nBoth pack types hold 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots." 94 116 8.0),
             (New-Heading 'qs_h3' 'Container Input & Crafting' 218 10.5 16),
             (New-Body 'qs_b3' "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; emptied source containers are cleared automatically.`n`nSix standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots." 240 112 8.0)
         )
@@ -474,7 +488,7 @@ function Build-BookJson([string]$lang) {
         $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
             (New-Heading 'st_opt_h' '优化项' 72 9.4 16 '#853737'),
             (New-Heading 'st_3' '· 密封包装（默认关闭）' 92 9.3 14 '#853737'),
-            (New-Body 'st_3b' '在打包机内「自动打包」下方切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。' 108 62 8.2),
+            (New-Body 'st_3b' "在「自动打包」下方切换。密封包一件即可成包。将半包放在成品区可补货，激活可选规格和数量。开启「同规格填充」后，按格密封包按同款同规格补货。" 108 62 8.2),
             (New-Heading 'st_4' '· 容器悬停估价（默认关闭 · 优化项）' 176 9.3 14 '#853737'),
             (New-Body 'st_4b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 192 26 8.2),
             (New-Heading 'st_5' '· 容器按需估价（默认关闭 · 优化项）' 224 9.3 14 '#853737'),
@@ -503,7 +517,7 @@ function Build-BookJson([string]$lang) {
         $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
             (New-Heading 'st_opt_h' 'Performance Options' 72 8.9 16 '#853737'),
             (New-Heading 'st_3' '· Seal Packs (Off)' 92 8.8 14 '#853737'),
-            (New-Body 'st_3b' 'Switch below Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. Activate the pack to unpack everything once there is enough space.' 108 82 7.5),
+            (New-Body 'st_3b' "Switch below Auto Pack. One item starts a sealed pack. Refill partial packs in Output. Activate to choose a size and quantity. Same Size Filling limits grid refills to matching items." 108 82 7.5),
             (New-Heading 'st_4' '· Container Tooltip Values (Off · Performance)' 196 8.8 14 '#853737'),
             (New-Body 'st_4b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 212 28 7.6),
             (New-Heading 'st_5' '· Container Estimates on Demand (Off · Performance)' 246 8.8 14 '#853737'),

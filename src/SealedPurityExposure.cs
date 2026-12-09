@@ -47,7 +47,7 @@ namespace ArtisanWorkshop
         private static PurityExposure GetPurityExposure(StoreClient client)
         {
             var expose = client.canClientExposeFeature;
-            if (!AuditedBuyerAssembly || expose == null || expose.GetInvocationList().Length != 1 ||
+            if (expose == null || expose.GetInvocationList().Length != 1 ||
                 expose.Method.DeclaringType != typeof(ClientCanExposeFunc) || HasExternalPatches(expose.Method))
                 return PurityExposure.NativeFallback;
 

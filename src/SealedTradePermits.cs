@@ -27,7 +27,7 @@ namespace ArtisanWorkshop
         };
 
         private static bool CanUseTradePermitRules() =>
-            AuditedBuyerAssembly && !HasExternalPatches(CreateOwnedItem) && !HasExternalPatches(ApplyPermit) &&
+            !HasExternalPatches(CreateOwnedItem) && !HasExternalPatches(ApplyPermit) &&
             !HasExternalPatches(PermitCoveredType) && HasUnmodifiedBuyerRules(TradePermitRules);
 
         private static string ContrabandLevelName(int level) => level switch

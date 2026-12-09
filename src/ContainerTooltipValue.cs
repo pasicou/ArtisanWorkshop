@@ -38,10 +38,17 @@ namespace ArtisanWorkshop
                     var patches = new Harmony(PatchId);
                     try
                     {
+                        var cachedBuilder = AccessTools.Method(typeof(ItemTooltipHandler), "BuildOrReuseTooltip",
+                            new[] { typeof(TooltipListener) });
+                        bool cachedHover = cachedBuilder != null && !cachedBuilder.IsStatic &&
+                            cachedBuilder.ReturnType == typeof(RichText);
                         Patch(patches, AccessTools.Method(typeof(GameItemElement), "GetTooltipBasic", Type.EmptyTypes),
-                            nameof(RewriteEstimate));
-                        Patch(patches, AccessTools.Method(typeof(ItemTooltipHandler), "OnEventUpdate", Type.EmptyTypes),
+                            cachedHover ? nameof(RewriteCachedEstimate) : nameof(RewriteEstimate));
+                        Patch(patches, cachedHover ? cachedBuilder :
+                            AccessTools.Method(typeof(ItemTooltipHandler), "OnEventUpdate", Type.EmptyTypes),
                             nameof(ScopeHover));
+                        Debug.Log($"[ArtisanWorkshop] Container tooltip ({Application.version}): " +
+                            (cachedHover ? cachedBuilder.Name : "OnEventUpdate"));
                     }
                     catch
                     {
@@ -66,7 +73,8 @@ namespace ArtisanWorkshop
             patches.Patch(target,
                 transpiler: new HarmonyMethod(typeof(ContainerTooltipValue), transpiler) { priority = Priority.Last });
 
-        private static IEnumerable<CodeInstruction> ScopeHover(IEnumerable<CodeInstruction> instructions)
+        private static IEnumerable<CodeInstruction> ScopeHover(IEnumerable<CodeInstruction> instructions,
+            MethodBase original)
         {
             var code = instructions.ToList();
             var basic = AccessTools.Method(typeof(TooltipListener), nameof(TooltipListener.GetTooltip));
@@ -80,10 +88,11 @@ namespace ArtisanWorkshop
                 return code;
             }
 
+            bool cachedHover = original.Name == "BuildOrReuseTooltip";
             basicCalls[0].opcode = OpCodes.Call;
-            basicCalls[0].operand = Helper(nameof(BuildBasicHover));
+            basicCalls[0].operand = Helper(cachedHover ? nameof(BuildCachedBasicHover) : nameof(BuildBasicHover));
             advancedCalls[0].opcode = OpCodes.Call;
-            advancedCalls[0].operand = Helper(nameof(BuildAdvancedHover));
+            advancedCalls[0].operand = Helper(cachedHover ? nameof(BuildCachedAdvancedHover) : nameof(BuildAdvancedHover));
             return code;
         }
 
@@ -131,6 +140,79 @@ namespace ArtisanWorkshop
         }
 
         private static MethodInfo Helper(string name) => AccessTools.Method(typeof(ContainerTooltipValue), name);
+
+        private static IEnumerable<CodeInstruction> RewriteCachedEstimate(IEnumerable<CodeInstruction> instructions,
+            ILGenerator generator)
+        {
+            var code = instructions.ToList();
+            var estimate = AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentValue),
+                new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(long) });
+            int[] calls = Enumerable.Range(0, code.Count).Where(i => code[i].Calls(estimate)).ToArray();
+            if (calls.Length != 1 || !MatchesEstimateCall(code, calls[0]) ||
+                !TryFindCachedEstimateLine(code, calls[0], out int line, out Label afterLine))
+            {
+                Debug.LogWarning("[ArtisanWorkshop] Cached tooltip estimate changed; leaving the tooltip as is.");
+                return code;
+            }
+
+            // Keep the native nonzero guard for purchase history and the other value-related lines.
+            var defer = generator.DeclareLocal(typeof(bool));
+            var skipEstimateLine = new CodeInstruction(OpCodes.Ldloc, defer);
+            skipEstimateLine.labels.AddRange(code[line].labels);
+            code[line].labels.Clear();
+            code.InsertRange(line, new[] { skipEstimateLine, new CodeInstruction(OpCodes.Brtrue, afterLine) });
+            ReplaceEstimateCall(code, calls[0],
+                new CodeInstruction(OpCodes.Ldarg_0),
+                new CodeInstruction(OpCodes.Ldloc_2),
+                new CodeInstruction(OpCodes.Ldloc_3),
+                new CodeInstruction(OpCodes.Call, Helper(nameof(ShouldDeferCachedEstimate))),
+                new CodeInstruction(OpCodes.Dup),
+                new CodeInstruction(OpCodes.Stloc, defer),
+                new CodeInstruction(OpCodes.Ldarg_0),
+                new CodeInstruction(OpCodes.Call, Helper(nameof(GetCachedTooltipEstimate))));
+            return code;
+        }
+
+        private static bool TryFindCachedEstimateLine(List<CodeInstruction> code, int call, out int line,
+            out Label afterLine)
+        {
+            line = -1;
+            afterLine = default;
+            if (call + 6 >= code.Count || !code[call + 1].IsStloc() || !code[call + 2].IsLdloc() ||
+                !Equals(code[call + 1].operand, code[call + 2].operand) ||
+                !IsFalseBranch(code[call + 3]) || code[call + 4].opcode != OpCodes.Ldloc_2 ||
+                code[call + 5].opcode != OpCodes.Ldloc_3)
+                return false;
+            var compare = code[call + 6];
+            if ((compare.opcode != OpCodes.Beq && compare.opcode != OpCodes.Beq_S) ||
+                !(compare.operand is Label entry))
+                return false;
+
+            line = code.FindIndex(call + 7, instruction => instruction.labels.Contains(entry));
+            if (line < call + 8 || line + 12 >= code.Count || code[line].opcode != OpCodes.Ldloc_1 ||
+                !code[line + 1].LoadsConstant("mech_tooltip_est_value") ||
+                !code[line + 12].Calls(AccessTools.Method(typeof(GameItem), nameof(GameItem.GetBaseValue), Type.EmptyTypes)))
+                return false;
+            var end = code[line - 1];
+            if ((end.opcode != OpCodes.Br && end.opcode != OpCodes.Br_S) ||
+                !(end.operand is Label exit))
+                return false;
+            int purchase = code.FindIndex(line + 13, instruction => instruction.labels.Contains(exit));
+            if (purchase < line + 13 || purchase + 3 >= code.Count || !code[purchase].IsLdloc() ||
+                !IsFalseBranch(code[purchase + 1]) || !code[purchase + 3].LoadsConstant("mech_tooltip_bought_at"))
+                return false;
+
+            int start = call - EstimateArguments.Length;
+            var estimateLine = code[line];
+            if (estimateLine.labels.Count != 1 || code.Count(instruction => Equals(instruction.operand, entry) ||
+                    (instruction.operand is Label[] targets && targets.Contains(entry))) != 1 ||
+                code.Skip(start + 1).Take(purchase - start - 1).Any(instruction =>
+                    instruction.labels.Count != 0 && !ReferenceEquals(instruction, estimateLine)) ||
+                code.Skip(start).Take(purchase - start + 1).Any(instruction => instruction.blocks.Count != 0))
+                return false;
+            afterLine = exit;
+            return true;
+        }
 
         private static void ReplaceEstimateCall(List<CodeInstruction> code, int call, params CodeInstruction[] replacement)
         {
@@ -184,28 +266,33 @@ namespace ArtisanWorkshop
         private static bool IsFalseBranch(CodeInstruction instruction) =>
             instruction.opcode == OpCodes.Brfalse || instruction.opcode == OpCodes.Brfalse_S;
 
-        private static RichText BuildBasicHover(TooltipListener listener) => BuildHover(listener, false);
-        private static RichText BuildAdvancedHover(TooltipListener listener) => BuildHover(listener, true);
+        private static RichText BuildBasicHover(TooltipListener listener) => BuildHover(listener, false, false);
+        private static RichText BuildAdvancedHover(TooltipListener listener) => BuildHover(listener, true, false);
+        private static RichText BuildCachedBasicHover(TooltipListener listener) => BuildHover(listener, false, true);
+        private static RichText BuildCachedAdvancedHover(TooltipListener listener) => BuildHover(listener, true, true);
 
-        private static RichText BuildHover(TooltipListener listener, bool advanced)
+        private static RichText BuildHover(TooltipListener listener, bool advanced, bool cachedHover)
         {
             if (!ModEntry.Enabled || !Options.OnDemandContainerEstimate)
                 return advanced ? listener.GetTooltipAdvanced() : listener.GetTooltip();
 
             var item = listener as GameItem;
-            var store = PlayerStore.Instance;
-            int frame = Time.frameCount;
             // The native advanced state can outlive a key release while game input is suspended.
             bool reveal = advanced && Application.isFocused && ItemTooltipHandler.current != null &&
                 Input.GetKey(ItemTooltipHandler.current.key);
-            if (!reveal || !ReferenceEquals(item, pricedItem) || !ReferenceEquals(store, pricedStore) ||
-                frame - lastHoverFrame > 1)
-                ClearEstimate();
-            if (reveal)
+            if (!cachedHover)
             {
-                pricedItem = item;
-                pricedStore = store;
-                lastHoverFrame = frame;
+                var store = PlayerStore.Instance;
+                int frame = Time.frameCount;
+                if (!reveal || !ReferenceEquals(item, pricedItem) || !ReferenceEquals(store, pricedStore) ||
+                    frame - lastHoverFrame > 1)
+                    ClearEstimate();
+                if (reveal)
+                {
+                    pricedItem = item;
+                    pricedStore = store;
+                    lastHoverFrame = frame;
+                }
             }
 
             var previousItem = hoverItem;
@@ -266,6 +353,14 @@ namespace ArtisanWorkshop
 
         private static long CalculateCurrentEstimate(GameItem item) =>
             item.GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: true, forceMarkup: false, 0L);
+
+        private static bool ShouldDeferCachedEstimate(GameItem item, long totalBarter, long unitBarter) =>
+            ModEntry.Enabled && Options.OnDemandContainerEstimate && ReferenceEquals(item, hoverItem) &&
+            !advancedHover && totalBarter == unitBarter && OverlayHandler.current.currentBarterCharacter == null &&
+            !item.IsTag("IGNORE_CHILD_VALUE") && GraphUtils.FindChildType<GameInventory>(item) != null;
+
+        private static long GetCachedTooltipEstimate(bool defer, GameItem item) =>
+            defer ? 1L : CalculateCurrentEstimate(item);
 
         private static long GetTooltipBaseValue(GameItem item, EstimateMode mode)
         {

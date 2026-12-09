@@ -3,12 +3,36 @@
   "locale": "zh-cn",
   "strings": [
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "复制 Player.log 路径"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "已复制日志路径，可粘贴到上传窗口的文件名栏。"
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity 未提供当前日志路径。"
+    },
+    {
       "key": "tooltip_partial_types",
       "text": "部分："
     },
     {
+      "key": "ui_choose_workshop_recipe",
+      "text": "选择配方"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "当前没有可用的工坊配方。"
+    },
+    {
       "key": "diagnostics_title",
       "text": "问题反馈"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "请预览以下内容，复制后可粘贴到反馈帖。"
     },
     {
       "key": "diagnostics_record_night",
@@ -17,22 +41,6 @@
     {
       "key": "diagnostics_night_queued",
       "text": "已预约记录下一夜，过夜后重新打开报告。"
-    },
-    {
-      "key": "diagnostics_preview",
-      "text": "请预览以下内容，复制后可粘贴到反馈帖。"
-    },
-    {
-      "key": "diagnostics_copy_log_path",
-      "text": "复制 Player.log 路径"
-    },
-    {
-      "key": "diagnostics_log_path_unavailable",
-      "text": "Unity 未提供当前日志路径。"
-    },
-    {
-      "key": "diagnostics_log_path_copied",
-      "text": "已复制日志路径，可粘贴到上传窗口的文件名栏。"
     },
     {
       "key": "diagnostics_copy",
@@ -63,16 +71,40 @@
       "text": "勾选后，投料区放入物品、成品区腾出空位或电池就绪时自动触发打包。"
     },
     {
+      "key": "machine_full_pack",
+      "text": "满包出货"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "新包达到配方件数才出货。按格混装须排满至少九成，同规格密封包须排满全部格子。"
+    },
+    {
+      "key": "machine_block_packaged_input",
+      "text": "禁止包装投料"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "勾选后，投料区拒收普通包和密封包。需要回投合包时可关闭。"
+    },
+    {
       "key": "machine_same_spec_pack",
-      "text": "同规格满包"
+      "text": "同规格填充"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "按格装箱的商品必须是同一款、同一规格，并填满包装内的所有格子。"
+      "text": "按格密封包装只补入同款同规格的内货。没有合适的半包时，按规格分别出新包。"
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "【重要】包装调整预告\n\n匠作工坊将在后续版本调整包装。请在安装包装改版前备份存档。如果包里有特别想保留的物品，可以提前取出，单独存放。"
+      "text": "包装已更新\n\n取货窗新增「全部取出」。开启「双击拆包」后，双击密封包即可直接取尽，右键「激活」仍可开窗选数量。\n\n新密封包一件即可成包，半包放在成品区可以补货。打包机还可单独开启「满包出货」和「禁止包装投料」。"
+    },
+    {
+      "key": "machine_packaging_change_reason",
+      "text": "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。"
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "更新日志"
     },
     {
       "key": "machine_packaging_change_acknowledge",
@@ -99,16 +131,48 @@
       "text": "打包需要可供电的电源，每包耗电 2 点。"
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "占格"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "取出"
+    },
+    {
+      "key": "ui_sealed_take_all",
+      "text": "全部取出"
+    },
+    {
+      "key": "ui_sealed_size_huge",
+      "text": "超大"
+    },
+    {
+      "key": "ui_sealed_size_large",
+      "text": "大"
+    },
+    {
+      "key": "ui_sealed_size_medium",
+      "text": "中"
+    },
+    {
+      "key": "ui_sealed_size_small",
+      "text": "小"
+    },
+    {
+      "key": "ui_sealed_size_tiny",
+      "text": "极小"
+    },
+    {
+      "key": "ui_sealed_source_catalog",
+      "text": " · 目录"
+    },
+    {
+      "key": "ui_sealed_source_hydro",
+      "text": " · 水培"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "工坊制作"
-    },
-    {
-      "key": "ui_choose_workshop_recipe",
-      "text": "选择配方"
-    },
-    {
-      "key": "ui_workshop_no_recipes",
-      "text": "当前没有可用的工坊配方。"
     },
     {
       "key": "ui_workshop_recipe",
@@ -136,7 +200,7 @@
     },
     {
       "key": "tooltip_packable_count",
-      "text": "【可打包】打包件数：{0} 件/包"
+      "text": "【可打包】：{0} 件/包"
     },
     {
       "key": "tooltip_packable_grid",

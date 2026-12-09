@@ -1,0 +1,13 @@
+[h2]0.2.5[/h2]
+[list]
+[*]罗非鱼卵、阴沟罗非鱼卵和植皮罗非鱼卵各有自己的小盒。同种受精卵和未受精卵可以混装，满 9 件出盒，按件数打包。
+[*]9 个荧光莓打成一桶荧光果，6 件鱼类边角料打成一堆鱼杂。游戏内指南已加入五种配方的原料、数量和成品图。
+[*]修正商人可能出售空工坊包装的问题。
+[/list]
+
+[h2]English[/h2]
+[list]
+[*]Tilapia, Gutter Tilapia, and Graft Tilapia roe each have their own box. Mix fertilized and unfertilized roe of one species. Exactly 9 pieces fill a box.
+[*]Pack 9 BloomBerries into a bucket or 6 pieces of Fish Scrap into a pile. The in-game guide illustrates all five recipes and their counts.
+[*]Fixed merchants occasionally stocking empty Workshop packs.
+[/list]

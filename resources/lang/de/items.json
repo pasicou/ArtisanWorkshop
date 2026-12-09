@@ -24,7 +24,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Versiegeltes Paket. Aktivieren, um den gesamten Inhalt auszupacken."
+      "text": "Versiegeltes Paket. Aktiviere es und wähle Größe und Entnahmemenge."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -51,6 +51,10 @@
       "text": "Aktivieren, um 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung und 600 mL Fettbinder auszupacken. Platz für alle vier freihalten."
     },
     {
+      "key": "item_common_chem_pack_beta_desc",
+      "text": "Aktivieren, um 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder und je 4 kleine Flaschen Schwefel und katalytische Kultur auszupacken. Platz für alle 12 Flaschen freihalten."
+    },
+    {
       "key": "item_large_alcohol_bottle_name",
       "text": "Große Alkoholflasche"
     },
@@ -73,6 +77,10 @@
     {
       "key": "item_restricted_chem_pack_desc",
       "text": "Aktivieren, um 2 L N-Methylol-Base und 1 L Reduktionsmittel auszupacken. Platz für beide freihalten."
+    },
+    {
+      "key": "item_restricted_chem_pack_beta_desc",
+      "text": "Aktivieren, um 2 L N-Methylol-Base, 1 L Reduktionsmittel und 4 kleine Flaschen Salpeter auszupacken. Platz für alle sechs Flaschen freihalten."
     },
     {
       "key": "item_large_precursor_bottle_name",

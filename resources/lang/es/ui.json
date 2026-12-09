@@ -3,12 +3,36 @@
   "locale": "es",
   "strings": [
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "Copiar ruta de Player.log"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "Ruta copiada. Pégala en el campo de nombre de archivo al subirla."
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity no proporcionó la ruta del registro."
+    },
+    {
       "key": "tooltip_partial_types",
       "text": "Parte del contenido:"
     },
     {
+      "key": "ui_choose_workshop_recipe",
+      "text": "Elegir receta"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "No hay recetas del Taller disponibles."
+    },
+    {
       "key": "diagnostics_title",
       "text": "Informar de un problema"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Revisa el informe antes de copiarlo en tu publicación."
     },
     {
       "key": "diagnostics_record_night",
@@ -17,22 +41,6 @@
     {
       "key": "diagnostics_night_queued",
       "text": "Registro programado para la próxima noche. Vuelve a abrir el informe después de dormir."
-    },
-    {
-      "key": "diagnostics_preview",
-      "text": "Revisa el informe antes de copiarlo en tu publicación."
-    },
-    {
-      "key": "diagnostics_copy_log_path",
-      "text": "Copiar ruta de Player.log"
-    },
-    {
-      "key": "diagnostics_log_path_unavailable",
-      "text": "Unity no proporcionó la ruta del registro."
-    },
-    {
-      "key": "diagnostics_log_path_copied",
-      "text": "Ruta copiada. Pégala en el campo de nombre de archivo al subirla."
     },
     {
       "key": "diagnostics_copy",
@@ -63,16 +71,40 @@
       "text": "Si está marcado, empaqueta automáticamente al cargar entrada, liberar salida o restaurar energía."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Salida de paquetes llenos"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Los paquetes nuevos requieren la cantidad de la receta. En cuadrícula, los mixtos deben ocupar al menos el 90 % de las casillas y los sellados del mismo tamaño, todas."
+    },
+    {
+      "key": "machine_block_packaged_input",
+      "text": "Bloquear paquetes en la entrada"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "La entrada rechaza paquetes normales y sellados. Desmarca para volver a introducir paquetes y combinarlos."
+    },
+    {
       "key": "machine_same_spec_pack",
-      "text": "Paquete lleno, mismo tamaño"
+      "text": "Rellenar con el mismo tamaño"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Al empaquetar por cuadrícula, llena todas las casillas con artículos del mismo tipo y tamaño."
+      "text": "Rellena los paquetes sellados de cuadrícula solo con artículos del mismo tipo y tamaño. Si no hay un paquete adecuado, crea paquetes separados por tamaño."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Importante: próximos cambios en el embalaje\n\nUna futura actualización de Artisan Workshop cambiará el funcionamiento de los paquetes. Haz una copia de seguridad de tu partida antes de instalarla. Si hay algún objeto que te interese conservar en especial, puedes sacarlo del paquete y guardarlo aparte de antemano."
+      "text": "Embalaje actualizado\n\nLa ventana de extracción ahora tiene «Sacar todo». Activa «Doble clic para desempaquetar» para vaciar un paquete sellado con doble clic. Desde el menú contextual aún puedes elegir la cantidad.\n\nPuedes crear un paquete sellado con un solo artículo y rellenar paquetes parciales en la salida. Cada máquina tiene las opciones «Salida de paquetes llenos» y «Bloquear paquetes en la entrada»."
+    },
+    {
+      "key": "machine_packaging_change_reason",
+      "text": "Los paquetes sellados del taller se parecen a los nuevos objetos compactados de la beta, por lo que han cambiado bastante últimamente."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Registro de cambios"
     },
     {
       "key": "machine_packaging_change_acknowledge",
@@ -99,16 +131,48 @@
       "text": "Inserta una fuente de energía con al menos 2 de energía por paquete."
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "Casillas"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "Sacar"
+    },
+    {
+      "key": "ui_sealed_take_all",
+      "text": "Sacar todo"
+    },
+    {
+      "key": "ui_sealed_size_huge",
+      "text": "XL"
+    },
+    {
+      "key": "ui_sealed_size_large",
+      "text": "Grande"
+    },
+    {
+      "key": "ui_sealed_size_medium",
+      "text": "Mediano"
+    },
+    {
+      "key": "ui_sealed_size_small",
+      "text": "Pequeño"
+    },
+    {
+      "key": "ui_sealed_size_tiny",
+      "text": "Muy pequeño"
+    },
+    {
+      "key": "ui_sealed_source_catalog",
+      "text": " · Catálogo"
+    },
+    {
+      "key": "ui_sealed_source_hydro",
+      "text": " · Hidroponía"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "Taller"
-    },
-    {
-      "key": "ui_choose_workshop_recipe",
-      "text": "Elegir receta"
-    },
-    {
-      "key": "ui_workshop_no_recipes",
-      "text": "No hay recetas del Taller disponibles."
     },
     {
       "key": "ui_workshop_recipe",
