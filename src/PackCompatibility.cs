@@ -14,6 +14,7 @@ namespace ArtisanWorkshop
         private const string SealedIceCreamPackId = IceCreamPackId + SealedPacks.SealedSuffix;
         private static readonly HashSet<string> InstalledGroups = new HashSet<string>(StringComparer.Ordinal);
         private static bool customerBuyingAdapted;
+        private static bool legacyRestrictedShimActive;
 
         internal static string CustomerBuyingStatus => !InstalledGroups.Contains(CustomerBuyingGroup)
             ? "unavailable"
@@ -21,17 +22,28 @@ namespace ArtisanWorkshop
         [ThreadStatic] private static bool checkingPermitType;
         [ThreadStatic] private static bool trackingPackChildren;
         [ThreadStatic] private static SoldPackContext currentSoldContext;
+        [ThreadStatic] private static NestedPremiumScope activeNestedPremium;
         [ThreadStatic] private static GameItem activeSealedProbe;
         [ThreadStatic] private static int activeSealedProbeValue;
         [ThreadStatic] private static GameItem activeBuyRepPack;
-        [ThreadStatic] private static int activeBuyRepHeat;
+        [ThreadStatic] private static float activeBuyRepBonus;
+
+        private sealed class NestedPremiumScope
+        {
+            internal GameItem Parent;
+            internal long Subtotal;
+            internal NestedPremiumScope Previous;
+        }
 
         private sealed class SoldPackContext
         {
             internal GameItem OuterPack;
+            internal bool OuterIsContainerPack;
             internal long ExtraMarketMod;
             internal double FinalFactor;
             internal bool IsVending;
+            internal bool IsBarter;
+            internal bool ApplyPackingPremium;
             internal SoldPackContext Previous;
         }
 
@@ -49,7 +61,10 @@ namespace ArtisanWorkshop
                 nameof(CommonTooltipHelper.CreateItemTypeTooltip), new[] { typeof(RichTextBuilder), typeof(GameItem) }),
                 prefix: new HarmonyMethod(typeof(PackTypeTooltip), nameof(PackTypeTooltip.ShowItemTypes))));
             InstallGroup("packing_premium", patches => patches.Patch(AccessTools.Method(typeof(GameItem),
-                nameof(GameItem.GetNegociatedValue), Type.EmptyTypes), postfix: Hook(nameof(AddPackingPremium))));
+                nameof(GameItem.GetNegociatedValue), Type.EmptyTypes),
+                prefix: Hook(nameof(BeginPackingPremiumScope)),
+                postfix: Hook(nameof(AddPackingPremium)),
+                finalizer: Hook(nameof(EndPackingPremiumScope))));
             InstallGroup("specialized_storage", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
                 nameof(ContainerHelper.InitContainerItem)), postfix: Hook(nameof(AllowPacksInSpecializedStorage))));
             InstallGroup("backpacks", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
@@ -137,6 +152,25 @@ namespace ArtisanWorkshop
                     new[] { typeof(int), typeof(string) }),
                     postfix: Hook(nameof(RevokeCoveredWorkshopPacks)));
             });
+            legacyRestrictedShimActive = AccessTools.Method(typeof(GameItem), "RemoveRestrictedFeature", Type.EmptyTypes) == null;
+            if (legacyRestrictedShimActive)
+            {
+                InstallGroup("restricted_markup_046d", patches =>
+                {
+                    patches.Patch(AccessTools.Method(typeof(PermitHelper), nameof(PermitHelper.ApplyRestrictedFeature),
+                        new[] { typeof(GameItem) }), prefix: Hook(nameof(DedupeRestrictedFeatureOn046D)));
+                    patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.ApplyContrabandFeatureToChildren),
+                        Type.EmptyTypes), postfix: Hook(nameof(ApplyRestrictedFeatureToChildrenOn046D)));
+                    patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.OnRemovedFromWeightedArea),
+                        Type.EmptyTypes), postfix: Hook(nameof(ClearRestrictedOnRemovedFromCounter046D)));
+                    patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.RemoveContrabandFeature),
+                        Type.EmptyTypes), postfix: Hook(nameof(ClearRestrictedWithContraband046D)));
+                    patches.Patch(AccessTools.Method(typeof(EmporiumEntry), nameof(EmporiumEntry.RemoveTemporaryClientFeatureFromItems),
+                        Type.EmptyTypes), postfix: Hook(nameof(ClearCounterMarkupsOnClientLeave046D)));
+                    patches.Patch(AccessTools.Method(typeof(PermitHelper), nameof(PermitHelper.RemoveRestrictedClass),
+                        new[] { typeof(GameItem) }), postfix: Hook(nameof(ClearRestrictedOnRevoke046D)));
+                }, reportSuccess: false);
+            }
         }
 
         private static void InstallGroup(string group, Action<Harmony> install, bool reportSuccess = true)
@@ -152,6 +186,7 @@ namespace ArtisanWorkshop
 
         internal static void Uninstall()
         {
+            legacyRestrictedShimActive = false;
             foreach (string group in InstalledGroups.ToArray())
                 WorkshopDiagnostics.Cleanup(GroupStep(group), () =>
                 {
@@ -178,6 +213,7 @@ namespace ArtisanWorkshop
             foreach (SaveItemNode node in __0)
             {
                 GameItem item = node.tempLink;
+                if (legacyRestrictedShimActive) RemoveRestrictedFeaturesOn046D(item);
                 PackagingRecipe.ClearEmptyShellMetadata(item);
                 if (item?.identifier == CommonChemicalPack.Id)
                     item.shortDescription = CommonChemicalPack.Description();
@@ -186,6 +222,62 @@ namespace ArtisanWorkshop
                 else if (SealedPacks.IsRegisteredSealedId(item?.identifier))
                     item.shortDescription = PackagingRecipe.SealedPackDescription();
             }
+        }
+
+        private static void RemoveRestrictedFeaturesOn046D(GameItem item)
+        {
+            if (item == null) return;
+            if (item.itemFeatures != null && item.itemFeatures.Count > 0)
+                item.itemFeatures.RemoveAll(feature => feature != null && feature.category == "restritedMarkUp");
+            SealedPacks.ClearRestrictedMarkup(item);
+        }
+
+        private static void DedupeRestrictedFeatureOn046D(GameItem __0)
+        {
+            if (!ModEntry.Enabled || __0?.itemFeatures == null || __0.itemFeatures.Count == 0) return;
+            __0.itemFeatures.RemoveAll(feature => feature != null && feature.category == "restritedMarkUp");
+        }
+
+        private static void ApplyRestrictedFeatureToChildrenOn046D(GameItem __instance)
+        {
+            if (!ModEntry.Enabled || __instance == null) return;
+            if (__instance.IsInsideContainerPlacedForSelling())
+                PermitHelper.ApplyRestrictedFeature(__instance);
+            if (__instance.contentWindow == null) return;
+            foreach (GameItem child in __instance.FindAllChildItems())
+                PermitHelper.ApplyRestrictedFeature(child);
+        }
+
+        private static void ClearRestrictedOnRemovedFromCounter046D(GameItem __instance)
+        {
+            if (!ModEntry.Enabled || __instance == null || !__instance.IsTag("IS_OWNED_TAG")) return;
+            RemoveRestrictedFeaturesOn046D(__instance);
+            if (__instance.contentWindow == null) return;
+            foreach (GameItem child in __instance.FindAllChildItems())
+                RemoveRestrictedFeaturesOn046D(child);
+        }
+
+        private static void ClearRestrictedWithContraband046D(GameItem __instance)
+        {
+            if (!ModEntry.Enabled) return;
+            RemoveRestrictedFeaturesOn046D(__instance);
+        }
+
+        private static void ClearCounterMarkupsOnClientLeave046D(EmporiumEntry __instance)
+        {
+            if (!ModEntry.Enabled || __instance == null) return;
+            foreach (GameItem allItem in __instance.GetAllItems())
+            {
+                if (allItem == null) continue;
+                allItem.RemoveContrabandFeature();
+                RemoveRestrictedFeaturesOn046D(allItem);
+            }
+        }
+
+        private static void ClearRestrictedOnRevoke046D(GameItem __0)
+        {
+            if (!ModEntry.Enabled) return;
+            RemoveRestrictedFeaturesOn046D(__0);
         }
 
         private static void BlockSealedPacksInSeedSlot(GameSlotInventory __0)
@@ -204,17 +296,86 @@ namespace ArtisanWorkshop
                 __result = true;
         }
 
-        private static void AddPackingPremium(GameItem __instance, ref long __result)
+        private static bool IsDirectPremiumPack(GameItem item) =>
+            IsNonEmptyContainerPack(item) || IsNonEmptySealedPack(item) ||
+            (PackHeat.IsWorkshopNativePack(item) && item.FindAllChildItems().Count > 0);
+
+        private static bool IsPremiumContainerPack(GameItem item) =>
+            item != null && (PackItemUse.TryGetContents(item, out _) || PackHeat.IsWorkshopNativePack(item));
+
+        private static bool IsInsidePremiumContainerPack(GameItem item, GameItem stopAt)
         {
-            if (!ModEntry.Enabled || !Options.PackingPremium || __result <= 0 ||
-                !PlayerStore.HasInstance || !__instance.IsRootedInBackInv() ||
-                !GeneralHelper.IsItemEffectivelyOwned(__instance)) return;
+            if (item == null) return false;
+            GameItem parent = item.parentInventory?.GetParentItem();
+            int guard = 0;
+            while (parent != null && !ReferenceEquals(parent, stopAt) && guard++ < 16)
+            {
+                if (IsPremiumContainerPack(parent)) return true;
+                parent = parent.parentInventory?.GetParentItem();
+            }
+            return false;
+        }
+
+        internal static bool IsPackingPremiumActive(GameItem rootItem)
+        {
+            if (!ModEntry.Enabled || !Options.PackingPremium || rootItem == null ||
+                !PlayerStore.HasInstance || !rootItem.IsRootedInBackInv() ||
+                !GeneralHelper.IsItemEffectivelyOwned(rootItem)) return false;
             var client = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
-            if (client == null || (client.clientIntent != StoreClient.ClientIntent.BUY &&
-                                   client.clientIntent != StoreClient.ClientIntent.SELLNBUY)) return;
-            if (IsNonEmptyContainerPack(__instance) || IsNonEmptySealedPack(__instance) ||
-                (PackHeat.IsWorkshopNativePack(__instance) && __instance.FindAllChildItems().Count > 0))
+            return client != null && (client.clientIntent == StoreClient.ClientIntent.BUY ||
+                                      client.clientIntent == StoreClient.ClientIntent.SELLNBUY);
+        }
+
+        internal static int ApplyPackingPremiumToSoldValue(int soldValue) =>
+            soldValue > 0 ? (int)GameItem.CheckValueSafe(soldValue + (long)Math.Round(soldValue / 20.0)) : soldValue;
+
+        internal static void RecordNestedPremiumChild(GameItem parent, GameItem child, bool isSealed, long value)
+        {
+            var scope = activeNestedPremium;
+            if (scope == null || !ReferenceEquals(parent, scope.Parent) || value <= 0L) return;
+            if (isSealed || IsInsidePremiumContainerPack(child, parent))
+                scope.Subtotal += value;
+        }
+
+        private static void BeginPackingPremiumScope(GameItem __instance, out NestedPremiumScope __state)
+        {
+            __state = null;
+            if (!ModEntry.Enabled || !Options.PackingPremium || __instance == null ||
+                __instance.contentWindow == null || IsDirectPremiumPack(__instance) ||
+                !IsPackingPremiumActive(__instance)) return;
+            var scope = new NestedPremiumScope
+            {
+                Parent = __instance,
+                Subtotal = 0L,
+                Previous = activeNestedPremium
+            };
+            activeNestedPremium = scope;
+            __state = scope;
+        }
+
+        private static void AddPackingPremium(GameItem __instance, ref long __result, NestedPremiumScope __state)
+        {
+            if (!ModEntry.Enabled || !Options.PackingPremium || __result <= 0L || __instance == null) return;
+            if (__state != null)
+            {
+                long subtotal = __state.Subtotal;
+                if (subtotal <= 0L) return;
+                if (!SealedPacks.HasNativeDealFactor)
+                    subtotal = (long)Math.Round(subtotal * ComputeFinalFactor(__instance));
+                if (subtotal > __result) subtotal = __result;
+                if (subtotal > 0L)
+                    __result += (long)Math.Round(subtotal / 20.0);
+                return;
+            }
+            if (!IsPackingPremiumActive(__instance)) return;
+            if (IsDirectPremiumPack(__instance))
                 __result += (long)Math.Round(__result / 20.0);
+        }
+
+        private static void EndPackingPremiumScope(NestedPremiumScope __state)
+        {
+            if (__state != null && ReferenceEquals(activeNestedPremium, __state))
+                activeNestedPremium = __state.Previous;
         }
 
         internal static double ComputeFinalFactor(GameItem item, bool skipEventFeatures = false)
@@ -289,18 +450,50 @@ namespace ArtisanWorkshop
             return false;
         }
 
-        private static void BeginSoldPackContext(GameItem __0, StoreClient __1)
+        private static bool ContainsNonEmptyContainerPack(GameItem outer)
         {
-            if (!ModEntry.Enabled || __0 == null) return;
-            if (!IsNonEmptyContainerPack(__0) && !IsNonEmptySealedPack(__0)) return;
+            if (outer?.contentWindow == null) return false;
+            foreach (GameItem child in outer.FindAllChildItems())
+                if (IsNonEmptyContainerPack(child)) return true;
+            return false;
+        }
 
-            bool isVending = __1 == null;
+        private static bool IsInsideContainerPack(GameItem item, GameItem ancestor)
+        {
+            if (item == null || ancestor == null) return false;
+            GameItem parent = item.parentInventory?.GetParentItem();
+            int guard = 0;
+            while (parent != null && !ReferenceEquals(parent, ancestor) && guard++ < 16)
+            {
+                if (IsNonEmptyContainerPack(parent)) return true;
+                parent = parent.parentInventory?.GetParentItem();
+            }
+            return false;
+        }
+
+        private static void BeginSoldPackContext(GameItem __0, StoreClient __1) =>
+            BeginSoldPackContextInternal(__0, __1, isBarter: false);
+
+        private static void BeginSoldPackContextInternal(GameItem outer, StoreClient client, bool isBarter)
+        {
+            if (!ModEntry.Enabled || outer == null) return;
+            bool outerIsContainer = IsNonEmptyContainerPack(outer);
+            bool outerIsSealed = !outerIsContainer && IsNonEmptySealedPack(outer);
+            if (!outerIsContainer && !outerIsSealed && !ContainsNonEmptyContainerPack(outer)) return;
+
+            bool isVending = client == null;
+            double dealFactor = SealedPacks.HasNativeDealFactor
+                ? SealedPacks.GetNativeDealFactor(outer)
+                : ComputeFinalFactor(outer, skipEventFeatures: isVending);
             currentSoldContext = new SoldPackContext
             {
-                OuterPack = __0,
-                ExtraMarketMod = __0.GetInheritableClientMarketMod(),
-                FinalFactor = ComputeFinalFactor(__0, skipEventFeatures: isVending),
+                OuterPack = outer,
+                OuterIsContainerPack = outerIsContainer,
+                ExtraMarketMod = outer.GetInheritableClientMarketMod(),
+                FinalFactor = dealFactor,
                 IsVending = isVending,
+                IsBarter = isBarter,
+                ApplyPackingPremium = !isVending && !isBarter && IsPackingPremiumActive(outer),
                 Previous = currentSoldContext
             };
         }
@@ -337,7 +530,7 @@ namespace ArtisanWorkshop
                 // The original method processes items explicitly listed in the payment.
                 if (checkedItems == null) checkedItems = new HashSet<GameItem>(__0);
                 var previous = currentSoldContext;
-                BeginSoldPackContext(pack, client);
+                BeginSoldPackContextInternal(pack, client, isBarter: true);
                 try
                 {
                     foreach (GameItem child in pack.FindAllChildItems())
@@ -368,15 +561,30 @@ namespace ArtisanWorkshop
                 return true;
             }
             var ctx = currentSoldContext;
-            if (ctx != null && !ReferenceEquals(item, ctx.OuterPack) && IsDescendantOf(item, ctx.OuterPack))
+            if (ctx != null && !ReferenceEquals(item, ctx.OuterPack) && IsDescendantOf(item, ctx.OuterPack) &&
+                (ctx.OuterIsContainerPack || IsInsideContainerPack(item, ctx.OuterPack)))
             {
-                long preFinal = item.GetCurrentValue(
-                    useRetailMarkup: true,
-                    withChild: false,
-                    includeEvents: !ctx.IsVending,
-                    forceMarkup: ctx.IsVending,
-                    extraMarketMod: ctx.ExtraMarketMod);
-                effectiveValue = (int)GameItem.CheckValueSafe((long)Math.Round(preFinal * ctx.FinalFactor));
+                if (SealedPacks.HasNativeDealFactor)
+                {
+                    effectiveValue = (int)SealedPacks.EvaluateLiveChildSoldValue(
+                        item,
+                        extraMarketMod: ctx.ExtraMarketMod,
+                        inheritedDeal: ctx.FinalFactor,
+                        includeEvents: !ctx.IsVending,
+                        forceMarkup: ctx.IsVending);
+                }
+                else
+                {
+                    long preFinal = item.GetCurrentValue(
+                        useRetailMarkup: true,
+                        withChild: false,
+                        includeEvents: !ctx.IsVending,
+                        forceMarkup: ctx.IsVending,
+                        extraMarketMod: ctx.ExtraMarketMod);
+                    effectiveValue = (int)GameItem.CheckValueSafe((long)Math.Round(preFinal * ctx.FinalFactor));
+                }
+                if (ctx.ApplyPackingPremium)
+                    effectiveValue = ApplyPackingPremiumToSoldValue(effectiveValue);
                 return true;
             }
             effectiveValue = 0;
@@ -451,13 +659,76 @@ namespace ArtisanWorkshop
             }
         }
 
+        internal static float HeatToStolenRepBonus(int heat)
+        {
+            if (heat <= 0) return 1f;
+            if (heat <= 25) return 1.5f;
+            if (heat <= 50) return 2f;
+            if (heat <= 75) return 2.5f;
+            return 3f;
+        }
+
+        private static bool TryComputeWeightedBuyStolenRepBonus(GameItem pack, out float bonus)
+        {
+            bonus = 1f;
+            if (!PackHeat.IsWorkshopPack(pack)) return false;
+            if (SealedPacks.IsSealedPack(pack))
+                return SealedPacks.TryComputeWeightedBuyStolenRepBonus(pack, out bonus);
+
+            float firstBonus = 0f;
+            bool anyActive = false;
+            bool anyStolen = false;
+            bool mixedTiers = false;
+            var children = GraphUtils.FindAllChildrenType<GameItem>(pack);
+            foreach (GameItem child in children)
+            {
+                if (child == null || child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
+                if (child.contentWindow != null && child.unitValue <= 0L && child.lateUnitValue <= 0L) continue;
+                int heat = StolenHelper.IsStolenItem(child) ? StolenHelper.GetFoundChance(child) : 0;
+                float childBonus = HeatToStolenRepBonus(heat);
+                if (childBonus > 1f) anyStolen = true;
+                if (!anyActive)
+                {
+                    anyActive = true;
+                    firstBonus = childBonus;
+                }
+                else if (childBonus != firstBonus)
+                {
+                    mixedTiers = true;
+                }
+            }
+            if (!anyStolen) return false;
+            if (!mixedTiers)
+            {
+                bonus = firstBonus;
+                return bonus > 1f;
+            }
+
+            long extraMarketMod = pack.GetInheritableClientMarketMod();
+            double weightedBonus = 0.0;
+            double totalWeight = 0.0;
+            foreach (GameItem child in children)
+            {
+                if (child == null || child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
+                if (child.contentWindow != null && child.unitValue <= 0L && child.lateUnitValue <= 0L) continue;
+                long val = child.GetCurrentValue(useRetailMarkup: false, withChild: false, includeEvents: true,
+                    forceMarkup: false, extraMarketMod: extraMarketMod);
+                if (val <= 0L) continue;
+                int heat = StolenHelper.IsStolenItem(child) ? StolenHelper.GetFoundChance(child) : 0;
+                weightedBonus += val * (double)HeatToStolenRepBonus(heat);
+                totalWeight += val;
+            }
+            if (totalWeight <= 0.0) return false;
+            bonus = (float)(weightedBonus / totalWeight);
+            return bonus > 1f;
+        }
+
         private static void BeginBuyStolenPackRep(bool __4, GameItem __5)
         {
             if (!ModEntry.Enabled || __4 || __5 == null || StolenHelper.IsStolenItem(__5)) return;
-            int heat = PackHeat.GetMaxStolenHeat(__5);
-            if (heat <= 0) return;
+            if (!TryComputeWeightedBuyStolenRepBonus(__5, out float bonus)) return;
             activeBuyRepPack = __5;
-            activeBuyRepHeat = heat;
+            activeBuyRepBonus = bonus;
         }
 
         private static void EndBuyStolenPackRep(GameItem __5)
@@ -465,7 +736,7 @@ namespace ArtisanWorkshop
             if (activeBuyRepPack != null && ReferenceEquals(activeBuyRepPack, __5))
             {
                 activeBuyRepPack = null;
-                activeBuyRepHeat = 0;
+                activeBuyRepBonus = 1f;
             }
         }
 
@@ -478,11 +749,62 @@ namespace ArtisanWorkshop
         private static void ExposeStolenPackRepBonusForBuy(GameItem __0, ref float __result)
         {
             if (activeBuyRepPack == null || !ReferenceEquals(__0, activeBuyRepPack)) return;
-            if (activeBuyRepHeat <= 25) __result = 1.5f;
-            else if (activeBuyRepHeat <= 50) __result = 2f;
-            else if (activeBuyRepHeat <= 75) __result = 2.5f;
-            else __result = 3f;
+            __result = activeBuyRepBonus;
         }
+
+        private static int[] AllocateWeightedShares(int totalPaid, long[] weights)
+        {
+            int count = weights.Length;
+            var shares = new int[count];
+            if (count == 0) return shares;
+            int total = Math.Max(0, totalPaid);
+            long weightSum = 0L;
+            for (int i = 0; i < count; i++)
+                if (weights[i] > 0L) weightSum += weights[i];
+            if (weightSum <= 0L)
+            {
+                int baseShare = total / count;
+                int remainder = total % count;
+                for (int i = 0; i < count; i++)
+                    shares[i] = Math.Max(1, baseShare + (i < remainder ? 1 : 0));
+                return shares;
+            }
+
+            var fractions = new double[count];
+            int assigned = 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (weights[i] <= 0L) continue;
+                double exact = total * (weights[i] / (double)weightSum);
+                int floor = (int)Math.Floor(exact);
+                shares[i] = floor;
+                fractions[i] = exact - floor;
+                assigned += floor;
+            }
+            int leftover = total - assigned;
+            while (leftover > 0)
+            {
+                int best = -1;
+                double bestFrac = -1.0;
+                for (int i = 0; i < count; i++)
+                {
+                    if (weights[i] <= 0L || fractions[i] <= bestFrac) continue;
+                    bestFrac = fractions[i];
+                    best = i;
+                }
+                if (best < 0) break;
+                shares[best]++;
+                fractions[best] = -1.0;
+                leftover--;
+            }
+            for (int i = 0; i < count; i++)
+                if (shares[i] < 1) shares[i] = 1;
+            return shares;
+        }
+
+        private static bool ShouldUseRetailMarkupForTrack(GameItem pack, StoreClient client) =>
+            pack.FindItemFeatureByID("retailMarkUp") != null ||
+            (client != null && client.acceptRetailMarkup && Difficulty.Rules.retailMarkup > 0);
 
         private static void TrackPackedChemicalChildren(GameItem __0, StoreClient __1, int __2)
         {
@@ -490,27 +812,49 @@ namespace ArtisanWorkshop
 
             if (PackItemUse.TryGetContents(__0, out var contents))
             {
-                int totalItems = contents.childItems.Count;
+                var items = contents.childItems;
+                int totalItems = items.Count;
                 if (totalItems <= 0) return;
-                var chemChildren = new List<GameItem>();
-                foreach (GameItem child in contents.childItems)
+                bool hasChem = false;
+                for (int i = 0; i < totalItems; i++)
                 {
-                    if (child != null && child.IsTag("CHEMICAL_INTENT_TAG"))
-                        chemChildren.Add(child);
+                    if (items[i] != null && items[i].IsTag("CHEMICAL_INTENT_TAG"))
+                    {
+                        hasChem = true;
+                        break;
+                    }
                 }
-                if (chemChildren.Count == 0) return;
+                if (!hasChem) return;
 
-                int baseShare = Math.Max(0, __2 / totalItems);
-                int remainder = Math.Max(0, __2 % totalItems);
+                int[] shares;
+                if (totalItems == 1)
+                {
+                    shares = new[] { Math.Max(1, __2) };
+                }
+                else
+                {
+                    bool applyRetail = ShouldUseRetailMarkupForTrack(__0, __1);
+                    long extraMarketMod = __0.GetInheritableClientMarketMod();
+                    var weights = new long[totalItems];
+                    for (int i = 0; i < totalItems; i++)
+                    {
+                        GameItem child = items[i];
+                        if (child == null || child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
+                        weights[i] = Math.Max(0L, child.GetCurrentValue(useRetailMarkup: false, withChild: false,
+                            includeEvents: true, forceMarkup: applyRetail, extraMarketMod: extraMarketMod));
+                    }
+                    shares = AllocateWeightedShares(__2, weights);
+                }
+
                 trackingPackChildren = true;
                 try
                 {
-                    for (int i = 0; i < chemChildren.Count; i++)
+                    for (int i = 0; i < totalItems; i++)
                     {
-                        GameItem child = chemChildren[i];
-                        int share = Math.Max(1, baseShare + (i < remainder ? 1 : 0));
+                        GameItem child = items[i];
+                        if (child == null || !child.IsTag("CHEMICAL_INTENT_TAG")) continue;
                         GeneralHelper.SetItemOwned(child, own: false);
-                        SoldItem.TrackItem(child, __1, share);
+                        SoldItem.TrackItem(child, __1, shares[i]);
                     }
                 }
                 finally
@@ -525,15 +869,35 @@ namespace ArtisanWorkshop
                 int totalItems = payload.TotalItemCount();
                 if (totalItems <= 0) return;
                 bool hasChem = false;
+                int activeGroups = 0;
                 foreach (var entry in payload.Entries)
                 {
-                    if (entry.Quantity > 0 && entry.HasTag("CHEMICAL_INTENT_TAG"))
-                    {
-                        hasChem = true;
-                        break;
-                    }
+                    if (entry.Quantity <= 0 || entry.HasTag("ITEM_BEHIND_LOCK_TAG")) continue;
+                    activeGroups++;
+                    if (entry.HasTag("CHEMICAL_INTENT_TAG")) hasChem = true;
                 }
                 if (!hasChem) return;
+
+                int[] shares = null;
+                if (activeGroups > 1)
+                {
+                    bool applyRetail = ShouldUseRetailMarkupForTrack(__0, __1);
+                    long[] entryWeights = SealedPacks.ComputeEntryTrackWeights(__0, payload, applyRetail);
+                    if (entryWeights != null)
+                    {
+                        var perItemWeights = new long[totalItems];
+                        int cursor = 0;
+                        for (int i = 0; i < payload.Entries.Count; i++)
+                        {
+                            var entry = payload.Entries[i];
+                            if (entry.Quantity <= 0) continue;
+                            long w = entryWeights[i];
+                            for (int q = 0; q < entry.Quantity && cursor < perItemWeights.Length; q++)
+                                perItemWeights[cursor++] = w;
+                        }
+                        shares = AllocateWeightedShares(__2, perItemWeights);
+                    }
+                }
 
                 int baseShare = Math.Max(0, __2 / totalItems);
                 int remainder = Math.Max(0, __2 % totalItems);
@@ -552,7 +916,9 @@ namespace ArtisanWorkshop
                         for (int q = 0; q < entry.Quantity; q++)
                         {
                             GameItem child = SealedPacks.InstantiateEntry(entry, isOwned: false);
-                            int share = Math.Max(1, baseShare + (index < remainder ? 1 : 0));
+                            int share = shares != null && index < shares.Length
+                                ? shares[index]
+                                : Math.Max(1, baseShare + (index < remainder ? 1 : 0));
                             index++;
                             if (child == null) continue;
                             SoldItem.TrackItem(child, __1, share);
