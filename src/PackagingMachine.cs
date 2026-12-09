@@ -237,7 +237,7 @@ namespace ArtisanWorkshop
             powerPanel = MachineHelper.PowerPanel(battery);
             var changelogButton = new MachineryButton(PackagingChangeNotice.ChangelogLabel());
             var notePanel = MachineHelper.IconPanel(MachineryStyle.IconNote,
-                MachineryStack.Vertical(MachineHelper.WrapInIntake(manual), changelogButton), "note");
+                new MachineryIntake(MachineryStack.Vertical(manual, changelogButton)), "note");
             var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
             SealedPackToggles.Add(window, sealedPackToggle);
