@@ -45,6 +45,7 @@ namespace ArtisanWorkshop
             dialog.OpenPanel(message,
                 ChangelogLabel(), Loc.Get("machine_packaging_change_acknowledge", "知道了", "Got it"),
                 () => ModHelper.Delay(ModEntry.Id, 0f, () => OpenChangelog(machineWindow, store, version)));
+            PackagingNoticeLayout.Apply(dialog);
             if (IsCurrentStore(store))
                 ModHelper.SetModDataBool(ModEntry.Id, SeenKey, true);
         }
@@ -78,6 +79,13 @@ namespace ArtisanWorkshop
             }).Show();
         }
 
-        internal static void Close() => changelogWindow?.Close();
+        internal static void Close()
+        {
+            changelogWindow?.Close();
+            var dialog = GenericConfirmationUIManager.Instance;
+            if (dialog != null && dialog.panel != null &&
+                dialog.panel.GetComponent<PackagingNoticeLayout>()?.IsShowing == true)
+                dialog.ClosePanel();
+        }
     }
 }
