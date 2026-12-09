@@ -2,39 +2,43 @@ namespace ArtisanWorkshop
 {
     internal static class PackagingChangeNotice
     {
-        private const string ReadKeyPrefix = "packaging_change_notice_read_version_";
+        private const string SeenKey = "packaging_change_notice_seen";
+        private const string LegacyReadKey = "packaging_change_notice_read_version_0.2.6";
         private const string WindowId = ModEntry.Id + "_changelog";
         private static CustomUIWindow changelogWindow;
 
-        internal static void Show(PixelWindow machineWindow)
+        internal static void Show(PixelWindow machineWindow, bool requested = false)
         {
             string version = ModEntry.ModVersion;
             if (!ModEntry.Enabled || SaveManager.IsDecoding || !PlayerStore.HasInstance ||
                 string.IsNullOrEmpty(version) || changelogWindow?.IsVisible == true) return;
 
-            string readKey = ReadKeyPrefix + version;
-            if (ModHelper.GetModDataBool(ModEntry.Id, readKey)) return;
+            if (!requested && ModHelper.GetModDataBool(ModEntry.Id, SeenKey)) return;
+            if (!requested && ModHelper.GetModDataBool(ModEntry.Id, LegacyReadKey))
+            {
+                ModHelper.SetModDataBool(ModEntry.Id, SeenKey, true);
+                return;
+            }
 
             var dialog = GenericConfirmationUIManager.Instance;
             if (dialog == null || dialog.panel == null || dialog.panel.activeSelf) return;
 
             var store = PlayerStore.Instance;
             string body = Loc.Get("machine_packaging_change_notice",
-                "包装已更新\n\n旧包装可以继续使用。开启「密封包装」后，一件即可成包。把半包放在成品区，就能用散件或投料区的同配方密封包补货。激活密封包可按规格和数量取出。",
-                "Packaging updated\n\nExisting packs still work. With Seal Packs on, one item can start a pack. Put a partial pack in Output to refill it with loose goods or a matching sealed pack in Input. Activate a sealed pack to choose a size and quantity.");
+                "包装已更新\n\n取货窗新增「全部取出」。开启「双击拆包」后，双击密封包即可直接取尽，右键「激活」仍可开窗选数量。\n\n新密封包一件即可成包，半包放在成品区可以补货。打包机还可单独开启「满包出货」和「禁止包装投料」。",
+                "Packaging updated\n\nThe sealed pack window now has Take All. With Double-Click to Unpack enabled, double-click a sealed pack to empty it. Right-click and select Activate to choose a quantity.\n\nOne item can start a sealed pack, and partial packs can be refilled in Output. Each machine has Full Pack Output and Block Packaged Input options.");
             string reason = Loc.Get("machine_packaging_change_reason",
                 "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。",
                 "Workshop sealed packs are similar to the new beta compacted items, so sealed packs have changed quite a bit recently.");
             dialog.OpenPanel(body + "\n\n<color=#C83D39>" + reason + "</color>",
-                Loc.Get("machine_packaging_change_log", "更新日志", "Changelog"),
-                Loc.Get("machine_packaging_change_acknowledge", "知道了", "Got it"),
-                () => ModHelper.Delay(ModEntry.Id, 0f, () => OpenChangelog(machineWindow, store, version)),
-                () =>
-                {
-                    if (IsCurrentStore(store))
-                        ModHelper.SetModDataBool(ModEntry.Id, readKey, true);
-                });
+                ChangelogLabel(), Loc.Get("machine_packaging_change_acknowledge", "知道了", "Got it"),
+                () => ModHelper.Delay(ModEntry.Id, 0f, () => OpenChangelog(machineWindow, store, version)));
+            if (IsCurrentStore(store))
+                ModHelper.SetModDataBool(ModEntry.Id, SeenKey, true);
         }
+
+        internal static string ChangelogLabel() =>
+            Loc.Get("machine_packaging_change_log", "更新日志", "Changelog");
 
         private static bool IsCurrentStore(PlayerStore store) =>
             ModEntry.Enabled && !SaveManager.IsDecoding && PlayerStore.HasInstance &&
@@ -48,8 +52,7 @@ namespace ArtisanWorkshop
 
             string locale = Loc.IsChinese ? "zh-cn" : "en-us";
             string log = ModHelper.ReadModFileText(ModEntry.Id, "changelog/" + locale + ".txt");
-            string title = Loc.Get("machine_packaging_change_log", "更新日志", "Changelog");
-            var builder = ui.CreateWindow(WindowId, title + " · " + version, "meta")
+            var builder = ui.CreateWindow(WindowId, ChangelogLabel() + " · " + version, "meta")
                 .SetSize(600f, 440f).SetCloseOnEscape();
             builder.BeginScrollFlexible().AddLabel("<noparse>" + log + "</noparse>").End();
             changelogWindow = builder.OnClose(() =>
@@ -58,7 +61,7 @@ namespace ArtisanWorkshop
                 if (IsCurrentStore(store) && machineWindow.IsVisible())
                     ModHelper.Delay(ModEntry.Id, 0f, () =>
                     {
-                        if (IsCurrentStore(store) && machineWindow.IsVisible()) Show(machineWindow);
+                        if (IsCurrentStore(store) && machineWindow.IsVisible()) Show(machineWindow, requested: true);
                     });
             }).Show();
         }

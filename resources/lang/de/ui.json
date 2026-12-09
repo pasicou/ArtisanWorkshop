@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Verpackung aktualisiert\n\nVorhandene Pakete bleiben nutzbar. Mit Versiegeln reicht ein Gegenstand für ein Paket. Fülle ein Teilpaket in der Ausgabe mit losen Waren oder einem passenden Paket in der Eingabe auf. Beim Aktivieren wählst du Größe und Menge."
+      "text": "Verpackung aktualisiert\n\nIm Entnahmefenster gibt es jetzt „Alles entnehmen“. Aktiviere „Per Doppelklick auspacken“, um versiegelte Pakete per Doppelklick zu leeren. Über das Kontextmenü wählst du weiterhin eine Menge.\n\nEin Gegenstand reicht für ein versiegeltes Paket. Teilpakete lassen sich in der Ausgabe auffüllen. Pro Maschine kannst du „Volle Pakete ausgeben“ und „Keine Pakete im Eingang“ einstellen."
     },
     {
       "key": "machine_packaging_change_reason",

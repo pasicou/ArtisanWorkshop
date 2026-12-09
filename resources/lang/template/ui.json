@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Packaging updated\n\nExisting packs still work. With Seal Packs on, one item can start a pack. Put a partial pack in Output to refill it with loose goods or a matching sealed pack in Input. Activate a sealed pack to choose a size and quantity."
+      "text": "Packaging updated\n\nThe sealed pack window now has Take All. With Double-Click to Unpack enabled, double-click a sealed pack to empty it. Right-click and select Activate to choose a quantity.\n\nOne item can start a sealed pack, and partial packs can be refilled in Output. Each machine has Full Pack Output and Block Packaged Input options."
     },
     {
       "key": "machine_packaging_change_reason",

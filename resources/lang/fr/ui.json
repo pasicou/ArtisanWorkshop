@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Emballage mis à jour\n\nLes anciens colis restent utilisables. Un article suffit pour créer un colis scellé. Placez un colis entamé en sortie pour le remplir avec des articles ou un colis compatible en entrée. Activez un colis pour choisir le format et la quantité."
+      "text": "Emballage mis à jour\n\nLa fenêtre de retrait propose « Tout retirer ». Activez « Double-clic pour déballer » pour vider un colis scellé en double-cliquant. Le menu contextuel permet de choisir la quantité.\n\nUn article suffit pour créer un colis scellé. Complétez les colis entamés en sortie. Chaque machine a ses propres options « Sortie des colis pleins » et « Refuser les colis en entrée »."
     },
     {
       "key": "machine_packaging_change_reason",

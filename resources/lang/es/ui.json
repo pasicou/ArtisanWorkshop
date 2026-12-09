@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Embalaje actualizado\n\nLos paquetes existentes siguen funcionando. Basta un artículo para crear un paquete sellado. Rellena un paquete parcial en la salida con artículos sueltos o un paquete compatible en la entrada. Al activarlo, elige el tamaño y la cantidad."
+      "text": "Embalaje actualizado\n\nLa ventana de extracción ahora tiene «Sacar todo». Activa «Doble clic para desempaquetar» para vaciar un paquete sellado con doble clic. Desde el menú contextual aún puedes elegir la cantidad.\n\nPuedes crear un paquete sellado con un solo artículo y rellenar paquetes parciales en la salida. Cada máquina tiene las opciones «Salida de paquetes llenos» y «Bloquear paquetes en la entrada»."
     },
     {
       "key": "machine_packaging_change_reason",

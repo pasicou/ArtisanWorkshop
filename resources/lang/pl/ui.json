@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Zaktualizowano pakowanie\n\nDotychczasowe paczki nadal działają. Jedna sztuka wystarczy do utworzenia paczki. Uzupełnij częściową paczkę w wyjściu luźnymi rzeczami lub zgodną paczką z wejścia. Po aktywacji wybierz rozmiar i liczbę sztuk."
+      "text": "Zaktualizowano pakowanie\n\nW oknie paczki jest teraz opcja „Wyjmij wszystko”. Włącz „Rozpakowywanie dwuklikiem”, aby opróżniać zapieczętowane paczki dwuklikiem. Ilość nadal można wybrać z menu kontekstowego.\n\nJedna sztuka wystarczy do zrobienia paczki. Niepełne paczki można uzupełniać na wyjściu. Każda maszyna ma opcje „Wydawaj pełne paczki” i „Blokuj paczki na wejściu”."
     },
     {
       "key": "machine_packaging_change_reason",
