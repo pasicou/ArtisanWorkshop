@@ -1,3 +1,6 @@
+using System.Globalization;
+using TMPro;
+
 namespace ArtisanWorkshop
 {
     internal static class PackagingChangeNotice
@@ -30,7 +33,16 @@ namespace ArtisanWorkshop
             string reason = Loc.Get("machine_packaging_change_reason",
                 "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。",
                 "Workshop sealed packs are similar to the new beta compacted items, so sealed packs have changed quite a bit recently.");
-            dialog.OpenPanel(body + "\n\n<color=#C83D39>" + reason + "</color>",
+            string message = body + "\n\n<color=#C83D39>" + reason + "</color>";
+            var labelPrefab = CustomUIManager.Instance?.GetPrefab(CustomUIManager.ElementKind.Label, meta: true);
+            if (labelPrefab != null &&
+                labelPrefab.GetComponentInChildren<TextMeshProUGUI>(includeInactive: true) is TextMeshProUGUI logLabel)
+            {
+                string fontSize = logLabel.fontSize.ToString(CultureInfo.InvariantCulture);
+                message = "<size=" + fontSize + ">" + message + "</size>";
+            }
+
+            dialog.OpenPanel(message,
                 ChangelogLabel(), Loc.Get("machine_packaging_change_acknowledge", "知道了", "Got it"),
                 () => ModHelper.Delay(ModEntry.Id, 0f, () => OpenChangelog(machineWindow, store, version)));
             if (IsCurrentStore(store))
