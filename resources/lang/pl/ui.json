@@ -79,6 +79,14 @@
       "text": "Nowe paczki wymagają liczby sztuk z receptury. Mieszane paczki siatkowe muszą zająć co najmniej 90% pól, a zapieczętowane paczki jednego rozmiaru wszystkie pola."
     },
     {
+      "key": "machine_block_packaged_input",
+      "text": "Blokuj paczki na wejściu"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "Wejście odrzuca zwykłe i zapieczętowane paczki. Odznacz, aby włożyć paczki do scalenia."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Uzupełniaj tym samym rozmiarem"
     },

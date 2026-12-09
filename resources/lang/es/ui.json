@@ -79,6 +79,14 @@
       "text": "Los paquetes nuevos requieren la cantidad de la receta. En cuadrícula, los mixtos deben ocupar al menos el 90 % de las casillas y los sellados del mismo tamaño, todas."
     },
     {
+      "key": "machine_block_packaged_input",
+      "text": "Bloquear paquetes en la entrada"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "La entrada rechaza paquetes normales y sellados. Desmarca para volver a introducir paquetes y combinarlos."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Rellenar con el mismo tamaño"
     },

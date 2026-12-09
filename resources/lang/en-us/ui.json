@@ -79,6 +79,14 @@
       "text": "New packs require the recipe count. Mixed grid packs must fit at least 90% of cells; matching sealed packs must fill every cell."
     },
     {
+      "key": "machine_block_packaged_input",
+      "text": "Block Packaged Input"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "When checked, Input rejects regular and sealed packs. Uncheck to feed packs back in for merging."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Fill with Same Size"
     },
