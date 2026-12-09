@@ -29,8 +29,7 @@ namespace ArtisanWorkshop
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
             InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
             InstallStartupPatch("sealed withdrawal input", WithdrawalPatchId, SealedPacks.InstallWithdrawal);
-            if (Version.TryParse(Application.version, out var gameVersion) && gameVersion >= new Version(1, 0, 1, 2))
-                InstallStartupPatch("filament spool upgrades", FilamentSpoolPatchId, PackagingMachine.InstallFilamentSpool);
+            InstallStartupPatch("filament spool upgrades", FilamentSpoolPatchId, PackagingMachine.InstallFilamentSpool);
             WorkshopDiagnostics.Initialize("initialize localization", Loc.Initialize, startup: true);
             WorkshopDiagnostics.Initialize("register settings", Options.Register, startup: true);
             WorkshopDiagnostics.Initialize("register diagnostics", WorkshopDiagnostics.Register, startup: true);

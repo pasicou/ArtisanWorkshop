@@ -562,7 +562,8 @@ namespace ArtisanWorkshop
                 entry.SpritePath = item.spritePath;
             }
 
-            if (item.shape != null && !SameSavedShape(item.shape, baseline?.Shape))
+            // Native default shapes can differ between game branches.
+            if (item.shape != null)
                 entry.Shape = CaptureShape(item.shape, preservePosition: true);
             if (item.modifiedShape != null &&
                 (preservePosition || item.modifiedShape.orientation != 0 || item.modifiedShape.flipped ||
@@ -1311,7 +1312,7 @@ namespace ArtisanWorkshop
 
         private static bool CheckEntriesForBuyer(StoreClient client, SealedPayload payload, out bool reusable)
         {
-            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference, out int preferenceToken);
+            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
             bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
             bool? useDetailedRules = null;
             reusable = useBuyerRules;
@@ -1319,9 +1320,10 @@ namespace ArtisanWorkshop
             {
                 if (entry.Quantity <= 0) continue;
                 if (useBuyerSnapshot &&
-                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, preferenceToken, ref useDetailedRules,
-                        out bool accepted))
+                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref useDetailedRules,
+                        out bool accepted, out bool direct))
                 {
+                    reusable &= direct;
                     if (!accepted) return false;
                     continue;
                 }

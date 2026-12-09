@@ -1,4 +1,4 @@
-using System;
+using System.Reflection;
 using HarmonyLib;
 
 namespace ArtisanWorkshop
@@ -10,10 +10,9 @@ namespace ArtisanWorkshop
         internal static void InstallFilamentSpool(Harmony patches)
         {
             var compactor = ModReflect.FindType("MaterialCompactorHelper");
-            if (compactor == null)
-                throw new MissingMethodException("Missing native compacted material targeting callback.");
-
-            var canUse = ModReflect.Target(compactor, "CanUseUnitOn", new[] { typeof(GameItem), typeof(GameItem) });
+            if (compactor == null) return;
+            var canUse = ModReflect.Target(compactor, "CanUseUnitOn", new[] { typeof(GameItem), typeof(GameItem) }) as MethodInfo;
+            if (canUse == null || !canUse.IsStatic || canUse.ReturnType != typeof(bool)) return;
             patches.Patch(canUse, postfix: HardcoreHook(nameof(CanUseSpoolOnMachine)));
         }
 

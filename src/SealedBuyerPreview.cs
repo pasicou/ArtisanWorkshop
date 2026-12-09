@@ -68,7 +68,7 @@ namespace ArtisanWorkshop
         private static void BeginBuyerPreview(out BuyerPreview __state)
         {
             __state = null;
-            if (!ModEntry.Enabled || !AuditedBuyerAssembly || HasExternalPatches(RefreshBuyerUi)) return;
+            if (!ModEntry.Enabled || HasExternalPatches(RefreshBuyerUi)) return;
             // A nested refresh can see changed negotiation state.
             buyerPreview?.Invalidate();
             buyerPreview = __state = new BuyerPreview(buyerPreview);
