@@ -83,7 +83,7 @@ namespace ArtisanWorkshop
                     !GeneralHelper.IsItemOwned(machine, target)) continue;
                 var recipe = PackagingRecipe.FindByOutputId(target.identifier);
                 if (recipe == null || !SealedPacks.TryGetPayload(target, out var original) ||
-                    !TryGetCapacityUsed(recipe, original, out int used) || used >= recipe.SealedCapacity)
+                    !SealedPacks.TryGetCapacityUsed(recipe, original, out int used) || used >= recipe.SealedCapacity)
                     continue;
 
                 int free = recipe.SealedCapacity - used;
@@ -107,7 +107,7 @@ namespace ArtisanWorkshop
                     {
                         if (entry.Quantity <= 0) continue;
                         int cost = !matchSpec || specification.Value.Equals(SealedPacks.GetSpecification(entry))
-                            ? EntryCapacity(recipe, entry) : 0;
+                            ? SealedPacks.EntryCapacity(recipe, entry) : 0;
                         int count = cost <= 0 ? 0 : Math.Min(entry.Quantity, free / cost);
                         if (count > 0)
                         {
@@ -156,23 +156,6 @@ namespace ArtisanWorkshop
                 specification = entrySpec;
             }
             return specification;
-        }
-
-        private static int EntryCapacity(PackagingRecipe recipe, SealedPacks.SealedEntry entry) =>
-            recipe.UsesGridPacking ? SealedPacks.GetOccupiedCells(entry) : 1;
-
-        private static bool TryGetCapacityUsed(PackagingRecipe recipe, SealedPacks.SealedPayload payload, out int used)
-        {
-            used = 0;
-            foreach (var entry in payload.Entries)
-            {
-                if (entry.Quantity <= 0) continue;
-                int cost = EntryCapacity(recipe, entry);
-                long total = (long)used + (long)cost * entry.Quantity;
-                if (cost <= 0 || total > int.MaxValue) return false;
-                used = (int)total;
-            }
-            return true;
         }
     }
 }

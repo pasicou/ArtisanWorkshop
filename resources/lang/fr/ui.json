@@ -71,6 +71,14 @@
       "text": "Si coché, emballe automatiquement dès que des articles entrent, que la sortie se libère ou que le courant revient."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Sortie des colis pleins"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Les nouveaux colis exigent la quantité de la recette. En grille, les colis mixtes doivent remplir au moins 90 % des cases, et les scellés de même format toutes les cases."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Compléter à taille identique"
     },

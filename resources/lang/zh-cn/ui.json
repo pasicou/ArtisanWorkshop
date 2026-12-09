@@ -71,6 +71,14 @@
       "text": "勾选后，投料区放入物品、成品区腾出空位或电池就绪时自动触发打包。"
     },
     {
+      "key": "machine_full_pack",
+      "text": "满包出货"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "新包达到配方件数才出货。按格混装须排满至少九成，同规格密封包须排满全部格子。"
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "同规格填充"
     },

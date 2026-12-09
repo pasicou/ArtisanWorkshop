@@ -71,6 +71,14 @@
       "text": "Po zaznaczeniu automatycznie pakuje po dodaniu towaru, zwolnieniu wyjścia lub przywróceniu zasilania."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Wydawaj pełne paczki"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Nowe paczki wymagają liczby sztuk z receptury. Mieszane paczki siatkowe muszą zająć co najmniej 90% pól, a zapieczętowane paczki jednego rozmiaru wszystkie pola."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Uzupełniaj tym samym rozmiarem"
     },
