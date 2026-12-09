@@ -68,11 +68,11 @@
     },
     {
       "key": "settings_double_click_label",
-      "text": "Double-Click to Unpack New Packs"
+      "text": "Double-Click to Unpack"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately."
+      "text": "Double-click a sealed pack to take everything out. Right-click and select Activate to open the withdrawal window. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately."
     },
     {
       "key": "settings_sealed_packs_label",

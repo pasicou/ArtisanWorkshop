@@ -68,11 +68,11 @@
     },
     {
       "key": "settings_double_click_label",
-      "text": "Neue Pakete per Doppelklick auspacken"
+      "text": "Per Doppelklick auspacken"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Wenn aktiviert, entleeren neue Pakete per Doppelklick den gesamten Inhalt statt ein Fenster zu öffnen; bestehende Pakete bleiben unverändert. Sofort wirksam."
+      "text": "Ein Doppelklick auf ein versiegeltes Paket entnimmt den gesamten Inhalt. Das Entnahmefenster ist über das Kontextmenü erreichbar. Neue normale Pakete werden beim Aktivieren geleert. Bestehende normale Pakete bleiben unverändert. Sofort wirksam."
     },
     {
       "key": "settings_sealed_packs_label",

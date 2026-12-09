@@ -139,6 +139,10 @@
       "text": "Sacar"
     },
     {
+      "key": "ui_sealed_take_all",
+      "text": "Sacar todo"
+    },
+    {
       "key": "ui_sealed_size_huge",
       "text": "XL"
     },

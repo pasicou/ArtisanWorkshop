@@ -270,6 +270,16 @@ try {
     $materials = $native.GetType('MaterialDirectory')
     Confirm-Anchor ((Get-NativeMethod $materials PrinterPlastic -Signature '').ReturnType.FullName -ceq 'GameItem') 'printer plastic factory'
     $item = $native.GetType('GameItem')
+    $mouse = $native.GetType('ItemMouseDoubleClickHandler')
+    $doubleClick = (Get-NativeMethod $mouse DoubleClickAction -Signature 'GameItem,UnityEngine.Vector2').Body.Instructions
+    $clickSignature = 'GameItem,UnityEngine.Vector2,System.Boolean,System.Boolean'
+    Confirm-Anchor (@(Find-Calls $doubleClick 'ItemMouseDoubleClickHandler::ClickAction' -Signature $clickSignature).Count -eq 1) 'native double-click action'
+    $release = (Get-NativeMethod $mouse OnEventRelease).Body.Instructions
+    Confirm-Anchor (@(Find-Calls $release 'ItemMouseDoubleClickHandler::ClickAction' -Signature $clickSignature).Count -eq 1) 'native single-click release action'
+    $click = (Get-NativeMethod $mouse ClickAction -Signature $clickSignature).Body.Instructions
+    foreach ($action in 'MayActivateSlotItem', 'CanActivateSlotItem', 'ActivateSlotItem') {
+        Confirm-Anchor (@(Find-Calls $click "GameItem::$action").Count -ge 1) "sealed withdrawal activation route through $action"
+    }
     foreach ($use in 'MayTarget', 'CanTarget', 'Target') {
         $code = (Get-NativeMethod $item $use -Signature 'GameItem').Body.Instructions
         $callback = switch ($use) {
@@ -282,7 +292,7 @@ try {
     $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
     Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected upgrade material tooltip route'
 
-    Write-Output "Native anchors: existing 9 transpiler targets, save grids, upgrade and tooltip routes, printer ingredient cycle, $recyclerStatus"
+    Write-Output "Native anchors: existing 9 transpiler targets, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
 } finally {
     $native.Dispose()
 }

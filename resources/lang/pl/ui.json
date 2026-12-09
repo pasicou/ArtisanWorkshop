@@ -139,6 +139,10 @@
       "text": "Wyjmij"
     },
     {
+      "key": "ui_sealed_take_all",
+      "text": "Wyjmij wszystko"
+    },
+    {
       "key": "ui_sealed_size_huge",
       "text": "XL"
     },

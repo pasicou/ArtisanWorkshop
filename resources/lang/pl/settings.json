@@ -68,11 +68,11 @@
     },
     {
       "key": "settings_double_click_label",
-      "text": "Dwuklik rozpakowuje nowe paczki"
+      "text": "Rozpakowywanie dwuklikiem"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Po włączeniu nowe paczki wypakowują całą zawartość po dwukliku zamiast otwierać okno; stare paczki działają jak wcześniej. Działa natychmiast."
+      "text": "Dwuklik zapieczętowanej paczki wyjmuje całą zawartość. Okno wyjmowania można otworzyć z menu kontekstowego. Nowe zwykłe paczki opróżnią się po aktywacji. Istniejące zwykłe paczki zachowają swoje działanie. Działa natychmiast."
     },
     {
       "key": "settings_sealed_packs_label",

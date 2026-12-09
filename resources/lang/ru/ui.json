@@ -139,6 +139,10 @@
       "text": "Извлечь"
     },
     {
+      "key": "ui_sealed_take_all",
+      "text": "Извлечь всё"
+    },
+    {
       "key": "ui_sealed_size_huge",
       "text": "Огромный"
     },

@@ -68,11 +68,11 @@
     },
     {
       "key": "settings_double_click_label",
-      "text": "Doble clic para abrir paquetes nuevos"
+      "text": "Doble clic para desempaquetar"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Los paquetes nuevos vacían todo su contenido con doble clic en lugar de abrir ventana; los antiguos mantienen su comportamiento. Aplica de inmediato."
+      "text": "Haz doble clic en un paquete sellado para sacar todo. Puedes abrir la ventana de extracción desde el menú contextual. Los paquetes normales nuevos se vacían al activarlos. Los paquetes normales existentes conservan su funcionamiento. Se aplica de inmediato."
     },
     {
       "key": "settings_sealed_packs_label",

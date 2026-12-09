@@ -68,11 +68,11 @@
     },
     {
       "key": "settings_double_click_label",
-      "text": "新包装双击拆包"
+      "text": "双击拆包"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "开启后，此后新产出的包装改为双击直接取出全部物品，不再打开内容窗口；已有旧包装保持各自原来的拆包方式。应用后立即生效。"
+      "text": "开启后，双击密封包直接取出全部物品，右键「激活」仍打开取货窗。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。"
     },
     {
       "key": "settings_sealed_packs_label",

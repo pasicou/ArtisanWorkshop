@@ -139,6 +139,10 @@
       "text": "取り出す"
     },
     {
+      "key": "ui_sealed_take_all",
+      "text": "すべて取り出す"
+    },
+    {
       "key": "ui_sealed_size_huge",
       "text": "特大"
     },

@@ -139,6 +139,10 @@
       "text": "Take Out"
     },
     {
+      "key": "ui_sealed_take_all",
+      "text": "Take All"
+    },
+    {
       "key": "ui_sealed_size_huge",
       "text": "XL"
     },

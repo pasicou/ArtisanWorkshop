@@ -139,6 +139,10 @@
       "text": "Entnehmen"
     },
     {
+      "key": "ui_sealed_take_all",
+      "text": "Alles entnehmen"
+    },
+    {
       "key": "ui_sealed_size_huge",
       "text": "XL"
     },
