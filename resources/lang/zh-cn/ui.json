@@ -68,7 +68,7 @@
     },
     {
       "key": "machine_auto_pack_desc",
-      "text": "勾选后，投料区放入物品、成品区腾出空位或电池就绪时自动触发打包。"
+      "text": "勾选后，投料区放入物品、成品区腾出空位\n或电池就绪时自动触发打包。"
     },
     {
       "key": "machine_full_pack",
@@ -76,7 +76,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "新包达到配方件数才出货。按格混装须排满至少九成，同规格密封包须排满全部格子。"
+      "text": "新包达到配方件数才出货。\n按格混装须排满至少九成，\n同规格密封包须排满全部格子。"
     },
     {
       "key": "machine_block_packaged_input",
@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "勾选后，投料区拒收普通包和密封包。需要回投合包时可关闭。"
+      "text": "勾选后，投料区拒收普通包和密封包。\n需要回投合包时可关闭。"
     },
     {
       "key": "machine_same_spec_pack",
@@ -92,7 +92,7 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "按格密封包装只补入同款同规格的内货。没有合适的半包时，按规格分别出新包。"
+      "text": "按格密封包装只补入同款同规格的内货。\n没有合适的半包时，按规格分别出新包。"
     },
     {
       "key": "machine_packaging_change_notice",

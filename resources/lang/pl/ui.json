@@ -68,7 +68,7 @@
     },
     {
       "key": "machine_auto_pack_desc",
-      "text": "Po zaznaczeniu automatycznie pakuje po dodaniu towaru, zwolnieniu wyjścia lub przywróceniu zasilania."
+      "text": "Po zaznaczeniu automatycznie pakuje po dodaniu towaru,\nzwolnieniu wyjścia lub przywróceniu zasilania."
     },
     {
       "key": "machine_full_pack",
@@ -76,7 +76,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "Nowe paczki wymagają liczby sztuk z receptury. Mieszane paczki siatkowe muszą zająć co najmniej 90% pól, a zapieczętowane paczki jednego rozmiaru wszystkie pola."
+      "text": "Nowe paczki wymagają liczby sztuk z receptury.\nMieszane paczki siatkowe muszą zająć co najmniej 90% pól,\na zapieczętowane paczki jednego rozmiaru wszystkie pola."
     },
     {
       "key": "machine_block_packaged_input",
@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "Wejście odrzuca zwykłe i zapieczętowane paczki. Odznacz, aby włożyć paczki do scalenia."
+      "text": "Wejście odrzuca zwykłe i zapieczętowane paczki.\nOdznacz, aby włożyć paczki do scalenia."
     },
     {
       "key": "machine_same_spec_pack",
@@ -92,7 +92,7 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Uzupełnia zapieczętowane paczki siatkowe tylko przedmiotami tego samego rodzaju i rozmiaru. Gdy nie ma pasującej paczki, pakuje osobno według rozmiaru."
+      "text": "Uzupełnia zapieczętowane paczki siatkowe\ntylko przedmiotami tego samego rodzaju i rozmiaru.\nGdy nie ma pasującej paczki, pakuje osobno według rozmiaru."
     },
     {
       "key": "machine_packaging_change_notice",

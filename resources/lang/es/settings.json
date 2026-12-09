@@ -80,7 +80,7 @@
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "Se aplica a los paquetes nuevos de la máquina, la estación de acabado y los visitantes. Activa un paquete sellado para elegir el tamaño y la cantidad."
+      "text": "Se aplica a los paquetes nuevos de la máquina,\nla estación de acabado y los visitantes.\nActiva un paquete sellado para elegir\nel tamaño y la cantidad."
     },
     {
       "key": "settings_discard_empty_label",

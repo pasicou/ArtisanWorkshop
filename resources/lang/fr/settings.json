@@ -80,7 +80,7 @@
     },
     {
       "key": "settings_sealed_packs_tip",
-      "text": "S’applique aux nouveaux colis de la machine, du poste de finition et des visiteurs. Activez un colis scellé pour choisir le format et la quantité."
+      "text": "S’applique aux nouveaux colis de la machine,\ndu poste de finition et des visiteurs.\nActivez un colis scellé pour choisir le format\net la quantité."
     },
     {
       "key": "settings_discard_empty_label",
