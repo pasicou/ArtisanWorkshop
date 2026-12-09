@@ -235,12 +235,15 @@ namespace ArtisanWorkshop
             var controlPanel = MachineHelper.Panel(null, controls, "control");
             var outputPanel = MachineHelper.Panel(Loc.Get("machine_panel_output", "成品", "Output"), output, "output");
             powerPanel = MachineHelper.PowerPanel(battery);
-            var notePanel = MachineHelper.NotePanel(manual);
+            var changelogButton = new MachineryButton(PackagingChangeNotice.ChangelogLabel());
+            var notePanel = MachineHelper.IconPanel(MachineryStyle.IconNote,
+                MachineryStack.Vertical(MachineHelper.WrapInIntake(manual), changelogButton), "note");
             var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
             SealedPackToggles.Add(window, sealedPackToggle);
             window.openCallback += () => sealedPackToggle.SetOn(Options.SealedPacks);
             window.openCallback += () => PackagingChangeNotice.Show(window);
+            changelogButton.SetCallback(() => PackagingChangeNotice.Show(window, requested: true));
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             Machines.Add(machine, this);
             PackingInputs.Add(input, machine);

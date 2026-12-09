@@ -23,15 +23,31 @@ $table = Join-Path $PSScriptRoot 'resources\packaging.tsv'
 $templates = Join-Path $PSScriptRoot 'resources\grid-packing-templates.tsv'
 $manifestPath = Join-Path $PSScriptRoot 'manifest.xml'
 $version = ([xml]([IO.File]::ReadAllText($manifestPath))).Manifest.ModVersion
-$changelog = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '更新日志.txt'))
-$changelogSections = $changelog.Trim() -csplit '(?m)^\[h2\]English\[/h2\][ \t]*\r?$', 2
-$versionHeading = '[h2]' + $version + '[/h2]'
-$firstLine = ($changelogSections[0] -split '\r?\n', 2)[0]
-if ($changelogSections.Count -ne 2 -or $firstLine -cne $versionHeading -or
-    [string]::IsNullOrWhiteSpace($changelogSections[1])) {
-    throw "Update 更新日志.txt to include the current manifest version ($version) and an English section."
+
+function Read-Changelog([string]$Path, [string]$LogVersion) {
+    $sections = [IO.File]::ReadAllText($Path).Trim() -csplit '(?m)^\[h2\]English\[/h2\][ \t]*\r?$', 2
+    $heading = "[h2]$LogVersion[/h2]"
+    if ($sections.Count -ne 2 -or ($sections[0] -split '\r?\n', 2)[0] -cne $heading -or
+        [string]::IsNullOrWhiteSpace($sections[1])) {
+        throw "Expected a changelog for version $LogVersion with an English section in $Path."
+    }
+    [PSCustomObject]@{
+        'zh-cn' = $sections[0].Trim()
+        'en-us' = $heading + [Environment]::NewLine + $sections[1].Trim()
+    }
 }
-$changelogSections[0] = $changelogSections[0].Substring($versionHeading.Length)
+
+$changelogs = @(
+    Read-Changelog (Join-Path $PSScriptRoot '更新日志.txt') $version
+    $historyPath = Join-Path $PSScriptRoot 'resources\changelog'
+    foreach ($entry in Get-ChildItem -LiteralPath $historyPath -Filter '*.txt' -File |
+        Sort-Object { [version]$_.BaseName } -Descending) {
+        if ([version]$entry.BaseName -ge [version]$version) {
+            throw "Historical changelog $($entry.Name) must precede version $version."
+        }
+        Read-Changelog $entry.FullName $entry.BaseName
+    }
+)
 if (!(Test-Path -LiteralPath $templates -PathType Leaf)) { throw "Missing template table: $templates" }
 if (!(Test-Path -LiteralPath $paperTextures -PathType Container)) { throw "Missing paper textures: $paperTextures" }
 if (!(Test-Path -LiteralPath $langSource -PathType Container)) { throw "Missing lang resources: $langSource" }
@@ -119,12 +135,12 @@ try {
     New-Item -ItemType Directory -Path $outputChangelog -Force | Out-Null
     [IO.File]::WriteAllBytes((Join-Path $output 'ArtisanWorkshop.dll'), $binary.ToArray())
     Copy-Item -LiteralPath $manifestPath -Destination $output -Force
-    $logLocales = @('zh-cn', 'en-us')
-    for ($i = 0; $i -lt $logLocales.Count; $i++) {
-        $plain = $changelogSections[$i] -creplace '(?m)^\[/?list\][ \t]*(?:\r?\n|\z)', ''
+    foreach ($locale in 'zh-cn', 'en-us') {
+        $localized = ($changelogs | ForEach-Object { $_.$locale }) -join ([Environment]::NewLine * 2)
+        $plain = $localized -creplace '(?m)^\[/?list\][ \t]*(?:\r?\n|\z)', ''
         $plain = $plain -creplace '(?m)^\[h[23]\](.*?)\[/h[23]\][ \t]*(?=\r?$)', '$1'
         $plain = $plain -creplace '(?m)^\[\*\]', '• '
-        [IO.File]::WriteAllText((Join-Path $outputChangelog ($logLocales[$i] + '.txt')),
+        [IO.File]::WriteAllText((Join-Path $outputChangelog ($locale + '.txt')),
             $plain.Trim(), [Text.UTF8Encoding]::new($false))
     }
     Copy-Item -LiteralPath $table -Destination $output -Force
