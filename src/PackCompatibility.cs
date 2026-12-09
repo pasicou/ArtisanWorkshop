@@ -58,6 +58,31 @@ namespace ArtisanWorkshop
             InstallGroup(CustomerBuyingGroup, patches => patches.Patch(AccessTools.Method(typeof(StoreClient),
                 nameof(StoreClient.IsClientBuyingThisItem), new[] { typeof(GameItem), typeof(bool) }),
                 transpiler: Hook(nameof(AcceptWorkshopPackAfterRefusalChecks))), reportSuccess: false);
+            InstallGroup("sealed_sale_fallback", patches =>
+            {
+                patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.CanSellThisItem),
+                    new[] { typeof(GameItem), typeof(bool) }), postfix: Hook(nameof(RejectUnavailableSealedOffer)));
+                patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.SellItem),
+                    new[] { typeof(GameItem) }), prefix: Hook(nameof(AllowSealedSale)));
+            }, reportSuccess: false);
+            InstallGroup("sealed_barter_fallback", patches =>
+            {
+                patches.Patch(AccessTools.Method(typeof(BarterCondition), nameof(BarterCondition.IsItemValid),
+                    new[] { typeof(GameItem) }), postfix: Hook(nameof(RejectUnavailableSealedOffer)));
+                patches.Patch(AccessTools.Method(typeof(BarterOffer), nameof(BarterOffer.IsBarterAcceptable),
+                    Type.EmptyTypes), postfix: Hook(nameof(RejectUnavailableSealedBarter)));
+                patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.AcceptBarter),
+                    Type.EmptyTypes), prefix: Hook(nameof(AllowSealedBarter)));
+            }, reportSuccess: false);
+            InstallGroup("sealed_seizure_fallback", patches =>
+            {
+                var signature = new[] { typeof(List<GameItem>) };
+                var filter = Hook(nameof(ExcludeUnavailableSealedPacks));
+                patches.Patch(AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.DisposeContraband),
+                    signature), prefix: filter);
+                patches.Patch(AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.GetSeizedItems),
+                    signature), prefix: filter);
+            }, reportSuccess: false);
             InstallGroup("freezer", patches => patches.Patch(AccessTools.Method(typeof(MachineFridge),
                 nameof(MachineFridge.IsFreezable)), postfix: Hook(nameof(RecognizeIceCreamPack))));
             InstallGroup("sale_checks", patches =>
@@ -206,6 +231,33 @@ namespace ArtisanWorkshop
             return factor;
         }
 
+        private static bool AllowSealedSale(GameItem __0) => !SealedPacks.ContainsUnavailableSealedPack(__0);
+
+        private static void RejectUnavailableSealedOffer(GameItem __0, ref bool __result)
+        {
+            if (__result && !AllowSealedSale(__0)) __result = false;
+        }
+
+        private static bool AllowSealedBarter()
+        {
+            if (!ModEntry.Enabled || SealedPacks.IsReady || EmporiumEntry.Instance == null) return true;
+            var table = EmporiumEntry.Instance;
+            return !table.frontInvinvElement.childItems.Any(SealedPacks.ContainsUnavailableSealedPack) &&
+                   !table.backInvinvElement.childItems.Any(SealedPacks.ContainsUnavailableSealedPack);
+        }
+
+        private static void RejectUnavailableSealedBarter(ref bool __result)
+        {
+            if (__result && !AllowSealedBarter()) __result = false;
+        }
+
+        private static void ExcludeUnavailableSealedPacks(ref List<GameItem> __0)
+        {
+            if (!ModEntry.Enabled || SealedPacks.IsReady || __0 == null) return;
+            if (__0.Any(SealedPacks.ContainsUnavailableSealedPack))
+                __0 = __0.Where(AllowSealedSale).ToList();
+        }
+
         internal static void SetActiveSealedProbe(GameItem probe, int soldValue)
         {
             activeSealedProbe = probe;
@@ -292,7 +344,8 @@ namespace ArtisanWorkshop
                     {
                         if (child.IsTag("ITEM_BEHIND_LOCK_TAG") || !checkedItems.Add(child)) continue;
                         if (IsNonEmptySealedPack(child))
-                            SealedPacks.CheckSealedSoldContents(__instance.secData, child, client, isBarter: true);
+                            SealedPacks.CheckSealedSoldContents(__instance.secData, child, client, isBarter: true,
+                                priceParent: pack);
                         else
                         {
                             __instance.secData.CheckSoldContraband(child, client);

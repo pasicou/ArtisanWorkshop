@@ -30,10 +30,17 @@ namespace ArtisanWorkshop
             new ConditionalWeakTable<GameItem, BuyingState>();
         private static ConditionalWeakTable<GameItem, object> contrabandMarkupPacks =
             new ConditionalWeakTable<GameItem, object>();
+        private static ConditionalWeakTable<GameItem, object> restrictedMarkupPacks =
+            new ConditionalWeakTable<GameItem, object>();
+        private static Func<GameItem, double> nativeDealFactor;
+        private static Func<GameItem, int> nativeContainerSalePrice;
+        private static Func<ItemFeature, bool> nativeIsShellWear;
+        private static Func<StoreEventManager, IReadOnlyList<StoreEvent>> nativePricingEvents;
         private static readonly Dictionary<string, FactoryBaseline> Baselines =
             new Dictionary<string, FactoryBaseline>(StringComparer.Ordinal);
 
         private static Harmony harmony;
+        internal static bool IsReady => ModEntry.Enabled && harmony != null;
         private static bool unpacking;
         [ThreadStatic] private static bool inFormalInspection;
         [ThreadStatic] private static int pendingInspectionExtraRepLoss;
@@ -210,6 +217,7 @@ namespace ArtisanWorkshop
             var patches = new Harmony(PatchId);
             try
             {
+                BindPricingMethods();
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
@@ -227,6 +235,15 @@ namespace ArtisanWorkshop
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.RemoveContrabandFeatureFromChildren), Type.EmptyTypes),
                     postfix: clearContrabandMarkup);
+                if (nativeDealFactor != null)
+                {
+                    patches.Patch(
+                        AccessTools.Method(typeof(PermitHelper), nameof(PermitHelper.ApplyRestrictedFeature),
+                            new[] { typeof(GameItem) }), postfix: Hook(nameof(ApplyRestrictedMarkupToSealedContents)));
+                    patches.Patch(
+                        AccessTools.Method(typeof(GameItem), "RemoveRestrictedFeature", Type.EmptyTypes),
+                        postfix: Hook(nameof(ClearRestrictedMarkupFromSealedContents)));
+                }
                 patches.Patch(
                     AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem),
                         new[] { typeof(GameItem), typeof(bool) }),
@@ -334,10 +351,12 @@ namespace ArtisanWorkshop
         internal static void Uninstall()
         {
             CloseWithdrawal();
-            harmony?.UnpatchAll(PatchId);
+            var patches = harmony;
             harmony = null;
+            patches?.UnpatchAll(PatchId);
             Baselines.Clear();
             contrabandMarkupPacks = new ConditionalWeakTable<GameItem, object>();
+            restrictedMarkupPacks = new ConditionalWeakTable<GameItem, object>();
         }
 
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(SealedPacks), name);
@@ -358,6 +377,13 @@ namespace ArtisanWorkshop
             item != null && item.identifier != null &&
             item.identifier.EndsWith(SealedSuffix, StringComparison.Ordinal) &&
             item.IsTag(PayloadTag);
+
+        internal static bool ContainsUnavailableSealedPack(GameItem item)
+        {
+            if (!ModEntry.Enabled || IsReady || item == null) return false;
+            if (IsSealedPack(item)) return true;
+            return item.FindAllChildItems().Any(IsSealedPack);
+        }
 
         internal static bool TryGetPayload(GameItem item, out SealedPayload payload)
         {
@@ -629,7 +655,8 @@ namespace ArtisanWorkshop
             feature.featureType == ItemFeature.FeatureType.TemporaryBuying ||
             feature.featureType == ItemFeature.FeatureType.TemporarySelling ||
             feature.featureType == ItemFeature.FeatureType.ClientTemporary ||
-            feature.category == "contrabandMarkUp";
+            feature.category == "contrabandMarkUp" ||
+            feature.category == "restritedMarkUp";
 
         private static SealedTag CaptureTag(string key, TagState state) => new SealedTag
         {
@@ -827,17 +854,20 @@ namespace ArtisanWorkshop
             }
 
             if (entry.ExactState)
-            {
                 item.modifiedState = item.state;
+
+            if (entry.StolenHeat <= 0)
+                StolenHelper.RemoveStolenStatus(item);
+            else if (!entry.ExactState || !StolenHelper.IsStolenItem(item) ||
+                     StolenHelper.GetFoundChance(item) != entry.StolenHeat)
+                StolenHelper.SetHeat(item, entry.StolenHeat);
+
+            if (entry.ExactState)
+            {
                 if (ContrabandHelper.IsContraband(item) && ContrabandHelper.GetContrabandLevel(item) > 0)
                     PermitHelper.OnNewItemCreated(item);
                 return;
             }
-
-            if (entry.StolenHeat > 0)
-                StolenHelper.SetHeat(item, entry.StolenHeat);
-            else
-                StolenHelper.RemoveStolenStatus(item);
 
             if (entry.ContrabandLevel > 0)
             {
@@ -1114,6 +1144,38 @@ namespace ArtisanWorkshop
 
         // --- Valuation ---
 
+        private static void BindPricingMethods()
+        {
+            var deal = AccessTools.Method(typeof(GameItem), "GetOwnDealFactor", Type.EmptyTypes);
+            var container = AccessTools.Method(typeof(WaterHelper), "GetContainerSalePrice", new[] { typeof(GameItem) });
+            var wear = AccessTools.Method(typeof(WaterHelper), "IsShellWearFeature", new[] { typeof(ItemFeature) });
+            var events = AccessTools.Method(typeof(StoreEventManager), "GetActiveEventsForPricing", Type.EmptyTypes);
+            if (deal == null && container == null && wear == null && events == null) return;
+            if (deal == null || container == null || wear == null || events == null)
+                throw new InvalidOperationException("Incomplete native sealed pricing contract.");
+            nativeDealFactor = (Func<GameItem, double>)deal.CreateDelegate(typeof(Func<GameItem, double>));
+            nativeContainerSalePrice = (Func<GameItem, int>)container.CreateDelegate(typeof(Func<GameItem, int>));
+            nativeIsShellWear = (Func<ItemFeature, bool>)wear.CreateDelegate(typeof(Func<ItemFeature, bool>));
+            nativePricingEvents = (Func<StoreEventManager, IReadOnlyList<StoreEvent>>)events.CreateDelegate(
+                typeof(Func<StoreEventManager, IReadOnlyList<StoreEvent>>));
+        }
+
+        private static IReadOnlyList<StoreEvent> GetSealedPricingEvents(bool includeEvents)
+        {
+            var manager = StoreStation.Instance?.storeEventManager;
+            if (!includeEvents || manager == null) return null;
+            return nativePricingEvents != null ? nativePricingEvents(manager) : manager.GetActiveEvents();
+        }
+
+        private static void ApplyRestrictedMarkupToSealedContents(GameItem __0)
+        {
+            if (ModEntry.Enabled && IsSealedPack(__0))
+                restrictedMarkupPacks.GetValue(__0, _ => new object());
+        }
+
+        private static void ClearRestrictedMarkupFromSealedContents(GameItem __instance) =>
+            restrictedMarkupPacks.Remove(__instance);
+
         private static void ApplyContrabandMarkupToSealedContents(GameItem __instance)
         {
             if (!ModEntry.Enabled) return;
@@ -1138,7 +1200,9 @@ namespace ArtisanWorkshop
         {
             if (!ModEntry.Enabled || !IsSealedPack(__instance)) return;
             long extraMarketMod = inheritClientMods ? __instance.GetInheritableClientMarketMod() : 0L;
-            __result += (int)GetSealedContentsValue(__instance, useMarkup, includeEvents, forceMarkup, extraMarketMod);
+            double inheritedDeal = inheritClientMods ? nativeDealFactor?.Invoke(__instance) ?? 1.0 : 1.0;
+            __result += (int)GetSealedContentsValue(__instance, useMarkup, includeEvents, forceMarkup,
+                extraMarketMod, inheritedDeal);
         }
 
         private static IEnumerable<CodeInstruction> ValueNestedSealedContents(IEnumerable<CodeInstruction> instructions)
@@ -1148,41 +1212,47 @@ namespace ArtisanWorkshop
                 new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(long) });
             var calls = code.Where(instruction => instruction.Calls(getValue)).ToArray();
             if (calls.Length != 1)
-            {
-                Debug.LogWarning("[ArtisanWorkshop] Native child valuation changed; nested sealed valuation is unavailable.");
-                return code;
-            }
+                throw new InvalidOperationException("Native child valuation call changed.");
+            var loadParent = new CodeInstruction(OpCodes.Ldarg_0);
+            loadParent.labels.AddRange(calls[0].labels);
+            loadParent.blocks.AddRange(calls[0].blocks);
+            calls[0].labels.Clear();
+            calls[0].blocks.Clear();
+            int index = code.IndexOf(calls[0]);
+            code.Insert(index, loadParent);
+            code.Insert(index + 1, new CodeInstruction(OpCodes.Ldarg_S, (byte)4));
             calls[0].opcode = OpCodes.Call;
             calls[0].operand = AccessTools.Method(typeof(SealedPacks), nameof(GetNestedItemValue));
             return code;
         }
 
         private static long GetNestedItemValue(GameItem child, bool useMarkup, bool withChild, bool includeEvents,
-            bool forceMarkup, long extraMarketMod)
+            bool forceMarkup, long extraMarketMod, GameItem parent, bool inheritClientMods)
         {
             long value = child.GetCurrentValue(useMarkup, withChild, includeEvents, forceMarkup, extraMarketMod);
             if (ModEntry.Enabled && !withChild && IsSealedPack(child))
-                value += GetSealedContentsValue(child, useMarkup, includeEvents, forceMarkup, extraMarketMod);
+                value += GetSealedContentsValue(child, useMarkup, includeEvents, forceMarkup, extraMarketMod,
+                    inheritClientMods ? nativeDealFactor?.Invoke(parent) ?? 1.0 : 1.0);
             return value;
         }
 
         private static long GetSealedContentsValue(GameItem pack, bool useMarkup, bool includeEvents, bool forceMarkup,
-            long extraMarketMod)
+            long extraMarketMod, double inheritedDeal)
         {
             if (!TryGetPayload(pack, out var payload) || payload.Entries.Count == 0) return 0L;
             bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(pack, out _);
+            bool applyRestrictedMarkup = restrictedMarkupPacks.TryGetValue(pack, out _);
             bool applyStolenDiscount = !GeneralHelper.IsItemOwned(pack) && IsBuyingStolenDiscountActive(pack);
             bool applyRetailMarkup = forceMarkup || (useMarkup && pack.IsApplyMarkUp());
-            List<StoreEvent> activeEvents = includeEvents && StoreStation.Instance?.storeEventManager != null
-                ? StoreStation.Instance.storeEventManager.GetActiveEvents()
-                : null;
+            var activeEvents = GetSealedPricingEvents(includeEvents);
 
             long total = 0L;
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0 || entry.HasTag("ITEM_BEHIND_LOCK_TAG")) continue;
                 long unitVal = EvaluateEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
-                    applyContrabandMarkup, applyStolenDiscount);
+                    applyContrabandMarkup, applyStolenDiscount, inheritedDeal: inheritedDeal,
+                    applyRestrictedMarkup: applyRestrictedMarkup);
                 total += unitVal * entry.Quantity;
             }
             return total;
@@ -1204,33 +1274,36 @@ namespace ArtisanWorkshop
         {
             if (!TryGetPayload(pack, out var payload)) return 0L;
             bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(pack, out _);
+            bool applyRestrictedMarkup = restrictedMarkupPacks.TryGetValue(pack, out _);
             long total = 0L;
             foreach (SealedEntry entry in payload.Entries)
             {
                 if (entry.Quantity <= 0) continue;
                 total += EvaluateEntryValue(entry, activeEvents, applyRetailMarkup: false, extraMarketMod: 0L,
-                    applyContrabandMarkup, applyStolenDiscount: false, includeLockedChildren: true) * entry.Quantity;
+                    applyContrabandMarkup, applyStolenDiscount: false, includeLockedChildren: true,
+                    applyRestrictedMarkup: applyRestrictedMarkup) * entry.Quantity;
             }
             return total;
         }
 
-        private static long EvaluateEntryValue(SealedEntry entry, List<StoreEvent> activeEvents,
+        private static long EvaluateEntryValue(SealedEntry entry, IReadOnlyList<StoreEvent> activeEvents,
             bool applyRetailMarkup, long extraMarketMod, bool applyContrabandMarkup, bool applyStolenDiscount,
-            bool includeLockedChildren = false)
+            bool includeLockedChildren = false, double inheritedDeal = 1.0, bool applyRestrictedMarkup = false)
         {
             long value = EvaluateSingleEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
-                applyContrabandMarkup, applyStolenDiscount);
+                applyContrabandMarkup, applyStolenDiscount, inheritedDeal, applyRestrictedMarkup);
             // Native child pricing visits the flat child tree and checks the lock tag on each item.
             if (entry.Descendants != null)
                 foreach (SealedChild child in ReadDescendants(entry))
                     if (includeLockedChildren || !child.BehindLock)
                         value += EvaluateSingleEntryValue(child.Entry, activeEvents, applyRetailMarkup, extraMarketMod,
-                            applyContrabandMarkup, applyStolenDiscount);
+                            applyContrabandMarkup, applyStolenDiscount, inheritedDeal, applyRestrictedMarkup);
             return value;
         }
 
-        private static long EvaluateSingleEntryValue(SealedEntry entry, List<StoreEvent> activeEvents,
-            bool applyRetailMarkup, long extraMarketMod, bool applyContrabandMarkup, bool applyStolenDiscount)
+        private static long EvaluateSingleEntryValue(SealedEntry entry, IReadOnlyList<StoreEvent> activeEvents,
+            bool applyRetailMarkup, long extraMarketMod, bool applyContrabandMarkup, bool applyStolenDiscount,
+            double inheritedDeal = 1.0, bool applyRestrictedMarkup = false, GameItem liquidProbe = null)
         {
             long totalBase = entry.UnitValue + entry.ComplexValue;
             long innateMult = 0L;
@@ -1250,13 +1323,17 @@ namespace ArtisanWorkshop
                 }
             }
 
+            long eventMult = marketMult;
             bool hasRetailMarkupFeature = false;
             if (entry.Features != null)
             {
                 foreach (SealedFeature f in entry.Features)
                 {
-                    if (f.Disabled || (ItemFeature.FeatureType)f.FeatureType == ItemFeature.FeatureType.Event) continue;
                     if (f.Id == "retailMarkUp") hasRetailMarkupFeature = true;
+                    if (f.Disabled || (ItemFeature.FeatureType)f.FeatureType == ItemFeature.FeatureType.Event ||
+                        (nativeDealFactor != null && f.Category == "restritedMarkUp") ||
+                        (entry.ContainerPrice > 0 && nativeIsShellWear != null && nativeIsShellWear(RestoreFeature(f))))
+                        continue;
                     int mod = f.GetCurrentMod();
                     switch (f.EffectiveStage())
                     {
@@ -1279,6 +1356,9 @@ namespace ArtisanWorkshop
             if (applyContrabandMarkup && entry.ContrabandLevel > 0 && PlayerStore.HasInstance)
                 marketMult += GetContrabandMarkup(entry.ContrabandLevel);
 
+            if (applyRestrictedMarkup && PlayerStore.HasInstance)
+                marketMult += GetRestrictedMarkup(entry);
+
             if (applyStolenDiscount && entry.StolenHeat > 0)
             {
                 ThiefPackOffers.GetStolenTier(entry.StolenHeat, out _, out int stolenDiscount);
@@ -1289,8 +1369,43 @@ namespace ArtisanWorkshop
 
             double innateAdjusted = Math.Max(0.0, totalBase * (1.0 + innateMult / 100.0));
             double marketFactor = Math.Max(0.0, 1.0 + marketMult / 100.0);
-            long value = (long)Math.Round(((innateAdjusted + entry.ContainerPrice) * marketFactor + entry.LateUnitValue) * finalFactor);
+            int containerPrice = entry.ContainerPrice;
+            bool separateLiquidPrice = false;
+            if (nativeContainerSalePrice != null && (containerPrice > 0 || entry.HasTag("LIQUID_CONTAINER_TAG")))
+            {
+                var probe = liquidProbe ?? InstantiateEntry(entry, isOwned: false);
+                if (probe != null)
+                {
+                    try
+                    {
+                        containerPrice = nativeContainerSalePrice(probe);
+                        separateLiquidPrice = eventMult != 0L && containerPrice > 0 && !WaterHelper.IsEmpty(probe);
+                    }
+                    finally
+                    {
+                        if (liquidProbe == null) probe.Destroy();
+                    }
+                }
+            }
+            double marketValue = separateLiquidPrice
+                ? innateAdjusted * marketFactor + containerPrice * Math.Max(0.0, 1.0 + (marketMult - eventMult) / 100.0)
+                : (innateAdjusted + containerPrice) * marketFactor;
+            long value = (long)Math.Round((marketValue + (int)entry.LateUnitValue) * (finalFactor * inheritedDeal));
             return GameItem.CheckValueSafe(value);
+        }
+
+        private static int GetRestrictedMarkup(SealedEntry entry)
+        {
+            var snapshot = GetTradeSnapshot(entry);
+            var effective = entry;
+            if (snapshot != null && TryProjectTradePermit(entry, snapshot, out var projected))
+                effective = projected;
+            var types = effective.ItemTypes ?? snapshot?.Types;
+            if (types == null) return 0;
+            if (types.Contains("RESTRICTED_1")) return ItemFeatureList.RestrictedLowMarkUp().GetCurrentValueMod();
+            if (types.Contains("RESTRICTED_2")) return ItemFeatureList.RestrictedMidMarkUp().GetCurrentValueMod();
+            if (types.Contains("RESTRICTED_3")) return ItemFeatureList.RestrictedHighMarkUp().GetCurrentValueMod();
+            return 0;
         }
 
         private static int GetContrabandMarkup(int level)
@@ -1529,32 +1644,43 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static void CheckSealedSold(PlayerStore __instance, GameItem item, StoreClient currentClient) =>
-            CheckSealedSoldContents(__instance.secData, item, currentClient, isBarter: false);
+        private static void CheckSealedSold(PlayerStore __instance, GameItem item, StoreClient currentClient)
+        {
+            if (IsSealedPack(item))
+                CheckSealedSoldContents(__instance.secData, item, currentClient, isBarter: false);
+            else if (item?.contentWindow != null)
+                foreach (GameItem child in item.FindAllChildItems())
+                    if (IsSealedPack(child) && !child.IsTag("ITEM_BEHIND_LOCK_TAG"))
+                        CheckSealedSoldContents(__instance.secData, child, currentClient, isBarter: false,
+                            priceParent: item);
+        }
 
         internal static void CheckSealedSoldContents(SecData secData, GameItem item, StoreClient currentClient,
-            bool isBarter)
+            bool isBarter, GameItem priceParent = null)
         {
-            if (!ModEntry.Enabled || item == null || !TryGetPayload(item, out var payload)) return;
+            if (!IsReady || item == null || !TryGetPayload(item, out var payload)) return;
 
+            priceParent = priceParent ?? item;
             bool isVending = currentClient == null;
-            long extraMarketMod = item.GetInheritableClientMarketMod();
+            long extraMarketMod = priceParent.GetInheritableClientMarketMod();
             bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(item, out _);
+            bool applyRestrictedMarkup = restrictedMarkupPacks.TryGetValue(item, out _);
             bool applyRetailMarkup = item.IsApplyMarkUp() || isVending;
-            double outerFinalFactor = PackCompatibility.ComputeFinalFactor(item, skipEventFeatures: isVending);
-            List<StoreEvent> activeEvents = !isVending && StoreStation.Instance?.storeEventManager != null
-                ? StoreStation.Instance.storeEventManager.GetActiveEvents()
-                : null;
+            double inheritedDeal = nativeDealFactor?.Invoke(priceParent) ?? 1.0;
+            double formalDeal = nativeDealFactor == null
+                ? PackCompatibility.ComputeFinalFactor(priceParent, skipEventFeatures: isVending)
+                : 1.0;
+            var activeEvents = GetSealedPricingEvents(!isVending);
 
             long start = Stopwatch.GetTimestamp();
             bool useSaleEffects = CanApplySealedSaleEffects();
             int directGroups = 0, probes = 0;
             foreach (var entry in payload.Entries)
             {
-                if (entry.Quantity <= 0) continue;
+                if (entry.Quantity <= 0 || entry.HasTag("ITEM_BEHIND_LOCK_TAG")) continue;
                 long preFinal = EvaluateSingleEntryValue(entry, activeEvents, applyRetailMarkup, extraMarketMod,
-                    applyContrabandMarkup, applyStolenDiscount: false);
-                int entrySoldValue = (int)GameItem.CheckValueSafe((long)Math.Round(preFinal * outerFinalFactor));
+                    applyContrabandMarkup, applyStolenDiscount: false, inheritedDeal, applyRestrictedMarkup);
+                int entrySoldValue = (int)GameItem.CheckValueSafe((long)Math.Round(preFinal * formalDeal));
                 if (useSaleEffects && TryApplySealedSaleEffects(secData, currentClient, isBarter, entry, entrySoldValue))
                 {
                     directGroups++;
@@ -1571,9 +1697,10 @@ namespace ArtisanWorkshop
                     foreach (GameItem child in probe.FindAllChildItems())
                     {
                         if (child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
-                        long childValue = child.GetCurrentValue(useRetailMarkup: applyRetailMarkup, withChild: false,
-                            includeEvents: !isVending, forceMarkup: applyRetailMarkup, extraMarketMod: extraMarketMod);
-                        int soldValue = (int)GameItem.CheckValueSafe((long)Math.Round(childValue * outerFinalFactor));
+                        long childValue = EvaluateSingleEntryValue(CaptureItem(child, 1, preservePosition: false),
+                            activeEvents, applyRetailMarkup, extraMarketMod, applyContrabandMarkup,
+                            applyStolenDiscount: false, inheritedDeal, applyRestrictedMarkup, liquidProbe: child);
+                        int soldValue = (int)GameItem.CheckValueSafe((long)Math.Round(childValue * formalDeal));
                         ApplySealedSaleChecks(secData, currentClient, isBarter, child, soldValue, entry.Quantity);
                     }
                 }
@@ -1628,20 +1755,30 @@ namespace ArtisanWorkshop
             bool changed = false;
             foreach (var entry in payload.Entries)
             {
-                if (entry.Quantity <= 0 || entry.StolenHeat <= 0) continue;
-                int reduction = 18;
-                switch (entry.ContrabandLevel)
-                {
-                    case 1: reduction -= 2; break;
-                    case 2: reduction -= 4; break;
-                    case 3: reduction -= 6; break;
-                    case 4: reduction -= 8; break;
-                }
-                int next = entry.StolenHeat - reduction;
-                entry.StolenHeat = next <= 0 ? 0 : next;
+                if (entry.Quantity <= 0) continue;
+                changed |= CoolSealedEntry(entry);
+                if (entry.Descendants == null) continue;
+                var children = ReadDescendants(entry);
+                bool childrenChanged = false;
+                foreach (var child in children)
+                    childrenChanged |= CoolSealedEntry(child.Entry);
+                if (!childrenChanged) continue;
+                entry.Descendants = Newtonsoft.Json.JsonConvert.SerializeObject(children, JsonSettings);
                 changed = true;
             }
             if (changed) WritePayload(item, payload);
+        }
+
+        private static bool CoolSealedEntry(SealedEntry entry)
+        {
+            if (entry.StolenHeat <= 0) return false;
+            int reduction = 18;
+            if (entry.HasTag("CONTRABAND_LEVEL_LOW")) reduction = 16;
+            else if (entry.HasTag("CONTRABAND_LEVEL_MID")) reduction = 14;
+            else if (entry.HasTag("CONTRABAND_LEVEL_HIGH")) reduction = 12;
+            else if (entry.HasTag("CONTRABAND_LEVEL_CRITICAL")) reduction = 10;
+            entry.StolenHeat = Math.Max(0, entry.StolenHeat - reduction);
+            return true;
         }
 
         private static void BeginFormalInspection()
@@ -1679,15 +1816,33 @@ namespace ArtisanWorkshop
 
         private static void IncludeSealedStolenInInspectionLevel(List<GameItem> contraband, ref string __result)
         {
-            if (!ModEntry.Enabled || contraband == null || __result != "CONTRABAND_LEVEL_NONE") return;
+            if (!ModEntry.Enabled || contraband == null) return;
+            int current = __result switch
+            {
+                "CONTRABAND_LEVEL_NONE" => 0,
+                "CONTRABAND_LEVEL_LOW" => 1,
+                "STOLEN_TAG" => 2,
+                "CONTRABAND_LEVEL_MID" => 3,
+                "CONTRABAND_LEVEL_HIGH" => 4,
+                "CONTRABAND_LEVEL_CRITICAL" => 5,
+                _ => 5
+            };
+            int highest = current;
             foreach (GameItem item in contraband)
             {
-                if (GetMaxStolenHeat(item) > 0)
-                {
-                    __result = "STOLEN_TAG";
-                    return;
-                }
+                int level = GetMaxContrabandLevel(item);
+                highest = Math.Max(highest, level >= 2 ? Math.Min(5, level + 1) : level);
+                if (highest < 2 && GetMaxStolenHeat(item) > 0) highest = 2;
             }
+            if (highest > current)
+                __result = highest switch
+                {
+                    1 => "CONTRABAND_LEVEL_LOW",
+                    2 => "STOLEN_TAG",
+                    3 => "CONTRABAND_LEVEL_MID",
+                    4 => "CONTRABAND_LEVEL_HIGH",
+                    _ => "CONTRABAND_LEVEL_CRITICAL"
+                };
         }
 
         private static void AddSealedInspectionFine(List<GameItem> __0, ref int __result)
@@ -1707,11 +1862,7 @@ namespace ArtisanWorkshop
                     entryFineSum += Math.Max(0L, entry.UnitValue) * entry.Quantity;
                     int perItemRep = 1 + Math.Max(0, entry.ContrabandLevel);
                     if (entry.StolenHeat > 0)
-                    {
-                        long baseVal = Math.Max(0L, entry.UnitValue + entry.ComplexValue + entry.ContainerPrice);
-                        if (baseVal > 17)
-                            perItemRep += baseVal >= 140 ? 4 : baseVal >= 85 ? 3 : baseVal >= 50 ? 2 : 1;
-                    }
+                        perItemRep += GetInspectionStolenValueTier(GetSealedInspectionBaseValue(entry));
                     entryRepSum += perItemRep * entry.Quantity;
                 }
 
@@ -1724,6 +1875,8 @@ namespace ArtisanWorkshop
                 if (inFormalInspection && entryRepSum > 0)
                 {
                     int shellRep = 1 + ContrabandHelper.GetContrabandLevel(item);
+                    if (item.IsTag("STOLEN_TAG"))
+                        shellRep += GetInspectionStolenValueTier(item.GetBaseValue());
                     if (entryRepSum > shellRep)
                         extraRepLoss += entryRepSum - shellRep;
                 }
@@ -1739,6 +1892,20 @@ namespace ArtisanWorkshop
             __0 = Math.Max(-25, __0 - pendingInspectionExtraRepLoss);
             pendingInspectionExtraRepLoss = 0;
         }
+
+        private static long GetSealedInspectionBaseValue(SealedEntry entry)
+        {
+            long baseValue = GameItem.CheckValueSafe(entry.UnitValue + entry.ComplexValue +
+                (int)entry.LateUnitValue + entry.ContainerPrice);
+            if (entry.Descendants == null) return baseValue;
+            var probe = InstantiateEntry(entry);
+            if (probe == null) return baseValue;
+            try { return probe.GetBaseValue(); }
+            finally { probe.Destroy(); }
+        }
+
+        private static int GetInspectionStolenValueTier(long baseValue) =>
+            baseValue >= 140 ? 4 : baseValue >= 85 ? 3 : baseValue >= 50 ? 2 : baseValue >= 18 ? 1 : 0;
 
         private static void AddSealedShipContrabandValue(GameItem __0, bool __1, List<GameItem> __2, ref int __result)
         {

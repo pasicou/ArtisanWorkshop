@@ -84,16 +84,18 @@ namespace ArtisanWorkshop
         {
             if (!ModEntry.Enabled) return;
             var grid = GetStockGrid(__0);
-            if (grid == null || !Filters.TryGetValue(grid, out var filter)) return;
+            StockFilter filter = null;
+            if (grid != null) Filters.TryGetValue(grid, out filter);
+            if (filter == null && SealedPacks.IsReady) return;
 
             List<GameItem> eligible = null;
             for (int i = 0; i < __1.Count; i++)
             {
                 var item = __1[i];
-                bool refused = false;
-                if (PackItemUse.TryGetContents(item, out var contents))
+                bool refused = SealedPacks.ContainsUnavailableSealedPack(item);
+                if (!refused && filter != null && PackItemUse.TryGetContents(item, out var contents))
                     refused = filter.GetRefusal(item, grid, contents, out _) != Refusal.None;
-                else if (SealedPacks.TryGetPayload(item, out var payload))
+                else if (!refused && filter != null && SealedPacks.TryGetPayload(item, out var payload))
                     refused = filter.GetSealedRefusal(item, grid, payload, out _) != Refusal.None;
 
                 if (refused)

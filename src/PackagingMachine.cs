@@ -515,8 +515,7 @@ namespace ArtisanWorkshop
                         GridStock stock = null;
                         GridPacking.Placement[] layout = null;
                         long selectionStarted = Stopwatch.GetTimestamp();
-                        bool useSealed = Options.SealedPacks && recipe.SupportsSealed &&
-                            DirectoryMaster.Has<GameItem>(recipe.SealedOutputId);
+                        bool useSealed = recipe.ProducesSealedPack;
                         if (useSealed && (!fullPack || !recipe.UsesGridPacking))
                         {
                             batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity,
@@ -574,8 +573,7 @@ namespace ArtisanWorkshop
 
                         layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
                         if (batch == null) continue;
-                        if (useSealed != (Options.SealedPacks && recipe.SupportsSealed &&
-                            DirectoryMaster.Has<GameItem>(recipe.SealedOutputId))) break;
+                        if (useSealed != recipe.ProducesSealedPack) break;
                         if (!HasPower()) yield break;
                         long transferStarted = Stopwatch.GetTimestamp();
                         packed = useSealed ? PackSealedBatch(recipe, batch, ref timing) : PackBatch(recipe, batch, ref timing);

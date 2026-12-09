@@ -249,8 +249,32 @@ try {
         $noMatch + 1 -lt $buying.Count -and $buying[$noMatch + 1].OpCode.Code -eq 'Ret') 'customer refusal, preference, then false return'
 
     $childSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean'
-    $childValue = (Get-NativeMethod ($native.GetType('GameItem')) GetCurrentChildValue $childSignature).Body.Instructions
-    Confirm-Anchor (@(Find-Calls $childValue 'GameItem::GetCurrentValue' -Signature $itemValueSignature).Count -eq 1) 'nested child value call'
+    $gameItemType = $native.GetType('GameItem')
+    $childValue = Get-NativeMethod $gameItemType GetCurrentChildValue $childSignature
+    Confirm-Anchor (!$childValue.IsStatic -and $childValue.Parameters[3].Name -ceq 'inheritClientMods' -and
+        @(Find-Calls $childValue.Body.Instructions 'GameItem::GetCurrentValue' -Signature $itemValueSignature).Count -eq 1) 'nested child value call and inherited client mods argument'
+
+    $pricingMethods = @(
+        @{ Type = $gameItemType; Name = 'GetOwnDealFactor'; Signature = ''; Return = 'System.Double'; Static = $false }
+        @{ Type = $native.GetType('WaterHelper'); Name = 'GetContainerSalePrice'; Signature = 'GameItem'; Return = 'System.Int32'; Static = $true }
+        @{ Type = $native.GetType('WaterHelper'); Name = 'IsShellWearFeature'; Signature = 'ItemFeature'; Return = 'System.Boolean'; Static = $true }
+        @{ Type = $native.GetType('StoreEventManager'); Name = 'GetActiveEventsForPricing'; Signature = ''; Return = @('System.Collections.Generic.IReadOnlyList`1<StoreEvent>', 'System.Collections.Generic.List`1<StoreEvent>'); Static = $false }
+    )
+    $pricingPresent = @($pricingMethods | Where-Object { $_.Name -cin $_.Type.Methods.Name })
+    Confirm-Anchor ($pricingPresent.Count -in 0, $pricingMethods.Count) 'shared sealed pricing contract'
+    if ($pricingPresent.Count -gt 0) {
+        foreach ($contract in $pricingPresent) {
+            $method = Get-NativeMethod $contract.Type $contract.Name -Signature $contract.Signature
+            Confirm-Anchor ($method.ReturnType.FullName -cin $contract.Return -and
+                $method.IsStatic -eq $contract.Static) "sealed pricing $($contract.Name) signature"
+        }
+        $null = Get-NativeMethod $gameItemType RemoveRestrictedFeature -Signature ''
+    }
+    $null = Get-NativeMethod ($native.GetType('PermitHelper')) ApplyRestrictedFeature -Signature 'GameItem'
+    $null = Get-NativeMethod ($native.GetType('PlayerStore')) AcceptBarter -Signature ''
+    $null = Get-NativeMethod ($native.GetType('BarterOffer')) IsBarterAcceptable -Signature ''
+    $null = Get-NativeMethod ($native.GetType('ContrabandHelper')) GetSeizedItems -Signature 'System.Collections.Generic.List`1<GameItem>'
+    $null = Get-NativeMethod ($native.GetType('ContrabandHelper')) DisposeContraband -Signature 'System.Collections.Generic.List`1<GameItem>'
 
     $decode = (Get-NativeMethod ($native.GetType('SaveManager')) DecodeNodesInternal).Body.Instructions
     $restore = @(Find-Calls $decode 'StorageExpansionHelper::RestoreTabs')
@@ -292,7 +316,7 @@ try {
     $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
     Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected upgrade material tooltip route'
 
-    Write-Output "Native anchors: existing 9 transpiler targets, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
+    Write-Output "Native anchors: existing 9 transpiler targets, sealed pricing ($($pricingPresent.Count) optional methods), sealed fallback, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
 } finally {
     $native.Dispose()
 }

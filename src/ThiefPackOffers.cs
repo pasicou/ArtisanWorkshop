@@ -272,7 +272,7 @@ namespace ArtisanWorkshop
 
         private static bool TryPlacePack(PlayerStore store, StoreClient client, PackagingRecipe recipe, VisitorProfile profile)
         {
-            if (Options.SealedPacks && recipe.SupportsSealed && DirectoryMaster.Has<GameItem>(recipe.SealedOutputId))
+            if (recipe.ProducesSealedPack)
                 return TryPlaceSealedPack(store, recipe, profile);
 
             GameItem pack = recipe.CreateForProduction();

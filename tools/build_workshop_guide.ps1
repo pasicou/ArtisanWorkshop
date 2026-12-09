@@ -487,7 +487,7 @@ function Build-BookJson([string]$lang) {
         )
         $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
             (New-Heading 'st_opt_h' '优化项' 72 9.4 16 '#853737'),
-            (New-Heading 'st_3' '· 密封包装（默认关闭）' 92 9.3 14 '#853737'),
+            (New-Heading 'st_3' '· 密封包装（默认开启）' 92 9.3 14 '#853737'),
             (New-Body 'st_3b' "在「自动打包」下方切换。密封包一件即可成包。将半包放在成品区可补货，激活可选规格和数量。开启「同规格填充」后，按格密封包按同款同规格补货。" 108 62 8.2),
             (New-Heading 'st_4' '· 容器悬停估价（默认关闭 · 优化项）' 176 9.3 14 '#853737'),
             (New-Body 'st_4b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 192 26 8.2),
@@ -516,7 +516,7 @@ function Build-BookJson([string]$lang) {
         )
         $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
             (New-Heading 'st_opt_h' 'Performance Options' 72 8.9 16 '#853737'),
-            (New-Heading 'st_3' '· Seal Packs (Off)' 92 8.8 14 '#853737'),
+            (New-Heading 'st_3' '· Seal Packs (On)' 92 8.8 14 '#853737'),
             (New-Body 'st_3b' "Switch below Auto Pack. One item starts a sealed pack. Refill partial packs in Output. Activate to choose a size and quantity. Same Size Filling limits grid refills to matching items." 108 82 7.5),
             (New-Heading 'st_4' '· Container Tooltip Values (Off · Performance)' 196 8.8 14 '#853737'),
             (New-Body 'st_4b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 212 28 7.6),
