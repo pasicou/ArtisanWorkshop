@@ -9,13 +9,17 @@
 | `packaging.primary-input.v1` | `Func<string, string>` | 传入成品 ID，返回活动配方的主料 ID。普通、密封和旧成品 ID 都沿用配方索引。未知 ID、配方未就绪或工坊停用时返回 `null`。 |
 | `packaging.outputs.v1` | `Func<string, string[]>` | 传入原料 ID 或源容器 ID，返回去重并按 ID 排序的当前普通和密封成品候选。结果包括主料、替代料和源容器匹配，具体物品是否可投料仍取决于其分类、标签、容器内容和机器设置。配方未就绪或工坊停用时返回 `null`，已就绪但无匹配时返回空数组。 |
 | `packaging.contents.v1` | `Func<GameItem, IReadOnlyDictionary<string, long>>` | 传入包的物品实例，返回其直接内货按物品 ID 汇总的单位数。可读取的空包返回空字典。传入 `null`、普通原版容器、消耗式成品、无法解析的载荷，或处于读档解码中、工坊已停用时返回 `null`。 |
-| `packaging.fill.v1` | `Func<GameItem, (int Used, int Capacity, bool UsesCells)?>` | 传入包的物品实例，返回当前占用、满包容量、是否按格显示。固定件数配方按直接物品堆计数，`Capacity` 是打包机配方件数。可读空包返回 `Used = 0`。无法读取实际占用或不适用的物品返回 `null`。 |
+| `packaging.fill.ratio.v1` | `Func<GameItem, double?>` | 通用于可读取的工坊包。返回 `0.0` 到 `1.0` 的装填比例，空包为 `0.0`，超出配方容量时显示为 `1.0`。按百分比显示时乘以 100。 |
+| `packaging.fill.items.v1` | `Func<GameItem, (int Used, int Capacity)?>` | 固定件数配方。当前直接物品堆数与配方满包件数，一个物品堆占一件。 |
+| `packaging.fill.cells.v1` | `Func<GameItem, (int Used, int Capacity)?>` | 按格配方。当前占格与包装总格数。 |
 
 例如普通与密封桶装荧光果的成品 ID `artisan_workshop_wine_berry_pack`、`artisan_workshop_wine_berry_pack_sealed` 都对应主料 `wine_berry`。查询某一桶当前装了几颗，应传该桶实例读取内货。相同 ID 的堆按单位数合计，内货若也是容器，只计入它自身。返回值是调用时的快照，可以在物品变化后重新读取。
 
 实例查询覆盖工坊普通包、带 v1 或 v2 载荷的工坊密封包、活动配方的空密封外壳，以及带工坊生产标记且只有一个内货网格的原版营养果种包。原版来源的 `nutrifruit_seed_packet` 也共享配方 ID，因此成品 ID 查询只能确认关联配方，实例查询可以区分来源。
 
-按格配方可显示「已装 33 / 36 格」。普通包从原版库存读取格形，旧版普通箱也按它自身的可用格数返回。密封包使用载荷实际占格与现行配方容量。较早的密封记录若没保存格数或形状，满度查询返回 `null`，仍可用 `packaging.contents.v1` 读取内货。查询不会生成样品物品。固定配方可显示「已装 3 / 8 件」，一个原版物品堆占一件。如果要统计堆叠里的单位数，另查内货。普通包手动加入额外内货时，实际件数可能超过打包机的配方件数。出货门槛与容量分别计算，34/36 格的混装包达到出货门槛。
+固定配方的 `3 / 8 件` 和混装的 `33 / 36 格` 都可用比例接口显示，分别约为 37.5% 和 91.7%。按格普通包读取原版库存，旧普通箱返回自身的可用格数。按格密封包读取存档记录的实际占格，并使用现行配方容量。较早的密封记录若没保存格数或形状，格数与比例均返回 `null`，内货查询仍可用。固定件数普通包手动加入额外内货时，件数明细仍返回实际值。类型不适用、无法读取、读档中或工坊停用时返回 `null`。比例表示容量占用，混装 `33 / 36 格` 已经达到九成的出货门槛。
+
+内货与满度查询只读取已有库存或载荷。密封载荷解码为记录，查询过程中不会创建和销毁物品、写存档或调用拆包逻辑。
 
 ## 调用示例
 
@@ -47,10 +51,21 @@ static class WorkshopApiExample
         return contents != null;
     }
 
-    internal static (int Used, int Capacity, bool UsesCells)? GetFill(GameItem item)
+    internal static double? GetFillRatio(GameItem item)
     {
-        var query = ModHelper.Lookup<Func<GameItem, (int Used, int Capacity, bool UsesCells)?>>(
-            Workshop, "packaging.fill.v1");
+        var query = ModHelper.Lookup<Func<GameItem, double?>>(Workshop, "packaging.fill.ratio.v1");
+        return query?.Invoke(item);
+    }
+
+    internal static (int Used, int Capacity)? GetFillItems(GameItem item)
+    {
+        var query = ModHelper.Lookup<Func<GameItem, (int Used, int Capacity)?>>(Workshop, "packaging.fill.items.v1");
+        return query?.Invoke(item);
+    }
+
+    internal static (int Used, int Capacity)? GetFillCells(GameItem item)
+    {
+        var query = ModHelper.Lookup<Func<GameItem, (int Used, int Capacity)?>>(Workshop, "packaging.fill.cells.v1");
         return query?.Invoke(item);
     }
 }

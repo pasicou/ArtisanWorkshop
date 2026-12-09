@@ -9,7 +9,9 @@ namespace ArtisanWorkshop
         private const string PrimaryInputKey = "packaging.primary-input.v1";
         private const string OutputsKey = "packaging.outputs.v1";
         private const string ContentsKey = "packaging.contents.v1";
-        private const string FillKey = "packaging.fill.v1";
+        private const string FillRatioKey = "packaging.fill.ratio.v1";
+        private const string FillItemsKey = "packaging.fill.items.v1";
+        private const string FillCellsKey = "packaging.fill.cells.v1";
         private static readonly IReadOnlyDictionary<string, long> EmptyContents =
             new ReadOnlyDictionary<string, long>(new Dictionary<string, long>(StringComparer.Ordinal));
 
@@ -19,8 +21,11 @@ namespace ArtisanWorkshop
             ModHelper.Expose(ModEntry.Id, OutputsKey, (Func<string, string[]>)GetOutputs);
             ModHelper.Expose(ModEntry.Id, ContentsKey,
                 (Func<GameItem, IReadOnlyDictionary<string, long>>)GetContents);
-            ModHelper.Expose(ModEntry.Id, FillKey,
-                (Func<GameItem, (int Used, int Capacity, bool UsesCells)?>)GetFill);
+            ModHelper.Expose(ModEntry.Id, FillRatioKey, (Func<GameItem, double?>)GetFillRatio);
+            ModHelper.Expose(ModEntry.Id, FillItemsKey,
+                (Func<GameItem, (int Used, int Capacity)?>)(item => GetFill(item, usesCells: false)));
+            ModHelper.Expose(ModEntry.Id, FillCellsKey,
+                (Func<GameItem, (int Used, int Capacity)?>)(item => GetFill(item, usesCells: true)));
         }
 
         internal static void Unregister()
@@ -28,7 +33,9 @@ namespace ArtisanWorkshop
             ModHelper.Expose(ModEntry.Id, PrimaryInputKey, null);
             ModHelper.Expose(ModEntry.Id, OutputsKey, null);
             ModHelper.Expose(ModEntry.Id, ContentsKey, null);
-            ModHelper.Expose(ModEntry.Id, FillKey, null);
+            ModHelper.Expose(ModEntry.Id, FillRatioKey, null);
+            ModHelper.Expose(ModEntry.Id, FillItemsKey, null);
+            ModHelper.Expose(ModEntry.Id, FillCellsKey, null);
         }
 
         private static string GetPrimaryInput(string outputId) =>
@@ -89,21 +96,30 @@ namespace ArtisanWorkshop
             return payload == null ? EmptyContents : ReadPayload(payload);
         }
 
-        private static (int Used, int Capacity, bool UsesCells)? GetFill(GameItem item)
+        private static double? GetFillRatio(GameItem item)
         {
+            var fill = GetFill(item);
+            if (!fill.HasValue || fill.Value.Capacity <= 0) return null;
+            var (used, capacity) = fill.Value;
+            return Math.Min(1d, (double)used / capacity);
+        }
+
+        private static (int Used, int Capacity)? GetFill(GameItem item, bool? usesCells = null)
+        {
+            var recipe = PackagingRecipe.FindByOutputId(item?.identifier);
+            if (recipe == null || recipe.ConsumesInputs ||
+                (usesCells.HasValue && usesCells.Value != recipe.UsesGridPacking)) return null;
             if (!TryReadPack(item, out var inventory, out var payload)) return null;
-            var recipe = PackagingRecipe.FindByOutputId(item.identifier);
-            if (recipe == null || recipe.ConsumesInputs) return null;
 
             if (inventory == null)
             {
                 int used = 0;
                 if (payload != null && !SealedPacks.TryGetCapacityUsed(recipe, payload, out used, allowFactory: false))
                     return null;
-                return (used, recipe.SealedCapacity, recipe.UsesGridPacking);
+                return (used, recipe.SealedCapacity);
             }
 
-            if (!recipe.UsesGridPacking) return (inventory.childItems.Count, recipe.Count, false);
+            if (!recipe.UsesGridPacking) return (inventory.childItems.Count, recipe.Count);
             if (!(inventory is GameGridInventory grid) || grid.inventoryShape == null) return null;
 
             GridShape shape = grid.inventoryShape;
@@ -118,7 +134,7 @@ namespace ArtisanWorkshop
                 if (child?.modifiedShape == null) return null;
                 occupied += GridPacking.GetArea(child.modifiedShape);
             }
-            return (occupied, capacity, true);
+            return (occupied, capacity);
         }
 
         private static IReadOnlyDictionary<string, long> ReadInventory(GameInventory inventory)
