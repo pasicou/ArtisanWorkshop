@@ -4,6 +4,7 @@
 
 ## 当前发布与开发
 
+- 0.2.7 候选计划包括密封包默认启用、双版估价及搜查相关修正、核心补丁失败回退、打包机五项悬停换行和公告外框适配。发布使用 [0.2.7 候选目录](../publish/ArtisanWorkshop/prepared/0.2.7)，双版实机、旧档及 F8 结果登记在同目录的验收表。游戏内完整日志保留 0.2.6 与 0.2.5。
 - Steam 工坊 0.2.6 由 `d9033d5` 构建，同一个 DLL 支持正式版与 open-beta。本机订阅目录的 167 个运行文件已逐一核对 SHA-256，与发布 ZIP 一致。该包使用正式 Build `26525552` 构建，离线权限检查通过。正式版、open-beta Build `27211094` 的同包实机、旧档与 F8 结果仍待登记。[发布 ZIP](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/ArtisanWorkshop-v0.2.6.zip) · [验收表](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/acceptance.md)
 - 双版本源码已合入主工作区的 `main`，从该分支续作。包装兼容 API 保留基础查询并加入满度查询，启用和停用各走一次诊断封装。早期[独立 API 测试包](dist/packaging-api-test/ArtisanWorkshop)曾在正式 Build `26525552` 通过离线检查。当前集成版本的[共装验收](当前待办.md#包装兼容-api)待完成。
 
