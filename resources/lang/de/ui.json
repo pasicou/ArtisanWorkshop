@@ -71,6 +71,14 @@
       "text": "Wenn aktiviert, wird automatisch verpackt, sobald Ware eingeht, der Ausgang frei wird oder Strom verfügbar ist."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Volle Pakete ausgeben"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Neue Pakete brauchen die Rezeptmenge. Gemischte Rasterpakete müssen mindestens 90 % der Felder füllen, versiegelte Pakete gleicher Größe alle Felder."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Mit gleicher Größe auffüllen"
     },

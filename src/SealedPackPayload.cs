@@ -16,6 +16,23 @@ namespace ArtisanWorkshop
             DefaultValueHandling = DefaultValueHandling.Ignore
         };
 
+        internal static int EntryCapacity(PackagingRecipe recipe, SealedEntry entry, bool allowFactory = true) =>
+            recipe.UsesGridPacking ? GetOccupiedCells(entry, allowFactory) : 1;
+
+        internal static bool TryGetCapacityUsed(PackagingRecipe recipe, SealedPayload payload, out int used, bool allowFactory = true)
+        {
+            used = 0;
+            foreach (var entry in payload.Entries)
+            {
+                if (entry.Quantity <= 0) continue;
+                int cost = EntryCapacity(recipe, entry, allowFactory);
+                long total = (long)used + (long)cost * entry.Quantity;
+                if (cost <= 0 || total > int.MaxValue) return false;
+                used = (int)total;
+            }
+            return true;
+        }
+
         private static SealedPayload DecodePayload(string raw) =>
             JsonConvert.DeserializeObject<SealedPayload>(raw, JsonSettings);
 

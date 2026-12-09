@@ -24,6 +24,7 @@ namespace ArtisanWorkshop
         {
             if (Enabled) return;
             Enabled = true;
+            PackagingApi.Register();
             InstallStartupPatch("settings order", OptionOrderPatchId, OptionsOrderPatch.Install);
             InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
@@ -53,6 +54,7 @@ namespace ArtisanWorkshop
         public void OnDisable()
         {
             Enabled = false;
+            PackagingApi.Unregister();
             PackingGeneration++;
             ModHook.OnModAssetsLoaded -= LoadCatalog;
             ModHook.OnModItemDirectoryInit -= OnModItemDirectoryInit;

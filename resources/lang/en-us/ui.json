@@ -71,6 +71,14 @@
       "text": "When checked, automatically packs when items enter Input, Output frees space, or power is restored."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Full Pack Output"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "New packs require the recipe count. Mixed grid packs must fit at least 90% of cells; matching sealed packs must fill every cell."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Fill with Same Size"
     },

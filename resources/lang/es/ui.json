@@ -71,6 +71,14 @@
       "text": "Si está marcado, empaqueta automáticamente al cargar entrada, liberar salida o restaurar energía."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Salida de paquetes llenos"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Los paquetes nuevos requieren la cantidad de la receta. En cuadrícula, los mixtos deben ocupar al menos el 90 % de las casillas y los sellados del mismo tamaño, todas."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Rellenar con el mismo tamaño"
     },

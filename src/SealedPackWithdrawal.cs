@@ -51,7 +51,7 @@ namespace ArtisanWorkshop
             if (withdrawalWindow != null && Input.anyKeyDown) withdrawalWindow.ObserveNativeFocus();
         }
 
-        private static GridShape GetEntryShape(SealedEntry entry)
+        private static GridShape GetEntryShape(SealedEntry entry, bool allowFactory = true)
         {
             if (entry.ModifiedShape != null) return RestoreShape(entry.ModifiedShape);
             if (entry.Shape?.Cells != null) return RestoreShape(entry.Shape);
@@ -61,15 +61,15 @@ namespace ArtisanWorkshop
                     entry.Shape.Data.Length != (long)entry.Shape.Width * entry.Shape.Height) return null;
                 return new GridShapeBuilder().SetData(entry.Shape.Data, entry.Shape.Width);
             }
-            return GetBaseline(entry.Identifier)?.Shape;
+            return allowFactory ? GetBaseline(entry.Identifier)?.Shape : null;
         }
 
-        internal static int GetOccupiedCells(SealedEntry entry)
+        internal static int GetOccupiedCells(SealedEntry entry, bool allowFactory = true)
         {
             if (entry.OccupiedCells > 0) return entry.OccupiedCells;
             try
             {
-                GridShape shape = GetEntryShape(entry);
+                GridShape shape = GetEntryShape(entry, allowFactory);
                 return shape == null ? 0 : GridPacking.GetArea(shape);
             }
             catch (InvalidOperationException)
