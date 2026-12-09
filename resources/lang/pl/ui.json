@@ -3,12 +3,36 @@
   "locale": "pl",
   "strings": [
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "Kopiuj ścieżkę Player.log"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "Ścieżka skopiowana. Wklej ją w polu nazwy pliku podczas przesyłania."
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity nie udostępniło ścieżki do dziennika."
+    },
+    {
       "key": "tooltip_partial_types",
       "text": "Część zawartości:"
     },
     {
+      "key": "ui_choose_workshop_recipe",
+      "text": "Wybierz recepturę"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "Brak dostępnych receptur warsztatu."
+    },
+    {
       "key": "diagnostics_title",
       "text": "Zgłoś problem"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Sprawdź poniższy raport, zanim skopiujesz go do zgłoszenia."
     },
     {
       "key": "diagnostics_record_night",
@@ -17,22 +41,6 @@
     {
       "key": "diagnostics_night_queued",
       "text": "Zapis zaplanowano na następną noc. Otwórz ponownie raport po przespaniu nocy."
-    },
-    {
-      "key": "diagnostics_preview",
-      "text": "Sprawdź poniższy raport, zanim skopiujesz go do zgłoszenia."
-    },
-    {
-      "key": "diagnostics_copy_log_path",
-      "text": "Kopiuj ścieżkę Player.log"
-    },
-    {
-      "key": "diagnostics_log_path_unavailable",
-      "text": "Unity nie udostępniło ścieżki do dziennika."
-    },
-    {
-      "key": "diagnostics_log_path_copied",
-      "text": "Ścieżka skopiowana. Wklej ją w polu nazwy pliku podczas przesyłania."
     },
     {
       "key": "diagnostics_copy",
@@ -63,16 +71,40 @@
       "text": "Po zaznaczeniu automatycznie pakuje po dodaniu towaru, zwolnieniu wyjścia lub przywróceniu zasilania."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Wydawaj pełne paczki"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Nowe paczki wymagają liczby sztuk z receptury. Mieszane paczki siatkowe muszą zająć co najmniej 90% pól, a zapieczętowane paczki jednego rozmiaru wszystkie pola."
+    },
+    {
+      "key": "machine_block_packaged_input",
+      "text": "Blokuj paczki na wejściu"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "Wejście odrzuca zwykłe i zapieczętowane paczki. Odznacz, aby włożyć paczki do scalenia."
+    },
+    {
       "key": "machine_same_spec_pack",
-      "text": "Pełna paczka, ten sam rozmiar"
+      "text": "Uzupełniaj tym samym rozmiarem"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Przy pakowaniu na siatce przedmioty tego samego rodzaju i rozmiaru muszą zapełnić wszystkie pola."
+      "text": "Uzupełnia zapieczętowane paczki siatkowe tylko przedmiotami tego samego rodzaju i rozmiaru. Gdy nie ma pasującej paczki, pakuje osobno według rozmiaru."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Ważne: planowane zmiany w pakowaniu\n\nW jednej z przyszłych aktualizacji Artisan Workshop zmieni się sposób działania paczek. Przed jej instalacją zrób kopię zapasową zapisu gry. Szczególnie cenne przedmioty możesz wcześniej wyjąć z paczek i przechować osobno."
+      "text": "Zaktualizowano pakowanie\n\nW oknie paczki jest teraz opcja „Wyjmij wszystko”. Włącz „Rozpakowywanie dwuklikiem”, aby opróżniać zapieczętowane paczki dwuklikiem. Ilość nadal można wybrać z menu kontekstowego.\n\nJedna sztuka wystarczy do zrobienia paczki. Niepełne paczki można uzupełniać na wyjściu. Każda maszyna ma opcje „Wydawaj pełne paczki” i „Blokuj paczki na wejściu”."
+    },
+    {
+      "key": "machine_packaging_change_reason",
+      "text": "Zapieczętowane paczki warsztatu przypominają nowe sprasowane przedmioty z bety, dlatego ostatnio sporo się zmieniły."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Lista zmian"
     },
     {
       "key": "machine_packaging_change_acknowledge",
@@ -99,16 +131,48 @@
       "text": "Włóż źródło zasilania zapewniające co najmniej 2 energii na paczkę."
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "Pola"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "Wyjmij"
+    },
+    {
+      "key": "ui_sealed_take_all",
+      "text": "Wyjmij wszystko"
+    },
+    {
+      "key": "ui_sealed_size_huge",
+      "text": "XL"
+    },
+    {
+      "key": "ui_sealed_size_large",
+      "text": "Duży"
+    },
+    {
+      "key": "ui_sealed_size_medium",
+      "text": "Średni"
+    },
+    {
+      "key": "ui_sealed_size_small",
+      "text": "Mały"
+    },
+    {
+      "key": "ui_sealed_size_tiny",
+      "text": "Drobny"
+    },
+    {
+      "key": "ui_sealed_source_catalog",
+      "text": " · Katalog"
+    },
+    {
+      "key": "ui_sealed_source_hydro",
+      "text": " · Hydroponika"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "Warsztat"
-    },
-    {
-      "key": "ui_choose_workshop_recipe",
-      "text": "Wybierz recepturę"
-    },
-    {
-      "key": "ui_workshop_no_recipes",
-      "text": "Brak dostępnych receptur warsztatu."
     },
     {
       "key": "ui_workshop_recipe",

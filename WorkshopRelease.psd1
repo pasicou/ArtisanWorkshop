@@ -17,6 +17,7 @@
     )
     RequiredFiles = @(
         'packaging.tsv', 'grid-packing-templates.tsv', 'Books/workshop_guide.json',
+        'changelog/zh-cn.txt', 'changelog/en-us.txt',
         'Localization/en.csv', 'Localization/zh-cn.csv', 'Localization/fr.csv', 'Localization/de.csv',
         'Localization/ja.csv', 'Localization/pl.csv', 'Localization/ru.csv', 'Localization/es.csv'
     )

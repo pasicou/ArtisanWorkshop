@@ -49,6 +49,8 @@ namespace ArtisanWorkshop
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
             OutputId == LargeWaterFilter.FabricId;
         internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
+        internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
+
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
         private readonly int legacyWidth;
         private readonly int legacyHeight;
@@ -313,13 +315,16 @@ namespace ArtisanWorkshop
             else
                 ApplyDefaultSprite(pack);
             pack.name = Loc.PackName(OutputId, packChinese, english);
-            pack.shortDescription = Loc.Get("item_sealed_pack_desc", "密封包装。激活后直接取出里面的全部物品。",
-                "Sealed pack. Activate to unpack all contents.");
+            pack.shortDescription = SealedPackDescription();
             // Catalog callers can construct this ID for save decoding, but only producers fill it.
             pack.unitValue = 0L;
             SealedPacks.InitSealedItem(pack);
             return pack;
         }
+
+        internal static string SealedPackDescription() => Loc.Get("item_sealed_pack_desc",
+            "密封包装。激活后选择规格和取出数量。",
+            "Sealed pack. Activate to choose what and how much to take out.");
 
         internal GameItem CreateForProduction(bool sealedPack = false)
         {

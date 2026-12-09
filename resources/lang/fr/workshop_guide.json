@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nViande fraîche, filets de poisson, anguilles et certains produits agricoles mélangent les tailles dès 90 % de remplissage.\nEx. : 33 cases min. pour 6×6, 15 pour l'anguille 4×4 ; à égalité, les grosses pièces priment.",
+          "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis mixtes ordinaires exigent 90 % de remplissage. Les colis scellés comptent les cases occupées.\n\nLes deux emballages contiennent 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "L’option se trouve sous l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit.",
+          "text": "Sous l’emballage automatique. Un article suffit pour sceller un colis. Complétez un colis entamé en sortie. Activez-le pour choisir le format et la quantité. Le réglage de format limite le remplissage aux articles correspondants.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

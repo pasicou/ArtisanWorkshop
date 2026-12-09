@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nFrischfleisch, Fischfilets, Aalfilets und bestimmte Ernten mischen Größen ab 90 % Füllgrad.\nBeispiel: 6×6 braucht mind. 33 Felder, 4×4 Aal mind. 15; bei Gleichstand zählen größere Stücke zuerst.",
+          "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nNormale Mischpakete brauchen 90 % Füllgrad. Versiegelte Pakete zählen belegte Felder.\n\nBeide Packarten fassen 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Der Schalter befindet sich unter dem automatischen Verpacken. Er gilt sofort für neue Pakete aus Maschine, Konfektionsmodul und von Besuchern. Aktiviere versiegelte Pakete zum Auspacken, sobald genug Platz ist.",
+          "text": "Unter Auto-Verpacken. Ein Gegenstand reicht für ein versiegeltes Paket. Fülle Teilpakete in der Ausgabe auf. Beim Aktivieren wählst du Größe und Menge. Die Größeneinstellung beschränkt das Auffüllen auf passende Waren.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

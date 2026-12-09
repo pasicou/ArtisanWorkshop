@@ -55,9 +55,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "固定件数与混装",
             "qs_b2": (
                 "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n"
-                "鲜肉、鱼片、鳗鱼及部分农产品支持同品类不同规格混装，达到 90% 打包上限后即可出货\n"
-                "例：6×6 包装至少填满 33 格，4×4 鳗鱼包装至少填满 15 格；\n"
-                "可填格数相同时，优先装入更多大件。"
+                "鲜肉、鱼片等普通混装包须填满至少 90%。密封包按实占格算容量。\n\n"
+                "普通包和密封包的工业容量相同。螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。"
             ),
             "qs_h3": "容器投料与合成",
             "qs_b3": (
@@ -76,10 +75,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "取出或用完最后一件物品后，自动清理空包装。\n想留着空包反复装货时可关闭。",
             "st_opt_h": "优化项",
             "st_3": "· 密封包装（默认关闭）",
-            "st_3b": (
-                "在打包机内「自动打包」下方切换，立即对打包机、化学压制机和来客的新工坊容器包装生效。"
-                "密封包以单件物品保存，可减轻卡顿。激活时一次拆出全部内货，耗用外包前会确认空间。"
-            ),
+            "st_3b": "在「自动打包」下方切换。密封包一件即可成包。将半包放在成品区可补货，激活可选规格和数量。开启「同规格填充」后，按格密封包按同款同规格补货。",
             "st_4": "· 容器悬停估价（默认关闭 · 优化项）",
             "st_4b": "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。",
             "st_5": "· 容器按需估价（默认关闭 · 优化项）",
@@ -200,9 +196,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "Fixed & Mixed Packing",
             "qs_b2": (
                 "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\n"
-                "Fresh meat, fish fillets, eel fillets, and selected produce mix sizes and pack once 90% full.\n"
-                "Example: 6×6 packs need at least 33 cells; 4×4 eel packs need at least 15;\n"
-                "on a tie, larger pieces are preferred."
+                "Regular mixed packs need 90% fill. Sealed packs count occupied cells.\n\n"
+                "Both pack types hold 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
             ),
             "qs_h3": "Container Input & Crafting",
             "qs_b3": (
@@ -222,11 +217,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "Automatically clears empty workshop packs after the last item is taken or used.\nTurn off to keep empty packs for reuse.",
             "st_opt_h": "Performance Options",
             "st_3": "· Seal Packs (Off)",
-            "st_3b": (
-                "Switch below Auto Pack in the Packaging Machine. Applies immediately to new Workshop container packs "
-                "from the machine, the Chem Finisher, and visitors. Sealed packs are stored as single items to reduce lag. "
-                "Activate the pack to unpack everything once there is enough space."
-            ),
+            "st_3b": "Switch below Auto Pack. One item starts a sealed pack. Refill partial packs in Output. Activate to choose a size and quantity. Same Size Filling limits grid refills to matching items.",
             "st_4": "· Container Tooltip Values (Off · Performance)",
             "st_4b": "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers.",
             "st_5": "· Container Estimates on Demand (Off · Performance)",
@@ -346,8 +337,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "Quantité fixe et assortiments",
             "qs_b2": (
                 "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\n"
-                "Viande fraîche, filets de poisson, anguilles et certains produits agricoles mélangent les tailles dès 90 % de remplissage.\n"
-                "Ex. : 33 cases min. pour 6×6, 15 pour l'anguille 4×4 ; à égalité, les grosses pièces priment."
+                "Les colis mixtes ordinaires exigent 90 % de remplissage. Les colis scellés comptent les cases occupées.\n\n"
+                "Les deux emballages contiennent 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots."
             ),
             "qs_h3": "Contenants et assemblage",
             "qs_b3": (
@@ -367,10 +358,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "Supprime automatiquement le colis vide après le retrait du dernier article.\nDésactivez pour réutiliser les colis vides.",
             "st_opt_h": "Performances",
             "st_3": "· Sceller les colis (Désactivé)",
-            "st_3b": (
-                "L’option se trouve sous l’emballage automatique dans la machine. Elle agit immédiatement sur les nouveaux colis "
-                "de la machine, du poste de finition et des visiteurs. Activez le colis scellé pour tout déballer si la place suffit."
-            ),
+            "st_3b": "Sous l’emballage automatique. Un article suffit pour sceller un colis. Complétez un colis entamé en sortie. Activez-le pour choisir le format et la quantité. Le réglage de format limite le remplissage aux articles correspondants.",
             "st_4": "· Cache d'estimation (Désactivé · Perf.)",
             "st_4b": "Met en cache la valeur au survol des colis, réfrigérateurs et contenants pour limiter les saccades.",
             "st_5": "· Estimation à la demande (Désactivé · Perf.)",
@@ -490,8 +478,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "Feste Menge & Mischpakete",
             "qs_b2": (
                 "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\n"
-                "Frischfleisch, Fischfilets, Aalfilets und bestimmte Ernten mischen Größen ab 90 % Füllgrad.\n"
-                "Beispiel: 6×6 braucht mind. 33 Felder, 4×4 Aal mind. 15; bei Gleichstand zählen größere Stücke zuerst."
+                "Normale Mischpakete brauchen 90 % Füllgrad. Versiegelte Pakete zählen belegte Felder.\n\n"
+                "Beide Packarten fassen 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren."
             ),
             "qs_h3": "Behälter & Kombination",
             "qs_b3": (
@@ -511,10 +499,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "Entfernt leere Werkstatt-Pakete nach dem letzten Artikel automatisch.\nAusschalten, um leere Pakete wiederzuverwenden.",
             "st_opt_h": "Leistungsoptionen",
             "st_3": "· Pakete versiegeln (Aus)",
-            "st_3b": (
-                "Der Schalter befindet sich unter dem automatischen Verpacken. Er gilt sofort für neue Pakete "
-                "aus Maschine, Konfektionsmodul und von Besuchern. Aktiviere versiegelte Pakete zum Auspacken, sobald genug Platz ist."
-            ),
+            "st_3b": "Unter Auto-Verpacken. Ein Gegenstand reicht für ein versiegeltes Paket. Fülle Teilpakete in der Ausgabe auf. Beim Aktivieren wählst du Größe und Menge. Die Größeneinstellung beschränkt das Auffüllen auf passende Waren.",
             "st_4": "· Behälter-Wertcache (Aus · Leistung)",
             "st_4b": "Speichert geschätzte Werte beim Überfahren von Paketen, Kühlschränken und Behältern gegen Ruckler.",
             "st_5": "· Schätzung auf Abruf (Aus · Leistung)",
@@ -634,8 +619,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "固定個数と混載梱包",
             "qs_b2": (
                 "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n\n"
-                "生肉・魚切り身・ウナギや一部農産物は同系統のサイズ違いを混載でき、90%以上埋まると梱包可能です。\n"
-                "例：6×6は33マス以上、4×4ウナギは15マス以上。同率時は大きい品物を優先します。"
+                "通常の混載パックは90%以上で梱包します。密封パックは使用マス数で容量を計算します。\n\n"
+                "通常・密封とも、ネジ・ケーブル・印刷材は24個、電子部品・銃部品・金属くず・鉱石・ごみ・金属インゴットは12個です。"
             ),
             "qs_h3": "容器ごと投入と合成",
             "qs_b3": (
@@ -654,10 +639,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "最後の1個を取り出すか使い切ると空パックを自動破棄します。\n空パックを再利用したい場合はオフにします。",
             "st_opt_h": "最適化項目",
             "st_3": "・密封包装（初期オフ）",
-            "st_3b": (
-                "梱包機の自動梱包の下で切り替えます。梱包機・化学フィニッシャー・来客からの新規容器パックに即時反映されます。"
-                "空きがあれば、密封パックの使用時にすべての中身を取り出します。"
-            ),
+            "st_3b": "自動梱包の下で切り替えます。密封パックは1個から作れ、出力欄で補充できます。使用時に規格と数量を選べます。同規格の設定を有効にすると、マスを使うパックは同じ規格の品で補充します。",
             "st_4": "・容器ホバー評価の最適化（初期オフ・最適化）",
             "st_4b": "パックや冷蔵庫などのホバー時評価をキャッシュし、カーソル通過時のカクつきを減らします。",
             "st_5": "・容器のオンデマンド評価（初期オフ・最適化）",
@@ -777,8 +759,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "Stała liczba i mieszane paczki",
             "qs_b2": (
                 "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\n"
-                "Świeże mięso, filety, węgorz i część plonów łączą różne rozmiary od 90% zapełnienia.\n"
-                "Np. 6×6 wymaga min. 33 pól, 4×4 węgorz min. 15; przy remisie pierwszeństwo mają większe sztuki."
+                "Zwykłe mieszane paczki wymagają 90% zapełnienia. Paczki szczelne liczą zajęte pola.\n\n"
+                "Oba rodzaje paczek mieszczą po 24 śruby, przewody lub filament, albo po 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
             ),
             "qs_h3": "Pojemniki i łączenie",
             "qs_b3": (
@@ -798,10 +780,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "Automatycznie usuwa pustą paczkę po wyjęciu ostatniego przedmiotu.\nWyłącz, aby zachować puste paczki.",
             "st_opt_h": "Wydajność",
             "st_3": "· Pieczętuj paczki (Wył.)",
-            "st_3b": (
-                "Przełącznik jest w maszynie pod pakowaniem automatycznym. Działa od razu na nowe paczki z maszyny, "
-                "wykańczacza chemicznego i od gości. Użyj zapieczętowanej paczki, aby rozpakować wszystko, gdy jest miejsce."
-            ),
+            "st_3b": "Pod pakowaniem automatycznym. Jedna sztuka wystarczy. Uzupełniaj częściowe paczki w wyjściu. Po aktywacji wybierz rozmiar i liczbę sztuk. Ustawienie rozmiaru ogranicza uzupełnianie do pasujących rzeczy.",
             "st_4": "· Bufor wyceny pojemników (Wył. · Wyd.)",
             "st_4b": "Zapamiętuje wycenę po najechaniu na paczki, lodówki i pojemniki, zmniejszając przycięcia.",
             "st_5": "· Wycena na żądanie (Wył. · Wyd.)",
@@ -921,8 +900,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "Фиксированный счёт и сборка",
             "qs_b2": (
                 "В коробке 9 порций икры одного вида, оплодотворённой или нет. В ведре 9 цветоягод, в кучке 6 рыбных отходов.\n\n"
-                "Свежее мясо, филе рыбы, угря и часть урожая смешивают разные размеры от 90% заполнения.\n"
-                "Напр.: для 6×6 нужно мин. 33 клетки, для угря 4×4 — мин. 15; при равенстве берутся крупные куски."
+                "Обычная смешанная упаковка требует 90% заполнения. Запечатанная считает занятые клетки.\n\n"
+                "Оба вида упаковок вмещают по 24 винта, провода или печатных материала либо по 12 электронных деталей, деталей оружия, металлолома, руды, мусора или слитков."
             ),
             "qs_h3": "Тара и объединение",
             "qs_b3": (
@@ -942,10 +921,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "Автоматически удаляет пустую упаковку после извлечения последнего предмета.\nВыключите, чтобы сохранять тару.",
             "st_opt_h": "Оптимизация",
             "st_3": "· Запечатывать упаковки (Выкл.)",
-            "st_3b": (
-                "Переключатель под автопаковкой в упаковочной машине. Сразу действует на новые упаковки из машины, "
-                "упаковщика химпродукции и от гостей. Активируйте упаковку, чтобы достать всё при наличии места."
-            ),
+            "st_3b": "Под автопаковкой. Достаточно одного предмета. Пополняйте неполные упаковки в выходном отсеке. При активации выберите размер и количество. Настройка размера ограничивает пополнение подходящими предметами.",
             "st_4": "· Кэш оценки контейнеров (Выкл. · Опт.)",
             "st_4b": "Кэширует стоимость при наведении на упаковки, холодильники и контейнеры, убирая подвисания.",
             "st_5": "· Оценка по запросу (Выкл. · Опт.)",
@@ -1065,8 +1041,8 @@ GUIDE_TRANSLATIONS = {
             "qs_h2": "Cantidad fija y mezcla",
             "qs_b2": (
                 "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\n"
-                "Carne fresca, filetes de pescado, anguila y ciertas cosechas mezclan tamaños al alcanzar el 90 %.\n"
-                "Ej.: 6×6 requiere mín. 33 celdas, anguila 4×4 mín. 15; en empate, prioriza piezas grandes."
+                "Los paquetes mixtos normales requieren el 90 %. Los sellados cuentan celdas ocupadas.\n\n"
+                "Ambos tipos admiten 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
             ),
             "qs_h3": "Recipientes y combinación",
             "qs_b3": (
@@ -1086,10 +1062,7 @@ GUIDE_TRANSLATIONS = {
             "st_2b": "Elimina automáticamente el paquete vacío al sacar o usar el último artículo.\nDesactívalo para reutilizar envases vacíos.",
             "st_opt_h": "Rendimiento",
             "st_3": "· Sellar paquetes (No)",
-            "st_3b": (
-                "El interruptor está debajo del empaquetado automático. Se aplica de inmediato a los paquetes nuevos "
-                "de la empaquetadora, la estación de acabado y los visitantes. Activa el paquete para sacar todo cuando haya espacio."
-            ),
+            "st_3b": "Debajo del empaquetado automático. Basta un artículo. Rellena paquetes parciales en la salida. Al activarlos, elige tamaño y cantidad. El ajuste de tamaño limita el relleno a artículos compatibles.",
             "st_4": "· Caché de valor en contenedores (No · Rend.)",
             "st_4b": "Guarda en caché el valor al pasar el cursor sobre paquetes, neveras y contenedores para reducir tirones.",
             "st_5": "· Valoración bajo demanda (No · Rend.)",

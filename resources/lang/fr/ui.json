@@ -3,12 +3,36 @@
   "locale": "fr",
   "strings": [
     {
+      "key": "diagnostics_copy_log_path",
+      "text": "Copier le chemin de Player.log"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "Chemin copié. Collez-le dans le champ du nom de fichier à téléverser."
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "Unity n’a fourni aucun chemin de journal."
+    },
+    {
       "key": "tooltip_partial_types",
       "text": "Une partie du contenu :"
     },
     {
+      "key": "ui_choose_workshop_recipe",
+      "text": "Choisir une recette"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "Aucune recette de l’Atelier disponible."
+    },
+    {
       "key": "diagnostics_title",
       "text": "Signaler un problème"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Vérifiez le rapport ci-dessous avant de le copier dans votre message."
     },
     {
       "key": "diagnostics_record_night",
@@ -17,22 +41,6 @@
     {
       "key": "diagnostics_night_queued",
       "text": "Relevé prévu la nuit prochaine. Rouvrez ce rapport après avoir dormi."
-    },
-    {
-      "key": "diagnostics_preview",
-      "text": "Vérifiez le rapport ci-dessous avant de le copier dans votre message."
-    },
-    {
-      "key": "diagnostics_copy_log_path",
-      "text": "Copier le chemin de Player.log"
-    },
-    {
-      "key": "diagnostics_log_path_unavailable",
-      "text": "Unity n’a fourni aucun chemin de journal."
-    },
-    {
-      "key": "diagnostics_log_path_copied",
-      "text": "Chemin copié. Collez-le dans le champ du nom de fichier à téléverser."
     },
     {
       "key": "diagnostics_copy",
@@ -63,16 +71,40 @@
       "text": "Si coché, emballe automatiquement dès que des articles entrent, que la sortie se libère ou que le courant revient."
     },
     {
+      "key": "machine_full_pack",
+      "text": "Sortie des colis pleins"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Les nouveaux colis exigent la quantité de la recette. En grille, les colis mixtes doivent remplir au moins 90 % des cases, et les scellés de même format toutes les cases."
+    },
+    {
+      "key": "machine_block_packaged_input",
+      "text": "Refuser les colis en entrée"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "L’entrée refuse les colis ordinaires et scellés. Décochez pour réintroduire des colis à regrouper."
+    },
+    {
       "key": "machine_same_spec_pack",
-      "text": "Colis plein, même taille"
+      "text": "Compléter à taille identique"
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Les articles emballés sur grille doivent être du même type et de la même taille, et remplir toutes les cases du colis."
+      "text": "Complète les colis scellés sur grille seulement avec des articles du même type et de la même taille. En l’absence de colis adapté, crée des colis séparés par taille."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Important — Changement à venir pour les emballages\n\nUne future mise à jour d’Artisan Workshop modifiera le fonctionnement des emballages. Faites une copie de votre sauvegarde avant de l’installer. Si un objet vous tient à cœur, vous pouvez le sortir de son emballage et le ranger à part dès maintenant."
+      "text": "Emballage mis à jour\n\nLa fenêtre de retrait propose « Tout retirer ». Activez « Double-clic pour déballer » pour vider un colis scellé en double-cliquant. Le menu contextuel permet de choisir la quantité.\n\nUn article suffit pour créer un colis scellé. Complétez les colis entamés en sortie. Chaque machine a ses propres options « Sortie des colis pleins » et « Refuser les colis en entrée »."
+    },
+    {
+      "key": "machine_packaging_change_reason",
+      "text": "Les colis scellés de l’atelier ressemblent aux nouveaux objets compactés de la bêta. Ils ont donc beaucoup changé récemment."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Notes de version"
     },
     {
       "key": "machine_packaging_change_acknowledge",
@@ -99,16 +131,48 @@
       "text": "Insérez une source d'alimentation fournissant au moins 2 d'énergie par colis."
     },
     {
+      "key": "ui_sealed_cells",
+      "text": "Cases"
+    },
+    {
+      "key": "ui_sealed_take",
+      "text": "Retirer"
+    },
+    {
+      "key": "ui_sealed_take_all",
+      "text": "Tout retirer"
+    },
+    {
+      "key": "ui_sealed_size_huge",
+      "text": "XL"
+    },
+    {
+      "key": "ui_sealed_size_large",
+      "text": "Grand"
+    },
+    {
+      "key": "ui_sealed_size_medium",
+      "text": "Moyen"
+    },
+    {
+      "key": "ui_sealed_size_small",
+      "text": "Petit"
+    },
+    {
+      "key": "ui_sealed_size_tiny",
+      "text": "Très petit"
+    },
+    {
+      "key": "ui_sealed_source_catalog",
+      "text": " · Catalogue"
+    },
+    {
+      "key": "ui_sealed_source_hydro",
+      "text": " · Hydroponie"
+    },
+    {
       "key": "ui_workshop_craft",
       "text": "Atelier"
-    },
-    {
-      "key": "ui_choose_workshop_recipe",
-      "text": "Choisir une recette"
-    },
-    {
-      "key": "ui_workshop_no_recipes",
-      "text": "Aucune recette de l’Atelier disponible."
     },
     {
       "key": "ui_workshop_recipe",

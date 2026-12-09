@@ -337,6 +337,9 @@ def main():
     for item, (width, height, kinds) in recipes.items():
         qualified = sum(1 for _ in combinations(tuple(shape.area for shape in kinds), width * height))
         print(f"{item}: {qualified} area-qualified combinations")
+    # Retain the two version-specific footprints from Builds 26525552 and 27211094.
+    # Existing boxes may still contain either footprint after switching game branches.
+    fixed_shapes.update((Shape(4, "111111110101"), Shape(4, "11101110")))
     fixed = list(fixed_rows(fixed_recipes, fixed_shapes))
     lines.extend(fixed)
     print(f"{len(fixed)} fixed layouts across {len(fixed_recipes)} box and count combinations")

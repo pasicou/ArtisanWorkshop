@@ -55,19 +55,19 @@
 药品与医疗用品	blue_blood_bag	一袋“蓝血”	Blue Blood Bags	active	5	10	3	blue_blood_bag_pack		MEDICAL,LUXURY_ITEM	“蓝血”恒温柜
 药品与医疗用品	smelling_salt	嗅盐	Smelling Salts	active	8	4	2	smelling_salt_pack		MEDICAL	嗅盐瓶
 药品与医疗用品	rubbing_alcohol	医用酒精	Medical Alcohol	active	4	4	2	large_alcohol_bottle	artisan_workshop_large_alcohol_bottle	MEDICAL	大号医用酒精
-工业材料	common_electronic	电子元件（普通）	Common Electronics	active	8	6	8	common_electronic_pack		MATERIAL	电子元件手提箱
-工业材料	scrap_metal	废金属	Scrap Metal	active	8	6	8	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
+工业材料	common_electronic	电子元件（普通）	Common Electronics	active	12	6	12	common_electronic_pack		MATERIAL	电子元件手提箱
+工业材料	scrap_metal	废金属	Scrap Metal	active	12	6	12	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
 工业材料	common_chemical	化学用品（普通）	Common Chemical Supplies	active	4			common_chemical_pack	artisan_workshop_common_chemical_pack	CHEMICAL_SUPPLIES	专业化学用品（基础）
 工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	active	4			restricted_chemical_pack	artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND	专业化学用品（管制）
-工业材料	printer_plastic	3D打印耗材	Printer Plastic	active	6	6	4	printer_plastic_pack		MATERIAL,BASIC_MATERIAL	3D打印耗材轮
-工业材料	gun_part	枪械零件	Gun Parts	active	8	6	8	gun_part_pack		MATERIAL	枪械零件手提箱
-工业材料	common_ore	普通矿石	Common Ore	active	8	6	8	common_ore_pack		MATERIAL,BASIC_MATERIAL	金属矿石箱
+工业材料	printer_plastic	3D打印耗材	Printer Plastic	active	24	6	16	printer_plastic_pack		MATERIAL,BASIC_MATERIAL	3D打印耗材轮
+工业材料	gun_part	枪械零件	Gun Parts	active	12	6	12	gun_part_pack		MATERIAL	枪械零件手提箱
+工业材料	common_ore	普通矿石	Common Ore	active	12	6	12	common_ore_pack		MATERIAL,BASIC_MATERIAL	金属矿石箱
 工业材料	rare_ore	稀有矿石	Rare Ore	deferred	8	6	8			MATERIAL
-工业材料	metal_ingot	金属锭	Metal Ingots	active	8	6	8	metal_ingot_pack		MATERIAL	金属锭堆垛
-工业材料	nuts_metal	金属螺丝	Metal Screws	active	6	6	4	nuts_metal_pack		MATERIAL	螺丝盒
-工业材料	wire	线缆	Wires	active	6	6	4	wire_pack		MATERIAL,BASIC_MATERIAL	线缆捆
+工业材料	metal_ingot	金属锭	Metal Ingots	active	12	6	12	metal_ingot_pack		MATERIAL	金属锭堆垛
+工业材料	nuts_metal	金属螺丝	Metal Screws	active	24	6	16	nuts_metal_pack		MATERIAL	螺丝盒
+工业材料	wire	线缆	Wires	active	24	6	16	wire_pack		MATERIAL,BASIC_MATERIAL	线缆捆
 工业材料	artisan_workshop_yellow_crystal_slag	黄晶炉渣	Yellow Crystal Slag	active	9	3	3	yellow_crystal_slag_pack	artisan_workshop_yellow_crystal_slag_pack	MATERIAL	袋装黄晶矿渣
-工业材料	junk	垃圾	Junk	active	8	6	8	junk_pack		MATERIAL,BASIC_MATERIAL,JUNK	垃圾堆
+工业材料	junk	垃圾	Junk	active	12	6	12	junk_pack		MATERIAL,BASIC_MATERIAL,JUNK	垃圾堆
 药品与医疗用品	common_medical	医疗用品（普通）	Common Medical Supplies	active	4	6	4	common_medical_pack		MEDICAL	专业医疗用品（普通）
 武器与弹药	heavy_pistol_ammo	10毫米弹药	10mm Rounds	active	9	3	3	heavy_pistol_ammo_pack		AMMUNITION	10毫米弹药箱
 武器与弹药	heavy_pistol_ammo_p	10毫米弹药（穿甲）	10mm Armor-Piercing Rounds	active	9	3	3	heavy_pistol_ammo_p_pack		AMMUNITION	10毫米弹药箱（穿甲）

@@ -77,25 +77,54 @@ namespace ArtisanWorkshop
 
         private static bool CanUseMaterial(GameItem item, string id) =>
             item is GameItemElement element && !element.IsDestroyed() && item.IsID(id) && item.unitCount > 0 &&
-            GeneralHelper.IsItemEffectivelyOwned(item) && item.MayRemove() && item.MaxNumRemove() > 0;
+            GeneralHelper.IsItemEffectivelyOwned(item);
 
-        private static bool CanUseIngot(GameItem ingot, bool requireVeryHighPurity)
-        {
-            if (!CanUseMaterial(ingot, IngotId)) return false;
-            if (!requireVeryHighPurity) return true;
-            string purity = IngotPurityHelper.GetPurity(ingot);
-            return !string.IsNullOrEmpty(purity) && IngotPurityHelper.ingotPurities.TryGetValue(purity, out var grade) &&
-                grade.PurityLevel >= MinimumIngotPurity;
-        }
+        private static bool IsUpgradeGrade(string purity) =>
+            !string.IsNullOrEmpty(purity) && IngotPurityHelper.ingotPurities.TryGetValue(purity, out var grade) &&
+            grade.PurityLevel >= MinimumIngotPurity;
 
-        private bool CanApplyUpgradeMaterial(GameItem material)
+        private bool CanApplyUpgradeMaterial(GameItem material, bool fromSpool = false)
         {
             if (!ModEntry.Enabled || SaveManager.IsDecoding || upgrading || !GeneralHelper.IsItemEffectivelyOwned(machine))
                 return false;
-            if (NeedsHardcoreUpgrade) return CanUseIngot(material, requireVeryHighPurity: false);
+            if (NeedsHardcoreUpgrade) return CanUseMaterial(material, IngotId);
             if (RemainingExtraRows == 0) return false;
-            return (GetMaterialProgress(IngotProgressTag) < RemainingExtraRows && CanUseIngot(material, requireVeryHighPurity: true)) ||
-                (GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows && CanUseMaterial(material, FilamentId));
+            return (GetMaterialProgress(IngotProgressTag) < RemainingExtraRows && CanUseMaterial(material, IngotId) &&
+                    IsUpgradeGrade(IngotPurityHelper.GetPurity(material))) ||
+                (GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows &&
+                 CanUseMaterial(material, fromSpool ? FilamentSpoolId : FilamentId));
+        }
+
+        internal static bool CanUseSealedUpgradeMaterial(GameItem target, SealedPacks.SealedEntry entry) =>
+            Machines.TryGetValue(target, out var instance) && instance.CanApplySealedUpgradeMaterial(entry);
+
+        private bool CanApplySealedUpgradeMaterial(SealedPacks.SealedEntry entry)
+        {
+            if (!ModEntry.Enabled || SaveManager.IsDecoding || upgrading || entry.Quantity <= 0 || entry.UnitCount <= 0 ||
+                !GeneralHelper.IsItemEffectivelyOwned(machine)) return false;
+            bool usingIngot = entry.Identifier == IngotId;
+            if (NeedsHardcoreUpgrade) return usingIngot;
+            if (RemainingExtraRows == 0) return false;
+            if (entry.Identifier == FilamentId)
+                return GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows;
+            if (!usingIngot || GetMaterialProgress(IngotProgressTag) >= RemainingExtraRows || entry.Tags == null)
+                return false;
+            // An omitted purity on an original ingot uses the factory's Fair grade, below the expansion threshold.
+            foreach (var tag in entry.Tags)
+                if (tag.Key == "INGOT_PURITY_TAG") return !tag.Removed && IsUpgradeGrade(tag.StringValue);
+            return false;
+        }
+
+        internal static void UseSealedUpgradeMaterial(GameItem target, MachinePackInput pack, SealedPacks.SealedEntry entry)
+        {
+            if (!Machines.TryGetValue(target, out var instance) || !instance.CanApplySealedUpgradeMaterial(entry)) return;
+            instance.ApplyUpgradeMaterial(entry.Identifier == IngotId, () =>
+            {
+                // Same retention roll as StartingPerkContent.ConsumeUpgradeMaterial, applied to one stored unit.
+                if (StartingPerk.IsTinkerer() && RNG.Roll(20)) return;
+                pack.ConsumeOneUnit(entry);
+                pack.Finish();
+            });
         }
 
         private static void ConsumeOneUpgradeMaterial(GameItem material)
@@ -119,7 +148,11 @@ namespace ArtisanWorkshop
         private void ApplyUpgradeMaterial(GameItem material)
         {
             if (!CanApplyUpgradeMaterial(material)) return;
+            ApplyUpgradeMaterial(material.IsID(IngotId), () => ConsumeOneUpgradeMaterial(material));
+        }
 
+        private void ApplyUpgradeMaterial(bool usingIngot, Action consumeOne)
+        {
             upgrading = true;
             try
             {
@@ -128,16 +161,15 @@ namespace ArtisanWorkshop
                     int next = HardcoreLevel + 1;
                     machine.ModifyTag(UpgradeLevelTag, state => state.Enable().SetInt(next));
                     ApplyCapacity();
-                    ConsumeOneUpgradeMaterial(material);
+                    consumeOne();
                     EmporiumAudioPlayer.Instance.ratchet.Play();
                     return;
                 }
 
                 // Settle the applied unit once, even if the vanilla perk saves the item.
-                bool usingIngot = material.IsID(IngotId);
                 int ingots = GetMaterialProgress(IngotProgressTag) + (usingIngot ? 1 : 0);
                 int filament = GetMaterialProgress(FilamentProgressTag) + (usingIngot ? 0 : 1);
-                ConsumeOneUpgradeMaterial(material);
+                consumeOne();
 
                 int rows = Math.Min(ingots, filament);
                 machine.ModifyTag(IngotProgressTag, state => state.Enable().SetInt(ingots - rows), skipValidate: true);
@@ -266,7 +298,9 @@ namespace ArtisanWorkshop
         private static void PrioritizeUpgradeOverLoading(GameItem __instance, GameItem item, ref bool __result)
         {
             // Vanilla loads into a container before using the held item on its body.
-            if (__result && TryGetMaterialTarget(item, __instance, out PackagingMachine instance) && instance.HasUpgrade)
+            if (__result && (TryGetMaterialTarget(item, __instance, out PackagingMachine instance) && instance.HasUpgrade ||
+                (__instance.IsID(Id) && item != null && SealedPacks.IsRegisteredSealedId(item.identifier) &&
+                 item.MayTarget(__instance) && item.CanTarget(__instance))))
                 __result = false;
         }
 
@@ -293,7 +327,7 @@ namespace ArtisanWorkshop
         {
             instance = null;
             return ModEntry.Enabled && source != null && target != null && Machines.TryGetValue(target, out instance) &&
-                (source.IsID(IngotId) || (source.IsID(FilamentId) && !instance.NeedsHardcoreUpgrade));
+                (source.IsID(IngotId) || ((source.IsID(FilamentId) || IsFilamentSpool(source)) && !instance.NeedsHardcoreUpgrade));
         }
     }
 }

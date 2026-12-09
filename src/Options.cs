@@ -254,11 +254,11 @@ namespace ArtisanWorkshop
             Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string DoubleClickUnpackLabel() =>
-            Loc.Get("settings_double_click_label", "新包装双击拆包", "Double-Click to Unpack New Packs");
+            Loc.Get("settings_double_click_label", "双击拆包", "Double-Click to Unpack");
 
         private static string DoubleClickUnpackTooltip() => Loc.Get("settings_double_click_tip",
-            "开启后，此后新产出的包装改为双击直接取出全部物品，不再打开内容窗口；已有旧包装保持各自原来的拆包方式。应用后立即生效。",
-            "When enabled, newly produced packs empty all contents on double-click instead of opening a content window; existing packs keep their original behavior. Changes apply immediately.");
+            "开启后，双击密封包直接取出全部物品，右键「激活」仍打开取货窗。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
+            "Double-click a sealed pack to take everything out. Right-click and select Activate to open the withdrawal window. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately.");
 
         internal static string SealedPacksLabel() =>
             Loc.Get("settings_sealed_packs_label", "密封包装", "Seal Packs");
@@ -279,8 +279,8 @@ namespace ArtisanWorkshop
             "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately.");
 
         internal static string SealedPacksTooltip() => Loc.Get("settings_sealed_packs_tip",
-            "全局设置，立即生效。将打包机、化学压制机和来客新产出的工坊容器包装做成密封包，激活时一次拆出全部内货。",
-            "Applies immediately to new Workshop container packs made by Packaging Machines, the Chem Finisher, and visitors. Activate a sealed pack to unpack all contents at once.");
+            "全局设置，立即对打包机、化学压制机和来客新产出的工坊容器包装生效。激活密封包可选规格和取出数量。",
+            "Applies to new Workshop container packs from the Packaging Machine, Chem Finisher and visitors. Activate a sealed pack to choose a size and quantity.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");

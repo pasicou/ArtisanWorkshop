@@ -3,7 +3,7 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 
 [h2]Save space[/h2]
 [list]
-[*]Dr. Jackson brings the Packaging Machine with a bilingual Artisan Workshop Guide and an illustrated recipe catalog. You can also buy your first machine at Jackson's after-hours shop.
+[*]Dr. Jackson brings the Packaging Machine with the Artisan Workshop Guide and an illustrated recipe catalog. You can also buy your first machine at Jackson's after-hours shop.
 [*]Load food, drinks, household goods, water supplies, medical goods, chemical supplies, seeds, or industrial materials and press Pack to process full batches. Water purification tablet bottles and water test kits can go straight into the machine.
 [*]Standard water filters can be packed into a non-splittable Large Water Filter with higher max durability that fits directly into water filter slots; Common and Restricted Chemical Supplies can also be packed into consumable pro packs that unpack directly into large reagent bottles.
 [*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, Meal Caps, and Dream Caps. Hydroreed Filters and Nightmare Caps can also be bundled.
@@ -18,13 +18,14 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 
 [h2]Packs and container prices[/h2]
 [list]
-[*]Seal Packs starts off. Turn it on to produce sealed Workshop container packs that you can activate to unpack all at once.
-[*]Turn on Same Size, Full Pack to fill grid packs using only items of the same type and size.
+[*]Seal Packs starts off. Turn it on to start a sealed pack with one item. Place a partial pack in Output and refill it from loose goods or a pack of the same recipe in Input. Activate a sealed pack to choose a size and quantity.
+[*]Same Size Filling limits grid-based sealed pack refills to matching items. If no matching pack fits, each size can start a separate pack.
+[*]Regular and sealed industrial packs share capacities. A pack holds 24 metal screws, wires or printer plastic, or 12 common electronics, gun parts, scrap metal, common ore, junk or metal ingots.
 [*]Apply qualifying Metal Ingots and 3D printer filament to the Packaging Machine to expand its input and output grids. Hover over the machine to see material progress.
 [/list]
 Change other pack settings under ESC → Options → Artisan Workshop. Changes take effect when you select Apply.
 [list]
-[*]Double-Click to Unpack New Packs (off by default): Double-click newly produced container packs or choose Activate from the right-click menu to unpack them. This also follows the game's single-click activation setting.
+[*]Double-Click to Unpack New Packs (off by default): Double-click newly produced regular container packs or choose Activate from the right-click menu to unpack them. This also follows the game's single-click activation setting.
 [*]Discard Empty Packs (on by default): Artisan Workshop packs are discarded when their last item is taken out or used.
 [*]Container Tooltip Values (off by default): Reduces repeated calculations for container contents while hovering.
 [*]Container Estimates on Demand (off by default): Hold Left Alt while hovering to see a container estimate.
