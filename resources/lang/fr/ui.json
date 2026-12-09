@@ -79,6 +79,14 @@
       "text": "Les nouveaux colis exigent la quantité de la recette. En grille, les colis mixtes doivent remplir au moins 90 % des cases, et les scellés de même format toutes les cases."
     },
     {
+      "key": "machine_block_packaged_input",
+      "text": "Refuser les colis en entrée"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "L’entrée refuse les colis ordinaires et scellés. Décochez pour réintroduire des colis à regrouper."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Compléter à taille identique"
     },

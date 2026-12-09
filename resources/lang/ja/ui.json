@@ -79,6 +79,14 @@
       "text": "新しいパックはレシピの個数が揃うと出荷します。マスで詰める場合、混載は90%以上、同規格の密封パックは全マスを埋める必要があります。"
     },
     {
+      "key": "machine_block_packaged_input",
+      "text": "パックの投入を禁止"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "有効にすると、通常パックと密封パックを投入できません。パックをまとめるときはオフにしてください。"
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "同じ規格で補充"
     },

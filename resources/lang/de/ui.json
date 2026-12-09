@@ -79,6 +79,14 @@
       "text": "Neue Pakete brauchen die Rezeptmenge. Gemischte Rasterpakete müssen mindestens 90 % der Felder füllen, versiegelte Pakete gleicher Größe alle Felder."
     },
     {
+      "key": "machine_block_packaged_input",
+      "text": "Keine Pakete im Eingang"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "Der Eingang lehnt normale und versiegelte Pakete ab. Zum Zusammenführen von Paketen wieder deaktivieren."
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "Mit gleicher Größe auffüllen"
     },

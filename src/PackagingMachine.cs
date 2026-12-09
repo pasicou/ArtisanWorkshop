@@ -15,6 +15,7 @@ namespace ArtisanWorkshop
         private const string SameSpecTag = ModEntry.Id + "_same_spec_pack";
         private const string FullPackTag = ModEntry.Id + "_full_pack";
         private const long Price = 150;
+        private const string BlockPackagedInputTag = ModEntry.Id + "_block_packaged_input";
         private const int InventoryColumns = 18;
         private const int InventoryRows = 10;
         private static readonly ConditionalWeakTable<GameItem, GameSlotInventory> ManualSlots =
@@ -222,7 +223,13 @@ namespace ArtisanWorkshop
                 .SetDescription(Loc.Get("machine_full_pack_desc",
                     "新包达到配方件数才出货。按格混装须排满至少九成，同规格密封包须排满全部格子。",
                     "New packs require the recipe count. Mixed grid packs must fit at least 90% of cells; matching sealed packs must fill every cell."));
-            var controls = MachineryStack.Vertical(button, autoPackToggle, sealedPackToggle, sameSpecToggle, fullPackToggle)
+            var blockPackagedInputToggle = new MachineryRadioButton(
+                Loc.Get("machine_block_packaged_input", "禁止包装投料", "Block Packaged Input"), false, OnBlockPackagedInputToggled)
+                .SetDescription(Loc.Get("machine_block_packaged_input_desc",
+                    "勾选后，投料区拒收普通包和密封包。需要回投合包时可关闭。",
+                    "When checked, Input rejects regular and sealed packs. Uncheck to feed packs back in for merging."));
+            var controls = MachineryStack.Vertical(button, autoPackToggle, sealedPackToggle, sameSpecToggle,
+                fullPackToggle, blockPackagedInputToggle)
                 .SetAlign(MachineryStack.Align.Start);
             var inputPanel = MachineHelper.Panel(Loc.Get("machine_panel_input", "投料", "Input"), input, "storage");
             var controlPanel = MachineHelper.Panel(null, controls, "control");
@@ -245,8 +252,7 @@ namespace ArtisanWorkshop
             machine.SetGameItemType("MACHINE");
             AudioHelper.InitMetalMachine(machine);
             machine.mayToggleSlotItemFunc = (item, _, __) => GeneralHelper.IsItemOwned(item);
-            input.mayInventoryAddItemFunc = (item, _) =>
-                GeneralHelper.IsItemOwned(machine, item) && (IsRecipeInput(item) || IsFilledSealedPack(item) || HopperHelper.IsOutlet(item));
+            input.mayInventoryAddItemFunc = MayAddInputItem;
             input.onSlotAddItemEndFunc += (added, _, __) =>
             {
                 inputRevision++;
@@ -278,6 +284,7 @@ namespace ArtisanWorkshop
                 SyncAutoPackToggle();
                 sameSpecToggle.SetOn(IsSameSpecEnabled(), notify: false);
                 fullPackToggle.SetOn(IsFullPackEnabled(), notify: false);
+                blockPackagedInputToggle.SetOn(IsPackagedInputBlocked(), notify: false);
             };
 
             button.SetCallback(Pack);
@@ -349,6 +356,15 @@ namespace ArtisanWorkshop
             ScheduleAutoPack();
         }
 
+        private bool IsPackagedInputBlocked() =>
+            machine.IsTag(BlockPackagedInputTag) && machine.GetTagReadonly(BlockPackagedInputTag).GetBool();
+
+        private void OnBlockPackagedInputToggled(bool on)
+        {
+            if (SaveManager.IsDecoding) return;
+            machine.ModifyTag(BlockPackagedInputTag, state => state.Enable().SetBool(on));
+        }
+
         private void ScheduleAutoPack()
         {
             int generation = ModEntry.PackingGeneration;
@@ -395,6 +411,15 @@ namespace ArtisanWorkshop
                     guide.Destroy();
             }
             return machine;
+        }
+
+        private bool MayAddInputItem(GameItem item, GameInventory _)
+        {
+            if (item == null || !GeneralHelper.IsItemOwned(machine, item)) return false;
+            if (IsPackagedInputBlocked() &&
+                (SealedPacks.IsRegisteredSealedId(item.identifier) || ContainerHelper.IsStorablePackage(item)))
+                return false;
+            return IsRecipeInput(item) || IsFilledSealedPack(item) || HopperHelper.IsOutlet(item);
         }
 
         private static bool IsRecipeInput(GameItem item)

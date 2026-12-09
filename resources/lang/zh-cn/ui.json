@@ -79,6 +79,14 @@
       "text": "新包达到配方件数才出货。按格混装须排满至少九成，同规格密封包须排满全部格子。"
     },
     {
+      "key": "machine_block_packaged_input",
+      "text": "禁止包装投料"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "勾选后，投料区拒收普通包和密封包。需要回投合包时可关闭。"
+    },
+    {
       "key": "machine_same_spec_pack",
       "text": "同规格填充"
     },
