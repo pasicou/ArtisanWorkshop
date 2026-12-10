@@ -9,6 +9,11 @@
 - Steam 工坊 0.2.6 由 `d9033d5` 构建，同一个 DLL 支持正式版与 open-beta。本机订阅目录的 167 个运行文件已逐一核对 SHA-256，与发布 ZIP 一致。该包使用正式 Build `26525552` 构建，离线权限检查通过。正式版、open-beta Build `27211094` 的同包实机、旧档与 F8 结果仍待登记。[发布 ZIP](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/ArtisanWorkshop-v0.2.6.zip) · [验收表](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/acceptance.md)
 - 双版本源码已合入主工作区的 `main`，从该分支续作。包装兼容 API 保留基础查询并加入满度查询，启用和停用各走一次诊断封装。早期[独立 API 测试包](dist/packaging-api-test/ArtisanWorkshop)曾在正式 Build `26525552` 通过离线检查。当前集成版本的[共装验收](当前待办.md#包装兼容-api)待完成。
 
+## 2026-12-10 打包机性能与料斗联动优化
+
+- **打包机 × 原版料斗联动**：针对玩家反馈“棉花种植出料口放打包机投料区，因延迟打包导致投料区塞满后余料滞留爆仓”，在 `PackagingMachine.cs` 补齐两段联动：① 过夜在 `onCycleEndLateSlotItemFunc`（窗口 2 后、窗口 3 前）同步打包/补包并按原版 `Order` 升序接力续拉窗口 1–2 进料口（`OnGoingSleepLate` 兜底窗口 3），让窗口 2 灌入的大批原料当晚消化完毕，窗口 3 可立即运走成品包（无模板求解器设 50 ms 上限，超时交次日协程）；② 白天 `PackBatches` 在本轮确实有进度且开启自动打包、有电时，续拉投料区出料口对应的 `OnAdd` 进料口并分帧继续打包。所有转运直接调用原版 `HopperHelper.RunAndRecord`，沿用过滤、保留件数与归属规则；非 `OnAdd` 白天不误吸，单次最多接力 32 轮防死循环。
+- **打包机三项性能优化**：① 合并首次打包同种原料的冷启动双采样，`PackagingRecipe.EnsureSampleMetadata` 与 `SealedPacks.GetBaseline` 复用同一次 `DirectoryMaster.Create` 样本（保留收获期遗传护栏）；② `PackSealedBatch` 与 `PackBatch` 保留并复用已检出的成品区 `SlotMarker`（单格 `TryInventorySlot` 核验，失效回退 `TryAcceptAll`），避免在 18×10 成品区搜两遍；③ 批量销毁散件时仅对当前 `machine` 暂缓 `ValidateShapeState`/`ValidateSelect`，循环结束统一刷 1 次（取代 N×2 次整机重扫），并在 `pack complete` 诊断拆出 `createMs`、`destroyMs` 与 `hopperPulls`/`nightWindow`。待 0.46D 与 open-beta 1.0.1 实机验收及 F8 `mod-scan artisan_workshop`。
+
 ## 2026-12-10 密封包交易白名单补齐与同帧去重优化
 
 - 排查 0.2.8 实机诊断单帧 `64.562 ms`（`probes=27`）卡顿：定位根因是 `PackagingMachine.ConfigureFilamentUse` 给 `MaterialDirectory.PrinterPlastic` 挂了工坊自身 Postfix 但未在 `SealedBuyerChecks` 放行，导致 `printer_plastic` 被误判为外部补丁踢回完整实例化探针，且旧版 `buyerPreview` 拒绝缓存探针包使其同帧被重复重建 9 遍。现已在 `SealedBuyerChecks.cs` 显式放行 `ConfigureFilamentUse`，并同步补齐 0.2.3/0.2.5 新增的 16 个可密封物品工厂至 `AuditedBuyerFactories`（3 种罗非鱼卵、`fish_scrap`、`wine_berry` 并加入 `UsesBuyerFactoryGenetics`、`common_medical`、6 种弹药、3 种近战武器、`artisan_workshop_yellow_crystal_slag`），恢复顾客收购、卖后留证、识破、毒性误标直判与标签差分压缩。

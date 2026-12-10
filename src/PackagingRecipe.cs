@@ -474,6 +474,12 @@ namespace ArtisanWorkshop
         private void EnsureSampleMetadata()
         {
             if (sampleMetadataLoaded || loadingSampleMetadata) return;
+            if (SealedPacks.TryGetCachedSampleMetadata(SampleInputId, out sampleItemTypes, out sampleManufacturer,
+                out sampleContrabandLevel, out sampleBlendable))
+            {
+                sampleMetadataLoaded = true;
+                return;
+            }
 
             loadingSampleMetadata = true;
             GameItem sample = null;
@@ -487,6 +493,7 @@ namespace ArtisanWorkshop
                     sampleManufacturer = sample.GetTagReadonly("manufacturer").GetString();
                 sampleContrabandLevel = ContrabandHelper.GetContrabandLevel(sample);
                 sampleBlendable = sample.IsTag(ChemicalHelper.BLENDABLE_TAG);
+                SealedPacks.PrimeBaselineFromSample(SampleInputId, sample);
                 sampleMetadataLoaded = true;
             }
             finally
@@ -496,7 +503,7 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static string[] ReadInheritedTypes(GameItem sample)
+        internal static string[] ReadInheritedTypes(GameItem sample)
         {
             if (sample.itemTypes == null || sample.itemTypes.Count == 0) return Array.Empty<string>();
             bool skipDynamicLuxury = sample.IsTag(PureGrade.AddedLuxury);
