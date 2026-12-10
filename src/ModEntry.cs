@@ -13,6 +13,7 @@ namespace ArtisanWorkshop
         private const string HardcoreUpgradePatchId = Id + ".hardcore_upgrade";
         private const string FilamentSpoolPatchId = Id + ".filament_spool";
         private const string WithdrawalPatchId = Id + ".withdrawal";
+        private const string BatchDestroyPatchId = Id + ".batch_destroy_validate";
         internal static bool Enabled { get; private set; }
         internal static string ModVersion { get; private set; }
         internal static int PackingGeneration { get; private set; }
@@ -30,6 +31,7 @@ namespace ArtisanWorkshop
             InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
             InstallStartupPatch("sealed withdrawal input", WithdrawalPatchId, SealedPacks.InstallWithdrawal);
             InstallStartupPatch("filament spool upgrades", FilamentSpoolPatchId, PackagingMachine.InstallFilamentSpool);
+            InstallStartupPatch("packaging batch destroy", BatchDestroyPatchId, PackagingMachine.InstallBatchDestroyGuard);
             WorkshopDiagnostics.Initialize("initialize localization", Loc.Initialize, startup: true);
             WorkshopDiagnostics.Initialize("register settings", Options.Register, startup: true);
             WorkshopDiagnostics.Initialize("register diagnostics", WorkshopDiagnostics.Register, startup: true);
@@ -39,6 +41,7 @@ namespace ArtisanWorkshop
             ModHook.OnGameLoadedInit += PrepareExistingGame;
             ModHook.OnGameLoadedLate += OnGameLoadedLate;
             ModHook.OnNewGameStarted += PrepareNewGame;
+            ModHook.OnGoingSleepLate += PackagingMachine.PackAllForNightEnd;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
@@ -61,6 +64,7 @@ namespace ArtisanWorkshop
             ModHook.OnGameLoadedInit -= PrepareExistingGame;
             ModHook.OnGameLoadedLate -= OnGameLoadedLate;
             ModHook.OnNewGameStarted -= PrepareNewGame;
+            ModHook.OnGoingSleepLate -= PackagingMachine.PackAllForNightEnd;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
@@ -81,6 +85,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("filament spool upgrades", () => Unpatch(FilamentSpoolPatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing upgrade patches", () => Unpatch(HardcoreUpgradePatchId));
             WorkshopDiagnostics.Cleanup("sealed withdrawal input", () => Unpatch(WithdrawalPatchId));
+            WorkshopDiagnostics.Cleanup("packaging batch destroy", () => Unpatch(BatchDestroyPatchId));
             WorkshopDiagnostics.Cleanup("remove queued Jackson visit", JacksonSale.RemoveQueuedVisit);
             WorkshopDiagnostics.Cleanup("packaging machine purchase patch", JacksonSale.Uninstall);
             WorkshopDiagnostics.Cleanup("detach thief offers", ThiefPackOffers.DetachAll);

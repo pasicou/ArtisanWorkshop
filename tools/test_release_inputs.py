@@ -142,13 +142,20 @@ def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:
 def check_self_patch_exemptions(src_dir: Path) -> None:
     checks_source = (src_dir / "SealedBuyerChecks.cs").read_text(encoding="utf-8-sig")
     exempt_types = set(re.findall(r"DeclaringType\s*!=\s*typeof\((\w+)\)", checks_source))
-    allowed_postfixes = set(
-        re.findall(
+    allowed_postfixes = {
+        (owner, m1 or m2)
+        for owner, m1, m2 in re.findall(
             r"FactoryPostfix\s*=\s*AccessTools\.DeclaredMethod\(\s*typeof\((\w+)\),\s*(?:nameof\(\w+\.(\w+)\)|\"(\w+)\")",
             checks_source,
         )
-    )
-    allowed_methods = {(owner, m1 or m2) for owner, m1, m2 in allowed_postfixes}
+    }
+    allowed_prefixes = {
+        (owner, m1 or m2)
+        for owner, m1, m2 in re.findall(
+            r"RulePrefix\s*=\s*AccessTools\.DeclaredMethod\(\s*typeof\((\w+)\),\s*(?:nameof\(\w+\.(\w+)\)|\"(\w+)\")",
+            checks_source,
+        )
+    }
 
     monitored_files = (
         "SealedBuyerChecks.cs",
@@ -185,15 +192,21 @@ def check_self_patch_exemptions(src_dir: Path) -> None:
             if target not in monitored_targets:
                 continue
             verified += 1
-            postfix_match = re.search(
-                r"postfix:\s*(?:new\s+HarmonyMethod\(\s*typeof\(\w+\)\s*,\s*|[\w.]+\(\s*)(?:nameof\((?:\w+\.)*(\w+)\)|\"(\w+)\")",
-                tail,
-            )
-            callback = (postfix_match.group(1) or postfix_match.group(2)) if postfix_match else None
-            has_other_hook = bool(re.search(r"\b(prefix|transpiler|finalizer)\s*:", tail))
-            if has_other_hook or callback is None or (declaring_class, callback) not in allowed_methods:
+            hook_pattern = r"(?:new\s+HarmonyMethod\(\s*typeof\(\w+\)\s*,\s*|[\w.]+\(\s*)(?:nameof\((?:\w+\.)*(\w+)\)|\"(\w+)\")"
+            postfix_match = re.search(r"postfix:\s*" + hook_pattern, tail)
+            prefix_match = re.search(r"prefix:\s*" + hook_pattern, tail)
+            has_transpiler_or_finalizer = bool(re.search(r"\b(transpiler|finalizer)\s*:", tail))
+            postfix_cb = (postfix_match.group(1) or postfix_match.group(2)) if postfix_match else None
+            prefix_cb = (prefix_match.group(1) or prefix_match.group(2)) if prefix_match else None
+            ok = not has_transpiler_or_finalizer and (postfix_cb is not None or prefix_cb is not None)
+            if postfix_cb is not None and (declaring_class, postfix_cb) not in allowed_postfixes:
+                ok = False
+            if prefix_cb is not None and (declaring_class, prefix_cb) not in allowed_prefixes:
+                ok = False
+            if not ok:
+                callback = postfix_cb or prefix_cb or "?"
                 missing.append(
-                    f"{cs_file.name}: patches {target_type}.{target[1]} via {declaring_class}.{callback or '?'} "
+                    f"{cs_file.name}: patches {target_type}.{target[1]} via {declaring_class}.{callback} "
                     f"without an exemption in SealedBuyerChecks.cs"
                 )
     if missing:

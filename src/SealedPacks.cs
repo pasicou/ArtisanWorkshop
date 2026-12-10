@@ -73,6 +73,10 @@ namespace ArtisanWorkshop
             internal GridShape Shape;
             internal Dictionary<string, SealedTag> Tags;
             internal BuyerFactorySnapshot BuyerSnapshot;
+            internal string[] SampleItemTypes;
+            internal string SampleManufacturer;
+            internal int SampleContrabandLevel;
+            internal bool SampleBlendable;
         }
 
         internal sealed partial class SealedPayload
@@ -712,6 +716,66 @@ namespace ArtisanWorkshop
                 Real = CaptureCondition(f.realCondition),
                 Fake = CaptureCondition(f.fakeCondition)
             };
+        internal static bool TryGetCachedSampleMetadata(string identifier, out string[] itemTypes,
+            out string manufacturer, out int contrabandLevel, out bool blendable)
+        {
+            itemTypes = null;
+            manufacturer = null;
+            contrabandLevel = 0;
+            blendable = false;
+            if (string.IsNullOrEmpty(identifier) || !Baselines.TryGetValue(identifier, out var baseline))
+                return false;
+            itemTypes = baseline.SampleItemTypes ?? Array.Empty<string>();
+            manufacturer = baseline.SampleManufacturer;
+            contrabandLevel = baseline.SampleContrabandLevel;
+            blendable = baseline.SampleBlendable;
+            return true;
+        }
+
+        internal static void PrimeBaselineFromSample(string identifier, GameItem sample)
+        {
+            if (!IsReady || string.IsNullOrEmpty(identifier) || sample == null ||
+                Baselines.ContainsKey(identifier) || GetAuditedBuyerFactory(identifier) == null)
+                return;
+            if (PlantHarvest.isHarvesting && UsesBuyerFactoryGenetics(identifier))
+                return;
+            try
+            {
+                Baselines[identifier] = BuildBaselineFromSample(identifier, sample);
+            }
+            catch
+            {
+            }
+        }
+
+        private static FactoryBaseline BuildBaselineFromSample(string identifier, GameItem sample)
+        {
+            var tags = new Dictionary<string, SealedTag>(StringComparer.Ordinal);
+            if (sample.state?.dict != null)
+            {
+                foreach (var pair in sample.state.dict)
+                {
+                    if (TransientTagExclusions.Contains(pair.Key)) continue;
+                    tags[pair.Key] = CaptureTag(pair.Key, pair.Value);
+                }
+            }
+            return new FactoryBaseline
+            {
+                Name = sample.name,
+                ShortDescription = sample.shortDescription,
+                FlavorText = sample.flavorText,
+                SpriteAtlasPath = sample.spriteAtlasPath,
+                SpritePath = sample.spritePath,
+                Shape = sample.shape == null ? null : new GridShapeBuilder(sample.shape).Build(),
+                Tags = tags,
+                BuyerSnapshot = CaptureBuyerFactory(identifier, sample),
+                SampleItemTypes = PackagingRecipe.ReadInheritedTypes(sample),
+                SampleManufacturer = sample.IsTag("manufacturer") ? sample.GetTagReadonly("manufacturer").GetString() : null,
+                SampleContrabandLevel = ContrabandHelper.GetContrabandLevel(sample),
+                SampleBlendable = sample.IsTag(ChemicalHelper.BLENDABLE_TAG)
+            };
+        }
+
         private static FactoryBaseline GetBaseline(string identifier)
         {
             if (string.IsNullOrEmpty(identifier)) return null;
@@ -722,26 +786,7 @@ namespace ArtisanWorkshop
             {
                 sample = DirectoryMaster.Create<GameItem>(identifier);
                 if (sample == null) return null;
-                var tags = new Dictionary<string, SealedTag>(StringComparer.Ordinal);
-                if (sample.state?.dict != null)
-                {
-                    foreach (var pair in sample.state.dict)
-                    {
-                        if (TransientTagExclusions.Contains(pair.Key)) continue;
-                        tags[pair.Key] = CaptureTag(pair.Key, pair.Value);
-                    }
-                }
-                var baseline = new FactoryBaseline
-                {
-                    Name = sample.name,
-                    ShortDescription = sample.shortDescription,
-                    FlavorText = sample.flavorText,
-                    SpriteAtlasPath = sample.spriteAtlasPath,
-                    SpritePath = sample.spritePath,
-                    Shape = sample.shape == null ? null : new GridShapeBuilder(sample.shape).Build(),
-                    Tags = tags,
-                    BuyerSnapshot = CaptureBuyerFactory(identifier, sample)
-                };
+                var baseline = BuildBaselineFromSample(identifier, sample);
                 // A crop factory can omit its normal tags and features during a harvest.
                 if (!PlantHarvest.isHarvesting || !UsesBuyerFactoryGenetics(identifier))
                     Baselines[identifier] = baseline;

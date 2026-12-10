@@ -54,6 +54,8 @@ namespace ArtisanWorkshop
             typeof(ContraceptiveRecipe), nameof(ContraceptiveRecipe.MarkYeastBlendable));
         private static readonly MethodInfo FilamentFactoryPostfix = AccessTools.DeclaredMethod(
             typeof(PackagingMachine), nameof(PackagingMachine.ConfigureFilamentUse));
+        private static readonly MethodInfo BatchDestroyRulePrefix = AccessTools.DeclaredMethod(
+            typeof(PackagingMachine), nameof(PackagingMachine.SkipSuppressedMachineValidateShapeState));
         private static readonly MethodInfo ApplyFactoryGenetics =
             AccessTools.DeclaredMethod(typeof(PlantGeneticsHelper), nameof(PlantGeneticsHelper.ApplyFactoryGenetics));
 
@@ -316,8 +318,9 @@ namespace ArtisanWorkshop
             if (patches == null) return false;
             foreach (Patch postfix in patches.Postfixes)
                 if (postfix.PatchMethod != allowedPostfix && IsExternalPatch(postfix)) return true;
-            return patches.Prefixes.Any(IsExternalPatch) || patches.Transpilers.Any(IsExternalPatch) ||
-                patches.Finalizers.Any(IsExternalPatch);
+            foreach (Patch prefix in patches.Prefixes)
+                if (prefix.PatchMethod != BatchDestroyRulePrefix && IsExternalPatch(prefix)) return true;
+            return patches.Transpilers.Any(IsExternalPatch) || patches.Finalizers.Any(IsExternalPatch);
         }
 
         private static bool IsExternalPatch(Patch patch) =>

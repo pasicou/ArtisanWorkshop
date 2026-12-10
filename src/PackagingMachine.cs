@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using HarmonyLib;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -18,10 +19,13 @@ namespace ArtisanWorkshop
         private const string BlockPackagedInputTag = ModEntry.Id + "_block_packaged_input";
         private const int InventoryColumns = 18;
         private const int InventoryRows = 10;
+        private const int MaxHopperPullRounds = 32;
+        private const double NightSolverBudgetMs = 50.0;
         private static readonly ConditionalWeakTable<GameItem, GameSlotInventory> ManualSlots =
             new ConditionalWeakTable<GameItem, GameSlotInventory>();
         private static readonly ConditionalWeakTable<PixelWindow, MachineryRadioButton> SealedPackToggles =
             new ConditionalWeakTable<PixelWindow, MachineryRadioButton>();
+        private static GameItem suppressedValidateMachine;
 
         private readonly GameGridInventory input;
         private readonly GameGridInventory output;
@@ -33,12 +37,15 @@ namespace ArtisanWorkshop
         private int packingGeneration = -1;
         private int inputRevision;
         private bool autoPackScheduled;
+        private bool syncPacking;
 
         private struct TransferTiming
         {
+            internal long CreateTicks;
             internal long CheckTicks;
             internal long MoveTicks;
             internal long OutputTicks;
+            internal long DestroyTicks;
             internal int FixedTemplates;
         }
 
@@ -289,6 +296,11 @@ namespace ArtisanWorkshop
                 fullPackToggle.SetOn(IsFullPackEnabled(), notify: false);
                 blockPackagedInputToggle.SetOn(IsPackagedInputBlocked(), notify: false);
             };
+            machine.onCycleEndLateSlotItemFunc += (item, _, __) =>
+            {
+                if (ReferenceEquals(item, machine))
+                    PackSynchronouslyForNight(maxWindow: 2);
+            };
 
             button.SetCallback(Pack);
             if (hardcore)
@@ -368,10 +380,34 @@ namespace ArtisanWorkshop
             machine.ModifyTag(BlockPackagedInputTag, state => state.Enable().SetBool(on));
         }
 
+        internal static void InstallBatchDestroyGuard(Harmony patches)
+        {
+            patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.ValidateShapeState), Type.EmptyTypes),
+                prefix: new HarmonyMethod(typeof(PackagingMachine), nameof(SkipSuppressedMachineValidateShapeState)));
+            patches.Patch(AccessTools.Method(typeof(GameItemElement), nameof(GameItemElement.ValidateSelect), new[] { typeof(bool) }),
+                prefix: new HarmonyMethod(typeof(PackagingMachine), nameof(SkipSuppressedMachineValidateSelect)));
+        }
+
+        internal static bool SkipSuppressedMachineValidateShapeState(GameItem __instance) =>
+            !ReferenceEquals(__instance, suppressedValidateMachine);
+
+        private static bool SkipSuppressedMachineValidateSelect(GameItemElement __instance) =>
+            !ReferenceEquals(__instance, suppressedValidateMachine);
+
+        internal static void PackAllForNightEnd()
+        {
+            if (!ModEntry.Enabled || !PlayerStore.HasInstance || SaveManager.IsDecoding) return;
+            foreach (GameItem item in PlayerStore.Instance.FindAllItem())
+            {
+                if (item != null && Machines.TryGetValue(item, out PackagingMachine instance))
+                    instance.PackSynchronouslyForNight(maxWindow: 3);
+            }
+        }
+
         private void ScheduleAutoPack()
         {
             int generation = ModEntry.PackingGeneration;
-            if (autoPackScheduled || !IsAutoPackEnabled() || !PlayerStore.HasInstance ||
+            if (syncPacking || autoPackScheduled || !IsAutoPackEnabled() || !PlayerStore.HasInstance ||
                 packingGeneration == generation || !CanPack(PlayerStore.Instance, generation))
                 return;
 
@@ -455,7 +491,8 @@ namespace ArtisanWorkshop
         private void Pack()
         {
             int generation = ModEntry.PackingGeneration;
-            if (!PlayerStore.HasInstance || packingGeneration == generation || !CanPack(PlayerStore.Instance, generation)) return;
+            if (syncPacking || !PlayerStore.HasInstance || packingGeneration == generation ||
+                !CanPack(PlayerStore.Instance, generation)) return;
             packingGeneration = generation;
             if (ModHelper.StartCoroutine(ModEntry.Id, PackBatches(PlayerStore.Instance, generation)) == null &&
                 packingGeneration == generation) packingGeneration = -1;
@@ -469,6 +506,218 @@ namespace ArtisanWorkshop
                 GeneralHelper.IsItemEffectivelyOwned(machine);
         }
 
+        private int PullInputOutlets(int maxNightWindow, bool requireOnAdd)
+        {
+            if (!IsAutoPackEnabled() || !HasPower()) return 0;
+            List<GameItem> outlets = null;
+            foreach (GameItem item in input.childItems)
+            {
+                if (HopperHelper.IsOutlet(item) && GeneralHelper.IsItemOwned(machine, item))
+                {
+                    if (outlets == null) outlets = new List<GameItem>(1);
+                    outlets.Add(item);
+                }
+            }
+            if (outlets == null) return 0;
+
+            var intakes = new List<GameItem>();
+            var seen = new HashSet<GameItem>();
+            foreach (GameItem outlet in outlets)
+            {
+                foreach (GameItem intake in HopperHelper.FindIntakesOf(outlet))
+                {
+                    if (intake == null || !seen.Add(intake) || !GeneralHelper.IsItemOwned(machine, intake))
+                        continue;
+                    if (intake.parentInventory == null || ReferenceEquals(intake.parentInventory, input))
+                        continue;
+                    if (requireOnAdd && !HopperHelper.IsOnAdd(intake))
+                        continue;
+                    if (maxNightWindow > 0 && HopperHelper.WindowOf(HopperHelper.GetOrder(intake)) > maxNightWindow)
+                        continue;
+                    intakes.Add(intake);
+                }
+            }
+            if (intakes.Count == 0) return 0;
+            intakes.Sort((a, b) =>
+            {
+                int cmp = HopperHelper.GetOrder(a).CompareTo(HopperHelper.GetOrder(b));
+                return cmp != 0 ? cmp : a.uniqueId.CompareTo(b.uniqueId);
+            });
+
+            int moved = 0;
+            foreach (GameItem intake in intakes)
+                moved += HopperHelper.RunAndRecord(intake);
+            return moved;
+        }
+
+        private void PackSynchronouslyForNight(int maxWindow)
+        {
+            if (syncPacking || !IsAutoPackEnabled() || !PlayerStore.HasInstance) return;
+            int generation = ModEntry.PackingGeneration;
+            PlayerStore store = PlayerStore.Instance;
+            if (packingGeneration == generation || !CanPack(store, generation) ||
+                input.childItems.Count == 0 || !HasPower())
+                return;
+
+            long started = Stopwatch.GetTimestamp();
+            long layoutTicks = 0;
+            long transferTicks = 0;
+            int templateSelections = 0;
+            int solverSelections = 0;
+            int hopperPullRounds = 0;
+            bool progressedInRound = false;
+            bool deferredToCoroutine = false;
+            var timing = new TransferTiming();
+            var produced = new Dictionary<string, int>();
+            List<GameItem> candidates = null;
+            var stocks = new Dictionary<(PackagingRecipe Recipe, bool Sealed), GridStock>();
+            int revision = inputRevision;
+            syncPacking = true;
+            try
+            {
+                while (CanPack(store, generation))
+                {
+                    bool sameSpec = IsSameSpecEnabled();
+                    if (TryRefillSealedPack(sameSpec, ref timing))
+                    {
+                        progressedInRound = true;
+                        candidates = null;
+                        continue;
+                    }
+                    if (!HasPower()) break;
+                    if (candidates == null || revision != inputRevision)
+                    {
+                        long snapshotStarted = Stopwatch.GetTimestamp();
+                        candidates = input.childItems;
+                        revision = inputRevision;
+                        stocks.Clear();
+                        layoutTicks += Stopwatch.GetTimestamp() - snapshotStarted;
+                    }
+
+                    bool packed = false;
+                    bool blocked = false;
+                    bool fullPack = IsFullPackEnabled();
+                    foreach (PackagingRecipe recipe in PackagingRecipe.All)
+                    {
+                        if (!DirectoryMaster.Has<GameItem>(recipe.OutputId)) continue;
+                        List<BatchEntry> batch;
+                        GridStock stock = null;
+                        GridPacking.Placement[] layout = null;
+                        long selectionStarted = Stopwatch.GetTimestamp();
+                        bool useSealed = recipe.ProducesSealedPack;
+                        if (useSealed && (!fullPack || !recipe.UsesGridPacking))
+                        {
+                            batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity,
+                                sameSpec && recipe.UsesGridPacking);
+                            if (fullPack && batch?.Count != recipe.Count) batch = null;
+                        }
+                        else if (recipe.UsesGridPacking)
+                        {
+                            var stockKey = (recipe, useSealed);
+                            bool requireSameSpec = useSealed && sameSpec;
+                            if (!stocks.TryGetValue(stockKey, out stock))
+                            {
+                                stock = new GridStock(recipe, input, candidates, useSealed, requireSameSpec);
+                                stocks.Add(stockKey, stock);
+                            }
+                            IEnumerable<GridPacking.Placement[]> search = null;
+                            if (requireSameSpec)
+                            {
+                                search = stock.FindFull(recipe);
+                            }
+                            else if (stock.Templates != null)
+                            {
+                                templateSelections++;
+                                layout = stock.Templates.FindBest(stock.Available);
+                            }
+                            else if (stock.Solver != null)
+                            {
+                                solverSelections++;
+                                search = stock.Solver.FindBest(stock.Available);
+                            }
+                            if (search != null)
+                            {
+                                foreach (GridPacking.Placement[] step in search)
+                                {
+                                    layout = step;
+                                    if (step != null) break;
+                                    if (Milliseconds(Stopwatch.GetTimestamp() - started) >= NightSolverBudgetMs)
+                                    {
+                                        deferredToCoroutine = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            if (deferredToCoroutine)
+                            {
+                                layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
+                                break;
+                            }
+                            if (revision != inputRevision) break;
+                            batch = layout == null ? null : stock.Plan(recipe, input, layout);
+                            if (layout != null && batch == null) break;
+                        }
+                        else
+                        {
+                            if (recipe.SourceContainerId == null && recipe.Count > candidates.Count) continue;
+                            batch = CollectBatch(recipe, candidates);
+                        }
+
+                        layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
+                        if (batch == null) continue;
+                        if (useSealed != recipe.ProducesSealedPack) break;
+                        if (!HasPower()) break;
+                        long transferStarted = Stopwatch.GetTimestamp();
+                        packed = useSealed ? PackSealedBatch(recipe, batch, ref timing) : PackBatch(recipe, batch, ref timing);
+                        transferTicks += Stopwatch.GetTimestamp() - transferStarted;
+                        if (!packed)
+                        {
+                            blocked = true;
+                            break;
+                        }
+
+                        progressedInRound = true;
+                        produced.TryGetValue(recipe.InputId, out int count);
+                        produced[recipe.InputId] = count + 1;
+                        if (layout != null && inputRevision - revision == batch.Count)
+                        {
+                            foreach (GridPacking.Placement placement in layout) stock.Available[placement.Kind]--;
+                            revision = inputRevision;
+                        }
+                        else
+                        {
+                            candidates = null;
+                        }
+                        break;
+                    }
+
+                    if (deferredToCoroutine || blocked) break;
+                    if (!packed && revision == inputRevision)
+                    {
+                        if (progressedInRound && hopperPullRounds < MaxHopperPullRounds &&
+                            PullInputOutlets(maxWindow, requireOnAdd: false) > 0)
+                        {
+                            hopperPullRounds++;
+                            progressedInRound = false;
+                            candidates = null;
+                            continue;
+                        }
+                        break;
+                    }
+                }
+            }
+            finally
+            {
+                syncPacking = false;
+                if (produced.Count > 0 || transferTicks > 0 || hopperPullRounds > 0)
+                {
+                    RecordPackSummary(produced, started, layoutTicks, transferTicks, templateSelections,
+                        solverSelections, timing, maxFrame: 0f, hopperPullRounds, nightWindow: maxWindow);
+                }
+            }
+            if (deferredToCoroutine) ScheduleAutoPack();
+        }
+
         private IEnumerator PackBatches(PlayerStore store, int generation)
         {
             long started = Stopwatch.GetTimestamp();
@@ -476,6 +725,8 @@ namespace ArtisanWorkshop
             long transferTicks = 0;
             int templateSelections = 0;
             int solverSelections = 0;
+            int hopperPullRounds = 0;
+            bool progressedInRound = false;
             var timing = new TransferTiming();
             float maxFrame = 0;
             var produced = new Dictionary<string, int>();
@@ -489,8 +740,9 @@ namespace ArtisanWorkshop
                 while (CanPack(store, generation))
                 {
                     bool sameSpec = IsSameSpecEnabled();
-                    if (TryRefillSealedPack(sameSpec))
+                    if (TryRefillSealedPack(sameSpec, ref timing))
                     {
+                        progressedInRound = true;
                         yield return null;
                         frameStarted = Stopwatch.GetTimestamp();
                         maxFrame = Math.Max(maxFrame, Time.unscaledDeltaTime);
@@ -585,6 +837,7 @@ namespace ArtisanWorkshop
                             yield break;
                         }
 
+                        progressedInRound = true;
                         produced.TryGetValue(recipe.InputId, out int count);
                         produced[recipe.InputId] = count + 1;
                         if (layout != null && inputRevision - revision == batch.Count)
@@ -599,7 +852,21 @@ namespace ArtisanWorkshop
                         break;
                     }
 
-                    if (!packed && revision == inputRevision) break;
+                    if (!packed && revision == inputRevision)
+                    {
+                        if (progressedInRound && hopperPullRounds < MaxHopperPullRounds &&
+                            PullInputOutlets(maxNightWindow: 0, requireOnAdd: true) > 0)
+                        {
+                            hopperPullRounds++;
+                            progressedInRound = false;
+                            candidates = null;
+                            yield return null;
+                            maxFrame = Math.Max(maxFrame, Time.unscaledDeltaTime);
+                            frameStarted = Stopwatch.GetTimestamp();
+                            continue;
+                        }
+                        break;
+                    }
                     if (packed)
                     {
                         yield return null;
@@ -611,15 +878,25 @@ namespace ArtisanWorkshop
             finally
             {
                 if (packingGeneration == generation) packingGeneration = -1;
-                if (produced.Count > 0 || transferTicks > 0 || maxFrame > 0)
+                if (produced.Count > 0 || transferTicks > 0 || hopperPullRounds > 0 || maxFrame > 0)
                 {
-                    string counts = string.Join(", ", produced.Select(pair => pair.Key + "=" + pair.Value));
-                    string summary = FormattableString.Invariant(
-                        $"[{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} fixedTemplates={timing.FixedTemplates} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} maxFrameMs={maxFrame * 1000:F2}");
-                    WorkshopDiagnostics.Record("pack complete " + summary);
-                    Debug.Log("[ArtisanWorkshop] Pack " + summary);
+                    RecordPackSummary(produced, started, layoutTicks, transferTicks, templateSelections,
+                        solverSelections, timing, maxFrame, hopperPullRounds, nightWindow: 0);
                 }
             }
+        }
+
+        private static void RecordPackSummary(Dictionary<string, int> produced, long started, long layoutTicks,
+            long transferTicks, int templateSelections, int solverSelections, TransferTiming timing, float maxFrame,
+            int hopperPullRounds, int nightWindow)
+        {
+            string counts = string.Join(", ", produced.Select(pair => pair.Key + "=" + pair.Value));
+            string hopperSuffix = hopperPullRounds > 0 ? FormattableString.Invariant($" hopperPulls={hopperPullRounds}") : "";
+            string nightSuffix = nightWindow > 0 ? FormattableString.Invariant($" nightWindow={nightWindow}") : "";
+            string summary = FormattableString.Invariant(
+                $"[{counts}] totalMs={Milliseconds(Stopwatch.GetTimestamp() - started):F2} selectionMs={Milliseconds(layoutTicks):F2} templateSelections={templateSelections} fixedTemplates={timing.FixedTemplates} solverSelections={solverSelections} transferMs={Milliseconds(transferTicks):F2} createMs={Milliseconds(timing.CreateTicks):F2} checkMs={Milliseconds(timing.CheckTicks):F2} moveMs={Milliseconds(timing.MoveTicks):F2} outputMs={Milliseconds(timing.OutputTicks):F2} destroyMs={Milliseconds(timing.DestroyTicks):F2} maxFrameMs={maxFrame * 1000:F2}{hopperSuffix}{nightSuffix}");
+            WorkshopDiagnostics.Record("pack complete " + summary);
+            Debug.Log("[ArtisanWorkshop] Pack " + summary);
         }
 
         private static double Milliseconds(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
@@ -694,16 +971,20 @@ namespace ArtisanWorkshop
 
         private bool PackBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)
         {
+            long createStarted = Stopwatch.GetTimestamp();
             GameItem pack = recipe.CreateForProduction();
+            timing.CreateTicks += Stopwatch.GetTimestamp() - createStarted;
             if (pack == null) return false;
             bool finished = false;
             try
             {
                 pendingOutput = pack;
+                SlotMarker reservedOutputSlot = null;
                 if (!recipe.ConsumesInputs)
                 {
                     long outputCheckStarted = Stopwatch.GetTimestamp();
-                    bool hasOutputSlot = CanMoveWholeItem(output.TryFindOneValidInventorySlot(pack), pack);
+                    reservedOutputSlot = output.TryFindOneValidInventorySlot(pack);
+                    bool hasOutputSlot = CanMoveWholeItem(reservedOutputSlot, pack);
                     timing.OutputTicks += Stopwatch.GetTimestamp() - outputCheckStarted;
                     if (!hasOutputSlot)
                     {
@@ -722,9 +1003,8 @@ namespace ArtisanWorkshop
                 }
                 if (recipe.ConsumesInputs)
                 {
-                    if (!Publish(pack, ref timing) || !PayForPack()) return false;
-                    foreach (BatchEntry entry in batch) entry.Item.Destroy();
-                    DestroyEmptiedContainers(batch);
+                    if (!Publish(pack, reservedOutputSlot, ref timing) || !PayForPack()) return false;
+                    DestroyBatchItems(batch, ref timing);
                     finished = true;
                     return true;
                 }
@@ -763,10 +1043,12 @@ namespace ArtisanWorkshop
                     }
                 }
                 if (planned && batch.Any(entry => !IsAtPlannedSlot(entry, contents))) return false;
-                if (!Publish(pack, ref timing) || !PayForPack()) return false;
+                if (!Publish(pack, reservedOutputSlot, ref timing) || !PayForPack()) return false;
                 if (recipe.UsesNativeOutput) PackHeat.MarkNativePack(pack);
                 DoubleClickUnpack.MarkIfEnabled(pack);
+                long destroyStarted = Stopwatch.GetTimestamp();
                 DestroyEmptiedContainers(batch);
+                timing.DestroyTicks += Stopwatch.GetTimestamp() - destroyStarted;
                 finished = true;
                 return true;
             }
@@ -809,7 +1091,9 @@ namespace ArtisanWorkshop
 
         private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)
         {
+            long createStarted = Stopwatch.GetTimestamp();
             GameItem pack = recipe.CreateForProduction(sealedPack: true);
+            timing.CreateTicks += Stopwatch.GetTimestamp() - createStarted;
             if (pack == null) return false;
             bool finished = false;
             try
@@ -820,7 +1104,8 @@ namespace ArtisanWorkshop
                 {
                     if (!CanSeal(recipe, entry.Item, entry.OriginalParent)) return false;
                 }
-                bool hasOutputSlot = CanMoveWholeItem(output.TryFindOneValidInventorySlot(pack), pack);
+                SlotMarker reservedOutputSlot = output.TryFindOneValidInventorySlot(pack);
+                bool hasOutputSlot = CanMoveWholeItem(reservedOutputSlot, pack);
                 timing.CheckTicks += Stopwatch.GetTimestamp() - checkStarted;
                 if (!hasOutputSlot) return false;
 
@@ -836,9 +1121,8 @@ namespace ArtisanWorkshop
                 SealedPacks.WritePayload(pack, payload);
                 timing.MoveTicks += Stopwatch.GetTimestamp() - captureStarted;
 
-                if (!Publish(pack, ref timing) || !PayForPack()) return false;
-                foreach (BatchEntry entry in batch) entry.Item.Destroy();
-                DestroyEmptiedContainers(batch);
+                if (!Publish(pack, reservedOutputSlot, ref timing) || !PayForPack()) return false;
+                DestroyBatchItems(batch, ref timing);
                 finished = true;
                 return true;
             }
@@ -855,10 +1139,38 @@ namespace ArtisanWorkshop
             }
         }
 
-        private bool Publish(GameItem pack, ref TransferTiming timing)
+        private void DestroyBatchItems(List<BatchEntry> batch, ref TransferTiming timing)
         {
             long start = Stopwatch.GetTimestamp();
-            bool published = GraphUtils.TryAcceptAll(output, pack) == 0;
+            GameItem previous = suppressedValidateMachine;
+            suppressedValidateMachine = machine;
+            try
+            {
+                foreach (BatchEntry entry in batch) entry.Item.Destroy();
+                DestroyEmptiedContainers(batch);
+            }
+            finally
+            {
+                suppressedValidateMachine = previous;
+                if (previous == null && !(machine is GameItemElement element && element.IsDestroyed()))
+                    machine.ValidateShapeState();
+                timing.DestroyTicks += Stopwatch.GetTimestamp() - start;
+            }
+        }
+
+        private bool Publish(GameItem pack, SlotMarker reservedSlot, ref TransferTiming timing)
+        {
+            long start = Stopwatch.GetTimestamp();
+            bool published = false;
+            if (reservedSlot != null && ReferenceEquals(reservedSlot.inventory, output) &&
+                ReferenceEquals(reservedSlot.item, pack) && reservedSlot.itemGridShape != null &&
+                reservedSlot.targetItem == null)
+            {
+                SlotMarker verified = output.TryInventorySlot(pack, reservedSlot.itemGridShape);
+                published = TryMoveWholeItem(verified, pack);
+            }
+            if (!published)
+                published = GraphUtils.TryAcceptAll(output, pack) == 0;
             timing.OutputTicks += Stopwatch.GetTimestamp() - start;
             return published;
         }

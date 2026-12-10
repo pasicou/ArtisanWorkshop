@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace ArtisanWorkshop
 {
@@ -73,7 +74,7 @@ namespace ArtisanWorkshop
             }
         }
 
-        private bool TryRefillSealedPack(bool sameSpec)
+        private bool TryRefillSealedPack(bool sameSpec, ref TransferTiming timing)
         {
             if (!SealedPacks.IsReady) return false;
             List<GameItem> sources = input.childItems;
@@ -126,6 +127,7 @@ namespace ArtisanWorkshop
 
                 var batch = CollectSealedBatch(recipe, sources, free, matchSpec, specification);
                 if (batch == null) continue;
+                long captureStarted = Stopwatch.GetTimestamp();
                 try
                 {
                     var added = SealedPacks.BuildPayloadFromItems(ExtractItems(batch));
@@ -138,8 +140,11 @@ namespace ArtisanWorkshop
                     UnityEngine.Debug.LogWarning("[ArtisanWorkshop] Refill cancelled: " + error.Message);
                     continue;
                 }
-                foreach (BatchEntry entry in batch) entry.Item.Destroy();
-                DestroyEmptiedContainers(batch);
+                finally
+                {
+                    timing.MoveTicks += Stopwatch.GetTimestamp() - captureStarted;
+                }
+                DestroyBatchItems(batch, ref timing);
                 return true;
             }
             return false;
