@@ -98,12 +98,54 @@ def check_packaging(table: Path) -> None:
     print(f"Packaging recipes: {len(inputs)} rows, {active} active", flush=True)
 
 
+# Active sealable inputs intentionally left on the full restore fallback must state why here.
+UNAUDITED_SEALABLE_INPUTS = {}
+
+
+def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:
+    source = checks_file.read_text(encoding="utf-8-sig")
+    match = re.search(r"AuditedBuyerFactories\s*=\s*new\s+Dictionary<string,\s*MethodInfo>[^{]*\{(.*?)\};",
+                      source, re.DOTALL)
+    if not match:
+        raise ValueError(f"{checks_file.name}: could not find AuditedBuyerFactories")
+    audited = set(re.findall(r'\["([^"]+)"\]\s*=', match.group(1)))
+    overlap = sorted(audited & set(UNAUDITED_SEALABLE_INPUTS))
+    if overlap:
+        raise ValueError(f"{checks_file.name}: unaudited exemptions also appear in AuditedBuyerFactories: {', '.join(overlap)}")
+
+    sealable_inputs = set()
+    for line in table.read_text(encoding="utf-8-sig").split("\n"):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        fields = line.split("\t")
+        if len(fields) < 11:
+            continue
+        _, item, _, _, status, _, _, _, _, output, _, _, alternates, _, _ = fields + [""] * (15 - len(fields))
+        if status != "active":
+            continue
+        output = output or f"{PREFIX}{item}_pack"
+        if output == SEED_PACKET or output in CONSUMING_RECIPES or item == "lottery_ticket":
+            continue
+        sealable_inputs.add(item)
+        if alternates:
+            sealable_inputs.update(part for part in alternates.split(",") if part)
+
+    missing = sorted(sealable_inputs - audited - set(UNAUDITED_SEALABLE_INPUTS))
+    if missing:
+        raise ValueError(
+            f"{checks_file.name}: active sealable inputs missing from AuditedBuyerFactories: {', '.join(missing)}"
+        )
+    print(f"Audited buyer factories: {len(audited)} registered, {len(sealable_inputs)} active sealable inputs covered",
+          flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True, help="Game resources.assets used for inventory layouts")
     args = parser.parse_args()
     try:
         check_packaging(TSV_PATH)
+        check_audited_buyer_factories(TSV_PATH, MOD_ROOT / "src" / "SealedBuyerChecks.cs")
         validate()
         check_lang_files(collect_active_pack_ids())
     except (OSError, ValueError, KeyError) as error:

@@ -1639,21 +1639,24 @@ namespace ArtisanWorkshop
                 if (entry.Quantity <= 0) continue;
                 if (useBuyerSnapshot &&
                     TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref useDetailedRules,
-                        out bool accepted, out bool direct))
+                        out bool accepted))
                 {
-                    reusable &= direct;
                     if (!accepted) return false;
                     continue;
                 }
-                reusable = false;
-                if (!ClientBuysEntry(client, entry)) return false;
+                if (!ClientBuysEntry(client, entry, out bool failed))
+                {
+                    if (failed) reusable = false;
+                    return false;
+                }
             }
             return true;
         }
 
-        private static bool ClientBuysEntry(StoreClient client, SealedEntry entry)
+        private static bool ClientBuysEntry(StoreClient client, SealedEntry entry, out bool failed)
         {
             // Match the ordinary container path using one native item per distinct payload entry.
+            failed = false;
             GameItem probe = null;
             long start = Stopwatch.GetTimestamp();
             long restored = start;
@@ -1665,6 +1668,7 @@ namespace ArtisanWorkshop
             }
             catch (Exception error) when (probe == null && entry.ExactState)
             {
+                failed = true;
                 Debug.LogWarning("[ArtisanWorkshop] Cannot restore a sealed item for buyer inspection: " + error.Message);
                 return false;
             }

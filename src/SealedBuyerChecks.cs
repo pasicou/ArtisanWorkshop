@@ -86,6 +86,10 @@ namespace ArtisanWorkshop
                 ["processed_cheese"] = AccessTools.DeclaredMethod(typeof(FoodItemDirectory), "ProcessedCheese", Type.EmptyTypes),
                 ["beis_icecream"] = AccessTools.DeclaredMethod(typeof(FoodItemDirectory), "BeisIcecream", Type.EmptyTypes),
                 ["tilapia_skin_graft"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "TilapiaSkinGraft", Type.EmptyTypes),
+                ["tilapia_roe"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "TilapiaRoe", Type.EmptyTypes),
+                ["gutter_tilapia_roe"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "GutterTilapiaRoe", Type.EmptyTypes),
+                ["graft_tilapia_roe"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "GraftTilapiaRoe", Type.EmptyTypes),
+                ["fish_scrap"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "FishScrap", Type.EmptyTypes),
                 ["tiny_fish_fillet"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "TinyFishFillet", Type.EmptyTypes),
                 ["small_fish_fillet"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "SmallFishFillet", Type.EmptyTypes),
                 ["fish_fillet"] = AccessTools.DeclaredMethod(typeof(AquacultureItems), "FishFillet", Type.EmptyTypes),
@@ -113,6 +117,16 @@ namespace ArtisanWorkshop
                 ["wire"] = AccessTools.DeclaredMethod(typeof(MaterialDirectory), "Wire", Type.EmptyTypes),
                 ["printer_plastic"] = AccessTools.DeclaredMethod(typeof(MaterialDirectory), "PrinterPlastic", Type.EmptyTypes),
                 ["gun_part"] = AccessTools.DeclaredMethod(typeof(MaterialDirectory), "GunPart", Type.EmptyTypes),
+                ["common_medical"] = AccessTools.DeclaredMethod(typeof(MaterialDirectory), "CommonMedicalSupplies", Type.EmptyTypes),
+                ["small_pistol_ammo"] = AccessTools.DeclaredMethod(typeof(GunsItemDirectory), "SmallPistolRound", Type.EmptyTypes),
+                ["small_pistol_ammo_p"] = AccessTools.DeclaredMethod(typeof(GunsItemDirectory), "SmallPistolRoundPenetration", Type.EmptyTypes),
+                ["small_pistol_ammo_nl"] = AccessTools.DeclaredMethod(typeof(GunsItemDirectory), "SmallPistolRoundNonLethal", Type.EmptyTypes),
+                ["heavy_pistol_ammo"] = AccessTools.DeclaredMethod(typeof(GunsItemDirectory), "HeavyPistolRound", Type.EmptyTypes),
+                ["heavy_pistol_ammo_p"] = AccessTools.DeclaredMethod(typeof(GunsItemDirectory), "HeavyPistolRoundPenetration", Type.EmptyTypes),
+                ["heavy_pistol_ammo_nl"] = AccessTools.DeclaredMethod(typeof(GunsItemDirectory), "HeavyPistolRoundNonLethal", Type.EmptyTypes),
+                ["combat_knife"] = AccessTools.DeclaredMethod(typeof(MeleeWeaponItemDirectory), "CreateCombatKnife", Type.EmptyTypes),
+                ["combat_machete"] = AccessTools.DeclaredMethod(typeof(MeleeWeaponItemDirectory), "CreateCombatMachete", Type.EmptyTypes),
+                ["pipe_weapon"] = AccessTools.DeclaredMethod(typeof(MeleeWeaponItemDirectory), "CreatePipeWeapon", Type.EmptyTypes),
                 ["black_injector"] = AccessTools.DeclaredMethod(typeof(MedsItemDirectory), "SynaprestInjector", Type.EmptyTypes),
                 ["pink_injector"] = AccessTools.DeclaredMethod(typeof(MedsItemDirectory), "Injector"),
                 ["pink_alt_injector"] = AccessTools.DeclaredMethod(typeof(MedsItemDirectory), "Injector"),
@@ -137,7 +151,9 @@ namespace ArtisanWorkshop
                 ["zerochew"] = AccessTools.DeclaredMethod(typeof(MedsItemDirectory), "ZeroChew", Type.EmptyTypes),
                 ["wine_yeast"] = AccessTools.DeclaredMethod(typeof(WineDirectory), "WineYeast", Type.EmptyTypes),
                 ["wine_superyeast"] = AccessTools.DeclaredMethod(typeof(WineDirectory), "WineSuperYeast", Type.EmptyTypes),
-                ["wine_yeast_red"] = AccessTools.DeclaredMethod(typeof(WineDirectory), "WineYeastRed", Type.EmptyTypes)
+                ["wine_yeast_red"] = AccessTools.DeclaredMethod(typeof(WineDirectory), "WineYeastRed", Type.EmptyTypes),
+                ["wine_berry"] = AccessTools.DeclaredMethod(typeof(WineDirectory), "WineBerry", Type.EmptyTypes),
+                ["artisan_workshop_yellow_crystal_slag"] = AccessTools.DeclaredMethod(typeof(SlagRecipe), nameof(SlagRecipe.CreateSlag), Type.EmptyTypes)
             };
 
         private sealed class BuyerFactorySnapshot
@@ -186,7 +202,8 @@ namespace ArtisanWorkshop
 
         private static bool UsesBuyerFactoryGenetics(string identifier) =>
             identifier == "hydroreed_filter" || identifier == "nutrifruit" || identifier == "dream_cap" ||
-            identifier == "nightmare_cap" || identifier == "coffee_bean" || identifier == "fillerweed";
+            identifier == "nightmare_cap" || identifier == "coffee_bean" || identifier == "fillerweed" ||
+            identifier == "wine_berry";
 
         private static BuyerFactorySnapshot CaptureBuyerFactory(string identifier, GameItem sample)
         {
@@ -266,16 +283,14 @@ namespace ArtisanWorkshop
         }
 
         private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, bool useBuyerRules,
-            Func<GameItem, bool> preference, ref bool? useDetailedRules, out bool accepted, out bool direct)
+            Func<GameItem, bool> preference, ref bool? useDetailedRules, out bool accepted)
         {
             accepted = false;
-            direct = false;
             long start = Stopwatch.GetTimestamp();
             var snapshot = GetTradeSnapshot(entry);
             if (snapshot == null) return false;
             if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, preference, ref useDetailedRules, out accepted))
             {
-                direct = true;
                 PackTradeTiming.AddDirect(Stopwatch.GetTimestamp() - start);
                 return true;
             }
