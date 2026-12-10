@@ -316,7 +316,30 @@ try {
     $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
     Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected upgrade material tooltip route'
 
-    Write-Output "Native anchors: existing 9 transpiler targets, sealed pricing ($($pricingPresent.Count) optional methods), sealed fallback, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
+    $buyerChecksPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'src\SealedBuyerChecks.cs'
+    $buyerChecksSource = Get-Content -LiteralPath $buyerChecksPath -Raw -Encoding UTF8
+    $factoryBlock = [regex]::Match($buyerChecksSource, 'AuditedBuyerFactories\s*=\s*new\s+Dictionary<string,\s*MethodInfo>[^{]*\{(.*?)\};', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+    Confirm-Anchor $factoryBlock.Success 'AuditedBuyerFactories declaration'
+    $auditedMatches = [regex]::Matches($factoryBlock.Groups[1].Value, '\["([^"]+)"\]\s*=\s*AccessTools\.DeclaredMethod\(typeof\(([^)]+)\),\s*"([^"]+)"([^)]*)\)')
+    $auditedVerified = 0
+    foreach ($entry in $auditedMatches) {
+        $typeName = $entry.Groups[2].Value
+        $methodName = $entry.Groups[3].Value
+        $argsTail = $entry.Groups[4].Value
+        $factoryType = $native.GetType($typeName)
+        Confirm-Anchor ($null -ne $factoryType) "audited buyer factory type $typeName"
+        if ($argsTail -match 'Type\.EmptyTypes') {
+            $null = Get-NativeMethod $factoryType $methodName -Signature ''
+        } elseif ($argsTail -match 'typeof\(int\)') {
+            $null = Get-NativeMethod $factoryType $methodName -Signature 'System.Int32'
+        } else {
+            $null = Get-NativeMethod $factoryType $methodName
+        }
+        $auditedVerified++
+    }
+    Confirm-Anchor ($auditedVerified -ge 90) "audited native buyer factory count ($auditedVerified)"
+
+    Write-Output "Native anchors: existing 9 transpiler targets, sealed pricing ($($pricingPresent.Count) optional methods), sealed fallback, $auditedVerified audited buyer factories, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
 } finally {
     $native.Dispose()
 }

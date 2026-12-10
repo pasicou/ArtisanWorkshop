@@ -9,6 +9,12 @@
 - Steam 工坊 0.2.6 由 `d9033d5` 构建，同一个 DLL 支持正式版与 open-beta。本机订阅目录的 167 个运行文件已逐一核对 SHA-256，与发布 ZIP 一致。该包使用正式 Build `26525552` 构建，离线权限检查通过。正式版、open-beta Build `27211094` 的同包实机、旧档与 F8 结果仍待登记。[发布 ZIP](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/ArtisanWorkshop-v0.2.6.zip) · [验收表](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/acceptance.md)
 - 双版本源码已合入主工作区的 `main`，从该分支续作。包装兼容 API 保留基础查询并加入满度查询，启用和停用各走一次诊断封装。早期[独立 API 测试包](dist/packaging-api-test/ArtisanWorkshop)曾在正式 Build `26525552` 通过离线检查。当前集成版本的[共装验收](当前待办.md#包装兼容-api)待完成。
 
+## 2026-12-10 密封包交易白名单补齐与同帧去重优化
+
+- 排查 0.2.8 实机诊断单帧 `64.562 ms`（`probes=27`）卡顿：补齐 0.2.3/0.2.5 新增的 16 个可密封物品工厂至 `AuditedBuyerFactories`（3 种罗非鱼卵、`fish_scrap`、`wine_berry` 并加入 `UsesBuyerFactoryGenetics`、`common_medical`、6 种弹药、3 种近战武器、`artisan_workshop_yellow_crystal_slag`），恢复顾客收购、卖后留证、识破、毒性误标直判与标签差分压缩。
+- 改进 `SealedPacks.CheckEntriesForBuyer` 同帧 `buyerPreview` 去重：在原版刷新、收购、偏好、许可及规则均无外部补丁且未发生还原异常时，同一次同步 `RefreshNow()` 内对直判、无界面快照与兜底还原统一复用包级结果；成交前 `CanSellThisItem` 仍清空复核。
+- 在 `tools/test_release_inputs.py` 新增 `AuditedBuyerFactories` 覆盖率检查，在 `tools/Test-NativeAnchors.ps1` 新增白名单原版工厂签名校验，并将「新增打包物品标准流程」记入[项目入口](项目入口.md#新增打包物品标准流程)。待实机核对新包交易 `probes=0`、`previewHits` 命中与 F8 `mod-scan artisan_workshop`。
+
 ## 2026-12-09 密封包装 Issue 第 1、3 项
 
 - 密封包估价沿用两版各自的外包装议价规则。Beta 对齐液体容器售价、磨损、商店活动和许可证加价，成交留证使用同一套逐件估价。正式搜查声望使用原版基础价值档位，等级按内货与外壳的最高优先级判定。过夜热度按原版标签规则下降，取出和留证读取同一热度。
