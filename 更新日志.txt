@@ -1,19 +1,27 @@
-[h2]0.2.8[/h2]
-[h3]普通包与密封包结算对齐[/h3]
+[h2]0.2.9[/h2]
+[h3]密封包交易与打包机性能优化[/h3]
 [list]
-[*]正式版与 open_beta 的密封包现在都会按原版规则计算受限物品的许可证加价。正式版补齐了普通包内货在放上柜台时的许可证加价，并在离开柜台、入库、换客、吊销许可证及读档时清理残留标记，消除同一批货物在散件、普通包与密封包之间的价格差异。
-[*]普通包的成交留证在 open_beta 对齐原版单次取整规则；将普通包装入原版手提箱等外层容器议价卖出时，也会继承外层的折扣与议价。
-[*]开启「整包柜台溢价」后，装在外层容器里的工坊普通包与密封包现在也会计入 5% 柜台溢价，并与成交留证保持一致。
-[*]买进混装干净货与高热赃物的工坊包装时，交易声望加成改为按各件物品的价值与热度倍率加权计算，不再由单件最高热度拉高整包声望。
-[*]卖出混装化学物品的工坊包装时，售后追踪改为按各件物品的价值比例分摊实收金额，隔夜索赔、退款与回头客预算更贴近单件实际售价。
+[*]补齐 3D 打印耗材及 0.2.3/0.2.5 新增可密封物品（弹药、近战武器、罗非鱼卵、鱼杂、荧光莓、黄晶炉渣、医疗用品等）的密封交易快检覆盖，不再误回退到逐件重建探针。
+[*]为密封包买家检查新增按帧补丁状态缓存与按到访顾客条件失效缓存（包内变化、换客、许可证变化时自动重算，成交前强制实时复核），大幅降低柜台交易、全卖及共装客户需求高亮时的卡顿。
+[*]优化打包机性能：合并首次打包同种原料的重复样板采样，复用成品区已找到的空位，并合并批量销毁散件时的整机刷新；问题反馈新增打包各阶段耗时与杰克逊博士投放打包机的诊断记录。
+[/list]
+
+[h3]打包机料斗接力与韧棉织物包修复[/h3]
+[list]
+[*]改进开启「自动打包」的打包机与原版料斗的联动：过夜时在料斗窗口之间同步消化投料并接力续拉相连的进料口，让大批收获物（如棉花）当晚即可全部打包并由后续窗口运走；白天勾选「新增时传输」的料斗在投料区腾空后也会分帧接力拉料。所有转运继续沿用原版料斗过滤、保留件数与归属规则。
+[*]修复自产韧棉织物合成韧棉织物包时丢失基因改造属性的问题：耐久度现按 6 件原料的实际总耐久等比放大（保留「质地紧实」加成及 1.5 倍合成上限），热量现累加所有可食用织物的实际卡路里（保留「营养丰富」加成，混装普通织物也不再丢失热量）；「美味」加价特性仍需 6 件全为美味时继承最低档。
 [/list]
 
 [h2]English[/h2]
-[h3]Regular and sealed pack settlement alignment[/h3]
+[h3]Sealed pack trading & Packaging Machine performance[/h3]
 [list]
-[*]Sealed packs now apply vanilla permit markups for restricted items on both the public and open_beta branches. On the public branch, regular pack contents also receive the permit markup on the counter and clear stale markup tags when leaving the counter, moving off-counter, changing customers, revoking permits, or loading saves, so loose goods, regular packs, and sealed packs price consistently.
-[*]Regular pack sale evidence now matches vanilla single-pass rounding on open_beta, and regular packs sold inside outer vanilla containers such as suitcases inherit outer discounts and bargaining.
-[*]With Packed Goods Counter Premium enabled, regular and sealed Workshop packs placed inside outer containers now receive the 5% counter premium on their pack subtotal and stay aligned with sale evidence.
-[*]Buying a Workshop pack that mixes clean items with high-heat stolen goods now weights the trade reputation bonus by each item's value and heat multiplier instead of applying the single highest heat to the whole pack.
-[*]Post-sale chemical tracking for mixed packs now allocates the sale price in proportion to each item's value so overnight claims, refunds, and repeat-customer budgets better reflect each item's actual price.
+[*]Completed direct buyer-check coverage for 3D Printer Filament and 0.2.3/0.2.5 sealable items (ammo, melee weapons, tilapia roe, fish scrap, wine berries, yellow crystal slag, medical supplies, etc.) so they no longer fall back to full item-instantiation probes.
+[*]Added a per-frame patch-state cache and a per-visit customer decision cache (automatically invalidated on pack edits, customer changes, or permit updates, and always re-verified live before completing a sale), greatly reducing stutter during counter trades, Sell All, and alongside client-demand highlight mods.
+[*]Improved Packaging Machine performance by sharing the first-time factory sample between recipe metadata and sealed baselines, reusing the verified output slot instead of rescanning the output grid, and coalescing machine UI refreshes during batch item destruction. Added detailed packing stage timings and Dr. Jackson machine offer/restock events to diagnostics.
+[/list]
+
+[h3]Hopper relay & Kotton Fabric Bundle fixes[/h3]
+[list]
+[*]Improved Auto Pack integration with vanilla hoppers: overnight, Auto Pack now runs synchronously between hopper windows and relays linked intakes so large harvests (such as Kotton) are packed in full and ready for later output windows; during the day, intakes with Transfer on Add enabled also relay across frames as Input clears. All transfers use vanilla hopper filtering, keep counts, and ownership rules.
+[*]Fixed Kotton Fabric Bundles losing plant genetics from homegrown Kotton Fabric: durability now scales from the actual combined durability of all 6 inputs (preserving Dense bonuses alongside the 1.5x bundle multiplier), and calories now sum across all edible inputs (preserving Nutritious bonuses and no longer dropping calories when mixed with regular fabric). Delicious price bonuses still require all 6 inputs to be Delicious (taking the lowest percentage).
 [/list]
