@@ -11,6 +11,7 @@
 
 ## 2026-12-10 打包机性能与料斗联动优化
 
+- **韧棉织物包基因耐久与热量累加**：修复 [LargeWaterFilter.cs](src/LargeWaterFilter.cs) 中两处合成损耗：① `ApplyCombinedDurability` 改为按原料实际总耐久做同倍率放大（`totalMax × 9 / 6`，普通 6 件仍为 9000，带「质地紧实」加成的自产织物完整保留上限与 1.5× 奖励，`def = max` 对齐原版定价）；② `ApplyFabricFoodTraits` 改为累加 6 件原料中所有带 `CALORIE_VALUE_TAG` / `FOOD` 织物的总热量（保留「营养丰富」加成，混装普通织物不丢热量，存读档经 `LoadEdibleProduce` 原样保留），「美味」加价特性仍要求 6 件全美味取最低百分比。另已在 [JacksonSale.cs](src/JacksonSale.cs) 补齐上门推销与夜间店打包机投放诊断。待双版实机验收。
 - **打包机 × 原版料斗联动**：针对玩家反馈“棉花种植出料口放打包机投料区，因延迟打包导致投料区塞满后余料滞留爆仓”，在 `PackagingMachine.cs` 补齐两段联动：① 过夜在 `onCycleEndLateSlotItemFunc`（窗口 2 后、窗口 3 前）同步打包/补包并按原版 `Order` 升序接力续拉窗口 1–2 进料口（`OnGoingSleepLate` 兜底窗口 3），让窗口 2 灌入的大批原料当晚消化完毕，窗口 3 可立即运走成品包（无模板求解器设 50 ms 上限，超时交次日协程）；② 白天 `PackBatches` 在本轮确实有进度且开启自动打包、有电时，续拉投料区出料口对应的 `OnAdd` 进料口并分帧继续打包。所有转运直接调用原版 `HopperHelper.RunAndRecord`，沿用过滤、保留件数与归属规则；非 `OnAdd` 白天不误吸，单次最多接力 32 轮防死循环。
 - **打包机三项性能优化**：① 合并首次打包同种原料的冷启动双采样，`PackagingRecipe.EnsureSampleMetadata` 与 `SealedPacks.GetBaseline` 复用同一次 `DirectoryMaster.Create` 样本（保留收获期遗传护栏）；② `PackSealedBatch` 与 `PackBatch` 保留并复用已检出的成品区 `SlotMarker`（单格 `TryInventorySlot` 核验，失效回退 `TryAcceptAll`），避免在 18×10 成品区搜两遍；③ 批量销毁散件时仅对当前 `machine` 暂缓 `ValidateShapeState`/`ValidateSelect`，循环结束统一刷 1 次（取代 N×2 次整机重扫），并在 `pack complete` 诊断拆出 `createMs`、`destroyMs` 与 `hopperPulls`/`nightWindow`。待 0.46D 与 open-beta 1.0.1 实机验收及 F8 `mod-scan artisan_workshop`。
 

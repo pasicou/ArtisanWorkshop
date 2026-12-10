@@ -60,11 +60,30 @@ namespace ArtisanWorkshop
 
         internal static void ApplyFabricFoodTraits(GameItem fabric, IReadOnlyList<GameItem> inputs)
         {
-            if (inputs.Count != InputCount || !inputs.All(item => item.IsGameItemType("FOOD"))) return;
-            fabric.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
-            PlantTraitList.LoadEdibleProduce(fabric);
+            if (fabric == null || inputs == null || inputs.Count != InputCount) return;
 
-            if (!inputs.All(item => item.IsTag("PLANT_TASTE_PERCENT_INT") &&
+            long totalCalories = 0;
+            foreach (GameItem item in inputs)
+            {
+                if (item == null) continue;
+                if (item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG))
+                {
+                    int kcal = item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt();
+                    if (kcal > 0) totalCalories += kcal;
+                }
+                else if (item.IsGameItemType("FOOD") || item.IsTag("PLANT_EDIBLE_PRODUCE_TAG"))
+                {
+                    totalCalories += 100;
+                }
+            }
+            if (totalCalories <= 0) return;
+
+            int clampedCalories = totalCalories > int.MaxValue ? int.MaxValue : (int)totalCalories;
+            fabric.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
+            fabric.SetGameItemType("FOOD");
+            FoodItemHelper.InitFoodItem(fabric, clampedCalories, isCanned: false);
+
+            if (!inputs.All(item => item != null && item.IsTag("PLANT_TASTE_PERCENT_INT") &&
                 item.GetTagReadonly("PLANT_TASTE_DISPLAY_STRING").GetString() == "delicious")) return;
             int percent = inputs.Min(item => item.GetTagReadonly("PLANT_TASTE_PERCENT_INT").GetInt());
             if (percent <= 0) return;
@@ -109,16 +128,22 @@ namespace ArtisanWorkshop
             }
 
             if (totalMax <= 0) return;
-            int maxDurability = DurabilityHelper.GetMaxDurability(filter);
-            int scaledReal = ScaleDurability(totalReal, totalMax, maxDurability);
-            int scaledFake = ScaleDurability(totalFake, totalMax, maxDurability);
+            int baseMax = DurabilityHelper.GetMaxDurability(filter);
+            if (baseMax <= 0) return;
+            long vanillaTotalMax = (long)vanillaMax * inputs.Count;
+            int maxDurability = vanillaTotalMax > 0
+                ? Math.Max(1, ScaleRounded(totalMax, baseMax, vanillaTotalMax))
+                : baseMax;
+            int scaledReal = Mathf.Clamp(ScaleRounded(totalReal, maxDurability, totalMax), 0, maxDurability);
+            int scaledFake = Mathf.Clamp(ScaleRounded(totalFake, maxDurability, totalMax), 0, maxDurability);
             DurabilityHelper.SetDurability(filter, scaledReal, scaledFake, maxDurability, maxDurability);
         }
 
-        private static int ScaleDurability(long totalCurrent, long totalMax, int maxDurability)
+        private static int ScaleRounded(long value, long numerator, long denominator)
         {
-            int scaled = (int)Math.Round(totalCurrent * (double)maxDurability / totalMax, MidpointRounding.AwayFromZero);
-            return Mathf.Clamp(scaled, 0, maxDurability);
+            double scaled = Math.Round(value * (double)numerator / denominator, MidpointRounding.AwayFromZero);
+            if (scaled <= 0) return 0;
+            return scaled >= int.MaxValue ? int.MaxValue : (int)scaled;
         }
     }
 }
