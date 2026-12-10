@@ -1,0 +1,19 @@
+[h2]0.2.8[/h2]
+[h3]普通包与密封包结算对齐[/h3]
+[list]
+[*]正式版与 open_beta 的密封包现在都会按原版规则计算受限物品的许可证加价。正式版补齐了普通包内货在放上柜台时的许可证加价，并在离开柜台、入库、换客、吊销许可证及读档时清理残留标记，消除同一批货物在散件、普通包与密封包之间的价格差异。
+[*]普通包的成交留证在 open_beta 对齐原版单次取整规则；将普通包装入原版手提箱等外层容器议价卖出时，也会继承外层的折扣与议价。
+[*]开启「整包柜台溢价」后，装在外层容器里的工坊普通包与密封包现在也会计入 5% 柜台溢价，并与成交留证保持一致。
+[*]买进混装干净货与高热赃物的工坊包装时，交易声望加成改为按各件物品的价值与热度倍率加权计算，不再由单件最高热度拉高整包声望。
+[*]卖出混装化学物品的工坊包装时，售后追踪改为按各件物品的价值比例分摊实收金额，隔夜索赔、退款与回头客预算更贴近单件实际售价。
+[/list]
+
+[h2]English[/h2]
+[h3]Regular and sealed pack settlement alignment[/h3]
+[list]
+[*]Sealed packs now apply vanilla permit markups for restricted items on both the public and open_beta branches. On the public branch, regular pack contents also receive the permit markup on the counter and clear stale markup tags when leaving the counter, moving off-counter, changing customers, revoking permits, or loading saves, so loose goods, regular packs, and sealed packs price consistently.
+[*]Regular pack sale evidence now matches vanilla single-pass rounding on open_beta, and regular packs sold inside outer vanilla containers such as suitcases inherit outer discounts and bargaining.
+[*]With Packed Goods Counter Premium enabled, regular and sealed Workshop packs placed inside outer containers now receive the 5% counter premium on their pack subtotal and stay aligned with sale evidence.
+[*]Buying a Workshop pack that mixes clean items with high-heat stolen goods now weights the trade reputation bonus by each item's value and heat multiplier instead of applying the single highest heat to the whole pack.
+[*]Post-sale chemical tracking for mixed packs now allocates the sale price in proportion to each item's value so overnight claims, refunds, and repeat-customer budgets better reflect each item's actual price.
+[/list]
