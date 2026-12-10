@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using UnityEngine;
 
 namespace ArtisanWorkshop
 {
@@ -94,27 +96,55 @@ namespace ArtisanWorkshop
 
         private static void Offer(PlayerStore store, StoreClientManager manager)
         {
-            if (!ModEntry.Enabled || !PlayerStore.HasInstance || store != PlayerStore.Instance ||
-                Completed(manager) || !IsIntro(store.currentClientInstance?.GetClientBlueprint())) return;
-            GameItem machine = PackagingMachine.CreateWithGuide();
-            if (machine == null) return;
-            if (store.TryAddDirectSellingItemToTable(machine))
+            if (!ModEntry.Enabled || !PlayerStore.HasInstance || store != PlayerStore.Instance) return;
+            if (Completed(manager))
             {
-                manager.permanentClientTracker[CompletedKey] = 1;
-                StoreClient client = store.currentClientInstance?.GetClientBlueprint();
-                if (client != null)
+                WorkshopDiagnostics.Record("jackson intro offer skipped: already-completed");
+                return;
+            }
+            StoreClient activeClient = store.currentClientInstance?.GetClientBlueprint();
+            if (!IsIntro(activeClient))
+            {
+                WorkshopDiagnostics.Record("jackson intro offer skipped: client=" + (activeClient?.identifier ?? "none"));
+                return;
+            }
+
+            GameItem machine = null;
+            try
+            {
+                machine = PackagingMachine.CreateWithGuide();
+                if (machine == null)
                 {
-                    client.OnDismiss += () =>
+                    WorkshopDiagnostics.Record("jackson intro offer skipped: null-machine");
+                    return;
+                }
+                if (store.TryAddDirectSellingItemToTable(machine))
+                {
+                    manager.permanentClientTracker[CompletedKey] = 1;
+                    WorkshopDiagnostics.Record("jackson intro offer placed");
+                    activeClient.OnDismiss += () =>
                     {
                         if (GeneralHelper.IsItemOwned(machine)) return;
                         DestroyContents(machine);
                     };
                 }
+                else
+                {
+                    int frontItems = EmporiumEntry.Instance?.frontInvinvElement?.childItems?.Count ?? -1;
+                    WorkshopDiagnostics.Record($"jackson intro offer rejected: frontItems={frontItems}");
+                    DestroyContents(machine);
+                    machine.Destroy();
+                }
             }
-            else
+            catch (Exception error)
             {
-                DestroyContents(machine);
-                machine.Destroy();
+                WorkshopDiagnostics.Record("jackson intro offer failed: " + error.GetType().Name + ": " + error.Message);
+                Debug.LogException(error);
+                if (machine != null && machine.parentInventory == null)
+                {
+                    DestroyContents(machine);
+                    machine.Destroy();
+                }
             }
         }
 
@@ -145,12 +175,36 @@ namespace ArtisanWorkshop
             if (shop.frontInvinvElement.childItems.Any(IsUnsoldMachine) ||
                 shop.backInvinvElement.childItems.Any(IsUnsoldMachine)) return;
 
-            GameItem machine = PackagingMachine.CreateWithGuide();
-            if (machine == null) return;
-            if (!PlayerStore.Instance.TryAddDirectSellingItemToTable(machine))
+            GameItem machine = null;
+            try
             {
-                DestroyContents(machine);
-                machine.Destroy();
+                machine = PackagingMachine.CreateWithGuide();
+                if (machine == null)
+                {
+                    WorkshopDiagnostics.Record("jackson shop stock skipped: null-machine");
+                    return;
+                }
+                if (PlayerStore.Instance.TryAddDirectSellingItemToTable(machine))
+                {
+                    WorkshopDiagnostics.Record("jackson shop stock placed");
+                }
+                else
+                {
+                    int frontItems = shop.frontInvinvElement?.childItems?.Count ?? -1;
+                    WorkshopDiagnostics.Record($"jackson shop stock rejected: frontItems={frontItems}");
+                    DestroyContents(machine);
+                    machine.Destroy();
+                }
+            }
+            catch (Exception error)
+            {
+                WorkshopDiagnostics.Record("jackson shop stock failed: " + error.GetType().Name + ": " + error.Message);
+                Debug.LogException(error);
+                if (machine != null && machine.parentInventory == null)
+                {
+                    DestroyContents(machine);
+                    machine.Destroy();
+                }
             }
         }
 
