@@ -12,8 +12,8 @@
 ## 2026-12-10 密封包交易白名单补齐与同帧去重优化
 
 - 排查 0.2.8 实机诊断单帧 `64.562 ms`（`probes=27`）卡顿：定位根因是 `PackagingMachine.ConfigureFilamentUse` 给 `MaterialDirectory.PrinterPlastic` 挂了工坊自身 Postfix 但未在 `SealedBuyerChecks` 放行，导致 `printer_plastic` 被误判为外部补丁踢回完整实例化探针，且旧版 `buyerPreview` 拒绝缓存探针包使其同帧被重复重建 9 遍。现已在 `SealedBuyerChecks.cs` 显式放行 `ConfigureFilamentUse`，并同步补齐 0.2.3/0.2.5 新增的 16 个可密封物品工厂至 `AuditedBuyerFactories`（3 种罗非鱼卵、`fish_scrap`、`wine_berry` 并加入 `UsesBuyerFactoryGenetics`、`common_medical`、6 种弹药、3 种近战武器、`artisan_workshop_yellow_crystal_slag`），恢复顾客收购、卖后留证、识破、毒性误标直判与标签差分压缩。
-- 改进 `SealedPacks.CheckEntriesForBuyer` 同帧 `buyerPreview` 去重：在原版刷新、收购、偏好、许可及规则均无外部补丁且未发生还原异常时，同一次同步 `RefreshNow()` 内对直判、无界面快照与兜底还原统一复用包级结果；成交前 `CanSellThisItem` 仍清空复核。
-- 在 `tools/test_release_inputs.py` 新增 `AuditedBuyerFactories` 覆盖率检查与工坊自补丁放行交叉检查，在 `tools/Test-NativeAnchors.ps1` 新增白名单原版工厂签名校验，并将「新增打包物品标准流程」记入[项目入口](项目入口.md#新增打包物品标准流程)。待实机核对 3D 打印耗材及新增密封包交易 `probes=0`、`previewHits` 命中与 F8 `mod-scan artisan_workshop`。
+- 改进 `SealedBuyerChecks.HasExternalPatches` 与 `SealedBuyerPreview` 两层缓存：第一层对 `HasExternalPatches` 按 `Time.frameCount` 缓存，消除单帧内对带补丁方法重复调用 `Harmony.GetPatchInfo` 的 `~21 ms` / `~2 ms` 序列化开销；第二层将 `buyerPreview` 从仅限单次 `RefreshNow()` 升级为按当前到访顾客维护的条件失效缓存（包载荷 `raw`、顾客/到访实例、多样性与许可状态任一变化即失效重算，换客/读档/停用时清表，成交前 `CanSellThisItem` 强制绕过并实时复核）。
+- 在 `tools/test_release_inputs.py` 新增 `AuditedBuyerFactories` 覆盖率检查与工坊自补丁放行交叉检查，在 `tools/Test-NativeAnchors.ps1` 新增白名单原版工厂签名校验，并将「新增打包物品标准流程」记入[项目入口](项目入口.md#新增打包物品标准流程)。实机已验证 3D 打印耗材 `probes=0`，现待复测两层缓存下的 `directMs`、`previewHits`、识破 `elapsedMs` 与 F8 `mod-scan artisan_workshop`。
 
 ## 2026-12-09 密封包装 Issue 第 1、3 项
 

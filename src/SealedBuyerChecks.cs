@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using Stopwatch = System.Diagnostics.Stopwatch;
+using UnityEngine;
 
 namespace ArtisanWorkshop
 {
@@ -267,9 +268,50 @@ namespace ArtisanWorkshop
             return true;
         }
 
+        private static int patchCheckCacheFrame = -1;
+        private static readonly Dictionary<(MethodBase Method, MethodInfo AllowedPostfix), bool> PatchCheckCache =
+            new Dictionary<(MethodBase, MethodInfo), bool>();
+        private static int buyerCacheAllowedFrame = -1;
+        private static bool buyerCacheAllowed;
+
+        internal static void ClearPatchCheckCache()
+        {
+            patchCheckCacheFrame = -1;
+            buyerCacheAllowedFrame = -1;
+            PatchCheckCache.Clear();
+        }
+
+        private static bool IsBuyerCacheAllowedThisFrame()
+        {
+            int frame = Time.frameCount;
+            if (buyerCacheAllowedFrame == frame) return buyerCacheAllowed;
+            buyerCacheAllowed = !HasExternalPatches(BuyingItem) && !HasExternalPatches(BuyingItemWithContents) &&
+                !HasExternalPatches(RefusingItem) && !HasExternalPatches(CreateOwnedItem) &&
+                !HasExternalPatches(ApplyPermit) && !HasExternalPatches(PermitCoveredType) &&
+                CanUseDirectBuyerRules() && CanReuseBuyerResults();
+            buyerCacheAllowedFrame = frame;
+            return buyerCacheAllowed;
+        }
+
         private static bool HasExternalPatches(MethodBase method, MethodInfo allowedPostfix = null)
         {
             if (method == null) return true;
+            int frame = Time.frameCount;
+            if (patchCheckCacheFrame != frame)
+            {
+                patchCheckCacheFrame = frame;
+                PatchCheckCache.Clear();
+            }
+            var key = (method, allowedPostfix);
+            if (PatchCheckCache.TryGetValue(key, out bool cached)) return cached;
+
+            bool external = CheckExternalPatches(method, allowedPostfix);
+            PatchCheckCache[key] = external;
+            return external;
+        }
+
+        private static bool CheckExternalPatches(MethodBase method, MethodInfo allowedPostfix)
+        {
             var patches = Harmony.GetPatchInfo(method);
             if (patches == null) return false;
             foreach (Patch postfix in patches.Postfixes)

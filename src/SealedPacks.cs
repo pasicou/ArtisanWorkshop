@@ -349,6 +349,8 @@ namespace ArtisanWorkshop
                         new[] { typeof(GameItem) }),
                     postfix: Hook(nameof(CheckSealedDangerousMislabel)));
                 harmony = patches;
+                ClearPatchCheckCache();
+                InvalidateBuyerCache();
             }
             catch
             {
@@ -363,6 +365,8 @@ namespace ArtisanWorkshop
             var patches = harmony;
             harmony = null;
             patches?.UnpatchAll(PatchId);
+            ClearPatchCheckCache();
+            InvalidateBuyerCache();
             Baselines.Clear();
             contrabandMarkupPacks = new ConditionalWeakTable<GameItem, object>();
             restrictedMarkupPacks = new ConditionalWeakTable<GameItem, object>();
@@ -1610,21 +1614,15 @@ namespace ArtisanWorkshop
 
         private static bool ClientBuysAllEntries(StoreClient client, GameItem pack, string raw, SealedPayload payload)
         {
-            var preview = buyerPreview;
-            if (preview?.Results != null && preview.Results.TryGetValue(pack, out var previous) &&
-                ReferenceEquals(previous.Client, client) && string.Equals(previous.Raw, raw, StringComparison.Ordinal))
+            if (TryReadBuyerCache(client, pack, raw, out var store, out var visit, out var signature, out bool cached))
             {
                 PackTradeTiming.AddPreviewHit();
-                return previous.Accepted;
+                return cached;
             }
 
             bool accepted = CheckEntriesForBuyer(client, payload, out bool reusable);
-            if (reusable && preview != null && !preview.Disabled && ReferenceEquals(buyerPreview, preview) &&
-                CanReuseBuyerResults())
-            {
-                preview.Results ??= new Dictionary<GameItem, BuyerPreviewResult>();
-                preview.Results[pack] = new BuyerPreviewResult(client, raw, accepted);
-            }
+            if (reusable)
+                StoreBuyerCache(client, pack, raw, accepted, store, visit, signature);
             return accepted;
         }
 
@@ -2276,6 +2274,7 @@ namespace ArtisanWorkshop
 
         private static void SyncSealedPermitsByType(int __0, string __1)
         {
+            InvalidateBuyerCache();
             if (!ModEntry.Enabled || __0 <= 0 || string.IsNullOrEmpty(__1) || EmporiumEntry.Instance == null)
                 return;
 
@@ -2307,6 +2306,7 @@ namespace ArtisanWorkshop
 
         private static void RevokeSealedPermitsByType(int __0, string __1)
         {
+            InvalidateBuyerCache();
             if (!ModEntry.Enabled || __0 <= 0 || string.IsNullOrEmpty(__1) || EmporiumEntry.Instance == null)
                 return;
 
