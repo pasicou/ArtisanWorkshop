@@ -51,6 +51,8 @@ namespace ArtisanWorkshop
 
         private static readonly MethodInfo YeastFactoryPostfix = AccessTools.DeclaredMethod(
             typeof(ContraceptiveRecipe), nameof(ContraceptiveRecipe.MarkYeastBlendable));
+        private static readonly MethodInfo FilamentFactoryPostfix = AccessTools.DeclaredMethod(
+            typeof(PackagingMachine), nameof(PackagingMachine.ConfigureFilamentUse));
         private static readonly MethodInfo ApplyFactoryGenetics =
             AccessTools.DeclaredMethod(typeof(PlantGeneticsHelper), nameof(PlantGeneticsHelper.ApplyFactoryGenetics));
 
@@ -180,7 +182,7 @@ namespace ArtisanWorkshop
         private static Func<GameItem> GetAuditedBuyerFactory(string identifier)
         {
             if (!AuditedBuyerFactories.TryGetValue(identifier, out MethodInfo method) ||
-                HasExternalPatches(method, IsWorkshopYeast(identifier) ? YeastFactoryPostfix : null))
+                HasExternalPatches(method, AllowedFactoryPostfix(identifier)))
                 return null;
             // Some crop factories skip applying genetics while a harvest is in progress.
             if (UsesBuyerFactoryGenetics(identifier) &&
@@ -194,6 +196,13 @@ namespace ArtisanWorkshop
             if (factory == null || HasExternalPatches(factory.Method)) return null;
             for (Type declaringType = factory.Method.DeclaringType; declaringType != null; declaringType = declaringType.DeclaringType)
                 if (declaringType == directory) return factory;
+            return null;
+        }
+
+        private static MethodInfo AllowedFactoryPostfix(string identifier)
+        {
+            if (IsWorkshopYeast(identifier)) return YeastFactoryPostfix;
+            if (identifier == "printer_plastic") return FilamentFactoryPostfix;
             return null;
         }
 

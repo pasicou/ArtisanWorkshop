@@ -139,6 +139,68 @@ def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:
           flush=True)
 
 
+def check_self_patch_exemptions(src_dir: Path) -> None:
+    checks_source = (src_dir / "SealedBuyerChecks.cs").read_text(encoding="utf-8-sig")
+    exempt_types = set(re.findall(r"DeclaringType\s*!=\s*typeof\((\w+)\)", checks_source))
+    allowed_postfixes = set(
+        re.findall(
+            r"FactoryPostfix\s*=\s*AccessTools\.DeclaredMethod\(\s*typeof\((\w+)\),\s*(?:nameof\(\w+\.(\w+)\)|\"(\w+)\")",
+            checks_source,
+        )
+    )
+    allowed_methods = {(owner, m1 or m2) for owner, m1, m2 in allowed_postfixes}
+
+    monitored_files = (
+        "SealedBuyerChecks.cs",
+        "SealedBuyerPreview.cs",
+        "SealedPurityChecks.cs",
+        "SealedPurityExposure.cs",
+        "SealedSaleEffects.cs",
+        "SealedTradePermits.cs",
+    )
+    monitored_targets = set()
+    target_pattern = re.compile(
+        r"AccessTools\.(?:Declared)?Method\(\s*typeof\((\w+)\),\s*(?:nameof\((?:\w+\.)*(\w+)\)|\"(\w+)\")"
+    )
+    for filename in monitored_files:
+        text = (src_dir / filename).read_text(encoding="utf-8-sig")
+        for owner, m1, m2 in target_pattern.findall(text):
+            monitored_targets.add((owner, m1 or m2))
+
+    # Map each Harmony patch statement in non-exempt files back to its declaring class and callback name.
+    patch_stmt_pattern = re.compile(
+        r"\.Patch\(\s*AccessTools\.(?:Declared)?Method\(\s*typeof\((\w+)\),\s*(?:nameof\((?:\w+\.)*(\w+)\)|\"(\w+)\")(.*?)\);",
+        re.DOTALL,
+    )
+    missing = []
+    verified = 0
+    for cs_file in sorted(src_dir.glob("*.cs")):
+        text = cs_file.read_text(encoding="utf-8-sig")
+        class_match = re.search(r"class\s+(\w+)", text)
+        declaring_class = class_match.group(1) if class_match else cs_file.stem
+        if declaring_class in exempt_types:
+            continue
+        for target_type, m1, m2, tail in patch_stmt_pattern.findall(text):
+            target = (target_type, m1 or m2)
+            if target not in monitored_targets:
+                continue
+            verified += 1
+            postfix_match = re.search(
+                r"postfix:\s*(?:new\s+HarmonyMethod\(\s*typeof\(\w+\)\s*,\s*|[\w.]+\(\s*)(?:nameof\((?:\w+\.)*(\w+)\)|\"(\w+)\")",
+                tail,
+            )
+            callback = (postfix_match.group(1) or postfix_match.group(2)) if postfix_match else None
+            has_other_hook = bool(re.search(r"\b(prefix|transpiler|finalizer)\s*:", tail))
+            if has_other_hook or callback is None or (declaring_class, callback) not in allowed_methods:
+                missing.append(
+                    f"{cs_file.name}: patches {target_type}.{target[1]} via {declaring_class}.{callback or '?'} "
+                    f"without an exemption in SealedBuyerChecks.cs"
+                )
+    if missing:
+        raise ValueError("Unexempted self-patch on monitored sealed-trade target:\n" + "\n".join(missing))
+    print(f"Self-patch exemptions: {verified} Workshop factory/rule patches verified", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True, help="Game resources.assets used for inventory layouts")
@@ -146,6 +208,7 @@ def main() -> None:
     try:
         check_packaging(TSV_PATH)
         check_audited_buyer_factories(TSV_PATH, MOD_ROOT / "src" / "SealedBuyerChecks.cs")
+        check_self_patch_exemptions(MOD_ROOT / "src")
         validate()
         check_lang_files(collect_active_pack_ids())
     except (OSError, ValueError, KeyError) as error:

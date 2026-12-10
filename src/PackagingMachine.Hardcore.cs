@@ -284,7 +284,7 @@ namespace ArtisanWorkshop
                 __result = CanApplyMaterialToTarget(source, target);
         }
 
-        private static void ConfigureFilamentUse(GameItem __result)
+        internal static void ConfigureFilamentUse(GameItem __result)
         {
             __result.maySelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
             __result.canSelectSlotItemFunc += (_, __, ___) => ModEntry.Enabled;
