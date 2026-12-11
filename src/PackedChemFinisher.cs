@@ -533,7 +533,7 @@ namespace ArtisanWorkshop
                     if (useSealed)
                     {
                         var payload = new SealedPacks.SealedPayload();
-                        var merge = new SealedPacks.SealedEntryMerge(payload, recordMachineOrder: true);
+                        var merge = new SealedPacks.SealedEntryMerge(payload);
                         foreach (BatchGroup group in plan.Groups)
                         {
                             GameItem sample = DirectoryMaster.Item(recipe.identifier);

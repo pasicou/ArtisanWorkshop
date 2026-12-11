@@ -16,34 +16,20 @@ namespace ArtisanWorkshop
         {
             private readonly SealedPayload payload;
             private readonly bool compareDescendantValues;
-            private readonly bool recordMachineOrder;
-            private int nextPosition;
             private readonly Dictionary<string, List<Group>> groups =
                 new Dictionary<string, List<Group>>(StringComparer.Ordinal);
 
-            internal SealedEntryMerge(SealedPayload payload, bool compareDescendantValues = true,
-                bool recordMachineOrder = false)
+            internal SealedEntryMerge(SealedPayload payload, bool compareDescendantValues = true)
             {
                 this.payload = payload;
                 this.compareDescendantValues = compareDescendantValues;
-                this.recordMachineOrder = recordMachineOrder;
             }
 
             internal void Add(SealedEntry entry)
             {
                 if (entry == null || entry.Quantity <= 0) return;
-                int quantity = entry.Quantity;
-                var group = AddToGroup(entry);
-                if (!recordMachineOrder) return;
-                group.MachineOrder ??= new List<int>();
-                for (int piece = 0; piece < quantity; piece++) group.MachineOrder.Add(nextPosition++);
-            }
-
-            private SealedEntry AddToGroup(SealedEntry entry)
-            {
                 var values = new List<MergeValue>();
                 var normalized = entry.NormalizeForMerge(values);
-                normalized.MachineOrder = null;
                 if (compareDescendantValues && entry.Descendants != null)
                 {
                     var children = new List<SealedChild>();
@@ -67,11 +53,10 @@ namespace ArtisanWorkshop
                     if (!group.CanMerge(values)) continue;
                     group.Include(values);
                     payload.SetQuantity(group.Entry, group.Entry.Quantity + entry.Quantity);
-                    return group.Entry;
+                    return;
                 }
                 choices.Add(new Group(entry, values));
                 payload.AddEntry(entry);
-                return entry;
             }
 
             private sealed class Group

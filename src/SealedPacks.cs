@@ -549,7 +549,7 @@ namespace ArtisanWorkshop
         internal static SealedPayload BuildPayloadFromItems(IEnumerable<GameItem> items)
         {
             var payload = new SealedPayload();
-            var merge = new SealedEntryMerge(payload, recordMachineOrder: true);
+            var merge = new SealedEntryMerge(payload);
             foreach (GameItem item in items)
             {
                 if (item == null) continue;
@@ -1150,8 +1150,11 @@ namespace ArtisanWorkshop
                 if (created.Count != quantity || !TryGetPayload(pack, out var current) ||
                     !ReferenceEquals(current, payload)) return false;
                 var remainder = new SealedPayload();
-                remainder.AppendSelection(payload, (entry, occurrence) =>
-                    !removed.TryGetValue(entry, out int count) || occurrence >= count);
+                foreach (SealedEntry entry in payload.Entries)
+                {
+                    removed.TryGetValue(entry, out int count);
+                    if (entry.Quantity > count) remainder.AddEntry(entry.Copy(entry.Quantity - count));
+                }
                 if (remainder.TotalItemCount() == 0) pack.Destroy();
                 else WritePayload(pack, remainder);
                 committed = true;
