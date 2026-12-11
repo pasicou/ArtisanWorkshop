@@ -7,28 +7,10 @@ namespace ArtisanWorkshop
     {
         private readonly GameItem pack;
         private readonly SealedPacks.SealedPayload payload;
-        private List<SealedPacks.SealedEntry> orderedEntries;
-        private Dictionary<SealedPacks.SealedEntry, (SealedPacks.SealedEntry group, int position)> orderedPieces;
         private bool changed;
 
         internal GameInventory Contents { get; }
-        internal IReadOnlyList<SealedPacks.SealedEntry> Entries
-        {
-            get
-            {
-                if (orderedEntries != null) return orderedEntries;
-                if (!payload.HasMachineOrder) return payload.Entries;
-                orderedEntries = new List<SealedPacks.SealedEntry>();
-                orderedPieces = new Dictionary<SealedPacks.SealedEntry, (SealedPacks.SealedEntry, int)>();
-                foreach (var part in payload.GetMachineOrder())
-                {
-                    var piece = part.entry.Copy(1);
-                    orderedEntries.Add(piece);
-                    orderedPieces.Add(piece, (part.entry, part.position));
-                }
-                return orderedEntries;
-            }
-        }
+        internal IReadOnlyList<SealedPacks.SealedEntry> Entries => payload.Entries;
 
         private MachinePackInput(GameItem pack, GameInventory contents, SealedPacks.SealedPayload payload)
         {
@@ -96,16 +78,6 @@ namespace ArtisanWorkshop
 
         private void ReplaceOneWithRemainder(SealedPacks.SealedEntry entry, int remaining)
         {
-            if (orderedPieces != null && orderedPieces.TryGetValue(entry, out var piece))
-            {
-                Consume(entry, 1);
-                if (remaining <= 0) return;
-                var partial = entry.Copy(1);
-                partial.UnitCount = remaining;
-                partial.MachineOrder = new List<int> { piece.position };
-                payload.InsertBefore(piece.group, partial);
-                return;
-            }
             if (remaining > 0 && entry.Quantity == 1)
             {
                 entry.UnitCount = remaining;
@@ -128,7 +100,7 @@ namespace ArtisanWorkshop
                 return false;
             }
 
-            foreach (var entry in payload.Entries)
+            foreach (var entry in Entries)
                 if (entry.Quantity > 0 && entry.Descendants == null && sealedMatch(entry)) return true;
             return false;
         }
@@ -136,15 +108,7 @@ namespace ArtisanWorkshop
         internal void Consume(SealedPacks.SealedEntry entry, int count)
         {
             if (count <= 0) return;
-            if (orderedPieces != null && orderedPieces.TryGetValue(entry, out var piece))
-            {
-                if (entry.Quantity == 0) return;
-                piece.group.MachineOrder.Remove(piece.position);
-                payload.SetQuantity(piece.group, piece.group.Quantity - 1);
-                entry.Quantity = 0;
-            }
-            else
-                payload.SetQuantity(entry, entry.Quantity - count);
+            payload.SetQuantity(entry, entry.Quantity - count);
             changed = true;
         }
 
