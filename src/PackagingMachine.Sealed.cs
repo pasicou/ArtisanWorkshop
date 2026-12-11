@@ -85,7 +85,8 @@ namespace ArtisanWorkshop
                     !GeneralHelper.IsItemOwned(machine, target)) continue;
                 var recipe = PackagingRecipe.FindByOutputId(target.identifier);
                 if (recipe == null || !SealedPacks.TryGetPayload(target, out var original) ||
-                    !SealedPacks.TryGetCapacityUsed(recipe, original, out int used) || used >= recipe.SealedCapacity)
+                    !SealedPacks.TryGetCapacityUsed(recipe, original, out int used, allowFactory: false) ||
+                    used >= recipe.SealedCapacity)
                     continue;
 
                 int free = recipe.SealedCapacity - used;
@@ -94,8 +95,7 @@ namespace ArtisanWorkshop
                 if (matchSpec && !specification.HasValue) continue;
 
                 var result = new SealedPacks.SealedPayload();
-                foreach (var entry in original.Entries)
-                    if (entry.Quantity > 0) result.AddEntry(entry.Copy(entry.Quantity));
+                result.AppendSelection(original, (_, __) => true);
 
                 foreach (GameItem source in sources)
                 {
@@ -105,23 +105,28 @@ namespace ArtisanWorkshop
                         !SealedPacks.TryGetPayload(source, out var donor)) continue;
 
                     var remaining = new SealedPacks.SealedPayload();
-                    foreach (var entry in donor.Entries)
+                    var transferred = new Dictionary<SealedPacks.SealedEntry, int>();
+                    var costs = new Dictionary<SealedPacks.SealedEntry, int>();
+                    result.AppendSelection(donor, (entry, _) =>
                     {
-                        if (entry.Quantity <= 0) continue;
-                        int cost = !matchSpec || specification.Value.Equals(SealedPacks.GetSpecification(entry))
-                            ? SealedPacks.EntryCapacity(recipe, entry) : 0;
-                        int count = cost <= 0 ? 0 : Math.Min(entry.Quantity, free / cost);
-                        if (count > 0)
+                        if (!costs.TryGetValue(entry, out int cost))
                         {
-                            result.AddEntry(entry.Copy(count));
-                            free -= cost * count;
+                            cost = !matchSpec || specification.Value.Equals(SealedPacks.GetSpecification(entry))
+                                ? SealedPacks.EntryCapacity(recipe, entry, allowFactory: false) : 0;
+                            costs.Add(entry, cost);
                         }
-                        if (count < entry.Quantity) remaining.AddEntry(entry.Copy(entry.Quantity - count));
-                    }
-                    if (remaining.TotalItemCount() == donor.TotalItemCount()) continue;
-                    SealedPacks.WritePayload(target, result);
+                        if (cost <= 0 || cost > free) return false;
+                        transferred.TryGetValue(entry, out int count);
+                        transferred[entry] = count + 1;
+                        free -= cost;
+                        return true;
+                    });
+                    if (transferred.Count == 0) continue;
+                    remaining.AppendSelection(donor, (entry, occurrence) =>
+                        !transferred.TryGetValue(entry, out int count) || occurrence >= count);
+                    SealedPacks.WritePayload(target, result, recordOnly: true);
                     if (remaining.TotalItemCount() == 0) source.Destroy();
-                    else SealedPacks.WritePayload(source, remaining);
+                    else SealedPacks.WritePayload(source, remaining, recordOnly: true);
                     return true;
                 }
 
@@ -132,8 +137,8 @@ namespace ArtisanWorkshop
                 {
                     var added = SealedPacks.BuildPayloadFromItems(ExtractItems(batch));
                     if (added.TotalItemCount() != batch.Count) continue;
-                    foreach (var entry in added.Entries) result.AddEntry(entry);
-                    SealedPacks.WritePayload(target, result);
+                    result.AppendSelection(added, (_, __) => true);
+                    SealedPacks.WritePayload(target, result, recordOnly: true);
                 }
                 catch (InvalidOperationException error)
                 {

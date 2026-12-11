@@ -455,14 +455,26 @@ namespace ArtisanWorkshop
             return true;
         }
 
-        internal static void WritePayload(GameItem pack, SealedPayload payload)
+        internal static void WritePayload(GameItem pack, SealedPayload payload, bool recordOnly = false)
         {
             if (pack == null || payload == null) return;
             payload.InvalidateTooltipEntries();
             payload.Version = CurrentVersion;
             string raw = EncodePayload(payload);
-            bool blendable = payload.Entries.Any(entry => entry.Quantity > 0 && entry.Descendants == null &&
-                entry.HasTag(ChemicalHelper.BLENDABLE_TAG));
+            bool blendable = false;
+            bool unknownBlendable = false;
+            foreach (var entry in payload.Entries)
+            {
+                if (entry.Quantity <= 0 || entry.Descendants != null) continue;
+                if (MachinePackInput.TryGetStoredTag(entry, ChemicalHelper.BLENDABLE_TAG, out var tag))
+                    blendable |= tag?.Enabled == true;
+                else if (recordOnly)
+                    unknownBlendable = true;
+                else
+                    blendable |= entry.HasTag(ChemicalHelper.BLENDABLE_TAG);
+                if (blendable) break;
+            }
+            if (!blendable && unknownBlendable) blendable = pack.IsTag(ChemicalHelper.BLENDABLE_TAG);
             pack.ModifyTag(PayloadTag, tag => tag.Enable().SetString(raw), skipValidate: true);
             pack.ModifyTag(ItemCountTag, tag => tag.Enable().SetInt(payload.TotalItemCount()), skipValidate: true);
             if (blendable) pack.EnableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
@@ -537,12 +549,11 @@ namespace ArtisanWorkshop
         internal static SealedPayload BuildPayloadFromItems(IEnumerable<GameItem> items)
         {
             var payload = new SealedPayload();
-            var merge = new SealedEntryMerge(payload);
+            var merge = new SealedEntryMerge(payload, recordMachineOrder: true);
             foreach (GameItem item in items)
             {
                 if (item == null) continue;
-                var entry = CaptureEntry(item, 1);
-                merge.Add(entry);
+                merge.Add(CaptureEntry(item, 1));
             }
             return payload;
         }
@@ -599,7 +610,8 @@ namespace ArtisanWorkshop
                 entry.LabelOverrides |= 4;
                 entry.FlavorText = item.flavorText;
             }
-            if (baseline == null || item.spriteAtlasPath != baseline.SpriteAtlasPath || item.spritePath != baseline.SpritePath)
+            if (!preservePosition || baseline == null ||
+                item.spriteAtlasPath != baseline.SpriteAtlasPath || item.spritePath != baseline.SpritePath)
             {
                 entry.SpriteAtlasPath = item.spriteAtlasPath;
                 entry.SpritePath = item.spritePath;
@@ -651,6 +663,8 @@ namespace ArtisanWorkshop
                 if (diffs.Count > 0) entry.Tags = diffs;
             }
 
+            entry.MachineTags = CaptureMachineTags(item, out entry.MachineTagCoverage);
+
             // Capture persistent features (excluding transient buying/selling/event/temporary features).
             if (item.itemFeatures != null && item.itemFeatures.Count > 0)
             {
@@ -674,6 +688,48 @@ namespace ArtisanWorkshop
             feature.featureType == ItemFeature.FeatureType.ClientTemporary ||
             feature.category == "contrabandMarkUp" ||
             feature.category == "restritedMarkUp";
+
+        internal static readonly string[] MachineFoodTags =
+        {
+            "CALORIE_VALUE_TAG", "MEAT_TYPE_TAG", "MEAT_FOOD_TAG", "ANIMAL_PRION_TAG",
+            "GUTTERFLOW_PELLET_TAG", "INDUSTRIAL_FISH_FEED_TAG"
+        };
+
+        private static List<SealedTag> CaptureMachineTags(GameItem item, out MachineFields coverage)
+        {
+            coverage = 0;
+            var state = item.modifiedState?.dict;
+            if (state == null) return null;
+            var tags = new List<SealedTag>();
+            coverage |= MachineFields.Common;
+            if (item.IsTag("CALORIE_VALUE_TAG"))
+            {
+                coverage |= MachineFields.Food;
+                foreach (string key in MachineFoodTags) Add(key);
+            }
+            else Add("CALORIE_VALUE_TAG");
+            Add(ChemicalHelper.BLENDABLE_TAG);
+            if (item.IsTag(ChemicalHelper.BLENDABLE_TAG))
+            {
+                coverage |= MachineFields.LiquidParts;
+                foreach (string key in state.Keys.Where(IsLiquidPartTag).OrderBy(key => key, StringComparer.Ordinal))
+                    Add(key);
+            }
+            Add("INGOT_PURITY_TAG");
+            if (item.IsID("junk") || item.IsID("glass_shard") || item.IsID("glass_shard_shiv"))
+            {
+                coverage |= MachineFields.Recycler;
+                Add("RELOAD_COMPONENT_TAG");
+            }
+            return tags.Count == 0 ? null : tags;
+
+            void Add(string key)
+            {
+                if (state.TryGetValue(key, out var tag)) tags.Add(CaptureTag(key, tag));
+            }
+        }
+
+        internal static bool IsLiquidPartTag(string key) => key.StartsWith("CURRENT_PART_", StringComparison.Ordinal);
 
         private static SealedTag CaptureTag(string key, TagState state) => new SealedTag
         {
@@ -1094,11 +1150,8 @@ namespace ArtisanWorkshop
                 if (created.Count != quantity || !TryGetPayload(pack, out var current) ||
                     !ReferenceEquals(current, payload)) return false;
                 var remainder = new SealedPayload();
-                foreach (SealedEntry entry in payload.Entries)
-                {
-                    removed.TryGetValue(entry, out int count);
-                    if (entry.Quantity > count) remainder.AddEntry(entry.Copy(entry.Quantity - count));
-                }
+                remainder.AppendSelection(payload, (entry, occurrence) =>
+                    !removed.TryGetValue(entry, out int count) || occurrence >= count);
                 if (remainder.TotalItemCount() == 0) pack.Destroy();
                 else WritePayload(pack, remainder);
                 committed = true;

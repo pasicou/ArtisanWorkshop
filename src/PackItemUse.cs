@@ -10,6 +10,8 @@ namespace ArtisanWorkshop
         private static readonly ConditionalWeakTable<GameItem, GameInventory> Contents =
             new ConditionalWeakTable<GameItem, GameInventory>();
         private static Harmony harmony;
+        private static Action reactorRepaired;
+        private static Func<GameItem, int> reactorJunkLoss;
 
         internal static void Track(GameItem pack, GameInventory inventory) => Contents.Add(pack, inventory);
 
@@ -22,6 +24,12 @@ namespace ArtisanWorkshop
             var patches = new Harmony(PatchId);
             try
             {
+                var repaired = AccessTools.Method(typeof(ReactorHelper), "OnRepaired", Type.EmptyTypes);
+                reactorRepaired = repaired == null ? null :
+                    (Action)Delegate.CreateDelegate(typeof(Action), repaired);
+                var junkLoss = AccessTools.Method(typeof(ReactorHelper), "GetJunkMaxLoss", new[] { typeof(GameItem) });
+                reactorJunkLoss = junkLoss == null ? null :
+                    (Func<GameItem, int>)Delegate.CreateDelegate(typeof(Func<GameItem, int>), junkLoss);
                 Patch(patches, nameof(GameItem.MayTarget), nameof(MayTarget));
                 Patch(patches, nameof(GameItem.CanTarget), nameof(CanTarget));
                 Patch(patches, nameof(GameItem.Target), nameof(Target));
@@ -122,31 +130,12 @@ namespace ArtisanWorkshop
             return !usedContents;
         }
 
-        private static bool CanUseEntry(GameItem pack, SealedPacks.SealedEntry entry, GameItem target)
-        {
-            if (entry.Quantity <= 0 || entry.UnitCount <= 0) return false;
-            if (target.IsID(PackagingMachine.Id))
-                return PackagingMachine.CanUseSealedUpgradeMaterial(target, entry);
-
-            switch (entry.Identifier)
-            {
-                case "scrap_metal":
-                    return !target.IsID("small_bottled_water") && MaterialDirectory.CanScrapMetalTargetItem(pack, target);
-                case "junk":
-                    return ReactorHelper.CanRepair(target);
-                case "common_electronic":
-                    return ModuleHelper.CanElectronicPartTarget(pack, target);
-                case "metal_ingot":
-                    return MaterialDirectory.CanIngotTarget(pack, target);
-                default:
-                    return false;
-            }
-        }
-
         private static bool CanUseSealedOn(GameItem item, GameItem target)
         {
-            if (!ModEntry.Enabled || SaveManager.IsDecoding || !IsLive(item) || item.parentInventory == null ||
-                !SealedPacks.IsRegisteredSealedId(item.identifier) || item.forceDisableUse || !IsLive(target) ||
+            if (!ModEntry.Enabled || SaveManager.IsDecoding || !IsLive(target) ||
+                (!target.IsID(PackagingMachine.Id) && !ReactorHelper.IsReactor(target)) ||
+                !IsLive(item) || item.parentInventory == null ||
+                !SealedPacks.IsRegisteredSealedId(item.identifier) || item.forceDisableUse ||
                 !GeneralHelper.IsItemEffectivelyOwned(item) || !GeneralHelper.IsItemEffectivelyOwned(target))
                 return false;
             for (GameItem parent = target; parent != null; parent = parent.parentInventory?.GetParentItem())
@@ -158,8 +147,16 @@ namespace ArtisanWorkshop
         {
             if (!CanUseSealedOn(item, target) || !SealedPacks.TryGetPayload(item, out var payload)) return false;
             foreach (var entry in payload.Entries)
-                if (CanUseEntry(item, entry, target)) return true;
+                if (CanUseEntry(target, entry)) return true;
             return false;
+        }
+
+        private static bool CanUseEntry(GameItem target, SealedPacks.SealedEntry entry)
+        {
+            if (entry.Quantity <= 0 || entry.UnitCount <= 0 || entry.Descendants != null) return false;
+            if (target.IsID(PackagingMachine.Id)) return PackagingMachine.CanUseSealedUpgradeMaterial(target, entry);
+            return reactorRepaired != null && (entry.Identifier == "scrap_metal" || entry.Identifier == "junk") &&
+                ReactorHelper.CanRepair(target);
         }
 
         private static bool UseSealed(GameItem item, GameItem target)
@@ -167,43 +164,32 @@ namespace ArtisanWorkshop
             if (!CanUseSealedOn(item, target) || !MachinePackInput.TryOpen(item, out var pack)) return false;
             foreach (var entry in pack.Entries)
             {
-                if (!CanUseEntry(item, entry, target)) continue;
+                if (!CanUseEntry(target, entry)) continue;
                 if (target.IsID(PackagingMachine.Id))
-                {
                     PackagingMachine.UseSealedUpgradeMaterial(target, pack, entry);
-                    return true;
-                }
-
-                // Original device actions consume or inspect a GameItem. Restore only the selected entry on drop.
-                GameItem restored = SealedPacks.InstantiateEntry(entry);
-                if (!(restored is GameItemElement probe))
-                {
-                    restored?.Destroy();
-                    continue;
-                }
-                try
-                {
-                    if (!probe.MayTarget(target) || !probe.CanTarget(target)) continue;
-                    int before = probe.unitCount;
-                    try
-                    {
-                        ItemBehaviourManager.current?.Target(probe, target);
-                        if (!probe.IsDestroyed() && IsLive(target) && probe.MayTarget(target) && probe.CanTarget(target))
-                            probe.Target(target);
-                    }
-                    finally
-                    {
-                        pack.SettleProbe(entry, probe, before);
-                        pack.Finish();
-                    }
-                    return true;
-                }
-                finally
-                {
-                    if (!probe.IsDestroyed()) probe.Destroy();
-                }
+                else
+                    RepairReactor(target, pack, entry);
+                return true;
             }
             return false;
+        }
+
+        private static void RepairReactor(GameItem reactor, MachinePackInput pack, SealedPacks.SealedEntry entry)
+        {
+            // RepairWithScrap/Junk only use the source to destroy it. Reuse the original
+            // repair gate and repair callback, and deduct the selected record in its place.
+            bool junk = entry.Identifier == "junk";
+            int max = ReactorHelper.GetMaxIntegrity(reactor);
+            if (junk)
+            {
+                max = Math.Max(0, max - (reactorJunkLoss?.Invoke(reactor) ?? 5));
+                reactor.ModifyTag("REACTOR_MAX_INTEGRITY_INT", state => state.Enable().SetInt(max));
+            }
+            int integrity = Math.Min(max, ReactorHelper.GetIntegrity(reactor) + (junk ? 30 : 60));
+            reactor.ModifyTag("REACTOR_INTEGRITY_INT", state => state.Enable().SetInt(integrity));
+            pack.Consume(entry, 1);
+            pack.Finish();
+            reactorRepaired();
         }
     }
 }

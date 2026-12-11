@@ -1,9 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 
 namespace ArtisanWorkshop
@@ -13,27 +13,16 @@ namespace ArtisanWorkshop
         private const string PatchId = ModEntry.Id + ".pack_recycler";
         private static Harmony harmony;
         private static MethodInfo findRecipe;
-        private static ConditionalWeakTable<SealedPacks.SealedPayload, Admission> admissions =
-            new ConditionalWeakTable<SealedPacks.SealedPayload, Admission>();
+        private static MethodInfo nativePortion;
+        private static Func<GameItem, object> nativeFindRecipe;
         [ThreadStatic] private static Cycle current;
-
-        private sealed class Admission
-        {
-            internal string SerializedPayload;
-            internal bool Allowed;
-        }
 
         private sealed class Cycle
         {
-            internal readonly List<Ingredient> Ingredients = new List<Ingredient>();
-        }
-
-        private sealed class Ingredient
-        {
-            internal GameItemElement Item;
-            internal MachinePackInput Pack;
-            internal SealedPacks.SealedEntry Entry;
-            internal int InitialUnits;
+            internal GameItem Shell;
+            internal object Recipe;
+            internal int Units;
+            internal int Consumed;
         }
 
         internal static void Install()
@@ -52,12 +41,16 @@ namespace ArtisanWorkshop
                 enter == null || !enter.IsStatic || enter.ReturnType != typeof(bool) ||
                 findRecipe == null || !findRecipe.IsStatic || findRecipe.ReturnType.IsValueType) return;
 
+            nativeFindRecipe = (Func<GameItem, object>)Delegate.CreateDelegate(typeof(Func<GameItem, object>), findRecipe);
+            nativePortion = ModReflect.Target(recycler, "GetPortion", new[] { findRecipe.ReturnType, typeof(GameItem) }) as MethodInfo;
+            if (nativePortion == null || !nativePortion.IsStatic || nativePortion.ReturnType != typeof((int, int))) return;
+
             var patches = new Harmony(PatchId);
             try
             {
                 patches.Patch(run, prefix: Hook(nameof(Begin)), transpiler: Hook(nameof(ExpandInput)),
                     finalizer: Hook(nameof(End)));
-                patches.Patch(enter, postfix: Hook(nameof(AllowSealedInput)));
+                patches.Patch(enter, prefix: Hook(nameof(AllowSealedInput)));
                 harmony = patches;
             }
             catch
@@ -71,7 +64,6 @@ namespace ArtisanWorkshop
         {
             harmony?.UnpatchAll(PatchId);
             harmony = null;
-            admissions = new ConditionalWeakTable<SealedPacks.SealedPayload, Admission>();
         }
 
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(PackRecycler), name);
@@ -109,7 +101,7 @@ namespace ArtisanWorkshop
                 !IsCall(code[addresses[2] + 2], typeof(IDisposable), nameof(IDisposable.Dispose), typeof(void)))
                 throw new InvalidOperationException("Recycler night input iteration has changed.");
 
-            // The native foreach still controls ordering and disposal. Only materialize an entry when it reaches that item.
+            // Use the existing shell as an iteration marker; the native loop still controls power, yield and output.
             var lazy = generator.DeclareLocal(typeof(IEnumerator<GameItem>));
             Rewrite(code[first], OpCodes.Call, AccessTools.Method(typeof(PackRecycler), nameof(EnumerateInput)));
             Rewrite(code[first + 1], OpCodes.Nop);
@@ -119,7 +111,22 @@ namespace ArtisanWorkshop
             Rewrite(code[addresses[0] + 1], OpCodes.Call, AccessTools.Method(typeof(PackRecycler), nameof(ReadCurrent)));
             Rewrite(code[addresses[1] + 1], OpCodes.Call, AccessTools.Method(typeof(PackRecycler), nameof(MoveNext)));
             Rewrite(code[addresses[2] + 1], OpCodes.Nop);
+            ReplaceCall(findRecipe, nameof(FindInputRecipe), findRecipe.ReturnType);
+            ReplaceCall(AccessTools.PropertyGetter(typeof(GameItem), nameof(GameItem.unitCount)), nameof(GetInputUnits));
+            ReplaceCall(AccessTools.Method(typeof(GraphUtils), nameof(GraphUtils.TryDestroyAll),
+                new[] { typeof(List<GameItem>), typeof(int) }), nameof(ConsumeInput));
+            ReplaceCall(nativePortion, nameof(ReadPortion));
             return code;
+
+            void ReplaceCall(MethodInfo method, string wrapper, Type cast = null)
+            {
+                var matched = method == null ? null : code.Where(instruction => instruction.Calls(method)).ToList();
+                if (matched?.Count != 1)
+                    throw new InvalidOperationException("Recycler night input call has changed: " + wrapper);
+                Rewrite(matched[0], OpCodes.Call, AccessTools.Method(typeof(PackRecycler), wrapper));
+                if (cast != null) code.Insert(code.IndexOf(matched[0]) + 1, new CodeInstruction(OpCodes.Castclass, cast));
+            }
+
         }
 
         private static bool IsCall(CodeInstruction instruction, Type type, string name, Type returns) =>
@@ -143,32 +150,29 @@ namespace ArtisanWorkshop
             current = ModEntry.Enabled && !SaveManager.IsDecoding ? new Cycle() : null;
         }
 
-        private static Exception End(Exception __exception, Cycle __state)
+        private static void End(Cycle __state) => current = __state;
+
+        private static bool IsCurrentShell(GameItem item) => item != null && ReferenceEquals(current?.Shell, item);
+
+        private static object FindInputRecipe(GameItem item) =>
+            IsCurrentShell(item) ? current.Recipe : nativeFindRecipe(item);
+
+        private static int GetInputUnits(GameItem item) =>
+            IsCurrentShell(item) ? current.Units : item.unitCount;
+
+        private static (int part, int whole) ReadPortion(object recipe, GameItem item) =>
+            IsCurrentShell(item) ? (1, 1) : ((int, int))nativePortion.Invoke(null, new[] { recipe, item });
+
+        private static int ConsumeInput(List<GameItem> items, int count)
         {
-            var completed = current;
-            current = __state;
-            if (completed == null) return __exception;
-            var changed = new HashSet<MachinePackInput>();
-            try
-            {
-                foreach (var part in completed.Ingredients)
-                {
-                    part.Pack.SettleProbe(part.Entry, part.Item, part.InitialUnits);
-                    changed.Add(part.Pack);
-                }
-                foreach (var pack in changed) pack.Finish();
-            }
-            finally
-            {
-                foreach (var part in completed.Ingredients)
-                    if (!part.Item.IsDestroyed()) part.Item.Destroy();
-            }
-            return __exception;
+            if (items.Count != 1 || !IsCurrentShell(items[0])) return GraphUtils.TryDestroyAll(items, count);
+            current.Consumed += count;
+            return 0;
         }
 
         private static IEnumerator<GameItem> EnumerateInput(GameInventory inventory)
         {
-            var items = inventory.childItems;
+            var items = inventory.childItems.ToList();
             if (current == null || !items.Any(item => item != null && SealedPacks.IsRegisteredSealedId(item.identifier)))
                 return items.GetEnumerator();
             return ExpandAtUse(items, current).GetEnumerator();
@@ -178,73 +182,69 @@ namespace ArtisanWorkshop
         {
             foreach (GameItem item in items)
             {
-                if (!MachinePackInput.TryOpen(item, out var pack))
+                if (item == null || !SealedPacks.IsRegisteredSealedId(item.identifier))
                 {
                     yield return item;
                     continue;
                 }
-                foreach (var entry in pack.Entries)
+                if (!MachinePackInput.TryOpen(item, out var pack)) continue;
+                try
                 {
-                    if (entry.Quantity <= 0 || !TryCreateRecyclable(entry, out var next)) continue;
-                    for (int i = 0; i < entry.Quantity; i++)
+                    foreach (var entry in pack.Entries.ToArray())
                     {
-                        if (i > 0)
+                        object recipe = FindStoredRecipe(entry);
+                        if (recipe == null) continue;
+                        cycle.Shell = item;
+                        cycle.Recipe = recipe;
+                        cycle.Units = (int)Math.Min(int.MaxValue, (long)entry.Quantity * entry.UnitCount);
+                        cycle.Consumed = 0;
+                        try
                         {
-                            GameItem restored = SealedPacks.InstantiateEntry(entry);
-                            next = restored as GameItemElement;
-                            if (next == null)
-                            {
-                                restored?.Destroy();
-                                break;
-                            }
+                            yield return item;
                         }
-                        cycle.Ingredients.Add(new Ingredient { Item = next, Pack = pack, Entry = entry, InitialUnits = next.unitCount });
-                        yield return next;
+                        finally
+                        {
+                            cycle.Shell = null;
+                            pack.ConsumeUnits(entry, cycle.Consumed);
+                        }
                     }
+                }
+                finally
+                {
+                    pack.Finish();
                 }
             }
         }
 
-        private static void AllowSealedInput(GameItem __0, GameInventory __1, ref bool __result)
+        private static bool AllowSealedInput(GameItem __0, ref bool __result)
         {
-            if (__result || !ModEntry.Enabled || SaveManager.IsDecoding || __0 == null ||
-                !GeneralHelper.IsItemOwned(__0) || !SealedPacks.IsRegisteredSealedId(__0.identifier) ||
-                !SealedPacks.TryGetPayload(__0, out var payload)) return;
-            string raw = __0.GetTagReadonly(SealedPacks.PayloadTag).GetString();
-            var admission = admissions.GetValue(payload, _ => new Admission());
-            if (ReferenceEquals(admission.SerializedPayload, raw) ||
-                string.Equals(admission.SerializedPayload, raw, StringComparison.Ordinal))
-            {
-                __result = admission.Allowed;
-                return;
-            }
-            bool allowed = false;
-            foreach (var entry in payload.Entries)
-            {
-                if (entry.Quantity <= 0 || !TryCreateRecyclable(entry, out var probe)) continue;
-                probe.Destroy();
-                allowed = true;
-                break;
-            }
-            admission.SerializedPayload = raw;
-            admission.Allowed = __result = allowed;
+            if (!ModEntry.Enabled || SaveManager.IsDecoding || __0 == null ||
+                !SealedPacks.IsRegisteredSealedId(__0.identifier)) return true;
+            __result = GeneralHelper.IsItemOwned(__0) && MachinePackInput.TryRead(__0, out var pack) &&
+                pack.Any(_ => false, entry => FindStoredRecipe(entry) != null);
+            return false;
         }
 
-        private static bool TryCreateRecyclable(SealedPacks.SealedEntry entry, out GameItemElement probe)
+        private static object FindStoredRecipe(SealedPacks.SealedEntry entry)
         {
-            GameItem item = SealedPacks.InstantiateEntry(entry);
-            probe = null;
-            try
+            if (entry.Quantity <= 0 || entry.UnitCount <= 0 || entry.Descendants != null ||
+                !MachinePackInput.TryGetStoredTag(entry, "RELOAD_COMPONENT_TAG", out var reload) ||
+                reload?.Enabled == true) return null;
+            string id = entry.Identifier == "glass_shard_shiv" ? "glass_shard" : entry.Identifier;
+            if (id != "glass_shard" && id != "junk") return null;
+            if (!(ModReflect.GetStatic(findRecipe.DeclaringType, "Recipes") is IEnumerable recipes)) return null;
+            foreach (object recipe in recipes)
             {
-                if (!(item is GameItemElement element) || findRecipe.Invoke(null, new object[] { item }) == null)
-                    return false;
-                probe = element;
-                return true;
+                // These two audited native predicates only compare identifiers. Any earlier unknown
+                // predicate could win against the same entry, so leave the material untouched.
+                if (recipe == null || !(ModReflect.Get(recipe, "accepts") is Delegate accepts) ||
+                    accepts.GetInvocationList().Length != 1 ||
+                    accepts.Method.DeclaringType?.DeclaringType != findRecipe.DeclaringType) return null;
+                string nativeId = ModReflect.Get(recipe, "id") as string;
+                if (nativeId != "glass_shard" && nativeId != "junk") return null;
+                if (nativeId == id) return ModReflect.Get(recipe, "portion") == null ? recipe : null;
             }
-            finally
-            {
-                if (probe == null) item?.Destroy();
-            }
+            return null;
         }
     }
 }

@@ -40,7 +40,7 @@ namespace ArtisanWorkshop
         internal static bool IsFeedablePack(GameItem item)
         {
             return MachinePackInput.TryRead(item, out var input) &&
-                input.Any(child => child.IsTag("CALORIE_VALUE_TAG"), entry => entry.HasTag("CALORIE_VALUE_TAG"));
+                input.Any(child => child.IsTag("CALORIE_VALUE_TAG"), entry => TryReadFood(entry, out _, out _, out _));
         }
 
         private static void AllowFeedablePacksInDispenser(GameItem __result)
@@ -62,11 +62,19 @@ namespace ArtisanWorkshop
         {
             if (blendingPack || !ModEntry.Enabled || __0 == null || __1 == null) return true;
             if (!MachinePackInput.TryRead(__1, out var input)) return true;
+            if (input.Contents != null)
+            {
+                __result = BlendContainerPack(__0, __1, input.Contents);
+                return false;
+            }
+            if (!MachinePackInput.TryOpen(__1, out input))
+            {
+                __result = false;
+                return false;
+            }
             try
             {
-                __result = input.Contents != null
-                    ? BlendContainerPack(__0, __1, input.Contents)
-                    : BlendSealedPack(__0, input);
+                __result = BlendSealedPack(__0, input);
                 return false;
             }
             finally
@@ -107,55 +115,53 @@ namespace ArtisanWorkshop
             bool anyBlended = false;
             foreach (var entry in input.Entries)
             {
-                if (entry.Quantity <= 0 || entry.Descendants != null || !entry.HasTag("CALORIE_VALUE_TAG")) continue;
-
-                int calories = 0;
-                string tagName = null;
-                string prionTag = null;
-                GameItem probe = null;
-                try
+                if (!TryReadFood(entry, out int calories, out string bucket, out string prion)) continue;
+                while (entry.Quantity > 0)
                 {
-                    probe = SealedPacks.InstantiateEntry(entry, isOwned: true);
-                    if (probe == null || !probe.IsTag("CALORIE_VALUE_TAG")) continue;
-                    calories = probe.GetTagReadonly("CALORIE_VALUE_TAG").GetInt();
-                    if (calories <= 0) continue;
-
-                    string meatType = probe.GetTagReadonly("MEAT_TYPE_TAG").GetString();
-                    bool knownSpecies = !string.IsNullOrEmpty(meatType) && AnimalSpecies.All.ContainsKey(meatType);
-                    tagName = knownSpecies
-                        ? MachineFeedDispenser.GetStoredTag(meatType)
-                        : (FoodItemHelper.IsMeatFood(probe) ? MachineFeedDispenser.STORED_MEAT_KEY : MachineFeedDispenser.STORED_OTHER_KEY);
-                    if (GutterflowPelletHelper.IsPellet(probe))
-                        tagName = MachineFeedDispenser.STORED_PELLET_KEY;
-                    if (IndustrialFishFeedHelper.IsFeed(probe))
-                        tagName = MachineFeedDispenser.STORED_INDUSTRIAL_FEED_KEY;
-                    if (probe.IsTag("ANIMAL_PRION_TAG") && knownSpecies)
-                        prionTag = MachineFeedDispenser.GetPrionStoredTag(meatType);
+                    int currentKcal = machine.GetTagReadonly(MachineFeedDispenser.STORED_KCAL_TAG).GetInt();
+                    if (currentKcal + calories > MachineFeedDispenser.MAX_KCAL) break;
+                    int bucketCurrent = machine.GetTagReadonly(bucket).GetInt();
+                    machine.ModifyTag(bucket, state => state.Enable().SetInt(bucketCurrent + calories));
+                    if (prion != null) machine.EnableTag(prion);
+                    machine.ModifyTag(MachineFeedDispenser.STORED_KCAL_TAG, state => state.SetInt(currentKcal + calories));
+                    input.Consume(entry, 1);
+                    anyBlended = true;
                 }
-                finally
-                {
-                    probe?.Destroy();
-                }
-
-                int currentKcal = machine.GetTagReadonly(MachineFeedDispenser.STORED_KCAL_TAG).GetInt();
-                int freeKcal = MachineFeedDispenser.MAX_KCAL - currentKcal;
-                if (freeKcal < calories) continue;
-
-                int take = Math.Min(entry.Quantity, freeKcal / calories);
-                if (take <= 0) continue;
-
-                int addedKcal = calories * take;
-                int bucketCurrent = machine.GetTagReadonly(tagName).GetInt();
-                machine.ModifyTag(tagName, state => state.Enable().SetInt(bucketCurrent + addedKcal));
-                if (prionTag != null)
-                    machine.EnableTag(prionTag);
-                machine.ModifyTag(MachineFeedDispenser.STORED_KCAL_TAG, state => state.SetInt(currentKcal + addedKcal));
-
-                input.Consume(entry, take);
-                anyBlended = true;
             }
 
             return anyBlended;
+        }
+
+        private static bool TryReadFood(SealedPacks.SealedEntry entry, out int calories, out string bucket, out string prion)
+        {
+            calories = 0;
+            bucket = prion = null;
+            if (entry.Quantity <= 0 || entry.Descendants != null ||
+                !MachinePackInput.TryGetStoredTag(entry, "CALORIE_VALUE_TAG", out var kcal) || kcal?.Enabled != true ||
+                !MachinePackInput.TryGetStoredTag(entry, "MEAT_TYPE_TAG", out var species) ||
+                !MachinePackInput.TryGetStoredTag(entry, "GUTTERFLOW_PELLET_TAG", out var pellet) ||
+                !MachinePackInput.TryGetStoredTag(entry, "INDUSTRIAL_FISH_FEED_TAG", out var industrial)) return false;
+
+            calories = kcal.IntValue;
+            string meatType = species?.StringValue;
+            bool hasMeatType = !string.IsNullOrEmpty(meatType);
+            bool knownSpecies = hasMeatType && AnimalSpecies.All.ContainsKey(meatType);
+            if (knownSpecies)
+            {
+                if (!MachinePackInput.TryGetStoredTag(entry, "ANIMAL_PRION_TAG", out var prionTag)) return false;
+                if (prionTag?.Enabled == true) prion = MachineFeedDispenser.GetPrionStoredTag(meatType);
+            }
+
+            if (industrial?.Enabled == true) bucket = MachineFeedDispenser.STORED_INDUSTRIAL_FEED_KEY;
+            else if (pellet?.Enabled == true) bucket = MachineFeedDispenser.STORED_PELLET_KEY;
+            else if (knownSpecies) bucket = MachineFeedDispenser.GetStoredTag(meatType);
+            else if (hasMeatType) bucket = MachineFeedDispenser.STORED_MEAT_KEY;
+            else
+            {
+                if (!MachinePackInput.TryGetStoredTag(entry, "MEAT_FOOD_TAG", out var meat)) return false;
+                bucket = meat?.Enabled == true ? MachineFeedDispenser.STORED_MEAT_KEY : MachineFeedDispenser.STORED_OTHER_KEY;
+            }
+            return true;
         }
     }
 }

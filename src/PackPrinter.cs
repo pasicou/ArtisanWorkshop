@@ -17,6 +17,11 @@ namespace ArtisanWorkshop
         private static Action<GameItem, GameItem, List<GameItem>> captureQuality;
         private static Func<GameItem, string, int> nativeUnits;
         private static Func<GameItem, string, int> nativeUses;
+        private static Dictionary<string, int> nativePartCounts;
+        private static Dictionary<string, int> nativeQualityBonuses;
+        private static Func<GameItem, string, int> nativeReloadUnits;
+        private static Func<GameItem, int> nativeDefaultReloadUnits;
+        private static MethodInfo nativeCapture;
         [ThreadStatic] private static Cycle current;
 
         private sealed class Cycle
@@ -33,6 +38,21 @@ namespace ArtisanWorkshop
             internal GameItem Native;
             internal MachinePackInput Pack;
             internal SealedPacks.SealedEntry Entry;
+
+            internal bool TryGetPurity(out bool enabled, out string purity)
+            {
+                const string tag = "INGOT_PURITY_TAG";
+                if (Native != null)
+                {
+                    enabled = Native.IsTag(tag);
+                    purity = enabled ? IngotPurityHelper.GetPurity(Native) : null;
+                    return true;
+                }
+                bool known = MachinePackInput.TryGetStoredTag(Entry, tag, out var stored);
+                enabled = stored?.Enabled == true;
+                purity = stored?.StringValue;
+                return known;
+            }
         }
 
         internal static void Install()
@@ -52,12 +72,22 @@ namespace ArtisanWorkshop
 
                 captureQuality = (Action<GameItem, GameItem, List<GameItem>>)Delegate.CreateDelegate(
                     typeof(Action<GameItem, GameItem, List<GameItem>>), quality);
+                nativeCapture = quality;
                 var countSignature = new[] { typeof(GameItem), typeof(string) };
                 var compactor = ModReflect.FindType("MaterialCompactorHelper");
                 nativeUnits = compactor == null
                     ? null
                     : BindCount(ModReflect.Target(compactor, "UnitsOf", countSignature) as MethodInfo);
                 nativeUses = BindCount(AccessTools.Method(typeof(MachineProgressHelper), "UsesOf", countSignature));
+                nativePartCounts = GetPurityTable("GUN_PART_COUNT_BY_PURITY");
+                nativeQualityBonuses = GetPurityTable("INGOT_QUALITY_BONUS");
+                var ammoPress = ModReflect.FindType("AmmoPressHelper");
+                nativeReloadUnits = ammoPress == null ? null :
+                    BindCount(ModReflect.Target(ammoPress, "GetChipUnitsForPurity", countSignature) as MethodInfo);
+                var defaultReload = ammoPress == null ? null :
+                    ModReflect.Target(ammoPress, "GetChipUnits", new[] { typeof(GameItem) }) as MethodInfo;
+                nativeDefaultReloadUnits = defaultReload == null ? null :
+                    (Func<GameItem, int>)Delegate.CreateDelegate(typeof(Func<GameItem, int>), defaultReload);
                 var cycle = WorkshopChemistry.FindCallbackWithCall(factory, quality);
                 patches.Patch(get, prefix: Hook(nameof(SelectIngredients)));
                 patches.Patch(cycle, prefix: Hook(nameof(Begin)), transpiler: Hook(nameof(ScopeIngredientCalls)),
@@ -88,6 +118,9 @@ namespace ArtisanWorkshop
 
         private static MethodInfo ProgressMethod(string name) =>
             AccessTools.Method(typeof(MachineProgressHelper), name, IngredientSignature);
+
+        private static Dictionary<string, int> GetPurityTable(string name) =>
+            AccessTools.Field(typeof(MachinePrinter), name)?.GetValue(null) as Dictionary<string, int>;
 
         private static IEnumerable<CodeInstruction> ScopeIngredientCalls(IEnumerable<CodeInstruction> instructions)
         {
@@ -128,7 +161,8 @@ namespace ArtisanWorkshop
         {
             if (!(MachineHelper.GetBodyStorage(__result, 2) is GameInventory input)) return;
             var native = input.mayInventoryAddItemFunc;
-            input.mayInventoryAddItemFunc = (item, inventory) => native?.Invoke(item, inventory) == true ||
+            input.mayInventoryAddItemFunc = (item, inventory) =>
+                (native != null && native.InvokeAllReduce(item, inventory, InvokeFuncExtensions.BoolReduceOR)) ||
                 (ModEntry.Enabled && item != null && GeneralHelper.IsItemOwned(__result, item) &&
                  SealedPacks.IsRegisteredSealedId(item.identifier) &&
                  SealedPacks.TryGetItemCount(item, out int count) && count > 0);
@@ -139,6 +173,9 @@ namespace ArtisanWorkshop
             if (current == null || !chip.IsTag("PROGRESS_ITEM_USE_ADDITIONAL_ITEMS") ||
                 !tray.Any(item => item != null && SealedPacks.IsRegisteredSealedId(item.identifier)))
                 return MachineProgressHelper.HasRequiredAdditionalItems(chip, tray);
+            current.Chip = null;
+            current.Tray = null;
+            current.Selection.Clear();
 
             const string typeCountTag = "REQUIRED_ITEM_TYPE_COUNT_TAG";
             int count = chip.IsTag(typeCountTag) ? chip.GetTagReadonly(typeCountTag).GetInt() : 0;
@@ -181,7 +218,8 @@ namespace ArtisanWorkshop
                     if (pack == null) continue;
                     foreach (var entry in pack.Entries)
                     {
-                        if (entry.Identifier != id || needed == 0) continue;
+                        if (entry.Identifier != id || entry.Descendants != null || entry.UnitCount <= 0 || needed == 0)
+                            continue;
                         selectedEntries.TryGetValue(entry, out int used);
                         take = Math.Min(needed, Math.Max(0, entry.Quantity - used));
                         for (int unit = 0; unit < take; unit++)
@@ -193,8 +231,15 @@ namespace ArtisanWorkshop
                 if (needed > 0) return false;
             }
             if (selectedEntries.Count == 0) return MachineProgressHelper.HasRequiredAdditionalItems(chip, tray);
+            if (Harmony.GetPatchInfo(nativeCapture) is Patches owner && owner.Owners.Any(id => id != PatchId))
+                return MachineProgressHelper.HasRequiredAdditionalItems(chip, tray);
             if (current.Selection.Any(ingredient => ingredient.Native != null && packs.ContainsKey(ingredient.Native)))
                 return MachineProgressHelper.HasRequiredAdditionalItems(chip, tray);
+            if (ReadsPurity(chip) && !current.Selection.All(ingredient => ingredient.TryGetPurity(out _, out _)))
+                return false;
+            if ((chip.IsTag("PRINTER_GUN_PART_CHIP_TAG") && nativePartCounts == null) ||
+                (UsesAveragePurity(chip) && nativeQualityBonuses == null) ||
+                (IsScaledReload(chip) && (nativeReloadUnits == null || nativeDefaultReloadUnits == null))) return false;
             current.Chip = chip;
             current.Tray = tray.ToArray();
             return true;
@@ -218,41 +263,52 @@ namespace ArtisanWorkshop
                 captureQuality(printer, chip, tray);
                 return;
             }
-            Dictionary<SealedPacks.SealedEntry, GameItem> temporary = null;
-            var selected = new List<GameItem>(current.Selection.Count);
-            bool readsPurity = chip.IsTag("PRINTER_GUN_PART_CHIP_TAG") ||
-                chip.IsTag("PRINTER_MELEE_CHIP_TAG") || chip.IsTag("PRINTER_FRAME_CHIP_TAG") ||
-                (chip.IsTag("PRINTER_RELOAD_CHIP_TAG") && chip.IsTag("RELOAD_CHIP_INGOT_SCALED_TAG"));
-            try
+            if (!IsScaledReload(chip) && !chip.IsTag("PRINTER_GUN_PART_CHIP_TAG") && !UsesAveragePurity(chip))
             {
-                foreach (Ingredient ingredient in current.Selection)
+                WithNativeSelection(tray, () => captureQuality(printer, chip, tray));
+                return;
+            }
+
+            string firstPurity = null;
+            bool hasFirst = false;
+            int bonus = 0;
+            int count = 0;
+            foreach (Ingredient ingredient in current.Selection)
+            {
+                if (!ingredient.TryGetPurity(out bool enabled, out string purity) || !enabled) continue;
+                if (!hasFirst)
                 {
-                    if (ingredient.Native != null) selected.Add(ingredient.Native);
-                    else if (readsPurity && ingredient.Entry.HasTag("INGOT_PURITY_TAG"))
-                    {
-                        temporary ??= new Dictionary<SealedPacks.SealedEntry, GameItem>();
-                        if (!temporary.TryGetValue(ingredient.Entry, out GameItem probe))
-                        {
-                            probe = SealedPacks.InstantiateEntry(ingredient.Entry);
-                            if (probe == null) throw new InvalidOperationException("Printer could not restore a selected ingot.");
-                            temporary.Add(ingredient.Entry, probe);
-                        }
-                        // The native quality calculation reads only the tag, but counts each selected share.
-                        selected.Add(probe);
-                    }
+                    firstPurity = purity;
+                    hasFirst = true;
                 }
-                current.ActiveTray = tray;
-                current.ActiveSelection = selected;
-                captureQuality(printer, chip, tray);
+                if (UsesAveragePurity(chip) && purity != null && nativeQualityBonuses.TryGetValue(purity, out int value))
+                {
+                    bonus += value;
+                    count++;
+                }
             }
-            finally
+            if (chip.IsTag("PRINTER_RELOAD_CHIP_TAG") && nativeDefaultReloadUnits != null)
             {
-                current.ActiveTray = null;
-                current.ActiveSelection = null;
-                if (temporary != null)
-                    foreach (GameItem probe in temporary.Values) probe.Destroy();
+                int units = IsScaledReload(chip) && hasFirst
+                    ? nativeReloadUnits(chip, firstPurity) : nativeDefaultReloadUnits(chip);
+                printer.ModifyTag("PRINTER_RELOAD_UNITS_INT", state => state.Enable().SetInt(units));
             }
+            if (chip.IsTag("PRINTER_GUN_PART_CHIP_TAG"))
+            {
+                int parts = firstPurity != null && nativePartCounts.TryGetValue(firstPurity, out int value) ? value : 3;
+                printer.ModifyTag("PRINTER_GUN_PART_COUNT_INT", state => state.Enable().SetInt(parts));
+            }
+            printer.ModifyTag("PRINTER_INGOT_QUALITY_BONUS_INT", state => state.Enable().SetInt(count > 0 ? bonus / count : 0));
         }
+
+        private static bool IsScaledReload(GameItem chip) =>
+            chip.IsTag("PRINTER_RELOAD_CHIP_TAG") && chip.IsTag("RELOAD_CHIP_INGOT_SCALED_TAG");
+
+        private static bool UsesAveragePurity(GameItem chip) =>
+            chip.IsTag("PRINTER_MELEE_CHIP_TAG") || chip.IsTag("PRINTER_FRAME_CHIP_TAG");
+
+        private static bool ReadsPurity(GameItem chip) =>
+            chip.IsTag("PRINTER_GUN_PART_CHIP_TAG") || UsesAveragePurity(chip) || IsScaledReload(chip);
 
         private static void Consume(GameItem chip, List<GameItem> tray)
         {
@@ -261,17 +317,7 @@ namespace ArtisanWorkshop
                 MachineProgressHelper.ConsumeRequiredAdditionalItems(chip, tray);
                 return;
             }
-            try
-            {
-                current.ActiveTray = tray;
-                current.ActiveSelection = current.Selection.Where(part => part.Native != null).Select(part => part.Native).ToList();
-                MachineProgressHelper.ConsumeRequiredAdditionalItems(chip, tray);
-            }
-            finally
-            {
-                current.ActiveTray = null;
-                current.ActiveSelection = null;
-            }
+            WithNativeSelection(tray, () => MachineProgressHelper.ConsumeRequiredAdditionalItems(chip, tray));
             var touched = new HashSet<MachinePackInput>();
             foreach (Ingredient ingredient in current.Selection)
             {
@@ -280,6 +326,21 @@ namespace ArtisanWorkshop
                 ingredient.Pack.Consume(ingredient.Entry, 1);
             }
             foreach (MachinePackInput pack in touched) pack.Finish();
+        }
+
+        private static void WithNativeSelection(List<GameItem> tray, Action perform)
+        {
+            try
+            {
+                current.ActiveTray = tray;
+                current.ActiveSelection = current.Selection.Where(part => part.Native != null).Select(part => part.Native).ToList();
+                perform();
+            }
+            finally
+            {
+                current.ActiveTray = null;
+                current.ActiveSelection = null;
+            }
         }
     }
 }
