@@ -135,7 +135,7 @@ namespace ArtisanWorkshop
             int requiredOre = blast ? 3 : 2;
             // The native furnace takes the last items after appending ores to scrap metal.
             if (input == null || output == null ||
-                PackFurnace.FindIngredients(input, item => item.identifier == "common_ore").Count < requiredOre) return;
+                PackFurnace.CountOre(input) < requiredOre) return;
 
             __state = new FurnaceCycle
             {

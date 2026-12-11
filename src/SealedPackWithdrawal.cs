@@ -107,6 +107,24 @@ namespace ArtisanWorkshop
         internal static int GetOccupiedCells(SealedEntry entry, bool allowFactory = true)
         {
             if (entry.OccupiedCells > 0) return entry.OccupiedCells;
+            if (!allowFactory)
+            {
+                SealedShape saved = entry.ModifiedShape ?? entry.Shape;
+                if (saved == null || saved.Width <= 0 || saved.Height <= 0) return 0;
+                long size = (long)saved.Width * saved.Height;
+                int area = 0;
+                if (saved.Cells?.LongLength == size)
+                {
+                    foreach (byte cell in saved.Cells)
+                        if (cell == 1) area++;
+                }
+                else if (entry.ModifiedShape == null && saved.Cells == null && saved.Data?.Length == size)
+                {
+                    foreach (char cell in saved.Data)
+                        if (cell == '1') area++;
+                }
+                return area;
+            }
             try
             {
                 GridShape shape = GetEntryShape(entry, allowFactory);
@@ -118,15 +136,8 @@ namespace ArtisanWorkshop
             }
         }
 
-        internal static (string Id, string Atlas, string Sprite, int Cells) GetSpecification(SealedEntry entry)
-        {
-            int cells = GetOccupiedCells(entry);
-            if (!string.IsNullOrEmpty(entry.SpriteAtlasPath) && !string.IsNullOrEmpty(entry.SpritePath))
-                return (entry.Identifier, entry.SpriteAtlasPath, entry.SpritePath, cells);
-
-            var defaults = GetBaseline(entry.Identifier);
-            return (entry.Identifier, defaults?.SpriteAtlasPath, defaults?.SpritePath, cells);
-        }
+        internal static (string Id, string Atlas, string Sprite, int Cells) GetSpecification(SealedEntry entry) =>
+            (entry.Identifier, entry.SpriteAtlasPath, entry.SpritePath, GetOccupiedCells(entry, allowFactory: false));
 
         private static int WithdrawalSize(string id, string sprite)
         {

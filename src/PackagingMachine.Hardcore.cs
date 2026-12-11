@@ -107,12 +107,9 @@ namespace ArtisanWorkshop
             if (RemainingExtraRows == 0) return false;
             if (entry.Identifier == FilamentId)
                 return GetMaterialProgress(FilamentProgressTag) < RemainingExtraRows;
-            if (!usingIngot || GetMaterialProgress(IngotProgressTag) >= RemainingExtraRows || entry.Tags == null)
-                return false;
-            // An omitted purity on an original ingot uses the factory's Fair grade, below the expansion threshold.
-            foreach (var tag in entry.Tags)
-                if (tag.Key == "INGOT_PURITY_TAG") return !tag.Removed && IsUpgradeGrade(tag.StringValue);
-            return false;
+            return usingIngot && GetMaterialProgress(IngotProgressTag) < RemainingExtraRows &&
+                MachinePackInput.TryGetStoredTag(entry, "INGOT_PURITY_TAG", out var purity) &&
+                purity?.Enabled == true && IsUpgradeGrade(purity.StringValue);
         }
 
         internal static void UseSealedUpgradeMaterial(GameItem target, MachinePackInput pack, SealedPacks.SealedEntry entry)

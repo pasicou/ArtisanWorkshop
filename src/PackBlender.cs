@@ -72,17 +72,19 @@ namespace ArtisanWorkshop
                 else if (SealedPacks.TryGetPayload(item, out var payload))
                 {
                     bool hasBlendable = false;
+                    bool unknownBlendable = false;
                     foreach (var entry in payload.Entries)
                     {
-                        if (entry.Quantity > 0 && entry.Descendants == null && entry.HasTag(ChemicalHelper.BLENDABLE_TAG))
-                        {
-                            hasBlendable = true;
-                            break;
-                        }
+                        if (entry.Quantity <= 0 || entry.Descendants != null) continue;
+                        if (MachinePackInput.TryGetStoredTag(entry, ChemicalHelper.BLENDABLE_TAG, out var tag))
+                            hasBlendable |= tag?.Enabled == true;
+                        else
+                            unknownBlendable = true;
+                        if (hasBlendable) break;
                     }
                     if (hasBlendable && !item.IsTag(ChemicalHelper.BLENDABLE_TAG))
                         item.EnableTag(ChemicalHelper.BLENDABLE_TAG);
-                    else if (!hasBlendable && item.IsTag(ChemicalHelper.BLENDABLE_TAG))
+                    else if (!hasBlendable && !unknownBlendable && item.IsTag(ChemicalHelper.BLENDABLE_TAG))
                         item.DisableTag(ChemicalHelper.BLENDABLE_TAG);
                 }
             }
@@ -99,8 +101,9 @@ namespace ArtisanWorkshop
             }
             if (SealedPacks.TryGetPayload(item, out var payload))
             {
+                var parts = new List<(string, int)>();
                 foreach (var entry in payload.Entries)
-                    if (entry.Quantity > 0 && entry.Descendants == null && entry.HasTag(ChemicalHelper.BLENDABLE_TAG)) return true;
+                    if (entry.Quantity > 0 && entry.Descendants == null && TryReadParts(entry, 1, parts)) return true;
                 return false;
             }
             return false;
@@ -112,8 +115,9 @@ namespace ArtisanWorkshop
             var nativeFilter = inputGrid.mayInventoryAddItemFunc;
             inputGrid.mayInventoryAddItemFunc = (item, inv) =>
             {
-                bool allowed = (nativeFilter?.InvokeAllReduce(item, inv, InvokeFuncExtensions.BoolReduceOR) ?? false) ||
-                    CanInsertPack(item, inv);
+                bool allowed = ModEntry.Enabled && item != null && SealedPacks.IsRegisteredSealedId(item.identifier)
+                    ? CanInsertPack(item, inv)
+                    : (nativeFilter?.InvokeAllReduce(item, inv, InvokeFuncExtensions.BoolReduceOR) ?? false) || CanInsertPack(item, inv);
                 BlenderDiagnostics.RecordInput(item, allowed ? "filter-allowed" : "filter-rejected");
                 return allowed;
             };
@@ -129,66 +133,23 @@ namespace ArtisanWorkshop
 
         private static bool BlendPackInto(GameItem __0, GameItem __1, int __2)
         {
-            if (!ModEntry.Enabled || __0 == null || __1 == null) return true;
-            if (PackItemUse.TryGetContents(__0, out var contents))
-            {
-                BlendContainerPack(__0, contents, __1, __2);
-                return false;
-            }
-            if (SealedPacks.TryGetPayload(__0, out var payload))
-            {
-                BlendSealedPack(__0, payload, __1, __2);
-                return false;
-            }
-            return true;
+            if (!ModEntry.Enabled || __0 == null || __1 == null || !MachinePackInput.TryRead(__0, out var input))
+                return true;
+            if (input.Contents != null)
+                BlendContainerPack(__0, input.Contents, __1, __2);
+            else if (MachinePackInput.TryOpen(__0, out var sealedInput))
+                BlendSealedPack(sealedInput, __1, __2);
+            return false;
         }
 
         private static void BlendContainerPack(GameItem pack, GameInventory contents, GameItem liquidContainer, int loss)
         {
-            long freeCapacity = Math.Max(0L, (long)WaterHelper.GetTotalCapacity(liquidContainer) -
-                WaterHelper.GetCurrentCapacityUL(liquidContainer));
-            if (freeCapacity <= 0L) return;
-
-            double keepRatio = 1.0 - Math.Max(0, Math.Min(100, loss)) / 100.0;
-            var liquidOrder = new List<string>();
-            var totals = new Dictionary<string, long>(StringComparer.Ordinal);
-            var consumed = new List<GameItem>();
-            long accumulated = 0L;
-
             foreach (GameItem child in new List<GameItem>(contents.childItems))
             {
-                if (child == null || !child.IsTag(ChemicalHelper.BLENDABLE_TAG)) continue;
-
-                long itemVolume = 0L;
-                foreach (Liquid liquid in Liquid.Liquids)
-                {
-                    int raw = child.GetTagReadonly(liquid.currentPart).GetInt();
-                    if (raw <= 0) continue;
-                    int kept = (int)Math.Round(raw * keepRatio, MidpointRounding.AwayFromZero);
-                    if (kept <= 0) continue;
-                    Accumulate(liquidOrder, totals, liquid.identifier, kept);
-                    itemVolume += kept;
-                }
-                if (ContraceptiveRecipe.TryGetYeastAddition(child.identifier, out string yeastId, out int yeastVol))
-                {
-                    int kept = (int)Math.Round(yeastVol * keepRatio, MidpointRounding.AwayFromZero);
-                    if (kept > 0)
-                    {
-                        Accumulate(liquidOrder, totals, yeastId, kept);
-                        itemVolume += kept;
-                    }
-                }
-
-                consumed.Add(child);
-                accumulated += itemVolume;
-                if (accumulated >= freeCapacity) break;
+                if (WaterHelper.IsFull(liquidContainer)) break;
+                if (child != null && child.IsTag(ChemicalHelper.BLENDABLE_TAG))
+                    ChemicalHelper.BlendInto(child, liquidContainer, loss);
             }
-
-            if (consumed.Count == 0) return;
-            PourOnce(liquidContainer, liquidOrder, totals);
-
-            foreach (GameItem child in consumed)
-                child.Destroy();
 
             SyncContainerBlendable(pack, contents);
             if (contents.childItems.Count == 0 && Options.DiscardEmptyPacks)
@@ -197,104 +158,58 @@ namespace ArtisanWorkshop
                 pack.Validate();
         }
 
-        private static void BlendSealedPack(GameItem pack, SealedPacks.SealedPayload payload, GameItem liquidContainer, int loss)
+        private static void BlendSealedPack(MachinePackInput input, GameItem liquidContainer, int loss)
         {
-            long freeCapacity = Math.Max(0L, (long)WaterHelper.GetTotalCapacity(liquidContainer) -
-                WaterHelper.GetCurrentCapacityUL(liquidContainer));
-            if (freeCapacity <= 0L) return;
-
             double keepRatio = 1.0 - Math.Max(0, Math.Min(100, loss)) / 100.0;
-            var liquidOrder = new List<string>();
-            var totals = new Dictionary<string, long>(StringComparer.Ordinal);
-            long accumulated = 0L;
-            bool consumedAny = false;
-
-            foreach (var entry in payload.Entries)
+            var parts = new List<(string id, int amount)>();
+            try
             {
-                if (entry.Quantity <= 0 || entry.Descendants != null || !entry.HasTag(ChemicalHelper.BLENDABLE_TAG)) continue;
-
-                var unitParts = new List<(string id, int amount)>();
-                long unitVolume = 0L;
-                GameItem probe = null;
-                try
+                foreach (var entry in input.Entries)
                 {
-                    probe = SealedPacks.InstantiateEntry(entry, isOwned: true);
-                    if (probe != null)
+                    if (WaterHelper.IsFull(liquidContainer)) break;
+                    if (entry.Quantity <= 0 || entry.Descendants != null || !TryReadParts(entry, keepRatio, parts))
+                        continue;
+
+                    while (entry.Quantity > 0 && !WaterHelper.IsFull(liquidContainer))
                     {
-                        foreach (Liquid liquid in Liquid.Liquids)
+                        // BlendInto distributes each item's rounded amount over ten rounds, then trims.
+                        const int rounds = 10;
+                        for (int round = 0; round < rounds; round++)
+                        foreach (var part in parts)
                         {
-                            int raw = probe.GetTagReadonly(liquid.currentPart).GetInt();
-                            if (raw <= 0) continue;
-                            int kept = (int)Math.Round(raw * keepRatio, MidpointRounding.AwayFromZero);
-                            if (kept <= 0) continue;
-                            unitParts.Add((liquid.identifier, kept));
-                            unitVolume += kept;
+                            int amount = part.amount / rounds + (round < part.amount % rounds ? 1 : 0);
+                            if (amount > 0) WaterHelper.AddLiquid(liquidContainer, part.id, amount);
                         }
+                        WaterHelper.RemoveExcessLiquid(liquidContainer);
+                        input.Consume(entry, 1);
                     }
                 }
-                finally
-                {
-                    probe?.Destroy();
-                }
-
-                if (ContraceptiveRecipe.TryGetYeastAddition(entry.Identifier, out string yeastId, out int yeastVol))
-                {
-                    int kept = (int)Math.Round(yeastVol * keepRatio, MidpointRounding.AwayFromZero);
-                    if (kept > 0)
-                    {
-                        unitParts.Add((yeastId, kept));
-                        unitVolume += kept;
-                    }
-                }
-
-                long remainingCap = Math.Max(0L, freeCapacity - accumulated);
-                int take;
-                if (unitVolume <= 0L)
-                    take = entry.Quantity;
-                else
-                    take = remainingCap <= 0L
-                        ? 0
-                        : (int)Math.Min(entry.Quantity, (remainingCap + unitVolume - 1L) / unitVolume);
-
-                if (take <= 0) break;
-
-                foreach (var part in unitParts)
-                    Accumulate(liquidOrder, totals, part.id, (long)part.amount * take);
-
-                accumulated += unitVolume * take;
-                payload.SetQuantity(entry, entry.Quantity - take);
-                consumedAny = true;
-                if (accumulated >= freeCapacity) break;
             }
-
-            if (!consumedAny) return;
-            PourOnce(liquidContainer, liquidOrder, totals);
-
-            payload.RemoveDepletedEntries();
-            if (payload.TotalItemCount() <= 0)
-                pack.Destroy();
-            else
-                SealedPacks.WritePayload(pack, payload);
-        }
-
-        private static void Accumulate(List<string> order, Dictionary<string, long> totals, string liquidId, long amount)
-        {
-            if (amount <= 0L || string.IsNullOrEmpty(liquidId)) return;
-            if (!totals.TryGetValue(liquidId, out long current))
-                order.Add(liquidId);
-            totals[liquidId] = current + amount;
-        }
-
-        private static void PourOnce(GameItem liquidContainer, List<string> order, Dictionary<string, long> totals)
-        {
-            if (order.Count == 0) return;
-            foreach (string liquidId in order)
+            finally
             {
-                long amount = totals[liquidId];
-                if (amount > 0L)
-                    WaterHelper.AddLiquid(liquidContainer, liquidId, (int)Math.Min(int.MaxValue, amount));
+                input.Finish();
             }
-            WaterHelper.RemoveExcessLiquid(liquidContainer);
+        }
+
+        private static bool TryReadParts(SealedPacks.SealedEntry entry, double keepRatio, List<(string id, int amount)> parts)
+        {
+            parts.Clear();
+            if (!MachinePackInput.HasStoredTag(entry, ChemicalHelper.BLENDABLE_TAG)) return false;
+            ContraceptiveRecipe.TryGetYeastAddition(entry.Identifier, out string yeastId, out int yeastVolume);
+            foreach (Liquid liquid in Liquid.Liquids)
+            {
+                int raw;
+                if (liquid.identifier == yeastId)
+                    raw = yeastVolume;
+                else
+                {
+                    if (!MachinePackInput.TryGetStoredTag(entry, liquid.currentPart, out var tag)) return false;
+                    raw = tag?.IntValue ?? 0;
+                }
+                int kept = (int)Math.Round(raw * keepRatio, MidpointRounding.AwayFromZero);
+                if (kept > 0) parts.Add((liquid.identifier, kept));
+            }
+            return true;
         }
     }
 }

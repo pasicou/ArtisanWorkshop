@@ -199,6 +199,10 @@ try {
         })
         Confirm-Anchor (!$night.HasThis -and !$enter.HasThis -and !$recipe.HasThis -and
             $inputs.Count -eq 1 -and @(Find-Calls $enter.Body.Instructions 'RecyclerHelper::FindRecipe').Count -eq 1) 'recycler night input sequence and paired admission'
+        foreach ($call in 'RecyclerHelper::FindRecipe', 'GameItem::get_unitCount', 'RecyclerHelper::GetPortion',
+            'GraphUtils::TryDestroyAll') {
+            Confirm-Anchor (@(Find-Calls $code $call).Count -eq 1) "recycler night input call $call"
+        }
         $getEnumerator = $code[$inputs[0] + 2]
         $store = $code[$inputs[0] + 3]
         Confirm-Anchor ($getEnumerator.Operand.Name -ceq 'GetEnumerator' -and

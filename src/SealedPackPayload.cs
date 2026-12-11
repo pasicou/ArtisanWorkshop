@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 
@@ -66,6 +67,62 @@ namespace ArtisanWorkshop
                 totalItemCount += Math.Max(0, entry.Quantity);
             }
 
+            internal void InsertBefore(SealedEntry next, SealedEntry entry)
+            {
+                entries.Insert(entries.IndexOf(next), entry);
+                totalItemCount += Math.Max(0, entry.Quantity);
+            }
+
+            internal bool HasMachineOrder => entries.All(entry =>
+                entry.Quantity <= 0 || entry.MachineOrder?.Count == entry.Quantity);
+
+            internal IEnumerable<(SealedEntry entry, int position)> GetMachineOrder()
+            {
+                if (HasMachineOrder)
+                {
+                    var pieces = new List<(SealedEntry entry, int position)>();
+                    foreach (var entry in entries)
+                        if (entry.Quantity > 0)
+                            foreach (int position in entry.MachineOrder) pieces.Add((entry, position));
+                    pieces.Sort((left, right) => left.position.CompareTo(right.position));
+                    return pieces;
+                }
+
+                // Legacy saves retain group order only.
+                return GetGroupOrder();
+            }
+
+            private IEnumerable<(SealedEntry entry, int position)> GetGroupOrder()
+            {
+                int position = 0;
+                foreach (var entry in entries)
+                    for (int i = 0; i < entry.Quantity; i++)
+                        yield return (entry, position++);
+            }
+
+            internal void AppendSelection(SealedPayload source, Func<SealedEntry, int, bool> keep)
+            {
+                int position = GetMachineOrder().Select(part => part.position).DefaultIfEmpty(-1).Max() + 1;
+                var copies = new Dictionary<SealedEntry, SealedEntry>();
+                var occurrences = new Dictionary<SealedEntry, int>();
+                foreach (var part in source.GetMachineOrder())
+                {
+                    occurrences.TryGetValue(part.entry, out int occurrence);
+                    occurrences[part.entry] = occurrence + 1;
+                    if (!keep(part.entry, occurrence)) continue;
+                    if (!copies.TryGetValue(part.entry, out var copy))
+                    {
+                        copy = part.entry.Copy(0);
+                        copy.MachineOrder = new List<int>();
+                        copies.Add(part.entry, copy);
+                    }
+                    copy.Quantity++;
+                    copy.MachineOrder.Add(position++);
+                }
+                foreach (var entry in source.entries)
+                    if (copies.TryGetValue(entry, out var copy)) AddEntry(copy);
+            }
+
             internal void SetQuantity(SealedEntry entry, int quantity)
             {
                 totalItemCount += Math.Max(0, quantity) - Math.Max(0, entry.Quantity);
@@ -103,6 +160,9 @@ namespace ArtisanWorkshop
             [JsonProperty("sh")] public SealedShape Shape;
             [JsonProperty("ty")] public List<string> ItemTypes;
             [JsonProperty("tg")] public List<SealedTag> Tags;
+            [JsonProperty("mt")] public List<SealedTag> MachineTags;
+            [JsonProperty("mc")] public MachineFields MachineTagCoverage;
+            [JsonProperty("mo")] public List<int> MachineOrder;
             [JsonProperty("f")] public List<SealedFeature> Features;
             [JsonProperty("h")] public int StolenHeat;
             [JsonProperty("cl")] public int ContrabandLevel;
@@ -116,6 +176,15 @@ namespace ArtisanWorkshop
             [JsonProperty("ox")] public int ModifiedXOrigin;
             [JsonProperty("oy")] public int ModifiedYOrigin;
             [JsonProperty("kids")] public string Descendants;
+        }
+
+        [Flags]
+        internal enum MachineFields
+        {
+            Common = 1,
+            Food = 2,
+            LiquidParts = 4,
+            Recycler = 8
         }
 
         internal sealed class SealedShape
