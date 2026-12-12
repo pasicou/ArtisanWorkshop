@@ -12,6 +12,7 @@
 | `packaging.fill.ratio.v1` | `Func<GameItem, double?>` | 通用于可读取的工坊包。返回 `0.0` 到 `1.0` 的装填比例，空包为 `0.0`，超出配方容量时显示为 `1.0`。按百分比显示时乘以 100。 |
 | `packaging.fill.items.v1` | `Func<GameItem, (int Used, int Capacity)?>` | 固定件数配方。当前直接物品堆数与配方满包件数，一个物品堆占一件。 |
 | `packaging.fill.cells.v1` | `Func<GameItem, (int Used, int Capacity)?>` | 按格配方。当前占格与包装总格数。 |
+| `packaging.buyer-check.exact.v1` | `Action<string, bool>` | 传入调用方模组 ID 和开关。密封包里只在同一纯度等级内有差异（纯度数值、各成分含量）的化学成品记录，默认共用一次顾客检查。顾客规则会读取精确纯度或含量的模组传入 `true` 后，每条记录各自检查，传入 `false` 撤销。只影响顾客收购检查，记录的保存和拆包不变。 |
 
 例如普通与密封桶装荧光果的成品 ID `artisan_workshop_wine_berry_pack`、`artisan_workshop_wine_berry_pack_sealed` 都对应主料 `wine_berry`。查询某一桶当前装了几颗，应传该桶实例读取内货。相同 ID 的堆按单位数合计，内货若也是容器，只计入它自身。返回值是调用时的快照，可以在物品变化后重新读取。
 

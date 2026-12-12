@@ -1746,10 +1746,17 @@ namespace ArtisanWorkshop
             bool? previewRecords = null;
             bool? useDetailedRules = null;
             reusable = useBuyerRules;
+            int[] groups = GetBuyerGroups(payload, raw);
             for (int index = 0; index < payload.Entries.Count; index++)
             {
                 SealedEntry entry = payload.Entries[index];
                 if (entry.Quantity <= 0) continue;
+                // The first record of its group was asked above and accepted.
+                if (groups != null && groups[index] != index)
+                {
+                    PackTradeTiming.AddSharedCheck();
+                    continue;
+                }
                 if (useBuyerSnapshot &&
                     TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref useDetailedRules,
                         out bool accepted))
