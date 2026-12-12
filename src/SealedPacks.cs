@@ -1005,7 +1005,7 @@ namespace ArtisanWorkshop
             else item.DisableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
         }
 
-        private static void RestoreEntryFeatures(GameItem item, SealedEntry entry, bool forBuyer = false)
+        private static void RestoreEntryFeatures(GameItem item, SealedEntry entry)
         {
             // Match native save loading: attach saved features without replaying condition actions.
             item.itemFeatures.RemoveAll(f => !IsTransientFeature(f));
@@ -1013,8 +1013,6 @@ namespace ArtisanWorkshop
             {
                 foreach (var sf in entry.Features)
                 {
-                    if (forBuyer && sf.Category != "CATEGORY_CHEMICAL_PURITY" &&
-                        sf.Category != "CATEGORY_WATER_PURITY") continue;
                     var feature = RestoreFeature(sf);
                     feature.parentItemUniqueId = item.GetUniqueID();
                     item.itemFeatures.Add(feature);
@@ -1719,73 +1717,33 @@ namespace ArtisanWorkshop
             if (__result || __1 || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
             if (TryGetPayload(__0, out var payload, out string raw) && payload.TotalItemCount() > 0)
             {
-                PackTradeTiming.Begin(__instance, __0, saleCheckDepth > 0, refreshDepth > 0);
+                PackTradeTiming.Begin(__instance, __0, saleCheckDepth > 0);
                 __result = !ClientBuysAllEntries(__instance, __0, raw, payload);
             }
         }
 
+        // Every group of records the customer cannot tell apart is asked once, on a real restored item.
         private static bool ClientBuysAllEntries(StoreClient client, GameItem pack, string raw, SealedPayload payload)
         {
-            if (TryReadBuyerCache(client, pack, raw, out var store, out var visit, out var signature, out bool cached))
-            {
-                PackTradeTiming.AddPreviewHit();
-                return cached;
-            }
-
-            bool accepted = CheckEntriesForBuyer(client, pack, raw, payload, out bool reusable);
-            if (reusable)
-                StoreBuyerCache(client, pack, raw, accepted, store, visit, signature);
-            return accepted;
-        }
-
-        private static bool CheckEntriesForBuyer(StoreClient client, GameItem pack, string raw,
-            SealedPayload payload, out bool reusable)
-        {
-            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
-            bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
-            bool? previewRecords = null;
-            bool? useDetailedRules = null;
-            reusable = useBuyerRules;
             int[] groups = GetBuyerGroups(payload, raw);
             for (int index = 0; index < payload.Entries.Count; index++)
             {
-                SealedEntry entry = payload.Entries[index];
-                if (entry.Quantity <= 0) continue;
+                if (payload.Entries[index].Quantity <= 0) continue;
                 // The first record of its group was asked above and accepted.
                 if (groups != null && groups[index] != index)
                 {
                     PackTradeTiming.AddSharedCheck();
                     continue;
                 }
-                if (useBuyerSnapshot &&
-                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref useDetailedRules,
-                        out bool accepted))
-                {
-                    if (!accepted) return false;
-                    continue;
-                }
-                if ((!useBuyerSnapshot || entry.FullTags) &&
-                    (previewRecords ??= CanPreviewBuyerRecords(client)) &&
-                    TryPreviewBuyerRecord(client, entry, out bool previewAccepted))
-                {
-                    reusable = false;
-                    if (!previewAccepted) return false;
-                    continue;
-                }
-                if (!ClientBuysEntry(client, pack, raw, payload, index, out bool failed))
-                {
-                    if (failed) reusable = false;
-                    return false;
-                }
+                if (!ClientBuysEntry(client, pack, raw, payload, index)) return false;
             }
             return true;
         }
 
         private static bool ClientBuysEntry(StoreClient client, GameItem pack, string raw, SealedPayload payload,
-            int index, out bool failed)
+            int index)
         {
             // Match the ordinary container path using one native item per distinct payload entry.
-            failed = false;
             SealedEntry entry = payload.Entries[index];
             long start = Stopwatch.GetTimestamp();
             long restored = start;
@@ -1805,7 +1763,6 @@ namespace ArtisanWorkshop
             }
             catch (Exception error) when (probe == null && entry.ExactState)
             {
-                failed = true;
                 Debug.LogWarning("[ArtisanWorkshop] Cannot restore a sealed item for buyer inspection: " + error.Message);
                 return false;
             }
