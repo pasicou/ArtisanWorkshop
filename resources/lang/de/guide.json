@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Wähle unten eine Kategorie zum Springen oder blättere mit den Pfeilen.\nJede Zeile zeigt 1 Musterzutat (Menge) → Paket; Mischpakete zeigen größte Größe + MAX."
+      "text": "Wähle unten eine Kategorie zum Springen oder blättere mit den Pfeilen.\nDie Zahl gilt für den abgebildeten Gegenstand. MAX gibt seine Höchstmenge an. Mischpakete hängen von Form und Größe ab."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Haushalt (7)"
+      "text": "7. Haushalt (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Waffen und Munition (9)"
+      "text": "11. Waffen und Munition (16)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -328,11 +328,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Waffen und Munition (1/2)"
+      "text": "11. Waffen und Munition (1/4)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Waffen und Munition (2/2)"
+      "text": "11. Waffen und Munition (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. Waffen und Munition (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. Waffen und Munition (4/4)"
     }
   ]
 }

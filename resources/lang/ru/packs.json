@@ -307,6 +307,38 @@
       "text": "Боевые мачете в ножнах"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "Подставка для кухонных ножей"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "Кейс для обвесов (магазины)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "Кейс для обвесов (планка и подствольные)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "Кейс для обвесов (приклады и стволы)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "Кейс для обвесов (особые детали)"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "Канцелярский футляр"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "Кейс для электрошокового оружия"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "«Дабл-Лайф»"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Пакет кофейных зёрен"
     },

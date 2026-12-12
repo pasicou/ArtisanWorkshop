@@ -10,6 +10,8 @@ namespace ArtisanWorkshop
     internal sealed class PackagingRecipe
     {
         private const string NotForResale = "NOT_FOR_RESALE";
+        private const string StockBarrelCase = ModEntry.Id + "_gun_stock_barrel_case";
+        private const string StunSecurityCase = ModEntry.Id + "_stun_security_case";
         private static readonly HashSet<string> NonInheritedSampleTypes = new HashSet<string>(StringComparer.Ordinal)
         {
             "CONTRABAND", "RESTRICTED_1", "RESTRICTED_2", "RESTRICTED_3",
@@ -428,7 +430,9 @@ namespace ArtisanWorkshop
                 if (type.Length != 0) pack.SetGameItemType(type);
             }
             // Creating a sample ticket would reserve a new number in the current lottery.
-            if (InputId != LotteryTicketId) ApplyInheritedMetadata(pack);
+            // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
+            if (InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase)
+                ApplyInheritedMetadata(pack);
             // A catalog shell has no commodity metadata when DirectoryMaster initializes permits.
             PermitHelper.OnNewItemCreated(pack);
         }

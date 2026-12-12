@@ -9,6 +9,7 @@ namespace ArtisanWorkshop
         private const string BuyerPreviewPatchId = ModEntry.Id + ".sealed_buyer_preview";
         private static bool buyerPreviewInstalled;
         [ThreadStatic] private static int saleCheckDepth;
+        [ThreadStatic] private static int refreshDepth;
 
         private static readonly Dictionary<GameItem, BuyerDecision> BuyerDecisionCache =
             new Dictionary<GameItem, BuyerDecision>();
@@ -79,6 +80,11 @@ namespace ArtisanWorkshop
                     new[] { typeof(GameItem), typeof(bool) }),
                     prefix: new HarmonyMethod(typeof(SealedPacks), nameof(BeginSaleVerification)) { priority = Priority.First },
                     finalizer: new HarmonyMethod(typeof(SealedPacks), nameof(EndSaleVerification)) { priority = Priority.Last });
+                var refresh = AccessTools.DeclaredMethod(typeof(NegociationUIManager), "RefreshNow", Type.EmptyTypes);
+                if (refresh != null)
+                    patches.Patch(refresh,
+                        prefix: new HarmonyMethod(typeof(SealedPacks), nameof(BeginBuyerRefresh)) { priority = Priority.First },
+                        finalizer: new HarmonyMethod(typeof(SealedPacks), nameof(EndBuyerRefresh)) { priority = Priority.Last });
             });
             buyerPreviewInstalled = true;
         }
@@ -88,6 +94,7 @@ namespace ArtisanWorkshop
             ClearPatchCheckCache();
             InvalidateBuyerCache();
             saleCheckDepth = 0;
+            refreshDepth = 0;
             if (!buyerPreviewInstalled) return;
             ModEntry.Unpatch(BuyerPreviewPatchId);
             buyerPreviewInstalled = false;
@@ -145,6 +152,13 @@ namespace ArtisanWorkshop
             var latest = new BuyerClientSignature(client, currentStore?.ActivePermits?.Count ?? 0, buyerCacheVersion);
             if (!cachedBuyerSignature.Equals(signature) || !latest.Equals(signature)) return;
             BuyerDecisionCache[pack] = new BuyerDecision(raw, accepted);
+        }
+
+        private static void BeginBuyerRefresh() => refreshDepth++;
+
+        private static void EndBuyerRefresh()
+        {
+            if (refreshDepth > 0) refreshDepth--;
         }
 
         private static void BeginSaleVerification()

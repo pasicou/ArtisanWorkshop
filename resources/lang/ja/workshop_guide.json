@@ -2018,7 +2018,7 @@
         {
           "type": "text",
           "id": "toc_intro",
-          "text": "下のカテゴリをクリックして移動、または下部矢印で全ページを閲覧できます。\n代表素材1種（右下個数）→完成品を表示。混載レシピは最大サイズとMAX上限で表記します。",
+          "text": "下のカテゴリをクリックして移動、または下部矢印で全ページを閲覧できます。\n右下の数字は図の素材の個数です。MAX はその上限です。混載できる数は形や大きさで変わります。",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2206,7 +2206,7 @@
         {
           "type": "text",
           "id": "toc_lbl_sec_household",
-          "text": "7. 日用品（7）",
+          "text": "7. 日用品（8）",
           "style": "section",
           "x": 173.3,
           "y": 124,
@@ -2314,7 +2314,7 @@
         {
           "type": "text",
           "id": "toc_lbl_sec_weapons",
-          "text": "11. 武器・弾薬 (9)",
+          "text": "11. 武器・弾薬 (16)",
           "style": "section",
           "x": 173.3,
           "y": 284,
@@ -3107,9 +3107,9 @@
           "id": "aw_sec_household_p2_img",
           "sprite": "artisan_workshop:aw_sec_household_p2",
           "x": 39.3,
-          "y": 177.5,
+          "y": 155.0,
           "w": 253.0,
-          "h": 85.0,
+          "h": 130.0,
           "fit": "fit",
           "raycast": false
         }
@@ -3593,7 +3593,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "11. 武器・弾薬 (1/2)",
+          "text": "11. 武器・弾薬 (1/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -3643,7 +3643,7 @@
           "y": 50,
           "w": 261.9,
           "h": 17,
-          "text": "11. 武器・弾薬 (2/2)",
+          "text": "11. 武器・弾薬 (2/4)",
           "style": "title",
           "color": "#2B3340",
           "fontSize": 10.4,
@@ -3657,9 +3657,109 @@
           "id": "aw_sec_weapons_p2_img",
           "sprite": "artisan_workshop:aw_sec_weapons_p2",
           "x": 39.3,
-          "y": 133.0,
+          "y": 94.0,
           "w": 253.0,
-          "h": 174.0,
+          "h": 252.0,
+          "fit": "fit",
+          "raycast": false
+        }
+      ]
+    },
+    {
+      "template": "catalog",
+      "guideChapter": "catalog",
+      "guideRole": "page",
+      "elements": [
+        {
+          "type": "text",
+          "id": "header",
+          "x": 77,
+          "y": 23,
+          "w": 172.7,
+          "h": 18,
+          "text": "匠作工房マニュアル",
+          "style": "header",
+          "color": "#355271",
+          "fontSize": 11.8,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.text.header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 32.6,
+          "y": 50,
+          "w": 261.9,
+          "h": 17,
+          "text": "11. 武器・弾薬 (3/4)",
+          "style": "title",
+          "color": "#2B3340",
+          "fontSize": 10.4,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.title.aw_sec_weapons_p3_img"
+        },
+        {
+          "type": "image",
+          "id": "aw_sec_weapons_p3_img",
+          "sprite": "artisan_workshop:aw_sec_weapons_p3",
+          "x": 54.91,
+          "y": 78.0,
+          "w": 221.77,
+          "h": 284.0,
+          "fit": "fit",
+          "raycast": false
+        }
+      ]
+    },
+    {
+      "template": "catalog",
+      "guideChapter": "catalog",
+      "guideRole": "page",
+      "elements": [
+        {
+          "type": "text",
+          "id": "header",
+          "x": 77,
+          "y": 23,
+          "w": 172.7,
+          "h": 18,
+          "text": "匠作工房マニュアル",
+          "style": "header",
+          "color": "#355271",
+          "fontSize": 11.8,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.text.header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "x": 32.6,
+          "y": 50,
+          "w": 261.9,
+          "h": 17,
+          "text": "11. 武器・弾薬 (4/4)",
+          "style": "title",
+          "color": "#2B3340",
+          "fontSize": 10.4,
+          "align": "center",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "guide.title.aw_sec_weapons_p4_img"
+        },
+        {
+          "type": "image",
+          "id": "aw_sec_weapons_p4_img",
+          "sprite": "artisan_workshop:aw_sec_weapons_p4",
+          "x": 39.3,
+          "y": 192.0,
+          "w": 253.0,
+          "h": 56.0,
           "fit": "fit",
           "raycast": false
         }

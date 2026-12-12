@@ -11,14 +11,16 @@ namespace ArtisanWorkshop
         private struct Sample
         {
             internal int Frame, Calls, Repeats, Probes, Snapshots, DirectChecks, PreviewHits;
+            internal int RecordChecks, RecordFallbacks, RefreshCalls, SaleCalls;
             internal long Restore, Decide, Destroy, SnapshotRestore, SnapshotDecide, Direct;
             internal long Total => Restore + Decide + Destroy + SnapshotRestore + SnapshotDecide + Direct;
 
             internal void Append(StringBuilder report, string label)
             {
                 double ms = 1000.0 / Stopwatch.Frequency;
+                report.AppendLine($"{label} scope: refreshCalls={RefreshCalls}, saleCalls={SaleCalls}, otherCalls={Calls - RefreshCalls - SaleCalls}");
                 report.AppendLine(FormattableString.Invariant(
-                    $"{label}: frame={Frame}, calls={Calls}, samePackRepeats={Repeats}, probes={Probes}, restoreMs={Restore * ms:F3}, buyerMs={Decide * ms:F3}, destroyMs={Destroy * ms:F3}, snapshotChecks={Snapshots}, snapshotRestoreMs={SnapshotRestore * ms:F3}, snapshotBuyerMs={SnapshotDecide * ms:F3}, directChecks={DirectChecks}, directMs={Direct * ms:F3}, previewHits={PreviewHits}"));
+                    $"{label}: frame={Frame}, calls={Calls}, samePackRepeats={Repeats}, probes={Probes}, restoreMs={Restore * ms:F3}, buyerMs={Decide * ms:F3}, destroyMs={Destroy * ms:F3}, snapshotChecks={Snapshots}, snapshotRestoreMs={SnapshotRestore * ms:F3}, snapshotBuyerMs={SnapshotDecide * ms:F3}, directChecks={DirectChecks}, directMs={Direct * ms:F3}, previewHits={PreviewHits}, recordChecks={RecordChecks}, recordFallbacks={RecordFallbacks}"));
             }
         }
 
@@ -39,7 +41,7 @@ namespace ArtisanWorkshop
         private static StoreClient buyer;
         private static readonly HashSet<int> packIds = new HashSet<int>();
 
-        internal static void Begin(StoreClient client, GameItem pack)
+        internal static void Begin(StoreClient client, GameItem pack, bool sale, bool refresh)
         {
             int frame = Time.frameCount;
             if (current.Frame != frame)
@@ -51,6 +53,8 @@ namespace ArtisanWorkshop
             if (buyer != client) packIds.Clear();
             buyer = client;
             current.Calls++;
+            if (sale) current.SaleCalls++;
+            else if (refresh) current.RefreshCalls++;
             if (!packIds.Add(pack.uniqueId)) current.Repeats++;
         }
 
@@ -76,6 +80,9 @@ namespace ArtisanWorkshop
         }
 
         internal static void AddPreviewHit() => current.PreviewHits++;
+
+        internal static void AddRecordCheck() => current.RecordChecks++;
+        internal static void AddRecordFallback() => current.RecordFallbacks++;
 
         internal static void RecordExposure(long elapsed, int entries, int directGroups, int probes, int confrontations)
         {

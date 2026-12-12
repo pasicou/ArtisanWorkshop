@@ -1,10 +1,13 @@
 # 匠作工坊 · 交接
 
-更新于 2026-12-09。工作目录：`.`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md)。
+2026-12-12 独立试验，未替换发布候选。[密封包交易预览 ZIP](../out/artisan-record-preview-20261212/ArtisanWorkshop-0.2.10-preview-27316719.zip) 沿用工作树 0.2.10（含既有第九批改动），Build 27316719 构建、输入、原版锚点、引用、离线权限 1791 个方法体、ZIP 177 文件逐项核验通过。DLL SHA-256 前缀 CA44569309640C93。两版实机及 F8 待验，见[维护清单](回归用例.md#交易面板预览试验维护清单2026-12-12)。
+
+更新于 2026-12-11。工作目录：`.`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md)。
 
 ## 当前发布与开发
 
-- 0.2.9 候选包含密封包交易白名单补齐与两层条件缓存、打包机三项性能优化、打包机 × 原版料斗过夜/实时接力联动、韧棉织物包基因耐久与热量累加，以及杰克逊博士投放打包机诊断。发布使用 [0.2.9 候选目录](../publish/ArtisanWorkshop/prepared/0.2.9)，双版实机、旧档及 F8 结果登记在同目录的验收表。游戏内完整日志保留 0.2.8、0.2.7、0.2.6 与 0.2.5。候选 `ArtisanWorkshop-0.2.9-26525552-3DAB03D288D87769` 由 `f8b5bf6` 加本次发布输入构建，167 个运行文件和 ZIP 已复核，离线权限扫描通过 1721 个方法体。实机、F8 与上传待做。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.9/ArtisanWorkshop-v0.2.9.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.9/acceptance.md)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.9/upload-update.vdf)和[检查记录](../publish/ArtisanWorkshop/prepared/0.2.9/release-checks.txt)。
+- 0.2.10 上传候选 `ArtisanWorkshop-0.2.10-26525552-6B1B41E360B49B8F` 接入第九批的 8 种新包装，另 5 张图对应既有配方。正式 Build `26525552` 构建通过离线权限、程序集引用、177 个运行文件及 ZIP 核验。上传校验等待两版实机及 F8 结果，open-beta 新工厂和占格待复核。[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.10/ArtisanWorkshop-v0.2.10.zip) · [上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.10/upload-update.vdf) · [同包验收](../publish/ArtisanWorkshop/prepared/0.2.10/acceptance.md) · [检查记录](../publish/ArtisanWorkshop/prepared/0.2.10/release-checks.txt)
+- 0.2.9 候选包含密封包交易白名单补齐与两层条件缓存、打包机三项性能优化、打包机 × 原版料斗过夜/实时接力联动、韧棉织物包基因耐久与热量累加，以及杰克逊博士投放打包机诊断。发布使用 [0.2.9 候选目录](../publish/ArtisanWorkshop/prepared/0.2.9)，双版实机、旧档及 F8 结果登记在同目录的验收表。游戏内完整日志保留 0.2.8、0.2.7、0.2.6 与 0.2.5。候选 `ArtisanWorkshop-0.2.9-26525552-3DAB03D288D87769` 由 `f8b5bf6` 加本次发布输入构建，167 个运行文件和 ZIP 已复核，离线权限扫描通过 1721 个方法体。本机订阅版 DLL 已核对与该候选一致，实机与 F8 结果待登记。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.9/ArtisanWorkshop-v0.2.9.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.9/acceptance.md)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.9/upload-update.vdf)和[检查记录](../publish/ArtisanWorkshop/prepared/0.2.9/release-checks.txt)。
 - 0.2.8 候选完成普通包与密封包结算对齐（双版密封包许可证加价、0.46D 受限加价及清理垫片、普通包 1.0.1 留证单次取整与外层容器继承、嵌套工坊包 5% 柜台溢价与留证同步、买进赃物加权交易声望、售后化学追踪按价值分摊）。发布使用 [0.2.8 候选目录](../publish/ArtisanWorkshop/prepared/0.2.8)，双版实机、旧档及 F8 结果登记在同目录的验收表。游戏内完整日志保留 0.2.7、0.2.6 与 0.2.5。
 - 0.2.7 候选计划包括密封包默认启用、双版估价及搜查相关修正、核心补丁失败回退、打包机五项悬停换行和公告外框适配。发布使用 [0.2.7 候选目录](../publish/ArtisanWorkshop/prepared/0.2.7)，双版实机、旧档及 F8 结果登记在同目录的验收表。游戏内完整日志保留 0.2.6 与 0.2.5。
 - Steam 工坊 0.2.6 由 `d9033d5` 构建，同一个 DLL 支持正式版与 open-beta。本机订阅目录的 167 个运行文件已逐一核对 SHA-256，与发布 ZIP 一致。该包使用正式 Build `26525552` 构建，离线权限检查通过。正式版、open-beta Build `27211094` 的同包实机、旧档与 F8 结果仍待登记。[发布 ZIP](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/ArtisanWorkshop-v0.2.6.zip) · [验收表](../publish/ArtisanWorkshop/prepared-changelog/0.2.6/acceptance.md)

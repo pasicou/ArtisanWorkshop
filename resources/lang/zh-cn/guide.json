@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "点击下方分类直达该类首页，底部箭头可连续翻阅全部图鉴。\n打包配方页均为单件代表原料（右下角标件数）→ 成品；混装以最大规格与 MAX 上限示意。"
+      "text": "点击分类直达该类首页，底部箭头可翻阅全部图鉴。\n角标显示图示原料的件数。MAX 是该原料的装入上限，混装容量随形状与占格变化。"
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. 日用品（7）"
+      "text": "7. 日用品（8）"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. 武器与弹药 (9)"
+      "text": "11. 武器与弹药 (16)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -328,11 +328,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. 武器与弹药 (1/2)"
+      "text": "11. 武器与弹药 (1/4)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. 武器与弹药 (2/2)"
+      "text": "11. 武器与弹药 (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. 武器与弹药 (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. 武器与弹药 (4/4)"
     }
   ]
 }

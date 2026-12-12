@@ -884,7 +884,7 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static void RestoreEntryState(GameItem item, SealedEntry entry)
+        private static void RestoreEntryValues(GameItem item, SealedEntry entry)
         {
             item.unitCount = Math.Max(1, entry.UnitCount);
             if (entry.Name != null || (entry.LabelOverrides & 1) != 0) item.name = entry.Name;
@@ -894,7 +894,11 @@ namespace ArtisanWorkshop
             item.unitBaseValue = entry.UnitBaseValue;
             item.lateUnitValue = entry.LateUnitValue;
             item.backupUnitValue = entry.BackupUnitValue;
+        }
 
+        private static void RestoreEntryState(GameItem item, SealedEntry entry)
+        {
+            RestoreEntryValues(item, entry);
             if (!string.IsNullOrEmpty(entry.SpriteAtlasPath) && !string.IsNullOrEmpty(entry.SpritePath))
                 item.SetSprite(entry.SpriteAtlasPath, entry.SpritePath);
 
@@ -1708,7 +1712,7 @@ namespace ArtisanWorkshop
             if (__result || __1 || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
             if (TryGetPayload(__0, out var payload, out string raw) && payload.TotalItemCount() > 0)
             {
-                PackTradeTiming.Begin(__instance, __0);
+                PackTradeTiming.Begin(__instance, __0, saleCheckDepth > 0, refreshDepth > 0);
                 __result = !ClientBuysAllEntries(__instance, __0, raw, payload);
             }
         }
@@ -1731,6 +1735,7 @@ namespace ArtisanWorkshop
         {
             bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
             bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
+            bool? previewRecords = null;
             bool? useDetailedRules = null;
             reusable = useBuyerRules;
             foreach (SealedEntry entry in payload.Entries)
@@ -1741,6 +1746,14 @@ namespace ArtisanWorkshop
                         out bool accepted))
                 {
                     if (!accepted) return false;
+                    continue;
+                }
+                if ((!useBuyerSnapshot || entry.FullTags) &&
+                    (previewRecords ??= CanPreviewBuyerRecords(client)) &&
+                    TryPreviewBuyerRecord(client, entry, out bool previewAccepted))
+                {
+                    reusable = false;
+                    if (!previewAccepted) return false;
                     continue;
                 }
                 if (!ClientBuysEntry(client, entry, out bool failed))

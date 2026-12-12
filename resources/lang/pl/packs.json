@@ -307,6 +307,38 @@
       "text": "Maczety bojowe w pochwach"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "Blok na noże kuchenne"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "Walizka na akcesoria (magazynki)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "Walizka na akcesoria (szyna i pod lufę)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "Walizka na akcesoria (kolby i lufy)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "Walizka na akcesoria (specjalne)"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "Pudełko na przybory biurowe"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "Walizka na sprzęt obezwładniający"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "„Double-Life”"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Torba ziaren kawy"
     },

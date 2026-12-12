@@ -307,6 +307,38 @@
       "text": "鞘付きコンバットマチェテ"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "包丁スタンド"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "アタッチメントケース（マガジン）"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "アタッチメントケース（レール・アンダーバレル）"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "アタッチメントケース（ストック・バレル）"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "アタッチメントケース（特殊）"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "文具ケース"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "保安装備ケース（スタン武器）"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "「ダブルライフ」"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "コーヒー豆の袋"
     },

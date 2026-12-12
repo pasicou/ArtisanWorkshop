@@ -307,6 +307,38 @@
       "text": "Kampfmacheten in Scheiden"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "Küchenmesserblock"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "Zubehörkoffer (Magazine)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "Zubehörkoffer (Schiene und Unterlauf)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "Zubehörkoffer (Schäfte und Läufe)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "Zubehörkoffer (Spezialteile)"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "Schreibwarenbox"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "Sicherheitskoffer für Elektroschockwaffen"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "„Double-Life“"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Beutel Kaffeebohnen"
     },
