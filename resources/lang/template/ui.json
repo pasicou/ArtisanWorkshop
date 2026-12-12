@@ -211,6 +211,10 @@
       "text": "Contains stolen goods. Highest heat {0}%"
     },
     {
+      "key": "tooltip_sealed_purity",
+      "text": "Purity: {0}"
+    },
+    {
       "key": "tooltip_sealed_contents",
       "text": "Sealed contents ({0}): {1}"
     },

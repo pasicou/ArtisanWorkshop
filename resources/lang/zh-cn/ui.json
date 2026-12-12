@@ -211,8 +211,12 @@
       "text": "内含赃物，最高热度 {0}%"
     },
     {
+      "key": "tooltip_sealed_purity",
+      "text": "纯度：{0}"
+    },
+    {
       "key": "tooltip_sealed_contents",
-      "text": "密封内货（共 {0} 件）：{1}"
+      "text": "内含（共 {0} 件）：{1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",
