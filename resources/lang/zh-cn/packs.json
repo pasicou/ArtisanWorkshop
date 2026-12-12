@@ -307,6 +307,38 @@
       "text": "战斗砍刀连鞘"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "厨房刀架"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "配件匣（弹匣）"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "配件匣（导轨与下挂）"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "配件匣（枪托与枪管）"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "配件匣（特殊）"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "文具盒"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "眩晕警备箱"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "“倍增期”"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "袋装咖啡豆"
     },

@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "下のカテゴリをクリックして移動、または下部矢印で全ページを閲覧できます。\n代表素材1種（右下個数）→完成品を表示。混載レシピは最大サイズとMAX上限で表記します。"
+      "text": "下のカテゴリをクリックして移動、または下部矢印で全ページを閲覧できます。\n右下の数字は図の素材の個数です。MAX はその上限です。混載できる数は形や大きさで変わります。"
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. 日用品（7）"
+      "text": "7. 日用品（8）"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. 武器・弾薬 (9)"
+      "text": "11. 武器・弾薬 (16)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -328,11 +328,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. 武器・弾薬 (1/2)"
+      "text": "11. 武器・弾薬 (1/4)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. 武器・弾薬 (2/2)"
+      "text": "11. 武器・弾薬 (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. 武器・弾薬 (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. 武器・弾薬 (4/4)"
     }
   ]
 }

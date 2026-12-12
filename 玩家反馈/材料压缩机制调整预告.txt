@@ -1,0 +1,15 @@
+匠作工坊的材料包装调整计划 / Upcoming changes to material packs
+
+[h2]简体中文[/h2]
+一觉醒来才发现，匠作工坊的数值居然更保守。工坊目前一卷装 6 份 3D 打印耗材，一盒装 6 份金属螺丝，一块压 8 份垃圾。官方在公开测试分支里给这三种材料做的包装，每包居然都能塞 [b]20 份[/b]。
+
+我打算在后续更新里，[b]让工坊的包装跟原版用起来一样[/b]。手上只有几件也能先装起来，以后有了再往里补。两份没装满的同类包装可以用对应工具合并，用料时也可以一次只取一件。
+
+如果你准备继续玩旧档，等这次包装改动上线时，请[b]先备份存档，再更新模组[/b]。如果旧版工坊包装里有特别想保留的物品，可以在更新前先拆出来，单独存放。
+
+[h2]English[/h2]
+Turns out I was the conservative one. In Artisan Workshop, a spool holds 6 units of 3D printing filament, a box holds 6 metal screws, and a junk block takes 8 pieces of junk. I woke up to find the devs had gone with [b]20 per pack[/b] for all three in the open beta.
+
+I plan to [b]make Workshop packs work the same way as packs in the base game[/b] in a future update. You’ll be able to start a pack with whatever you have, top it up later, and use the matching tool to combine two partial packs of the same material. When you need a single piece, you’ll be able to take just one.
+
+If you’re continuing an existing save, please [b]back it up before installing the update that changes how packs work[/b]. If an old Artisan Workshop pack holds something you especially want to keep, you can unpack it and store the contents separately before updating.

@@ -307,6 +307,38 @@
       "text": "Machetes de combate con funda"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "Bloque para cuchillos de cocina"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "Maletín de accesorios (cargadores)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "Maletín de accesorios (riel y bajo cañón)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "Maletín de accesorios (culatas y cañones)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "Maletín de accesorios (especiales)"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "Estuche de papelería"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "Maletín de seguridad para armas eléctricas"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "«Double-Life»"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Bolsa de granos de café"
     },

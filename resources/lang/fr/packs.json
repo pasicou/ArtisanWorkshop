@@ -307,6 +307,38 @@
       "text": "Machettes de combat avec étuis"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "Bloc à couteaux de cuisine"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "Mallette d’accessoires (chargeurs)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "Mallette d’accessoires (rail et sous-canon)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "Mallette d’accessoires (crosses et canons)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "Mallette d’accessoires (spéciaux)"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "Boîte de fournitures de bureau"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "Mallette de sécurité pour armes électriques"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "« Double-Life »"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Sac de grains de café"
     },

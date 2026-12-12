@@ -78,6 +78,14 @@
 武器与弹药	pipe_weapon	铅管	Lead Pipes	active	8	10	8	pipe_weapon_pack		WEAPON,MELEE_WEAPON,MAKESHIFT,JUNK	一捆水管
 武器与弹药	combat_knife	战斗匕首	Combat Knives	active	8	10	4	combat_knife_pack		WEAPON,MELEE_WEAPON	战斗匕首连鞘
 武器与弹药	combat_machete	战斗砍刀	Combat Machetes	active	6	9	6	combat_machete_pack		WEAPON,MELEE_WEAPON	战斗砍刀连鞘
+武器与弹药	kitchen_knife	厨刀	Kitchen Knife Rack	active		5	6	kitchen_knife_rack	artisan_workshop_kitchen_knife_rack	WEAPON,MELEE_WEAPON,HOUSEHOLD_GOOD	厨房刀架	kitchen_cleaver		grid
+武器与弹药	mag_10mm	10毫米弹匣	Attachment Case (Magazines)	active		10	2	gun_magazine_case	artisan_workshop_gun_magazine_case	GUN_MOD	配件匣（弹匣）	mag_10mm_high,mag_10mm_ext,mag_22,mag_22_high,mag_22_ext,mag_10mm_smg,mag_10mm_smg_high,mag_10mm_smg_box		grid
+武器与弹药	rds	红点瞄准镜	Attachment Case (Rail & Underbarrel)	active		4	5	gun_rail_case	artisan_workshop_gun_rail_case	GUN_MOD	配件匣（导轨与下挂）	rds_makeshift,laser,laser2,laser_toy,bipod,gl,grip		grid
+武器与弹药	stock	“守护者”枪托	Attachment Case (Stocks & Barrels)	active		4	5	gun_stock_barrel_case	artisan_workshop_gun_stock_barrel_case	GUN_MOD	配件匣（枪托与枪管）	short_stock,barrel,compensator,silencer,silencer2,silencer_makeshift		grid
+武器与弹药	internal_springs	高耐久内部弹簧组	Attachment Case (Special)	active		4	5	gun_special_case	artisan_workshop_gun_special_case	GUN_MOD	配件匣（特殊）	internal_springs_improved,trigger_group,match_barrel,pistol_switch,ammo_display,grip_gel		grid
+日用品	box_cutter	美工刀	Stationery Box	active	6	4	6	box_cutter_pack		WEAPON,MELEE_WEAPON,TOOL,HOUSEHOLD_GOOD	文具盒
+武器与弹药	stun_baton	眩晕警棍	Stun Security Case	active		6	5	stun_security_case	artisan_workshop_stun_security_case	WEAPON,MELEE_WEAPON	眩晕警备箱	tazer		grid
+武器与弹药	crowbar	撬棍	“Double-Life”	active	8	6	8	crowbar_pack		TOOL,WEAPON,MELEE_WEAPON	“倍增期”
 种植与发酵原料	coffee_bean	咖啡豆	Coffee Beans	active	9	3	3	coffee_bean_pack		HOUSEHOLD_GOOD,SEED	袋装咖啡豆
 种植与发酵原料	nutrifruit_seed	营养果种子	Nutrifruit Seeds	active	9	3	3		nutrifruit_seed_packet	SEED
 种植与发酵原料	dream_cap_seed	梦帽菇种子	Dream Cap Seeds	active	9	3	3	dream_cap_seed_pack		SEED	梦帽菇种子包

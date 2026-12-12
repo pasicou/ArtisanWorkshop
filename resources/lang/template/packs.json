@@ -307,6 +307,38 @@
       "text": "Sheathed Combat Machetes"
     },
     {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "Kitchen Knife Rack"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "Attachment Case (Magazines)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "Attachment Case (Rail & Underbarrel)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "Attachment Case (Stocks & Barrels)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "Attachment Case (Special)"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "Stationery Box"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "Stun Security Case"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "“Double-Life”"
+    },
+    {
       "key": "pack.artisan_workshop_coffee_bean_pack",
       "text": "Bag of Coffee Beans"
     },

@@ -132,6 +132,17 @@ try {
     $itemValueSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Int64'
     $itemAndBoolean = 'GameItem,System.Boolean'
 
+    $negotiation = $native.GetType('NegociationUIManager')
+    $refresh = (Get-NativeMethod $negotiation RefreshNow -Signature '').Body.Instructions
+    $signatureCalls = @(Find-Calls $refresh 'NegociationUIManager::BuildSignature' -Signature 'StoreClient')
+    $rebuildCalls = @(Find-Calls $refresh 'NegociationUIManager::Rebuild' -Signature 'StoreClient')
+    Confirm-Anchor ($signatureCalls.Count -eq 1 -and $rebuildCalls.Count -eq 1 -and
+        $signatureCalls[0] -lt $rebuildCalls[0]) 'sealed preview refresh scope'
+    $signatureBody = (Get-NativeMethod $negotiation BuildSignature -Signature 'StoreClient').Body.Instructions
+    Confirm-Anchor (@(Find-Calls $signatureBody 'NegociationUIManager::GetRefusalLabel').Count -gt 0) 'sealed preview refusal label'
+    $null = Get-NativeMethod ($native.GetType('PlayerStore')) CanSellThisItem -Signature $itemAndBoolean
+    Write-Output 'Sealed preview: RefreshNow, BuildSignature, GetRefusalLabel, Rebuild and sale guard verified'
+
     $handlerType = $native.GetType('ItemTooltipHandler')
     $hover = (Get-NativeMethod $handlerType OnEventUpdate -Signature '').Body.Instructions
     $cachedHover = @(Find-Calls $hover 'ItemTooltipHandler::BuildOrReuseTooltip' -Signature 'TooltipListener').Count -eq 1

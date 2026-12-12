@@ -1,0 +1,120 @@
+只有賣東西的時候才卡頓，到了幾乎無法遊玩的程度，但買東西的時候就很正常
+
+Artisan Workshop diagnostics
+Game 1.0.1.5 | Artisan Workshop 0.2.10 | existing save
+Absolute Pure: configured=False, session-active=False
+Absolute Pure registry: absent; labeler source registry: absent
+Catalog rows: 102; packaging machine factory=True, coffee factory=True
+Session settings (configured/active): drug-recipes=False/False, filter-containers=True/True, ras-tank=False/False
+Settings: sealed=True, sealed-ready=True, hardcore=False, whole-pack-heat=True, packing-premium=False, double-click=False, discard-empty=True, packed-chemistry=True, count-badge=True, storage-tooltip=False, on-demand-value=False
+Pack customer buying: ready
+Startup and item registration:
+settings order: completed
+feedback menu: completed
+hardcore packing battery: completed
+hardcore packing upgrades: completed
+sealed withdrawal input: completed
+filament spool upgrades: completed
+packaging batch destroy: completed
+initialize localization: completed
+create settings section: completed
+apply container estimate settings: completed
+place settings section: completed
+register settings: completed
+register diagnostics: completed
+register workshop guide: completed
+expose packaging API: completed
+load packaging.tsv: completed
+load grid-packing-templates.tsv: completed
+start localization watcher: completed
+Save initialization:
+reset blender diagnostics: completed
+reset night inventory diagnostics: completed
+reset pack trade timing: completed
+close feedback window: completed
+prepare localization: completed
+lock session settings: completed
+refresh guide localization: completed
+track packaging machine purchase: completed
+thief pack offers: completed
+sealed packs: completed
+sealed buyer preview: completed
+cartel dream dust packs: completed
+trash protection for packed items: completed
+double-click unpack: completed
+pack item use: completed
+pack compatibility: shell value: completed
+pack compatibility: empty shell metadata: completed
+pack compatibility: hydroponic slots: completed
+pack compatibility: item type tooltip: completed
+pack compatibility: packing premium: completed
+pack compatibility: specialized storage: completed
+pack compatibility: backpacks: completed
+pack compatibility: freezer: completed
+pack compatibility: sale checks: completed
+pack compatibility: contraband inspection: completed
+pack compatibility: chemical sales tracking: completed
+pack compatibility: stolen goods reputation: completed
+pack compatibility: permits: completed
+pack blender: completed
+blender diagnostics patches: completed
+pack feed dispenser: completed
+pack furnace: completed
+pack printer: completed
+pack recycler: completed
+pack count badges: completed
+pack vending: completed
+workshop chem finisher: completed
+filter containers: completed
+RAS tank upgrade: disabled
+absolute pure grade: disabled
+contraceptive recipe: disabled
+check slag item factories: disabled
+slag recipe: disabled
+restore packaging machine purchase: completed
+restore filter pricing: completed
+attach vending to store: completed
+sync yeast in store: completed
+sync blendable packs in store: completed
+refresh pack badges: completed
+refresh workshop guide localization: completed
+grant legacy workshop guide: completed
+Recent workshop events:
+[1346.7s] initialization started: existing save
+[1377.2s] save loaded
+Current store: carried 155 packs / 1589 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 0 packs / 0 contents / 0 empty sealed, other store slots 7 packs / 42 contents / 0 empty sealed
+Most recent return:
+(no beginning observed)
+(no ending observed)
+Workshop inventory across the last recorded night (left = no longer observed):
+(no night recorded in this session)
+Recent yeast input checks (filter checks can occur before dropping):
+(none observed)
+Recent blender starts:
+(none observed)
+Recent yeast blends outside the manual start button:
+(none observed)
+Sealed buyer checks: none observed
+Enabled mods:
+dangpuplus 0.3.338
+kale.appraisal_assistant 1.1.2
+storage-colors 1.0.6
+loyce_lou_romance 1.1.7
+vanilla_gun_expansion 0.7.0
+sfi.hidepinoverlay 1.3.0
+sfi.storageappearance 1.2.8H2
+sfi.vanillamachineanimations 1.0.8
+deep_bedroom 0.3.8
+FridgeOverhaul 0.1.4
+everglint_seed_vault 1.8.1
+everglint_thermo_cellar 1.6.7
+local.better-box-selection 1.0.2
+keycard_stack 1.0.8
+item_durability_bars 0.2.19
+local.hologram_trade 1.3.2
+vanilla.brewing.expansion 1.9.40
+better_bottle_printer 2.0.7
+automation_core 0.0.9
+water_tower_plus v1.1.9
+hydroponic_automation 0.0.9
+artisan_workshop 0.2.10

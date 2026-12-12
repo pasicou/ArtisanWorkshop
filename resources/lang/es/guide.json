@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Elige una categoría abajo para saltar a su primera página, o usa las flechas para explorar.\nMuestra 1 entrada modelo (cantidad) → paquete; las mezclas muestran tamaño mayor + MAX."
+      "text": "Elige una categoría abajo para saltar a su primera página, o usa las flechas para explorar.\nLa cifra indica la cantidad del objeto ilustrado. MAX es su límite. Las mezclas varían según la forma y el tamaño."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Hogar (7)"
+      "text": "7. Hogar (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Armas y munición (9)"
+      "text": "11. Armas y munición (16)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -328,11 +328,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Armas y munición (1/2)"
+      "text": "11. Armas y munición (1/4)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Armas y munición (2/2)"
+      "text": "11. Armas y munición (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. Armas y munición (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. Armas y munición (4/4)"
     }
   ]
 }

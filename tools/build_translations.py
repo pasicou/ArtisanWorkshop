@@ -1546,6 +1546,46 @@ STRINGS = {
 # Official-aligned pack names for all 70 active recipes in packaging.tsv
 # Keyed by output_id (resolved from TSV: col[9] or f"artisan_workshop_{input}_pack")
 PACK_NAMES = {
+    "artisan_workshop_kitchen_knife_rack": {
+        "zh-cn": "厨房刀架", "en-us": "Kitchen Knife Rack", "fr": "Bloc à couteaux de cuisine",
+        "de": "Küchenmesserblock", "ja": "包丁スタンド", "pl": "Blok na noże kuchenne",
+        "ru": "Подставка для кухонных ножей", "es": "Bloque para cuchillos de cocina",
+    },
+    "artisan_workshop_gun_magazine_case": {
+        "zh-cn": "配件匣（弹匣）", "en-us": "Attachment Case (Magazines)", "fr": "Mallette d’accessoires (chargeurs)",
+        "de": "Zubehörkoffer (Magazine)", "ja": "アタッチメントケース（マガジン）", "pl": "Walizka na akcesoria (magazynki)",
+        "ru": "Кейс для обвесов (магазины)", "es": "Maletín de accesorios (cargadores)",
+    },
+    "artisan_workshop_gun_rail_case": {
+        "zh-cn": "配件匣（导轨与下挂）", "en-us": "Attachment Case (Rail & Underbarrel)", "fr": "Mallette d’accessoires (rail et sous-canon)",
+        "de": "Zubehörkoffer (Schiene und Unterlauf)", "ja": "アタッチメントケース（レール・アンダーバレル）", "pl": "Walizka na akcesoria (szyna i pod lufę)",
+        "ru": "Кейс для обвесов (планка и подствольные)", "es": "Maletín de accesorios (riel y bajo cañón)",
+    },
+    "artisan_workshop_gun_stock_barrel_case": {
+        "zh-cn": "配件匣（枪托与枪管）", "en-us": "Attachment Case (Stocks & Barrels)", "fr": "Mallette d’accessoires (crosses et canons)",
+        "de": "Zubehörkoffer (Schäfte und Läufe)", "ja": "アタッチメントケース（ストック・バレル）", "pl": "Walizka na akcesoria (kolby i lufy)",
+        "ru": "Кейс для обвесов (приклады и стволы)", "es": "Maletín de accesorios (culatas y cañones)",
+    },
+    "artisan_workshop_gun_special_case": {
+        "zh-cn": "配件匣（特殊）", "en-us": "Attachment Case (Special)", "fr": "Mallette d’accessoires (spéciaux)",
+        "de": "Zubehörkoffer (Spezialteile)", "ja": "アタッチメントケース（特殊）", "pl": "Walizka na akcesoria (specjalne)",
+        "ru": "Кейс для обвесов (особые детали)", "es": "Maletín de accesorios (especiales)",
+    },
+    "artisan_workshop_box_cutter_pack": {
+        "zh-cn": "文具盒", "en-us": "Stationery Box", "fr": "Boîte de fournitures de bureau",
+        "de": "Schreibwarenbox", "ja": "文具ケース", "pl": "Pudełko na przybory biurowe",
+        "ru": "Канцелярский футляр", "es": "Estuche de papelería",
+    },
+    "artisan_workshop_stun_security_case": {
+        "zh-cn": "眩晕警备箱", "en-us": "Stun Security Case", "fr": "Mallette de sécurité pour armes électriques",
+        "de": "Sicherheitskoffer für Elektroschockwaffen", "ja": "保安装備ケース（スタン武器）", "pl": "Walizka na sprzęt obezwładniający",
+        "ru": "Кейс для электрошокового оружия", "es": "Maletín de seguridad para armas eléctricas",
+    },
+    "artisan_workshop_crowbar_pack": {
+        "zh-cn": "“倍增期”", "en-us": "“Double-Life”", "fr": "« Double-Life »",
+        "de": "„Double-Life“", "ja": "「ダブルライフ」", "pl": "„Double-Life”",
+        "ru": "«Дабл-Лайф»", "es": "«Double-Life»",
+    },
     "artisan_workshop_heavy_pistol_ammo_pack": {
         "zh-cn": "10毫米弹药箱", "en-us": "10mm Ammo Box", "fr": "Boîte de munitions de 10 mm",
         "de": "10-mm-Munitionsschachtel", "ja": "10mm弾薬箱", "pl": "Pudełko amunicji 10 mm",

@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Select a category below to jump to its first page, or use the bottom arrows to browse.\nPacking pages show 1 sample input (count badge) → output; mixed-size packs show largest size + MAX."
+      "text": "Select a category to jump to its first page, or use the bottom arrows to browse.\nBadges show the sample input's count. MAX is its limit. Mixed loads vary by shape and size."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Household (7)"
+      "text": "7. Household (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Weapons & Ammunition (9)"
+      "text": "11. Weapons & Ammunition (16)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -328,11 +328,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Weapons & Ammunition (1/2)"
+      "text": "11. Weapons & Ammunition (1/4)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Weapons & Ammunition (2/2)"
+      "text": "11. Weapons & Ammunition (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. Weapons & Ammunition (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. Weapons & Ammunition (4/4)"
     }
   ]
 }

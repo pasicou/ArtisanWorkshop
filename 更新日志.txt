@@ -1,27 +1,17 @@
-[h2]0.2.9[/h2]
-[h3]密封包交易与打包机性能优化[/h3]
+[h2]0.2.10[/h2]
+[h3]第九批包装[/h3]
 [list]
-[*]补齐 3D 打印耗材及 0.2.3/0.2.5 新增可密封物品（弹药、近战武器、罗非鱼卵、鱼杂、荧光莓、黄晶炉渣、医疗用品等）的密封交易快检覆盖，不再误回退到逐件重建探针。
-[*]为密封包买家检查新增按帧补丁状态缓存与按到访顾客条件失效缓存（包内变化、换客、许可证变化时自动重算，成交前强制实时复核），大幅降低柜台交易、全卖及共装客户需求高亮时的卡顿。
-[*]优化打包机性能：合并首次打包同种原料的重复样板采样，复用成品区已找到的空位，并合并批量销毁散件时的整机刷新；问题反馈新增打包各阶段耗时与杰克逊博士投放打包机的诊断记录。
-[/list]
-
-[h3]打包机料斗接力与韧棉织物包修复[/h3]
-[list]
-[*]改进开启「自动打包」的打包机与原版料斗的联动：过夜时在料斗窗口之间同步消化投料并接力续拉相连的进料口，让大批收获物（如棉花）当晚即可全部打包并由后续窗口运走；白天勾选「新增时传输」的料斗在投料区腾空后也会分帧接力拉料。所有转运继续沿用原版料斗过滤、保留件数与归属规则。
-[*]修复自产韧棉织物合成韧棉织物包时丢失基因改造属性的问题：耐久度现按 6 件原料的实际总耐久等比放大（保留「质地紧实」加成及 1.5 倍合成上限），热量现累加所有可食用织物的实际卡路里（保留「营养丰富」加成，混装普通织物也不再丢失热量）；「美味」加价特性仍需 6 件全为美味时继承最低档。
+[*]新增厨房刀架，可装 6 把厨刀，或 4 把厨刀加 1 把切肉刀。
+[*]新增弹匣、导轨与下挂、枪托与枪管、特殊四类配件匣，覆盖 31 种原版武器配件。每类匣内可混装，实际容量取决于配件占格。
+[*]新增眩晕警备箱，可混装眩晕警棍和电击枪，最多 5 件。
+[*]文具盒装 6 把美工刀，「倍增期」装 8 根撬棍。指南已补齐这批包装的图示。
 [/list]
 
 [h2]English[/h2]
-[h3]Sealed pack trading & Packaging Machine performance[/h3]
+[h3]Eight new packs[/h3]
 [list]
-[*]Completed direct buyer-check coverage for 3D Printer Filament and 0.2.3/0.2.5 sealable items (ammo, melee weapons, tilapia roe, fish scrap, wine berries, yellow crystal slag, medical supplies, etc.) so they no longer fall back to full item-instantiation probes.
-[*]Added a per-frame patch-state cache and a per-visit customer decision cache (automatically invalidated on pack edits, customer changes, or permit updates, and always re-verified live before completing a sale), greatly reducing stutter during counter trades, Sell All, and alongside client-demand highlight mods.
-[*]Improved Packaging Machine performance by sharing the first-time factory sample between recipe metadata and sealed baselines, reusing the verified output slot instead of rescanning the output grid, and coalescing machine UI refreshes during batch item destruction. Added detailed packing stage timings and Dr. Jackson machine offer/restock events to diagnostics.
-[/list]
-
-[h3]Hopper relay & Kotton Fabric Bundle fixes[/h3]
-[list]
-[*]Improved Auto Pack integration with vanilla hoppers: overnight, Auto Pack now runs synchronously between hopper windows and relays linked intakes so large harvests (such as Kotton) are packed in full and ready for later output windows; during the day, intakes with Transfer on Add enabled also relay across frames as Input clears. All transfers use vanilla hopper filtering, keep counts, and ownership rules.
-[*]Fixed Kotton Fabric Bundles losing plant genetics from homegrown Kotton Fabric: durability now scales from the actual combined durability of all 6 inputs (preserving Dense bonuses alongside the 1.5x bundle multiplier), and calories now sum across all edible inputs (preserving Nutritious bonuses and no longer dropping calories when mixed with regular fabric). Delicious price bonuses still require all 6 inputs to be Delicious (taking the lowest percentage).
+[*]The Kitchen Knife Rack holds 6 kitchen knives, or 4 kitchen knives and 1 cleaver.
+[*]Four new cases cover all 31 vanilla weapon attachments across the magazine, rail and underbarrel, stock and barrel, and special categories. Each case accepts a mix from its category, with capacity determined by item shape.
+[*]The Stun Security Case holds up to 5 stun batons and tasers in a mixed load.
+[*]The Stationery Box holds 6 box cutters, and “Double-Life” holds 8 crowbars. The Workshop Guide includes all eight new packs.
 [/list]

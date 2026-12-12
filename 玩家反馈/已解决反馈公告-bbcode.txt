@@ -1,0 +1,81 @@
+[b][u]请用 Ctrl+F 查找 / Press Ctrl+F to search[/u][/b]
+
+[h1]匠作工坊 · 玩家反馈已处理汇总（截至 0.1.28）[/h1]
+感谢各位的积极反馈！以下汇总近期版本更新中已经解决、部分解决以及正在复核的反馈内容，方便大家核对更新进度。
+
+[h2]一、已解决的反馈与新增内容[/h2]
+[list]
+[*][b][0.1.24–0.1.25][/b] [b]整包违禁犯罪值与售后结算对齐散卖[/b]：卖出违禁或危害品整包时跳过非空外包装（避免 2 倍犯罪值与跨档证据暴涨），并让内货完整继承外包装的客人市场词条、零售/违禁加价与议价倍率；同步补齐警察正式搜查与走私查验、化学制品隔夜反馈及赃物整包收购声望倍率。
+[*][b][0.1.20 / 0.1.21 / 0.1.25][/b] [b]自动售货机支持整包[/b]：符合条件的工坊容器包与密封包现均可直接放入自动售货机夜间售卖；失去销售资格时保留原位，悬停可查看「暂停销售」原因。
+[*][b][0.1.14 / 0.1.24 / 0.1.25 / 0.1.27][/b] [b]冰箱、搅拌机、饲料分配机与熔炉整包兼容[/b]：冰激凌家庭装支持冷冻（原版冷冻格升级后可放）；含可搅拌物的整包可直接进搅拌机（兼容 Auto Blend）；含热量食物的整包（营养果、肉类、零食等）可直接进饲料分配机；废金属包与金属矿石箱可直接投入熔炉。
+[*][b][0.1.27][/b] [b]新增动物脂肪与第七批打包品类[/b]：新增 7 款配方——动物脂肪（五花肉）、速食拉面（箱装速食拉面）、海明威香烟（条装海明威香烟）、彩票（十连注彩票，保留原版票号与开奖）、韧棉织物包（6 合 1 消耗式大织物，满耐久 9,000，沿用原版过滤精度）、嗅盐（嗅盐瓶）、医用酒精（大号医用酒精）。
+[*][b][0.1.12–0.1.21][/b] [b]此前玩家点名品类已实装[/b]：梦尘、梦魇尘、基础/药膏/止血绷带与罗非鱼植皮片、联装免疫宁注射器、鱼子酱、鳗鱼肉片、血袋与「蓝血」、梦帽菇/梦魇帽菇、专业化学用品（基础/管制）均已支持打包。
+[*][b][0.1.24][/b] [b]通用兼容许可证模组[/b]：工坊容器包、密封包与专业化学用品（管制）按内含物代理许可证判定，通用兼容《Arms & Pharma Permits》等许可证模组，并同步支持密封包许可证的授予与撤销。
+[*][b][0.1.24][/b] [b]打包机自动打包与进/出料口支持[/b]：打包按钮下方新增「自动打包」勾选项（纯事件触发，零每帧轮询）；投料区支持放置原版出料口，成品区支持放置原版进料口。
+[*][b][0.1.21 / 0.1.24][/b] [b]单物品密封包、件数提示与角标[/b]：「选项 → 匠作工坊」新增独立的「新包装改为密封包」开关（单件存储，激活一次拆出全部散件，减轻卡顿）；可打包散件新增【可打包】【打包件数】提示，包装右下角默认显示像素风「包装数量角标」（可在选项中即时开关）。
+[*][b][0.1.25 / 0.1.27 / 0.1.28][/b] [b]八国语言支持、双语模组名与社区翻译接口[/b]：内置简体中文、英语、法语、德语、日语、波兰语、俄语、西班牙语全部界面词条与配方图鉴；模组清单改为中英双语标题，修复非中文客户端列表名显示空白的问题；0.1.28 起接入游戏原版模组本地化接口，韩语等社区翻译包添加匠作工坊词条即可直接生效。
+[*][b][说明][/b] [b]点「打包」无反应（游戏版本要求）[/b]：0.1.14 之后使用了游戏新增接口，需确保游戏本体版本不低于 rev16；仅修改 manifest.xml 只能激活模组，无法解决打包无反应。
+[/list]
+
+[h2]二、部分解决（仍在持续完善）[/h2]
+[list]
+[*][b][0.1.22 / 0.1.26][/b] [b]其他模组刷出工坊空包装[/b]：工坊物品工厂已迁移至官方 ModItemDirectory，不再污染原版商店目录；空密封包已默认设为零价值、无商品类型并补充空壳提示，修复与《Claims & Uprisings》《Better Merchants》共装时刷出空密封包的问题。普通容器包工厂的空壳兼容仍在继续跟进。
+[*][b][0.1.24][/b] [b]整包放入背包[/b]：普通工坊整包与密封包现已可直接放入原版背包（仍禁止包套包）。大型滤水器放不进背包的问题仍在排查。
+[*][b][0.1.25][/b] [b]硬核模式打包机电源扩展[/b]：电池槽已与原版熔炉对齐，支持普通电池、电流转换器（按包即时扣电费）与超科技电池。电池槽位置、连续升级与升级音效等体验项仍在整理中。
+[/list]
+
+[h2]三、已优化 / 已重构（待大家反馈复核）[/h2]
+[list]
+[*][b][0.1.25 / 0.1.28][/b] [b]启动阶段本地化初始化问题[/b]：已改为等待游戏本地化系统初始化完成后再加载语言，并接入原版模组本地化接口。如在 0.1.28 中仍遇到进档崩溃或界面变回英文，请附带日志告知。
+[*][b][0.1.26][/b] [b]密封包装性能与顾客检查优化[/b]：已优化打包机配方查找、密封包件数读取及原版顾客收购检查逻辑；针对接客窗口含大量密封包时拖动卡顿的新反馈，我们仍在持续定位。
+[*][b][0.1.23 / 0.1.27][/b] [b]酵母搅拌兼容重构与诊断[/b]：已重构普通/超级酵母的搅拌接入方式，同时兼容原版手动搅拌、《Auto Blend》与《ChemX》；0.1.27 在反馈报告中新增了酵母投料与搅拌记录。若仍遇到二次失效或酵母消失，请通过「ESC → 选项 → 匠作工坊 → 问题反馈」复制诊断报告发给我们。
+[*][b][0.1.21][/b] [b]化学压制机双按钮与 Pen 批量成型兼容[/b]：已拆分为原版「输出」与「工坊制作」双按钮，分别独立记住配方以隔离 Pen 批量成型冲突。如共装后仍出现咖啡就绪不出货或扣料异常，欢迎继续附诊断报告反馈。
+[/list]
+
+[h2]四、如何反馈问题[/h2]
+[list]
+[*][b]游戏内「问题反馈」按钮（推荐）[/b]：在主菜单或游戏内打开 [b]ESC → 选项 → 匠作工坊 → 问题反馈[/b]，预览内容后点击 [b]「复制诊断报告」[/b]，直接粘贴到本帖、工坊评论区或 Discord/B站反馈即可。
+[*][b]报告包含内容[/b]：当前游戏与模组版本、工坊选项设置、已启用的模组列表、近期工坊/酵母搅拌操作记录，以及外出回店前后的包件数量快照（仅在本地生成，由玩家自行决定是否复制分享）。
+[*][b]如遇启动或读档崩溃[/b]：欢迎一并附上触发步骤及游戏日志（Player.log），方便更快定位原因。
+[/list]
+
+[hr][/hr]
+
+[h1]Artisan Workshop — Resolved Player Feedback Summary (through v0.1.28)[/h1]
+Thank you all for your reports and suggestions! Here is a summary of player feedback that has been resolved, partially resolved, or reworked in recent updates.
+
+[h2]1. Resolved Feedback & New Additions[/h2]
+[list]
+[*][b][0.1.24–0.1.25][/b] [b]Contraband Crime & After-Sale Parity with Loose Sales[/b]: Non-empty outer packs are now skipped during crime settlement (preventing 2x crime and inflated evidence), and inner items inherit the outer pack's client market modifiers, retail/contraband markups, and bargain factors. Police inspections, ship smuggling checks, overnight chemical feedback, and stolen-pack purchase reputation multipliers are now aligned as well.
+[*][b][0.1.20 / 0.1.21 / 0.1.25][/b] [b]Vending Machine Support for Packs[/b]: Eligible container packs and sealed packs can now be placed directly into the Vending Machine for overnight sales. Ineligible packs remain in place with a hover tooltip explaining why sales are paused.
+[*][b][0.1.14 / 0.1.24 / 0.1.25 / 0.1.27][/b] [b]Freezer, Blender, Feed Dispenser & Furnace Pack Support[/b]: Family Pack of Bei's Vanilla Icecream can be frozen (requires an upgraded freezer slot); blendable packs go directly into the Blender (Auto Blend compatible); calorie food packs (Nutrifruit, meat, snacks, etc.) go directly into the Feed Dispenser; Bundles of Scrap Metal and Crates of Metal Ore can be fed directly into the Furnace.
+[*][b][0.1.27][/b] [b]Animal Fat & Batch 7 Packing Recipes[/b]: Added 7 new recipes — Pack of Animal Fat, Case of Cup Noodles, Carton of Hemingway Cigarettes, Ten-Pack of Lottery Tickets (retaining vanilla numbers and draws), Kotton Fabric Bundle (6-in-1 consumable filter with 9,000 max durability and vanilla filtration threshold), Bottle of Smelling Salts, and Large Medical Alcohol Bottle.
+[*][b][0.1.12–0.1.21][/b] [b]Previously Requested Items Added[/b]: Dream Dust, Nightmare Dust, Basic/Topical/Hemostatic Bandages, Tilapia Skin Grafts, Immunivax Injectors, Caviar, Eel Fillets, Blood Bags, Blue Blood Bags, Dream Caps, Nightmare Caps, and Pro Basic/Restricted Chemical Supplies are all supported.
+[*][b][0.1.24][/b] [b]Generic Permit Mod Compatibility[/b]: Container packs, sealed packs, and Pro Restricted Chemical Supplies now delegate permit checks to their contents, providing generic compatibility with permit mods (such as Arms & Pharma Permits) including sealed pack permit grant/revocation sync.
+[*][b][0.1.24][/b] [b]Auto Pack & Hopper Support[/b]: Added an event-driven Auto Pack checkbox below the Pack button (zero per-frame polling), plus vanilla Outlet Hopper support in the input grid and Intake Hopper support in the output grid.
+[*][b][0.1.21 / 0.1.24][/b] [b]Sealed Packs, Pack Tooltips & Count Badge[/b]: Added an independent "Seal Newly Produced Packs" option under Options → Artisan Workshop (single-item storage that unpacks all contents on activation to reduce lag). Added [Packable] / [Pack Count] hover tooltips and a live-toggleable Pack Count Badge (enabled by default) on pack icons.
+[*][b][0.1.25 / 0.1.27 / 0.1.28][/b] [b]8 Built-in Languages, Bilingual Mod Title & Community Localization API[/b]: Added full translations and localized guides for all 8 official languages (Simplified Chinese, English, French, German, Japanese, Polish, Russian, and Spanish); updated the mod manifest to a bilingual title to fix blank names in non-Chinese mod lists; migrated to the game's native mod localization API in 0.1.28 so community translation packs (such as Korean) work out of the box.
+[*][b][Note][/b] [b]Pack Button Unresponsive (Game Version Requirement)[/b]: Versions after 0.1.14 rely on game APIs introduced in rev16 or newer. Editing manifest.xml only bypasses activation checks and will not fix packing — please update the base game to rev16+.
+[/list]
+
+[h2]2. Partially Resolved (In Progress)[/h2]
+[list]
+[*][b][0.1.22 / 0.1.26][/b] [b]Empty Workshop Packs Spawned by Other Mods[/b]: Item factories now register exclusively in ModItemDirectory rather than vanilla directories, and empty sealed packs default to 0 value with no item types and an empty-shell notice — fixing empty sealed shells in Claims & Uprisings and Better Merchants. Remaining edge cases for empty standard container pack shells spawned directly by other mods are still being tracked.
+[*][b][0.1.24][/b] [b]Storing Packs in Backpacks[/b]: Standard Workshop packs and sealed packs now fit inside vanilla backpacks (pack-in-pack remains disallowed). Placing the Large Water Filter into backpacks is still under investigation.
+[*][b][0.1.25][/b] [b]Hardcore Packaging Machine Power Compatibility[/b]: The power slot now matches the vanilla Furnace and accepts standard energy cells, Current Converters (charged per pack), and Hypertech Batteries. Further QoL polish (slot position, multi-level upgrades, and upgrade audio) remains on the backlog.
+[/list]
+
+[h2]3. Optimized / Reworked (Awaiting Feedback)[/h2]
+[list]
+[*][b][0.1.25 / 0.1.28][/b] [b]Startup Localization Initialization[/b]: Updated locale loading to wait for Unity Localization initialization and switched to the game's native mod localization API. If you still encounter save-load crashes or fallback language issues on 0.1.28, please share your Player.log.
+[*][b][0.1.26][/b] [b]Sealed Pack Performance & Customer Checks[/b]: Optimized Packaging Machine recipe lookup, sealed pack count reads, and native customer buying/refusal checks. We are still investigating newer reports of drag lag when a customer counter holds many sealed packs.
+[*][b][0.1.23 / 0.1.27][/b] [b]Yeast Blending Rework & Diagnostics[/b]: Reworked yeast blending to work cleanly alongside vanilla manual blending, Auto Blend, and ChemX, and added yeast placement/blending telemetry to diagnostic reports in 0.1.27. If yeast still fails on a second blend or disappears, please copy and share the report via ESC → Options → Artisan Workshop → Issue report.
+[*][b][0.1.21][/b] [b]Dual Chemical Finisher Buttons & Pen Compatibility[/b]: Split the Chemical Finisher into side-by-side native "Output" and "Workshop Craft" buttons with separate saved recipes to isolate Pen batch crafting. If coffee still fails to output or ingredient deduction looks off when co-installed, please share a diagnostic report.
+[/list]
+
+[h2]4. How to Report Issues[/h2]
+[list]
+[*][b]In-Game "Issue report" Button (Recommended)[/b]: From the main menu or in-game, open [b]ESC → Options → Artisan Workshop → Issue report[/b], review the preview, click [b]"Copy diagnostic report"[/b], and paste it into this thread, Workshop comments, Discord, or Nexus.
+[*][b]What's Included[/b]: Game and mod versions, current Artisan Workshop settings, enabled mod list, recent workshop and Blender yeast activity, and pack-count snapshots around return trips. Everything stays local until you choose to copy and share it.
+[*][b]For Startup or Save-Load Crashes[/b]: Please also include reproduction steps and your Player.log if available.
+[/list]

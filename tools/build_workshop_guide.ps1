@@ -262,7 +262,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 7
+        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 8
         Items = @(
             (E (Van '日用品\厕纸.png')             (ModTex 'toilet_paper_pack.png') 'x6'),
             (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')  'x6'),
@@ -270,7 +270,8 @@ $catalogCategories = @(
             (E (Van '日用品\一瓶四合一洗涤剂.png') (ModTex 'shampoo_pack.png')      'x6'),
             (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')   'x9'),
             (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png') 'x8'),
-            (E (Van '日用品\彩票.png')             (ModTex 'lottery_ticket_pack.png') 'x10')
+            (E (Van '日用品\彩票.png')             (ModTex 'lottery_ticket_pack.png') 'x10'),
+            (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')     'x6')
         )
     },
     @{
@@ -328,7 +329,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 9
+        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 16
         Items = @(
             (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')    'x9'),
             (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png') 'x9'),
@@ -338,7 +339,14 @@ $catalogCategories = @(
             (E (Van '安保装备\22 SR弹药（非致命）.png') (ModTex 'small_pistol_ammo_nl_pack.png') 'x9'),
             (E (Van '近战武器\铅管.png')             (ModTex 'pipe_weapon_pack.png')         'x8'),
             (E (Van '近战武器\战斗匕首.png')         (ModTex 'combat_knife_pack.png')         'x8'),
-            (E (Van '近战武器\战斗砍刀.png')         (ModTex 'combat_machete_pack.png')       'x6')
+            (E (Van '近战武器\战斗砍刀.png')         (ModTex 'combat_machete_pack.png')       'x6'),
+            (E (Van '近战武器\厨刀.png')             (ModTex 'kitchen_knife_rack.png')         'MAX 6' $true),
+            (E (Van '武器配件\10毫米弹匣.png')        (ModTex 'gun_magazine_case.png')          'MAX 10' $true),
+            (E (Van '武器配件\红点瞄准镜.png')        (ModTex 'gun_rail_case.png')              'MAX 20' $true),
+            (E (Van '武器配件\“守护者”枪托.png')     (ModTex 'gun_stock_barrel_case.png')      'MAX 3' $true),
+            (E (Van '武器配件\高耐久内部弹簧组.png')  (ModTex 'gun_special_case.png')           'MAX 10' $true),
+            (E (Van '近战武器\眩晕警棍.png')         (ModTex 'stun_security_case.png')         'MAX 5' $true),
+            (E (Van '近战武器\探险补给箱.png')       (ModTex 'crowbar_pack.png')                'x8')
         )
     }
 )
@@ -548,17 +556,17 @@ function Build-BookJson([string]$lang) {
         @('sec_drinks',     $(if($isZh){'4. 饮品（4）'}else{'4. Drinks (4)'})),
         @('sec_produce',    $(if($isZh){'5. 农产品（8）'}else{'5. Produce (8)'})),
         @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（10）'}else{'6. Farming & Brewing (10)'})),
-        @('sec_household',  $(if($isZh){'7. 日用品（7）'}else{'7. Household (7)'})),
+        @('sec_household',  $(if($isZh){'7. 日用品（8）'}else{'7. Household (8)'})),
         @('sec_water',      $(if($isZh){'8. 净水用品（4）'}else{'8. Water Supplies (4)'})),
         @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（23）'}else{'9. Medical (23)'})),
         @('sec_industrial', $(if($isZh){'10. 工业材料（12）'}else{'10. Industrial Materials (12)'})),
-        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（9）'}else{'11. Weapons & Ammunition (9)'}))
+        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（16）'}else{'11. Weapons & Ammunition (16)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {
-        "点击下方分类直达该类首页，底部箭头可连续翻阅全部图鉴。`n打包配方页均为单件代表原料（右下角标件数）→ 成品；混装以最大规格与 MAX 上限示意。"
+        "点击分类直达该类首页，底部箭头可翻阅全部图鉴。`n角标显示图示原料的件数。MAX 是该原料的装入上限，混装容量随形状与占格变化。"
     } else {
-        "Select a category below to jump to its first page, or use the bottom arrows to browse.`nPacking pages show 1 sample input (count badge) → output; mixed-size packs show largest size + MAX."
+        "Select a category to jump to its first page, or use the bottom arrows to browse.`nBadges show the sample input's count. MAX is its limit. Mixed loads vary by shape and size."
     }
     $tocEls += (New-Body 'toc_intro' $tocIntro 70 40 $(if($isZh){8.1}else{7.6}) '#355271')
     $tocRows = [int][Math]::Ceiling($tocItems.Count / 2.0)

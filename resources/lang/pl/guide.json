@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Wybierz kategorię poniżej, aby przejść na jej pierwszą stronę, lub przeglądaj strzałkami.\nKażdy wiersz pokazuje 1 wzorzec wejścia (liczba) → paczkę; mieszane pokazują maks. rozmiar + MAX."
+      "text": "Wybierz kategorię poniżej, aby przejść na jej pierwszą stronę, lub przeglądaj strzałkami.\nLiczba oznacza ilość pokazanego przedmiotu. MAX to jego limit. Pojemność mieszanek zależy od kształtu i rozmiaru."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Domowe (7)"
+      "text": "7. Domowe (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Broń i amunicja (9)"
+      "text": "11. Broń i amunicja (16)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -328,11 +328,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Broń i amunicja (1/2)"
+      "text": "11. Broń i amunicja (1/4)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Broń i amunicja (2/2)"
+      "text": "11. Broń i amunicja (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. Broń i amunicja (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. Broń i amunicja (4/4)"
     }
   ]
 }

@@ -1,0 +1,200 @@
+Artisan Workshop diagnostics
+Game 1.0.1.4 | Artisan Workshop 0.2.10 | existing save
+Absolute Pure: configured=False, session-active=False
+Absolute Pure registry: absent; labeler source registry: absent
+Catalog rows: 102; packaging machine factory=True, coffee factory=True
+Session settings (configured/active): drug-recipes=False/False, filter-containers=False/False, ras-tank=False/False
+Settings: sealed=True, sealed-ready=True, hardcore=False, whole-pack-heat=True, packing-premium=False, double-click=False, discard-empty=True, packed-chemistry=True, count-badge=True, storage-tooltip=False, on-demand-value=False
+Pack customer buying: ready
+Startup and item registration:
+settings order: completed
+feedback menu: completed
+hardcore packing battery: completed
+hardcore packing upgrades: completed
+sealed withdrawal input: completed
+filament spool upgrades: completed
+packaging batch destroy: completed
+initialize localization: completed
+create settings section: completed
+apply container estimate settings: completed
+place settings section: completed
+register settings: completed
+register diagnostics: completed
+register workshop guide: completed
+expose packaging API: completed
+load packaging.tsv: completed
+load grid-packing-templates.tsv: completed
+start localization watcher: completed
+Save initialization:
+reset blender diagnostics: completed
+reset night inventory diagnostics: completed
+reset pack trade timing: completed
+close feedback window: completed
+prepare localization: completed
+lock session settings: completed
+refresh guide localization: completed
+track packaging machine purchase: completed
+thief pack offers: completed
+sealed packs: completed
+sealed buyer preview: completed
+cartel dream dust packs: completed
+trash protection for packed items: completed
+double-click unpack: completed
+pack item use: completed
+pack compatibility: shell value: completed
+pack compatibility: empty shell metadata: completed
+pack compatibility: hydroponic slots: completed
+pack compatibility: item type tooltip: completed
+pack compatibility: packing premium: completed
+pack compatibility: specialized storage: completed
+pack compatibility: backpacks: completed
+pack compatibility: freezer: completed
+pack compatibility: sale checks: completed
+pack compatibility: contraband inspection: completed
+pack compatibility: chemical sales tracking: completed
+pack compatibility: stolen goods reputation: completed
+pack compatibility: permits: completed
+pack blender: completed
+blender diagnostics patches: completed
+pack feed dispenser: completed
+pack furnace: completed
+pack printer: completed
+pack recycler: completed
+pack count badges: completed
+pack vending: completed
+workshop chem finisher: completed
+filter containers: disabled
+RAS tank upgrade: disabled
+absolute pure grade: disabled
+contraceptive recipe: disabled
+check slag item factories: disabled
+slag recipe: disabled
+restore packaging machine purchase: completed
+restore filter pricing: completed
+attach vending to store: completed
+sync yeast in store: completed
+sync blendable packs in store: completed
+refresh pack badges: completed
+refresh workshop guide localization: completed
+grant legacy workshop guide: completed
+Recent workshop events:
+[511.4s] pack complete [] totalMs=31.05 selectionMs=0.40 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=0.00 createMs=0.00 checkMs=0.00 moveMs=0.78 outputMs=0.00 destroyMs=1.88 maxFrameMs=16.69
+[513.3s] pack complete [box_tampon=1] totalMs=28.78 selectionMs=0.54 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=7.05 createMs=3.04 checkMs=0.16 moveMs=0.46 outputMs=1.46 destroyMs=1.93 maxFrameMs=16.65
+[514.6s] pack complete [] totalMs=41.30 selectionMs=0.41 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=0.00 createMs=0.00 checkMs=0.00 moveMs=0.54 outputMs=0.00 destroyMs=1.47 maxFrameMs=16.65
+[567.0s] pack sale checks id=artisan_workshop_box_tampon_pack_sealed result=complete
+[767.8s] pack sale checks id=artisan_workshop_paper_towel_pack_sealed result=complete
+[767.8s] pack sale checks id=artisan_workshop_toothpaste_pack_sealed result=complete
+[767.9s] pack sale checks id=artisan_workshop_shampoo_pack_sealed result=complete
+[767.9s] pack sale checks id=artisan_workshop_box_tampon_pack_sealed result=complete
+[972.8s] pack complete [toilet_paper=1] totalMs=35.81 selectionMs=0.48 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=9.39 createMs=6.01 checkMs=0.07 moveMs=0.24 outputMs=1.22 destroyMs=1.84 maxFrameMs=16.65
+[974.2s] pack complete [paper_towel=1] totalMs=31.17 selectionMs=0.65 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=4.96 createMs=2.40 checkMs=0.08 moveMs=0.28 outputMs=0.90 destroyMs=1.30 maxFrameMs=16.69
+[975.7s] pack complete [] totalMs=31.33 selectionMs=0.38 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=0.00 createMs=0.00 checkMs=0.00 moveMs=0.44 outputMs=0.00 destroyMs=1.59 maxFrameMs=16.65
+[977.3s] pack complete [] totalMs=33.55 selectionMs=0.38 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=0.00 createMs=0.00 checkMs=0.00 moveMs=0.44 outputMs=0.00 destroyMs=1.27 maxFrameMs=16.76
+[979.1s] pack complete [toothpaste=1] totalMs=41.99 selectionMs=0.53 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=5.29 createMs=2.84 checkMs=0.06 moveMs=0.27 outputMs=0.83 destroyMs=1.29 maxFrameMs=16.65
+[1037.3s] away arrived (better_merchants.shop.mining): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 4 packs / 10 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1053.4s] return begin (better_merchants.shop.mining): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 4 packs / 10 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1053.6s] return end (better_merchants.shop.mining): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 4 packs / 10 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1054.5s] away arrived (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 4 packs / 10 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1067.1s] return begin (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 4 packs / 10 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1067.2s] return end (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 4 packs / 10 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1145.9s] pack sale checks id=artisan_workshop_toothpaste_pack_sealed result=complete
+[1146.0s] pack sale checks id=artisan_workshop_toilet_paper_pack_v2_sealed result=complete
+[1146.0s] pack sale checks id=artisan_workshop_paper_towel_pack_sealed result=complete
+[1701.9s] away arrived (dr_jackson): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1727.6s] return begin (dr_jackson): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1727.8s] return end (dr_jackson): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1728.4s] away arrived (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1740.8s] return begin (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[1740.9s] return end (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+[2278.6s] pack complete [cup_noodle=1] totalMs=32.96 selectionMs=0.47 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=10.96 createMs=6.16 checkMs=0.14 moveMs=0.79 outputMs=1.14 destroyMs=2.74 maxFrameMs=16.65
+[2279.6s] pack complete [] totalMs=26.09 selectionMs=0.30 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=0.00 createMs=0.00 checkMs=0.00 moveMs=0.41 outputMs=0.00 destroyMs=0.98 maxFrameMs=16.65
+[2281.5s] pack complete [processed_meat=1] totalMs=30.05 selectionMs=0.40 templateSelections=0 fixedTemplates=0 solverSelections=0 transferMs=10.67 createMs=6.96 checkMs=0.07 moveMs=0.45 outputMs=1.09 destroyMs=2.09 maxFrameMs=16.65
+[2444.5s] pack sale checks id=artisan_workshop_pink_injector_pack_sealed result=complete
+Current store: carried 2 packs / 15 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 3 packs / 14 contents / 0 empty sealed, other store slots 0 packs / 0 contents / 0 empty sealed
+Most recent return:
+return begin (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+return end (ai_emporium_deepseek_home): carried 2 packs / 17 contents / 0 empty sealed, outing ground 0 packs / 0 contents / 0 empty sealed, packaging machines 1, input 0 packs / 0 contents / 0 empty sealed, output 1 packs / 5 contents / 0 empty sealed, other store slots 1 packs / 6 contents / 0 empty sealed
+Workshop inventory across the last recorded night (left = no longer observed):
+(no night recorded in this session)
+Recent yeast input checks (filter checks can occur before dropping):
+(none observed)
+Recent blender starts:
+(none observed)
+Recent yeast blends outside the manual start button:
+(none observed)
+Latest sealed buyer checks: frame=132401, calls=3, samePackRepeats=2, probes=24, restoreMs=98.107, buyerMs=0.401, destroyMs=0.157, snapshotChecks=0, snapshotRestoreMs=0.000, snapshotBuyerMs=0.000, directChecks=0, directMs=0.000, previewHits=0
+Highest measured sealed buyer time: frame=131871, calls=19, samePackRepeats=18, probes=152, restoreMs=662.375, buyerMs=2.394, destroyMs=0.905, snapshotChecks=0, snapshotRestoreMs=0.000, snapshotBuyerMs=0.000, directChecks=0, directMs=0.000, previewHits=0
+Latest sealed exposure check: entries=8, directGroups=0, probes=0, confrontations=0, elapsedMs=1.150
+Highest measured sealed exposure time: entries=8, directGroups=0, probes=0, confrontations=0, elapsedMs=3.457
+Latest sealed sale checks: directGroups=0, probes=8, elapsedMs=34.671
+Enabled mods:
+conflict_scanner 1.7.4
+reputation_pop 1.1.0
+Pen_mod_selflearning 1.1.4
+shutter_events 1.3.4
+smart_inventory_arrange 3.17.81
+Pen_mod_pipette 1.2.1
+better_liquid_scanner 1.2.3
+Pen_mod_QoL_Tweaks 1.2.2
+kale.appraisal_assistant 1.1.2
+gunmod_tarkov 1.7.3
+faction_reputation_expansion 1.6.6.2
+CorpPresence 1.4.1
+asteroid_crate_reveal 1.5.2
+piggy_skincare 2.2
+user.realtimeclock 1.6.0
+battery_cabinet 1.3.4
+local_battery_manager 1.19.0
+faucet_filter 1.5.4
+better-cashier 1.8.5
+local.station-events 1.4.0
+yu_module_sort 0.64.4
+cute_portraits 1.0.3
+lower_customer_dialogue 1.0.6
+radio_14_tapes_mod 1.0.2
+PawnshopBillboards 1.0.64
+gunsmith_expansion 3.0.2
+disaster_day 2.0.4
+local.container.window.scale 1.5.0
+local.no-lost-items 1.9.13
+keycard_stack 1.0.8
+phonelayout 1.1.0
+sfi.storageappearance 1.2.8H2
+sfi.hidepinoverlay 1.3.0
+alipay_voice 1.4.0
+ps_random_portrait_library_03 0.8.0
+sfi.betterrecorder 1.2.2
+better_bottle_printer 2.0.7
+local.newspaper.illustrations 0.8.3
+bottle.yeast.stay 1.0.0
+sfi.vanillamachineanimations 1.0.8
+Pen_mod_integratedchip 0.8.0
+stellar_optimizer 1.1.3
+fence_case_expansion 0.1.0
+visual_probe_20261031_three 0.3.10
+better_merchants 2.0.7
+probably_aquarium 0.3.11
+unified_transit_hub 1.0.2
+deep_space.auto_rat_ranch 0.14.0
+storage_bay_pages 0.2.8
+everglint_seed_vault 1.8.1
+everglint_thermo_cellar 1.6.7
+artisan_workshop 0.2.10
+chiqingsan.UndergroundExchangeAssistant 1.1.20
+backpack_wall_slot_mod 1.8.4
+pure_common_chemicals 1.3.0
+sansm.xiaoman.visitor 0.0.5.19
+AutoFishFarm 0.6.4
+nightrun 0.3.1
+sfi.cardpouches 1.3.0
+ai.emporium 1.3.91
+pat.frequency_radio 0.9.5
+MedicineCraftingbyKuon 2026.12.04.10
+chezhou.cheat-menu 1.4.1
+better_reactor 1.0.1
+dsh.zh_update_supplement 1.1.1
+better.handbooks 1.7.14
+pa-mod-manager 0.5.1
+
+
+佬 粉针打包后拖动特别卡 疯狂掉帧数

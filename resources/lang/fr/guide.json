@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Cliquez sur une catégorie pour y aller directement, ou feuilletez avec les flèches.\nChaque ligne montre 1 entrée type (quantité) → colis ; les assortiments indiquent la taille max + MAX."
+      "text": "Cliquez sur une catégorie pour y aller directement, ou feuilletez avec les flèches.\nLe chiffre indique la quantité de l’objet illustré. MAX indique sa limite. Les assortiments varient selon la forme et la taille."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Quotidien (7)"
+      "text": "7. Quotidien (8)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Armes et munitions (9)"
+      "text": "11. Armes et munitions (16)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -328,11 +328,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Armes et munitions (1/2)"
+      "text": "11. Armes et munitions (1/4)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Armes et munitions (2/2)"
+      "text": "11. Armes et munitions (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. Armes et munitions (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. Armes et munitions (4/4)"
     }
   ]
 }
