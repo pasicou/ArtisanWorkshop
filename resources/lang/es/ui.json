@@ -211,6 +211,10 @@
       "text": "Contiene artículos robados (riesgo máx.: {0} %)"
     },
     {
+      "key": "tooltip_sealed_purity",
+      "text": "Pureza: {0}"
+    },
+    {
       "key": "tooltip_sealed_contents",
       "text": "Contenido sellado ({0}): {1}"
     },

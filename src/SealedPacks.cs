@@ -2575,40 +2575,69 @@ namespace ArtisanWorkshop
             int total = payload.TotalItemCount();
             bool cjk = Loc.IsCjk;
             var entries = payload.GetTooltipEntries();
-            var parts = new List<string>(entries.Count);
+            // One purity grade for the whole pack is shown once, on the pack. A mixed pack names it per item.
+            string packGrade = null;
+            bool sameGrade = true;
+            foreach (var entry in entries)
+            {
+                if (entry.Quantity <= 0) continue;
+                string grade = DescribeEntryPurity(entry);
+                if (string.IsNullOrEmpty(grade) || (packGrade != null && packGrade != grade))
+                {
+                    sameGrade = false;
+                    break;
+                }
+                packGrade = grade;
+            }
+            if (!sameGrade) packGrade = null;
+
+            // Records that read the same share one "name ×count".
+            var labels = new List<string>(entries.Count);
+            var counts = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var entry in entries)
             {
                 if (entry.Quantity <= 0) continue;
                 string name = !string.IsNullOrEmpty(entry.DisplayName) ? entry.DisplayName : entry.Identifier;
-                string grade = DescribeEntryCondition(entry);
-                if (cjk)
-                {
-                    parts.Add(string.IsNullOrEmpty(grade)
-                        ? $"{name} ×{entry.Quantity}"
-                        : $"{name}（{grade}）×{entry.Quantity}");
-                }
+                string grade = DescribeEntryCondition(entry, includePurity: packGrade == null);
+                string label = string.IsNullOrEmpty(grade) ? name : cjk ? $"{name}（{grade}）" : $"{name} ({grade})";
+                if (counts.TryGetValue(label, out int count)) counts[label] = count + entry.Quantity;
                 else
                 {
-                    parts.Add(string.IsNullOrEmpty(grade)
-                        ? $"{name} x{entry.Quantity}"
-                        : $"{name} ({grade}) x{entry.Quantity}");
+                    labels.Add(label);
+                    counts.Add(label, entry.Quantity);
                 }
+            }
+            var parts = new List<string>(labels.Count);
+            foreach (string label in labels)
+            {
+                // Chinese closes a grade with a full-width bracket, which already sets the count apart.
+                string gap = cjk && label.EndsWith("）", StringComparison.Ordinal) ? "" : " ";
+                parts.Add(label + gap + (cjk ? "×" : "x") + counts[label]);
             }
             string summary = string.Join(cjk ? "，" : ", ", parts);
 
-            builder.AddLine(Loc.Format("tooltip_sealed_contents", "密封内货（共 {0} 件）：{1}",
+            if (packGrade != null)
+                builder.AddLine(Loc.Format("tooltip_sealed_purity", "纯度：{0}", "Purity: {0}", packGrade),
+                    color: RenderHandler.ColorPalette.LightCyan);
+            builder.AddLine(Loc.Format("tooltip_sealed_contents", "内含（共 {0} 件）：{1}",
                 "Sealed contents ({0}): {1}", total, summary),
                 color: RenderHandler.ColorPalette.LightCyan);
         }
 
-        private static string DescribeEntryCondition(SealedEntry entry)
+        private static string DescribeEntryPurity(SealedEntry entry)
+        {
+            var purity = entry.Features == null ? null : entry.FindFeatureByCategory("CATEGORY_CHEMICAL_PURITY");
+            if (purity == null) return null;
+            return purity.Exposed ? purity.RealConditionDisplay : purity.FakeConditionDisplay;
+        }
+
+        private static string DescribeEntryCondition(SealedEntry entry, bool includePurity)
         {
             if (entry.Features == null) return null;
             var labels = new List<string>();
-            var purity = entry.FindFeatureByCategory("CATEGORY_CHEMICAL_PURITY");
-            if (purity != null)
+            if (includePurity)
             {
-                string display = purity.Exposed ? purity.RealConditionDisplay : purity.FakeConditionDisplay;
+                string display = DescribeEntryPurity(entry);
                 if (!string.IsNullOrEmpty(display)) labels.Add(display);
             }
             if (entry.FindFeatureById("frozen") != null)
