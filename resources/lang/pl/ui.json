@@ -211,10 +211,6 @@
       "text": "Zawiera kradzione towary (maks. uwaga: {0}%)"
     },
     {
-      "key": "tooltip_sealed_purity",
-      "text": "Czystość: {0}"
-    },
-    {
       "key": "tooltip_sealed_contents",
       "text": "Zapieczętowana zawartość ({0}): {1}"
     },

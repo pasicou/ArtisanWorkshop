@@ -211,10 +211,6 @@
       "text": "Содержит краденое (макс. палево: {0}%)"
     },
     {
-      "key": "tooltip_sealed_purity",
-      "text": "Чистота: {0}"
-    },
-    {
       "key": "tooltip_sealed_contents",
       "text": "Запечатано ({0} шт.): {1}"
     },

@@ -585,16 +585,6 @@ STRINGS = {
         "ru": "Содержит краденое (макс. палево: {0}%)",
         "es": "Contiene artículos robados (riesgo máx.: {0} %)",
     }),
-    "tooltip_sealed_purity": ("ui", {
-        "zh-cn": "纯度：{0}",
-        "en-us": "Purity: {0}",
-        "fr": "Pureté : {0}",
-        "de": "Reinheit: {0}",
-        "ja": "純度：{0}",
-        "pl": "Czystość: {0}",
-        "ru": "Чистота: {0}",
-        "es": "Pureza: {0}",
-    }),
     "tooltip_sealed_contents": ("ui", {
         "zh-cn": "内含（共 {0} 件）：{1}",
         "en-us": "Sealed contents ({0}): {1}",

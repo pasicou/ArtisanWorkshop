@@ -211,10 +211,6 @@
       "text": "Enthält Diebesgut (höchstes Risiko: {0} %)"
     },
     {
-      "key": "tooltip_sealed_purity",
-      "text": "Reinheit: {0}"
-    },
-    {
       "key": "tooltip_sealed_contents",
       "text": "Versiegelter Inhalt ({0}): {1}"
     },
