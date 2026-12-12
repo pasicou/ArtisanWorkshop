@@ -132,23 +132,35 @@ namespace ArtisanWorkshop
                 var copy = (SealedEntry)MemberwiseClone();
                 copy.Quantity = 1;
                 if (Tags == null) return copy;
-                for (int i = 0; i < Tags.Count; i++)
+                var tags = new List<SealedTag>(Tags.Count);
+                foreach (SealedTag tag in Tags)
                 {
-                    SealedTag tag = Tags[i];
-                    if (tag.Removed || !tag.Enabled ||
-                        (tag.Key != ChemicalHelper.CONTAINER_TEMP_TAG &&
-                         tag.Key != ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG)) continue;
-                    if (ReferenceEquals(copy.Tags, Tags)) copy.Tags = new List<SealedTag>(Tags);
-                    copy.Tags[i] = tag.WithoutDoubleValue();
-                    values.Add(new MergeValue(tag.Key, tag.DoubleValue));
+                    // The game writes a zero amount for every registered liquid onto each chemical
+                    // item and reads a missing amount as zero. An item made before a liquid was
+                    // registered is the same item as one made after.
+                    if (tag.IsEmptyLiquidPart()) continue;
+                    if (!tag.Removed && tag.Enabled &&
+                        (tag.Key == ChemicalHelper.CONTAINER_TEMP_TAG ||
+                         tag.Key == ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG))
+                    {
+                        tags.Add(tag.WithoutDoubleValue());
+                        values.Add(new MergeValue(tag.Key, tag.DoubleValue));
+                        continue;
+                    }
+                    tags.Add(tag);
                 }
-                // All other fields, including liquid-part integers and actual/visible conditions, stay in the key.
+                // All other fields, including non-zero liquid amounts and actual/visible conditions, stay in the key.
+                copy.Tags = tags.Count == 0 ? null : tags;
                 return copy;
             }
         }
 
         internal sealed partial class SealedTag
         {
+            internal bool IsEmptyLiquidPart() =>
+                !Removed && IsLiquidPartTag(Key) && IntValue == 0 && LongValue == 0 && FloatValue == 0f &&
+                DoubleValue == 0.0 && !BoolValue && string.IsNullOrEmpty(StringValue);
+
             internal SealedTag WithoutDoubleValue()
             {
                 var copy = (SealedTag)MemberwiseClone();
