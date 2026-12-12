@@ -10,14 +10,6 @@ namespace ArtisanWorkshop
 {
     internal static partial class SealedPacks
     {
-        private static readonly FieldInfo BuyerPreference =
-            AccessTools.Field(typeof(StoreClient), "willAcceptItemPreference");
-        private static readonly MethodInfo BuyingItem =
-            AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientBuyingThisItem), new[] { typeof(GameItem) });
-        private static readonly MethodInfo BuyingItemWithContents =
-            AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientBuyingThisItem), new[] { typeof(GameItem), typeof(bool) });
-        private static readonly MethodInfo RefusingItem =
-            AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem), new[] { typeof(GameItem), typeof(bool) });
         private static readonly MethodInfo CreateOwnedItem =
             AccessTools.Method(typeof(DirectoryMaster), nameof(DirectoryMaster.Item), new[] { typeof(string), typeof(bool) });
         private static readonly MethodInfo ApplyPermit =
@@ -41,15 +33,6 @@ namespace ArtisanWorkshop
             AccessTools.DeclaredMethod(typeof(StoreClient), nameof(StoreClient.IsRefusingLuxuryItem), new[] { typeof(GameItem) }),
             AccessTools.DeclaredMethod(typeof(StoreClient), nameof(StoreClient.IsFaction), new[] { typeof(string) })
         };
-        private static readonly MethodBase[] DetailedBuyerRules =
-        {
-            AccessTools.DeclaredMethod(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.WillAcceptNarcotic), new[] { typeof(GameItem), typeof(int) }),
-            AccessTools.DeclaredMethod(typeof(ItemFeature), nameof(ItemFeature.GetCurrentItemCondition), Type.EmptyTypes),
-            AccessTools.DeclaredMethod(typeof(WaterHelper), nameof(WaterHelper.GetWaterPurity), new[] { typeof(GameItem) }),
-            AccessTools.DeclaredMethod(typeof(WaterHelper), nameof(WaterHelper.IsEmpty), new[] { typeof(GameItem) }),
-            AccessTools.DeclaredMethod(typeof(LockHelper), nameof(LockHelper.IsCurrentlyLocked), new[] { typeof(GameItem) })
-        };
-
         private static readonly MethodInfo YeastFactoryPostfix = AccessTools.DeclaredMethod(
             typeof(ContraceptiveRecipe), nameof(ContraceptiveRecipe.MarkYeastBlendable));
         private static readonly MethodInfo FilamentFactoryPostfix = AccessTools.DeclaredMethod(
@@ -205,20 +188,6 @@ namespace ArtisanWorkshop
             internal List<string> Types;
         }
 
-        private sealed class DetachedBuyerItem : GameItem
-        {
-            internal DetachedBuyerItem(string id, BuyerFactorySnapshot snapshot) : base(id)
-            {
-                foreach (var pair in snapshot.Tags.dict)
-                    state.dict.Add(pair.Key, pair.Value.Clone());
-                itemTypes.AddRange(snapshot.Types);
-                modifiedState = state;
-            }
-
-            public override void Validate() { }
-            public override void Destroy() { }
-        }
-
         private static Func<GameItem> GetAuditedBuyerFactory(string identifier)
         {
             if (!AuditedBuyerFactories.TryGetValue(identifier, out MethodInfo method) ||
@@ -279,26 +248,8 @@ namespace ArtisanWorkshop
             };
         }
 
-        private static bool CanUseBuyerSnapshot(StoreClient client, out Func<GameItem, bool> preference)
-        {
-            preference = null;
-            if (client == null || BuyerPreference == null ||
-                HasExternalPatches(BuyingItem) || HasExternalPatches(BuyingItemWithContents) ||
-                HasExternalPatches(RefusingItem) || HasExternalPatches(CreateOwnedItem) ||
-                HasExternalPatches(ApplyPermit) || HasExternalPatches(PermitCoveredType))
-                return false;
-
-            preference = (Func<GameItem, bool>)BuyerPreference.GetValue(client);
-            if (preference == null) return true;
-            return preference.GetInvocationList().All(callback =>
-                callback.Method.Module == typeof(StoreClient).Module && !HasExternalPatches(callback.Method));
-        }
-
         private static bool CanUseDirectBuyerRules() =>
             HasUnmodifiedBuyerRules(DirectBuyerRules) && CanUseTradePermitRules();
-
-        private static bool CanReuseBuyerResults() =>
-            HasUnmodifiedBuyerRules(DetailedBuyerRules) && HasUnmodifiedBuyerRules(PurityBuyerRules);
 
         private static bool HasUnmodifiedBuyerRules(MethodBase[] rules)
         {
@@ -310,26 +261,10 @@ namespace ArtisanWorkshop
         private static int patchCheckCacheFrame = -1;
         private static readonly Dictionary<(MethodBase Method, MethodInfo AllowedPostfix), bool> PatchCheckCache =
             new Dictionary<(MethodBase, MethodInfo), bool>();
-        private static int buyerCacheAllowedFrame = -1;
-        private static bool buyerCacheAllowed;
-
         internal static void ClearPatchCheckCache()
         {
             patchCheckCacheFrame = -1;
-            buyerCacheAllowedFrame = -1;
             PatchCheckCache.Clear();
-        }
-
-        private static bool IsBuyerCacheAllowedThisFrame()
-        {
-            int frame = Time.frameCount;
-            if (buyerCacheAllowedFrame == frame) return buyerCacheAllowed;
-            buyerCacheAllowed = !HasExternalPatches(BuyingItem) && !HasExternalPatches(BuyingItemWithContents) &&
-                !HasExternalPatches(RefusingItem) && !HasExternalPatches(CreateOwnedItem) &&
-                !HasExternalPatches(ApplyPermit) && !HasExternalPatches(PermitCoveredType) &&
-                CanUseDirectBuyerRules() && CanReuseBuyerResults();
-            buyerCacheAllowedFrame = frame;
-            return buyerCacheAllowed;
         }
 
         private static bool HasExternalPatches(MethodBase method, MethodInfo allowedPostfix = null)
@@ -372,103 +307,6 @@ namespace ArtisanWorkshop
             var snapshot = factory == null ? null : GetBaseline(entry.Identifier)?.BuyerSnapshot;
             return snapshot != null && snapshot.Factory == factory ? snapshot : null;
         }
-
-        private static bool TryCheckBuyerSnapshot(StoreClient client, SealedEntry entry, bool useBuyerRules,
-            Func<GameItem, bool> preference, ref bool? useDetailedRules, out bool accepted)
-        {
-            accepted = false;
-            long start = Stopwatch.GetTimestamp();
-            var snapshot = GetTradeSnapshot(entry);
-            if (snapshot == null) return false;
-            if (useBuyerRules && TryCheckBuyerRules(client, entry, snapshot, preference, ref useDetailedRules, out accepted))
-            {
-                PackTradeTiming.AddDirect(Stopwatch.GetTimestamp() - start);
-                return true;
-            }
-
-            var item = new DetachedBuyerItem(entry.Identifier, snapshot) { unitCount = Math.Max(1, entry.UnitCount) };
-            if (IsWorkshopYeast(entry.Identifier)) ContraceptiveRecipe.MarkYeastBlendable(item);
-            GeneralHelper.SetItemOwned(item);
-            PermitHelper.OnNewItemCreated(item);
-            RestoreEntryTagsAndStatus(item, entry);
-            item.modifiedState = item.state;
-            if (item.IsTag(PayloadTag)) return false;
-            RestoreEntryFeatures(item, entry, forBuyer: true);
-
-            long restored = Stopwatch.GetTimestamp();
-            try
-            {
-                accepted = client.IsClientBuyingThisItem(item);
-                return true;
-            }
-            finally
-            {
-                PackTradeTiming.AddSnapshot(start, restored, Stopwatch.GetTimestamp());
-            }
-        }
-
-        private static bool TryCheckBuyerRules(StoreClient client, SealedEntry entry, BuyerFactorySnapshot snapshot,
-            Func<GameItem, bool> preference, ref bool? useDetailedRules, out bool accepted)
-        {
-            accepted = false;
-            if (IsWorkshopYeast(entry.Identifier) || HasBuyerTag(entry, snapshot, PayloadTag) ||
-                !TryProjectTradePermit(entry, snapshot, out var effective))
-                return false;
-            entry = effective;
-
-            if (HasBuyerTag(entry, snapshot, "NOT_FOR_RESALE") || client.clientBlackIdList.Contains(entry.Identifier))
-                return true;
-            foreach (string type in entry.ItemTypes ?? snapshot.Types)
-                if (client.clientBlackTagList.Contains(type)) return true;
-            if (client.noAcceptingContraband && HasBuyerTag(entry, snapshot, ContrabandItemTag))
-                return true;
-            if (client.isRequireVariety && client.varietyTrackingList.Contains(entry.Identifier))
-                return true;
-
-            bool chemical = HasBuyerTag(entry, snapshot, "CHEMICAL_PRODUCT_TAG");
-            if (chemical)
-            {
-                if (!(useDetailedRules ??= CanReuseBuyerResults()) ||
-                    !TryGetCurrentChemicalGrade(entry, out string chemicalGrade)) return false;
-                if (!AcceptsChemicalGrade(chemicalGrade, client.acceptedChemicalProductGrade)) return true;
-            }
-            if (HasBuyerTag(entry, snapshot, "HAZARDOUS_WASTE_TAG")) return true;
-            if (!chemical && client.refusesHazardousWaterLabel && HasBuyerTag(entry, snapshot, "LIQUID_CONTAINER_TAG"))
-            {
-                if (!(useDetailedRules ??= CanReuseBuyerResults()) ||
-                    !TryRefuseHazardousWater(entry, snapshot, out bool refused)) return false;
-                if (refused) return true;
-            }
-
-            var buyingTags = client.clientBuyingTagList;
-            if (HasBuyerTag(entry, snapshot, "LUXURY_ITEM") && buyingTags.Contains("WATER") &&
-                !client.IsFaction("FACTION_TOURIST") && !client.IsFaction("FACTION_UPPER_LEVEL"))
-                return true;
-            if (buyingTags.Contains("ALL_TYPE") || client.clientBuyingIdList.Contains(entry.Identifier))
-            {
-                accepted = true;
-                return true;
-            }
-            if (buyingTags.Contains("ALL_TYPE_EXCEPT_CONTRABAND"))
-            {
-                accepted = !HasBuyerTag(entry, snapshot, ContrabandType);
-                return true;
-            }
-            foreach (string tag in buyingTags)
-            {
-                // v1 restores these statuses after applying the saved tag differences.
-                if (!entry.ExactState && IsLegacyBuyerStatusTag(tag)) return false;
-                if (!HasBuyerTag(entry, snapshot, tag)) continue;
-                accepted = true;
-                return true;
-            }
-            // Let the native callback apply the current customer's preferences and order parameters.
-            return preference == null;
-        }
-
-        private static bool IsLegacyBuyerStatusTag(string tag) =>
-            tag == "STOLEN_TAG" || tag == "STOLEN_VALUE_INT" || tag == "CHILLED_KEPT_COLD_TAG" ||
-            tag == "FROZEN_KEPT_FROZEN_TAG" || tag == "ICE_COLD_KEPT_TAG";
 
         private static bool HasBuyerTag(SealedEntry entry, BuyerFactorySnapshot snapshot, string key)
         {
