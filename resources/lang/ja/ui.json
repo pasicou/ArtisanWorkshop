@@ -211,10 +211,6 @@
       "text": "盗品を含む（最高ヒート値：{0}%）"
     },
     {
-      "key": "tooltip_sealed_purity",
-      "text": "純度：{0}"
-    },
-    {
       "key": "tooltip_sealed_contents",
       "text": "密封内容（計 {0} 個）：{1}"
     },

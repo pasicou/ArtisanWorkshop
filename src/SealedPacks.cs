@@ -2616,9 +2616,10 @@ namespace ArtisanWorkshop
             }
             string summary = string.Join(cjk ? "，" : ", ", parts);
 
+            // The game's own name for the purity of a chemical product, in every language it has.
             if (packGrade != null)
-                builder.AddLine(Loc.Format("tooltip_sealed_purity", "纯度：{0}", "Purity: {0}", packGrade),
-                    color: RenderHandler.ColorPalette.LightCyan);
+                builder.AddLine(LocHelper.GetLocalizedMechanic("item_feature_category_chemical_purity") +
+                    (cjk ? "：" : ": ") + packGrade, color: RenderHandler.ColorPalette.LightCyan);
             builder.AddLine(Loc.Format("tooltip_sealed_contents", "内含（共 {0} 件）：{1}",
                 "Sealed contents ({0}): {1}", total, summary),
                 color: RenderHandler.ColorPalette.LightCyan);

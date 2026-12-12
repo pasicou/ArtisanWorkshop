@@ -211,10 +211,6 @@
       "text": "Contient des objets volés (danger max : {0} %)"
     },
     {
-      "key": "tooltip_sealed_purity",
-      "text": "Pureté : {0}"
-    },
-    {
       "key": "tooltip_sealed_contents",
       "text": "Contenu scellé ({0}) : {1}"
     },
