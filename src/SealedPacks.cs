@@ -1123,6 +1123,7 @@ namespace ArtisanWorkshop
 
             var created = new List<GameItem>(quantity);
             var removed = new Dictionary<SealedEntry, int>();
+            long createTicks = 0, placeTicks = 0;
             bool committed = false;
             unpacking = true;
             try
@@ -1136,14 +1137,19 @@ namespace ArtisanWorkshop
                     removed.Add(entry, count);
                     for (int i = 0; i < count; i++)
                     {
+                        long createStarted = Stopwatch.GetTimestamp();
                         GameItem item = InstantiateEntry(entry, isOwned: true);
+                        long placeStarted = Stopwatch.GetTimestamp();
+                        createTicks += placeStarted - createStarted;
                         if (item == null)
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=missing-item");
                             return false;
                         }
                         created.Add(item);
-                        if (!TryPlaceItem(destinations, item))
+                        bool placed = TryPlaceItem(destinations, item);
+                        placeTicks += Stopwatch.GetTimestamp() - placeStarted;
+                        if (!placed)
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=no-space");
                             return false;
@@ -1191,10 +1197,11 @@ namespace ArtisanWorkshop
                 OverlayHandler.current?.UpdateInventoryStateUI();
             }
 
-            double unpackMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
+            double ms = 1000.0 / Stopwatch.Frequency;
+            double unpackMs = (Stopwatch.GetTimestamp() - started) * ms;
             WorkshopDiagnostics.Record($"sealed unpack id={pack.identifier} contents={created.Count}");
             Debug.Log(FormattableString.Invariant(
-                $"[ArtisanWorkshop] Unpack mode=sealed id={pack.identifier} items={created.Count} entries={payload.Entries.Count} unpackMs={unpackMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
+                $"[ArtisanWorkshop] Unpack mode=sealed id={pack.identifier} items={created.Count} entries={payload.Entries.Count} unpackMs={unpackMs:F2} createMs={createTicks * ms:F2} placeMs={placeTicks * ms:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
             return true;
         }
 
