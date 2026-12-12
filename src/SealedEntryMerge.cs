@@ -161,6 +161,17 @@ namespace ArtisanWorkshop
                 !Removed && IsLiquidPartTag(Key) && IntValue == 0 && LongValue == 0 && FloatValue == 0f &&
                 DoubleValue == 0.0 && !BoolValue && string.IsNullOrEmpty(StringValue);
 
+            // Present, without saying how much.
+            internal SealedTag WithoutAmounts()
+            {
+                var copy = (SealedTag)MemberwiseClone();
+                copy.IntValue = 1;
+                copy.LongValue = 0;
+                copy.FloatValue = 0f;
+                copy.DoubleValue = 0;
+                return copy;
+            }
+
             internal SealedTag WithoutDoubleValue()
             {
                 var copy = (SealedTag)MemberwiseClone();
