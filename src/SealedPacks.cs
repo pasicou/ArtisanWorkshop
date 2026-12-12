@@ -1725,21 +1725,23 @@ namespace ArtisanWorkshop
                 return cached;
             }
 
-            bool accepted = CheckEntriesForBuyer(client, payload, out bool reusable);
+            bool accepted = CheckEntriesForBuyer(client, pack, raw, payload, out bool reusable);
             if (reusable)
                 StoreBuyerCache(client, pack, raw, accepted, store, visit, signature);
             return accepted;
         }
 
-        private static bool CheckEntriesForBuyer(StoreClient client, SealedPayload payload, out bool reusable)
+        private static bool CheckEntriesForBuyer(StoreClient client, GameItem pack, string raw,
+            SealedPayload payload, out bool reusable)
         {
             bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
             bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
             bool? previewRecords = null;
             bool? useDetailedRules = null;
             reusable = useBuyerRules;
-            foreach (SealedEntry entry in payload.Entries)
+            for (int index = 0; index < payload.Entries.Count; index++)
             {
+                SealedEntry entry = payload.Entries[index];
                 if (entry.Quantity <= 0) continue;
                 if (useBuyerSnapshot &&
                     TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref useDetailedRules,
@@ -1756,7 +1758,7 @@ namespace ArtisanWorkshop
                     if (!previewAccepted) return false;
                     continue;
                 }
-                if (!ClientBuysEntry(client, entry, out bool failed))
+                if (!ClientBuysEntry(client, pack, raw, payload, index, out bool failed))
                 {
                     if (failed) reusable = false;
                     return false;
@@ -1765,18 +1767,27 @@ namespace ArtisanWorkshop
             return true;
         }
 
-        private static bool ClientBuysEntry(StoreClient client, SealedEntry entry, out bool failed)
+        private static bool ClientBuysEntry(StoreClient client, GameItem pack, string raw, SealedPayload payload,
+            int index, out bool failed)
         {
             // Match the ordinary container path using one native item per distinct payload entry.
             failed = false;
-            GameItem probe = null;
+            SealedEntry entry = payload.Entries[index];
             long start = Stopwatch.GetTimestamp();
             long restored = start;
+            GameItem probe = FindBuyerProbe(pack, raw, index);
+            bool kept = probe != null;
+            bool asked = false;
             try
             {
-                probe = InstantiateEntry(entry, isOwned: true);
-                restored = Stopwatch.GetTimestamp();
-                return probe != null && client.IsClientBuyingThisItem(probe);
+                if (!kept)
+                {
+                    probe = InstantiateEntry(entry, isOwned: true);
+                    restored = Stopwatch.GetTimestamp();
+                }
+                bool accepted = probe != null && client.IsClientBuyingThisItem(probe);
+                asked = true;
+                return accepted;
             }
             catch (Exception error) when (probe == null && entry.ExactState)
             {
@@ -1788,8 +1799,21 @@ namespace ArtisanWorkshop
             {
                 long decided = Stopwatch.GetTimestamp();
                 if (restored == start && probe == null) restored = decided;
-                try { probe?.Destroy(); }
-                finally { PackTradeTiming.AddProbe(start, restored, decided, Stopwatch.GetTimestamp()); }
+                try
+                {
+                    if (kept)
+                    {
+                        if (!asked) DropBuyerProbes(pack);
+                    }
+                    else if (probe != null &&
+                        !(asked && KeepBuyerProbe(pack, raw, index, payload.Entries.Count, probe)))
+                        probe.Destroy();
+                }
+                finally
+                {
+                    if (kept) PackTradeTiming.AddKeptProbe(decided - start);
+                    else PackTradeTiming.AddProbe(start, restored, decided, Stopwatch.GetTimestamp());
+                }
             }
         }
 

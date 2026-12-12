@@ -102,6 +102,12 @@ namespace ArtisanWorkshop
 
         internal static void InvalidateBuyerCache()
         {
+            ClearBuyerDecisions();
+            DropBuyerProbes();
+        }
+
+        private static void ClearBuyerDecisions()
+        {
             buyerCacheVersion++;
             BuyerDecisionCache.Clear();
             cachedBuyerClient = null;
@@ -164,7 +170,8 @@ namespace ArtisanWorkshop
         private static void BeginSaleVerification()
         {
             saleCheckDepth++;
-            InvalidateBuyerCache();
+            // The sale restores fresh items. Kept ones stay for the next panel refresh.
+            ClearBuyerDecisions();
         }
 
         private static void EndSaleVerification()

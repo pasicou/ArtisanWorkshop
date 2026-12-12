@@ -11,16 +11,16 @@ namespace ArtisanWorkshop
         private struct Sample
         {
             internal int Frame, Calls, Repeats, Probes, Snapshots, DirectChecks, PreviewHits;
-            internal int RecordChecks, RecordFallbacks, RefreshCalls, SaleCalls;
-            internal long Restore, Decide, Destroy, SnapshotRestore, SnapshotDecide, Direct;
-            internal long Total => Restore + Decide + Destroy + SnapshotRestore + SnapshotDecide + Direct;
+            internal int RecordChecks, RecordFallbacks, RefreshCalls, SaleCalls, KeptProbes;
+            internal long Restore, Decide, Destroy, SnapshotRestore, SnapshotDecide, Direct, KeptDecide;
+            internal long Total => Restore + Decide + Destroy + SnapshotRestore + SnapshotDecide + Direct + KeptDecide;
 
             internal void Append(StringBuilder report, string label)
             {
                 double ms = 1000.0 / Stopwatch.Frequency;
                 report.AppendLine($"{label} scope: refreshCalls={RefreshCalls}, saleCalls={SaleCalls}, otherCalls={Calls - RefreshCalls - SaleCalls}");
                 report.AppendLine(FormattableString.Invariant(
-                    $"{label}: frame={Frame}, calls={Calls}, samePackRepeats={Repeats}, probes={Probes}, restoreMs={Restore * ms:F3}, buyerMs={Decide * ms:F3}, destroyMs={Destroy * ms:F3}, snapshotChecks={Snapshots}, snapshotRestoreMs={SnapshotRestore * ms:F3}, snapshotBuyerMs={SnapshotDecide * ms:F3}, directChecks={DirectChecks}, directMs={Direct * ms:F3}, previewHits={PreviewHits}, recordChecks={RecordChecks}, recordFallbacks={RecordFallbacks}"));
+                    $"{label}: frame={Frame}, calls={Calls}, samePackRepeats={Repeats}, probes={Probes}, restoreMs={Restore * ms:F3}, buyerMs={Decide * ms:F3}, destroyMs={Destroy * ms:F3}, snapshotChecks={Snapshots}, snapshotRestoreMs={SnapshotRestore * ms:F3}, snapshotBuyerMs={SnapshotDecide * ms:F3}, directChecks={DirectChecks}, directMs={Direct * ms:F3}, previewHits={PreviewHits}, recordChecks={RecordChecks}, recordFallbacks={RecordFallbacks}, keptProbes={KeptProbes}, keptBuyerMs={KeptDecide * ms:F3}"));
             }
         }
 
@@ -64,6 +64,12 @@ namespace ArtisanWorkshop
             current.Restore += restored - start;
             current.Decide += decided - restored;
             current.Destroy += destroyed - decided;
+        }
+
+        internal static void AddKeptProbe(long elapsed)
+        {
+            current.KeptProbes++;
+            current.KeptDecide += elapsed;
         }
 
         internal static void AddSnapshot(long start, long restored, long decided)
