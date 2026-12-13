@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes mixtos normales requieren el 90 %. Los sellados cuentan celdas ocupadas.\n\nAmbos tipos admiten 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
+      "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
     },
     {
       "key": "guide.text.qs_h3",
@@ -80,11 +80,11 @@
     },
     {
       "key": "guide.text.st_1",
-      "text": "· Doble clic para abrir nuevos (No)"
+      "text": "· Doble clic en un paquete (Abrirlo)"
     },
     {
       "key": "guide.text.st_1b",
-      "text": "Los paquetes normales abren una ventana para sacar artículos de uno en uno.\nAl activarlo, los paquetes nuevos vacían todo con doble clic; los antiguos no cambian. Si no se abre, haz hueco en el inventario."
+      "text": "El doble clic abre el paquete para sacar o añadir artículos. Activar saca uno, Descargar los saca todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Si no se vacía, haz hueco en el inventario."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Elimina automáticamente el paquete vacío al sacar o usar el último artículo.\nDesactívalo para reutilizar envases vacíos."
+      "text": "Un paquete sellado vacío siempre se elimina.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -104,11 +104,11 @@
     },
     {
       "key": "guide.text.st_3",
-      "text": "· Sellar paquetes (Sí)"
+      "text": "· Paquetes sellados"
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Debajo del empaquetado automático. Basta un artículo. Rellena paquetes parciales en la salida. Al activarlos, elige tamaño y cantidad. El ajuste de tamaño limita el relleno a artículos compatibles."
+      "text": "La máquina solo hace paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite los compatibles. Los paquetes normales antiguos se sellan al cargar."
     },
     {
       "key": "guide.text.st_4",

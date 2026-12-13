@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nNormale Mischpakete brauchen 90 % Füllgrad. Versiegelte Pakete zählen belegte Felder.\n\nBeide Packarten fassen 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren.",
+          "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nPakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n\nEin Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1579,7 +1579,7 @@
         {
           "type": "text",
           "id": "st_1",
-          "text": "· Doppelklick zum Auspacken (Aus)",
+          "text": "· Doppelklick auf ein Paket (Öffnen)",
           "style": "section",
           "x": 36,
           "y": 125.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Normale Pakete öffnen ein Fenster zum einzelnen Entnehmen.\nAktiviert entleeren neue Pakete alles per Doppelklick; alte bleiben unverändert. Bleibt das Paket zu, schaffe zuerst Platz.",
+          "text": "Ein Doppelklick öffnet das Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Bleibt das Paket, schaffe zuerst Platz.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Entfernt leere Werkstatt-Pakete nach dem letzten Artikel automatisch.\nAusschalten, um leere Pakete wiederzuverwenden.",
+          "text": "Ein geleertes versiegeltes Paket wird immer entfernt.\nDiese Einstellung betrifft nur Pakete, die noch Behälter sind, etwa Lospakete.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Pakete versiegeln (An)",
+          "text": "· Versiegelte Pakete",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Unter Auto-Verpacken. Ein Gegenstand reicht für ein versiegeltes Paket. Fülle Teilpakete in der Ausgabe auf. Beim Aktivieren wählst du Größe und Menge. Die Größeneinstellung beschränkt das Auffüllen auf passende Waren.",
+          "text": "Die Maschine stellt nur versiegelte Pakete her. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur passende Waren. Alte normale Pakete werden beim Laden versiegelt.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
