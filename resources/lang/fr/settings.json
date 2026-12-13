@@ -71,8 +71,20 @@
       "text": "Double-clic pour déballer"
     },
     {
+      "key": "settings_double_click_choice_label",
+      "text": "Double-clic sur un colis"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "L’ouvrir"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Le déballer"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Double-cliquez sur un colis scellé pour tout retirer. Le menu contextuel permet toujours de l’ouvrir. Les nouveaux colis ordinaires se vident à l’activation. Les colis ordinaires existants gardent leur comportement. Effet immédiat."
+      "text": "Effet du double-clic sur un colis scellé : l’ouvrir ou tout retirer. Avec « Le déballer », le menu contextuel permet toujours de l’ouvrir ; les nouveaux colis ordinaires se vident à l’activation et les colis ordinaires existants gardent leur comportement. Effet immédiat."
     },
     {
       "key": "settings_discard_empty_label",

@@ -71,8 +71,20 @@
       "text": "Doble clic para desempaquetar"
     },
     {
+      "key": "settings_double_click_choice_label",
+      "text": "Doble clic en un paquete"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Abrirlo"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Desempaquetarlo"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Haz doble clic en un paquete sellado para sacar todo. Puedes abrirlo desde el menú contextual. Los paquetes normales nuevos se vacían al activarlos. Los paquetes normales existentes conservan su funcionamiento. Se aplica de inmediato."
+      "text": "Qué hace el doble clic en un paquete sellado: abrirlo o sacar todo. Con «Desempaquetarlo», puedes abrirlo desde el menú contextual; los paquetes normales nuevos se vacían al activarlos y los existentes conservan su funcionamiento. Se aplica de inmediato."
     },
     {
       "key": "settings_discard_empty_label",

@@ -71,8 +71,20 @@
       "text": "Rozpakowywanie dwuklikiem"
     },
     {
+      "key": "settings_double_click_choice_label",
+      "text": "Dwuklik paczki"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Otwórz"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Rozpakuj"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Dwuklik zapieczętowanej paczki wyjmuje całą zawartość. Paczkę można otworzyć z menu kontekstowego. Nowe zwykłe paczki opróżnią się po aktywacji. Istniejące zwykłe paczki zachowają swoje działanie. Działa natychmiast."
+      "text": "Co robi dwuklik zapieczętowanej paczki: otwiera ją albo wyjmuje całą zawartość. Przy „Rozpakuj” paczkę nadal można otworzyć z menu kontekstowego; nowe zwykłe paczki opróżnią się po aktywacji, a istniejące zachowają swoje działanie. Działa natychmiast."
     },
     {
       "key": "settings_discard_empty_label",
