@@ -64,7 +64,7 @@ namespace ArtisanWorkshop
             if (ReferenceEquals(doubleClickWithdrawalTarget, pack))
                 TryWithdrawAll(pack, fromActivation: true);
             else
-                OpenWithdrawalWindow(pack);
+                TogglePackView(pack);
         }
 
         private static bool TryWithdrawAll(GameItem pack, bool fromActivation = false) =>
