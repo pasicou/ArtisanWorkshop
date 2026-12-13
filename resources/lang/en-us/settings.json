@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Adds 5% to the counter price when you sell filled Workshop packs. Applies immediately."
+      "text": "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Changes apply immediately."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -76,15 +76,15 @@
     },
     {
       "key": "settings_double_click_open",
-      "text": "Open It"
+      "text": "Open Pack"
     },
     {
       "key": "settings_double_click_unpack",
-      "text": "Unpack It"
+      "text": "Unpack"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "What a double click does to a sealed pack: open it, or take everything out. With Unpack It, right-click and select Open to open it; newly produced regular packs also empty when activated, and existing regular packs keep their unpacking behavior. Changes apply immediately."
+      "text": "Choose whether double-clicking a sealed pack opens it or takes out all items. With Unpack selected, right-click and select Open to access the pack window. Newly produced regular packs also empty when activated; existing regular packs keep their original unpacking behavior. Changes apply immediately."
     },
     {
       "key": "settings_discard_empty_label",

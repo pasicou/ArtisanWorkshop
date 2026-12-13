@@ -103,8 +103,8 @@ STRINGS = {
         "es": "Recargo por paquetes en el mostrador",
     }),
     "settings_packing_premium_tip": ("settings", {
-        "zh-cn": "把有内货的工坊包装卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
-        "en-us": "Adds 5% to the counter price when you sell filled Workshop packs. Applies immediately.",
+        "zh-cn": "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。应用后立即生效。",
+        "en-us": "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Changes apply immediately.",
         "fr": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins. S’applique immédiatement.",
         "de": "Beim Verkauf gefüllter Werkstattpakete an der Theke steigt der Preis um 5 %. Wirkt sofort.",
         "ja": "中身のある工房のパックを店頭で売ると、提示額が5％上がります。適用後すぐに反映されます。",
@@ -264,8 +264,8 @@ STRINGS = {
         "es": "Bloquear paquetes en la entrada",
     }),
     "machine_block_packaged_input_desc": ("ui", {
-        "zh-cn": "勾选后，投料区拒收包装。\n需要回投合包时可关闭。",
-        "en-us": "When checked, Input rejects packs.\nUncheck to feed packs back in for merging.",
+        "zh-cn": "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
+        "en-us": "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents.",
         "fr": "L’entrée refuse les colis.\nDécochez pour réintroduire des colis à regrouper.",
         "de": "Der Eingang lehnt Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren.",
         "ja": "有効にすると、パックを投入できません。\nパックをまとめるときはオフにしてください。",
@@ -294,8 +294,8 @@ STRINGS = {
         "es": "Rellena los paquetes sellados de cuadrícula\nsolo con artículos del mismo tipo y tamaño.\nSi no hay un paquete adecuado,\ncrea paquetes separados por tamaño.",
     }),
     "machine_packaging_change_notice": ("ui", {
-        "zh-cn": "包装已更新\n\n密封包可以像箱子一样打开：双击或右键「打开」后逐件取放。右键「激活」取出一件，「卸载」全部取出，也可把物品拖到包上加入。\n\n打包机只产出密封包，旧的普通包读档后自动转为密封包。双击的行为可在设置的「双击包装」里选择。",
-        "en-us": "Packaging updated\n\nA sealed pack now opens like a box: double-click it, or right-click and select Open, then take items out or put them in. Activate takes one item out, Unload takes all, and an item dropped on a pack joins it.\n\nThe machine makes sealed packs only, and older regular packs turn into sealed packs on load. Choose what a double click does under Double-Click a Pack in the settings.",
+        "zh-cn": "包装已更新\n\n旧版的两种包裹现已合并，使用方式统一。默认双击或右键「打开」，即可像箱子一样逐件取放；也可将符合配方的物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品；库存放不下的会留在包内。双击操作可在设置中的「双击包装」里选择。",
+        "en-us": "Packaging updated\n\nThe two previous pack types have been combined and now work the same way. By default, double-click a pack or right-click and select Open to take out or add items, just like a box. You can also refill a pack by dropping items that match its recipe directly onto it.\n\nActivate takes out one item. Unload takes out all items that fit in your inventory, leaving the rest inside. Choose your preferred double-click action under Double-Click a Pack in the settings.",
         "fr": "Emballage mis à jour\n\nUn colis scellé s’ouvre désormais comme une boîte : double-cliquez dessus ou choisissez « Ouvrir » dans le menu contextuel, puis retirez ou ajoutez des articles. « Activer » en retire un, « Décharger » les retire tous, et un article déposé sur un colis s’y ajoute.\n\nLa machine ne produit que des colis scellés, et les anciens colis ordinaires deviennent scellés au chargement. Le réglage « Double-clic sur un colis » choisit l’effet du double-clic.",
         "de": "Verpackung aktualisiert\n\nEin versiegeltes Paket lässt sich jetzt wie eine Kiste öffnen: per Doppelklick oder über „Öffnen“ im Kontextmenü, dann Waren entnehmen oder einlegen. „Aktivieren“ entnimmt ein Stück, „Entladen“ alles, und auf ein Paket gezogene Waren kommen hinein.\n\nDie Maschine stellt nur versiegelte Pakete her, und alte normale Pakete werden beim Laden versiegelt. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest.",
         "ja": "梱包が更新されました\n\n密封パックを箱のように開けるようになりました。ダブルクリックするか、右クリックの「開く」で開き、1個ずつ出し入れできます。「起動する」は1個、「中身を抜く」はすべて取り出し、品をパックに重ねると中に入ります。\n\n作られるのは密封パックだけになり、以前の通常パックは読み込み時に密封パックになります。ダブルクリックの動作は設定の「パックをダブルクリック」で選べます。",
@@ -692,8 +692,8 @@ STRINGS = {
         "es": "Ábrelo para sacar el contenido.",
     }),
     "item_sealed_pack_desc": ("items", {
-        "zh-cn": "密封包装。可打开取出或放入物品。",
-        "en-us": "Sealed pack. Open it to take items out or put more in.",
+        "zh-cn": "密封包装。打开后可取出或放入物品。",
+        "en-us": "Sealed pack. Open to take out or add items.",
         "fr": "Colis scellé. Ouvrez-le pour retirer ou ajouter des objets.",
         "de": "Versiegeltes Paket. Öffnen, um Gegenstände zu entnehmen oder hinzuzufügen.",
         "ja": "密封パック。開いてアイテムを出し入れできます。",
@@ -1303,7 +1303,7 @@ STRINGS = {
     }),
     "settings_double_click_open": ("settings", {
         "zh-cn": "打开包装",
-        "en-us": "Open It",
+        "en-us": "Open Pack",
         "fr": "L’ouvrir",
         "de": "Öffnen",
         "ja": "開く",
@@ -1313,7 +1313,7 @@ STRINGS = {
     }),
     "settings_double_click_unpack": ("settings", {
         "zh-cn": "拆开包装",
-        "en-us": "Unpack It",
+        "en-us": "Unpack",
         "fr": "Le déballer",
         "de": "Auspacken",
         "ja": "一括展開",
@@ -1322,8 +1322,8 @@ STRINGS = {
         "es": "Desempaquetarlo",
     }),
     "settings_double_click_tip": ("settings", {
-        "zh-cn": "双击密封包时打开包裹，或直接取出全部物品。选「拆开包装」后，右键「打开」仍可打开包裹；之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
-        "en-us": "What a double click does to a sealed pack: open it, or take everything out. With Unpack It, right-click and select Open to open it; newly produced regular packs also empty when activated, and existing regular packs keep their unpacking behavior. Changes apply immediately.",
+        "zh-cn": "选择双击密封包时的操作：打开包装，或取出全部物品。选择「拆开包装」后，仍可右键「打开」包装窗口；此后新产出的普通包也会在激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
+        "en-us": "Choose whether double-clicking a sealed pack opens it or takes out all items. With Unpack selected, right-click and select Open to access the pack window. Newly produced regular packs also empty when activated; existing regular packs keep their original unpacking behavior. Changes apply immediately.",
         "fr": "Effet du double-clic sur un colis scellé : l’ouvrir ou tout retirer. Avec « Le déballer », le menu contextuel permet toujours de l’ouvrir ; les nouveaux colis ordinaires se vident à l’activation et les colis ordinaires existants gardent leur comportement. Effet immédiat.",
         "de": "Legt fest, was ein Doppelklick auf ein versiegeltes Paket bewirkt: öffnen oder den gesamten Inhalt entnehmen. Bei „Auspacken“ lässt es sich über das Kontextmenü öffnen; neue normale Pakete werden beim Aktivieren geleert, bestehende bleiben unverändert. Sofort wirksam.",
         "ja": "密封パックをダブルクリックしたときの動作です。開くか、中身をすべて取り出します。「一括展開」を選んでも右クリックの「開く」でパックを開けます。新しく作る通常パックも起動時に一括展開し、既存の通常パックの動作は変わりません。即時反映。",

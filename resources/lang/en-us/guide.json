@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and the like count occupied cells. With Full Pack Output they need 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
+      "text": "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
     },
     {
       "key": "guide.text.qs_h3",
@@ -80,11 +80,11 @@
     },
     {
       "key": "guide.text.st_1",
-      "text": "· Double-Click a Pack (Open It)"
+      "text": "· Double-Click a Pack (Default: Open Pack)"
     },
     {
       "key": "guide.text.st_1b",
-      "text": "A double click opens a pack to take items out or put them in. Activate takes one out, Unload takes all.\nWith Unpack It, a double click takes everything out. If the pack stays put, free up inventory space and try again."
+      "text": "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.\nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "An emptied sealed pack is always cleared.\nThis setting only affects packs that are still containers, such as lottery ticket packs."
+      "text": "Empty sealed packs are removed automatically. If the window is open, they remain until it closes.\nThis setting only affects container packs, such as lottery ticket packs."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -108,7 +108,7 @@
     },
     {
       "key": "guide.text.st_3b",
-      "text": "The machine makes sealed packs only. Refill partial packs in Output or drop items on a pack. Fill with Same Size limits grid refills to matching items. Old regular packs become sealed on load."
+      "text": "Recipes that support sealing always produce sealed packs. Refill partial packs in Output or drop items onto them. Fill with Same Size restricts grid refills to the same item and size. Eligible old regular packs are converted when loading a save."
     },
     {
       "key": "guide.text.st_4",
