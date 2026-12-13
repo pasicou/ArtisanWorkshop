@@ -28,8 +28,8 @@ namespace ArtisanWorkshop
 
             var store = PlayerStore.Instance;
             string body = Loc.Get("machine_packaging_change_notice",
-                "包装已更新\n\n密封包可以像箱子一样打开：双击或右键「打开」后逐件取放。右键「激活」取出一件，「卸载」全部取出，也可把物品拖到包上加入。\n\n打包机只产出密封包，旧的普通包读档后自动转为密封包。双击的行为可在设置的「双击包装」里选择。",
-                "Packaging updated\n\nA sealed pack now opens like a box: double-click it, or right-click and select Open, then take items out or put them in. Activate takes one item out, Unload takes all, and an item dropped on a pack joins it.\n\nThe machine makes sealed packs only, and older regular packs turn into sealed packs on load. Choose what a double click does under Double-Click a Pack in the settings.");
+                "包装已更新\n\n旧版的两种包裹现已合并，使用方式统一。默认双击或右键「打开」，即可像箱子一样逐件取放；也可将符合配方的物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品；库存放不下的会留在包内。双击操作可在设置中的「双击包装」里选择。",
+                "Packaging updated\n\nThe two previous pack types have been combined and now work the same way. By default, double-click a pack or right-click and select Open to take out or add items, just like a box. You can also refill a pack by dropping items that match its recipe directly onto it.\n\nActivate takes out one item. Unload takes out all items that fit in your inventory, leaving the rest inside. Choose your preferred double-click action under Double-Click a Pack in the settings.");
             string reason = Loc.Get("machine_packaging_change_reason",
                 "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。",
                 "Workshop sealed packs are similar to the new beta compacted items, so sealed packs have changed quite a bit recently.");

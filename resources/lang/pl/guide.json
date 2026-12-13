@@ -80,11 +80,11 @@
     },
     {
       "key": "guide.text.st_1",
-      "text": "· Dwuklik paczki (Otwórz)"
+      "text": "· Dwuklik paczki (domyślnie: Otwórz)"
     },
     {
       "key": "guide.text.st_1b",
-      "text": "Dwuklik otwiera paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Jeśli paczka nie znika, zwolnij miejsce."
+      "text": "Domyślnie dwuklik otwiera zapieczętowaną paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Opróżniona zapieczętowana paczka zawsze znika.\nTo ustawienie dotyczy tylko paczek-pojemników, np. z losami."
+      "text": "Opróżniona zapieczętowana paczka znika sama; przy otwartym oknie zostaje do jego zamknięcia.\nTo ustawienie dotyczy tylko paczek-pojemników, np. z losami."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -108,7 +108,7 @@
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Maszyna robi tylko zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko pasujące rzeczy. Stare zwykłe paczki pieczętują się po wczytaniu."
+      "text": "Receptury z pieczętowaniem zawsze dają zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko ten sam przedmiot i rozmiar. Pasujące stare zwykłe paczki są zamieniane po wczytaniu."
     },
     {
       "key": "guide.text.st_4",

@@ -212,8 +212,8 @@ namespace ArtisanWorkshop
                 () => Loc.Get("settings_double_click_choice_label", "双击包装", "Double-Click a Pack"),
                 () => new[]
                 {
-                    Loc.Get("settings_double_click_open", "打开包装", "Open It"),
-                    Loc.Get("settings_double_click_unpack", "拆开包装", "Unpack It")
+                    Loc.Get("settings_double_click_open", "打开包装", "Open Pack"),
+                    Loc.Get("settings_double_click_unpack", "拆开包装", "Unpack")
                 },
                 () => configEntry.Value ? 1 : 0,
                 index => configEntry.Set(index == 1),
@@ -271,8 +271,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_double_click_label", "双击拆包", "Double-Click to Unpack");
 
         private static string DoubleClickUnpackTooltip() => Loc.Get("settings_double_click_tip",
-            "双击密封包时打开包裹，或直接取出全部物品。选「拆开包装」后，右键「打开」仍可打开包裹；之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
-            "What a double click does to a sealed pack: open it, or take everything out. With Unpack It, right-click and select Open to open it; newly produced regular packs also empty when activated, and existing regular packs keep their unpacking behavior. Changes apply immediately.");
+            "选择双击密封包时的操作：打开包装，或取出全部物品。选择「拆开包装」后，仍可右键「打开」包装窗口；此后新产出的普通包也会在激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
+            "Choose whether double-clicking a sealed pack opens it or takes out all items. With Unpack selected, right-click and select Open to access the pack window. Newly produced regular packs also empty when activated; existing regular packs keep their original unpacking behavior. Changes apply immediately.");
 
         private static string WholePackHeatLabel() =>
             Loc.Get("settings_whole_pack_heat_label", "扒手整包按总价判定热度", "Use Pack Value for Petty Thief Heat");
@@ -286,8 +286,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_packing_premium_label", "整包柜台溢价", "Packed Goods Counter Premium");
 
         private static string PackingPremiumTooltip() => Loc.Get("settings_packing_premium_tip",
-            "把有内货的工坊包装卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
-            "Adds 5% to the counter price when you sell filled Workshop packs. Applies immediately.");
+            "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。应用后立即生效。",
+            "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Changes apply immediately.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");

@@ -344,15 +344,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer.",
             "st_op_h": "Commandes",
-            "st_1": "· Double-clic sur un colis (L’ouvrir)",
+            "st_1": "· Double-clic sur un colis (par défaut : L’ouvrir)",
             "st_1b": (
-                "Le double-clic ouvre le colis pour retirer ou ajouter des articles. Activer en retire un, Décharger les retire tous.\nAvec « Le déballer », le double-clic retire tout. Si le colis reste, libérez de l’espace."
+                "Par défaut, le double-clic ouvre un colis scellé pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace."
             ),
             "st_2": "· Détruire les colis vides (Activé)",
-            "st_2b": "Un colis scellé vidé est toujours supprimé.\nCe réglage ne concerne que les colis encore conteneurs, comme ceux de billets de loterie.",
+            "st_2b": "Un colis scellé vidé est supprimé automatiquement ; fenêtre ouverte, il reste jusqu’à sa fermeture.\nCe réglage ne concerne que les colis conteneurs, comme ceux de billets de loterie.",
             "st_opt_h": "Performances",
             "st_3": "· Colis scellés",
-            "st_3b": "La machine ne produit que des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite aux articles correspondants. Les anciens colis ordinaires deviennent scellés au chargement.",
+            "st_3b": "Les recettes scellables produisent toujours des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite au même article et à la même taille. Les anciens colis ordinaires compatibles sont convertis au chargement.",
             "st_4": "· Cache d'estimation (Désactivé · Perf.)",
             "st_4b": "Met en cache la valeur au survol des colis, réfrigérateurs et contenants pour limiter les saccades.",
             "st_5": "· Estimation à la demande (Désactivé · Perf.)",
@@ -483,15 +483,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Optionen → Handwerkswerkstatt. Die Menüoptionen werden mit Übernehmen wirksam.",
             "st_op_h": "Steuerung",
-            "st_1": "· Doppelklick auf ein Paket (Öffnen)",
+            "st_1": "· Doppelklick auf ein Paket (Standard: Öffnen)",
             "st_1b": (
-                "Ein Doppelklick öffnet das Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Bleibt das Paket, schaffe zuerst Platz."
+                "Standardmäßig öffnet ein Doppelklick ein versiegeltes Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz."
             ),
             "st_2": "· Leere Pakete entfernen (An)",
-            "st_2b": "Ein geleertes versiegeltes Paket wird immer entfernt.\nDiese Einstellung betrifft nur Pakete, die noch Behälter sind, etwa Lospakete.",
+            "st_2b": "Ein geleertes versiegeltes Paket wird automatisch entfernt; bei offenem Fenster bleibt es bis zum Schließen.\nDie Einstellung betrifft nur Behälterpakete, etwa Lospakete.",
             "st_opt_h": "Leistungsoptionen",
             "st_3": "· Versiegelte Pakete",
-            "st_3b": "Die Maschine stellt nur versiegelte Pakete her. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur passende Waren. Alte normale Pakete werden beim Laden versiegelt.",
+            "st_3b": "Versiegelbare Rezepte ergeben immer versiegelte Pakete. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur gleiche Ware in gleicher Größe. Geeignete alte normale Pakete werden beim Laden umgewandelt.",
             "st_4": "· Behälter-Wertcache (Aus · Leistung)",
             "st_4b": "Speichert geschätzte Werte beim Überfahren von Paketen, Kühlschränken und Behältern gegen Ruckler.",
             "st_5": "· Schätzung auf Abruf (Aus · Leistung)",
@@ -621,15 +621,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → 設定 → 匠作工房。メニュー内の設定は「適用」で反映されます。",
             "st_op_h": "操作設定",
-            "st_1": "・パックをダブルクリック（初期は開く）",
+            "st_1": "・パックをダブルクリック（初期設定：開く）",
             "st_1b": (
-                "ダブルクリックでパックを開き、1個ずつ出し入れできます。「起動する」は1個、「中身を抜く」はすべて取り出します。\n「一括展開」にするとダブルクリックで全展開します。展開されない時は空きスペースを確保してください。"
+                "初期設定では、ダブルクリックで密封パックを開き、1個ずつ出し入れできます。「起動する」は1個、「中身を抜く」はすべて取り出します。\n「一括展開」にするとダブルクリックで全展開します。入りきらない品はパックに残ります。"
             ),
             "st_2": "・空になったパックを自動破棄（初期オン）",
-            "st_2b": "空になった密封パックは必ず破棄されます。\nこの設定は宝くじパックなど、容器のままのパックにだけ影響します。",
+            "st_2b": "空になった密封パックは自動で破棄されます。ウィンドウを開いている間は、閉じるまで残ります。\nこの設定は宝くじパックなど、容器のパックにだけ影響します。",
             "st_opt_h": "最適化項目",
             "st_3": "・密封包装",
-            "st_3b": "作られるのは密封パックだけです。出力欄で補充でき、品をパックに重ねても入ります。「同じ規格で補充」では同じ規格の品だけ補充します。以前の通常パックは読み込み時に密封パックになります。",
+            "st_3b": "密封できるレシピは必ず密封パックになります。出力欄で補充でき、品をパックに重ねても入ります。「同じ規格で補充」では同じ品・同じ規格だけ補充します。対象となる以前の通常パックは読み込み時に変換されます。",
             "st_4": "・容器ホバー評価の最適化（初期オフ・最適化）",
             "st_4b": "パックや冷蔵庫などのホバー時評価をキャッシュし、カーソル通過時のカクつきを減らします。",
             "st_5": "・容器のオンデマンド評価（初期オフ・最適化）",
@@ -760,15 +760,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Opcje → Warsztat Rzemieślniczy. Opcje menu działają po wybraniu Zastosuj.",
             "st_op_h": "Obsługa",
-            "st_1": "· Dwuklik paczki (Otwórz)",
+            "st_1": "· Dwuklik paczki (domyślnie: Otwórz)",
             "st_1b": (
-                "Dwuklik otwiera paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Jeśli paczka nie znika, zwolnij miejsce."
+                "Domyślnie dwuklik otwiera zapieczętowaną paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce."
             ),
             "st_2": "· Usuwaj puste paczki (Wł.)",
-            "st_2b": "Opróżniona zapieczętowana paczka zawsze znika.\nTo ustawienie dotyczy tylko paczek-pojemników, np. z losami.",
+            "st_2b": "Opróżniona zapieczętowana paczka znika sama; przy otwartym oknie zostaje do jego zamknięcia.\nTo ustawienie dotyczy tylko paczek-pojemników, np. z losami.",
             "st_opt_h": "Wydajność",
             "st_3": "· Zapieczętowane paczki",
-            "st_3b": "Maszyna robi tylko zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko pasujące rzeczy. Stare zwykłe paczki pieczętują się po wczytaniu.",
+            "st_3b": "Receptury z pieczętowaniem zawsze dają zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko ten sam przedmiot i rozmiar. Pasujące stare zwykłe paczki są zamieniane po wczytaniu.",
             "st_4": "· Bufor wyceny pojemników (Wył. · Wyd.)",
             "st_4b": "Zapamiętuje wycenę po najechaniu na paczki, lodówki i pojemniki, zmniejszając przycięcia.",
             "st_5": "· Wycena na żądanie (Wył. · Wyd.)",
@@ -899,15 +899,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Настройки → Ремесленная мастерская. Настройки меню вступают в силу после «Применить».",
             "st_op_h": "Управление",
-            "st_1": "· Двойной щелчок по упаковке (Открыть)",
+            "st_1": "· Двойной щелчок по упаковке (по умолчанию: Открыть)",
             "st_1b": (
-                "Двойной щелчок открывает упаковку: предметы можно доставать и добавлять. «Активировать» достаёт один, «Разгрузить» — все.\nПри «Распаковать» двойной щелчок достаёт всё. Если упаковка осталась — освободите место."
+                "По умолчанию двойной щелчок открывает запечатанную упаковку, чтобы доставать и добавлять предметы. «Активировать» достаёт один, «Разгрузить» — все.\nПри «Распаковать» двойной щелчок достаёт всё. Что не поместилось, остаётся внутри."
             ),
             "st_2": "· Удалять пустые упаковки (Вкл.)",
-            "st_2b": "Опустевшая запечатанная упаковка удаляется всегда.\nНастройка влияет только на упаковки-контейнеры, например с лотерейными билетами.",
+            "st_2b": "Опустевшая запечатанная упаковка удаляется сама; при открытом окне — после его закрытия.\nНастройка влияет только на упаковки-контейнеры, например с лотерейными билетами.",
             "st_opt_h": "Оптимизация",
             "st_3": "· Запечатанные упаковки",
-            "st_3b": "Машина делает только запечатанные упаковки. Пополняйте неполные на выходе или перетаскивайте предметы на упаковку. «Дополнять тем же размером» берёт только подходящие. Старые обычные упаковки запечатываются при загрузке.",
+            "st_3b": "Рецепты с запечатыванием всегда дают запечатанные упаковки. Пополняйте неполные на выходе или перетаскивайте предметы на них. «Дополнять тем же размером» берёт только тот же предмет того же размера. Подходящие старые обычные упаковки преобразуются при загрузке.",
             "st_4": "· Кэш оценки контейнеров (Выкл. · Опт.)",
             "st_4b": "Кэширует стоимость при наведении на упаковки, холодильники и контейнеры, убирая подвисания.",
             "st_5": "· Оценка по запросу (Выкл. · Опт.)",
@@ -1038,15 +1038,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar.",
             "st_op_h": "Controles",
-            "st_1": "· Doble clic en un paquete (Abrirlo)",
+            "st_1": "· Doble clic en un paquete (por defecto: Abrirlo)",
             "st_1b": (
-                "El doble clic abre el paquete para sacar o añadir artículos. Activar saca uno, Descargar los saca todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Si no se vacía, haz hueco en el inventario."
+                "Por defecto, el doble clic abre un paquete sellado para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto."
             ),
             "st_2": "· Descartar paquetes vacíos (Sí)",
-            "st_2b": "Un paquete sellado vacío siempre se elimina.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería.",
+            "st_2b": "Un paquete sellado vacío se elimina solo; con la ventana abierta, permanece hasta cerrarla.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería.",
             "st_opt_h": "Rendimiento",
             "st_3": "· Paquetes sellados",
-            "st_3b": "La máquina solo hace paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite los compatibles. Los paquetes normales antiguos se sellan al cargar.",
+            "st_3b": "Las recetas que admiten sellado siempre dan paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite el mismo artículo y tamaño. Los paquetes normales antiguos compatibles se convierten al cargar.",
             "st_4": "· Caché de valor en contenedores (No · Rend.)",
             "st_4b": "Guarda en caché el valor al pasar el cursor sobre paquetes, neveras y contenedores para reducir tirones.",
             "st_5": "· Valoración bajo demanda (No · Rend.)",

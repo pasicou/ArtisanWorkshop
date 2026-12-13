@@ -80,11 +80,11 @@
     },
     {
       "key": "guide.text.st_1",
-      "text": "· Doppelklick auf ein Paket (Öffnen)"
+      "text": "· Doppelklick auf ein Paket (Standard: Öffnen)"
     },
     {
       "key": "guide.text.st_1b",
-      "text": "Ein Doppelklick öffnet das Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Bleibt das Paket, schaffe zuerst Platz."
+      "text": "Standardmäßig öffnet ein Doppelklick ein versiegeltes Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Ein geleertes versiegeltes Paket wird immer entfernt.\nDiese Einstellung betrifft nur Pakete, die noch Behälter sind, etwa Lospakete."
+      "text": "Ein geleertes versiegeltes Paket wird automatisch entfernt; bei offenem Fenster bleibt es bis zum Schließen.\nDie Einstellung betrifft nur Behälterpakete, etwa Lospakete."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -108,7 +108,7 @@
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Die Maschine stellt nur versiegelte Pakete her. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur passende Waren. Alte normale Pakete werden beim Laden versiegelt."
+      "text": "Versiegelbare Rezepte ergeben immer versiegelte Pakete. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur gleiche Ware in gleicher Größe. Geeignete alte normale Pakete werden beim Laden umgewandelt."
     },
     {
       "key": "guide.text.st_4",

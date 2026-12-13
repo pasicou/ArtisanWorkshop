@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Zaktualizowano pakowanie\n\nZapieczętowaną paczkę można teraz otworzyć jak skrzynkę: dwuklikiem albo przez „Otwórz” w menu kontekstowym, a potem wyjmować i dokładać przedmioty. „Aktywuj” wyjmuje jedną sztukę, „Rozładuj” wszystko, a przedmiot upuszczony na paczkę trafia do niej.\n\nMaszyna robi tylko zapieczętowane paczki, a stare zwykłe paczki pieczętują się po wczytaniu. Działanie dwukliku wybierzesz w ustawieniu „Dwuklik paczki”."
+      "text": "Zaktualizowano pakowanie\n\nDwa dawne rodzaje paczek połączono i działają teraz tak samo. Domyślnie dwuklik paczki albo „Otwórz” w menu kontekstowym pozwala wyjmować i dokładać przedmioty, jak w skrzynce. Paczkę można też uzupełnić, upuszczając na nią przedmioty pasujące do receptury.\n\n„Aktywuj” wyjmuje jedną sztukę. „Rozładuj” wyjmuje wszystko, co mieści się w ekwipunku, a reszta zostaje w paczce. Działanie dwukliku wybierzesz w ustawieniu „Dwuklik paczki”."
     },
     {
       "key": "machine_packaging_change_reason",

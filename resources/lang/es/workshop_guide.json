@@ -1579,7 +1579,7 @@
         {
           "type": "text",
           "id": "st_1",
-          "text": "· Doble clic en un paquete (Abrirlo)",
+          "text": "· Doble clic en un paquete (por defecto: Abrirlo)",
           "style": "section",
           "x": 36,
           "y": 125.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "El doble clic abre el paquete para sacar o añadir artículos. Activar saca uno, Descargar los saca todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Si no se vacía, haz hueco en el inventario.",
+          "text": "Por defecto, el doble clic abre un paquete sellado para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Un paquete sellado vacío siempre se elimina.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería.",
+          "text": "Un paquete sellado vacío se elimina solo; con la ventana abierta, permanece hasta cerrarla.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "La máquina solo hace paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite los compatibles. Los paquetes normales antiguos se sellan al cargar.",
+          "text": "Las recetas que admiten sellado siempre dan paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite el mismo artículo y tamaño. Los paquetes normales antiguos compatibles se convierten al cargar.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
