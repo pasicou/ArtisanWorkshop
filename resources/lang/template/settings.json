@@ -67,10 +67,6 @@
       "text": "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Double-Click to Unpack"
-    },
-    {
       "key": "settings_double_click_choice_label",
       "text": "Double-Click a Pack"
     },
@@ -83,8 +79,24 @@
       "text": "Unpack"
     },
     {
+      "key": "settings_section_content",
+      "text": "Workshop Content"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Item Packaging"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Price Calculation"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Game Optimization"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Choose whether double-clicking a sealed pack opens it or takes out all items. With Unpack selected, right-click and select Open to access the pack window. Newly produced regular packs also empty when activated; existing regular packs keep their original unpacking behavior. Changes apply immediately."
+      "text": "Whether double-clicking a sealed pack opens it or takes out all its items."
     },
     {
       "key": "settings_discard_empty_label",

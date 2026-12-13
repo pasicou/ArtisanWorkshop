@@ -67,10 +67,6 @@
       "text": "Erlaubt die Erweiterung des Aquakultursystem-Tanks auf bis zu 50 L mit Metallschrott oder Metallbarren. Bereits erweiterte Tanks behalten ihr Volumen. Hauptmenü: beim Laden; im Spiel erfordert dies {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Per Doppelklick auspacken"
-    },
-    {
       "key": "settings_double_click_choice_label",
       "text": "Doppelklick auf ein Paket"
     },
@@ -83,8 +79,24 @@
       "text": "Auspacken"
     },
     {
+      "key": "settings_section_content",
+      "text": "Werkstattinhalte"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Verpackung"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Preisberechnung"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Optimierung"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Legt fest, was ein Doppelklick auf ein versiegeltes Paket bewirkt: öffnen oder den gesamten Inhalt entnehmen. Bei „Auspacken“ lässt es sich über das Kontextmenü öffnen; neue normale Pakete werden beim Aktivieren geleert, bestehende bleiben unverändert. Sofort wirksam."
+      "text": "Ob ein Doppelklick ein versiegeltes Paket öffnet oder alles entnimmt."
     },
     {
       "key": "settings_discard_empty_label",
