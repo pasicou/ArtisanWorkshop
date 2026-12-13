@@ -393,16 +393,6 @@ STRINGS = {
         "ru": "Клетки",
         "es": "Casillas",
     }),
-    "ui_sealed_take_all": ("ui", {
-        "zh-cn": "全部取出",
-        "en-us": "Take All",
-        "fr": "Tout retirer",
-        "de": "Alles entnehmen",
-        "ja": "すべて取り出す",
-        "pl": "Wyjmij wszystko",
-        "ru": "Извлечь всё",
-        "es": "Sacar todo",
-    }),
     "ui_workshop_craft": ("ui", {
         "zh-cn": "工坊制作",
         "en-us": "Workshop Craft",

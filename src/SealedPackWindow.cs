@@ -101,8 +101,6 @@ namespace ArtisanWorkshop
             view.Grid.onActivateSlotItemFunc += (_, __, ___) => view.Touched = true;
             view.Grid.onToggleSlotItemFunc += (_, __, ___) => view.Touched = true;
             window.AddInventoryStateChangeAction(() => view.Touched = true);
-            window.AddHeaderButton(new MachineryButton(Loc.Get("ui_sealed_take_all", "全部取出", "Take All"),
-                () => UnloadPackView(view)));
             return view;
         }
 
@@ -133,13 +131,17 @@ namespace ArtisanWorkshop
         {
             // In reading order, so the record does not depend on the order items were dropped in.
             List<GameItem> items = view.Grid.childItems;
+            SortInReadingOrder(items);
+            return items;
+        }
+
+        // Top row first, left to right.
+        private static void SortInReadingOrder(List<GameItem> items) =>
             items.Sort((first, second) =>
             {
                 int row = first.modifiedShape.minY.CompareTo(second.modifiedShape.minY);
                 return row != 0 ? row : first.modifiedShape.minX.CompareTo(second.modifiedShape.minX);
             });
-            return items;
-        }
 
         private static bool MayEnterPackView(PackView view, GameItem item)
         {
@@ -201,15 +203,34 @@ namespace ArtisanWorkshop
             return true;
         }
 
-        private static void UnloadPackView(PackView view)
+        // The context menu's Unload. What finds no room stays in the pack.
+        private static void UnloadPack(GameItem pack)
         {
-            if (view.Pending != null || !PackViewInSync(view) || !CanShowPackView(view.Pack)) return;
-            var destinations = BuildDestinations(view.Pack);
+            if (unpacking || !TryGetUnpackablePayload(pack, out _)) return;
+            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
+            if (recipe == null)
+            {
+                TryWithdrawAll(pack);
+                return;
+            }
+
+            SyncPackViewStore();
+            if (!EnsurePackViewRunner()) return;
+            if (!PackViews.TryGetValue(pack, out var view))
+            {
+                view = CreatePackView(pack, recipe);
+                PackViews.Add(pack, view);
+            }
+            // Unloading does not wait for later frames.
+            if (!PackViewInSync(view)) RebuildPackView(view);
+            while (view.Pending != null && PackViews.ContainsKey(pack)) FillPackView(view);
+            if (!PackViews.ContainsKey(pack) || !PackViewInSync(view)) return;
+
+            var destinations = BuildDestinations(pack);
             if (destinations.Count == 0) return;
             view.Filling = true;
             try
             {
-                // What finds no room stays in the pack.
                 foreach (GameItem item in PackViewItems(view))
                     TryPlaceItem(destinations, item);
             }
@@ -218,9 +239,16 @@ namespace ArtisanWorkshop
                 view.Filling = false;
                 CommitPackView(view);
             }
-            AudioManager.Instance?.TryPlayOne(view.Pack.soundContainerOpen, view.Pack.soundActivate);
+            AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
             OverlayHandler.current?.UpdateInventoryStateUI();
-            if (view.Grid.childItems.Count == 0) view.Window.Hide();
+            if (view.Window.IsVisible())
+            {
+                if (view.Grid.childItems.Count == 0) view.Window.Hide();
+                return;
+            }
+            SettlePackView(view);
+            view.KeptItems = view.Grid.childItems.Count;
+            packViewTrim = true;
         }
 
         private static void StepPackView(PackView view)
