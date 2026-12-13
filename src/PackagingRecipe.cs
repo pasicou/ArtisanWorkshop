@@ -54,7 +54,7 @@ namespace ArtisanWorkshop
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
-        internal bool ProducesSealedPack => SealedPacks.IsReady && Options.SealedPacks && SupportsSealed &&
+        internal bool ProducesSealedPack => SealedPacks.IsReady && SupportsSealed &&
             DirectoryMaster.Has<GameItem>(SealedOutputId);
         private readonly int legacyWidth;
         private readonly int legacyHeight;

@@ -75,14 +75,6 @@
       "text": "Haz doble clic en un paquete sellado para sacar todo. Puedes abrir la ventana de extracción desde el menú contextual. Los paquetes normales nuevos se vacían al activarlos. Los paquetes normales existentes conservan su funcionamiento. Se aplica de inmediato."
     },
     {
-      "key": "settings_sealed_packs_label",
-      "text": "Sellar paquetes"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "Se aplica a los paquetes nuevos de la máquina,\nla estación de acabado y los visitantes.\nActiva un paquete sellado para elegir\nel tamaño y la cantidad."
-    },
-    {
       "key": "settings_discard_empty_label",
       "text": "Descartar paquetes vacíos"
     },
