@@ -1,8 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -14,8 +12,8 @@ namespace ArtisanWorkshop
         // that the game, the save and other mods read. The window's items are restored from it
         // and sit outside the store's item tree, so nothing counts them a second time. A change
         // to them is written to the record at once. A record changed by anything else replaces them.
+        // A closed window keeps its items for the next opening, until the night.
         private const double PackViewBudgetMs = 6;
-        private const int MaxKeptPackViewItems = 256;
         private const int MaxPackViewExtraRows = 12;
 
         private sealed class PackView
@@ -34,12 +32,8 @@ namespace ArtisanWorkshop
             internal bool Touched;
             internal bool Shown;
             internal int ExtraRows;
-            internal int LastShownFrame;
-            internal int KeptItems;
             internal int Restored;
             internal int BuildFrames;
-            internal long CreateTicks;
-            internal long PlaceTicks;
         }
 
         private static readonly Dictionary<GameItem, PackView> PackViews = new Dictionary<GameItem, PackView>();
@@ -47,22 +41,14 @@ namespace ArtisanWorkshop
         private static PlayerStore packViewStore;
         private static int packViewRunnerId;
         private static int packViewStepFrame = -2;
-        private static bool packViewTrim;
 
         // Shows the pack's window. A second request closes it, or brings it to the front.
         private static void ShowPackView(GameItem pack, bool toggle)
         {
             if (!TryGetOpenablePayload(pack, out _)) return;
-            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
-            if (recipe == null)
-            {
-                // A pack of a recipe that is gone has no grid to show.
-                TryWithdrawAll(pack);
-                return;
-            }
-
-            SyncPackViewStore();
-            if (PackViews.TryGetValue(pack, out var view) && view.Window.IsVisible())
+            PackView view = GetPackView(pack);
+            if (view == null) return;
+            if (view.Window.IsVisible())
             {
                 if (!toggle)
                 {
@@ -73,18 +59,23 @@ namespace ArtisanWorkshop
                 AudioManager.Instance?.TryPlayOne(pack.soundContainerClose, pack.soundContainerOpen);
                 return;
             }
-            if (!EnsurePackViewRunner()) return;
-            if (view == null)
-            {
-                view = CreatePackView(pack, recipe);
-                PackViews.Add(pack, view);
-            }
             view.Window.SetTitle(pack.GetDisplayName(preferCustomName: true));
             view.Window.Show(Input.mousePosition,
                 ItemMouseDoubleClickHandler.current != null
                     ? ItemMouseDoubleClickHandler.current.openWindowTranslation : Vector2.zero);
             AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
             StepPackView(view);
+        }
+
+        // The pack's window, kept or new. It is not shown and may still be empty.
+        private static PackView GetPackView(GameItem pack)
+        {
+            SyncPackViewStore();
+            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
+            if (recipe == null || !EnsurePackViewRunner()) return null;
+            if (!PackViews.TryGetValue(pack, out var view))
+                PackViews.Add(pack, view = CreatePackView(pack, recipe));
+            return view;
         }
 
         private static PackView CreatePackView(GameItem pack, PackagingRecipe recipe)
@@ -156,14 +147,19 @@ namespace ArtisanWorkshop
             // While the window is not what the record says, nothing moves.
             if (view.Pending != null || !ModEntry.Enabled || item == null || !EnsurePackViewRunner() ||
                 !PackViewInSync(view)) return false;
-            if (ReferenceEquals(item.parentInventory, view.Grid)) return true;
-            if (!PackagingMachine.CanJoinSealedPack(view.Recipe, item) ||
-                !GeneralHelper.IsItemOwned(view.Pack, item)) return false;
-            int used = PackViewCost(view.Recipe, item);
-            if (used <= 0) return false;
-            foreach (GameItem child in view.Grid.childItems)
-                used += PackViewCost(view.Recipe, child);
-            return used <= view.Recipe.SealedCapacity;
+            // The window holds what the record says, so the record's count is the window's.
+            return ReferenceEquals(item.parentInventory, view.Grid) || FitsPack(view.Pack, view.Recipe, item);
+        }
+
+        // What a pack takes, through its window or dropped on it: what the machine would seal
+        // into it, while there is room.
+        private static bool FitsPack(GameItem pack, PackagingRecipe recipe, GameItem item)
+        {
+            if (!PackagingMachine.CanJoinSealedPack(recipe, item) || !GeneralHelper.IsItemOwned(pack, item)) return false;
+            int cost = PackViewCost(recipe, item);
+            return cost > 0 && TryGetPayload(pack, out var payload) &&
+                TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false) &&
+                used + cost <= recipe.SealedCapacity;
         }
 
         private static bool MayLeavePackView(PackView view) =>
@@ -204,91 +200,23 @@ namespace ArtisanWorkshop
                 return false;
             }
             if (string.Equals(EncodePayload(payload), view.Raw, StringComparison.Ordinal)) return true;
-            string differs = TryGetPayload(view.Pack, out var previous) ? DescribeRecordChange(previous, payload) : null;
             WritePayload(view.Pack, payload);
             view.Raw = ReadPackRecord(view.Pack);
-            Debug.Log($"[ArtisanWorkshop] Window record id={view.Pack.identifier} items={payload.TotalItemCount()} entries={payload.Entries.Count}{differs}");
+            Debug.Log($"[ArtisanWorkshop] Window record id={view.Pack.identifier} items={payload.TotalItemCount()} entries={payload.Entries.Count}");
             return true;
-        }
-
-        // For the log: what changed when the same items were recorded again, or what keeps
-        // two records of one item apart after an item was added.
-        private static string DescribeRecordChange(SealedPayload before, SealedPayload after)
-        {
-            try
-            {
-                if (before.TotalItemCount() == after.TotalItemCount() && before.Entries.Count == after.Entries.Count)
-                {
-                    for (int index = 0; index < after.Entries.Count; index++)
-                    {
-                        string fields = DescribeEntryDifference(before.Entries[index], after.Entries[index]);
-                        if (fields != null) return " rewritten=" + fields;
-                    }
-                }
-                else if (after.Entries.Count > before.Entries.Count)
-                {
-                    for (int second = 1; second < after.Entries.Count; second++)
-                        for (int first = 0; first < second; first++)
-                        {
-                            if (after.Entries[first].Identifier != after.Entries[second].Identifier) continue;
-                            string fields = DescribeEntryDifference(after.Entries[first], after.Entries[second]);
-                            if (fields != null) return " apart=" + fields;
-                        }
-                }
-            }
-            catch (Exception error)
-            {
-                return " differs=" + error.GetType().Name;
-            }
-            return null;
-        }
-
-        private static string DescribeEntryDifference(SealedEntry first, SealedEntry second)
-        {
-            JObject a = JObject.Parse(EncodeEntryKey(first.Copy(1)));
-            JObject b = JObject.Parse(EncodeEntryKey(second.Copy(1)));
-            var names = new List<string>();
-            foreach (JProperty property in a.Properties())
-                if (!JToken.DeepEquals(property.Value, b[property.Name]))
-                    names.Add(property.Name + DescribeListDifference(property.Value, b[property.Name]));
-            foreach (JProperty property in b.Properties())
-                if (a[property.Name] == null) names.Add(property.Name + DescribeListDifference(null, property.Value));
-            return names.Count == 0 ? null : string.Join(",", names);
-        }
-
-        // Tags and features are lists keyed by "k" or "id": name the ones that differ.
-        private static string DescribeListDifference(JToken first, JToken second)
-        {
-            if (!(first is JArray) && !(second is JArray)) return "";
-            var left = new Dictionary<string, JToken>(StringComparer.Ordinal);
-            var right = new Dictionary<string, JToken>(StringComparer.Ordinal);
-            foreach (JToken token in first as JArray ?? new JArray())
-                left[(string)(token["k"] ?? token["id"]) ?? token.ToString(Formatting.None)] = token;
-            foreach (JToken token in second as JArray ?? new JArray())
-                right[(string)(token["k"] ?? token["id"]) ?? token.ToString(Formatting.None)] = token;
-            var keys = new List<string>();
-            foreach (var pair in left)
-                if (!right.TryGetValue(pair.Key, out JToken other) || !JToken.DeepEquals(pair.Value, other)) keys.Add(pair.Key);
-            foreach (var pair in right)
-                if (!left.ContainsKey(pair.Key)) keys.Add(pair.Key);
-            return "[" + string.Join(" ", keys) + "]";
         }
 
         // A loose item dropped on a pack joins it, under the rules of the pack's window.
         internal static bool CanAddToPack(GameItem pack, GameItem item)
         {
             if (!ModEntry.Enabled || unpacking || item == null || !IsSealedPack(pack) || ReferenceEquals(pack, item) ||
-                !TryGetOpenablePayload(pack, out var payload)) return false;
-            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
-            if (recipe == null || !PackagingMachine.CanJoinSealedPack(recipe, item) ||
-                !GeneralHelper.IsItemOwned(pack, item)) return false;
+                !TryGetOpenablePayload(pack, out _)) return false;
             if (item.parentInventory != null && (!item.MayRemove() || item.MaxNumRemove() < item.unitCount)) return false;
             if (PackViews.TryGetValue(pack, out var view) &&
                 (ReferenceEquals(item.parentInventory, view.Grid) || (view.Window.IsVisible() && view.Pending != null)))
                 return false;
-            int cost = PackViewCost(recipe, item);
-            return cost > 0 && TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false) &&
-                used + cost <= recipe.SealedCapacity;
+            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
+            return recipe != null && FitsPack(pack, recipe, item);
         }
 
         internal static bool AddToPack(GameItem pack, GameItem item)
@@ -325,13 +253,7 @@ namespace ArtisanWorkshop
             {
                 // The window's own item leaves, so none is restored a second time.
                 List<GameItem> items = PackViewItems(view);
-                if (items.Count == 0 || !TryPlaceItem(BuildDestinations(pack), items[items.Count - 1])) return;
-                OverlayHandler.current?.UpdateInventoryStateUI();
-                if (!view.Window.IsVisible())
-                {
-                    SettlePackView(view);
-                    view.KeptItems = view.Grid.childItems.Count;
-                }
+                if (items.Count > 0) MoveOutOfPackView(view, items.GetRange(items.Count - 1, 1));
                 return;
             }
 
@@ -344,48 +266,33 @@ namespace ArtisanWorkshop
         private static void UnloadPack(GameItem pack)
         {
             if (unpacking || !TryGetUnpackablePayload(pack, out _)) return;
-            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
-            if (recipe == null)
-            {
-                TryWithdrawAll(pack);
-                return;
-            }
-
-            SyncPackViewStore();
-            if (!EnsurePackViewRunner()) return;
-            if (!PackViews.TryGetValue(pack, out var view))
-            {
-                view = CreatePackView(pack, recipe);
-                PackViews.Add(pack, view);
-            }
+            PackView view = GetPackView(pack);
+            if (view == null) return;
             // Unloading does not wait for later frames.
             if (!PackViewInSync(view)) RebuildPackView(view);
             while (view.Pending != null && PackViews.ContainsKey(pack)) FillPackView(view);
             if (!PackViews.ContainsKey(pack) || !PackViewInSync(view)) return;
+            MoveOutOfPackView(view, PackViewItems(view));
+            AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
+        }
 
-            var destinations = BuildDestinations(pack);
-            if (destinations.Count == 0) return;
+        // Moves items of the window to where the pack lies and records the rest.
+        private static void MoveOutOfPackView(PackView view, List<GameItem> items)
+        {
+            var destinations = BuildDestinations(view.Pack);
             view.Filling = true;
             try
             {
-                foreach (GameItem item in PackViewItems(view))
-                    TryPlaceItem(destinations, item);
+                foreach (GameItem item in items) TryPlaceItem(destinations, item);
             }
             finally
             {
                 view.Filling = false;
                 CommitPackView(view);
             }
-            AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
             OverlayHandler.current?.UpdateInventoryStateUI();
-            if (view.Window.IsVisible())
-            {
-                if (view.Grid.childItems.Count == 0) view.Window.Hide();
-                return;
-            }
-            SettlePackView(view);
-            view.KeptItems = view.Grid.childItems.Count;
-            packViewTrim = true;
+            if (!view.Window.IsVisible()) SettlePackView(view);
+            else if (view.Grid.childItems.Count == 0) view.Window.Hide();
         }
 
         private static void StepPackView(PackView view)
@@ -405,7 +312,6 @@ namespace ArtisanWorkshop
             }
             if (visible)
             {
-                view.LastShownFrame = Time.frameCount;
                 if (!PackViewInSync(view)) RebuildPackView(view);
                 else if (view.Pending != null) FillPackView(view);
                 else if (view.Touched) CommitPackView(view);
@@ -413,8 +319,6 @@ namespace ArtisanWorkshop
             else if (view.Shown)
             {
                 SettlePackView(view);
-                view.KeptItems = view.Grid.childItems.Count;
-                packViewTrim = true;
             }
             view.Shown = visible && PackViews.ContainsKey(pack);
         }
@@ -445,7 +349,6 @@ namespace ArtisanWorkshop
             view.Raw = raw;
             view.Touched = false;
             view.Restored = view.BuildFrames = 0;
-            view.CreateTicks = view.PlaceTicks = 0;
             view.Pending = new Queue<SealedEntry>(payload.TotalItemCount());
             foreach (SealedEntry entry in payload.Entries)
                 for (int unit = 0; unit < entry.Quantity; unit++)
@@ -468,18 +371,13 @@ namespace ArtisanWorkshop
             {
                 while (view.Pending.Count > 0)
                 {
-                    long createStarted = Stopwatch.GetTimestamp();
                     item = InstantiateEntry(view.Pending.Peek(), isOwned: true);
-                    long placeStarted = Stopwatch.GetTimestamp();
-                    view.CreateTicks += placeStarted - createStarted;
                     if (item == null)
                     {
                         failure = "missing-item";
                         break;
                     }
-                    bool placed = PlaceInPackView(view, item);
-                    view.PlaceTicks += Stopwatch.GetTimestamp() - placeStarted;
-                    if (!placed)
+                    if (!PlaceInPackView(view, item))
                     {
                         failure = "no-space";
                         break;
@@ -510,9 +408,7 @@ namespace ArtisanWorkshop
             }
             if (view.Pending.Count > 0) return;
             view.Pending = null;
-            double ms = 1000.0 / Stopwatch.Frequency;
-            Debug.Log(FormattableString.Invariant(
-                $"[ArtisanWorkshop] Window mode=sealed id={view.Pack.identifier} items={view.Restored} frames={view.BuildFrames} createMs={view.CreateTicks * ms:F2} placeMs={view.PlaceTicks * ms:F2}"));
+            Debug.Log($"[ArtisanWorkshop] Window mode=sealed id={view.Pack.identifier} items={view.Restored} frames={view.BuildFrames}");
         }
 
         private static bool PlaceInPackView(PackView view, GameItem item)
@@ -652,29 +548,9 @@ namespace ArtisanWorkshop
                 PackViewSteps.AddRange(PackViews.Values);
                 foreach (PackView view in PackViewSteps) StepPackView(view);
                 PackViewSteps.Clear();
-                if (packViewTrim) TrimKeptPackViews();
             }
             while (PackViews.Count > 0);
             packViewStepFrame = -2;
-        }
-
-        // Closed windows keep their items up to a total. The ones closed longest ago go first.
-        private static void TrimKeptPackViews()
-        {
-            packViewTrim = false;
-            int kept = 0;
-            foreach (PackView view in PackViews.Values)
-                if (!view.Shown) kept += view.KeptItems;
-            while (kept > MaxKeptPackViewItems)
-            {
-                PackView oldest = null;
-                foreach (PackView view in PackViews.Values)
-                    if (!view.Shown && (oldest == null || view.LastShownFrame < oldest.LastShownFrame))
-                        oldest = view;
-                if (oldest == null) break;
-                kept -= oldest.KeptItems;
-                DropPackView(oldest);
-            }
         }
     }
 }
