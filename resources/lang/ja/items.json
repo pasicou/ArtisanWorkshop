@@ -24,7 +24,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "密封パック。使用すると開き、アイテムを出し入れできます。"
+      "text": "密封パック。開いてアイテムを出し入れできます。"
     },
     {
       "key": "item_double_click_pack_desc",

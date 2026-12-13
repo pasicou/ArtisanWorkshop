@@ -381,9 +381,9 @@ namespace ArtisanWorkshop
         internal static void InitSealedItem(GameItem pack)
         {
             pack.activateDefault = false;
-            pack.mayActivateSlotItemFunc = (item, _, __) => CanOpen(item);
-            pack.canActivateSlotItemFunc = (item, _, __) => CanOpen(item);
-            pack.onActivateSlotItemFunc = (item, _, __) => ActivateWithdrawal(item);
+            pack.mayActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
+            pack.canActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
+            pack.onActivateSlotItemFunc = (item, _, __) => TakeOneFromPack(item);
         }
 
         internal static bool IsRegisteredSealedId(string id) =>
@@ -1094,8 +1094,6 @@ namespace ArtisanWorkshop
                 compareValue = compareValue
             };
         }
-
-        private static bool CanOpen(GameItem pack) => TryGetOpenablePayload(pack, out _);
 
         private static bool TryGetUnpackablePayload(GameItem pack, out SealedPayload payload) =>
             TryGetOpenablePayload(pack, out payload) && payload.TotalItemCount() > 0;

@@ -72,7 +72,7 @@
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Ein Doppelklick auf ein versiegeltes Paket entnimmt den gesamten Inhalt. Das Entnahmefenster ist über das Kontextmenü erreichbar. Neue normale Pakete werden beim Aktivieren geleert. Bestehende normale Pakete bleiben unverändert. Sofort wirksam."
+      "text": "Ein Doppelklick auf ein versiegeltes Paket entnimmt den gesamten Inhalt. Öffnen lässt es sich über das Kontextmenü. Neue normale Pakete werden beim Aktivieren geleert. Bestehende normale Pakete bleiben unverändert. Sofort wirksam."
     },
     {
       "key": "settings_discard_empty_label",

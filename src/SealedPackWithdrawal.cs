@@ -17,19 +17,50 @@ namespace ArtisanWorkshop
             patches.Patch(AccessTools.Method(typeof(ItemMouseDoubleClickHandler), "ClickAction",
                 new[] { typeof(GameItem), typeof(Vector2), typeof(bool), typeof(bool) }),
                 prefix: Hook(nameof(RouteSealedClick)));
-            // The game offers Unload only for an item with a content window.
+            // The game offers Open and Unload only for an item with a content window.
             var conditions = AccessTools.Method(typeof(ItemContextHandler), "UpdateConditions", Type.EmptyTypes);
             if (conditions != null)
-                patches.Patch(conditions, postfix: Hook(nameof(OfferSealedUnload)));
+                patches.Patch(conditions, postfix: Hook(nameof(OfferSealedOpenAndUnload)));
+            var label = AccessTools.Method(typeof(ItemContextHandler), "SetButtonColor",
+                new[] { typeof(RichTextElement), typeof(RichTextElement), typeof(bool) });
+            if (label != null)
+                patches.Patch(label, postfix: Hook(nameof(NameSealedActivate)));
+            patches.Patch(AccessTools.Method(typeof(ItemMouseDoubleClickHandler),
+                nameof(ItemMouseDoubleClickHandler.OpenContentAction), new[] { typeof(GameItem), typeof(Vector2) }),
+                prefix: Hook(nameof(OpenSealedPack)));
             patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.TryUnloadAll), new[] { typeof(bool) }),
                 prefix: Hook(nameof(UnloadSealedPack)));
         }
 
-        private static void OfferSealedUnload(GameItem ___currentItem, ref bool ___canUnload)
+        private static void OfferSealedOpenAndUnload(GameItem ___currentItem, ref bool ___canOpen, ref bool ___canUnload)
         {
-            if (___currentItem != null && IsSealedPack(___currentItem))
-                ___canUnload = !___currentItem.IsTag("IS_UNLOAD_DISABLED_TAG") &&
-                    TryGetUnpackablePayload(___currentItem, out _);
+            if (___currentItem == null || !IsSealedPack(___currentItem)) return;
+            ___canOpen = TryGetOpenablePayload(___currentItem, out _);
+            ___canUnload = !___currentItem.IsTag("IS_UNLOAD_DISABLED_TAG") &&
+                TryGetUnpackablePayload(___currentItem, out _);
+        }
+
+        // A pack carries the item types of its contents, and the game names the button after
+        // them: Consume on a pack of pills. Activating a pack takes one item out.
+        private static void NameSealedActivate(RichTextElement button, RichTextElement selectedButton, bool isEnabled,
+            GameItem ___currentItem, RichTextElement ___buttonActivate,
+            RenderHandler.ColorPalette ___textColor, RenderHandler.ColorPalette ___textSelectColor,
+            RenderHandler.ColorPalette ___textDisabledColor, RenderHandler.ColorPalette ___textSelectDisabledColor)
+        {
+            if (button == null || button != ___buttonActivate || ___currentItem == null ||
+                !IsSealedPack(___currentItem)) return;
+            bool selected = button == selectedButton;
+            var color = isEnabled
+                ? (selected ? ___textSelectColor : ___textColor)
+                : (selected ? ___textSelectDisabledColor : ___textDisabledColor);
+            button.SetText(LocHelper.GetLocalizedMechanic("handler_btn_activate"), 10000, color);
+        }
+
+        private static bool OpenSealedPack(GameItem newItem)
+        {
+            if (!ModEntry.Enabled || newItem == null || !IsSealedPack(newItem)) return true;
+            ShowPackView(newItem, toggle: false);
+            return false;
         }
 
         private static bool UnloadSealedPack(GameItem __instance, ref GameItem __result)
@@ -52,20 +83,22 @@ namespace ArtisanWorkshop
         private static void EndDoubleClickWithdrawal(GameItem __state) =>
             doubleClickWithdrawalTarget = __state;
 
+        // A click that would open a container opens the pack. With Double-Click to Unpack on,
+        // the double click takes everything out instead. Neither also activates the pack.
         private static void RouteSealedClick(GameItem __0, ref bool __2, ref bool __3)
         {
-            if (!UsesDoubleClickWithdrawal(__0)) return;
+            if (!ModEntry.Enabled || !IsSealedPack(__0)) return;
+            if (ReferenceEquals(doubleClickWithdrawalTarget, __0))
+            {
+                __2 = __3 = false;
+                TryWithdrawAll(__0);
+                return;
+            }
             // The game's single-click activation can run before the second click arrives.
-            __3 = ReferenceEquals(doubleClickWithdrawalTarget, __0);
-            if (__3) __2 = false;
-        }
-
-        private static void ActivateWithdrawal(GameItem pack)
-        {
-            if (ReferenceEquals(doubleClickWithdrawalTarget, pack))
-                TryWithdrawAll(pack, fromActivation: true);
-            else
-                TogglePackView(pack);
+            if (Options.DoubleClickUnpack) __3 = false;
+            if (!__2) return;
+            __2 = __3 = false;
+            ShowPackView(__0, toggle: true);
         }
 
         private static bool TryWithdrawAll(GameItem pack, bool fromActivation = false) =>

@@ -111,6 +111,7 @@ namespace ArtisanWorkshop
                     : Loc.Format("tooltip_pack_count", "【打包件数】剩余 {0} 件",
                         "[Pack Count] {0} left", count);
                 builder.AddLine(line, color: RenderHandler.ColorPalette.LightCyan);
+                SealedPacks.AddFillLines(builder, item);
                 return;
             }
 

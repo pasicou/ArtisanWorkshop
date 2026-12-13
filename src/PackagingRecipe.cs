@@ -327,8 +327,8 @@ namespace ArtisanWorkshop
         }
 
         internal static string SealedPackDescription() => Loc.Get("item_sealed_pack_desc",
-            "密封包装。激活后打开，可取出或放入物品。",
-            "Sealed pack. Activate to open. Items can be taken out or added.");
+            "密封包装。可打开取出或放入物品。",
+            "Sealed pack. Open it to take items out or put more in.");
 
         internal GameItem CreateForProduction(bool sealedPack = false)
         {

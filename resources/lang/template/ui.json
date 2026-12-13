@@ -163,6 +163,14 @@
       "text": "[Pack Count] {0} left"
     },
     {
+      "key": "tooltip_pack_cells_of",
+      "text": "[Pack Cells] {0} / {1} used"
+    },
+    {
+      "key": "tooltip_pack_full",
+      "text": "Full. No more items fit."
+    },
+    {
       "key": "tooltip_packable_count",
       "text": "[Packable] Batch size: {0} / pack"
     },

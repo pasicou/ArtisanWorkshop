@@ -163,6 +163,14 @@
       "text": "[Cantidad] Quedan {0}"
     },
     {
+      "key": "tooltip_pack_cells_of",
+      "text": "[Casillas] {0} / {1} ocupadas"
+    },
+    {
+      "key": "tooltip_pack_full",
+      "text": "Lleno. No cabe nada más."
+    },
+    {
       "key": "tooltip_packable_count",
       "text": "[Empaquetable] Lote de {0} / paquete"
     },
