@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "勾选后，投料区拒收普通包和密封包。\n需要回投合包时可关闭。"
+      "text": "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。"
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "包装已更新\n\n取货窗新增「全部取出」。开启「双击拆包」后，双击密封包即可直接取尽，右键「激活」仍可开窗选数量。\n\n新密封包一件即可成包，半包放在成品区可以补货。打包机还可单独开启「满包出货」和「禁止包装投料」。"
+      "text": "包装已更新\n\n旧版的两种包裹现已合并，使用方式统一。默认双击或右键「打开」，即可像箱子一样逐件取放；也可将符合配方的物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品；库存放不下的会留在包内。双击操作可在设置中的「双击包装」里选择。"
     },
     {
       "key": "machine_packaging_change_reason",
@@ -133,42 +133,6 @@
     {
       "key": "ui_sealed_cells",
       "text": "占格"
-    },
-    {
-      "key": "ui_sealed_take",
-      "text": "取出"
-    },
-    {
-      "key": "ui_sealed_take_all",
-      "text": "全部取出"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "超大"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "大"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "中"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "小"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "极小"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · 目录"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · 水培"
     },
     {
       "key": "ui_workshop_craft",
@@ -209,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "内含赃物，最高热度 {0}%"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "内含（共 {0} 件）：{1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

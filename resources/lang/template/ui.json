@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "When checked, Input rejects regular and sealed packs.\nUncheck to feed packs back in for merging."
+      "text": "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Packaging updated\n\nThe sealed pack window now has Take All. With Double-Click to Unpack enabled, double-click a sealed pack to empty it. Right-click and select Activate to choose a quantity.\n\nOne item can start a sealed pack, and partial packs can be refilled in Output. Each machine has Full Pack Output and Block Packaged Input options."
+      "text": "Packaging updated\n\nThe two previous pack types have been combined and now work the same way. By default, double-click a pack or right-click and select Open to take out or add items, just like a box. You can also refill a pack by dropping items that match its recipe directly onto it.\n\nActivate takes out one item. Unload takes out all items that fit in your inventory, leaving the rest inside. Choose your preferred double-click action under Double-Click a Pack in the settings."
     },
     {
       "key": "machine_packaging_change_reason",
@@ -133,42 +133,6 @@
     {
       "key": "ui_sealed_cells",
       "text": "Cells"
-    },
-    {
-      "key": "ui_sealed_take",
-      "text": "Take Out"
-    },
-    {
-      "key": "ui_sealed_take_all",
-      "text": "Take All"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "XL"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "L"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "M"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "S"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "XS"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Catalog"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Hydroponic"
     },
     {
       "key": "ui_workshop_craft",
@@ -209,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Contains stolen goods. Highest heat {0}%"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Sealed contents ({0}): {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

@@ -71,9 +71,7 @@ namespace ArtisanWorkshop
             for (int i = 0; i < counterItemCount; i++)
             {
                 GameItem pack = items[i];
-                if (pack.identifier == PackId && PackItemUse.TryGetContents(pack, out var contents))
-                    items.AddRange(contents.childItems);
-                else if (pack.identifier == PackId + SealedPacks.SealedSuffix &&
+                if (pack.identifier == PackId + SealedPacks.SealedSuffix &&
                     SealedPacks.TryGetPayload(pack, out var payload) && AddSealedBottles(items, pack, payload))
                     sealedDeliveries.Add(pack);
             }

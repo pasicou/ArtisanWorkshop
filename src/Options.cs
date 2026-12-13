@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 
 namespace ArtisanWorkshop
@@ -9,8 +10,7 @@ namespace ArtisanWorkshop
         internal const string DrugRecipesKey = "enable_drug_recipes";
         internal const string FilterContainersKey = "enable_filter_containers";
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
-        internal const string DoubleClickUnpackKey = "double_click_unpack_new_packs";
-        internal const string SealedPacksKey = "produce_sealed_packs";
+        internal const string DoubleClickKey = "double_click_pack";
         internal const string WholePackHeatKey = "whole_pack_thief_heat";
         internal const string PackingPremiumKey = "packing_premium";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
@@ -20,12 +20,21 @@ namespace ArtisanWorkshop
         internal const string OnDemandContainerEstimateKey = "on_demand_container_estimate";
         internal const string HardcorePackingKey = "enable_hardcore_packing";
 
+        // The groups of the settings, by the names they are stored under. Shown translated.
+        private const string ContentSection = "Content";
+        private const string PackagingSection = "Packaging";
+        private const string PricingSection = "Pricing";
+        private const string PerformanceSection = "Performance";
+        private static readonly string[] Sections = { ContentSection, PackagingSection, PricingSection, PerformanceSection };
+        // What a double click on a pack does, as stored. Shown translated.
+        private const string DoubleClickOpens = "Open";
+        private const string DoubleClickUnpacks = "Unpack";
+
         private static ConfigEntry<bool> pureGrade;
         private static ConfigEntry<bool> drugRecipes;
         private static ConfigEntry<bool> filterContainers;
         private static ConfigEntry<bool> rasTankUpgrade;
-        private static ConfigEntry<bool> doubleClickUnpack;
-        private static ConfigEntry<bool> sealedPacks;
+        private static ConfigEntry<string> doubleClick;
         private static ConfigEntry<bool> wholePackHeat;
         private static ConfigEntry<bool> packingPremium;
         private static ConfigEntry<bool> discardEmptyPacks;
@@ -47,9 +56,7 @@ namespace ArtisanWorkshop
         internal static bool DrugRecipesConfigured => drugRecipes != null && drugRecipes.Value;
         internal static bool FilterContainersConfigured => filterContainers != null && filterContainers.Value;
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
-        internal static bool DoubleClickUnpack => doubleClickUnpack?.Value ?? false;
-        internal static bool SealedPacks => sealedPacks?.Value ?? false;
-        internal static void SetSealedPacks(bool value) => sealedPacks?.Set(value);
+        internal static bool DoubleClickUnpack => doubleClick?.Value == DoubleClickUnpacks;
         internal static bool WholePackHeat => wholePackHeat?.Value ?? true;
         internal static bool PackingPremium => packingPremium?.Value ?? false;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
@@ -65,39 +72,43 @@ namespace ArtisanWorkshop
 
             var config = ModConfig.For(ModEntry.Id);
             registered = true;
-            bool showInSettings = WorkshopDiagnostics.Initialize("create settings section", () =>
+            bool showInSettings = WorkshopDiagnostics.Initialize("create settings sections", () =>
             {
                 GameOptionRegistry.RemoveBySource(ModEntry.Id);
-                GameOptionRegistry.GetOrAddSection(ModEntry.Id, SectionLabel, ModEntry.Id);
+                foreach (string section in Sections)
+                {
+                    string name = section;
+                    GameOptionRegistry.GetOrAddSection(SectionId(name),
+                        () => SectionLabel() + " · " + SectionName(name), ModEntry.Id);
+                }
             }, startup: true);
 
-            pureGrade = RegisterToggle(config, showInSettings, PureGradeKey, PureGradeLabel, PureGradeTooltip);
-            drugRecipes = RegisterToggle(config, showInSettings, DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip);
-            filterContainers = RegisterToggle(config, showInSettings, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
-            rasTankUpgrade = RegisterToggle(config, showInSettings, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
-            hardcorePacking = RegisterToggle(config, showInSettings, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
-            doubleClickUnpack = RegisterToggle(config, showInSettings, DoubleClickUnpackKey, DoubleClickUnpackLabel,
-                DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
-            sealedPacks = RegisterToggle(config, false, SealedPacksKey, SealedPacksLabel,
-                SealedPacksTooltip, defaultValue: true, requiresRestart: false,
-                onChanged: PackagingMachine.SyncVisibleSealedPackToggles);
-            wholePackHeat = RegisterToggle(config, showInSettings, WholePackHeatKey, WholePackHeatLabel,
-                WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
-            packingPremium = RegisterToggle(config, showInSettings, PackingPremiumKey, PackingPremiumLabel,
-                PackingPremiumTooltip, defaultValue: false, requiresRestart: false);
-            discardEmptyPacks = RegisterToggle(config, showInSettings, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
+            pureGrade = RegisterToggle(config, showInSettings, ContentSection, PureGradeKey, PureGradeLabel, PureGradeTooltip);
+            drugRecipes = RegisterToggle(config, showInSettings, ContentSection, DrugRecipesKey, DrugRecipesLabel, DrugRecipesTooltip);
+            filterContainers = RegisterToggle(config, showInSettings, ContentSection, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
+            rasTankUpgrade = RegisterToggle(config, showInSettings, ContentSection, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
+
+            hardcorePacking = RegisterToggle(config, showInSettings, PackagingSection, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
+            doubleClick = RegisterDoubleClick(config, showInSettings);
+            discardEmptyPacks = RegisterToggle(config, showInSettings, PackagingSection, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
-            showPackCountBadge = RegisterToggle(config, showInSettings, ShowPackCountBadgeKey, ShowPackCountBadgeLabel,
+            showPackCountBadge = RegisterToggle(config, showInSettings, PackagingSection, ShowPackCountBadgeKey, ShowPackCountBadgeLabel,
                 ShowPackCountBadgeTooltip, defaultValue: true, requiresRestart: false, onChanged: PackCountBadge.OnToggleChanged);
-            packedChemRecipes = RegisterToggle(config, showInSettings, PackedChemRecipesKey, PackedChemRecipesLabel,
+            packedChemRecipes = RegisterToggle(config, showInSettings, PackagingSection, PackedChemRecipesKey, PackedChemRecipesLabel,
                 PackedChemRecipesTooltip, defaultValue: true, requiresRestart: false, onChanged: PackedChemFinisher.UpdatePackOptions);
-            optimizeStorageTooltip = RegisterToggle(config, showInSettings, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
+
+            wholePackHeat = RegisterToggle(config, showInSettings, PricingSection, WholePackHeatKey, WholePackHeatLabel,
+                WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
+            packingPremium = RegisterToggle(config, showInSettings, PricingSection, PackingPremiumKey, PackingPremiumLabel,
+                PackingPremiumTooltip, defaultValue: false, requiresRestart: false);
+
+            optimizeStorageTooltip = RegisterToggle(config, showInSettings, PerformanceSection, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
                 OptimizeStorageTooltipDescription, requiresRestart: false, onChanged: UpdateContainerEstimate);
-            onDemandContainerEstimate = RegisterToggle(config, showInSettings, OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel,
+            onDemandContainerEstimate = RegisterToggle(config, showInSettings, PerformanceSection, OnDemandContainerEstimateKey, OnDemandContainerEstimateLabel,
                 OnDemandContainerEstimateDescription, requiresRestart: false, onChanged: UpdateContainerEstimate);
             WorkshopDiagnostics.Initialize("apply container estimate settings", () => UpdateContainerEstimate(false), startup: true);
             WorkshopDiagnostics.Initialize("place settings section", PlaceSectionAfterGameplay,
-                blockedBy: showInSettings ? null : "create settings section", startup: true);
+                blockedBy: showInSettings ? null : "create settings sections", startup: true);
         }
 
         internal static void Unregister()
@@ -106,7 +117,6 @@ namespace ArtisanWorkshop
             registered = false;
             ResetSession();
             if (packedChemRecipes != null) packedChemRecipes.OnChanged -= PackedChemFinisher.UpdatePackOptions;
-            if (sealedPacks != null) sealedPacks.OnChanged -= PackagingMachine.SyncVisibleSealedPackToggles;
             if (showPackCountBadge != null) showPackCountBadge.OnChanged -= PackCountBadge.OnToggleChanged;
             if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= UpdateContainerEstimate;
             if (onDemandContainerEstimate != null) onDemandContainerEstimate.OnChanged -= UpdateContainerEstimate;
@@ -119,7 +129,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(FilterContainersKey);
             RemoveTooltipLink(RasTankUpgradeKey);
             RemoveTooltipLink(HardcorePackingKey);
-            RemoveTooltipLink(DoubleClickUnpackKey);
+            RemoveTooltipLink(DoubleClickKey);
             RemoveTooltipLink(WholePackHeatKey);
             RemoveTooltipLink(PackingPremiumKey);
             RemoveTooltipLink(DiscardEmptyPacksKey);
@@ -169,17 +179,49 @@ namespace ArtisanWorkshop
         internal static void PlaceSectionAfterGameplay()
         {
             if (!registered) return;
-            var section = GameOptionRegistry.FindSection(ModEntry.Id);
-            var gameplay = GameOptionRegistry.FindSection(GameOptionRegistry.SECTION_GAMEPLAY);
-            if (section == null || gameplay == null) return;
             var sections = GameOptionRegistry.Sections;
-            sections.Remove(section);
-            sections.Insert(sections.IndexOf(gameplay) + 1, section);
+            var gameplay = GameOptionRegistry.FindSection(GameOptionRegistry.SECTION_GAMEPLAY);
+            if (gameplay == null) return;
+            int place = sections.IndexOf(gameplay) + 1;
+            foreach (string name in Sections)
+            {
+                var section = GameOptionRegistry.FindSection(SectionId(name));
+                if (section == null) continue;
+                sections.Remove(section);
+                place = Math.Min(place, sections.Count);
+                sections.Insert(place++, section);
+            }
+        }
+
+        private static string SectionId(string section) => ModEntry.Id + "." + section;
+
+        // A group's name in the player's language.
+        internal static string SectionName(string section)
+        {
+            switch (section)
+            {
+                case ContentSection: return Loc.Get("settings_section_content", "工坊新增", "Workshop Additions");
+                case PackagingSection: return Loc.Get("settings_section_packaging", "物品包装", "Item Packaging");
+                case PricingSection: return Loc.Get("settings_section_pricing", "价格计算", "Price Calculation");
+                case PerformanceSection: return Loc.Get("settings_section_performance", "游戏优化", "Game Optimization");
+                default: return section;
+            }
+        }
+
+        // A double-click choice in the player's language.
+        internal static string ChoiceName(string choice)
+        {
+            switch (choice)
+            {
+                case DoubleClickOpens: return Loc.Get("settings_double_click_open", "打开包装", "Open Pack");
+                case DoubleClickUnpacks: return Loc.Get("settings_double_click_unpack", "拆开包装", "Unpack");
+                default: return choice;
+            }
         }
 
         internal static string OptionId(string key) => ModEntry.Id + "." + key;
 
-        private static ConfigEntry<bool> RegisterToggle(ModConfig config, bool showInSettings, string key,
+        private static ConfigEntry<bool> RegisterToggle(ModConfig config, bool showInSettings, string section, string key,
             Func<string> label, Func<string> tooltip, bool defaultValue = false, bool requiresRestart = true,
             Action<bool> onChanged = null)
         {
@@ -187,17 +229,17 @@ namespace ArtisanWorkshop
             bool configured = WorkshopDiagnostics.Initialize("configure " + key, () =>
             {
                 entry = config.Get(key) as ConfigEntry<bool> ??
-                    config.Define(key, defaultValue, "", label, tooltip, requiresRestart: requiresRestart);
+                    config.Define(key, defaultValue, section, label, tooltip, requiresRestart: requiresRestart);
                 if (onChanged != null) entry.OnChanged += onChanged;
             }, startup: true, reportSuccess: false);
             if (!configured) return null;
             if (showInSettings)
-                WorkshopDiagnostics.Initialize("show setting " + key, () => AddToggle(key, label, tooltip, entry),
+                WorkshopDiagnostics.Initialize("show setting " + key, () => AddToggle(section, key, label, tooltip, entry),
                     startup: true, reportSuccess: false);
             return entry;
         }
 
-        private static void AddToggle(string key, Func<string> label, Func<string> tooltip, ConfigEntry<bool> configEntry)
+        private static void AddToggle(string section, string key, Func<string> label, Func<string> tooltip, ConfigEntry<bool> configEntry)
         {
             var entry = GameOptionRegistry.Toggle(
                 OptionId(key),
@@ -206,7 +248,33 @@ namespace ArtisanWorkshop
                 value => configEntry.Set(value),
                 tooltip);
             entry.source = ModEntry.Id;
-            GameOptionRegistry.Add(ModEntry.Id, entry);
+            GameOptionRegistry.Add(SectionId(section), entry);
+        }
+
+        // A choice of two in both settings windows. The stored words stay English.
+        private static ConfigEntry<string> RegisterDoubleClick(ModConfig config, bool showInSettings)
+        {
+            string[] choices = { DoubleClickOpens, DoubleClickUnpacks };
+            ConfigEntry<string> entry = null;
+            bool configured = WorkshopDiagnostics.Initialize("configure " + DoubleClickKey, () =>
+            {
+                entry = config.Get(DoubleClickKey) as ConfigEntry<string> ??
+                    config.Define(DoubleClickKey, DoubleClickOpens, PackagingSection, DoubleClickLabel, choices,
+                        DoubleClickTooltip, requiresRestart: false);
+            }, startup: true, reportSuccess: false);
+            if (!configured) return null;
+            if (showInSettings)
+                WorkshopDiagnostics.Initialize("show setting " + DoubleClickKey, () =>
+                {
+                    var option = GameOptionRegistry.Dropdown(OptionId(DoubleClickKey), DoubleClickLabel,
+                        () => Array.ConvertAll(choices, ChoiceName),
+                        () => Math.Max(0, Array.IndexOf(choices, entry.Value)),
+                        index => entry.Set(choices[Math.Max(0, Math.Min(choices.Length - 1, index))]),
+                        DoubleClickTooltip);
+                    option.source = ModEntry.Id;
+                    GameOptionRegistry.Add(SectionId(PackagingSection), option);
+                }, startup: true, reportSuccess: false);
+            return entry;
         }
 
         private static void RemoveTooltipLink(string key)
@@ -254,15 +322,12 @@ namespace ArtisanWorkshop
             "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require {0}.",
             Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
-        private static string DoubleClickUnpackLabel() =>
-            Loc.Get("settings_double_click_label", "双击拆包", "Double-Click to Unpack");
+        private static string DoubleClickLabel() =>
+            Loc.Get("settings_double_click_choice_label", "双击包装", "Double-Click a Pack");
 
-        private static string DoubleClickUnpackTooltip() => Loc.Get("settings_double_click_tip",
-            "开启后，双击密封包直接取出全部物品，右键「激活」仍打开取货窗。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
-            "Double-click a sealed pack to take everything out. Right-click and select Activate to open the withdrawal window. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately.");
-
-        internal static string SealedPacksLabel() =>
-            Loc.Get("settings_sealed_packs_label", "密封包装", "Seal Packs");
+        private static string DoubleClickTooltip() => Loc.Get("settings_double_click_tip",
+            "双击密封包时打开包装，还是取出全部物品。",
+            "Whether double-clicking a sealed pack opens it or takes out all its items.");
 
         private static string WholePackHeatLabel() =>
             Loc.Get("settings_whole_pack_heat_label", "扒手整包按总价判定热度", "Use Pack Value for Petty Thief Heat");
@@ -276,12 +341,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_packing_premium_label", "整包柜台溢价", "Packed Goods Counter Premium");
 
         private static string PackingPremiumTooltip() => Loc.Get("settings_packing_premium_tip",
-            "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
-            "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately.");
-
-        internal static string SealedPacksTooltip() => Loc.Get("settings_sealed_packs_tip",
-            "全局设置，立即对打包机、化学压制机\n和来客新产出的工坊容器包装生效。\n激活密封包可选规格和取出数量。",
-            "Applies to new Workshop container packs from\nthe Packaging Machine, Chem Finisher and visitors.\nActivate a sealed pack to choose a size and quantity.");
+            "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。应用后立即生效。",
+            "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Changes apply immediately.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");
@@ -329,6 +390,44 @@ namespace ArtisanWorkshop
     }
 
     // Vanilla sections may be registered after this mod's OnEnable.
+    // The mod's own settings window shows a group's name and a choice as they are stored.
+    // While it builds this mod's window, both are swapped for the player's language. The
+    // game reads a choice back by its place in the list, so only the words change.
+    internal static class OptionsTextPatch
+    {
+        private static bool ours;
+
+        internal static void Install(Harmony patches)
+        {
+            patches.Patch(AccessTools.Method(typeof(ModConfigWindow), nameof(ModConfigWindow.Open), new[] { typeof(LoadedMod) }),
+                prefix: new HarmonyMethod(typeof(OptionsTextPatch), nameof(Begin)),
+                finalizer: new HarmonyMethod(typeof(OptionsTextPatch), nameof(End)));
+            patches.Patch(AccessTools.Method(typeof(CustomUIBuilder), nameof(CustomUIBuilder.AddHeader),
+                    new[] { typeof(string), typeof(string) }),
+                prefix: new HarmonyMethod(typeof(OptionsTextPatch), nameof(Header)));
+            patches.Patch(AccessTools.Method(typeof(CustomUIBuilder), nameof(CustomUIBuilder.AddDropdown),
+                    new[] { typeof(IList<string>), typeof(int), typeof(Action<int>), typeof(string) }),
+                prefix: new HarmonyMethod(typeof(OptionsTextPatch), nameof(Choices)));
+        }
+
+        private static void Begin(LoadedMod __0) => ours = __0?.Manifest?.ID == ModEntry.Id;
+
+        private static void End() => ours = false;
+
+        private static void Header(ref string __0, string __1)
+        {
+            if (ours && __0 != null && __1 == "section_" + __0) __0 = Options.SectionName(__0);
+        }
+
+        private static void Choices(ref IList<string> __0, string __3)
+        {
+            if (!ours || __0 == null || __3 != Options.DoubleClickKey) return;
+            var shown = new List<string>(__0.Count);
+            foreach (string choice in __0) shown.Add(Options.ChoiceName(choice));
+            __0 = shown;
+        }
+    }
+
     internal static class OptionsOrderPatch
     {
         internal static void Install(Harmony patches) =>

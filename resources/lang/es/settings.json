@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Añade un 5 % al precio de los paquetes llenos del taller, abiertos o sellados, al venderlos en el mostrador. Se aplica de inmediato."
+      "text": "Añade un 5 % al precio de los paquetes llenos del taller al venderlos en el mostrador. Se aplica de inmediato."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -67,20 +67,36 @@
       "text": "Permite ampliar el depósito del SAR hasta 50 L con ferralla o lingotes de metal. Los depósitos ya ampliados conservan su capacidad. En el menú principal aplica al cargar; en partida requiere {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Doble clic para desempaquetar"
+      "key": "settings_double_click_choice_label",
+      "text": "Doble clic en un paquete"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Abrirlo"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Desempaquetarlo"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "Novedades del taller"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Embalaje"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Cálculo de precios"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Optimización"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Haz doble clic en un paquete sellado para sacar todo. Puedes abrir la ventana de extracción desde el menú contextual. Los paquetes normales nuevos se vacían al activarlos. Los paquetes normales existentes conservan su funcionamiento. Se aplica de inmediato."
-    },
-    {
-      "key": "settings_sealed_packs_label",
-      "text": "Sellar paquetes"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "Se aplica a los paquetes nuevos de la máquina,\nla estación de acabado y los visitantes.\nActiva un paquete sellado para elegir\nel tamaño y la cantidad."
+      "text": "Si el doble clic en un paquete sellado lo abre o lo saca todo."
     },
     {
       "key": "settings_discard_empty_label",

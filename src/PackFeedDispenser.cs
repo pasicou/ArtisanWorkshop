@@ -8,7 +8,6 @@ namespace ArtisanWorkshop
     {
         private const string PatchId = ModEntry.Id + ".pack_feed_dispenser";
         private static Harmony harmony;
-        [ThreadStatic] private static bool blendingPack;
 
         internal static void Install()
         {
@@ -40,7 +39,7 @@ namespace ArtisanWorkshop
         internal static bool IsFeedablePack(GameItem item)
         {
             return MachinePackInput.TryRead(item, out var input) &&
-                input.Any(child => child.IsTag("CALORIE_VALUE_TAG"), entry => TryReadFood(entry, out _, out _, out _));
+                input.Any(entry => TryReadFood(entry, out _, out _, out _));
         }
 
         private static void AllowFeedablePacksInDispenser(GameItem __result)
@@ -60,13 +59,8 @@ namespace ArtisanWorkshop
 
         private static bool BlendFeedPack(GameItem __0, GameItem __1, ref bool __result)
         {
-            if (blendingPack || !ModEntry.Enabled || __0 == null || __1 == null) return true;
+            if (!ModEntry.Enabled || __0 == null || __1 == null) return true;
             if (!MachinePackInput.TryRead(__1, out var input)) return true;
-            if (input.Contents != null)
-            {
-                __result = BlendContainerPack(__0, __1, input.Contents);
-                return false;
-            }
             if (!MachinePackInput.TryOpen(__1, out input))
             {
                 __result = false;
@@ -81,33 +75,6 @@ namespace ArtisanWorkshop
             {
                 input.Finish();
             }
-        }
-
-        private static bool BlendContainerPack(GameItem machine, GameItem pack, GameInventory contents)
-        {
-            bool anyBlended = false;
-            blendingPack = true;
-            try
-            {
-                foreach (GameItem child in new List<GameItem>(contents.childItems))
-                {
-                    if (child == null || !child.IsTag("CALORIE_VALUE_TAG")) continue;
-                    if (MachineFeedDispenser.TryBlendItem(machine, child))
-                        anyBlended = true;
-                }
-            }
-            finally
-            {
-                blendingPack = false;
-            }
-
-            if (!anyBlended) return false;
-
-            if (contents.childItems.Count == 0 && Options.DiscardEmptyPacks)
-                pack.Destroy();
-            else
-                pack.Validate();
-            return true;
         }
 
         private static bool BlendSealedPack(GameItem machine, MachinePackInput input)

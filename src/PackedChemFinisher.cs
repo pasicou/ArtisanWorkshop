@@ -512,17 +512,18 @@ namespace ArtisanWorkshop
 
                 int[] originalParts = WaterHelper.GetLiquidParts(source);
                 int activeIndex = ResolveActiveIngredientIndex(recipe);
-                if (!TryPlanPackBatch(originalParts, recipe.requiredVolume, packaging.Count, activeIndex, out var plan)) return;
+                if (!packaging.ProducesSealedPack ||
+                    !TryPlanPackBatch(originalParts, recipe.requiredVolume, packaging.Count, activeIndex, out var plan)) return;
 
-                bool useSealed = packaging.ProducesSealedPack;
                 long started = Stopwatch.GetTimestamp();
-                var products = new List<GameItem>(useSealed ? plan.Groups.Count : packaging.Count);
+                // One graded sample for each group of equal units.
+                var products = new List<GameItem>(plan.Groups.Count);
                 GameItem pack = null;
                 bool committed = false;
                 producing = true;
                 try
                 {
-                    pack = packaging.CreateForProduction(useSealed);
+                    pack = packaging.CreateForProduction(sealedPack: true);
                     if (pack == null) return;
                     pendingOutput = pack;
                     SlotMarker slot = output.TryFindOneValidInventorySlot(pack);
@@ -530,50 +531,21 @@ namespace ArtisanWorkshop
                         slot.numTransfer < pack.unitCount) return;
 
                     int loss = MachineChemFinisher.GetLoss(machine);
-                    if (useSealed)
+                    var payload = new SealedPacks.SealedPayload();
+                    var merge = new SealedPacks.SealedEntryMerge(payload);
+                    foreach (BatchGroup group in plan.Groups)
                     {
-                        var payload = new SealedPacks.SealedPayload();
-                        var merge = new SealedPacks.SealedEntryMerge(payload);
-                        foreach (BatchGroup group in plan.Groups)
-                        {
-                            GameItem sample = DirectoryMaster.Item(recipe.identifier);
-                            if (sample == null) return;
-                            products.Add(sample);
-                            WriteParts(sample, group.Ingredients);
-                            MachineChemFinisher.IntroduceImpurity(sample, loss);
-                            ChemicalProductHelper.GradeProduct(sample);
-                            customize?.Invoke(sample);
-                            var entry = SealedPacks.CaptureEntry(sample, group.Count);
-                            merge.Add(entry);
-                        }
-                        SealedPacks.WritePayload(pack, payload);
+                        GameItem sample = DirectoryMaster.Item(recipe.identifier);
+                        if (sample == null) return;
+                        products.Add(sample);
+                        WriteParts(sample, group.Ingredients);
+                        MachineChemFinisher.IntroduceImpurity(sample, loss);
+                        ChemicalProductHelper.GradeProduct(sample);
+                        customize?.Invoke(sample);
+                        var entry = SealedPacks.CaptureEntry(sample, group.Count);
+                        merge.Add(entry);
                     }
-                    else
-                    {
-                        foreach (BatchGroup group in plan.Groups)
-                        {
-                            Portion portion = null;
-                            for (int i = 0; i < group.Count; i++)
-                            {
-                                GameItem product = DirectoryMaster.Item(recipe.identifier);
-                                if (product == null) return;
-                                products.Add(product);
-                                if (portion == null)
-                                {
-                                    WriteParts(product, group.Ingredients);
-                                    MachineChemFinisher.IntroduceImpurity(product, loss);
-                                    ChemicalProductHelper.GradeProduct(product);
-                                    portion = new Portion(group.Ingredients, product);
-                                }
-                                else
-                                {
-                                    portion.Apply(product);
-                                }
-                                customize?.Invoke(product);
-                                if (!PackagingMachine.TryMoveWholeItem(pack, product)) return;
-                            }
-                        }
-                    }
+                    SealedPacks.WritePayload(pack, payload);
 
                     if (slot.TryAcceptOnce(pack.unitCount) != pack.unitCount) return;
                     try
@@ -586,31 +558,21 @@ namespace ArtisanWorkshop
                         throw;
                     }
                     committed = true;
-                    if (!useSealed) DoubleClickUnpack.MarkIfEnabled(pack);
                     WaterFeatureHelper.OnLiquidContainerPourOutOf(source);
                     foreach (var product in products) AchievementTracker.Instance.CheckLabPure(product);
 
-                    string mode = useSealed ? "sealed" : (Options.DoubleClickUnpack ? "doubleClick" : "open");
-                    WorkshopDiagnostics.Record($"chem pack id={recipe.identifier} mode={mode} contents={packaging.Count}");
+                    WorkshopDiagnostics.Record($"chem pack id={recipe.identifier} mode=sealed contents={packaging.Count}");
                     double craftMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
                     Debug.Log(FormattableString.Invariant(
-                        $"[ArtisanWorkshop] ChemPack id={recipe.identifier} mode={mode} count={packaging.Count} groups={plan.Groups.Count} craftMs={craftMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
+                        $"[ArtisanWorkshop] ChemPack id={recipe.identifier} mode=sealed count={packaging.Count} groups={plan.Groups.Count} craftMs={craftMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
                 }
                 finally
                 {
                     pendingOutput = null;
                     producing = false;
-                    if (useSealed)
-                    {
-                        // Temporary grading samples are never placed in inventory and are always destroyed.
-                        foreach (var sample in products) sample?.Destroy();
-                        if (!committed) pack?.Destroy();
-                    }
-                    else if (!committed)
-                    {
-                        foreach (var product in products) product.Destroy();
-                        pack?.Destroy();
-                    }
+                    // Temporary grading samples are never placed in inventory and are always destroyed.
+                    foreach (var sample in products) sample?.Destroy();
+                    if (!committed) pack?.Destroy();
                 }
             }
         }
@@ -730,32 +692,6 @@ namespace ArtisanWorkshop
                 item.ModifyTag(Liquid.Liquids[i].currentPart, tag => tag.Enable().SetInt(part), skipValidate: true);
             }
             item.ValidateShapeState();
-        }
-
-        private sealed class Portion
-        {
-            internal readonly int[] Ingredients;
-            private readonly int[] finishedParts;
-            private readonly double purity;
-            private readonly ItemCondition grade;
-
-            internal Portion(int[] ingredients, GameItem graded)
-            {
-                Ingredients = ingredients;
-                finishedParts = WaterHelper.GetLiquidParts(graded);
-                purity = ChemicalProductHelper.GetPurity(graded);
-                grade = ChemicalProductHelper.GetChemicalFeature(graded)?.realCondition;
-            }
-
-            internal void Apply(GameItem product)
-            {
-                WriteParts(product, finishedParts);
-                if (grade == null) return;
-                product.ModifyTag(ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG,
-                    tag => tag.Enable().SetDouble(purity));
-                ChemicalProductHelper.SetPurityFeature(product, grade);
-                PureGrade.Apply(product);
-            }
         }
     }
 }

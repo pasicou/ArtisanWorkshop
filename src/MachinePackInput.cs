@@ -9,25 +9,21 @@ namespace ArtisanWorkshop
         private readonly SealedPacks.SealedPayload payload;
         private bool changed;
 
-        internal GameInventory Contents { get; }
         internal IReadOnlyList<SealedPacks.SealedEntry> Entries => payload.Entries;
 
-        private MachinePackInput(GameItem pack, GameInventory contents, SealedPacks.SealedPayload payload)
+        private MachinePackInput(GameItem pack, SealedPacks.SealedPayload payload)
         {
             this.pack = pack;
-            Contents = contents;
             this.payload = payload;
         }
 
         internal static bool TryRead(GameItem pack, out MachinePackInput input)
         {
             input = null;
-            if (pack == null) return false;
-            if (PackItemUse.TryGetContents(pack, out var contents))
-                input = new MachinePackInput(pack, contents, null);
-            else if (SealedPacks.IsRegisteredSealedId(pack.identifier) && SealedPacks.TryGetPayload(pack, out var payload))
-                input = new MachinePackInput(pack, null, payload);
-            return input != null;
+            if (pack == null || !SealedPacks.IsRegisteredSealedId(pack.identifier) ||
+                !SealedPacks.TryGetPayload(pack, out var payload)) return false;
+            input = new MachinePackInput(pack, payload);
+            return true;
         }
 
         internal static bool TryOpen(GameItem pack, out MachinePackInput input)
@@ -39,7 +35,7 @@ namespace ArtisanWorkshop
                 !GeneralHelper.IsItemEffectivelyOwned(pack) ||
                 !SealedPacks.TryGetPayload(pack, out var payload) || payload.TotalItemCount() <= 0)
                 return false;
-            input = new MachinePackInput(pack, null, payload);
+            input = new MachinePackInput(pack, payload);
             return true;
         }
 
@@ -91,17 +87,10 @@ namespace ArtisanWorkshop
             payload.InsertBefore(entry, remainder);
         }
 
-        internal bool Any(Func<GameItem, bool> containerMatch, Func<SealedPacks.SealedEntry, bool> sealedMatch)
+        internal bool Any(Func<SealedPacks.SealedEntry, bool> match)
         {
-            if (Contents != null)
-            {
-                foreach (GameItem item in Contents.childItems)
-                    if (item != null && containerMatch(item)) return true;
-                return false;
-            }
-
             foreach (var entry in Entries)
-                if (entry.Quantity > 0 && entry.Descendants == null && sealedMatch(entry)) return true;
+                if (entry.Quantity > 0 && entry.Descendants == null && match(entry)) return true;
             return false;
         }
 

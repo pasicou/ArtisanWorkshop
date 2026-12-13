@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nZwykłe mieszane paczki wymagają 90% zapełnienia. Paczki szczelne liczą zajęte pola.\n\nOba rodzaje paczek mieszczą po 24 śruby, przewody lub filament, albo po 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
+      "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
     },
     {
       "key": "guide.text.qs_h3",
@@ -80,11 +80,11 @@
     },
     {
       "key": "guide.text.st_1",
-      "text": "· Dwuklik rozpakowuje nowe paczki (Wył.)"
+      "text": "· Dwuklik paczki (domyślnie: Otwórz)"
     },
     {
       "key": "guide.text.st_1b",
-      "text": "Zwykłe paczki otwierają okno do wyjmowania po sztuce.\nPo włączeniu nowe paczki wypakowują wszystko dwuklikiem; stare działają po dawnemu. Jeśli paczka nie znika, zwolnij miejsce."
+      "text": "Domyślnie dwuklik otwiera zapieczętowaną paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Automatycznie usuwa pustą paczkę po wyjęciu ostatniego przedmiotu.\nWyłącz, aby zachować puste paczki."
+      "text": "Opróżniona zapieczętowana paczka znika sama; przy otwartym oknie zostaje do jego zamknięcia.\nTo ustawienie dotyczy tylko paczek-pojemników, np. z losami."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -104,11 +104,11 @@
     },
     {
       "key": "guide.text.st_3",
-      "text": "· Pieczętuj paczki (Wł.)"
+      "text": "· Zapieczętowane paczki"
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Pod pakowaniem automatycznym. Jedna sztuka wystarczy. Uzupełniaj częściowe paczki w wyjściu. Po aktywacji wybierz rozmiar i liczbę sztuk. Ustawienie rozmiaru ogranicza uzupełnianie do pasujących rzeczy."
+      "text": "Receptury z pieczętowaniem zawsze dają zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko ten sam przedmiot i rozmiar. Pasujące stare zwykłe paczki są zamieniane po wczytaniu."
     },
     {
       "key": "guide.text.st_4",

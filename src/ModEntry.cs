@@ -8,6 +8,7 @@ namespace ArtisanWorkshop
     {
         internal const string Id = "artisan_workshop";
         private const string OptionOrderPatchId = Id + ".option_order";
+        private const string OptionTextPatchId = Id + ".option_text";
         private const string FeedbackPatchId = Id + ".feedback_menu";
         private const string HardcoreBatteryPatchId = Id + ".hardcore_battery";
         private const string HardcoreUpgradePatchId = Id + ".hardcore_upgrade";
@@ -15,6 +16,9 @@ namespace ArtisanWorkshop
         private const string WithdrawalPatchId = Id + ".withdrawal";
         private const string BatchDestroyPatchId = Id + ".batch_destroy_validate";
         internal static bool Enabled { get; private set; }
+        // The game disables every mod while it closes, one after another, with the others'
+        // patches already half removed. Work that only tidies the screen is skipped then.
+        internal static bool Quitting { get; private set; }
         internal static string ModVersion { get; private set; }
         internal static int PackingGeneration { get; private set; }
         private static ModItemDirectory liveModDirectory;
@@ -25,7 +29,9 @@ namespace ArtisanWorkshop
         {
             if (Enabled) return;
             Enabled = true;
+            Quitting = false;
             InstallStartupPatch("settings order", OptionOrderPatchId, OptionsOrderPatch.Install);
+            InstallStartupPatch("settings text", OptionTextPatchId, OptionsTextPatch.Install);
             InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
             InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
@@ -42,6 +48,8 @@ namespace ArtisanWorkshop
             ModHook.OnGameLoadedLate += OnGameLoadedLate;
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGoingSleepLate += PackagingMachine.PackAllForNightEnd;
+            ModHook.OnGoingSleepLate += SealedPacks.ClosePackViewsForNight;
+            ModHook.OnWakingUpLate += SealedPacks.ConvertContainerPacks;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
@@ -57,6 +65,7 @@ namespace ArtisanWorkshop
         public void OnDisable()
         {
             Enabled = false;
+            Quitting = IsCalledFromQuit();
             PackingGeneration++;
             WorkshopDiagnostics.Cleanup("packaging API", PackagingApi.Unregister);
             ModHook.OnModAssetsLoaded -= LoadCatalog;
@@ -65,6 +74,8 @@ namespace ArtisanWorkshop
             ModHook.OnGameLoadedLate -= OnGameLoadedLate;
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGoingSleepLate -= PackagingMachine.PackAllForNightEnd;
+            ModHook.OnGoingSleepLate -= SealedPacks.ClosePackViewsForNight;
+            ModHook.OnWakingUpLate -= SealedPacks.ConvertContainerPacks;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
@@ -80,6 +91,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("settings", Options.Unregister);
             WorkshopDiagnostics.Cleanup("workshop guide", WorkshopGuide.Unregister);
             WorkshopDiagnostics.Cleanup("settings order patch", () => Unpatch(OptionOrderPatchId));
+            WorkshopDiagnostics.Cleanup("settings text patch", () => Unpatch(OptionTextPatchId));
             WorkshopDiagnostics.Cleanup("feedback menu patch", () => Unpatch(FeedbackPatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing battery patch", () => Unpatch(HardcoreBatteryPatchId));
             WorkshopDiagnostics.Cleanup("filament spool upgrades", () => Unpatch(FilamentSpoolPatchId));
@@ -114,6 +126,19 @@ namespace ArtisanWorkshop
             VisitItemFactories(Unregister, includeDrugItems: true);
             WorkshopDiagnostics.Cleanup("packaging catalog", PackagingRecipe.Reset);
             liveModDirectory = null;
+        }
+
+        private static bool IsCalledFromQuit()
+        {
+            try
+            {
+                foreach (var frame in new System.Diagnostics.StackTrace().GetFrames())
+                    if (frame.GetMethod()?.Name == "OnApplicationQuit") return true;
+            }
+            catch
+            {
+            }
+            return false;
         }
 
         private static void InstallStartupPatch(string step, string patchId, Action<Harmony> install) =>
@@ -157,6 +182,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("restore filter pricing", LargeWaterFilter.RestoreFabricPricing);
             AttachVendingToStore();
             WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
+            WorkshopDiagnostics.Initialize("convert container packs", SealedPacks.ConvertContainerPacks);
             WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
             WorkshopDiagnostics.Initialize("refresh workshop guide localization", WorkshopGuide.RefreshOwnedAfterLoad);

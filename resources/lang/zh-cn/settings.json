@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。"
+      "text": "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。应用后立即生效。"
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -67,20 +67,36 @@
       "text": "允许使用废金属或金属锭为循环水养殖系统水箱扩容（最高 50 L），已扩容的水箱容量保持不变。在主菜单修改后进档生效；进档后修改需{0}生效。"
     },
     {
-      "key": "settings_double_click_label",
-      "text": "双击拆包"
+      "key": "settings_double_click_choice_label",
+      "text": "双击包装"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "打开包装"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "拆开包装"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "工坊新增"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "物品包装"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "价格计算"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "游戏优化"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "开启后，双击密封包直接取出全部物品，右键「激活」仍打开取货窗。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。"
-    },
-    {
-      "key": "settings_sealed_packs_label",
-      "text": "密封包装"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "全局设置，立即对打包机、化学压制机\n和来客新产出的工坊容器包装生效。\n激活密封包可选规格和取出数量。"
+      "text": "双击密封包时打开包装，还是取出全部物品。"
     },
     {
       "key": "settings_discard_empty_label",

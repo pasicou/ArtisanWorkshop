@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "L’entrée refuse les colis ordinaires et scellés.\nDécochez pour réintroduire des colis à regrouper."
+      "text": "L’entrée refuse les colis.\nDécochez pour réintroduire des colis à regrouper."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Emballage mis à jour\n\nLa fenêtre de retrait propose « Tout retirer ». Activez « Double-clic pour déballer » pour vider un colis scellé en double-cliquant. Le menu contextuel permet de choisir la quantité.\n\nUn article suffit pour créer un colis scellé. Complétez les colis entamés en sortie. Chaque machine a ses propres options « Sortie des colis pleins » et « Refuser les colis en entrée »."
+      "text": "Emballage mis à jour\n\nLes deux anciens types de colis sont réunis et s’utilisent de la même façon. Par défaut, double-cliquez sur un colis ou choisissez « Ouvrir » dans le menu contextuel pour retirer ou ajouter des articles, comme dans une boîte. Vous pouvez aussi compléter un colis en y déposant directement des articles de sa recette.\n\n« Activer » retire un article. « Décharger » retire tous ceux qui tiennent dans l’inventaire et laisse le reste dans le colis. L’effet du double-clic se choisit dans le réglage « Double-clic sur un colis »."
     },
     {
       "key": "machine_packaging_change_reason",
@@ -133,42 +133,6 @@
     {
       "key": "ui_sealed_cells",
       "text": "Cases"
-    },
-    {
-      "key": "ui_sealed_take",
-      "text": "Retirer"
-    },
-    {
-      "key": "ui_sealed_take_all",
-      "text": "Tout retirer"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "XL"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "Grand"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "Moyen"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "Petit"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "Très petit"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Catalogue"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Hydroponie"
     },
     {
       "key": "ui_workshop_craft",
@@ -209,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Contient des objets volés (danger max : {0} %)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Contenu scellé ({0}) : {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

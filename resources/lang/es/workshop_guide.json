@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes mixtos normales requieren el 90 %. Los sellados cuentan celdas ocupadas.\n\nAmbos tipos admiten 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes.",
+          "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1579,7 +1579,7 @@
         {
           "type": "text",
           "id": "st_1",
-          "text": "· Doble clic para abrir nuevos (No)",
+          "text": "· Doble clic en un paquete (por defecto: Abrirlo)",
           "style": "section",
           "x": 36,
           "y": 125.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Los paquetes normales abren una ventana para sacar artículos de uno en uno.\nAl activarlo, los paquetes nuevos vacían todo con doble clic; los antiguos no cambian. Si no se abre, haz hueco en el inventario.",
+          "text": "Por defecto, el doble clic abre un paquete sellado para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Elimina automáticamente el paquete vacío al sacar o usar el último artículo.\nDesactívalo para reutilizar envases vacíos.",
+          "text": "Un paquete sellado vacío se elimina solo; con la ventana abierta, permanece hasta cerrarla.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Sellar paquetes (Sí)",
+          "text": "· Paquetes sellados",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Debajo del empaquetado automático. Basta un artículo. Rellena paquetes parciales en la salida. Al activarlos, elige tamaño y cantidad. El ajuste de tamaño limita el relleno a artículos compatibles.",
+          "text": "Las recetas que admiten sellado siempre dan paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite el mismo artículo y tamaño. Los paquetes normales antiguos compatibles se convierten al cargar.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

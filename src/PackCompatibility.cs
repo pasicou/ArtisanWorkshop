@@ -671,56 +671,8 @@ namespace ArtisanWorkshop
         private static bool TryComputeWeightedBuyStolenRepBonus(GameItem pack, out float bonus)
         {
             bonus = 1f;
-            if (!PackHeat.IsWorkshopPack(pack)) return false;
-            if (SealedPacks.IsSealedPack(pack))
-                return SealedPacks.TryComputeWeightedBuyStolenRepBonus(pack, out bonus);
-
-            float firstBonus = 0f;
-            bool anyActive = false;
-            bool anyStolen = false;
-            bool mixedTiers = false;
-            var children = GraphUtils.FindAllChildrenType<GameItem>(pack);
-            foreach (GameItem child in children)
-            {
-                if (child == null || child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
-                if (child.contentWindow != null && child.unitValue <= 0L && child.lateUnitValue <= 0L) continue;
-                int heat = StolenHelper.IsStolenItem(child) ? StolenHelper.GetFoundChance(child) : 0;
-                float childBonus = HeatToStolenRepBonus(heat);
-                if (childBonus > 1f) anyStolen = true;
-                if (!anyActive)
-                {
-                    anyActive = true;
-                    firstBonus = childBonus;
-                }
-                else if (childBonus != firstBonus)
-                {
-                    mixedTiers = true;
-                }
-            }
-            if (!anyStolen) return false;
-            if (!mixedTiers)
-            {
-                bonus = firstBonus;
-                return bonus > 1f;
-            }
-
-            long extraMarketMod = pack.GetInheritableClientMarketMod();
-            double weightedBonus = 0.0;
-            double totalWeight = 0.0;
-            foreach (GameItem child in children)
-            {
-                if (child == null || child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
-                if (child.contentWindow != null && child.unitValue <= 0L && child.lateUnitValue <= 0L) continue;
-                long val = child.GetCurrentValue(useRetailMarkup: false, withChild: false, includeEvents: true,
-                    forceMarkup: false, extraMarketMod: extraMarketMod);
-                if (val <= 0L) continue;
-                int heat = StolenHelper.IsStolenItem(child) ? StolenHelper.GetFoundChance(child) : 0;
-                weightedBonus += val * (double)HeatToStolenRepBonus(heat);
-                totalWeight += val;
-            }
-            if (totalWeight <= 0.0) return false;
-            bonus = (float)(weightedBonus / totalWeight);
-            return bonus > 1f;
+            return SealedPacks.IsSealedPack(pack) &&
+                SealedPacks.TryComputeWeightedBuyStolenRepBonus(pack, out bonus);
         }
 
         private static void BeginBuyStolenPackRep(bool __4, GameItem __5)
@@ -809,60 +761,6 @@ namespace ArtisanWorkshop
         private static void TrackPackedChemicalChildren(GameItem __0, StoreClient __1, int __2)
         {
             if (trackingPackChildren || !ModEntry.Enabled || __0 == null || __1 == null) return;
-
-            if (PackItemUse.TryGetContents(__0, out var contents))
-            {
-                var items = contents.childItems;
-                int totalItems = items.Count;
-                if (totalItems <= 0) return;
-                bool hasChem = false;
-                for (int i = 0; i < totalItems; i++)
-                {
-                    if (items[i] != null && items[i].IsTag("CHEMICAL_INTENT_TAG"))
-                    {
-                        hasChem = true;
-                        break;
-                    }
-                }
-                if (!hasChem) return;
-
-                int[] shares;
-                if (totalItems == 1)
-                {
-                    shares = new[] { Math.Max(1, __2) };
-                }
-                else
-                {
-                    bool applyRetail = ShouldUseRetailMarkupForTrack(__0, __1);
-                    long extraMarketMod = __0.GetInheritableClientMarketMod();
-                    var weights = new long[totalItems];
-                    for (int i = 0; i < totalItems; i++)
-                    {
-                        GameItem child = items[i];
-                        if (child == null || child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
-                        weights[i] = Math.Max(0L, child.GetCurrentValue(useRetailMarkup: false, withChild: false,
-                            includeEvents: true, forceMarkup: applyRetail, extraMarketMod: extraMarketMod));
-                    }
-                    shares = AllocateWeightedShares(__2, weights);
-                }
-
-                trackingPackChildren = true;
-                try
-                {
-                    for (int i = 0; i < totalItems; i++)
-                    {
-                        GameItem child = items[i];
-                        if (child == null || !child.IsTag("CHEMICAL_INTENT_TAG")) continue;
-                        GeneralHelper.SetItemOwned(child, own: false);
-                        SoldItem.TrackItem(child, __1, shares[i]);
-                    }
-                }
-                finally
-                {
-                    trackingPackChildren = false;
-                }
-                return;
-            }
 
             if (SealedPacks.TryGetPayload(__0, out var payload))
             {
