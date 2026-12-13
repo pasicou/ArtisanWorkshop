@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "桶装荧光果"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "一次性电池飞机盒"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "自充电电池飞机盒"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "能量电池吸塑包"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "能量电池（2型）吸塑包"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "粗酿酒筐"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "自酿酒盒"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "渍酿酒盒"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "佐餐酒盒"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "酒庄原木酒盒"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "珍藏软包酒盒"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "空酒瓶筐"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "空啤酒瓶筐"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "废弃酒瓶箱"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "沤肥桶"
     }
   ]
 }

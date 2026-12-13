@@ -14,6 +14,9 @@ TEMPLATE_FILE = RESOURCES / "grid-packing-templates.tsv"
 VERSION = "# grid-packing-templates v2"
 GRID_SIZE = 16
 SPRITES = {
+    "feces_small": ("items_husbandry", ("feces_small",)),
+    "feces_medium": ("items_husbandry", ("feces",)),
+    "feces_large": ("items_husbandry", ("feces_large",)),
     "raw_meat": ("items_food", ("raw_meat",)),
     "small_raw_meat": ("items_food", ("small_raw_meat",)),
     "large_fish_fillet": ("items_aquaculture", ("meat_fish_large4",)),

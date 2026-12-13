@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "在匠作工坊包装贴图右下角显示当前剩余物品数。应用后立即生效。"
+      "text": "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变青绿。立即生效。"
     },
     {
       "key": "settings_hardcore_packing_label",

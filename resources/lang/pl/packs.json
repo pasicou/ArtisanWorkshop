@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "Wiadro KwiatoGód"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "Pudełko baterii jednorazowych"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "Pudełko samoczynnie ładujących się ogniw"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "Blister ogniw energetycznych"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "Blister ogniw energetycznych Mk II"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "Skrzynka podłego wina"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "Pudełko domowego wina"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "Pudełko wina z mrocznych jagód"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "Pudełko wina stołowego"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "Drewniana skrzynka wina rezerwowego"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "Wyściełana skrzynka wybornego wina"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "Skrzynka pustych butelek po winie"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "Skrzynka pustych butelek po piwie"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "Skrzynka niepijalnego wina"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "Kompostownik"
     }
   ]
 }

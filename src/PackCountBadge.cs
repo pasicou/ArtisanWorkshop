@@ -18,6 +18,9 @@ namespace ArtisanWorkshop
         private static readonly Color32 Transparent = new Color32(0, 0, 0, 0);
         private static readonly Color32 BorderColor = new Color32(45, 36, 28, 245);
         private static readonly Color32 PlateColor = new Color32(240, 229, 204, 240);
+        private enum FillState { Partial, Ready, Full }
+        private static readonly Color32 ReadyColor = new Color32(255, 174, 34, 240);
+        private static readonly Color32 FullColor = new Color32(57, 231, 160, 240);
         private static readonly Color32 InkColor = new Color32(34, 26, 20, 255);
         private static readonly Color32 EmptyInkColor = new Color32(133, 55, 55, 255);
 
@@ -42,7 +45,7 @@ namespace ArtisanWorkshop
             internal Func<GameItem, List<ItemSpriteModifier>> Combined;
         }
 
-        private static readonly Dictionary<int, Sprite> BadgeCache = new Dictionary<int, Sprite>();
+        private static readonly Dictionary<(int Count, FillState State), Sprite> BadgeCache = new Dictionary<(int Count, FillState State), Sprite>();
         private static readonly ConditionalWeakTable<GameItem, WrappedHook> AttachedHooks =
             new ConditionalWeakTable<GameItem, WrappedHook>();
         private static Harmony harmony;
@@ -166,7 +169,7 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled || !Options.ShowPackCountBadge || !TryGetPackCounts(item, out int count, out _))
                 return result ?? new List<ItemSpriteModifier>();
 
-            Sprite badge = GetBadgeSprite(count);
+            Sprite badge = GetBadgeSprite(count, GetFillState(item));
             if (badge == null)
                 return result ?? new List<ItemSpriteModifier>();
 
@@ -212,10 +215,22 @@ namespace ArtisanWorkshop
             return result;
         }
 
-        private static Sprite GetBadgeSprite(int rawCount)
+        private static FillState GetFillState(GameItem item)
+        {
+            var fill = PackagingApi.GetFill(item);
+            if (!fill.HasValue || fill.Value.Capacity <= 0) return FillState.Partial;
+            var (used, capacity) = fill.Value;
+            if (used >= capacity) return FillState.Full;
+            if ((long)used * 10 >= (long)capacity * 9 &&
+                PackagingRecipe.FindByOutputId(item.identifier)?.UsesGridPacking == true)
+                return FillState.Ready;
+            return FillState.Partial;
+        }
+
+        private static Sprite GetBadgeSprite(int rawCount, FillState state)
         {
             int key = rawCount < 0 ? 0 : rawCount > 99 ? 100 : rawCount;
-            if (BadgeCache.TryGetValue(key, out Sprite cached) && cached != null)
+            if (BadgeCache.TryGetValue((key, state), out Sprite cached) && cached != null)
                 return cached;
 
             int[] glyphIndices = key > 99
@@ -233,9 +248,10 @@ namespace ArtisanWorkshop
             {
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Clamp,
-                name = "aw_pack_badge_" + key
+                name = "aw_pack_badge_" + key + "_" + state
             };
 
+            Color32 plate = state == FillState.Full ? FullColor : state == FillState.Ready ? ReadyColor : PlateColor;
             var pixels = new Color32[width * height];
             for (int y = 0; y < height; y++)
             {
@@ -250,7 +266,7 @@ namespace ArtisanWorkshop
                         continue;
                     }
                     bool border = dx == 0 || dy == 0 || (dx == 1 && dy == 1);
-                    pixels[py * width + x] = border ? BorderColor : PlateColor;
+                    pixels[py * width + x] = border ? BorderColor : plate;
                 }
             }
 
@@ -279,7 +295,7 @@ namespace ArtisanWorkshop
             var sprite = Sprite.Create(tex, new Rect(0f, 0f, width, height),
                 new Vector2(0f, 1f), 100f, 0, SpriteMeshType.FullRect);
             sprite.name = tex.name;
-            BadgeCache[key] = sprite;
+            BadgeCache[(key, state)] = sprite;
             return sprite;
         }
 

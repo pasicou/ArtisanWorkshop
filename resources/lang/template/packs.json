@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "Bucket of BloomBerries"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "Disposable Battery Box"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "Self-Charging Cell Box"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "Energy Cell Blister Pack"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "Mk. II Energy Cell Blister Pack"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "Crate of Bucket Brew"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "Homebrew Wine Box"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "GloomBerry Wine Box"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "Table Wine Box"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "Wooden Reserve Wine Case"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "Padded Vintage Wine Case"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "Empty Wine Bottle Crate"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "Empty Beer Bottle Crate"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "Case of Undrinkable Wine"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "Compost Bin"
     }
   ]
 }

@@ -209,7 +209,10 @@ namespace ArtisanWorkshop
                     if (status != "active" && status != "candidate" && status != "deferred")
                         throw new FormatException("Invalid status on line " + number);
 
-                    if (!inputs.Add(fields[1]))
+                    // Wine variants share the vanilla bottle ID. Each state has one explicit output.
+                    if (fields[1] == "wine_bottle" && !WineOutputs.Contains(fields[9]))
+                        throw new FormatException("Unknown wine variant on line " + number);
+                    if (!inputs.Add(fields[1] == "wine_bottle" ? fields[9] : fields[1]))
                         throw new FormatException("Duplicate product on line " + number);
 
                     string packingMode = fields.Length == 15 ? fields[14] : "";
@@ -278,11 +281,38 @@ namespace ArtisanWorkshop
             throw new FormatException("Invalid package dimensions on line " + line);
         }
 
+        private const string EmptyWinePack = ModEntry.Id + "_wine_empty_pack";
+        private const string CounterfeitWinePack = ModEntry.Id + "_wine_counterfeit_pack";
+        private static readonly string[] WineTiers =
+        {
+            ModEntry.Id + "_wine_0_pack", ModEntry.Id + "_wine_1_pack", ModEntry.Id + "_wine_2_pack",
+            ModEntry.Id + "_wine_3_pack", ModEntry.Id + "_wine_4_pack", ModEntry.Id + "_wine_5_pack"
+        };
+        private static readonly HashSet<string> WineOutputs = new HashSet<string>(WineTiers, StringComparer.Ordinal)
+            { EmptyWinePack, CounterfeitWinePack };
+
+        // The visitor makes stock from a fresh factory item, which is always an empty bottle.
+        internal bool CanOfferFactoryItem => InputId != "wine_bottle" || OutputId == EmptyWinePack;
+
+        private bool MatchesWine(GameItem item)
+        {
+            if (!item.IsTag(WineHelper.WINE_CONTAINER_TAG)) return false;
+            if (WineHelper.IsFinishedWine(item))
+            {
+                if (item.IsTag(WineHelper.WINE_COUNTERFEIT_TAG)) return OutputId == CounterfeitWinePack;
+                int tier = WineHelper.GetWineQualityTier(item);
+                return tier >= 0 && tier < WineTiers.Length && OutputId == WineTiers[tier];
+            }
+            return OutputId == EmptyWinePack && WineHelper.CanModifyLiquid(item) &&
+                WaterHelper.GetTotalVolume(item) == 0 && GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
+        }
+
         internal bool Matches(GameItem item)
         {
             if (item == null || item.IsTag(NotForResale) ||
                 (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0))
                 return false;
+            if (InputId == "wine_bottle") return MatchesWine(item);
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
             if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
             if (LegacyOutputId == null) return true;
@@ -434,6 +464,7 @@ namespace ArtisanWorkshop
             // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
             if (InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase)
                 ApplyInheritedMetadata(pack);
+            if (OutputId == CounterfeitWinePack) ContrabandHelper.InitContrabandItem(pack, 2);
             // A catalog shell has no commodity metadata when DirectoryMaster initializes permits.
             PermitHelper.OnNewItemCreated(pack);
         }
