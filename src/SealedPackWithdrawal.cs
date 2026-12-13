@@ -17,6 +17,27 @@ namespace ArtisanWorkshop
             patches.Patch(AccessTools.Method(typeof(ItemMouseDoubleClickHandler), "ClickAction",
                 new[] { typeof(GameItem), typeof(Vector2), typeof(bool), typeof(bool) }),
                 prefix: Hook(nameof(RouteSealedClick)));
+            // The game offers Unload only for an item with a content window.
+            var conditions = AccessTools.Method(typeof(ItemContextHandler), "UpdateConditions", Type.EmptyTypes);
+            if (conditions != null)
+                patches.Patch(conditions, postfix: Hook(nameof(OfferSealedUnload)));
+            patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.TryUnloadAll), new[] { typeof(bool) }),
+                prefix: Hook(nameof(UnloadSealedPack)));
+        }
+
+        private static void OfferSealedUnload(GameItem ___currentItem, ref bool ___canUnload)
+        {
+            if (___currentItem != null && IsSealedPack(___currentItem))
+                ___canUnload = !___currentItem.IsTag("IS_UNLOAD_DISABLED_TAG") &&
+                    TryGetUnpackablePayload(___currentItem, out _);
+        }
+
+        private static bool UnloadSealedPack(GameItem __instance, ref GameItem __result)
+        {
+            if (!ModEntry.Enabled || !IsSealedPack(__instance)) return true;
+            __result = __instance;
+            if (!__instance.IsTag("IS_UNLOAD_DISABLED_TAG")) UnloadPack(__instance);
+            return false;
         }
 
         private static bool UsesDoubleClickWithdrawal(GameItem item) =>
