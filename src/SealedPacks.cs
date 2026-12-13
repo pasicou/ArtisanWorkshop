@@ -366,6 +366,7 @@ namespace ArtisanWorkshop
         internal static void Uninstall()
         {
             CloseWithdrawal();
+            DropPackViews();
             var patches = harmony;
             harmony = null;
             patches?.UnpatchAll(PatchId);
@@ -381,8 +382,8 @@ namespace ArtisanWorkshop
         internal static void InitSealedItem(GameItem pack)
         {
             pack.activateDefault = false;
-            pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
-            pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
+            pack.mayActivateSlotItemFunc = (item, _, __) => CanOpen(item);
+            pack.canActivateSlotItemFunc = (item, _, __) => CanOpen(item);
             pack.onActivateSlotItemFunc = (item, _, __) => ActivateWithdrawal(item);
         }
 
@@ -1095,16 +1096,20 @@ namespace ArtisanWorkshop
             };
         }
 
-        internal static bool CanUnpack(GameItem pack) => TryGetUnpackablePayload(pack, out _);
+        private static bool CanOpen(GameItem pack) => TryGetOpenablePayload(pack, out _);
 
-        private static bool TryGetUnpackablePayload(GameItem pack, out SealedPayload payload)
+        private static bool TryGetUnpackablePayload(GameItem pack, out SealedPayload payload) =>
+            TryGetOpenablePayload(pack, out payload) && payload.TotalItemCount() > 0;
+
+        // A pack saved while its window stood open and empty can be opened again.
+        private static bool TryGetOpenablePayload(GameItem pack, out SealedPayload payload)
         {
             payload = null;
             return ModEntry.Enabled && !SaveManager.IsDecoding && !unpacking && pack != null &&
                 !(pack is GameItemElement element && element.IsDestroyed()) &&
                 !pack.forceDisableActivate && pack.parentInventory != null &&
                 GeneralHelper.IsItemEffectivelyOwned(pack) &&
-                TryGetPayload(pack, out payload) && payload.TotalItemCount() > 0;
+                TryGetPayload(pack, out payload);
         }
 
         private static bool TryWithdraw(GameItem pack, SealedPayload payload,

@@ -42,6 +42,7 @@ namespace ArtisanWorkshop
             ModHook.OnGameLoadedLate += OnGameLoadedLate;
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGoingSleepLate += PackagingMachine.PackAllForNightEnd;
+            ModHook.OnGoingSleepLate += SealedPacks.ClosePackViewsForNight;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
@@ -65,6 +66,7 @@ namespace ArtisanWorkshop
             ModHook.OnGameLoadedLate -= OnGameLoadedLate;
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGoingSleepLate -= PackagingMachine.PackAllForNightEnd;
+            ModHook.OnGoingSleepLate -= SealedPacks.ClosePackViewsForNight;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;

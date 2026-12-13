@@ -30,6 +30,11 @@ namespace ArtisanWorkshop
             IsPackableItem(recipe, item) && item.unitCount > 0 && item.MayRemove() &&
             item.MaxNumRemove() >= item.unitCount && DirectoryMaster.Has<GameItem>(item.identifier);
 
+        // What a hand may add to a sealed pack is what the machine would seal.
+        internal static bool CanJoinSealedPack(PackagingRecipe recipe, GameItem item) =>
+            item != null && (!(item is GameItemElement element) || !element.IsDestroyed()) &&
+            IsPackableItem(recipe, item) && item.unitCount > 0 && DirectoryMaster.Has<GameItem>(item.identifier);
+
         private List<BatchEntry> CollectSealedBatch(PackagingRecipe recipe, List<GameItem> sources, int free,
             bool sameSpec, (string Id, string Atlas, string Sprite, int Cells)? specification = null)
         {
