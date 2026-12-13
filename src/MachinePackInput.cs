@@ -104,7 +104,6 @@ namespace ArtisanWorkshop
         internal void Finish()
         {
             if (!changed) return;
-            payload.RemoveDepletedEntries();
             if (payload.TotalItemCount() == 0)
                 pack.Destroy();
             else

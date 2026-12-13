@@ -81,6 +81,7 @@ namespace ArtisanWorkshop
                 entry.Quantity = quantity;
             }
 
+            // Called when the record is written. Nothing else has to.
             internal void RemoveDepletedEntries() => entries.RemoveAll(entry => entry.Quantity <= 0);
         }
 
@@ -95,7 +96,8 @@ namespace ArtisanWorkshop
                 return copy;
             }
 
-            [JsonProperty("q")] public int Quantity = 1;
+            // Always written: left out, a quantity of zero would be read back as the one above.
+            [JsonProperty("q", DefaultValueHandling = DefaultValueHandling.Include)] public int Quantity = 1;
             [JsonProperty("i")] public string Identifier;
             [JsonProperty("uc")] public int UnitCount = 1;
             [JsonProperty("n")] public string Name;
