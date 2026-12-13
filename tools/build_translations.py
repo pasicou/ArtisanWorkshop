@@ -586,7 +586,7 @@ STRINGS = {
         "es": "Contiene artículos robados (riesgo máx.: {0} %)",
     }),
     "tooltip_sealed_contents": ("ui", {
-        "zh-cn": "密封内货（共 {0} 件）：{1}",
+        "zh-cn": "内含（共 {0} 件）：{1}",
         "en-us": "Sealed contents ({0}): {1}",
         "fr": "Contenu scellé ({0}) : {1}",
         "de": "Versiegelter Inhalt ({0}): {1}",

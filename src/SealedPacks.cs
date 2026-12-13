@@ -1005,7 +1005,7 @@ namespace ArtisanWorkshop
             else item.DisableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
         }
 
-        private static void RestoreEntryFeatures(GameItem item, SealedEntry entry, bool forBuyer = false)
+        private static void RestoreEntryFeatures(GameItem item, SealedEntry entry)
         {
             // Match native save loading: attach saved features without replaying condition actions.
             item.itemFeatures.RemoveAll(f => !IsTransientFeature(f));
@@ -1013,8 +1013,6 @@ namespace ArtisanWorkshop
             {
                 foreach (var sf in entry.Features)
                 {
-                    if (forBuyer && sf.Category != "CATEGORY_CHEMICAL_PURITY" &&
-                        sf.Category != "CATEGORY_WATER_PURITY") continue;
                     var feature = RestoreFeature(sf);
                     feature.parentItemUniqueId = item.GetUniqueID();
                     item.itemFeatures.Add(feature);
@@ -1123,6 +1121,7 @@ namespace ArtisanWorkshop
 
             var created = new List<GameItem>(quantity);
             var removed = new Dictionary<SealedEntry, int>();
+            long createTicks = 0, placeTicks = 0;
             bool committed = false;
             unpacking = true;
             try
@@ -1136,14 +1135,19 @@ namespace ArtisanWorkshop
                     removed.Add(entry, count);
                     for (int i = 0; i < count; i++)
                     {
+                        long createStarted = Stopwatch.GetTimestamp();
                         GameItem item = InstantiateEntry(entry, isOwned: true);
+                        long placeStarted = Stopwatch.GetTimestamp();
+                        createTicks += placeStarted - createStarted;
                         if (item == null)
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=missing-item");
                             return false;
                         }
                         created.Add(item);
-                        if (!TryPlaceItem(destinations, item))
+                        bool placed = TryPlaceItem(destinations, item);
+                        placeTicks += Stopwatch.GetTimestamp() - placeStarted;
+                        if (!placed)
                         {
                             WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=no-space");
                             return false;
@@ -1191,10 +1195,11 @@ namespace ArtisanWorkshop
                 OverlayHandler.current?.UpdateInventoryStateUI();
             }
 
-            double unpackMs = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
+            double ms = 1000.0 / Stopwatch.Frequency;
+            double unpackMs = (Stopwatch.GetTimestamp() - started) * ms;
             WorkshopDiagnostics.Record($"sealed unpack id={pack.identifier} contents={created.Count}");
             Debug.Log(FormattableString.Invariant(
-                $"[ArtisanWorkshop] Unpack mode=sealed id={pack.identifier} items={created.Count} entries={payload.Entries.Count} unpackMs={unpackMs:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
+                $"[ArtisanWorkshop] Unpack mode=sealed id={pack.identifier} items={created.Count} entries={payload.Entries.Count} unpackMs={unpackMs:F2} createMs={createTicks * ms:F2} placeMs={placeTicks * ms:F2} frameMs={Time.unscaledDeltaTime * 1000f:F2}"));
             return true;
         }
 
@@ -1712,75 +1717,52 @@ namespace ArtisanWorkshop
             if (__result || __1 || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
             if (TryGetPayload(__0, out var payload, out string raw) && payload.TotalItemCount() > 0)
             {
-                PackTradeTiming.Begin(__instance, __0, saleCheckDepth > 0, refreshDepth > 0);
+                PackTradeTiming.Begin(__instance, __0, saleCheckDepth > 0);
                 __result = !ClientBuysAllEntries(__instance, __0, raw, payload);
             }
         }
 
+        // Every group of records the customer cannot tell apart is asked once, on a real restored item.
         private static bool ClientBuysAllEntries(StoreClient client, GameItem pack, string raw, SealedPayload payload)
         {
-            if (TryReadBuyerCache(client, pack, raw, out var store, out var visit, out var signature, out bool cached))
+            int[] groups = GetBuyerGroups(payload, raw);
+            for (int index = 0; index < payload.Entries.Count; index++)
             {
-                PackTradeTiming.AddPreviewHit();
-                return cached;
-            }
-
-            bool accepted = CheckEntriesForBuyer(client, payload, out bool reusable);
-            if (reusable)
-                StoreBuyerCache(client, pack, raw, accepted, store, visit, signature);
-            return accepted;
-        }
-
-        private static bool CheckEntriesForBuyer(StoreClient client, SealedPayload payload, out bool reusable)
-        {
-            bool useBuyerSnapshot = CanUseBuyerSnapshot(client, out var preference);
-            bool useBuyerRules = useBuyerSnapshot && CanUseDirectBuyerRules();
-            bool? previewRecords = null;
-            bool? useDetailedRules = null;
-            reusable = useBuyerRules;
-            foreach (SealedEntry entry in payload.Entries)
-            {
-                if (entry.Quantity <= 0) continue;
-                if (useBuyerSnapshot &&
-                    TryCheckBuyerSnapshot(client, entry, useBuyerRules, preference, ref useDetailedRules,
-                        out bool accepted))
+                if (payload.Entries[index].Quantity <= 0) continue;
+                // The first record of its group was asked above and accepted.
+                if (groups != null && groups[index] != index)
                 {
-                    if (!accepted) return false;
+                    PackTradeTiming.AddSharedCheck();
                     continue;
                 }
-                if ((!useBuyerSnapshot || entry.FullTags) &&
-                    (previewRecords ??= CanPreviewBuyerRecords(client)) &&
-                    TryPreviewBuyerRecord(client, entry, out bool previewAccepted))
-                {
-                    reusable = false;
-                    if (!previewAccepted) return false;
-                    continue;
-                }
-                if (!ClientBuysEntry(client, entry, out bool failed))
-                {
-                    if (failed) reusable = false;
-                    return false;
-                }
+                if (!ClientBuysEntry(client, pack, raw, payload, index)) return false;
             }
             return true;
         }
 
-        private static bool ClientBuysEntry(StoreClient client, SealedEntry entry, out bool failed)
+        private static bool ClientBuysEntry(StoreClient client, GameItem pack, string raw, SealedPayload payload,
+            int index)
         {
             // Match the ordinary container path using one native item per distinct payload entry.
-            failed = false;
-            GameItem probe = null;
+            SealedEntry entry = payload.Entries[index];
             long start = Stopwatch.GetTimestamp();
             long restored = start;
+            GameItem probe = FindBuyerProbe(pack, raw, index);
+            bool kept = probe != null;
+            bool asked = false;
             try
             {
-                probe = InstantiateEntry(entry, isOwned: true);
-                restored = Stopwatch.GetTimestamp();
-                return probe != null && client.IsClientBuyingThisItem(probe);
+                if (!kept)
+                {
+                    probe = InstantiateEntry(entry, isOwned: true);
+                    restored = Stopwatch.GetTimestamp();
+                }
+                bool accepted = probe != null && client.IsClientBuyingThisItem(probe);
+                asked = true;
+                return accepted;
             }
             catch (Exception error) when (probe == null && entry.ExactState)
             {
-                failed = true;
                 Debug.LogWarning("[ArtisanWorkshop] Cannot restore a sealed item for buyer inspection: " + error.Message);
                 return false;
             }
@@ -1788,8 +1770,21 @@ namespace ArtisanWorkshop
             {
                 long decided = Stopwatch.GetTimestamp();
                 if (restored == start && probe == null) restored = decided;
-                try { probe?.Destroy(); }
-                finally { PackTradeTiming.AddProbe(start, restored, decided, Stopwatch.GetTimestamp()); }
+                try
+                {
+                    if (kept)
+                    {
+                        if (!asked) DropBuyerProbes(pack);
+                    }
+                    else if (probe != null &&
+                        !(asked && KeepBuyerProbe(pack, raw, index, payload.Entries.Count, probe)))
+                        probe.Destroy();
+                }
+                finally
+                {
+                    if (kept) PackTradeTiming.AddKeptProbe(decided - start);
+                    else PackTradeTiming.AddProbe(start, restored, decided, Stopwatch.GetTimestamp());
+                }
             }
         }
 
@@ -2537,40 +2532,70 @@ namespace ArtisanWorkshop
             int total = payload.TotalItemCount();
             bool cjk = Loc.IsCjk;
             var entries = payload.GetTooltipEntries();
-            var parts = new List<string>(entries.Count);
+            // One purity grade for the whole pack is shown once, on the pack. A mixed pack names it per item.
+            string packGrade = null;
+            bool sameGrade = true;
+            foreach (var entry in entries)
+            {
+                if (entry.Quantity <= 0) continue;
+                string grade = DescribeEntryPurity(entry);
+                if (string.IsNullOrEmpty(grade) || (packGrade != null && packGrade != grade))
+                {
+                    sameGrade = false;
+                    break;
+                }
+                packGrade = grade;
+            }
+            if (!sameGrade) packGrade = null;
+
+            // Records that read the same share one "name ×count".
+            var labels = new List<string>(entries.Count);
+            var counts = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var entry in entries)
             {
                 if (entry.Quantity <= 0) continue;
                 string name = !string.IsNullOrEmpty(entry.DisplayName) ? entry.DisplayName : entry.Identifier;
-                string grade = DescribeEntryCondition(entry);
-                if (cjk)
-                {
-                    parts.Add(string.IsNullOrEmpty(grade)
-                        ? $"{name} ×{entry.Quantity}"
-                        : $"{name}（{grade}）×{entry.Quantity}");
-                }
+                string grade = DescribeEntryCondition(entry, includePurity: packGrade == null);
+                string label = string.IsNullOrEmpty(grade) ? name : cjk ? $"{name}（{grade}）" : $"{name} ({grade})";
+                if (counts.TryGetValue(label, out int count)) counts[label] = count + entry.Quantity;
                 else
                 {
-                    parts.Add(string.IsNullOrEmpty(grade)
-                        ? $"{name} x{entry.Quantity}"
-                        : $"{name} ({grade}) x{entry.Quantity}");
+                    labels.Add(label);
+                    counts.Add(label, entry.Quantity);
                 }
+            }
+            var parts = new List<string>(labels.Count);
+            foreach (string label in labels)
+            {
+                // Chinese closes a grade with a full-width bracket, which already sets the count apart.
+                string gap = cjk && label.EndsWith("）", StringComparison.Ordinal) ? "" : " ";
+                parts.Add(label + gap + (cjk ? "×" : "x") + counts[label]);
             }
             string summary = string.Join(cjk ? "，" : ", ", parts);
 
-            builder.AddLine(Loc.Format("tooltip_sealed_contents", "密封内货（共 {0} 件）：{1}",
+            // The game's own name for the purity of a chemical product, in every language it has.
+            if (packGrade != null)
+                builder.AddLine(LocHelper.GetLocalizedMechanic("item_feature_category_chemical_purity") +
+                    (cjk ? "：" : ": ") + packGrade, color: RenderHandler.ColorPalette.LightCyan);
+            builder.AddLine(Loc.Format("tooltip_sealed_contents", "内含（共 {0} 件）：{1}",
                 "Sealed contents ({0}): {1}", total, summary),
                 color: RenderHandler.ColorPalette.LightCyan);
         }
 
-        private static string DescribeEntryCondition(SealedEntry entry)
+        private static string DescribeEntryPurity(SealedEntry entry)
+        {
+            var purity = entry.Features == null ? null : entry.FindFeatureByCategory("CATEGORY_CHEMICAL_PURITY");
+            if (purity == null) return null;
+            return purity.Exposed ? purity.RealConditionDisplay : purity.FakeConditionDisplay;
+        }
+
+        private static string DescribeEntryCondition(SealedEntry entry, bool includePurity)
         {
             if (entry.Features == null) return null;
             var labels = new List<string>();
-            var purity = entry.FindFeatureByCategory("CATEGORY_CHEMICAL_PURITY");
-            if (purity != null)
+            if (includePurity)
             {
-                string display = purity.Exposed ? purity.RealConditionDisplay : purity.FakeConditionDisplay;
+                string display = DescribeEntryPurity(entry);
                 if (!string.IsNullOrEmpty(display)) labels.Add(display);
             }
             if (entry.FindFeatureById("frozen") != null)
