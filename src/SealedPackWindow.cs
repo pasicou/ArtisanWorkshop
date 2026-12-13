@@ -569,6 +569,8 @@ namespace ArtisanWorkshop
             if (PackViews.Count == 0) return;
             var views = new List<PackView>(PackViews.Values);
             PackViews.Clear();
+            // Nothing is left to release when the game closes, and releasing fails by then.
+            if (ModEntry.Quitting) return;
             foreach (PackView view in views) DropPackView(view);
         }
 
