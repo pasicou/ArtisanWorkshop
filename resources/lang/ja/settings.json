@@ -71,8 +71,20 @@
       "text": "ダブルクリックで一括展開"
     },
     {
+      "key": "settings_double_click_choice_label",
+      "text": "パックをダブルクリック"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "開く"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "一括展開"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "密封パックをダブルクリックすると中身をすべて取り出します。右クリックの「開く」でパックを開けます。新しく作る通常パックも起動時に一括展開します。既存の通常パックの動作は変わりません。即時反映。"
+      "text": "密封パックをダブルクリックしたときの動作です。開くか、中身をすべて取り出します。「一括展開」を選んでも右クリックの「開く」でパックを開けます。新しく作る通常パックも起動時に一括展開し、既存の通常パックの動作は変わりません。即時反映。"
     },
     {
       "key": "settings_discard_empty_label",

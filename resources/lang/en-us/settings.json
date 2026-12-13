@@ -71,8 +71,20 @@
       "text": "Double-Click to Unpack"
     },
     {
+      "key": "settings_double_click_choice_label",
+      "text": "Double-Click a Pack"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Open It"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Unpack It"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Double-click a sealed pack to take everything out. Right-click and select Open to open it. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately."
+      "text": "What a double click does to a sealed pack: open it, or take everything out. With Unpack It, right-click and select Open to open it; newly produced regular packs also empty when activated, and existing regular packs keep their unpacking behavior. Changes apply immediately."
     },
     {
       "key": "settings_discard_empty_label",

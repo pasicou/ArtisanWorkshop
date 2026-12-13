@@ -72,8 +72,12 @@ namespace ArtisanWorkshop
             filterContainers = RegisterToggle(config, showInSettings, FilterContainersKey, FilterContainersLabel, FilterContainersTooltip);
             rasTankUpgrade = RegisterToggle(config, showInSettings, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
             hardcorePacking = RegisterToggle(config, showInSettings, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
-            doubleClickUnpack = RegisterToggle(config, showInSettings, DoubleClickUnpackKey, DoubleClickUnpackLabel,
+            // Stored as before, on for unpacking. The settings screen offers it as a choice of two.
+            doubleClickUnpack = RegisterToggle(config, false, DoubleClickUnpackKey, DoubleClickUnpackLabel,
                 DoubleClickUnpackTooltip, defaultValue: false, requiresRestart: false);
+            if (showInSettings && doubleClickUnpack != null)
+                WorkshopDiagnostics.Initialize("show setting " + DoubleClickUnpackKey,
+                    () => AddDoubleClickChoice(doubleClickUnpack), startup: true, reportSuccess: false);
             wholePackHeat = RegisterToggle(config, showInSettings, WholePackHeatKey, WholePackHeatLabel,
                 WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
             packingPremium = RegisterToggle(config, showInSettings, PackingPremiumKey, PackingPremiumLabel,
@@ -201,6 +205,23 @@ namespace ArtisanWorkshop
             GameOptionRegistry.Add(ModEntry.Id, entry);
         }
 
+        private static void AddDoubleClickChoice(ConfigEntry<bool> configEntry)
+        {
+            var entry = GameOptionRegistry.Dropdown(
+                OptionId(DoubleClickUnpackKey),
+                () => Loc.Get("settings_double_click_choice_label", "双击包装", "Double-Click a Pack"),
+                () => new[]
+                {
+                    Loc.Get("settings_double_click_open", "打开包装", "Open It"),
+                    Loc.Get("settings_double_click_unpack", "拆开包装", "Unpack It")
+                },
+                () => configEntry.Value ? 1 : 0,
+                index => configEntry.Set(index == 1),
+                DoubleClickUnpackTooltip);
+            entry.source = ModEntry.Id;
+            GameOptionRegistry.Add(ModEntry.Id, entry);
+        }
+
         private static void RemoveTooltipLink(string key)
         {
             TMPIconHover.CustomLinks.Remove("gameopt:" + OptionId(key));
@@ -250,8 +271,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_double_click_label", "双击拆包", "Double-Click to Unpack");
 
         private static string DoubleClickUnpackTooltip() => Loc.Get("settings_double_click_tip",
-            "开启后，双击密封包直接取出全部物品，右键「打开」仍可打开包裹。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
-            "Double-click a sealed pack to take everything out. Right-click and select Open to open it. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately.");
+            "双击密封包时打开包裹，或直接取出全部物品。选「拆开包装」后，右键「打开」仍可打开包裹；之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
+            "What a double click does to a sealed pack: open it, or take everything out. With Unpack It, right-click and select Open to open it; newly produced regular packs also empty when activated, and existing regular packs keep their unpacking behavior. Changes apply immediately.");
 
         private static string WholePackHeatLabel() =>
             Loc.Get("settings_whole_pack_heat_label", "扒手整包按总价判定热度", "Use Pack Value for Petty Thief Heat");

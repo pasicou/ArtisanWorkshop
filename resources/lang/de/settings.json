@@ -71,8 +71,20 @@
       "text": "Per Doppelklick auspacken"
     },
     {
+      "key": "settings_double_click_choice_label",
+      "text": "Doppelklick auf ein Paket"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Öffnen"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Auspacken"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Ein Doppelklick auf ein versiegeltes Paket entnimmt den gesamten Inhalt. Öffnen lässt es sich über das Kontextmenü. Neue normale Pakete werden beim Aktivieren geleert. Bestehende normale Pakete bleiben unverändert. Sofort wirksam."
+      "text": "Legt fest, was ein Doppelklick auf ein versiegeltes Paket bewirkt: öffnen oder den gesamten Inhalt entnehmen. Bei „Auspacken“ lässt es sich über das Kontextmenü öffnen; neue normale Pakete werden beim Aktivieren geleert, bestehende bleiben unverändert. Sofort wirksam."
     },
     {
       "key": "settings_discard_empty_label",
