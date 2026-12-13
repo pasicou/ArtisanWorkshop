@@ -200,7 +200,7 @@ namespace ArtisanWorkshop
         {
             switch (section)
             {
-                case ContentSection: return Loc.Get("settings_section_content", "工坊内容", "Workshop Content");
+                case ContentSection: return Loc.Get("settings_section_content", "工坊新增", "Workshop Additions");
                 case PackagingSection: return Loc.Get("settings_section_packaging", "物品包装", "Item Packaging");
                 case PricingSection: return Loc.Get("settings_section_pricing", "价格计算", "Price Calculation");
                 case PerformanceSection: return Loc.Get("settings_section_performance", "游戏优化", "Game Optimization");
