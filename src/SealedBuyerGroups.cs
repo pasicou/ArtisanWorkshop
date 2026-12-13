@@ -13,7 +13,7 @@ namespace ArtisanWorkshop
         // differ only in those within one grade are one group. Everything else must be equal.
         private sealed class BuyerGroups
         {
-            internal string Raw;
+            internal long Revision;
             internal int[] Leaders;
         }
 
@@ -30,12 +30,12 @@ namespace ArtisanWorkshop
         }
 
         // For each record the index of the first record of its group, or null when no two share.
-        private static int[] GetBuyerGroups(SealedPayload payload, string raw)
+        private static int[] GetBuyerGroups(SealedPayload payload)
         {
             int count = payload.Entries.Count;
             if (count < 2 || ExactBuyerCheckMods.Count > 0) return null;
             if (BuyerGroupCache.TryGetValue(payload, out var cached) && cached.Leaders.Length == count &&
-                (ReferenceEquals(cached.Raw, raw) || string.Equals(cached.Raw, raw, StringComparison.Ordinal)))
+                cached.Revision == payload.Revision)
                 return cached.Leaders;
 
             var leaders = new int[count];
@@ -51,7 +51,7 @@ namespace ArtisanWorkshop
                 else first.Add(key, index);
             }
             BuyerGroupCache.Remove(payload);
-            BuyerGroupCache.Add(payload, new BuyerGroups { Raw = raw, Leaders = leaders });
+            BuyerGroupCache.Add(payload, new BuyerGroups { Revision = payload.Revision, Leaders = leaders });
             return leaders;
         }
 
