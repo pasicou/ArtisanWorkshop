@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "When checked, Input rejects packs.\nUncheck to feed packs back in for merging."
+      "text": "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Packaging updated\n\nA sealed pack now opens like a box: double-click it, or right-click and select Open, then take items out or put them in. Activate takes one item out, Unload takes all, and an item dropped on a pack joins it.\n\nThe machine makes sealed packs only, and older regular packs turn into sealed packs on load. Choose what a double click does under Double-Click a Pack in the settings."
+      "text": "Packaging updated\n\nThe two previous pack types have been combined and now work the same way. By default, double-click a pack or right-click and select Open to take out or add items, just like a box. You can also refill a pack by dropping items that match its recipe directly onto it.\n\nActivate takes out one item. Unload takes out all items that fit in your inventory, leaving the rest inside. Choose your preferred double-click action under Double-Click a Pack in the settings."
     },
     {
       "key": "machine_packaging_change_reason",

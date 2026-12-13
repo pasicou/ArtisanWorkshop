@@ -56,7 +56,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "固定件数与混装",
             "qs_b2": (
-                "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n鲜肉、鱼片等按格装的包按实占格算容量；开启「满包出货」后须排满至少 90%。\n\n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。"
+                "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。\n\n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。"
             ),
             "qs_h3": "容器投料与合成",
             "qs_b3": (
@@ -67,13 +67,13 @@ GUIDE_TRANSLATIONS = {
             "st_op_h": "操作方式",
             "st_1": "· 双击包装（默认打开包装）",
             "st_1b": (
-                "双击打开包装，可逐件取放；右键「激活」取出一件，「卸载」全部取出。\n改为「拆开包装」后，双击直接取出全部物品。若包装仍在，说明附近库存空间不足，腾出空位再试即可。"
+                "默认双击打开密封包，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。\n选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。"
             ),
             "st_2": "· 取空后销毁包装（默认开启）",
-            "st_2b": "取空的密封包总会清理。\n此项只影响彩票包这类仍是普通容器的包装。",
+            "st_2b": "密封包取空后会自动清理；窗口打开时会保留到关窗。\n此设置仅影响彩票包等普通容器包装。",
             "st_opt_h": "优化项",
             "st_3": "· 密封包装",
-            "st_3b": "打包机只产出密封包。半包放在成品区可补货，也可把物品拖到包上。开启「同规格填充」后，按格的包只补同款同规格。旧版普通包读档后自动转为密封包。",
+            "st_3b": "支持密封的配方统一产出密封包。未装满的包可放在成品区补货，也可将物品拖到包上。开启「同规格填充」后，按格包装只补入同款同规格物品。符合条件的旧版普通包会在读档后自动转换。",
             "st_4": "· 容器悬停估价（默认关闭 · 优化项）",
             "st_4b": "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。",
             "st_5": "· 容器按需估价（默认关闭 · 优化项）",
@@ -195,7 +195,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Fixed & Mixed Packing",
             "qs_b2": (
-                "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and the like count occupied cells. With Full Pack Output they need 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
+                "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
             ),
             "qs_h3": "Container Input & Crafting",
             "qs_b3": (
@@ -205,15 +205,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.",
             "st_op_h": "Controls",
-            "st_1": "· Double-Click a Pack (Open It)",
+            "st_1": "· Double-Click a Pack (Default: Open Pack)",
             "st_1b": (
-                "A double click opens a pack to take items out or put them in. Activate takes one out, Unload takes all.\nWith Unpack It, a double click takes everything out. If the pack stays put, free up inventory space and try again."
+                "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.\nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest."
             ),
             "st_2": "· Discard Empty Packs (On)",
-            "st_2b": "An emptied sealed pack is always cleared.\nThis setting only affects packs that are still containers, such as lottery ticket packs.",
+            "st_2b": "Empty sealed packs are removed automatically. If the window is open, they remain until it closes.\nThis setting only affects container packs, such as lottery ticket packs.",
             "st_opt_h": "Performance Options",
             "st_3": "· Sealed Packs",
-            "st_3b": "The machine makes sealed packs only. Refill partial packs in Output or drop items on a pack. Fill with Same Size limits grid refills to matching items. Old regular packs become sealed on load.",
+            "st_3b": "Recipes that support sealing always produce sealed packs. Refill partial packs in Output or drop items onto them. Fill with Same Size restricts grid refills to the same item and size. Eligible old regular packs are converted when loading a save.",
             "st_4": "· Container Tooltip Values (Off · Performance)",
             "st_4b": "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers.",
             "st_5": "· Container Estimates on Demand (Off · Performance)",

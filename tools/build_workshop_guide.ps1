@@ -463,7 +463,7 @@ function Build-BookJson([string]$lang) {
         )
         $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h2' '固定件数与混装' 72 11.0 16),
-            (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片等按格装的包按实占格算容量；开启「满包出货」后须排满至少 90%。`n`n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。" 94 114 8.6),
+            (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。`n`n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。" 94 114 8.6),
             (New-Heading 'qs_h3' '容器投料与合成' 216 11.0 16),
             (New-Body 'qs_b3' "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。`n`n6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。" 238 112 8.6)
         )
@@ -475,7 +475,7 @@ function Build-BookJson([string]$lang) {
         )
         $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h2' 'Fixed & Mixed Packing' 72 10.5 16),
-            (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nPacks of fresh meat, fillets and the like count occupied cells. With Full Pack Output they need 90% fill.`n`nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots." 94 116 8.0),
+            (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.`n`nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots." 94 116 8.0),
             (New-Heading 'qs_h3' 'Container Input & Crafting' 218 10.5 16),
             (New-Body 'qs_b3' "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; emptied source containers are cleared automatically.`n`nSix standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots." 240 112 8.0)
         )
@@ -489,14 +489,14 @@ function Build-BookJson([string]$lang) {
             (New-Body 'st_intro' 'Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。' 70 28 8.0 '#355271'),
             (New-Heading 'st_op_h' '操作方式' 104 10.0 15),
             (New-Heading 'st_1' '· 双击包装（默认打开包装）' 123 9.3 14),
-            (New-Body 'st_1b' "双击打开包装，可逐件取放；右键「激活」取出一件，「卸载」全部取出。`n改为「拆开包装」后，双击直接取出全部物品。若包装仍在，说明附近库存空间不足，腾出空位再试即可。" 139 54 8.2),
+            (New-Body 'st_1b' "默认双击打开密封包，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。`n选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。" 139 54 8.2),
             (New-Heading 'st_2' '· 取空后销毁包装（默认开启）' 198 9.3 14),
-            (New-Body 'st_2b' "取空的密封包总会清理。`n此项只影响彩票包这类仍是普通容器的包装。" 214 32 8.2)
+            (New-Body 'st_2b' "密封包取空后会自动清理；窗口打开时会保留到关窗。`n此设置仅影响彩票包等普通容器包装。" 214 32 8.2)
         )
         $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
             (New-Heading 'st_opt_h' '优化项' 72 9.4 16 '#853737'),
             (New-Heading 'st_3' '· 密封包装' 92 9.3 14 '#853737'),
-            (New-Body 'st_3b' "打包机只产出密封包。半包放在成品区可补货，也可把物品拖到包上。开启「同规格填充」后，按格的包只补同款同规格。旧版普通包读档后自动转为密封包。" 108 62 8.2),
+            (New-Body 'st_3b' "支持密封的配方统一产出密封包。未装满的包可放在成品区补货，也可将物品拖到包上。开启「同规格填充」后，按格包装只补入同款同规格物品。符合条件的旧版普通包会在读档后自动转换。" 108 62 8.2),
             (New-Heading 'st_4' '· 容器悬停估价（默认关闭 · 优化项）' 176 9.3 14 '#853737'),
             (New-Body 'st_4b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 192 26 8.2),
             (New-Heading 'st_5' '· 容器按需估价（默认关闭 · 优化项）' 224 9.3 14 '#853737'),
@@ -517,15 +517,15 @@ function Build-BookJson([string]$lang) {
         $s1 = @(New-HeaderElements $hdrText 'Packing Modes') + @(
             (New-Body 'st_intro' 'Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.' 70 30 7.5 '#355271'),
             (New-Heading 'st_op_h' 'Controls' 106 9.6 15),
-            (New-Heading 'st_1' '· Double-Click a Pack (Open It)' 125 8.9 14),
-            (New-Body 'st_1b' "A double click opens a pack to take items out or put them in. Activate takes one out, Unload takes all.`nWith Unpack It, a double click takes everything out. If the pack stays put, free up inventory space and try again." 141 62 7.6),
+            (New-Heading 'st_1' '· Double-Click a Pack (Default: Open Pack)' 125 8.9 14),
+            (New-Body 'st_1b' "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.`nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest." 141 62 7.6),
             (New-Heading 'st_2' '· Discard Empty Packs (On)' 208 8.9 14),
-            (New-Body 'st_2b' "An emptied sealed pack is always cleared.`nThis setting only affects packs that are still containers, such as lottery ticket packs." 224 34 7.6)
+            (New-Body 'st_2b' "Empty sealed packs are removed automatically. If the window is open, they remain until it closes.`nThis setting only affects container packs, such as lottery ticket packs." 224 34 7.6)
         )
         $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
             (New-Heading 'st_opt_h' 'Performance Options' 72 8.9 16 '#853737'),
             (New-Heading 'st_3' '· Sealed Packs' 92 8.8 14 '#853737'),
-            (New-Body 'st_3b' "The machine makes sealed packs only. Refill partial packs in Output or drop items on a pack. Fill with Same Size limits grid refills to matching items. Old regular packs become sealed on load." 108 82 7.5),
+            (New-Body 'st_3b' "Recipes that support sealing always produce sealed packs. Refill partial packs in Output or drop items onto them. Fill with Same Size restricts grid refills to the same item and size. Eligible old regular packs are converted when loading a save." 108 82 7.5),
             (New-Heading 'st_4' '· Container Tooltip Values (Off · Performance)' 196 8.8 14 '#853737'),
             (New-Body 'st_4b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 212 28 7.6),
             (New-Heading 'st_5' '· Container Estimates on Demand (Off · Performance)' 246 8.8 14 '#853737'),
