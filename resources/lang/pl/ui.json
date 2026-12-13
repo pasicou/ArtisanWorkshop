@@ -135,40 +135,8 @@
       "text": "Pola"
     },
     {
-      "key": "ui_sealed_take",
-      "text": "Wyjmij"
-    },
-    {
       "key": "ui_sealed_take_all",
       "text": "Wyjmij wszystko"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "XL"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "Duży"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "Średni"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "Mały"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "Drobny"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Katalog"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Hydroponika"
     },
     {
       "key": "ui_workshop_craft",
