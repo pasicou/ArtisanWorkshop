@@ -75,14 +75,6 @@
       "text": "开启后，双击密封包直接取出全部物品，右键「激活」仍打开取货窗。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。"
     },
     {
-      "key": "settings_sealed_packs_label",
-      "text": "密封包装"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "全局设置，立即对打包机、化学压制机\n和来客新产出的工坊容器包装生效。\n激活密封包可选规格和取出数量。"
-    },
-    {
       "key": "settings_discard_empty_label",
       "text": "取空后销毁包装"
     },

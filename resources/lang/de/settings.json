@@ -75,14 +75,6 @@
       "text": "Ein Doppelklick auf ein versiegeltes Paket entnimmt den gesamten Inhalt. Das Entnahmefenster ist über das Kontextmenü erreichbar. Neue normale Pakete werden beim Aktivieren geleert. Bestehende normale Pakete bleiben unverändert. Sofort wirksam."
     },
     {
-      "key": "settings_sealed_packs_label",
-      "text": "Pakete versiegeln"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "Gilt für neue Werkstattpakete aus Maschine,\nKonfektionsmodul und von Besuchern.\nAktiviere ein versiegeltes Paket und wähle Größe und Menge."
-    },
-    {
       "key": "settings_discard_empty_label",
       "text": "Leere Pakete entfernen"
     },

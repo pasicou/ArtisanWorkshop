@@ -75,14 +75,6 @@
       "text": "Double-cliquez sur un colis scellé pour tout retirer. Le menu contextuel permet toujours d’ouvrir la fenêtre de retrait. Les nouveaux colis ordinaires se vident à l’activation. Les colis ordinaires existants gardent leur comportement. Effet immédiat."
     },
     {
-      "key": "settings_sealed_packs_label",
-      "text": "Sceller les colis"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "S’applique aux nouveaux colis de la machine,\ndu poste de finition et des visiteurs.\nActivez un colis scellé pour choisir le format\net la quantité."
-    },
-    {
       "key": "settings_discard_empty_label",
       "text": "Détruire les colis vides"
     },

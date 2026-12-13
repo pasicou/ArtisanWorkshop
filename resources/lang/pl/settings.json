@@ -75,14 +75,6 @@
       "text": "Dwuklik zapieczętowanej paczki wyjmuje całą zawartość. Okno wyjmowania można otworzyć z menu kontekstowego. Nowe zwykłe paczki opróżnią się po aktywacji. Istniejące zwykłe paczki zachowają swoje działanie. Działa natychmiast."
     },
     {
-      "key": "settings_sealed_packs_label",
-      "text": "Pieczętuj paczki"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "Dotyczy nowych paczek z maszyny,\nwykańczacza chemicznego i od gości.\nAktywuj zapieczętowaną paczkę,\naby wybrać rozmiar i liczbę sztuk."
-    },
-    {
       "key": "settings_discard_empty_label",
       "text": "Usuwaj puste paczki"
     },
