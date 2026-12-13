@@ -76,7 +76,7 @@ namespace ArtisanWorkshop
 
         private static bool MayTarget(GameItem __instance, GameItem __0, ref bool __result)
         {
-            if (MayUseSealed(__instance, __0))
+            if (SealedPacks.CanAddToPack(__0, __instance) || MayUseSealed(__instance, __0))
             {
                 __result = true;
                 return false;
@@ -93,7 +93,7 @@ namespace ArtisanWorkshop
 
         private static bool CanTarget(GameItem __instance, GameItem __0, ref bool __result)
         {
-            if (MayUseSealed(__instance, __0))
+            if (SealedPacks.CanAddToPack(__0, __instance) || MayUseSealed(__instance, __0))
             {
                 __result = true;
                 return false;
@@ -110,7 +110,8 @@ namespace ArtisanWorkshop
 
         private static bool Target(GameItem __instance, GameItem __0)
         {
-            if (UseSealed(__instance, __0)) return false;
+            // A loose item dropped on a sealed pack joins it.
+            if (SealedPacks.AddToPack(__0, __instance) || UseSealed(__instance, __0)) return false;
             if (!TryGetContents(__instance, __0, out var inventory)) return true;
             bool usedContents = false;
             // childItems is a snapshot. Only revisit a stack when the previous use reduced its count.

@@ -163,14 +163,6 @@
       "text": "[Packung] {0} übrig"
     },
     {
-      "key": "tooltip_pack_cells_of",
-      "text": "[Felder] {0} / {1} belegt"
-    },
-    {
-      "key": "tooltip_pack_full",
-      "text": "Voll. Es passt nichts mehr hinein."
-    },
-    {
       "key": "tooltip_packable_count",
       "text": "[Verpackbar] {0} Stk. / Paket"
     },
@@ -181,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Enthält Diebesgut (höchstes Risiko: {0} %)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Versiegelter Inhalt ({0}): {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

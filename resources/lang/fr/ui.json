@@ -163,14 +163,6 @@
       "text": "[Contenu] {0} restant(s)"
     },
     {
-      "key": "tooltip_pack_cells_of",
-      "text": "[Cases] {0} / {1} occupées"
-    },
-    {
-      "key": "tooltip_pack_full",
-      "text": "Plein. Plus rien n’y entre."
-    },
-    {
       "key": "tooltip_packable_count",
       "text": "[Emballable] Lot de {0} / colis"
     },
@@ -181,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Contient des objets volés (danger max : {0} %)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Contenu scellé ({0}) : {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",
