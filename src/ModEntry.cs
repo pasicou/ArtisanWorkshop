@@ -15,6 +15,9 @@ namespace ArtisanWorkshop
         private const string WithdrawalPatchId = Id + ".withdrawal";
         private const string BatchDestroyPatchId = Id + ".batch_destroy_validate";
         internal static bool Enabled { get; private set; }
+        // The game disables every mod while it closes, one after another, with the others'
+        // patches already half removed. Work that only tidies the screen is skipped then.
+        internal static bool Quitting { get; private set; }
         internal static string ModVersion { get; private set; }
         internal static int PackingGeneration { get; private set; }
         private static ModItemDirectory liveModDirectory;
@@ -25,6 +28,7 @@ namespace ArtisanWorkshop
         {
             if (Enabled) return;
             Enabled = true;
+            Quitting = false;
             InstallStartupPatch("settings order", OptionOrderPatchId, OptionsOrderPatch.Install);
             InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
@@ -59,6 +63,7 @@ namespace ArtisanWorkshop
         public void OnDisable()
         {
             Enabled = false;
+            Quitting = IsCalledFromQuit();
             PackingGeneration++;
             WorkshopDiagnostics.Cleanup("packaging API", PackagingApi.Unregister);
             ModHook.OnModAssetsLoaded -= LoadCatalog;
@@ -118,6 +123,19 @@ namespace ArtisanWorkshop
             VisitItemFactories(Unregister, includeDrugItems: true);
             WorkshopDiagnostics.Cleanup("packaging catalog", PackagingRecipe.Reset);
             liveModDirectory = null;
+        }
+
+        private static bool IsCalledFromQuit()
+        {
+            try
+            {
+                foreach (var frame in new System.Diagnostics.StackTrace().GetFrames())
+                    if (frame.GetMethod()?.Name == "OnApplicationQuit") return true;
+            }
+            catch
+            {
+            }
+            return false;
         }
 
         private static void InstallStartupPatch(string step, string patchId, Action<Harmony> install) =>

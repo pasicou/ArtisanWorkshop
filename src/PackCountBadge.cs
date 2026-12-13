@@ -71,7 +71,8 @@ namespace ArtisanWorkshop
         {
             harmony?.UnpatchAll(PatchId);
             harmony = null;
-            RefreshAllStorePacks();
+            // Redrawing the packs without their badges serves no one while the game closes.
+            if (!ModEntry.Quitting) RefreshAllStorePacks();
             ClearCache();
         }
 
