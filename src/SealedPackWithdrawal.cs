@@ -83,15 +83,15 @@ namespace ArtisanWorkshop
         private static void EndDoubleClickWithdrawal(GameItem __state) =>
             doubleClickWithdrawalTarget = __state;
 
-        // A click that would open a container opens the pack. With Double-Click to Unpack on,
-        // the double click takes everything out instead. Neither also activates the pack.
+        // A click that would open a container opens the pack. Set to unpack, the double click
+        // unloads it instead: what finds no room stays. Neither also activates the pack.
         private static void RouteSealedClick(GameItem __0, ref bool __2, ref bool __3)
         {
             if (!ModEntry.Enabled || !IsSealedPack(__0)) return;
             if (ReferenceEquals(doubleClickWithdrawalTarget, __0))
             {
                 __2 = __3 = false;
-                TryWithdrawAll(__0);
+                UnloadPack(__0);
                 return;
             }
             // The game's single-click activation can run before the second click arrives.
@@ -100,10 +100,6 @@ namespace ArtisanWorkshop
             __2 = __3 = false;
             ShowPackView(__0, toggle: true);
         }
-
-        private static bool TryWithdrawAll(GameItem pack, bool fromActivation = false) =>
-            TryGetUnpackablePayload(pack, out var payload) &&
-            TryWithdraw(pack, payload, payload.Entries, payload.TotalItemCount(), fromActivation);
 
         private static GridShape GetEntryShape(SealedEntry entry, bool allowFactory = true)
         {
