@@ -131,6 +131,12 @@ namespace ArtisanWorkshop
             {
                 var copy = (SealedEntry)MemberwiseClone();
                 copy.Quantity = 1;
+                // The copy of the tags that machines read holds the same empty amounts.
+                if (MachineTags != null && MachineTags.Exists(tag => tag.IsEmptyLiquidPart()))
+                {
+                    var kept = MachineTags.FindAll(tag => !tag.IsEmptyLiquidPart());
+                    copy.MachineTags = kept.Count == 0 ? null : kept;
+                }
                 if (Tags == null) return copy;
                 var tags = new List<SealedTag>(Tags.Count);
                 foreach (SealedTag tag in Tags)
