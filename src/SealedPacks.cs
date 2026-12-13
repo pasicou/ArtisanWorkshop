@@ -492,8 +492,7 @@ namespace ArtisanWorkshop
 
         private static string EncodeForWriting(SealedPayload payload)
         {
-            // An entry with nothing left is not stored: a quantity of zero is left out of the
-            // text and would be read back as one.
+            // An entry with nothing left is not stored.
             payload.RemoveDepletedEntries();
             payload.InvalidateTooltipEntries();
             payload.Version = CurrentVersion;
