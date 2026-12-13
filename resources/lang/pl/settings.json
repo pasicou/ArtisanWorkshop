@@ -67,10 +67,6 @@
       "text": "Pozwala rozbudować zbiornik RAS do 50 L złomem lub sztabkami metalu. Już rozbudowane zbiorniki zachowują pojemność. Menu główne: po wczytaniu; w grze wymaga {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Rozpakowywanie dwuklikiem"
-    },
-    {
       "key": "settings_double_click_choice_label",
       "text": "Dwuklik paczki"
     },
@@ -83,8 +79,24 @@
       "text": "Rozpakuj"
     },
     {
+      "key": "settings_section_content",
+      "text": "Zawartość warsztatu"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Pakowanie"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Obliczanie cen"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Optymalizacja"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Co robi dwuklik zapieczętowanej paczki: otwiera ją albo wyjmuje całą zawartość. Przy „Rozpakuj” paczkę nadal można otworzyć z menu kontekstowego; nowe zwykłe paczki opróżnią się po aktywacji, a istniejące zachowają swoje działanie. Działa natychmiast."
+      "text": "Czy dwuklik zapieczętowanej paczki ją otwiera, czy wyjmuje wszystko."
     },
     {
       "key": "settings_discard_empty_label",

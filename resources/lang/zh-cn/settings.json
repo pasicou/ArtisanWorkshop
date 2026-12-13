@@ -67,10 +67,6 @@
       "text": "允许使用废金属或金属锭为循环水养殖系统水箱扩容（最高 50 L），已扩容的水箱容量保持不变。在主菜单修改后进档生效；进档后修改需{0}生效。"
     },
     {
-      "key": "settings_double_click_label",
-      "text": "双击拆包"
-    },
-    {
       "key": "settings_double_click_choice_label",
       "text": "双击包装"
     },
@@ -83,8 +79,24 @@
       "text": "拆开包装"
     },
     {
+      "key": "settings_section_content",
+      "text": "工坊内容"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "物品包装"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "价格计算"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "游戏优化"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "选择双击密封包时的操作：打开包装，或取出全部物品。选择「拆开包装」后，仍可右键「打开」包装窗口；此后新产出的普通包也会在激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。"
+      "text": "双击密封包时打开包装，还是取出全部物品。"
     },
     {
       "key": "settings_discard_empty_label",

@@ -67,10 +67,6 @@
       "text": "金属くずやインゴットで循環式養殖システムの水タンクを最大50 Lまで拡張できます（拡張済み容量は維持）。メインメニュー変更はロード時反映、ゲーム内変更は{0}が必要です。"
     },
     {
-      "key": "settings_double_click_label",
-      "text": "ダブルクリックで一括展開"
-    },
-    {
       "key": "settings_double_click_choice_label",
       "text": "パックをダブルクリック"
     },
@@ -83,8 +79,24 @@
       "text": "一括展開"
     },
     {
+      "key": "settings_section_content",
+      "text": "工房コンテンツ"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "梱包"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "価格計算"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "最適化"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "密封パックをダブルクリックしたときの動作です。開くか、中身をすべて取り出します。「一括展開」を選んでも右クリックの「開く」でパックを開けます。新しく作る通常パックも起動時に一括展開し、既存の通常パックの動作は変わりません。即時反映。"
+      "text": "密封パックをダブルクリックしたときに開くか、すべて取り出すかを選びます。"
     },
     {
       "key": "settings_discard_empty_label",

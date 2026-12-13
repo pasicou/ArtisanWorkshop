@@ -8,6 +8,7 @@ namespace ArtisanWorkshop
     {
         internal const string Id = "artisan_workshop";
         private const string OptionOrderPatchId = Id + ".option_order";
+        private const string OptionTextPatchId = Id + ".option_text";
         private const string FeedbackPatchId = Id + ".feedback_menu";
         private const string HardcoreBatteryPatchId = Id + ".hardcore_battery";
         private const string HardcoreUpgradePatchId = Id + ".hardcore_upgrade";
@@ -30,6 +31,7 @@ namespace ArtisanWorkshop
             Enabled = true;
             Quitting = false;
             InstallStartupPatch("settings order", OptionOrderPatchId, OptionsOrderPatch.Install);
+            InstallStartupPatch("settings text", OptionTextPatchId, OptionsTextPatch.Install);
             InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
             InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
@@ -89,6 +91,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("settings", Options.Unregister);
             WorkshopDiagnostics.Cleanup("workshop guide", WorkshopGuide.Unregister);
             WorkshopDiagnostics.Cleanup("settings order patch", () => Unpatch(OptionOrderPatchId));
+            WorkshopDiagnostics.Cleanup("settings text patch", () => Unpatch(OptionTextPatchId));
             WorkshopDiagnostics.Cleanup("feedback menu patch", () => Unpatch(FeedbackPatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing battery patch", () => Unpatch(HardcoreBatteryPatchId));
             WorkshopDiagnostics.Cleanup("filament spool upgrades", () => Unpatch(FilamentSpoolPatchId));

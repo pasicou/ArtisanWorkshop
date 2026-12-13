@@ -67,10 +67,6 @@
       "text": "Permet d'agrandir le réservoir du SRC jusqu'à 50 L avec de la ferraille ou des lingots de métal. Les réservoirs déjà agrandis gardent leur capacité. Menu principal : au chargement ; en partie, nécessite {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Double-clic pour déballer"
-    },
-    {
       "key": "settings_double_click_choice_label",
       "text": "Double-clic sur un colis"
     },
@@ -83,8 +79,24 @@
       "text": "Le déballer"
     },
     {
+      "key": "settings_section_content",
+      "text": "Contenu de l’atelier"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Emballage"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Calcul des prix"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Optimisation"
+    },
+    {
       "key": "settings_double_click_tip",
-      "text": "Effet du double-clic sur un colis scellé : l’ouvrir ou tout retirer. Avec « Le déballer », le menu contextuel permet toujours de l’ouvrir ; les nouveaux colis ordinaires se vident à l’activation et les colis ordinaires existants gardent leur comportement. Effet immédiat."
+      "text": "Le double-clic sur un colis scellé l’ouvre ou en retire tout."
     },
     {
       "key": "settings_discard_empty_label",
