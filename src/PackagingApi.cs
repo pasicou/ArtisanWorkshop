@@ -12,6 +12,7 @@ namespace ArtisanWorkshop
         private const string FillRatioKey = "packaging.fill.ratio.v1";
         private const string FillItemsKey = "packaging.fill.items.v1";
         private const string FillCellsKey = "packaging.fill.cells.v1";
+        private const string ExactBuyerChecksKey = "packaging.buyer-check.exact.v1";
         private static readonly IReadOnlyDictionary<string, long> EmptyContents =
             new ReadOnlyDictionary<string, long>(new Dictionary<string, long>(StringComparer.Ordinal));
 
@@ -26,6 +27,8 @@ namespace ArtisanWorkshop
                 (Func<GameItem, (int Used, int Capacity)?>)(item => GetFill(item, usesCells: false)));
             ModHelper.Expose(ModEntry.Id, FillCellsKey,
                 (Func<GameItem, (int Used, int Capacity)?>)(item => GetFill(item, usesCells: true)));
+            ModHelper.Expose(ModEntry.Id, ExactBuyerChecksKey,
+                (Action<string, bool>)SealedPacks.SetExactBuyerChecks);
         }
 
         internal static void Unregister()
@@ -36,6 +39,7 @@ namespace ArtisanWorkshop
             ModHelper.Expose(ModEntry.Id, FillRatioKey, null);
             ModHelper.Expose(ModEntry.Id, FillItemsKey, null);
             ModHelper.Expose(ModEntry.Id, FillCellsKey, null);
+            ModHelper.Expose(ModEntry.Id, ExactBuyerChecksKey, null);
         }
 
         private static string GetPrimaryInput(string outputId) =>

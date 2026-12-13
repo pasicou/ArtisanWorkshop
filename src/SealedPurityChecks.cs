@@ -34,20 +34,6 @@ namespace ArtisanWorkshop
             AccessTools.DeclaredMethod(typeof(TagState), nameof(TagState.GetInt), Type.EmptyTypes)
         };
 
-        private static bool TryGetCurrentChemicalGrade(SealedEntry entry, out string grade)
-        {
-            var feature = entry.FindFeatureByCategory(ChemicalPurity);
-            grade = feature == null ? null : feature.Exposed ? feature.RealConditionId : feature.FakeConditionId;
-            if (feature != null && !feature.ExactState && feature.UseCondition)
-                grade = ResolveSavedCondition(feature, feature.Exposed).identifier;
-            return grade != null;
-        }
-
-        private static bool AcceptsChemicalGrade(string grade, int minimum) =>
-            grade != "starch_grade" && grade != "junk_grade" &&
-            (minimum < 2 || grade != "cut_product") &&
-            (minimum < 3 || grade != "street_standard");
-
         private static ItemCondition ResolveSavedCondition(SealedFeature feature, bool real) =>
             real
                 ? ResolveCondition(feature.Category, feature.RealConditionId, feature.RealConditionDisplay,
@@ -86,30 +72,6 @@ namespace ArtisanWorkshop
             if (!HasBuyerTag(entry, snapshot, LiquidContainer)) return true;
             foreach (Liquid liquid in Liquid.Liquids)
                 if (BuyerTagInt(entry, snapshot, liquid.currentPart) > 0) return false;
-            return true;
-        }
-
-        private static int GetSealedWaterPurity(SealedEntry entry, BuyerFactorySnapshot snapshot)
-        {
-            int total = 0;
-            foreach (Liquid liquid in Liquid.Liquids)
-                total = unchecked(total + BuyerTagInt(entry, snapshot, liquid.currentPart));
-            int water = BuyerTagInt(entry, snapshot, Liquid.GetCurrentPartFromId("water"));
-            return total > 0 ? (int)((long)water * 10000 / total) : 0;
-        }
-
-        private static bool TryRefuseHazardousWater(SealedEntry entry, BuyerFactorySnapshot snapshot,
-            out bool refused)
-        {
-            refused = false;
-            var feature = entry.FindFeatureByCategory(WaterPurity);
-            if (feature == null || feature.Disabled || IsSealedLiquidEmpty(entry, snapshot)) return true;
-            int purity;
-            if (feature.Exposed) purity = GetSealedWaterPurity(entry, snapshot);
-            else if (feature.ExactState && feature.Fake != null) purity = feature.Fake.CustomValue;
-            else if (!feature.ExactState && feature.UseCondition) purity = ResolveSavedCondition(feature, real: false).customValue;
-            else return false;
-            refused = purity < 9800;
             return true;
         }
     }
