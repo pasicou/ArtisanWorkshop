@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "Cubo de bayaúvas"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "Caja de pilas desechables"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "Caja de pilas autorrecargables"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "Blíster de celdas de energía"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "Blíster de celdas de energía Mk. II"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "Cesta de vino peleón"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "Caja de vino casero"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "Caja de vino de bayas sombrías"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "Caja de vino de mesa"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "Caja de madera de vino reserva"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "Estuche acolchado de vino de añada"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "Cesta de botellas de vino vacías"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "Cesta de botellas de cerveza vacías"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "Caja de vino imbebible"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "Compostador"
     }
   ]
 }

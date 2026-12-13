@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "ブルームベリーのバケツ"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "使い捨て電池の箱"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "自動充電池の箱"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "エネルギーセルのパック"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "エネルギーセル（Mk. II）のパック"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "粗造酒のかご"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "自家製ワインの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "グルームベリーワインの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "テーブルワインの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "熟成ワインの木箱"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "最高級ワインの緩衝材入りケース"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "空ワイン瓶のかご"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "空ビール瓶のかご"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "飲めないワインの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "堆肥容器"
     }
   ]
 }

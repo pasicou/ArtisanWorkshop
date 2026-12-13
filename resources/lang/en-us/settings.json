@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "Shows the remaining item count in the bottom-right corner of Artisan Workshop pack icons. Changes apply immediately."
+      "text": "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn teal. Applies immediately."
     },
     {
       "key": "settings_hardcore_packing_label",

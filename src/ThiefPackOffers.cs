@@ -179,7 +179,7 @@ namespace ArtisanWorkshop
             float total = 0f;
             foreach (PackagingRecipe recipe in PackagingRecipe.All)
             {
-                if (recipe.Count <= 0 || recipe.ConsumesInputs ||
+                if (!recipe.CanOfferFactoryItem || recipe.Count <= 0 || recipe.ConsumesInputs ||
                     !weights.TryGetValue(recipe.InputId, out float weight) || weight <= 0f) continue;
                 candidates.Add((recipe, weight));
                 total += weight;

@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "Eimer Blühbeeren"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "Schachtel Einwegbatterien"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "Schachtel selbstladender Energiezellen"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "Blisterpackung Energiezellen"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "Blisterpackung Energiezellen Mk. II"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "Korb mit einfachem Wein"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "Karton Hauswein"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "Karton Dunkelbeerenwein"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "Karton Tafelwein"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "Holzkiste Reservewein"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "Gepolsterte Jahrgangsweinkiste"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "Korb leerer Weinflaschen"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "Korb leerer Bierflaschen"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "Kiste ungenießbarer Wein"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "Komposttonne"
     }
   ]
 }

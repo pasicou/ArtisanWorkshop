@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "Seau de floraisins"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "Boîte de piles jetables"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "Boîte de piles à recharge autonome"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "Blister de cellules d’énergie"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "Blister de cellules d’énergie Mk. II"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "Caisse de vin rustique"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "Coffret de vin maison"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "Coffret de vin de baies sombres"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "Coffret de vin de table"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "Caisse en bois de vin de réserve"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "Coffret matelassé de grand cru"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "Caisse de bouteilles de vin vides"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "Caisse de bouteilles de bière vides"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "Caisse de vin imbuvable"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "Bac à compost"
     }
   ]
 }
