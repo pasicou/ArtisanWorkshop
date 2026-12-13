@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -47,7 +49,8 @@ namespace ArtisanWorkshop
         private static int packViewStepFrame = -2;
         private static bool packViewTrim;
 
-        private static void TogglePackView(GameItem pack)
+        // Shows the pack's window. A second request closes it, or brings it to the front.
+        private static void ShowPackView(GameItem pack, bool toggle)
         {
             if (!TryGetOpenablePayload(pack, out _)) return;
             var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
@@ -61,6 +64,11 @@ namespace ArtisanWorkshop
             SyncPackViewStore();
             if (PackViews.TryGetValue(pack, out var view) && view.Window.IsVisible())
             {
+                if (!toggle)
+                {
+                    view.Window.ToFront();
+                    return;
+                }
                 view.Window.Hide();
                 AudioManager.Instance?.TryPlayOne(pack.soundContainerClose, pack.soundContainerOpen);
                 return;
@@ -81,13 +89,12 @@ namespace ArtisanWorkshop
 
         private static PackView CreatePackView(GameItem pack, PackagingRecipe recipe)
         {
+            // The recipe's own grid, which holds a full pack. Rows are added when the capacity is
+            // larger than that grid, and later for pieces that do not fit back into their box.
             int width = recipe.Width, height = recipe.Height;
-            // Loose pieces need more room than the box they are counted by.
-            if (recipe.UsesGridPacking)
-            {
-                width += 2;
-                height += 2;
-            }
+            int holds = recipe.UsesGridPacking ? width * height : recipe.Count;
+            if (holds > 0 && recipe.SealedCapacity > holds)
+                height = (int)Math.Ceiling((double)height * recipe.SealedCapacity / holds);
             var (window, inventory) = DirectoryUtils.CreateInventoryWindow(width, height);
             var view = new PackView { Pack = pack, Recipe = recipe, Window = window, Grid = (GameGridInventory)inventory };
             // An owned hopper would pass the rules below.
@@ -197,10 +204,112 @@ namespace ArtisanWorkshop
                 return false;
             }
             if (string.Equals(EncodePayload(payload), view.Raw, StringComparison.Ordinal)) return true;
+            string differs = TryGetPayload(view.Pack, out var previous) ? DescribeRecordChange(previous, payload) : null;
             WritePayload(view.Pack, payload);
             view.Raw = ReadPackRecord(view.Pack);
-            Debug.Log($"[ArtisanWorkshop] Window record id={view.Pack.identifier} items={payload.TotalItemCount()} entries={payload.Entries.Count}");
+            Debug.Log($"[ArtisanWorkshop] Window record id={view.Pack.identifier} items={payload.TotalItemCount()} entries={payload.Entries.Count}{differs}");
             return true;
+        }
+
+        // For the log: what changed when the same items were recorded again, or what keeps
+        // two records of one item apart after an item was added.
+        private static string DescribeRecordChange(SealedPayload before, SealedPayload after)
+        {
+            try
+            {
+                if (before.TotalItemCount() == after.TotalItemCount() && before.Entries.Count == after.Entries.Count)
+                {
+                    for (int index = 0; index < after.Entries.Count; index++)
+                    {
+                        string fields = DescribeEntryDifference(before.Entries[index], after.Entries[index]);
+                        if (fields != null) return " rewritten=" + fields;
+                    }
+                }
+                else if (after.Entries.Count > before.Entries.Count)
+                {
+                    for (int second = 1; second < after.Entries.Count; second++)
+                        for (int first = 0; first < second; first++)
+                        {
+                            if (after.Entries[first].Identifier != after.Entries[second].Identifier) continue;
+                            string fields = DescribeEntryDifference(after.Entries[first], after.Entries[second]);
+                            if (fields != null) return " apart=" + fields;
+                        }
+                }
+            }
+            catch (Exception error)
+            {
+                return " differs=" + error.GetType().Name;
+            }
+            return null;
+        }
+
+        private static string DescribeEntryDifference(SealedEntry first, SealedEntry second)
+        {
+            JObject a = JObject.Parse(EncodeEntryKey(first.Copy(1)));
+            JObject b = JObject.Parse(EncodeEntryKey(second.Copy(1)));
+            var names = new List<string>();
+            foreach (JProperty property in a.Properties())
+                if (!JToken.DeepEquals(property.Value, b[property.Name]))
+                    names.Add(property.Name + DescribeListDifference(property.Value, b[property.Name]));
+            foreach (JProperty property in b.Properties())
+                if (a[property.Name] == null) names.Add(property.Name + DescribeListDifference(null, property.Value));
+            return names.Count == 0 ? null : string.Join(",", names);
+        }
+
+        // Tags and features are lists keyed by "k" or "id": name the ones that differ.
+        private static string DescribeListDifference(JToken first, JToken second)
+        {
+            if (!(first is JArray) && !(second is JArray)) return "";
+            var left = new Dictionary<string, JToken>(StringComparer.Ordinal);
+            var right = new Dictionary<string, JToken>(StringComparer.Ordinal);
+            foreach (JToken token in first as JArray ?? new JArray())
+                left[(string)(token["k"] ?? token["id"]) ?? token.ToString(Formatting.None)] = token;
+            foreach (JToken token in second as JArray ?? new JArray())
+                right[(string)(token["k"] ?? token["id"]) ?? token.ToString(Formatting.None)] = token;
+            var keys = new List<string>();
+            foreach (var pair in left)
+                if (!right.TryGetValue(pair.Key, out JToken other) || !JToken.DeepEquals(pair.Value, other)) keys.Add(pair.Key);
+            foreach (var pair in right)
+                if (!left.ContainsKey(pair.Key)) keys.Add(pair.Key);
+            return "[" + string.Join(" ", keys) + "]";
+        }
+
+        // How full the pack is, so that an item the window refuses has a reason on screen.
+        internal static void AddFillLines(RichTextBuilder builder, GameItem pack)
+        {
+            if (!IsSealedPack(pack) || !TryGetPayload(pack, out var payload)) return;
+            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
+            if (recipe == null || !TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false)) return;
+            if (recipe.UsesGridPacking)
+                builder.AddLine(Loc.Format("tooltip_pack_cells_of", "【打包占格】已用 {0} / {1} 格",
+                    "[Pack Cells] {0} / {1} used", used, recipe.SealedCapacity),
+                    color: RenderHandler.ColorPalette.LightCyan);
+            if (used >= recipe.SealedCapacity)
+                builder.AddLine(Loc.Get("tooltip_pack_full", "已装满，放不进更多物品。", "Full. No more items fit."),
+                    color: RenderHandler.ColorPalette.LightCyan);
+        }
+
+        // Activation, as with the game's compacted materials: one item out.
+        private static void TakeOneFromPack(GameItem pack)
+        {
+            if (unpacking || !TryGetUnpackablePayload(pack, out var payload)) return;
+            if (PackViews.TryGetValue(pack, out var view) && view.Pending == null && PackViewInSync(view))
+            {
+                // The window's own item leaves, so none is restored a second time.
+                List<GameItem> items = PackViewItems(view);
+                if (items.Count == 0 || !TryPlaceItem(BuildDestinations(pack), items[items.Count - 1])) return;
+                OverlayHandler.current?.UpdateInventoryStateUI();
+                if (!view.Window.IsVisible())
+                {
+                    SettlePackView(view);
+                    view.KeptItems = view.Grid.childItems.Count;
+                }
+                return;
+            }
+
+            var lastFirst = new List<SealedEntry>(payload.Entries);
+            lastFirst.Reverse();
+            TryWithdraw(pack, payload, lastFirst, 1, fromActivation: true);
         }
 
         // The context menu's Unload. What finds no room stays in the pack.

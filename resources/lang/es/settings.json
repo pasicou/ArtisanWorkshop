@@ -72,7 +72,7 @@
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Haz doble clic en un paquete sellado para sacar todo. Puedes abrir la ventana de extracción desde el menú contextual. Los paquetes normales nuevos se vacían al activarlos. Los paquetes normales existentes conservan su funcionamiento. Se aplica de inmediato."
+      "text": "Haz doble clic en un paquete sellado para sacar todo. Puedes abrirlo desde el menú contextual. Los paquetes normales nuevos se vacían al activarlos. Los paquetes normales existentes conservan su funcionamiento. Se aplica de inmediato."
     },
     {
       "key": "settings_discard_empty_label",

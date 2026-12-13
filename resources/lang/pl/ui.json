@@ -163,6 +163,14 @@
       "text": "[Zawartość] Pozostało {0}"
     },
     {
+      "key": "tooltip_pack_cells_of",
+      "text": "[Pola] Zajęte {0} / {1}"
+    },
+    {
+      "key": "tooltip_pack_full",
+      "text": "Pełna. Nic więcej się nie zmieści."
+    },
+    {
       "key": "tooltip_packable_count",
       "text": "[Do spakowania] {0} szt. / paczkę"
     },

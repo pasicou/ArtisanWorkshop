@@ -72,7 +72,7 @@
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Double-click a sealed pack to take everything out. Right-click and select Activate to open the withdrawal window. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately."
+      "text": "Double-click a sealed pack to take everything out. Right-click and select Open to open it. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately."
     },
     {
       "key": "settings_discard_empty_label",

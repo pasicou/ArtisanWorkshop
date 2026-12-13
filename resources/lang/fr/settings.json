@@ -72,7 +72,7 @@
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Double-cliquez sur un colis scellé pour tout retirer. Le menu contextuel permet toujours d’ouvrir la fenêtre de retrait. Les nouveaux colis ordinaires se vident à l’activation. Les colis ordinaires existants gardent leur comportement. Effet immédiat."
+      "text": "Double-cliquez sur un colis scellé pour tout retirer. Le menu contextuel permet toujours de l’ouvrir. Les nouveaux colis ordinaires se vident à l’activation. Les colis ordinaires existants gardent leur comportement. Effet immédiat."
     },
     {
       "key": "settings_discard_empty_label",

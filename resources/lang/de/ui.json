@@ -163,6 +163,14 @@
       "text": "[Packung] {0} übrig"
     },
     {
+      "key": "tooltip_pack_cells_of",
+      "text": "[Felder] {0} / {1} belegt"
+    },
+    {
+      "key": "tooltip_pack_full",
+      "text": "Voll. Es passt nichts mehr hinein."
+    },
+    {
       "key": "tooltip_packable_count",
       "text": "[Verpackbar] {0} Stk. / Paket"
     },

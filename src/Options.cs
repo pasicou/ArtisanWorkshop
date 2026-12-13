@@ -250,8 +250,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_double_click_label", "双击拆包", "Double-Click to Unpack");
 
         private static string DoubleClickUnpackTooltip() => Loc.Get("settings_double_click_tip",
-            "开启后，双击密封包直接取出全部物品，右键「激活」仍打开取货窗。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
-            "Double-click a sealed pack to take everything out. Right-click and select Activate to open the withdrawal window. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately.");
+            "开启后，双击密封包直接取出全部物品，右键「打开」仍可打开包裹。之后新产出的普通包也会设为激活时全部取出，已有普通包保持原拆包方式。应用后立即生效。",
+            "Double-click a sealed pack to take everything out. Right-click and select Open to open it. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately.");
 
         private static string WholePackHeatLabel() =>
             Loc.Get("settings_whole_pack_heat_label", "扒手整包按总价判定热度", "Use Pack Value for Petty Thief Heat");
