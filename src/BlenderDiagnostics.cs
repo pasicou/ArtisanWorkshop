@@ -282,14 +282,6 @@ namespace ArtisanWorkshop
 
         private static long Count(GameItem item, out string mode)
         {
-            if (PackItemUse.TryGetContents(item, out var contents))
-            {
-                mode = "pack";
-                long count = 0;
-                foreach (GameItem child in contents.childItems)
-                    if (child != null) count += child.unitCount;
-                return count;
-            }
             if (SealedPacks.TryGetPayload(item, out var payload))
             {
                 mode = "sealed";
