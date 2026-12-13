@@ -54,7 +54,7 @@ namespace ArtisanWorkshop
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
-        internal bool ProducesSealedPack => SealedPacks.IsReady && Options.SealedPacks && SupportsSealed &&
+        internal bool ProducesSealedPack => SealedPacks.IsReady && SupportsSealed &&
             DirectoryMaster.Has<GameItem>(SealedOutputId);
         private readonly int legacyWidth;
         private readonly int legacyHeight;
@@ -327,8 +327,8 @@ namespace ArtisanWorkshop
         }
 
         internal static string SealedPackDescription() => Loc.Get("item_sealed_pack_desc",
-            "密封包装。激活后选择规格和取出数量。",
-            "Sealed pack. Activate to choose what and how much to take out.");
+            "密封包装。打开后可取出或放入物品。",
+            "Sealed pack. Open to take out or add items.");
 
         internal GameItem CreateForProduction(bool sealedPack = false)
         {
@@ -364,18 +364,19 @@ namespace ArtisanWorkshop
             pack.shortDescription = Loc.Get("item_pack_desc", "可打开取出里面的物品。", "Open to remove the contents.");
             pack.unitValue = 0L;
             ContainerHelper.InitContainerItem(contents, pack);
-            contents.mayInventoryAddItemFunc += (item, _) => Matches(item) && GeneralHelper.IsItemOwned(pack, item);
+            // An old container pack of a recipe that seals gives its items out and takes none in.
+            contents.mayInventoryAddItemFunc += (item, inventory) =>
+                (!SupportsSealed || SaveManager.IsDecoding || ReferenceEquals(item.parentInventory, inventory)) &&
+                Matches(item) && GeneralHelper.IsItemOwned(pack, item);
             contents.onSlotAddItemEndFunc += (_, inventory, __) =>
             {
                 if (SaveManager.IsDecoding) return;
                 if (!pack.IsTag(ContainerHelper.PRE_CONTAINER_TAG)) ApplyFilledPackMetadata(pack);
-                PackBlender.SyncContainerBlendable(pack, inventory);
                 pack.Validate();
             };
             contents.onSlotRemoveItemEndFunc += (_, inventory, __) =>
             {
                 if (SaveManager.IsDecoding) return;
-                PackBlender.SyncContainerBlendable(pack, inventory);
                 pack.Validate();
                 if (inventory.childItems.Count == 0 && PlayerStore.HasInstance)
                     ModHelper.StartCoroutine(ModEntry.Id,

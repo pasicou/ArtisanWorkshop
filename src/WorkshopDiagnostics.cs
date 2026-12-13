@@ -245,7 +245,7 @@ namespace ArtisanWorkshop
                 $"drug-recipes={Options.DrugRecipesConfigured}/{Options.DrugRecipesActive}, " +
                 $"filter-containers={Options.FilterContainersConfigured}/{Options.FilterContainersActive}, " +
                 $"ras-tank={Options.RasTankUpgradeConfigured}/{Options.RasTankUpgradeActive}");
-            report.AppendLine($"Settings: sealed={Options.SealedPacks}, sealed-ready={SealedPacks.IsReady}, " +
+            report.AppendLine($"Settings: sealed-ready={SealedPacks.IsReady}, " +
                 $"hardcore={Options.HardcorePackingActive}, " +
                 $"whole-pack-heat={Options.WholePackHeat}, packing-premium={Options.PackingPremium}, " +
                 $"double-click={Options.DoubleClickUnpack}, discard-empty={Options.DiscardEmptyPacks}, " +

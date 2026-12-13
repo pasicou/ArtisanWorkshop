@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nNormale Mischpakete brauchen 90 % Füllgrad. Versiegelte Pakete zählen belegte Felder.\n\nBeide Packarten fassen 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren."
+      "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nPakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n\nEin Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren."
     },
     {
       "key": "guide.text.qs_h3",
@@ -80,11 +80,11 @@
     },
     {
       "key": "guide.text.st_1",
-      "text": "· Doppelklick zum Auspacken (Aus)"
+      "text": "· Doppelklick auf ein Paket (Standard: Öffnen)"
     },
     {
       "key": "guide.text.st_1b",
-      "text": "Normale Pakete öffnen ein Fenster zum einzelnen Entnehmen.\nAktiviert entleeren neue Pakete alles per Doppelklick; alte bleiben unverändert. Bleibt das Paket zu, schaffe zuerst Platz."
+      "text": "Standardmäßig öffnet ein Doppelklick ein versiegeltes Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Entfernt leere Werkstatt-Pakete nach dem letzten Artikel automatisch.\nAusschalten, um leere Pakete wiederzuverwenden."
+      "text": "Ein geleertes versiegeltes Paket wird automatisch entfernt; bei offenem Fenster bleibt es bis zum Schließen.\nDie Einstellung betrifft nur Behälterpakete, etwa Lospakete."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -104,11 +104,11 @@
     },
     {
       "key": "guide.text.st_3",
-      "text": "· Pakete versiegeln (An)"
+      "text": "· Versiegelte Pakete"
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Unter Auto-Verpacken. Ein Gegenstand reicht für ein versiegeltes Paket. Fülle Teilpakete in der Ausgabe auf. Beim Aktivieren wählst du Größe und Menge. Die Größeneinstellung beschränkt das Auffüllen auf passende Waren."
+      "text": "Versiegelbare Rezepte ergeben immer versiegelte Pakete. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur gleiche Ware in gleicher Größe. Geeignete alte normale Pakete werden beim Laden umgewandelt."
     },
     {
       "key": "guide.text.st_4",

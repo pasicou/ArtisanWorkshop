@@ -203,7 +203,7 @@ namespace ArtisanWorkshop
                     break;
                 }
 
-                if (TryPlacePack(store, client, selected, profile) && profile.OnPackPlaced != null)
+                if (TryPlaceSealedPack(store, selected, profile) && profile.OnPackPlaced != null)
                     hookTriggered |= profile.OnPackPlaced(store, client, selected);
             }
 
@@ -270,59 +270,6 @@ namespace ArtisanWorkshop
             else if (heat > 0) StolenHelper.InitStolenItem(item, heat.Value);
         }
 
-        private static bool TryPlacePack(PlayerStore store, StoreClient client, PackagingRecipe recipe, VisitorProfile profile)
-        {
-            if (recipe.ProducesSealedPack)
-                return TryPlaceSealedPack(store, recipe, profile);
-
-            GameItem pack = recipe.CreateForProduction();
-            if (pack == null) return false;
-
-            // Native containers accept owned contents. The offer marks the root unowned.
-            // Native removal rules bar access to the contents until the root is bought.
-            var contents = new List<GameItem>(recipe.Count);
-            bool placed = false;
-            try
-            {
-                for (int i = 0; i < recipe.Count; i++)
-                {
-                    GameItem item = DirectoryMaster.Item(recipe.InputId);
-                    if (item == null) return false;
-                    contents.Add(item);
-                    if (!PackagingMachine.TryMoveWholeItem(pack, item)) return false;
-                }
-
-                int? heat = GetSharedOfferHeat(store, profile, pack);
-                foreach (GameItem item in contents)
-                    ApplyOfferHeat(item, heat);
-
-                placed = store.TryAddDirectSellingItemToTable(pack);
-                if (placed)
-                {
-                    if (recipe.UsesNativeOutput) PackHeat.MarkNativePack(pack);
-                    DoubleClickUnpack.MarkIfEnabled(pack);
-                    // Ensure per-child stolen discounts and outer summary are synchronized right away.
-                    ApplyPackStolenDiscount(pack);
-                    WorkshopDiagnostics.Record($"visitor offer id={pack.identifier} mode=container");
-                    // The game's dismissal routine destroys the unbought root after this callback.
-                    client.OnDismiss += () =>
-                    {
-                        if (GeneralHelper.IsItemOwned(pack)) return;
-                        foreach (GameItem item in contents) item.Destroy();
-                    };
-                }
-                return placed;
-            }
-            finally
-            {
-                if (!placed)
-                {
-                    foreach (GameItem item in contents) item.Destroy();
-                    pack.Destroy();
-                }
-            }
-        }
-
         private static bool TryPlaceSealedPack(PlayerStore store, PackagingRecipe recipe, VisitorProfile profile)
         {
             GameItem pack = recipe.CreateForProduction(sealedPack: true);
@@ -372,57 +319,17 @@ namespace ArtisanWorkshop
         internal static void ApplyPackStolenDiscount(GameItem item)
         {
             if (!ModEntry.Enabled || item == null || GeneralHelper.IsItemOwned(item)) return;
-            if (!PackHeat.IsWorkshopPack(item)) return;
+            if (!SealedPacks.IsSealedPack(item)) return;
 
-            if (SealedPacks.IsSealedPack(item))
-            {
-                SealedPacks.GetStolenSummaryCounts(item, out int sealedStolen, out int sealedTotal, out int sealedMaxHeat);
-                SealedPacks.SetBuyingStolenDiscount(item, sealedStolen > 0 && sealedMaxHeat > 0);
-                SyncPackStolenSummary(item, sealedStolen, sealedTotal, sealedMaxHeat);
-                return;
-            }
-
-            int totalCount = 0;
-            int stolenCount = 0;
-            int maxHeat = 0;
-            foreach (GameItem child in GraphUtils.FindAllChildrenType<GameItem>(item))
-            {
-                if (child.IsTag("ITEM_BEHIND_LOCK_TAG")) continue;
-                totalCount++;
-                RemoveStolenBuyingFeatures(child);
-                if (!StolenHelper.IsStolenItem(child)) continue;
-
-                int heat = StolenHelper.GetFoundChance(child);
-                if (heat <= 0) continue;
-                StolenHelper.ApplyStolenDiscount(child);
-                stolenCount++;
-                if (heat > maxHeat) maxHeat = heat;
-            }
-
-            SyncPackStolenSummary(item, stolenCount, totalCount, maxHeat);
+            SealedPacks.GetStolenSummaryCounts(item, out int stolen, out int total, out int maxHeat);
+            SealedPacks.SetBuyingStolenDiscount(item, stolen > 0 && maxHeat > 0);
+            SyncPackStolenSummary(item, stolen, total, maxHeat);
         }
 
         private static void RemoveChildTemporaryBuying(GameItem __instance)
         {
-            if (!ModEntry.Enabled || __instance == null || !PackHeat.IsWorkshopPack(__instance)) return;
-            if (SealedPacks.IsSealedPack(__instance))
-            {
+            if (ModEntry.Enabled && __instance != null && SealedPacks.IsSealedPack(__instance))
                 SealedPacks.SetBuyingStolenDiscount(__instance, false);
-                return;
-            }
-            foreach (GameItem child in GraphUtils.FindAllChildrenType<GameItem>(__instance))
-            {
-                if (!ReferenceEquals(child, __instance))
-                    child.RemoveFeatureTemporaryBuying();
-            }
-        }
-
-        private static void RemoveStolenBuyingFeatures(GameItem item)
-        {
-            item.RemoveItemFeatureByID("stolenBonusBuyingLow");
-            item.RemoveItemFeatureByID("stolenBonusBuyingMid");
-            item.RemoveItemFeatureByID("stolenBonusBuyingHigh");
-            item.RemoveItemFeatureByID("stolenBonusBuying");
         }
 
         internal static void SyncPackStolenSummary(GameItem pack, int stolenCount, int totalCount, int maxHeat)

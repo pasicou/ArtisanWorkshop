@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "有効にすると、通常パックと密封パックを投入できません。\nパックをまとめるときはオフにしてください。"
+      "text": "有効にすると、パックを投入できません。\nパックをまとめるときはオフにしてください。"
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "梱包が更新されました\n\n取り出し画面に「すべて取り出す」が追加されました。「ダブルクリックで一括展開」をオンにすると、密封パックをダブルクリックして中身をすべて取り出せます。右クリックの起動操作では数量を選べます。\n\n密封パックは1個から作れ、出力欄で補充できます。「満杯で出荷」と「パックの投入を禁止」は機械ごとに設定できます。"
+      "text": "梱包が更新されました\n\n以前の2種類のパックは統合され、同じ使い方になりました。初期設定では、ダブルクリックか右クリックの「開く」でパックを開き、箱のように1個ずつ出し入れできます。レシピに合う品をパックに直接重ねて補充することもできます。\n\n「起動する」は1個取り出します。「中身を抜く」は持ち物に入る分をすべて取り出し、残りはパックに残ります。ダブルクリックの動作は設定の「パックをダブルクリック」で選べます。"
     },
     {
       "key": "machine_packaging_change_reason",
@@ -133,42 +133,6 @@
     {
       "key": "ui_sealed_cells",
       "text": "マス"
-    },
-    {
-      "key": "ui_sealed_take",
-      "text": "取り出す"
-    },
-    {
-      "key": "ui_sealed_take_all",
-      "text": "すべて取り出す"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "特大"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "大"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "中"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "小"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "極小"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · カタログ"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · 水耕"
     },
     {
       "key": "ui_workshop_craft",
@@ -209,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "盗品を含む（最高ヒート値：{0}%）"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "密封内容（計 {0} 個）：{1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

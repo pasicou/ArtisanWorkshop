@@ -71,7 +71,8 @@ namespace ArtisanWorkshop
         {
             harmony?.UnpatchAll(PatchId);
             harmony = null;
-            RefreshAllStorePacks();
+            // Redrawing the packs without their badges serves no one while the game closes.
+            if (!ModEntry.Quitting) RefreshAllStorePacks();
             ClearCache();
         }
 
@@ -102,6 +103,8 @@ namespace ArtisanWorkshop
         internal static void AddTooltip(RichTextBuilder builder, GameItem item)
         {
             if (!ModEntry.Enabled || builder == null || item == null) return;
+            // A sealed pack's own line names its items with their count and the capacity.
+            if (SealedPacks.IsSealedPack(item)) return;
 
             if (TryGetPackCounts(item, out int count, out int capacity))
             {

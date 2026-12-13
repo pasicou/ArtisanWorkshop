@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately."
+      "text": "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Changes apply immediately."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -67,20 +67,36 @@
       "text": "Allows expanding the RAS Water Tank up to 50 L using Scrap Metal or Metal Ingots. Already expanded tanks keep their capacity. Main menu changes apply on load; in-game changes require {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Double-Click to Unpack"
+      "key": "settings_double_click_choice_label",
+      "text": "Double-Click a Pack"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Open Pack"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Unpack"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "Workshop Additions"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Item Packaging"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Price Calculation"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Game Optimization"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Double-click a sealed pack to take everything out. Right-click and select Activate to open the withdrawal window. Newly produced regular packs also empty when activated. Existing regular packs keep their unpacking behavior. Changes apply immediately."
-    },
-    {
-      "key": "settings_sealed_packs_label",
-      "text": "Seal Packs"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "Applies to new Workshop container packs from\nthe Packaging Machine, Chem Finisher and visitors.\nActivate a sealed pack to choose a size and quantity."
+      "text": "Whether double-clicking a sealed pack opens it or takes out all its items."
     },
     {
       "key": "settings_discard_empty_label",

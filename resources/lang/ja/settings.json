@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "中身のある工房の通常パックや密封パックを店頭で売ると、提示額が5％上がります。適用後すぐに反映されます。"
+      "text": "中身のある工房のパックを店頭で売ると、提示額が5％上がります。適用後すぐに反映されます。"
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -67,20 +67,36 @@
       "text": "金属くずやインゴットで循環式養殖システムの水タンクを最大50 Lまで拡張できます（拡張済み容量は維持）。メインメニュー変更はロード時反映、ゲーム内変更は{0}が必要です。"
     },
     {
-      "key": "settings_double_click_label",
-      "text": "ダブルクリックで一括展開"
+      "key": "settings_double_click_choice_label",
+      "text": "パックをダブルクリック"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "開く"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "一括展開"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "工房の追加要素"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "梱包"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "価格計算"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "最適化"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "密封パックをダブルクリックすると中身をすべて取り出します。右クリックの起動操作では取り出しウィンドウを開けます。新しく作る通常パックも起動時に一括展開します。既存の通常パックの動作は変わりません。即時反映。"
-    },
-    {
-      "key": "settings_sealed_packs_label",
-      "text": "密封包装"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "梱包機、化学フィニッシャー、来客の\n新規工房パックに即時適用。\n密封パックの使用時に規格と取出数を選べます。"
+      "text": "密封パックをダブルクリックしたときに開くか、すべて取り出すかを選びます。"
     },
     {
       "key": "settings_discard_empty_label",

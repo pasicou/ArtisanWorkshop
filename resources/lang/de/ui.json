@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "Der Eingang lehnt normale und versiegelte Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren."
+      "text": "Der Eingang lehnt Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Verpackung aktualisiert\n\nIm Entnahmefenster gibt es jetzt „Alles entnehmen“. Aktiviere „Per Doppelklick auspacken“, um versiegelte Pakete per Doppelklick zu leeren. Über das Kontextmenü wählst du weiterhin eine Menge.\n\nEin Gegenstand reicht für ein versiegeltes Paket. Teilpakete lassen sich in der Ausgabe auffüllen. Pro Maschine kannst du „Volle Pakete ausgeben“ und „Keine Pakete im Eingang“ einstellen."
+      "text": "Verpackung aktualisiert\n\nDie beiden bisherigen Paketarten sind zusammengeführt und funktionieren jetzt gleich. Standardmäßig öffnest du ein Paket per Doppelklick oder über „Öffnen“ im Kontextmenü und entnimmst oder legst Waren ein, wie bei einer Kiste. Du kannst ein Paket auch auffüllen, indem du zum Rezept passende Waren direkt darauf ziehst.\n\n„Aktivieren“ entnimmt ein Stück. „Entladen“ entnimmt alles, was ins Inventar passt, der Rest bleibt im Paket. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest."
     },
     {
       "key": "machine_packaging_change_reason",
@@ -133,42 +133,6 @@
     {
       "key": "ui_sealed_cells",
       "text": "Felder"
-    },
-    {
-      "key": "ui_sealed_take",
-      "text": "Entnehmen"
-    },
-    {
-      "key": "ui_sealed_take_all",
-      "text": "Alles entnehmen"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "XL"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "Groß"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "Mittel"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "Klein"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "Winzig"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Katalog"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Hydroponik"
     },
     {
       "key": "ui_workshop_craft",
@@ -209,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Enthält Diebesgut (höchstes Risiko: {0} %)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Versiegelter Inhalt ({0}): {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

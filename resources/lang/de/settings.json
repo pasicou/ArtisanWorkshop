@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Beim Verkauf gefüllter Werkstattpakete oder versiegelter Pakete an der Theke steigt der Preis um 5 %. Wirkt sofort."
+      "text": "Beim Verkauf gefüllter Werkstattpakete an der Theke steigt der Preis um 5 %. Wirkt sofort."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -67,20 +67,36 @@
       "text": "Erlaubt die Erweiterung des Aquakultursystem-Tanks auf bis zu 50 L mit Metallschrott oder Metallbarren. Bereits erweiterte Tanks behalten ihr Volumen. Hauptmenü: beim Laden; im Spiel erfordert dies {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Per Doppelklick auspacken"
+      "key": "settings_double_click_choice_label",
+      "text": "Doppelklick auf ein Paket"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Öffnen"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Auspacken"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "Werkstatt-Neuheiten"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Verpackung"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Preisberechnung"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Optimierung"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Ein Doppelklick auf ein versiegeltes Paket entnimmt den gesamten Inhalt. Das Entnahmefenster ist über das Kontextmenü erreichbar. Neue normale Pakete werden beim Aktivieren geleert. Bestehende normale Pakete bleiben unverändert. Sofort wirksam."
-    },
-    {
-      "key": "settings_sealed_packs_label",
-      "text": "Pakete versiegeln"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "Gilt für neue Werkstattpakete aus Maschine,\nKonfektionsmodul und von Besuchern.\nAktiviere ein versiegeltes Paket und wähle Größe und Menge."
+      "text": "Ob ein Doppelklick ein versiegeltes Paket öffnet oder alles entnimmt."
     },
     {
       "key": "settings_discard_empty_label",

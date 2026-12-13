@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Podnosi o 5% cenę pełnych paczek warsztatu, zwykłych lub zapieczętowanych, sprzedawanych przy ladzie. Działa od razu."
+      "text": "Podnosi o 5% cenę pełnych paczek warsztatu sprzedawanych przy ladzie. Działa od razu."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -67,20 +67,36 @@
       "text": "Pozwala rozbudować zbiornik RAS do 50 L złomem lub sztabkami metalu. Już rozbudowane zbiorniki zachowują pojemność. Menu główne: po wczytaniu; w grze wymaga {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Rozpakowywanie dwuklikiem"
+      "key": "settings_double_click_choice_label",
+      "text": "Dwuklik paczki"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Otwórz"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Rozpakuj"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "Dodatki warsztatu"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Pakowanie"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Obliczanie cen"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Optymalizacja"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Dwuklik zapieczętowanej paczki wyjmuje całą zawartość. Okno wyjmowania można otworzyć z menu kontekstowego. Nowe zwykłe paczki opróżnią się po aktywacji. Istniejące zwykłe paczki zachowają swoje działanie. Działa natychmiast."
-    },
-    {
-      "key": "settings_sealed_packs_label",
-      "text": "Pieczętuj paczki"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "Dotyczy nowych paczek z maszyny,\nwykańczacza chemicznego i od gości.\nAktywuj zapieczętowaną paczkę,\naby wybrać rozmiar i liczbę sztuk."
+      "text": "Czy dwuklik zapieczętowanej paczki ją otwiera, czy wyjmuje wszystko."
     },
     {
       "key": "settings_discard_empty_label",

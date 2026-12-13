@@ -23,8 +23,6 @@ namespace ArtisanWorkshop
         private const double NightSolverBudgetMs = 50.0;
         private static readonly ConditionalWeakTable<GameItem, GameSlotInventory> ManualSlots =
             new ConditionalWeakTable<GameItem, GameSlotInventory>();
-        private static readonly ConditionalWeakTable<PixelWindow, MachineryRadioButton> SealedPackToggles =
-            new ConditionalWeakTable<PixelWindow, MachineryRadioButton>();
         private static GameItem suppressedValidateMachine;
 
         private readonly GameGridInventory input;
@@ -92,21 +90,18 @@ namespace ArtisanWorkshop
         private sealed class GridStock
         {
             private readonly ShapeGroup[] groups;
-            private readonly bool sealedPack;
             private readonly bool sameSpec;
             internal readonly int[] Available;
             internal readonly GridPackingTemplates.Selection Templates;
             internal readonly GridPacking Solver;
 
-            internal GridStock(PackagingRecipe recipe, GameInventory input, List<GameItem> candidates,
-                bool sealedPack, bool sameSpec)
+            internal GridStock(PackagingRecipe recipe, GameInventory input, List<GameItem> candidates, bool sameSpec)
             {
-                this.sealedPack = sealedPack;
                 this.sameSpec = sameSpec;
                 var grouped = new Dictionary<(string Key, (string Id, string Atlas, string Sprite) Spec), ShapeGroup>();
                 foreach (GameItem item in candidates)
                 {
-                    if (item.parentInventory != input || (sealedPack ? !CanSeal(recipe, item, input) : !IsPackableItem(recipe, item)))
+                    if (item.parentInventory != input || !CanSeal(recipe, item, input))
                         continue;
                     GridShape shape = item.modifiedShape;
                     if (shape == null || shape.GetOutsideBounds() != 0 ||
@@ -197,8 +192,7 @@ namespace ArtisanWorkshop
                     if (item.parentInventory != input || !IsPackableItem(recipe, item) ||
                         (sameSpec && GetSpec(item) != group.Spec) ||
                         item.modifiedShape == null || GridPacking.ShapeKey(item.modifiedShape) != group.Key) return null;
-                    var entry = new BatchEntry(item, input, null);
-                    batch.Add(sealedPack ? entry : entry.At(placement));
+                    batch.Add(new BatchEntry(item, input, null));
                 }
                 return batch;
             }
@@ -218,8 +212,6 @@ namespace ArtisanWorkshop
                 .SetDescription(Loc.Get("machine_auto_pack_desc",
                     "勾选后，投料区放入物品、成品区腾出空位\n或电池就绪时自动触发打包。",
                     "When checked, automatically packs when items enter Input,\nOutput frees space, or power is restored."));
-            var sealedPackToggle = new MachineryRadioButton(Options.SealedPacksLabel(), Options.SealedPacks, Options.SetSealedPacks)
-                .SetDescription(Options.SealedPacksTooltip());
             var sameSpecToggle = new MachineryRadioButton(
                 Loc.Get("machine_same_spec_pack", "同规格填充", "Fill with Same Size"), false, OnSameSpecToggled)
                 .SetDescription(Loc.Get("machine_same_spec_pack_desc",
@@ -233,9 +225,9 @@ namespace ArtisanWorkshop
             var blockPackagedInputToggle = new MachineryRadioButton(
                 Loc.Get("machine_block_packaged_input", "禁止包装投料", "Block Packaged Input"), false, OnBlockPackagedInputToggled)
                 .SetDescription(Loc.Get("machine_block_packaged_input_desc",
-                    "勾选后，投料区拒收普通包和密封包。\n需要回投合包时可关闭。",
-                    "When checked, Input rejects regular and sealed packs.\nUncheck to feed packs back in for merging."));
-            var controls = MachineryStack.Vertical(button, autoPackToggle, sealedPackToggle, sameSpecToggle,
+                    "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
+                    "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents."));
+            var controls = MachineryStack.Vertical(button, autoPackToggle, sameSpecToggle,
                 fullPackToggle, blockPackagedInputToggle)
                 .SetAlign(MachineryStack.Align.Start);
             var inputPanel = MachineHelper.Panel(Loc.Get("machine_panel_input", "投料", "Input"), input, "storage");
@@ -247,8 +239,6 @@ namespace ArtisanWorkshop
                 new MachineryIntake(MachineryStack.Vertical(manual, changelogButton)), "note");
             var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
-            SealedPackToggles.Add(window, sealedPackToggle);
-            window.openCallback += () => sealedPackToggle.SetOn(Options.SealedPacks);
             window.openCallback += () => PackagingChangeNotice.Show(window);
             changelogButton.SetCallback(() => PackagingChangeNotice.Show(window, requested: true));
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
@@ -319,17 +309,6 @@ namespace ArtisanWorkshop
                 {
                     if (!Options.HardcorePackingActive) powerPanel.SetHidden(battery.childItem == null);
                 };
-            }
-        }
-
-        internal static void SyncVisibleSealedPackToggles(bool on)
-        {
-            var visibleWindows = WindowsHandler.current?.visibleWindows;
-            if (visibleWindows == null) return;
-            foreach (var window in visibleWindows)
-            {
-                if (SealedPackToggles.TryGetValue(window, out var toggle))
-                    toggle.SetOn(on);
             }
         }
 
@@ -570,7 +549,7 @@ namespace ArtisanWorkshop
             var timing = new TransferTiming();
             var produced = new Dictionary<string, int>();
             List<GameItem> candidates = null;
-            var stocks = new Dictionary<(PackagingRecipe Recipe, bool Sealed), GridStock>();
+            var stocks = new Dictionary<PackagingRecipe, GridStock>();
             int revision = inputRevision;
             syncPacking = true;
             try
@@ -605,6 +584,8 @@ namespace ArtisanWorkshop
                         GridPacking.Placement[] layout = null;
                         long selectionStarted = Stopwatch.GetTimestamp();
                         bool useSealed = recipe.ProducesSealedPack;
+                        // A recipe that seals has no other output.
+                        if (recipe.SupportsSealed && !useSealed) continue;
                         if (useSealed && (!fullPack || !recipe.UsesGridPacking))
                         {
                             batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity,
@@ -613,12 +594,11 @@ namespace ArtisanWorkshop
                         }
                         else if (recipe.UsesGridPacking)
                         {
-                            var stockKey = (recipe, useSealed);
-                            bool requireSameSpec = useSealed && sameSpec;
-                            if (!stocks.TryGetValue(stockKey, out stock))
+                            bool requireSameSpec = sameSpec;
+                            if (!stocks.TryGetValue(recipe, out stock))
                             {
-                                stock = new GridStock(recipe, input, candidates, useSealed, requireSameSpec);
-                                stocks.Add(stockKey, stock);
+                                stock = new GridStock(recipe, input, candidates, requireSameSpec);
+                                stocks.Add(recipe, stock);
                             }
                             IEnumerable<GridPacking.Placement[]> search = null;
                             if (requireSameSpec)
@@ -659,13 +639,12 @@ namespace ArtisanWorkshop
                         }
                         else
                         {
-                            if (recipe.SourceContainerId == null && recipe.Count > candidates.Count) continue;
+                            if (recipe.Count > candidates.Count) continue;
                             batch = CollectBatch(recipe, candidates);
                         }
 
                         layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
                         if (batch == null) continue;
-                        if (useSealed != recipe.ProducesSealedPack) break;
                         if (!HasPower()) break;
                         long transferStarted = Stopwatch.GetTimestamp();
                         packed = useSealed ? PackSealedBatch(recipe, batch, ref timing) : PackBatch(recipe, batch, ref timing);
@@ -731,7 +710,7 @@ namespace ArtisanWorkshop
             float maxFrame = 0;
             var produced = new Dictionary<string, int>();
             List<GameItem> candidates = null;
-            var stocks = new Dictionary<(PackagingRecipe Recipe, bool Sealed), GridStock>();
+            var stocks = new Dictionary<PackagingRecipe, GridStock>();
             int revision = inputRevision;
             try
             {
@@ -768,6 +747,8 @@ namespace ArtisanWorkshop
                         GridPacking.Placement[] layout = null;
                         long selectionStarted = Stopwatch.GetTimestamp();
                         bool useSealed = recipe.ProducesSealedPack;
+                        // A recipe that seals has no other output.
+                        if (recipe.SupportsSealed && !useSealed) continue;
                         if (useSealed && (!fullPack || !recipe.UsesGridPacking))
                         {
                             batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity,
@@ -776,12 +757,11 @@ namespace ArtisanWorkshop
                         }
                         else if (recipe.UsesGridPacking)
                         {
-                            var stockKey = (recipe, useSealed);
-                            bool requireSameSpec = useSealed && sameSpec;
-                            if (!stocks.TryGetValue(stockKey, out stock))
+                            bool requireSameSpec = sameSpec;
+                            if (!stocks.TryGetValue(recipe, out stock))
                             {
-                                stock = new GridStock(recipe, input, candidates, useSealed, requireSameSpec);
-                                stocks.Add(stockKey, stock);
+                                stock = new GridStock(recipe, input, candidates, requireSameSpec);
+                                stocks.Add(recipe, stock);
                             }
                             IEnumerable<GridPacking.Placement[]> search = null;
                             if (requireSameSpec)
@@ -819,13 +799,12 @@ namespace ArtisanWorkshop
                         }
                         else
                         {
-                            if (recipe.SourceContainerId == null && recipe.Count > candidates.Count) continue;
+                            if (recipe.Count > candidates.Count) continue;
                             batch = CollectBatch(recipe, candidates);
                         }
 
                         layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
                         if (batch == null) continue;
-                        if (useSealed != recipe.ProducesSealedPack) break;
                         if (!HasPower()) yield break;
                         long transferStarted = Stopwatch.GetTimestamp();
                         packed = useSealed ? PackSealedBatch(recipe, batch, ref timing) : PackBatch(recipe, batch, ref timing);
@@ -903,66 +882,10 @@ namespace ArtisanWorkshop
 
         private List<BatchEntry> CollectBatch(PackagingRecipe recipe, List<GameItem> candidates)
         {
-            if (recipe.SourceContainerId == null)
-            {
-                var direct = new List<BatchEntry>(recipe.Count);
-                foreach (GameItem item in candidates)
-                {
-                    if (item.parentInventory != input || !IsPackableItem(recipe, item)) continue;
-                    direct.Add(new BatchEntry(item, item.parentInventory, null));
-                    if (direct.Count == recipe.Count) return direct;
-                }
-                return null;
-            }
-
-            var containers = new List<(GameItem container, List<GameItem> items, int order)>();
-            var loose = new List<GameItem>();
-            int totalAvailable = 0;
-            int order = 0;
-
-            foreach (GameItem candidate in candidates)
-            {
-                if (candidate.parentInventory != input || !GeneralHelper.IsItemOwned(candidate)) continue;
-                if (recipe.MatchesSourceContainer(candidate))
-                {
-                    var items = new List<GameItem>();
-                    foreach (GameItem child in GraphUtils.FindAllChildrenType<GameItem>(candidate))
-                    {
-                        if (IsPackableItem(recipe, child)) items.Add(child);
-                    }
-                    if (items.Count > 0)
-                    {
-                        containers.Add((candidate, items, order++));
-                        totalAvailable += items.Count;
-                    }
-                }
-                else if (IsPackableItem(recipe, candidate))
-                {
-                    loose.Add(candidate);
-                    totalAvailable++;
-                }
-            }
-
-            if (totalAvailable < recipe.Count) return null;
-
-            // Empty smaller source containers first so partially filled vials/kits are cleared and destroyed cleanly.
-            containers.Sort((a, b) =>
-            {
-                int cmp = a.items.Count.CompareTo(b.items.Count);
-                return cmp != 0 ? cmp : a.order.CompareTo(b.order);
-            });
-
             var batch = new List<BatchEntry>(recipe.Count);
-            foreach (var entry in containers)
+            foreach (GameItem item in candidates)
             {
-                foreach (GameItem child in entry.items)
-                {
-                    batch.Add(new BatchEntry(child, child.parentInventory, entry.container));
-                    if (batch.Count == recipe.Count) return batch;
-                }
-            }
-            foreach (GameItem item in loose)
-            {
+                if (item.parentInventory != input || !IsPackableItem(recipe, item)) continue;
                 batch.Add(new BatchEntry(item, item.parentInventory, null));
                 if (batch.Count == recipe.Count) return batch;
             }
@@ -1010,14 +933,13 @@ namespace ArtisanWorkshop
                 }
 
                 PackItemUse.TryGetContents(pack, out GameInventory contents);
-                if (recipe.UsesGridPacking && contents == null) return false;
                 if (recipe.UsesNativeOutput && contents == null)
                 {
                     var grids = GraphUtils.FindAllChildrenType<GameGridInventory>(pack);
                     if (grids.Count == 1) contents = grids[0];
                 }
-                bool planned = recipe.UsesGridPacking;
-                if (!planned && contents is GameGridInventory grid)
+                bool planned = false;
+                if (contents is GameGridInventory grid)
                 {
                     long start = Stopwatch.GetTimestamp();
                     planned = PlanFixedBatch(recipe, batch, grid);

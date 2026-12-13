@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "Wejście odrzuca zwykłe i zapieczętowane paczki.\nOdznacz, aby włożyć paczki do scalenia."
+      "text": "Wejście odrzuca paczki.\nOdznacz, aby włożyć paczki do scalenia."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Zaktualizowano pakowanie\n\nW oknie paczki jest teraz opcja „Wyjmij wszystko”. Włącz „Rozpakowywanie dwuklikiem”, aby opróżniać zapieczętowane paczki dwuklikiem. Ilość nadal można wybrać z menu kontekstowego.\n\nJedna sztuka wystarczy do zrobienia paczki. Niepełne paczki można uzupełniać na wyjściu. Każda maszyna ma opcje „Wydawaj pełne paczki” i „Blokuj paczki na wejściu”."
+      "text": "Zaktualizowano pakowanie\n\nDwa dawne rodzaje paczek połączono i działają teraz tak samo. Domyślnie dwuklik paczki albo „Otwórz” w menu kontekstowym pozwala wyjmować i dokładać przedmioty, jak w skrzynce. Paczkę można też uzupełnić, upuszczając na nią przedmioty pasujące do receptury.\n\n„Aktywuj” wyjmuje jedną sztukę. „Rozładuj” wyjmuje wszystko, co mieści się w ekwipunku, a reszta zostaje w paczce. Działanie dwukliku wybierzesz w ustawieniu „Dwuklik paczki”."
     },
     {
       "key": "machine_packaging_change_reason",
@@ -133,42 +133,6 @@
     {
       "key": "ui_sealed_cells",
       "text": "Pola"
-    },
-    {
-      "key": "ui_sealed_take",
-      "text": "Wyjmij"
-    },
-    {
-      "key": "ui_sealed_take_all",
-      "text": "Wyjmij wszystko"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "XL"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "Duży"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "Średni"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "Mały"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "Drobny"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Katalog"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Hydroponika"
     },
     {
       "key": "ui_workshop_craft",
@@ -209,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Zawiera kradzione towary (maks. uwaga: {0}%)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Zapieczętowana zawartość ({0}): {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

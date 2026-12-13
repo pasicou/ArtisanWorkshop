@@ -365,7 +365,7 @@ namespace ArtisanWorkshop
 
         internal static void Uninstall()
         {
-            CloseWithdrawal();
+            DropPackViews();
             var patches = harmony;
             harmony = null;
             patches?.UnpatchAll(PatchId);
@@ -381,9 +381,9 @@ namespace ArtisanWorkshop
         internal static void InitSealedItem(GameItem pack)
         {
             pack.activateDefault = false;
-            pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
-            pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
-            pack.onActivateSlotItemFunc = (item, _, __) => ActivateWithdrawal(item);
+            pack.mayActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
+            pack.canActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
+            pack.onActivateSlotItemFunc = (item, _, __) => TakeOneFromPack(item);
         }
 
         internal static bool IsRegisteredSealedId(string id) =>
@@ -1095,16 +1095,18 @@ namespace ArtisanWorkshop
             };
         }
 
-        internal static bool CanUnpack(GameItem pack) => TryGetUnpackablePayload(pack, out _);
+        private static bool TryGetUnpackablePayload(GameItem pack, out SealedPayload payload) =>
+            TryGetOpenablePayload(pack, out payload) && payload.TotalItemCount() > 0;
 
-        private static bool TryGetUnpackablePayload(GameItem pack, out SealedPayload payload)
+        // A pack saved while its window stood open and empty can be opened again.
+        private static bool TryGetOpenablePayload(GameItem pack, out SealedPayload payload)
         {
             payload = null;
             return ModEntry.Enabled && !SaveManager.IsDecoding && !unpacking && pack != null &&
                 !(pack is GameItemElement element && element.IsDestroyed()) &&
                 !pack.forceDisableActivate && pack.parentInventory != null &&
                 GeneralHelper.IsItemEffectivelyOwned(pack) &&
-                TryGetPayload(pack, out payload) && payload.TotalItemCount() > 0;
+                TryGetPayload(pack, out payload);
         }
 
         private static bool TryWithdraw(GameItem pack, SealedPayload payload,
@@ -2573,13 +2575,36 @@ namespace ArtisanWorkshop
             }
             string summary = string.Join(cjk ? "，" : ", ", parts);
 
+            // How full the pack is rides on the same line: "name ×9/9" for one kind of item,
+            // the total against the capacity after several kinds.
+            var recipe = PackagingRecipe.FindByOutputId(item.identifier);
+            if (recipe != null && TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false))
+            {
+                int capacity = recipe.SealedCapacity;
+                int each = 0;
+                foreach (var entry in payload.Entries)
+                {
+                    if (entry.Quantity <= 0) continue;
+                    int cost = EntryCapacity(recipe, entry, allowFactory: false);
+                    if (each == 0) each = cost;
+                    else if (each != cost) each = -1;
+                }
+                if (parts.Count == 1 && each > 0)
+                    summary += "/" + capacity / each;
+                else if (!recipe.UsesGridPacking)
+                    summary += cjk ? $"（{total}/{capacity}）" : $" ({total}/{capacity})";
+                else
+                {
+                    string cells = Loc.Get("ui_sealed_cells", "占格", "Cells");
+                    summary += cjk ? $"（{cells} {used}/{capacity}）" : $" ({cells} {used}/{capacity})";
+                }
+            }
+
             // The game's own name for the purity of a chemical product, in every language it has.
             if (packGrade != null)
                 builder.AddLine(LocHelper.GetLocalizedMechanic("item_feature_category_chemical_purity") +
                     (cjk ? "：" : ": ") + packGrade, color: RenderHandler.ColorPalette.LightCyan);
-            builder.AddLine(Loc.Format("tooltip_sealed_contents", "内含（共 {0} 件）：{1}",
-                "Sealed contents ({0}): {1}", total, summary),
-                color: RenderHandler.ColorPalette.LightCyan);
+            builder.AddLine(summary, color: RenderHandler.ColorPalette.LightCyan);
         }
 
         private static string DescribeEntryPurity(SealedEntry entry)

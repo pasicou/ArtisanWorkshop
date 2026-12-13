@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "La entrada rechaza paquetes normales y sellados.\nDesmarca para volver a introducir paquetes y combinarlos."
+      "text": "La entrada rechaza paquetes.\nDesmarca para volver a introducir paquetes y combinarlos."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Embalaje actualizado\n\nLa ventana de extracción ahora tiene «Sacar todo». Activa «Doble clic para desempaquetar» para vaciar un paquete sellado con doble clic. Desde el menú contextual aún puedes elegir la cantidad.\n\nPuedes crear un paquete sellado con un solo artículo y rellenar paquetes parciales en la salida. Cada máquina tiene las opciones «Salida de paquetes llenos» y «Bloquear paquetes en la entrada»."
+      "text": "Embalaje actualizado\n\nLos dos tipos de paquete anteriores se han unificado y ahora funcionan igual. Por defecto, haz doble clic en un paquete o elige «Abrir» en el menú contextual para sacar o añadir artículos, como en una caja. También puedes rellenar un paquete soltando sobre él artículos de su receta.\n\n«Activar» saca un artículo. «Descargar» saca todos los que caben en el inventario y deja el resto dentro. Elige qué hace el doble clic en el ajuste «Doble clic en un paquete»."
     },
     {
       "key": "machine_packaging_change_reason",
@@ -133,42 +133,6 @@
     {
       "key": "ui_sealed_cells",
       "text": "Casillas"
-    },
-    {
-      "key": "ui_sealed_take",
-      "text": "Sacar"
-    },
-    {
-      "key": "ui_sealed_take_all",
-      "text": "Sacar todo"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "XL"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "Grande"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "Mediano"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "Pequeño"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "Muy pequeño"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Catálogo"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Hidroponía"
     },
     {
       "key": "ui_workshop_craft",
@@ -209,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Contiene artículos robados (riesgo máx.: {0} %)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Contenido sellado ({0}): {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

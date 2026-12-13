@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins, ordinaires ou scellés. S’applique immédiatement."
+      "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins. S’applique immédiatement."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -67,20 +67,36 @@
       "text": "Permet d'agrandir le réservoir du SRC jusqu'à 50 L avec de la ferraille ou des lingots de métal. Les réservoirs déjà agrandis gardent leur capacité. Menu principal : au chargement ; en partie, nécessite {0}."
     },
     {
-      "key": "settings_double_click_label",
-      "text": "Double-clic pour déballer"
+      "key": "settings_double_click_choice_label",
+      "text": "Double-clic sur un colis"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "L’ouvrir"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Le déballer"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "Ajouts de l’atelier"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Emballage"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Calcul des prix"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Optimisation"
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Double-cliquez sur un colis scellé pour tout retirer. Le menu contextuel permet toujours d’ouvrir la fenêtre de retrait. Les nouveaux colis ordinaires se vident à l’activation. Les colis ordinaires existants gardent leur comportement. Effet immédiat."
-    },
-    {
-      "key": "settings_sealed_packs_label",
-      "text": "Sceller les colis"
-    },
-    {
-      "key": "settings_sealed_packs_tip",
-      "text": "S’applique aux nouveaux colis de la machine,\ndu poste de finition et des visiteurs.\nActivez un colis scellé pour choisir le format\net la quantité."
+      "text": "Le double-clic sur un colis scellé l’ouvre ou en retire tout."
     },
     {
       "key": "settings_discard_empty_label",

@@ -36,38 +36,16 @@ namespace ArtisanWorkshop
             harmony = null;
         }
 
-        internal static void SyncContainerBlendable(GameItem pack, GameInventory contents)
-        {
-            if (pack == null || contents == null) return;
-            bool hasBlendable = false;
-            foreach (GameItem child in contents.childItems)
-            {
-                if (child != null && child.IsTag(ChemicalHelper.BLENDABLE_TAG))
-                {
-                    hasBlendable = true;
-                    break;
-                }
-            }
-            if (hasBlendable)
-            {
-                if (!pack.IsTag(ChemicalHelper.BLENDABLE_TAG))
-                    pack.EnableTag(ChemicalHelper.BLENDABLE_TAG);
-            }
-            else if (pack.IsTag(ChemicalHelper.BLENDABLE_TAG))
-            {
-                pack.DisableTag(ChemicalHelper.BLENDABLE_TAG);
-            }
-        }
-
         internal static void SyncStorePacks()
         {
             if (!ModEntry.Enabled || !PlayerStore.HasInstance || EmporiumEntry.Instance == null) return;
             foreach (GameItem item in PlayerStore.Instance.FindAllItem(isOwn: false))
             {
                 if (item == null) continue;
-                if (PackItemUse.TryGetContents(item, out var contents))
+                if (PackItemUse.TryGetContents(item, out _))
                 {
-                    SyncContainerBlendable(item, contents);
+                    // A pack that is still a container is no blender input, whatever an older version marked.
+                    if (item.IsTag(ChemicalHelper.BLENDABLE_TAG)) item.DisableTag(ChemicalHelper.BLENDABLE_TAG);
                 }
                 else if (SealedPacks.TryGetPayload(item, out var payload))
                 {
@@ -93,12 +71,6 @@ namespace ArtisanWorkshop
         internal static bool IsBlendablePack(GameItem item)
         {
             if (item == null) return false;
-            if (PackItemUse.TryGetContents(item, out var contents))
-            {
-                foreach (GameItem child in contents.childItems)
-                    if (child != null && child.IsTag(ChemicalHelper.BLENDABLE_TAG)) return true;
-                return false;
-            }
             if (SealedPacks.TryGetPayload(item, out var payload))
             {
                 var parts = new List<(string, int)>();
@@ -133,29 +105,11 @@ namespace ArtisanWorkshop
 
         private static bool BlendPackInto(GameItem __0, GameItem __1, int __2)
         {
-            if (!ModEntry.Enabled || __0 == null || __1 == null || !MachinePackInput.TryRead(__0, out var input))
+            if (!ModEntry.Enabled || __0 == null || __1 == null || !MachinePackInput.TryRead(__0, out _))
                 return true;
-            if (input.Contents != null)
-                BlendContainerPack(__0, input.Contents, __1, __2);
-            else if (MachinePackInput.TryOpen(__0, out var sealedInput))
+            if (MachinePackInput.TryOpen(__0, out var sealedInput))
                 BlendSealedPack(sealedInput, __1, __2);
             return false;
-        }
-
-        private static void BlendContainerPack(GameItem pack, GameInventory contents, GameItem liquidContainer, int loss)
-        {
-            foreach (GameItem child in new List<GameItem>(contents.childItems))
-            {
-                if (WaterHelper.IsFull(liquidContainer)) break;
-                if (child != null && child.IsTag(ChemicalHelper.BLENDABLE_TAG))
-                    ChemicalHelper.BlendInto(child, liquidContainer, loss);
-            }
-
-            SyncContainerBlendable(pack, contents);
-            if (contents.childItems.Count == 0 && Options.DiscardEmptyPacks)
-                pack.Destroy();
-            else
-                pack.Validate();
         }
 
         private static void BlendSealedPack(MachinePackInput input, GameItem liquidContainer, int loss)

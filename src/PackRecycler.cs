@@ -221,7 +221,7 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled || SaveManager.IsDecoding || __0 == null ||
                 !SealedPacks.IsRegisteredSealedId(__0.identifier)) return true;
             __result = GeneralHelper.IsItemOwned(__0) && MachinePackInput.TryRead(__0, out var pack) &&
-                pack.Any(_ => false, entry => FindStoredRecipe(entry) != null);
+                pack.Any(entry => FindStoredRecipe(entry) != null);
             return false;
         }
 

@@ -117,6 +117,7 @@ namespace ArtisanWorkshop
             if (BuyerProbes.Count == 0) return;
             var sets = new List<BuyerProbeSet>(BuyerProbes.Values);
             BuyerProbes.Clear();
+            if (ModEntry.Quitting) return;
             foreach (var set in sets)
                 foreach (var probe in set.Items)
                     if (probe != null) DestroyBuyerProbe(probe);
