@@ -107,8 +107,6 @@ namespace ArtisanWorkshop
 
                 bool canUseSealed = CanUsePackedInputs;
                 return pack.Any(
-                    child => (child.IsID(Ore) || child.IsID(Scrap) || child.IsID(Junk)) &&
-                        native.InvokeAllReduce(child, inventory, InvokeFuncExtensions.BoolReduceOR),
                     entry => canUseSealed && (IsLooseMaterial(entry, Ore) || IsLooseMaterial(entry, Scrap) ||
                         (IsLooseMaterial(entry, Junk) && MachineHelper.GetBodyStorage(__result, 1) is GameInventory modules &&
                          MachineFurnace.HaveJunkModule(modules))));

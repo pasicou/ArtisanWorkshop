@@ -123,22 +123,9 @@ namespace ArtisanWorkshop
                 return (used, recipe.SealedCapacity);
             }
 
-            if (!recipe.UsesGridPacking) return (inventory.childItems.Count, recipe.Count);
-            if (!(inventory is GameGridInventory grid) || grid.inventoryShape == null) return null;
-
-            GridShape shape = grid.inventoryShape;
-            int capacity = 0;
-            for (int y = 0; y < shape.height; y++)
-                for (int x = 0; x < shape.width; x++)
-                    if (shape.Get(x, y) == 0) capacity++;
-
-            int occupied = 0;
-            foreach (GameItem child in inventory.childItems)
-            {
-                if (child?.modifiedShape == null) return null;
-                occupied += GridPacking.GetArea(child.modifiedShape);
-            }
-            return (occupied, capacity);
+            // Only packs counted by items are still containers.
+            if (recipe.UsesGridPacking) return null;
+            return (inventory.childItems.Count, recipe.Count);
         }
 
         private static IReadOnlyDictionary<string, long> ReadInventory(GameInventory inventory)

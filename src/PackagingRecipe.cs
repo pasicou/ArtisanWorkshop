@@ -364,18 +364,19 @@ namespace ArtisanWorkshop
             pack.shortDescription = Loc.Get("item_pack_desc", "可打开取出里面的物品。", "Open to remove the contents.");
             pack.unitValue = 0L;
             ContainerHelper.InitContainerItem(contents, pack);
-            contents.mayInventoryAddItemFunc += (item, _) => Matches(item) && GeneralHelper.IsItemOwned(pack, item);
+            // An old container pack of a recipe that seals gives its items out and takes none in.
+            contents.mayInventoryAddItemFunc += (item, inventory) =>
+                (!SupportsSealed || SaveManager.IsDecoding || ReferenceEquals(item.parentInventory, inventory)) &&
+                Matches(item) && GeneralHelper.IsItemOwned(pack, item);
             contents.onSlotAddItemEndFunc += (_, inventory, __) =>
             {
                 if (SaveManager.IsDecoding) return;
                 if (!pack.IsTag(ContainerHelper.PRE_CONTAINER_TAG)) ApplyFilledPackMetadata(pack);
-                PackBlender.SyncContainerBlendable(pack, inventory);
                 pack.Validate();
             };
             contents.onSlotRemoveItemEndFunc += (_, inventory, __) =>
             {
                 if (SaveManager.IsDecoding) return;
-                PackBlender.SyncContainerBlendable(pack, inventory);
                 pack.Validate();
                 if (inventory.childItems.Count == 0 && PlayerStore.HasInstance)
                     ModHelper.StartCoroutine(ModEntry.Id,
