@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "When checked, Input rejects regular and sealed packs.\nUncheck to feed packs back in for merging."
+      "text": "When checked, Input rejects packs.\nUncheck to feed packs back in for merging."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Packaging updated\n\nThe sealed pack window now has Take All. With Double-Click to Unpack enabled, double-click a sealed pack to empty it. Right-click and select Activate to choose a quantity.\n\nOne item can start a sealed pack, and partial packs can be refilled in Output. Each machine has Full Pack Output and Block Packaged Input options."
+      "text": "Packaging updated\n\nA sealed pack now opens like a box: double-click it, or right-click and select Open, then take items out or put them in. Activate takes one item out, Unload takes all, and an item dropped on a pack joins it.\n\nThe machine makes sealed packs only, and older regular packs turn into sealed packs on load. Choose what a double click does under Double-Click a Pack in the settings."
     },
     {
       "key": "machine_packaging_change_reason",

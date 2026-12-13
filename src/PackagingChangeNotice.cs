@@ -28,8 +28,8 @@ namespace ArtisanWorkshop
 
             var store = PlayerStore.Instance;
             string body = Loc.Get("machine_packaging_change_notice",
-                "包装已更新\n\n取货窗新增「全部取出」。开启「双击拆包」后，双击密封包即可直接取尽，右键「激活」仍可开窗选数量。\n\n新密封包一件即可成包，半包放在成品区可以补货。打包机还可单独开启「满包出货」和「禁止包装投料」。",
-                "Packaging updated\n\nThe sealed pack window now has Take All. With Double-Click to Unpack enabled, double-click a sealed pack to empty it. Right-click and select Activate to choose a quantity.\n\nOne item can start a sealed pack, and partial packs can be refilled in Output. Each machine has Full Pack Output and Block Packaged Input options.");
+                "包装已更新\n\n密封包可以像箱子一样打开：双击或右键「打开」后逐件取放。右键「激活」取出一件，「卸载」全部取出，也可把物品拖到包上加入。\n\n打包机只产出密封包，旧的普通包读档后自动转为密封包。双击的行为可在设置的「双击包装」里选择。",
+                "Packaging updated\n\nA sealed pack now opens like a box: double-click it, or right-click and select Open, then take items out or put them in. Activate takes one item out, Unload takes all, and an item dropped on a pack joins it.\n\nThe machine makes sealed packs only, and older regular packs turn into sealed packs on load. Choose what a double click does under Double-Click a Pack in the settings.");
             string reason = Loc.Get("machine_packaging_change_reason",
                 "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。",
                 "Workshop sealed packs are similar to the new beta compacted items, so sealed packs have changed quite a bit recently.");

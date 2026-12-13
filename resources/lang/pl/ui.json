@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "Wejście odrzuca zwykłe i zapieczętowane paczki.\nOdznacz, aby włożyć paczki do scalenia."
+      "text": "Wejście odrzuca paczki.\nOdznacz, aby włożyć paczki do scalenia."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Zaktualizowano pakowanie\n\nW oknie paczki jest teraz opcja „Wyjmij wszystko”. Włącz „Rozpakowywanie dwuklikiem”, aby opróżniać zapieczętowane paczki dwuklikiem. Ilość nadal można wybrać z menu kontekstowego.\n\nJedna sztuka wystarczy do zrobienia paczki. Niepełne paczki można uzupełniać na wyjściu. Każda maszyna ma opcje „Wydawaj pełne paczki” i „Blokuj paczki na wejściu”."
+      "text": "Zaktualizowano pakowanie\n\nZapieczętowaną paczkę można teraz otworzyć jak skrzynkę: dwuklikiem albo przez „Otwórz” w menu kontekstowym, a potem wyjmować i dokładać przedmioty. „Aktywuj” wyjmuje jedną sztukę, „Rozładuj” wszystko, a przedmiot upuszczony na paczkę trafia do niej.\n\nMaszyna robi tylko zapieczętowane paczki, a stare zwykłe paczki pieczętują się po wczytaniu. Działanie dwukliku wybierzesz w ustawieniu „Dwuklik paczki”."
     },
     {
       "key": "machine_packaging_change_reason",

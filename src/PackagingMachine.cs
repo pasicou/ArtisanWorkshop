@@ -225,8 +225,8 @@ namespace ArtisanWorkshop
             var blockPackagedInputToggle = new MachineryRadioButton(
                 Loc.Get("machine_block_packaged_input", "禁止包装投料", "Block Packaged Input"), false, OnBlockPackagedInputToggled)
                 .SetDescription(Loc.Get("machine_block_packaged_input_desc",
-                    "勾选后，投料区拒收普通包和密封包。\n需要回投合包时可关闭。",
-                    "When checked, Input rejects regular and sealed packs.\nUncheck to feed packs back in for merging."));
+                    "勾选后，投料区拒收包装。\n需要回投合包时可关闭。",
+                    "When checked, Input rejects packs.\nUncheck to feed packs back in for merging."));
             var controls = MachineryStack.Vertical(button, autoPackToggle, sameSpecToggle,
                 fullPackToggle, blockPackagedInputToggle)
                 .SetAlign(MachineryStack.Align.Start);

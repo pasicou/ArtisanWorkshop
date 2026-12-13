@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis mixtes ordinaires exigent 90 % de remplissage. Les colis scellés comptent les cases occupées.\n\nLes deux emballages contiennent 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots.",
+          "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1579,7 +1579,7 @@
         {
           "type": "text",
           "id": "st_1",
-          "text": "· Double-clic pour déballer (Désactivé)",
+          "text": "· Double-clic sur un colis (L’ouvrir)",
           "style": "section",
           "x": 36,
           "y": 125.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Les colis classiques ouvrent une fenêtre pour retirer les articles un par un.\nUne fois activé, les nouveaux colis libèrent tout au double-clic ; les anciens restent inchangés. Si le colis reste fermé, libérez de l'espace.",
+          "text": "Le double-clic ouvre le colis pour retirer ou ajouter des articles. Activer en retire un, Décharger les retire tous.\nAvec « Le déballer », le double-clic retire tout. Si le colis reste, libérez de l’espace.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Supprime automatiquement le colis vide après le retrait du dernier article.\nDésactivez pour réutiliser les colis vides.",
+          "text": "Un colis scellé vidé est toujours supprimé.\nCe réglage ne concerne que les colis encore conteneurs, comme ceux de billets de loterie.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Sceller les colis (Activé)",
+          "text": "· Colis scellés",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Sous l’emballage automatique. Un article suffit pour sceller un colis. Complétez un colis entamé en sortie. Activez-le pour choisir le format et la quantité. Le réglage de format limite le remplissage aux articles correspondants.",
+          "text": "La machine ne produit que des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite aux articles correspondants. Les anciens colis ordinaires deviennent scellés au chargement.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

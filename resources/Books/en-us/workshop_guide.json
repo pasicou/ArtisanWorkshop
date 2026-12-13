@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nRegular mixed packs need 90% fill. Sealed packs count occupied cells.\n\nBoth pack types hold 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots.",
+          "text": "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and the like count occupied cells. With Full Pack Output they need 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1579,7 +1579,7 @@
         {
           "type": "text",
           "id": "st_1",
-          "text": "· Double-Click to Unpack New Packs (Off)",
+          "text": "· Double-Click a Pack (Open It)",
           "style": "section",
           "x": 36,
           "y": 125.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Regular packs open a window for taking items out one by one.\nWhen enabled, newly created container packs empty all contents on double-click while older packs keep their original behavior. If a pack stays put, free up inventory space and try again.",
+          "text": "A double click opens a pack to take items out or put them in. Activate takes one out, Unload takes all.\nWith Unpack It, a double click takes everything out. If the pack stays put, free up inventory space and try again.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Automatically clears empty workshop packs after the last item is taken or used.\nTurn off to keep empty packs for reuse.",
+          "text": "An emptied sealed pack is always cleared.\nThis setting only affects packs that are still containers, such as lottery ticket packs.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Seal Packs (On)",
+          "text": "· Sealed Packs",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Switch below Auto Pack. One item starts a sealed pack. Refill partial packs in Output. Activate to choose a size and quantity. Same Size Filling limits grid refills to matching items.",
+          "text": "The machine makes sealed packs only. Refill partial packs in Output or drop items on a pack. Fill with Same Size limits grid refills to matching items. Old regular packs become sealed on load.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,

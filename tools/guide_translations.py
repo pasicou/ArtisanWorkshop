@@ -56,9 +56,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "固定件数与混装",
             "qs_b2": (
-                "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n"
-                "鲜肉、鱼片等普通混装包须填满至少 90%。密封包按实占格算容量。\n\n"
-                "普通包和密封包的工业容量相同。螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。"
+                "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n鲜肉、鱼片等按格装的包按实占格算容量；开启「满包出货」后须排满至少 90%。\n\n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。"
             ),
             "qs_h3": "容器投料与合成",
             "qs_b3": (
@@ -67,17 +65,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。",
             "st_op_h": "操作方式",
-            "st_1": "· 新包装双击拆包（默认关闭）",
+            "st_1": "· 双击包装（默认打开包装）",
             "st_1b": (
-                "普通包装可打开窗口逐件取货。\n"
-                "开启后，此后新产出的容器包装改为双击直接取出全部物品；已有旧包保持各自原来的拆包方式。"
-                "若双击后包装仍在，说明附近库存空间不足，腾出空位再试即可。"
+                "双击打开包装，可逐件取放；右键「激活」取出一件，「卸载」全部取出。\n改为「拆开包装」后，双击直接取出全部物品。若包装仍在，说明附近库存空间不足，腾出空位再试即可。"
             ),
             "st_2": "· 取空后销毁包装（默认开启）",
-            "st_2b": "取出或用完最后一件物品后，自动清理空包装。\n想留着空包反复装货时可关闭。",
+            "st_2b": "取空的密封包总会清理。\n此项只影响彩票包这类仍是普通容器的包装。",
             "st_opt_h": "优化项",
-            "st_3": "· 密封包装（默认开启）",
-            "st_3b": "在「自动打包」下方切换。密封包一件即可成包。将半包放在成品区可补货，激活可选规格和数量。开启「同规格填充」后，按格密封包按同款同规格补货。",
+            "st_3": "· 密封包装",
+            "st_3b": "打包机只产出密封包。半包放在成品区可补货，也可把物品拖到包上。开启「同规格填充」后，按格的包只补同款同规格。旧版普通包读档后自动转为密封包。",
             "st_4": "· 容器悬停估价（默认关闭 · 优化项）",
             "st_4b": "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。",
             "st_5": "· 容器按需估价（默认关闭 · 优化项）",
@@ -199,9 +195,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Fixed & Mixed Packing",
             "qs_b2": (
-                "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\n"
-                "Regular mixed packs need 90% fill. Sealed packs count occupied cells.\n\n"
-                "Both pack types hold 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
+                "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and the like count occupied cells. With Full Pack Output they need 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
             ),
             "qs_h3": "Container Input & Crafting",
             "qs_b3": (
@@ -211,17 +205,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.",
             "st_op_h": "Controls",
-            "st_1": "· Double-Click to Unpack New Packs (Off)",
+            "st_1": "· Double-Click a Pack (Open It)",
             "st_1b": (
-                "Regular packs open a window for taking items out one by one.\n"
-                "When enabled, newly created container packs empty all contents on double-click while older packs keep their original behavior. "
-                "If a pack stays put, free up inventory space and try again."
+                "A double click opens a pack to take items out or put them in. Activate takes one out, Unload takes all.\nWith Unpack It, a double click takes everything out. If the pack stays put, free up inventory space and try again."
             ),
             "st_2": "· Discard Empty Packs (On)",
-            "st_2b": "Automatically clears empty workshop packs after the last item is taken or used.\nTurn off to keep empty packs for reuse.",
+            "st_2b": "An emptied sealed pack is always cleared.\nThis setting only affects packs that are still containers, such as lottery ticket packs.",
             "st_opt_h": "Performance Options",
-            "st_3": "· Seal Packs (On)",
-            "st_3b": "Switch below Auto Pack. One item starts a sealed pack. Refill partial packs in Output. Activate to choose a size and quantity. Same Size Filling limits grid refills to matching items.",
+            "st_3": "· Sealed Packs",
+            "st_3b": "The machine makes sealed packs only. Refill partial packs in Output or drop items on a pack. Fill with Same Size limits grid refills to matching items. Old regular packs become sealed on load.",
             "st_4": "· Container Tooltip Values (Off · Performance)",
             "st_4b": "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers.",
             "st_5": "· Container Estimates on Demand (Off · Performance)",
@@ -342,9 +334,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Quantité fixe et assortiments",
             "qs_b2": (
-                "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\n"
-                "Les colis mixtes ordinaires exigent 90 % de remplissage. Les colis scellés comptent les cases occupées.\n\n"
-                "Les deux emballages contiennent 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots."
+                "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots."
             ),
             "qs_h3": "Contenants et assemblage",
             "qs_b3": (
@@ -354,17 +344,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer.",
             "st_op_h": "Commandes",
-            "st_1": "· Double-clic pour déballer (Désactivé)",
+            "st_1": "· Double-clic sur un colis (L’ouvrir)",
             "st_1b": (
-                "Les colis classiques ouvrent une fenêtre pour retirer les articles un par un.\n"
-                "Une fois activé, les nouveaux colis libèrent tout au double-clic ; les anciens restent inchangés. "
-                "Si le colis reste fermé, libérez de l'espace."
+                "Le double-clic ouvre le colis pour retirer ou ajouter des articles. Activer en retire un, Décharger les retire tous.\nAvec « Le déballer », le double-clic retire tout. Si le colis reste, libérez de l’espace."
             ),
             "st_2": "· Détruire les colis vides (Activé)",
-            "st_2b": "Supprime automatiquement le colis vide après le retrait du dernier article.\nDésactivez pour réutiliser les colis vides.",
+            "st_2b": "Un colis scellé vidé est toujours supprimé.\nCe réglage ne concerne que les colis encore conteneurs, comme ceux de billets de loterie.",
             "st_opt_h": "Performances",
-            "st_3": "· Sceller les colis (Activé)",
-            "st_3b": "Sous l’emballage automatique. Un article suffit pour sceller un colis. Complétez un colis entamé en sortie. Activez-le pour choisir le format et la quantité. Le réglage de format limite le remplissage aux articles correspondants.",
+            "st_3": "· Colis scellés",
+            "st_3b": "La machine ne produit que des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite aux articles correspondants. Les anciens colis ordinaires deviennent scellés au chargement.",
             "st_4": "· Cache d'estimation (Désactivé · Perf.)",
             "st_4b": "Met en cache la valeur au survol des colis, réfrigérateurs et contenants pour limiter les saccades.",
             "st_5": "· Estimation à la demande (Désactivé · Perf.)",
@@ -485,9 +473,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Feste Menge & Mischpakete",
             "qs_b2": (
-                "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\n"
-                "Normale Mischpakete brauchen 90 % Füllgrad. Versiegelte Pakete zählen belegte Felder.\n\n"
-                "Beide Packarten fassen 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren."
+                "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nPakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n\nEin Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren."
             ),
             "qs_h3": "Behälter & Kombination",
             "qs_b3": (
@@ -497,17 +483,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Optionen → Handwerkswerkstatt. Die Menüoptionen werden mit Übernehmen wirksam.",
             "st_op_h": "Steuerung",
-            "st_1": "· Doppelklick zum Auspacken (Aus)",
+            "st_1": "· Doppelklick auf ein Paket (Öffnen)",
             "st_1b": (
-                "Normale Pakete öffnen ein Fenster zum einzelnen Entnehmen.\n"
-                "Aktiviert entleeren neue Pakete alles per Doppelklick; alte bleiben unverändert. "
-                "Bleibt das Paket zu, schaffe zuerst Platz."
+                "Ein Doppelklick öffnet das Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Bleibt das Paket, schaffe zuerst Platz."
             ),
             "st_2": "· Leere Pakete entfernen (An)",
-            "st_2b": "Entfernt leere Werkstatt-Pakete nach dem letzten Artikel automatisch.\nAusschalten, um leere Pakete wiederzuverwenden.",
+            "st_2b": "Ein geleertes versiegeltes Paket wird immer entfernt.\nDiese Einstellung betrifft nur Pakete, die noch Behälter sind, etwa Lospakete.",
             "st_opt_h": "Leistungsoptionen",
-            "st_3": "· Pakete versiegeln (An)",
-            "st_3b": "Unter Auto-Verpacken. Ein Gegenstand reicht für ein versiegeltes Paket. Fülle Teilpakete in der Ausgabe auf. Beim Aktivieren wählst du Größe und Menge. Die Größeneinstellung beschränkt das Auffüllen auf passende Waren.",
+            "st_3": "· Versiegelte Pakete",
+            "st_3b": "Die Maschine stellt nur versiegelte Pakete her. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur passende Waren. Alte normale Pakete werden beim Laden versiegelt.",
             "st_4": "· Behälter-Wertcache (Aus · Leistung)",
             "st_4b": "Speichert geschätzte Werte beim Überfahren von Paketen, Kühlschränken und Behältern gegen Ruckler.",
             "st_5": "· Schätzung auf Abruf (Aus · Leistung)",
@@ -628,9 +612,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "固定個数と混載梱包",
             "qs_b2": (
-                "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n\n"
-                "通常の混載パックは90%以上で梱包します。密封パックは使用マス数で容量を計算します。\n\n"
-                "通常・密封とも、ネジ・ケーブル・印刷材は24個、電子部品・銃部品・金属くず・鉱石・ごみ・金属インゴットは12個です。"
+                "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n\n生肉や切り身などのパックは使用マス数で容量を計算します。「満杯で出荷」を有効にすると90%以上で梱包します。\n\nネジ・ケーブル・印刷材は24個、電子部品・銃部品・金属くず・鉱石・ごみ・金属インゴットは12個です。"
             ),
             "qs_h3": "容器ごと投入と合成",
             "qs_b3": (
@@ -639,17 +621,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → 設定 → 匠作工房。メニュー内の設定は「適用」で反映されます。",
             "st_op_h": "操作設定",
-            "st_1": "・新規パックをダブルクリックで一括展開（初期オフ）",
+            "st_1": "・パックをダブルクリック（初期は開く）",
             "st_1b": (
-                "通常パックはウィンドウを開いて1個ずつ取り出します。\n"
-                "オンにすると以降の容器パックはダブルクリックで全展開されます（既存パックは維持）。"
-                "展開されない時は空きスペースを確保してください。"
+                "ダブルクリックでパックを開き、1個ずつ出し入れできます。「起動する」は1個、「中身を抜く」はすべて取り出します。\n「一括展開」にするとダブルクリックで全展開します。展開されない時は空きスペースを確保してください。"
             ),
             "st_2": "・空になったパックを自動破棄（初期オン）",
-            "st_2b": "最後の1個を取り出すか使い切ると空パックを自動破棄します。\n空パックを再利用したい場合はオフにします。",
+            "st_2b": "空になった密封パックは必ず破棄されます。\nこの設定は宝くじパックなど、容器のままのパックにだけ影響します。",
             "st_opt_h": "最適化項目",
-            "st_3": "・密封包装（初期オン）",
-            "st_3b": "自動梱包の下で切り替えます。密封パックは1個から作れ、出力欄で補充できます。使用時に規格と数量を選べます。同規格の設定を有効にすると、マスを使うパックは同じ規格の品で補充します。",
+            "st_3": "・密封包装",
+            "st_3b": "作られるのは密封パックだけです。出力欄で補充でき、品をパックに重ねても入ります。「同じ規格で補充」では同じ規格の品だけ補充します。以前の通常パックは読み込み時に密封パックになります。",
             "st_4": "・容器ホバー評価の最適化（初期オフ・最適化）",
             "st_4b": "パックや冷蔵庫などのホバー時評価をキャッシュし、カーソル通過時のカクつきを減らします。",
             "st_5": "・容器のオンデマンド評価（初期オフ・最適化）",
@@ -770,9 +750,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Stała liczba i mieszane paczki",
             "qs_b2": (
-                "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\n"
-                "Zwykłe mieszane paczki wymagają 90% zapełnienia. Paczki szczelne liczą zajęte pola.\n\n"
-                "Oba rodzaje paczek mieszczą po 24 śruby, przewody lub filament, albo po 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
+                "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
             ),
             "qs_h3": "Pojemniki i łączenie",
             "qs_b3": (
@@ -782,17 +760,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Opcje → Warsztat Rzemieślniczy. Opcje menu działają po wybraniu Zastosuj.",
             "st_op_h": "Obsługa",
-            "st_1": "· Dwuklik rozpakowuje nowe paczki (Wył.)",
+            "st_1": "· Dwuklik paczki (Otwórz)",
             "st_1b": (
-                "Zwykłe paczki otwierają okno do wyjmowania po sztuce.\n"
-                "Po włączeniu nowe paczki wypakowują wszystko dwuklikiem; stare działają po dawnemu. "
-                "Jeśli paczka nie znika, zwolnij miejsce."
+                "Dwuklik otwiera paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Jeśli paczka nie znika, zwolnij miejsce."
             ),
             "st_2": "· Usuwaj puste paczki (Wł.)",
-            "st_2b": "Automatycznie usuwa pustą paczkę po wyjęciu ostatniego przedmiotu.\nWyłącz, aby zachować puste paczki.",
+            "st_2b": "Opróżniona zapieczętowana paczka zawsze znika.\nTo ustawienie dotyczy tylko paczek-pojemników, np. z losami.",
             "st_opt_h": "Wydajność",
-            "st_3": "· Pieczętuj paczki (Wł.)",
-            "st_3b": "Pod pakowaniem automatycznym. Jedna sztuka wystarczy. Uzupełniaj częściowe paczki w wyjściu. Po aktywacji wybierz rozmiar i liczbę sztuk. Ustawienie rozmiaru ogranicza uzupełnianie do pasujących rzeczy.",
+            "st_3": "· Zapieczętowane paczki",
+            "st_3b": "Maszyna robi tylko zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko pasujące rzeczy. Stare zwykłe paczki pieczętują się po wczytaniu.",
             "st_4": "· Bufor wyceny pojemników (Wył. · Wyd.)",
             "st_4b": "Zapamiętuje wycenę po najechaniu na paczki, lodówki i pojemniki, zmniejszając przycięcia.",
             "st_5": "· Wycena na żądanie (Wył. · Wyd.)",
@@ -913,9 +889,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Фиксированный счёт и сборка",
             "qs_b2": (
-                "В коробке 9 порций икры одного вида, оплодотворённой или нет. В ведре 9 цветоягод, в кучке 6 рыбных отходов.\n\n"
-                "Обычная смешанная упаковка требует 90% заполнения. Запечатанная считает занятые клетки.\n\n"
-                "Оба вида упаковок вмещают по 24 винта, провода или печатных материала либо по 12 электронных деталей, деталей оружия, металлолома, руды, мусора или слитков."
+                "В коробке 9 порций икры одного вида, оплодотворённой или нет. В ведре 9 цветоягод, в кучке 6 рыбных отходов.\n\nУпаковки с мясом, филе и подобным считают занятые клетки. При «Выдаче полных упаковок» нужно 90% заполнения.\n\nУпаковка вмещает 24 винта, провода или печатных материала либо 12 электронных деталей, деталей оружия, металлолома, руды, мусора или слитков."
             ),
             "qs_h3": "Тара и объединение",
             "qs_b3": (
@@ -925,17 +899,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Настройки → Ремесленная мастерская. Настройки меню вступают в силу после «Применить».",
             "st_op_h": "Управление",
-            "st_1": "· Двойной клик для распаковки (Выкл.)",
+            "st_1": "· Двойной щелчок по упаковке (Открыть)",
             "st_1b": (
-                "Обычные упаковки открывают окно для поштучного извлечения.\n"
-                "После включения новые упаковки полностью распаковываются по двойному клику; старые не меняются. "
-                "Если упаковка осталась — освободите место."
+                "Двойной щелчок открывает упаковку: предметы можно доставать и добавлять. «Активировать» достаёт один, «Разгрузить» — все.\nПри «Распаковать» двойной щелчок достаёт всё. Если упаковка осталась — освободите место."
             ),
             "st_2": "· Удалять пустые упаковки (Вкл.)",
-            "st_2b": "Автоматически удаляет пустую упаковку после извлечения последнего предмета.\nВыключите, чтобы сохранять тару.",
+            "st_2b": "Опустевшая запечатанная упаковка удаляется всегда.\nНастройка влияет только на упаковки-контейнеры, например с лотерейными билетами.",
             "st_opt_h": "Оптимизация",
-            "st_3": "· Запечатывать упаковки (Вкл.)",
-            "st_3b": "Под автопаковкой. Достаточно одного предмета. Пополняйте неполные упаковки в выходном отсеке. При активации выберите размер и количество. Настройка размера ограничивает пополнение подходящими предметами.",
+            "st_3": "· Запечатанные упаковки",
+            "st_3b": "Машина делает только запечатанные упаковки. Пополняйте неполные на выходе или перетаскивайте предметы на упаковку. «Дополнять тем же размером» берёт только подходящие. Старые обычные упаковки запечатываются при загрузке.",
             "st_4": "· Кэш оценки контейнеров (Выкл. · Опт.)",
             "st_4b": "Кэширует стоимость при наведении на упаковки, холодильники и контейнеры, убирая подвисания.",
             "st_5": "· Оценка по запросу (Выкл. · Опт.)",
@@ -1056,9 +1028,7 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h2": "Cantidad fija y mezcla",
             "qs_b2": (
-                "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\n"
-                "Los paquetes mixtos normales requieren el 90 %. Los sellados cuentan celdas ocupadas.\n\n"
-                "Ambos tipos admiten 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
+                "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
             ),
             "qs_h3": "Recipientes y combinación",
             "qs_b3": (
@@ -1068,17 +1038,15 @@ GUIDE_TRANSLATIONS = {
             ),
             "st_intro": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar.",
             "st_op_h": "Controles",
-            "st_1": "· Doble clic para abrir nuevos (No)",
+            "st_1": "· Doble clic en un paquete (Abrirlo)",
             "st_1b": (
-                "Los paquetes normales abren una ventana para sacar artículos de uno en uno.\n"
-                "Al activarlo, los paquetes nuevos vacían todo con doble clic; los antiguos no cambian. "
-                "Si no se abre, haz hueco en el inventario."
+                "El doble clic abre el paquete para sacar o añadir artículos. Activar saca uno, Descargar los saca todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Si no se vacía, haz hueco en el inventario."
             ),
             "st_2": "· Descartar paquetes vacíos (Sí)",
-            "st_2b": "Elimina automáticamente el paquete vacío al sacar o usar el último artículo.\nDesactívalo para reutilizar envases vacíos.",
+            "st_2b": "Un paquete sellado vacío siempre se elimina.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería.",
             "st_opt_h": "Rendimiento",
-            "st_3": "· Sellar paquetes (Sí)",
-            "st_3b": "Debajo del empaquetado automático. Basta un artículo. Rellena paquetes parciales en la salida. Al activarlos, elige tamaño y cantidad. El ajuste de tamaño limita el relleno a artículos compatibles.",
+            "st_3": "· Paquetes sellados",
+            "st_3b": "La máquina solo hace paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite los compatibles. Los paquetes normales antiguos se sellan al cargar.",
             "st_4": "· Caché de valor en contenedores (No · Rend.)",
             "st_4b": "Guarda en caché el valor al pasar el cursor sobre paquetes, neveras y contenedores para reducir tirones.",
             "st_5": "· Valoración bajo demanda (No · Rend.)",

@@ -286,8 +286,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_packing_premium_label", "整包柜台溢价", "Packed Goods Counter Premium");
 
         private static string PackingPremiumTooltip() => Loc.Get("settings_packing_premium_tip",
-            "把有内货的工坊普通包或密封包卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
-            "Adds 5% to the counter price when you sell filled Workshop container packs or sealed packs. Applies immediately.");
+            "把有内货的工坊包装卖给柜台顾客时，按原报价加价 5%。应用后立即生效。",
+            "Adds 5% to the counter price when you sell filled Workshop packs. Applies immediately.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");

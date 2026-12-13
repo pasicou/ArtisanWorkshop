@@ -84,7 +84,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "Der Eingang lehnt normale und versiegelte Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren."
+      "text": "Der Eingang lehnt Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren."
     },
     {
       "key": "machine_same_spec_pack",
@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Verpackung aktualisiert\n\nIm Entnahmefenster gibt es jetzt „Alles entnehmen“. Aktiviere „Per Doppelklick auspacken“, um versiegelte Pakete per Doppelklick zu leeren. Über das Kontextmenü wählst du weiterhin eine Menge.\n\nEin Gegenstand reicht für ein versiegeltes Paket. Teilpakete lassen sich in der Ausgabe auffüllen. Pro Maschine kannst du „Volle Pakete ausgeben“ und „Keine Pakete im Eingang“ einstellen."
+      "text": "Verpackung aktualisiert\n\nEin versiegeltes Paket lässt sich jetzt wie eine Kiste öffnen: per Doppelklick oder über „Öffnen“ im Kontextmenü, dann Waren entnehmen oder einlegen. „Aktivieren“ entnimmt ein Stück, „Entladen“ alles, und auf ein Paket gezogene Waren kommen hinein.\n\nDie Maschine stellt nur versiegelte Pakete her, und alte normale Pakete werden beim Laden versiegelt. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest."
     },
     {
       "key": "machine_packaging_change_reason",
