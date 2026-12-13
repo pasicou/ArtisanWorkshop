@@ -297,7 +297,7 @@ namespace ArtisanWorkshop
             // Vanilla loads into a container before using the held item on its body.
             if (__result && (TryGetMaterialTarget(item, __instance, out PackagingMachine instance) && instance.HasUpgrade ||
                 (__instance.IsID(Id) && item != null && SealedPacks.IsRegisteredSealedId(item.identifier) &&
-                 PackItemUse.UsesSealedOn(item, __instance))))
+                 PackItemUse.MayUseSealed(item, __instance))))
                 __result = false;
         }
 
