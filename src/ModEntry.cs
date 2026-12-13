@@ -43,6 +43,7 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGoingSleepLate += PackagingMachine.PackAllForNightEnd;
             ModHook.OnGoingSleepLate += SealedPacks.ClosePackViewsForNight;
+            ModHook.OnWakingUpLate += SealedPacks.ConvertContainerPacks;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
@@ -67,6 +68,7 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGoingSleepLate -= PackagingMachine.PackAllForNightEnd;
             ModHook.OnGoingSleepLate -= SealedPacks.ClosePackViewsForNight;
+            ModHook.OnWakingUpLate -= SealedPacks.ConvertContainerPacks;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
@@ -159,6 +161,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("restore filter pricing", LargeWaterFilter.RestoreFabricPricing);
             AttachVendingToStore();
             WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
+            WorkshopDiagnostics.Initialize("convert container packs", SealedPacks.ConvertContainerPacks);
             WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
             WorkshopDiagnostics.Initialize("refresh workshop guide localization", WorkshopGuide.RefreshOwnedAfterLoad);
