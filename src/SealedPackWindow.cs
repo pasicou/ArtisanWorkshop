@@ -274,19 +274,47 @@ namespace ArtisanWorkshop
             return "[" + string.Join(" ", keys) + "]";
         }
 
-        // How full the pack is, so that an item the window refuses has a reason on screen.
-        internal static void AddFillLines(RichTextBuilder builder, GameItem pack)
+        // A loose item dropped on a pack joins it, under the rules of the pack's window.
+        internal static bool CanAddToPack(GameItem pack, GameItem item)
         {
-            if (!IsSealedPack(pack) || !TryGetPayload(pack, out var payload)) return;
+            if (!ModEntry.Enabled || unpacking || item == null || !IsSealedPack(pack) || ReferenceEquals(pack, item) ||
+                !TryGetOpenablePayload(pack, out var payload)) return false;
             var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
-            if (recipe == null || !TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false)) return;
-            if (recipe.UsesGridPacking)
-                builder.AddLine(Loc.Format("tooltip_pack_cells_of", "【打包占格】已用 {0} / {1} 格",
-                    "[Pack Cells] {0} / {1} used", used, recipe.SealedCapacity),
-                    color: RenderHandler.ColorPalette.LightCyan);
-            if (used >= recipe.SealedCapacity)
-                builder.AddLine(Loc.Get("tooltip_pack_full", "已装满，放不进更多物品。", "Full. No more items fit."),
-                    color: RenderHandler.ColorPalette.LightCyan);
+            if (recipe == null || !PackagingMachine.CanJoinSealedPack(recipe, item) ||
+                !GeneralHelper.IsItemOwned(pack, item)) return false;
+            if (item.parentInventory != null && (!item.MayRemove() || item.MaxNumRemove() < item.unitCount)) return false;
+            if (PackViews.TryGetValue(pack, out var view) &&
+                (ReferenceEquals(item.parentInventory, view.Grid) || (view.Window.IsVisible() && view.Pending != null)))
+                return false;
+            int cost = PackViewCost(recipe, item);
+            return cost > 0 && TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false) &&
+                used + cost <= recipe.SealedCapacity;
+        }
+
+        internal static bool AddToPack(GameItem pack, GameItem item)
+        {
+            if (!CanAddToPack(pack, item)) return false;
+            // Through the open window, so that it shows the item. Its change is recorded as any other.
+            if (PackViews.TryGetValue(pack, out var view) && view.Window.IsVisible() && PackViewInSync(view))
+                return PlaceInPackView(view, item);
+
+            if (!TryGetPayload(pack, out var payload)) return false;
+            try
+            {
+                var result = new SealedPayload();
+                var merge = new SealedEntryMerge(result);
+                foreach (SealedEntry entry in payload.Entries) merge.Add(entry.Copy(entry.Quantity));
+                merge.Add(CaptureEntry(item, 1));
+                WritePayload(pack, result);
+            }
+            catch (InvalidOperationException error)
+            {
+                Debug.LogWarning("[ArtisanWorkshop] Cannot add to the sealed pack: " + error.Message);
+                return false;
+            }
+            item.Destroy();
+            OverlayHandler.current?.UpdateInventoryStateUI();
+            return true;
         }
 
         // Activation, as with the game's compacted materials: one item out.

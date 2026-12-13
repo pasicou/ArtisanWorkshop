@@ -163,14 +163,6 @@
       "text": "【梱包数】残り {0} 個"
     },
     {
-      "key": "tooltip_pack_cells_of",
-      "text": "【梱包マス】使用 {0} / {1} マス"
-    },
-    {
-      "key": "tooltip_pack_full",
-      "text": "満杯です。これ以上入りません。"
-    },
-    {
       "key": "tooltip_packable_count",
       "text": "【梱包可】{0} 個 / パック"
     },
@@ -181,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "盗品を含む（最高ヒート値：{0}%）"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "密封内容（計 {0} 個）：{1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

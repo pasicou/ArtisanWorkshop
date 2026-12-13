@@ -103,6 +103,8 @@ namespace ArtisanWorkshop
         internal static void AddTooltip(RichTextBuilder builder, GameItem item)
         {
             if (!ModEntry.Enabled || builder == null || item == null) return;
+            // A sealed pack's own line names its items with their count and the capacity.
+            if (SealedPacks.IsSealedPack(item)) return;
 
             if (TryGetPackCounts(item, out int count, out int capacity))
             {
@@ -112,7 +114,6 @@ namespace ArtisanWorkshop
                     : Loc.Format("tooltip_pack_count", "【打包件数】剩余 {0} 件",
                         "[Pack Count] {0} left", count);
                 builder.AddLine(line, color: RenderHandler.ColorPalette.LightCyan);
-                SealedPacks.AddFillLines(builder, item);
                 return;
             }
 

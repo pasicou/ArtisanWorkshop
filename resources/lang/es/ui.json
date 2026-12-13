@@ -163,14 +163,6 @@
       "text": "[Cantidad] Quedan {0}"
     },
     {
-      "key": "tooltip_pack_cells_of",
-      "text": "[Casillas] {0} / {1} ocupadas"
-    },
-    {
-      "key": "tooltip_pack_full",
-      "text": "Lleno. No cabe nada más."
-    },
-    {
       "key": "tooltip_packable_count",
       "text": "[Empaquetable] Lote de {0} / paquete"
     },
@@ -181,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Contiene artículos robados (riesgo máx.: {0} %)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Contenido sellado ({0}): {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

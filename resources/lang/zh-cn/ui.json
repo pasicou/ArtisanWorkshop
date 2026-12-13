@@ -163,14 +163,6 @@
       "text": "【打包件数】剩余 {0} 件"
     },
     {
-      "key": "tooltip_pack_cells_of",
-      "text": "【打包占格】已用 {0} / {1} 格"
-    },
-    {
-      "key": "tooltip_pack_full",
-      "text": "已装满，放不进更多物品。"
-    },
-    {
       "key": "tooltip_packable_count",
       "text": "【可打包】：{0} 件/包"
     },
@@ -181,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "内含赃物，最高热度 {0}%"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "内含（共 {0} 件）：{1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",

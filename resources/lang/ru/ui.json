@@ -163,14 +163,6 @@
       "text": "[В упаковке] Осталось {0} шт."
     },
     {
-      "key": "tooltip_pack_cells_of",
-      "text": "[Клетки] Занято {0} / {1}"
-    },
-    {
-      "key": "tooltip_pack_full",
-      "text": "Заполнено. Больше ничего не поместится."
-    },
-    {
       "key": "tooltip_packable_count",
       "text": "[Упаковывается] По {0} шт. в упаковку"
     },
@@ -181,10 +173,6 @@
     {
       "key": "tooltip_pack_stolen_heat",
       "text": "Содержит краденое (макс. палево: {0}%)"
-    },
-    {
-      "key": "tooltip_sealed_contents",
-      "text": "Запечатано ({0} шт.): {1}"
     },
     {
       "key": "ui_thief_pack_partial_stolen",
