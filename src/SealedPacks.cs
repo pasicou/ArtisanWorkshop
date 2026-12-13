@@ -365,7 +365,6 @@ namespace ArtisanWorkshop
 
         internal static void Uninstall()
         {
-            CloseWithdrawal();
             DropPackViews();
             var patches = harmony;
             harmony = null;

@@ -135,40 +135,8 @@
       "text": "Клетки"
     },
     {
-      "key": "ui_sealed_take",
-      "text": "Извлечь"
-    },
-    {
       "key": "ui_sealed_take_all",
       "text": "Извлечь всё"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "Огромный"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "Большой"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "Средний"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "Малый"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "Крошечный"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Каталог"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Гидропоника"
     },
     {
       "key": "ui_workshop_craft",

@@ -135,40 +135,8 @@
       "text": "Felder"
     },
     {
-      "key": "ui_sealed_take",
-      "text": "Entnehmen"
-    },
-    {
       "key": "ui_sealed_take_all",
       "text": "Alles entnehmen"
-    },
-    {
-      "key": "ui_sealed_size_huge",
-      "text": "XL"
-    },
-    {
-      "key": "ui_sealed_size_large",
-      "text": "Groß"
-    },
-    {
-      "key": "ui_sealed_size_medium",
-      "text": "Mittel"
-    },
-    {
-      "key": "ui_sealed_size_small",
-      "text": "Klein"
-    },
-    {
-      "key": "ui_sealed_size_tiny",
-      "text": "Winzig"
-    },
-    {
-      "key": "ui_sealed_source_catalog",
-      "text": " · Katalog"
-    },
-    {
-      "key": "ui_sealed_source_hydro",
-      "text": " · Hydroponik"
     },
     {
       "key": "ui_workshop_craft",
