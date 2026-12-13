@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Emballage mis à jour\n\nUn colis scellé s’ouvre désormais comme une boîte : double-cliquez dessus ou choisissez « Ouvrir » dans le menu contextuel, puis retirez ou ajoutez des articles. « Activer » en retire un, « Décharger » les retire tous, et un article déposé sur un colis s’y ajoute.\n\nLa machine ne produit que des colis scellés, et les anciens colis ordinaires deviennent scellés au chargement. Le réglage « Double-clic sur un colis » choisit l’effet du double-clic."
+      "text": "Emballage mis à jour\n\nLes deux anciens types de colis sont réunis et s’utilisent de la même façon. Par défaut, double-cliquez sur un colis ou choisissez « Ouvrir » dans le menu contextuel pour retirer ou ajouter des articles, comme dans une boîte. Vous pouvez aussi compléter un colis en y déposant directement des articles de sa recette.\n\n« Activer » retire un article. « Décharger » retire tous ceux qui tiennent dans l’inventaire et laisse le reste dans le colis. L’effet du double-clic se choisit dans le réglage « Double-clic sur un colis »."
     },
     {
       "key": "machine_packaging_change_reason",

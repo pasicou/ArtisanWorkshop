@@ -96,7 +96,7 @@
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Verpackung aktualisiert\n\nEin versiegeltes Paket lässt sich jetzt wie eine Kiste öffnen: per Doppelklick oder über „Öffnen“ im Kontextmenü, dann Waren entnehmen oder einlegen. „Aktivieren“ entnimmt ein Stück, „Entladen“ alles, und auf ein Paket gezogene Waren kommen hinein.\n\nDie Maschine stellt nur versiegelte Pakete her, und alte normale Pakete werden beim Laden versiegelt. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest."
+      "text": "Verpackung aktualisiert\n\nDie beiden bisherigen Paketarten sind zusammengeführt und funktionieren jetzt gleich. Standardmäßig öffnest du ein Paket per Doppelklick oder über „Öffnen“ im Kontextmenü und entnimmst oder legst Waren ein, wie bei einer Kiste. Du kannst ein Paket auch auffüllen, indem du zum Rezept passende Waren direkt darauf ziehst.\n\n„Aktivieren“ entnimmt ein Stück. „Entladen“ entnimmt alles, was ins Inventar passt, der Rest bleibt im Paket. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest."
     },
     {
       "key": "machine_packaging_change_reason",

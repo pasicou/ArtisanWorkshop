@@ -1579,7 +1579,7 @@
         {
           "type": "text",
           "id": "st_1",
-          "text": "· Double-clic sur un colis (L’ouvrir)",
+          "text": "· Double-clic sur un colis (par défaut : L’ouvrir)",
           "style": "section",
           "x": 36,
           "y": 125.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Le double-clic ouvre le colis pour retirer ou ajouter des articles. Activer en retire un, Décharger les retire tous.\nAvec « Le déballer », le double-clic retire tout. Si le colis reste, libérez de l’espace.",
+          "text": "Par défaut, le double-clic ouvre un colis scellé pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Un colis scellé vidé est toujours supprimé.\nCe réglage ne concerne que les colis encore conteneurs, comme ceux de billets de loterie.",
+          "text": "Un colis scellé vidé est supprimé automatiquement ; fenêtre ouverte, il reste jusqu’à sa fermeture.\nCe réglage ne concerne que les colis conteneurs, comme ceux de billets de loterie.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "La machine ne produit que des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite aux articles correspondants. Les anciens colis ordinaires deviennent scellés au chargement.",
+          "text": "Les recettes scellables produisent toujours des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite au même article et à la même taille. Les anciens colis ordinaires compatibles sont convertis au chargement.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
