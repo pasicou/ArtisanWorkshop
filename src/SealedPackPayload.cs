@@ -81,7 +81,6 @@ namespace ArtisanWorkshop
                 entry.Quantity = quantity;
             }
 
-            // Called when the record is written. Nothing else has to.
             internal void RemoveDepletedEntries() => entries.RemoveAll(entry => entry.Quantity <= 0);
         }
 

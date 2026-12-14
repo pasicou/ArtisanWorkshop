@@ -492,8 +492,6 @@ namespace ArtisanWorkshop
 
         private static string EncodeForWriting(SealedPayload payload)
         {
-            // An entry with nothing left is not stored.
-            payload.RemoveDepletedEntries();
             payload.InvalidateTooltipEntries();
             payload.Version = CurrentVersion;
             return EncodePayload(payload);
