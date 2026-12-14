@@ -1375,8 +1375,11 @@ namespace ArtisanWorkshop
             long value = child.GetCurrentValue(useMarkup, withChild, includeEvents, forceMarkup, extraMarketMod);
             bool isSealed = ModEntry.Enabled && !withChild && IsSealedPack(child);
             if (isSealed)
+                // A mod that stacks identical packs keeps one item for all of them (unitCount) and
+                // multiplies what GetCurrentValue gave above. The contents are added here, after
+                // that, so each pack of the stack has to bring its own.
                 value += GetSealedContentsValue(child, useMarkup, includeEvents, forceMarkup, extraMarketMod,
-                    inheritClientMods ? nativeDealFactor?.Invoke(parent) ?? 1.0 : 1.0);
+                    inheritClientMods ? nativeDealFactor?.Invoke(parent) ?? 1.0 : 1.0) * Math.Max(1, child.unitCount);
             if (ModEntry.Enabled && value > 0L)
                 PackCompatibility.RecordNestedPremiumChild(parent, child, isSealed, value);
             return value;
