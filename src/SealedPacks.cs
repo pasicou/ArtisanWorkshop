@@ -230,7 +230,7 @@ namespace ArtisanWorkshop
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
-                    postfix: Hook(nameof(AddSealedChildValue)), transpiler: Hook(nameof(ValueNestedSealedContents)));
+                    transpiler: Hook(nameof(ValueNestedSealedContents)));
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetItemMiscValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
@@ -1342,16 +1342,6 @@ namespace ArtisanWorkshop
                 contrabandMarkupPacks.Remove(__instance);
         }
 
-        private static void AddSealedChildValue(GameItem __instance, bool useMarkup, bool includeEvents,
-            bool forceMarkup, bool inheritClientMods, ref int __result)
-        {
-            if (!ModEntry.Enabled || !IsSealedPack(__instance)) return;
-            long extraMarketMod = inheritClientMods ? __instance.GetInheritableClientMarketMod() : 0L;
-            double inheritedDeal = inheritClientMods ? nativeDealFactor?.Invoke(__instance) ?? 1.0 : 1.0;
-            __result += (int)GetSealedContentsValue(__instance, useMarkup, includeEvents, forceMarkup,
-                extraMarketMod, inheritedDeal);
-        }
-
         private static IEnumerable<CodeInstruction> ValueNestedSealedContents(IEnumerable<CodeInstruction> instructions)
         {
             var code = instructions.ToList();
@@ -1385,7 +1375,7 @@ namespace ArtisanWorkshop
             bool isSealed = ModEntry.Enabled && !withChild && IsSealedPack(child);
             if (isSealed)
             {
-                // The pack adds its contents itself (AddSealedOwnValue).
+                // The pack adds its contents itself (AddSealedOwnValue), with these.
                 nestedPack = child;
                 nestedMarketMod = extraMarketMod;
                 nestedDeal = inheritClientMods ? nativeDealFactor?.Invoke(parent) ?? 1.0 : 1.0;
@@ -1404,19 +1394,30 @@ namespace ArtisanWorkshop
             return value;
         }
 
-        // GameItem.GetItemMiscValue: what GetCurrentValue adds to an item after its multipliers.
-        // A pack is one item and has no items inside, so asked without its children it still
-        // brings its contents. Asked with them, AddSealedChildValue has added the contents.
-        // Either way they are part of what GetCurrentValue returns for the pack, and a mod that
-        // prices a stack of identical packs by its count counts them with the packaging.
-        private static void AddSealedOwnValue(GameItem __instance, bool useMarkup, bool withChild, bool includeEvents,
-            bool forceMarkup, ref int __result)
+        // GameItem.GetItemMiscValue: what GetCurrentValue, GetNegociatedValue and GetBaseValue add
+        // to an item after its multipliers. The game puts the value of an item's children there.
+        // A pack has no items inside: its contents are part of the pack itself. So they are added
+        // here whether the caller asks for children or not, and nowhere else. Being inside those
+        // methods, they are reached by a mod that changes a pack's value there (a count for a
+        // stack of identical packs).
+        private static void AddSealedOwnValue(GameItem __instance, bool useMarkup, bool includeEvents, bool forceMarkup,
+            bool inheritClientMods, ref int __result)
         {
-            if (withChild || !ModEntry.Enabled || !IsSealedPack(__instance)) return;
-            bool nested = ReferenceEquals(__instance, nestedPack);
-            long marketMod = nested ? nestedMarketMod : 0L;
-            double deal = nested ? nestedDeal : 1.0;
-            if (nested) nestedPack = null;
+            if (!ModEntry.Enabled || !IsSealedPack(__instance)) return;
+            long marketMod;
+            double deal;
+            if (ReferenceEquals(__instance, nestedPack))
+            {
+                // Valued as an item of a container: with what the container hands down.
+                marketMod = nestedMarketMod;
+                deal = nestedDeal;
+                nestedPack = null;
+            }
+            else
+            {
+                marketMod = inheritClientMods ? __instance.GetInheritableClientMarketMod() : 0L;
+                deal = inheritClientMods ? nativeDealFactor?.Invoke(__instance) ?? 1.0 : 1.0;
+            }
             long total = __result + GetSealedContentsValue(__instance, useMarkup, includeEvents, forceMarkup, marketMod, deal);
             __result = (int)Math.Min(int.MaxValue, total);
         }
