@@ -506,11 +506,7 @@ namespace ArtisanWorkshop
             if (PackViews.Count == 0) return;
             foreach (PackView view in new List<PackView>(PackViews.Values))
             {
-                if (!IsPackGone(view.Pack) && view.Pending == null)
-                {
-                    view.Touched = true;
-                    SettlePackView(view);
-                }
+                if (!IsPackGone(view.Pack) && view.Pending == null) SettlePackView(view);
                 if (PackViews.ContainsKey(view.Pack)) DropPackView(view);
             }
         }
