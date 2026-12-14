@@ -232,6 +232,10 @@ namespace ArtisanWorkshop
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
                     postfix: Hook(nameof(AddSealedChildValue)), transpiler: Hook(nameof(ValueNestedSealedContents)));
                 patches.Patch(
+                    AccessTools.Method(typeof(GameItem), nameof(GameItem.GetItemMiscValue),
+                        new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
+                    postfix: Hook(nameof(AddSealedOwnValue)));
+                patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetRefreshedValue), Type.EmptyTypes),
                     postfix: Hook(nameof(AddSealedRefreshedValue)));
                 patches.Patch(
@@ -1369,20 +1373,52 @@ namespace ArtisanWorkshop
             return code;
         }
 
+        // The pack that a container is valuing as one of its items, and what the container hands
+        // down to its items: its customer's market modifier and its deal factor.
+        private static GameItem nestedPack;
+        private static long nestedMarketMod;
+        private static double nestedDeal;
+
         private static long GetNestedItemValue(GameItem child, bool useMarkup, bool withChild, bool includeEvents,
             bool forceMarkup, long extraMarketMod, GameItem parent, bool inheritClientMods)
         {
-            long value = child.GetCurrentValue(useMarkup, withChild, includeEvents, forceMarkup, extraMarketMod);
             bool isSealed = ModEntry.Enabled && !withChild && IsSealedPack(child);
             if (isSealed)
-                // A mod that stacks identical packs keeps one item for all of them (unitCount) and
-                // multiplies what GetCurrentValue gave above. The contents are added here, after
-                // that, so each pack of the stack has to bring its own.
-                value += GetSealedContentsValue(child, useMarkup, includeEvents, forceMarkup, extraMarketMod,
-                    inheritClientMods ? nativeDealFactor?.Invoke(parent) ?? 1.0 : 1.0) * Math.Max(1, child.unitCount);
+            {
+                // The pack adds its contents itself (AddSealedOwnValue).
+                nestedPack = child;
+                nestedMarketMod = extraMarketMod;
+                nestedDeal = inheritClientMods ? nativeDealFactor?.Invoke(parent) ?? 1.0 : 1.0;
+            }
+            long value;
+            try
+            {
+                value = child.GetCurrentValue(useMarkup, withChild, includeEvents, forceMarkup, extraMarketMod);
+            }
+            finally
+            {
+                if (isSealed) nestedPack = null;
+            }
             if (ModEntry.Enabled && value > 0L)
                 PackCompatibility.RecordNestedPremiumChild(parent, child, isSealed, value);
             return value;
+        }
+
+        // GameItem.GetItemMiscValue: what GetCurrentValue adds to an item after its multipliers.
+        // A pack is one item and has no items inside, so asked without its children it still
+        // brings its contents. Asked with them, AddSealedChildValue has added the contents.
+        // Either way they are part of what GetCurrentValue returns for the pack, and a mod that
+        // prices a stack of identical packs by its count counts them with the packaging.
+        private static void AddSealedOwnValue(GameItem __instance, bool useMarkup, bool withChild, bool includeEvents,
+            bool forceMarkup, ref int __result)
+        {
+            if (withChild || !ModEntry.Enabled || !IsSealedPack(__instance)) return;
+            bool nested = ReferenceEquals(__instance, nestedPack);
+            long marketMod = nested ? nestedMarketMod : 0L;
+            double deal = nested ? nestedDeal : 1.0;
+            if (nested) nestedPack = null;
+            long total = __result + GetSealedContentsValue(__instance, useMarkup, includeEvents, forceMarkup, marketMod, deal);
+            __result = (int)Math.Min(int.MaxValue, total);
         }
 
         private static long GetSealedContentsValue(GameItem pack, bool useMarkup, bool includeEvents, bool forceMarkup,
