@@ -156,7 +156,7 @@ namespace ArtisanWorkshop
                     foreach (var entry in payload.Entries)
                         if (entry.Identifier == DustId && entry.Descendants == null) payload.SetQuantity(entry, 0);
                     payload.RemoveDepletedEntries();
-                    if (payload.TotalItemCount() == 0)
+                    if (payload.TotalItemCount() == 0 && Options.DiscardEmptyPacks)
                     {
                         pack.Destroy();
                         return;

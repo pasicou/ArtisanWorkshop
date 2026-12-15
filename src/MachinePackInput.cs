@@ -105,7 +105,7 @@ namespace ArtisanWorkshop
         {
             if (!changed) return;
             payload.RemoveDepletedEntries();
-            if (payload.TotalItemCount() == 0)
+            if (payload.TotalItemCount() == 0 && Options.DiscardEmptyPacks)
                 pack.Destroy();
             else
                 SealedPacks.WritePayload(pack, payload, recordOnly: true);

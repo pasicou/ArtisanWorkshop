@@ -485,6 +485,15 @@ namespace ArtisanWorkshop
                 ClearFilledPackMetadata(pack);
         }
 
+        // A sealed pack kept empty (Discard Empty Packs off) is a plain shell, as after loading,
+        // and takes its contents' kind back when it is filled again.
+        internal static void FollowSealedCount(GameItem pack, bool wasEmpty, int count)
+        {
+            if (count == 0) ClearFilledPackMetadata(pack);
+            else if (wasEmpty && !pack.IsTag(ContainerHelper.PRE_CONTAINER_TAG))
+                FindByOutputId(pack.identifier)?.ApplyFilledPackMetadata(pack);
+        }
+
         private static void ClearFilledPackMetadata(GameItem pack)
         {
             if (!pack.IsTag(ContainerHelper.PRE_CONTAINER_TAG) && pack.itemTypes.Count == 0) return;
