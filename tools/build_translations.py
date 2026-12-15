@@ -1863,10 +1863,10 @@ PACK_NAMES = {
         "ru": "Коробка домашнего вина", "es": "Caja de vino casero",
     },
     "artisan_workshop_wine_counterfeit_pack": {
-        "zh-cn": "渍酿酒盒", "en-us": "GloomBerry Wine Box",
-        "fr": "Coffret de vin de baies sombres", "de": "Karton Dunkelbeerenwein",
-        "ja": "グルームベリーワインの箱", "pl": "Pudełko wina z mrocznych jagód",
-        "ru": "Коробка вина из сумеречных ягод", "es": "Caja de vino de bayas sombrías",
+        "zh-cn": "渍酿酒盒", "en-us": "Hoaxbrew Wine Box",
+        "fr": "Coffret de vin « mais non »", "de": "Karton Scheinwein",
+        "ja": "自仮製ワインの箱", "pl": "Pudełko domniemanego wina",
+        "ru": "Коробка домешанного вина", "es": "Caja de vino casi casero",
     },
     "artisan_workshop_wine_3_pack": {
         "zh-cn": "佐餐酒盒", "en-us": "Table Wine Box",
