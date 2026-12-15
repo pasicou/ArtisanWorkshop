@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "下のカテゴリをクリックして移動、または下部矢印で全ページを閲覧できます。\n右下の数字は図の素材の個数です。MAX はその上限です。混載できる数は形や大きさで変わります。"
+      "text": "カテゴリを選ぶか、下の矢印でページをめくれます。\n青は個数、赤は総マス数。括弧内の品は単独でも混載でも梱包できます。"
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. 食料 (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "各種生肉"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "各種魚の切り身"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "各種ウナギの切り身"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. 食料 (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. 農産物 (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "ニュートリフルーツ"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "フィラーウィード"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "各種ワタの繊維"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "食用キノコ"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. 農産物 (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "食用不可のドリームキノコ"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. 栽培・醸造素材 (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "各種動物のフン"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. 日用品 (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. 日用品 (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "各種キーカード"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. 武器・弾薬 (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "各種マガジン"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "レール・アンダーバレル"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "ストック・バレル"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "特殊パーツ"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",

@@ -2373,6 +2373,11 @@ def build_guide_for_locale(locale: str, base_zh: dict, base_en: dict) -> dict:
     if len(page_titles) != len(book["pages"]):
         raise ValueError(f"Guide page count mismatch for {locale}: {len(page_titles)} titles for {len(book['pages'])} pages")
     elem_texts = gt["elements"]
+    hints = [el["id"] for page in book["pages"] for el in page["elements"]
+             if el.get("id", "").startswith("mix_")]
+    expected = {key for key in elem_texts if key.startswith("mix_") and elem_texts[key].strip()}
+    if len(set(hints)) != len(hints) or set(hints) != expected:
+        raise ValueError(f"Missing, duplicate or stale catalog hints for {locale}: {set(hints) ^ expected}")
     for idx, page in enumerate(book["pages"]):
         for el in page.get("elements", []):
             eid = el.get("id")

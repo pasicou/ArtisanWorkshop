@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "点击分类直达该类首页，底部箭头可翻阅全部图鉴。\n角标显示图示原料的件数。MAX 是该原料的装入上限，混装容量随形状与占格变化。"
+      "text": "点击分类直达该类首页，底部箭头可翻阅全部图鉴。\n蓝色数字表示件数，红色九宫格表示总格数。括号内的物品可单独装，也可混装。"
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. 食品 (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "任意生肉"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "任意鱼肉片"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "任意鳗鱼肉片"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. 食品 (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. 农产品 (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "任意营养果"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "任意填料草"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "任意韧棉纤维"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "可食用帽菇"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. 农产品 (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "不可食用梦帽菇"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. 种植与发酵原料 (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "任意动物粪便"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. 日用品 (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. 日用品 (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "任意钥匙卡"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. 武器与弹药 (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "任意弹匣"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "导轨与下挂配件"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "枪托与枪管配件"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "特殊配件"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",

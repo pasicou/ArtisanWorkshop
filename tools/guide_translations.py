@@ -109,9 +109,23 @@ GUIDE_TRANSLATIONS = {
                 "· RAS 水箱扩容\n"
                 "可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。"
             ),
+            "mix_raw_meat": "任意生肉",
+            "mix_large_fish_fillet": "任意鱼肉片",
+            "mix_eel_fillet": "任意鳗鱼肉片",
+            "mix_nutrifruit": "任意营养果",
+            "mix_fillerweed": "任意填料草",
+            "mix_kotton_fiber": "任意韧棉纤维",
+            "mix_meal_cap": "可食用帽菇",
+            "mix_dream_cap": "不可食用梦帽菇",
+            "mix_feces_medium": "任意动物粪便",
+            "mix_blank_keycard": "任意钥匙卡",
+            "mix_mag_10mm": "任意弹匣",
+            "mix_rds": "导轨与下挂配件",
+            "mix_stock": "枪托与枪管配件",
+            "mix_internal_springs": "特殊配件",
             "toc_intro": (
                 "点击分类直达该类首页，底部箭头可翻阅全部图鉴。\n"
-                "角标显示图示原料的件数。MAX 是该原料的装入上限，混装容量随形状与占格变化。"
+                "蓝色数字表示件数，红色九宫格表示总格数。括号内的物品可单独装，也可混装。"
             ),
             "toc_lbl_sec_original": "1. 原创物品",
             "toc_lbl_sec_vanilla": "2. 原版物品配方",
@@ -254,9 +268,23 @@ GUIDE_TRANSLATIONS = {
                 "· RAS Water Tank Expansion\n"
                 "Expand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled."
             ),
+            "mix_raw_meat": "Any raw meat",
+            "mix_large_fish_fillet": "Any fish fillet",
+            "mix_eel_fillet": "Any eel fillet",
+            "mix_nutrifruit": "Any nutrifruit",
+            "mix_fillerweed": "Any fillerweed",
+            "mix_kotton_fiber": "Any kotton fiber",
+            "mix_meal_cap": "Edible caps",
+            "mix_dream_cap": "Inedible dream caps",
+            "mix_feces_medium": "Any animal dung",
+            "mix_blank_keycard": "Any keycard",
+            "mix_mag_10mm": "Any magazine",
+            "mix_rds": "Rail & underbarrel",
+            "mix_stock": "Stocks & barrels",
+            "mix_internal_springs": "Special parts",
             "toc_intro": (
                 "Select a category to jump to its first page, or use the bottom arrows to browse.\n"
-                "Badges show the sample input's count. MAX is its limit. Mixed loads vary by shape and size."
+                "Blue shows item count. The red grid shows total slots. Items in a brace can be packed separately or mixed."
             ),
             "toc_lbl_sec_original": "1. Original Items",
             "toc_lbl_sec_vanilla": "2. Vanilla Item Recipes",
@@ -399,9 +427,23 @@ GUIDE_TRANSLATIONS = {
                 "· Extension du réservoir SRC\n"
                 "Agrandissez le réservoir du SRC jusqu'à 50 L avec ferraille ou lingots. Capacité conservée après désactivation."
             ),
+            "mix_raw_meat": "Toute viande crue",
+            "mix_large_fish_fillet": "Filets de poisson",
+            "mix_eel_fillet": "Filets d’anguille",
+            "mix_nutrifruit": "Tous nutrifruits",
+            "mix_fillerweed": "Toute pâlaitue",
+            "mix_kotton_fiber": "Fibres de koton",
+            "mix_meal_cap": "Amanites comestibles",
+            "mix_dream_cap": "Amanites oniriques non comestibles",
+            "mix_feces_medium": "Déjections animales",
+            "mix_blank_keycard": "Toute carte d’accès",
+            "mix_mag_10mm": "Tout chargeur",
+            "mix_rds": "Rail et sous-canon",
+            "mix_stock": "Crosses et canons",
+            "mix_internal_springs": "Pièces spéciales",
             "toc_intro": (
                 "Cliquez sur une catégorie pour y aller directement, ou feuilletez avec les flèches.\n"
-                "Le chiffre indique la quantité de l’objet illustré. MAX indique sa limite. Les assortiments varient selon la forme et la taille."
+                "Bleu : nombre d’objets. Grille rouge : cases disponibles. Les objets entre accolades peuvent être emballés seuls ou mélangés."
             ),
             "toc_lbl_sec_original": "1. Objets originaux",
             "toc_lbl_sec_vanilla": "2. Recettes du jeu",
@@ -544,9 +586,23 @@ GUIDE_TRANSLATIONS = {
                 "· Aquakultursystem-Tankerweiterung\n"
                 "Erweitere den Tank bis 50 L mit Metallschrott oder Metallbarren. Kapazität bleibt erhalten."
             ),
+            "mix_raw_meat": "Rohes Fleisch",
+            "mix_large_fish_fillet": "Fischfilets",
+            "mix_eel_fillet": "Aalfilets",
+            "mix_nutrifruit": "Nutrifrüchte",
+            "mix_fillerweed": "Füllkraut",
+            "mix_kotton_fiber": "Kaumwollfasern",
+            "mix_meal_cap": "Essbare Kappen",
+            "mix_dream_cap": "Ungenießbare Traumkappen",
+            "mix_feces_medium": "Tierkot",
+            "mix_blank_keycard": "Alle Schlüsselkarten",
+            "mix_mag_10mm": "Alle Magazine",
+            "mix_rds": "Schiene & Unterlauf",
+            "mix_stock": "Schäfte & Läufe",
+            "mix_internal_springs": "Spezialteile",
             "toc_intro": (
                 "Wähle unten eine Kategorie zum Springen oder blättere mit den Pfeilen.\n"
-                "Die Zahl gilt für den abgebildeten Gegenstand. MAX gibt seine Höchstmenge an. Mischpakete hängen von Form und Größe ab."
+                "Blau zeigt die Stückzahl, das rote Raster die Felder. Artikel an einer Klammer lassen sich einzeln oder gemischt verpacken."
             ),
             "toc_lbl_sec_original": "1. Neue Gegenstände",
             "toc_lbl_sec_vanilla": "2. Basisspiel-Rezepte",
@@ -688,9 +744,23 @@ GUIDE_TRANSLATIONS = {
                 "・循環式養殖システム水タンク拡張\n"
                 "金属くずやインゴットで最大50 Lまで拡張可。オフ後も拡張済み容量は維持されます。"
             ),
+            "mix_raw_meat": "各種生肉",
+            "mix_large_fish_fillet": "各種魚の切り身",
+            "mix_eel_fillet": "各種ウナギの切り身",
+            "mix_nutrifruit": "ニュートリフルーツ",
+            "mix_fillerweed": "フィラーウィード",
+            "mix_kotton_fiber": "各種ワタの繊維",
+            "mix_meal_cap": "食用キノコ",
+            "mix_dream_cap": "食用不可のドリームキノコ",
+            "mix_feces_medium": "各種動物のフン",
+            "mix_blank_keycard": "各種キーカード",
+            "mix_mag_10mm": "各種マガジン",
+            "mix_rds": "レール・アンダーバレル",
+            "mix_stock": "ストック・バレル",
+            "mix_internal_springs": "特殊パーツ",
             "toc_intro": (
-                "下のカテゴリをクリックして移動、または下部矢印で全ページを閲覧できます。\n"
-                "右下の数字は図の素材の個数です。MAX はその上限です。混載できる数は形や大きさで変わります。"
+                "カテゴリを選ぶか、下の矢印でページをめくれます。\n"
+                "青は個数、赤は総マス数。括弧内の品は単独でも混載でも梱包できます。"
             ),
             "toc_lbl_sec_original": "1. オリジナルアイテム",
             "toc_lbl_sec_vanilla": "2. バニラアイテムレシピ",
@@ -833,9 +903,23 @@ GUIDE_TRANSLATIONS = {
                 "· Rozbudowa zbiornika RAS\n"
                 "Powiększ zbiornik RAS do 50 L złomem lub sztabkami metalu. Pojemność pozostaje po wyłączeniu."
             ),
+            "mix_raw_meat": "Surowe mięso",
+            "mix_large_fish_fillet": "Filety rybne",
+            "mix_eel_fillet": "Filety z węgorza",
+            "mix_nutrifruit": "Pożywnowoce",
+            "mix_fillerweed": "Zapchwast",
+            "mix_kotton_fiber": "Włókna baxełny",
+            "mix_meal_cap": "Jadalne kapelusze",
+            "mix_dream_cap": "Niejadalne snówki",
+            "mix_feces_medium": "Odchody zwierząt",
+            "mix_blank_keycard": "Karty dostępu",
+            "mix_mag_10mm": "Dowolny magazynek",
+            "mix_rds": "Szyna i pod lufę",
+            "mix_stock": "Kolby i lufy",
+            "mix_internal_springs": "Części specjalne",
             "toc_intro": (
                 "Wybierz kategorię poniżej, aby przejść na jej pierwszą stronę, lub przeglądaj strzałkami.\n"
-                "Liczba oznacza ilość pokazanego przedmiotu. MAX to jego limit. Pojemność mieszanek zależy od kształtu i rozmiaru."
+                "Niebieski oznacza liczbę sztuk, a czerwona siatka liczbę pól. Rzeczy w klamrze można pakować osobno lub razem."
             ),
             "toc_lbl_sec_original": "1. Nowe przedmioty",
             "toc_lbl_sec_vanilla": "2. Receptury z gry",
@@ -978,9 +1062,23 @@ GUIDE_TRANSLATIONS = {
                 "· Расширение бака СЗЦ (RAS)\n"
                 "Расширьте бак до 50 л металлоломом или слитками. Объём сохраняется после отключения."
             ),
+            "mix_raw_meat": "Любое сырое мясо",
+            "mix_large_fish_fillet": "Рыбное филе",
+            "mix_eel_fillet": "Филе угря",
+            "mix_nutrifruit": "Нутрифрукты",
+            "mix_fillerweed": "Набей-трава",
+            "mix_kotton_fiber": "Волокна коттона",
+            "mix_meal_cap": "Съедобные грибы",
+            "mix_dream_cap": "Несъедобные сонники",
+            "mix_feces_medium": "Навоз животных",
+            "mix_blank_keycard": "Любые ключ-карты",
+            "mix_mag_10mm": "Любой магазин",
+            "mix_rds": "Планка и подствольные",
+            "mix_stock": "Приклады и стволы",
+            "mix_internal_springs": "Особые детали",
             "toc_intro": (
                 "Нажмите категорию ниже для быстрого перехода или листайте стрелками.\n"
-                "Число указано для предмета на рисунке. MAX означает его предел. Вместимость набора зависит от формы и размера."
+                "Синим указано число предметов, красным — число ячеек. Предметы у скобки можно упаковать вместе или по отдельности."
             ),
             "toc_lbl_sec_original": "1. Новые предметы",
             "toc_lbl_sec_vanilla": "2. Рецепты базовой игры",
@@ -1123,9 +1221,23 @@ GUIDE_TRANSLATIONS = {
                 "· Ampliación del depósito SAR\n"
                 "Amplía el depósito SAR hasta 50 L con ferralla o lingotes. La capacidad se conserva."
             ),
+            "mix_raw_meat": "Carne cruda",
+            "mix_large_fish_fillet": "Filetes de pescado",
+            "mix_eel_fillet": "Filetes de anguila",
+            "mix_nutrifruit": "Cualquier nutrifruta",
+            "mix_fillerweed": "Cualquier borrajilla",
+            "mix_kotton_fiber": "Fibra de alkotón",
+            "mix_meal_cap": "Amanitas comestibles",
+            "mix_dream_cap": "Amanitas oníricas no comestibles",
+            "mix_feces_medium": "Estiércol animal",
+            "mix_blank_keycard": "Cualquier tarjeta de acceso",
+            "mix_mag_10mm": "Cualquier cargador",
+            "mix_rds": "Riel y bajo cañón",
+            "mix_stock": "Culatas y cañones",
+            "mix_internal_springs": "Piezas especiales",
             "toc_intro": (
                 "Elige una categoría abajo para saltar a su primera página, o usa las flechas para explorar.\n"
-                "La cifra indica la cantidad del objeto ilustrado. MAX es su límite. Las mezclas varían según la forma y el tamaño."
+                "El azul indica unidades y la cuadrícula roja, casillas totales. Los objetos agrupados con una llave se pueden envasar juntos o por separado."
             ),
             "toc_lbl_sec_original": "1. Objetos originales",
             "toc_lbl_sec_vanilla": "2. Recetas base",

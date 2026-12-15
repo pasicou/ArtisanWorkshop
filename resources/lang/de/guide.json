@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Wähle unten eine Kategorie zum Springen oder blättere mit den Pfeilen.\nDie Zahl gilt für den abgebildeten Gegenstand. MAX gibt seine Höchstmenge an. Mischpakete hängen von Form und Größe ab."
+      "text": "Wähle unten eine Kategorie zum Springen oder blättere mit den Pfeilen.\nBlau zeigt die Stückzahl, das rote Raster die Felder. Artikel an einer Klammer lassen sich einzeln oder gemischt verpacken."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. Lebensmittel (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "Rohes Fleisch"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "Fischfilets"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "Aalfilets"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. Lebensmittel (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. Ernte (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "Nutrifrüchte"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "Füllkraut"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "Kaumwollfasern"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "Essbare Kappen"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. Ernte (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "Ungenießbare Traumkappen"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. Anbau & Brauen (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "Tierkot"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. Haushalt (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. Haushalt (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "Alle Schlüsselkarten"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. Waffen und Munition (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "Alle Magazine"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "Schiene & Unterlauf"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "Schäfte & Läufe"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "Spezialteile"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
