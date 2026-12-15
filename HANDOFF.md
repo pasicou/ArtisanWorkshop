@@ -1,10 +1,18 @@
 # 匠作工坊 · 交接
 
+2026-12-15 · 已同步 ArtisanWorkshop [main 的 bde1a08](https://github.com/pasicou/ArtisanWorkshop/commit/bde1a08)，含 #7 至 #11。保留本地文档、指南脚本和贴图工作。独立目录构建通过，未更新发布候选。[#10 内容物价值显示为 0](项目入口.md#密封包内容物价值显示为-0) 已归档，待共装实测。
+
+2026-12-13 · [协作与后续方向](../docs/工作记录/2026-12-13-匠作工坊协作与废料客更新.md)。本次最后核对时 GitHub #4、#5 已合入 main，#7 转正式，目标仍为窗口分支。接续先复查远端。以统一窗口为优先验证方向，常规容量和指定数量取用先验，再议超大包压力测试。滑条、缓存上限、分版 DLL 均未定案。原版六种压缩品每件上限 20，工坊配方另计。下一步见[待办](当前待办.md)。
+
+2026-12-13 · 本地开发版已合入 ArtisanWorkshop 的 feat/sealed-pack-window（e1c210d → 6b10b58），保留第十批配方及满度角标。新版窗口取代旧规格选择面板，支持密封的配方默认密封。构建通过，见[回归清单](回归用例.md#第十批包装与角标)。下方 0.2.11 发布候选为同步前版本，未重新打包。
+
+2026-12-13 · 0.2.11 优先处理密封包柜台卡顿，沿用本地 950ee5f 的收购路径。暂不调整第三方分组、临时物品复用和定价。已接入第十批 14 种包装、「倍增期」新图与 B 组满度角标。见[交易风险](回归用例.md#密封包收购)、[第十批](回归用例.md#第十批包装与角标)、[特殊位置记录](项目入口.md#图鉴特殊位置维护清单)、[待办](当前待办.md)。[正式准备目录](../publish/ArtisanWorkshop/prepared/0.2.11)的 candidate.json 标识本次构建，实机和 F8 记录在同目录 acceptance.md。尚未上传。下方旧版及试验记录仅作对照。
+
 2026-12-12 独立试验，未替换发布候选。[密封包交易预览 ZIP](../out/artisan-record-preview-20261212/ArtisanWorkshop-0.2.10-preview-27316719.zip) 沿用工作树 0.2.10（含既有第九批改动），Build 27316719 构建、输入、原版锚点、引用、离线权限 1791 个方法体、ZIP 177 文件逐项核验通过。DLL SHA-256 前缀 CA44569309640C93。两版实机及 F8 待验，见[维护清单](回归用例.md#交易面板预览试验维护清单2026-12-12)。
 
-更新于 2026-12-11。工作目录：`.`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md)。
+更新于 2026-12-13。工作目录：`.`。导航：[项目入口](项目入口.md)（打包机/暗灯窃贼/商品表/构建） · [当前待办](当前待办.md)。
 
-## 当前发布与开发
+## 历史发布与开发
 
 - 0.2.10 上传候选 `ArtisanWorkshop-0.2.10-26525552-6B1B41E360B49B8F` 接入第九批的 8 种新包装，另 5 张图对应既有配方。正式 Build `26525552` 构建通过离线权限、程序集引用、177 个运行文件及 ZIP 核验。上传校验等待两版实机及 F8 结果，open-beta 新工厂和占格待复核。[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.10/ArtisanWorkshop-v0.2.10.zip) · [上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.10/upload-update.vdf) · [同包验收](../publish/ArtisanWorkshop/prepared/0.2.10/acceptance.md) · [检查记录](../publish/ArtisanWorkshop/prepared/0.2.10/release-checks.txt)
 - 0.2.9 候选包含密封包交易白名单补齐与两层条件缓存、打包机三项性能优化、打包机 × 原版料斗过夜/实时接力联动、韧棉织物包基因耐久与热量累加，以及杰克逊博士投放打包机诊断。发布使用 [0.2.9 候选目录](../publish/ArtisanWorkshop/prepared/0.2.9)，双版实机、旧档及 F8 结果登记在同目录的验收表。游戏内完整日志保留 0.2.8、0.2.7、0.2.6 与 0.2.5。候选 `ArtisanWorkshop-0.2.9-26525552-3DAB03D288D87769` 由 `f8b5bf6` 加本次发布输入构建，167 个运行文件和 ZIP 已复核，离线权限扫描通过 1721 个方法体。本机订阅版 DLL 已核对与该候选一致，实机与 F8 结果待登记。见[安装 ZIP](../publish/ArtisanWorkshop/prepared/0.2.9/ArtisanWorkshop-v0.2.9.zip)、[同包验收](../publish/ArtisanWorkshop/prepared/0.2.9/acceptance.md)、[上传 VDF](../publish/ArtisanWorkshop/prepared/0.2.9/upload-update.vdf)和[检查记录](../publish/ArtisanWorkshop/prepared/0.2.9/release-checks.txt)。
