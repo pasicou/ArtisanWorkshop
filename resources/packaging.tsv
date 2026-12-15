@@ -110,7 +110,7 @@
 工业材料	energy_credit_ext	能量电池（2型）	Mk. II Energy Cell Blister Pack	active	8	4	4	energy_credit_ext_pack		ENERGY_CELL	能量电池（2型）吸塑包
 饮品	wine_bottle	粗桶劣酿	Crate of Bucket Brew	active	12	6	8	wine_1_pack	artisan_workshop_wine_1_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	粗酿酒筐
 饮品	wine_bottle	手工自酿	Homebrew Wine Box	active	12	6	8	wine_2_pack	artisan_workshop_wine_2_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	自酿酒盒
-饮品	wine_bottle	阴光莓果酿	GloomBerry Wine Box	active	12	6	8	wine_counterfeit_pack	artisan_workshop_wine_counterfeit_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	渍酿酒盒
+饮品	wine_bottle	阴光莓果酿	Hoaxbrew Wine Box	active	12	6	8	wine_counterfeit_pack	artisan_workshop_wine_counterfeit_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	渍酿酒盒
 饮品	wine_bottle	量产酒液	Table Wine Box	active	12	6	8	wine_3_pack	artisan_workshop_wine_3_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	佐餐酒盒
 饮品	wine_bottle	臻品窖藏	Wooden Reserve Wine Case	active	12	6	8	wine_4_pack	artisan_workshop_wine_4_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL,LUXURY_ITEM	酒庄原木酒盒
 饮品	wine_bottle	琼浆玉液	Padded Vintage Wine Case	active	12	6	8	wine_5_pack	artisan_workshop_wine_5_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL,LUXURY_ITEM	珍藏软包酒盒
