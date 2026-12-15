@@ -919,6 +919,10 @@ namespace ArtisanWorkshop
                     AquacultureHelper.SetFertilized(item);
                 RestoreEntryState(item, entry);
                 RestoreDescendants(item, entry, isOwned);
+                // WineHelper.InitWineBottle installs the native load callback that closes the
+                // fermenter window and restores drinking for a finished bottle.
+                if (entry.Identifier == "wine_bottle" && WineHelper.IsFinishedWine(item))
+                    item.onLoaded?.Invoke(item);
                 PackagingRecipe.ClearEmptyShellMetadata(item);
                 restored = true;
                 return item;

@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "Wyświetla pozostałą liczbę przedmiotów w prawym dolnym rogu ikon paczek warsztatu. Działa natychmiast."
+      "text": "Pokazuje liczbę sztuk w prawym dolnym rogu. Od 90% zajętych pól tło jest pomarańczowe, a pełne paczki mają turkusowe tło. Działa od razu."
     },
     {
       "key": "settings_hardcore_packing_label",

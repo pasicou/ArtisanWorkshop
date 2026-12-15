@@ -108,7 +108,7 @@ namespace ArtisanWorkshop
             return Math.Min(1d, (double)used / capacity);
         }
 
-        private static (int Used, int Capacity)? GetFill(GameItem item, bool? usesCells = null)
+        internal static (int Used, int Capacity)? GetFill(GameItem item, bool? usesCells = null)
         {
             var recipe = PackagingRecipe.FindByOutputId(item?.identifier);
             if (recipe == null || recipe.ConsumesInputs ||

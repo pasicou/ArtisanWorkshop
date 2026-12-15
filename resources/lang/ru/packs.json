@@ -409,6 +409,62 @@
     {
       "key": "pack.artisan_workshop_wine_berry_pack",
       "text": "Ведро цветоягод"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "Коробка одноразовых батареек"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "Коробка самозарядных батарей"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "Блистер энергоячеек"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "Блистер энергоячеек Mk. II"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "Ящик дешёвого вина"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "Коробка домашнего вина"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "Коробка вина из сумеречных ягод"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "Коробка столового вина"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "Деревянный ящик выдержанного вина"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "Мягкий футляр для коллекционного вина"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "Ящик пустых винных бутылок"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "Ящик пустых пивных бутылок"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "Ящик непригодного вина"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "Бак для компоста"
     }
   ]
 }

@@ -174,7 +174,8 @@ function Render-CatalogImage([object[]]$entries, [string]$outFile) {
             $inY = [int][Math]::Floor($cy - $row.InHeight / 2)
             $outY = [int][Math]::Floor($cy - $row.OutHeight / 2)
             Draw-Sprite $g $row.Entry.In $inX $inY $row.InScale
-            Draw-CornerBadge $g ($inX + $row.InWidth) ($inY + $row.InHeight) $row.Entry.Badge $row.Entry.Max
+            $badgeY = $inY + $row.InHeight + $row.Entry.BadgeOffsetY
+            Draw-CornerBadge $g ($inX + $row.InWidth) $badgeY $row.Entry.Badge $row.Entry.Max
             Draw-HandArrow $g $arrowX1 $cy $arrowX2 $cy $C_INK_BLUE 3.8
             Draw-Sprite $g $row.Entry.Out ($arrowX2 + 26) $outY $row.OutScale
             $curY += $row.Height + $gapY
@@ -184,8 +185,8 @@ function Render-CatalogImage([object[]]$entries, [string]$outFile) {
     return @{ W = 506; H = $totalH }
 }
 
-function E([string]$in, [string]$out, [string]$badge, [bool]$isMax = $false) {
-    return @{ In = $in; Out = $out; Badge = $badge; Max = $isMax }
+function E([string]$in, [string]$out, [string]$badge, [bool]$isMax = $false, [int]$badgeOffsetY = 0) {
+    return @{ In = $in; Out = $out; Badge = $badge; Max = $isMax; BadgeOffsetY = $badgeOffsetY }
 }
 
 $fixedCounts = @{}
@@ -225,12 +226,21 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 4
+        Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 13
         Items = @(
             (E (Van '食品饮品\代糖果汁.png') (ModTex 'processed_juice_pack.png') 'x8'),
             (E (Van '食品饮品\碳酸代乳.png') (ModTex 'processed_milk_pack.png')  'x8'),
             (E (Van '食品饮品\汽水.png')     (ModTex 'soda_red_pack.png')        'x9'),
-            (E (Van '食品饮品\能量饮料.png') (ModTex 'energy_drink_pack.png')    'x9')
+            (E (Van '食品饮品\能量饮料.png') (ModTex 'energy_drink_pack.png')    'x9'),
+            (E (Van '酿酒用品/合成/荧光莓果酿（1档）.png') (ModTex 'wine_1_pack.png') 'x12'),
+            (E (Van '酿酒用品/合成/荧光莓果酿（2档）.png') (ModTex 'wine_2_pack.png') 'x12'),
+            (E (Van '酿酒用品/合成/阴光莓果酿.png') (ModTex 'wine_counterfeit_pack.png') 'x12'),
+            (E (Van '酿酒用品/合成/荧光莓果酿（3档）.png') (ModTex 'wine_3_pack.png') 'x12'),
+            (E (Van '酿酒用品/合成/荧光莓果酿（4档）.png') (ModTex 'wine_4_pack.png') 'x12'),
+            (E (Van '酿酒用品/合成/荧光莓果酿（5档）.png') (ModTex 'wine_5_pack.png') 'x12'),
+            (E (Van '酿酒用品/酒瓶.png') (ModTex 'wine_empty_pack.png') 'x12'),
+            (E (Van '食品饮品/空啤酒瓶.png') (ModTex 'empty_beer_bottle_pack.png') 'x8'),
+            (E (Van '酿酒用品/合成/荧光莓果酿（0档）.png') (ModTex 'wine_0_pack.png') 'x12')
         )
     },
     @{
@@ -247,7 +257,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_farming'; Zh = '种植与发酵原料'; En = 'Farming & Brewing'; Count = 10
+        Slug = 'sec_farming'; Zh = '种植与发酵原料'; En = 'Farming & Brewing'; Count = 11
         Items = @(
             (E (Van '种植用品\咖啡豆.png')       (ModTex 'coffee_bean_pack.png')     'x9'),
             (E (Van '种植用品\营养果种子.png')   (Van '种植用品\营养果种子包.png')   'x9'),
@@ -258,7 +268,9 @@ $catalogCategories = @(
             (E (Van '种植用品\荧光莓种子.png')   (ModTex 'bloomberry_seed_pack.png') 'x9'),
             (E (Van '发酵原料\普通酵母.png')     (ModTex 'wine_yeast_pack.png')      'x6'),
             (E (Van '发酵原料\超级酵母.png')     (ModTex 'wine_superyeast_pack.png') 'x6'),
-            (E (Van '发酵原料\合成酵母.png')     (ModTex 'wine_yeast_red_pack.png')  'x6')
+            (E (Van '发酵原料\合成酵母.png')     (ModTex 'wine_yeast_red_pack.png')  'x6'),
+            # 1x1 sample would be covered by MAX 36. Offset only this badge in source pixels.
+            (E (Van '畜牧养殖/动物粪便.png') (ModTex 'feces_medium_pack.png') 'MAX 36' $true -badgeOffsetY 22)
         )
     },
     @{
@@ -312,7 +324,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 12
+        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 16
         Items = @(
             (IndustrialEntry 'common_electronic' (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')),
             (IndustrialEntry 'scrap_metal' (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')),
@@ -325,7 +337,11 @@ $catalogCategories = @(
             (IndustrialEntry 'nuts_metal' (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')),
             (IndustrialEntry 'wire' (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')),
             (IndustrialEntry 'artisan_workshop_yellow_crystal_slag' (ModTex 'yellow_crystal_slag.png')     (ModTex 'yellow_crystal_slag_pack.png')),
-            (IndustrialEntry 'junk' (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png'))
+            (IndustrialEntry 'junk' (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png')),
+            (E (Van '设备/battery_dis100.png') (ModTex 'energy_credit_dis_pack.png') 'x8'),
+            (E (Van '设备/自充电能量电池.png') (ModTex 'energy_credit_breeder_pack.png') 'x8'),
+            (E (Van '设备/battery100.png') (ModTex 'energy_credit_pack.png') 'x8'),
+            (E (Van '设备/battery_ext100.png') (ModTex 'energy_credit_ext_pack.png') 'x8')
         )
     },
     @{
@@ -553,13 +569,13 @@ function Build-BookJson([string]$lang) {
         @('sec_original',   $(if($isZh){'1. 原创物品'}else{'1. Original Items'})),
         @('sec_vanilla',    $(if($isZh){'2. 原版物品配方'}else{'2. Vanilla Item Recipes'})),
         @('sec_food',       $(if($isZh){'3. 食品（17）'}else{'3. Food (17)'})),
-        @('sec_drinks',     $(if($isZh){'4. 饮品（4）'}else{'4. Drinks (4)'})),
+        @('sec_drinks',     $(if($isZh){'4. 饮品（13）'}else{'4. Drinks (13)'})),
         @('sec_produce',    $(if($isZh){'5. 农产品（8）'}else{'5. Produce (8)'})),
-        @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（10）'}else{'6. Farming & Brewing (10)'})),
+        @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（11）'}else{'6. Farming & Brewing (11)'})),
         @('sec_household',  $(if($isZh){'7. 日用品（8）'}else{'7. Household (8)'})),
         @('sec_water',      $(if($isZh){'8. 净水用品（4）'}else{'8. Water Supplies (4)'})),
         @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（23）'}else{'9. Medical (23)'})),
-        @('sec_industrial', $(if($isZh){'10. 工业材料（12）'}else{'10. Industrial Materials (12)'})),
+        @('sec_industrial', $(if($isZh){'10. 工业材料（16）'}else{'10. Industrial Materials (16)'})),
         @('sec_weapons',    $(if($isZh){'11. 武器与弹药（16）'}else{'11. Weapons & Ammunition (16)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))

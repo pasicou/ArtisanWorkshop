@@ -331,6 +331,15 @@ try {
     $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
     Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected upgrade material tooltip route'
 
+    $wine = $native.GetType('WineHelper')
+    $bottle = Get-NativeMethod ($native.GetType('WineDirectory')) WineBottle -Signature ''
+    Confirm-Anchor (@(Find-Calls $bottle.Body.Instructions 'WineHelper::InitWineBottle').Count -eq 1) 'wine bottle initialization'
+    foreach ($name in 'IsFinishedWine', 'GetWineQualityTier', 'CanModifyLiquid') {
+        $null = Get-NativeMethod $wine $name -Signature 'GameItem'
+    }
+    $initBottle = Get-NativeMethod $wine InitWineBottle -Signature 'GameItem'
+    Confirm-Anchor (@($initBottle.Body.Instructions | Where-Object { $_.Operand -like '*::onLoaded' -or $_.Operand -like '*::set_onLoaded(*' }).Count -gt 0) 'wine bottle native load callback'
+
     $buyerChecksPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'src\SealedBuyerChecks.cs'
     $buyerChecksSource = Get-Content -LiteralPath $buyerChecksPath -Raw -Encoding UTF8
     $factoryBlock = [regex]::Match($buyerChecksSource, 'AuditedBuyerFactories\s*=\s*new\s+Dictionary<string,\s*MethodInfo>[^{]*\{(.*?)\};', [System.Text.RegularExpressions.RegexOptions]::Singleline)

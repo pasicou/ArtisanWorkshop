@@ -104,6 +104,20 @@
 农产品	dream_cap	梦帽菇	Dream Caps	active		6	6	dream_cap_pack	artisan_workshop_dream_cap_chem_grid_pack	CHEMICAL_SUPPLIES	罐装梦帽菇			nonfood_grid
 农产品	nightmare_cap	梦魇帽菇	Nightmare Caps	active	18	6	6	nightmare_cap_pack	artisan_workshop_nightmare_cap_pack	CHEMICAL_SUPPLIES,POISON	罐装梦魇菇
 农产品	wine_berry	荧光莓	BloomBerry	active	9	6	6	wine_berry_pack		FOOD	桶装荧光果
+工业材料	energy_credit_dis	一次性电池	Disposable Battery Box	active	8	4	4	energy_credit_dis_pack		ENERGY_CELL	一次性电池飞机盒
+工业材料	energy_credit_breeder	自充电能量电池	Self-Charging Cell Box	active	8	4	4	energy_credit_breeder_pack		ENERGY_CELL	自充电电池飞机盒
+工业材料	energy_credit	能量电池	Energy Cell Blister Pack	active	8	4	4	energy_credit_pack		ENERGY_CELL	能量电池吸塑包
+工业材料	energy_credit_ext	能量电池（2型）	Mk. II Energy Cell Blister Pack	active	8	4	4	energy_credit_ext_pack		ENERGY_CELL	能量电池（2型）吸塑包
+饮品	wine_bottle	粗桶劣酿	Crate of Bucket Brew	active	12	6	8	wine_1_pack	artisan_workshop_wine_1_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	粗酿酒筐
+饮品	wine_bottle	手工自酿	Homebrew Wine Box	active	12	6	8	wine_2_pack	artisan_workshop_wine_2_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	自酿酒盒
+饮品	wine_bottle	阴光莓果酿	GloomBerry Wine Box	active	12	6	8	wine_counterfeit_pack	artisan_workshop_wine_counterfeit_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	渍酿酒盒
+饮品	wine_bottle	量产酒液	Table Wine Box	active	12	6	8	wine_3_pack	artisan_workshop_wine_3_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	佐餐酒盒
+饮品	wine_bottle	臻品窖藏	Wooden Reserve Wine Case	active	12	6	8	wine_4_pack	artisan_workshop_wine_4_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL,LUXURY_ITEM	酒庄原木酒盒
+饮品	wine_bottle	琼浆玉液	Padded Vintage Wine Case	active	12	6	8	wine_5_pack	artisan_workshop_wine_5_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL,LUXURY_ITEM	珍藏软包酒盒
+饮品	wine_bottle	空酒瓶	Empty Wine Bottle Crate	active	12	6	8	wine_empty_pack	artisan_workshop_wine_empty_pack	HOUSEHOLD_GOOD	空酒瓶筐
+饮品	empty_beer_bottle	空啤酒瓶	Empty Beer Bottle Crate	active	8	4	8	empty_beer_bottle_pack		JUNK	空啤酒瓶筐
+饮品	wine_bottle	难以下咽	Case of Undrinkable Wine	active	12	6	8	wine_0_pack	artisan_workshop_wine_0_pack	HOUSEHOLD_GOOD	废弃酒瓶箱
+种植与发酵原料	feces_medium	动物粪便	Compost Bin	active		6	6	feces_medium_pack			沤肥桶	feces_small,feces_large		grid
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
