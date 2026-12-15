@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Select a category to jump to its first page, or use the bottom arrows to browse.\nBadges show the sample input's count. MAX is its limit. Mixed loads vary by shape and size."
+      "text": "Select a category to jump to its first page, or use the bottom arrows to browse.\nBlue shows item count. The red grid shows total slots. Items in a brace can be packed separately or mixed."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. Food (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "Any raw meat"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "Any fish fillet"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "Any eel fillet"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. Food (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. Produce (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "Any nutrifruit"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "Any fillerweed"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "Any kotton fiber"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "Edible caps"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. Produce (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "Inedible dream caps"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. Farming & Brewing (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "Any animal dung"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. Household (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. Household (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "Any keycard"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. Weapons & Ammunition (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "Any magazine"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "Rail & underbarrel"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "Stocks & barrels"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "Special parts"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",

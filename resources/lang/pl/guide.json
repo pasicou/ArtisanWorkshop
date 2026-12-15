@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Wybierz kategorię poniżej, aby przejść na jej pierwszą stronę, lub przeglądaj strzałkami.\nLiczba oznacza ilość pokazanego przedmiotu. MAX to jego limit. Pojemność mieszanek zależy od kształtu i rozmiaru."
+      "text": "Wybierz kategorię poniżej, aby przejść na jej pierwszą stronę, lub przeglądaj strzałkami.\nNiebieski oznacza liczbę sztuk, a czerwona siatka liczbę pól. Rzeczy w klamrze można pakować osobno lub razem."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. Żywność (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "Surowe mięso"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "Filety rybne"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "Filety z węgorza"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. Żywność (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. Plony (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "Pożywnowoce"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "Zapchwast"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "Włókna baxełny"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "Jadalne kapelusze"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. Plony (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "Niejadalne snówki"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. Uprawa i warzenie (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "Odchody zwierząt"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. Domowe (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. Domowe (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "Karty dostępu"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. Broń i amunicja (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "Dowolny magazynek"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "Szyna i pod lufę"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "Kolby i lufy"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "Części specjalne"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",

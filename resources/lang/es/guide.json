@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Elige una categoría abajo para saltar a su primera página, o usa las flechas para explorar.\nLa cifra indica la cantidad del objeto ilustrado. MAX es su límite. Las mezclas varían según la forma y el tamaño."
+      "text": "Elige una categoría abajo para saltar a su primera página, o usa las flechas para explorar.\nEl azul indica unidades y la cuadrícula roja, casillas totales. Los objetos agrupados con una llave se pueden envasar juntos o por separado."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. Comida (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "Carne cruda"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "Filetes de pescado"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "Filetes de anguila"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. Comida (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. Cosechas (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "Cualquier nutrifruta"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "Cualquier borrajilla"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "Fibra de alkotón"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "Amanitas comestibles"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. Cosechas (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "Amanitas oníricas no comestibles"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. Cultivo y fermentación (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "Estiércol animal"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. Hogar (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. Hogar (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "Cualquier tarjeta de acceso"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. Armas y munición (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "Cualquier cargador"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "Riel y bajo cañón"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "Culatas y cañones"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "Piezas especiales"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",

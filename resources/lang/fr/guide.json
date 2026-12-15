@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Cliquez sur une catégorie pour y aller directement, ou feuilletez avec les flèches.\nLe chiffre indique la quantité de l’objet illustré. MAX indique sa limite. Les assortiments varient selon la forme et la taille."
+      "text": "Cliquez sur une catégorie pour y aller directement, ou feuilletez avec les flèches.\nBleu : nombre d’objets. Grille rouge : cases disponibles. Les objets entre accolades peuvent être emballés seuls ou mélangés."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. Aliments (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "Toute viande crue"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "Filets de poisson"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "Filets d’anguille"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. Aliments (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. Récoltes (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "Tous nutrifruits"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "Toute pâlaitue"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "Fibres de koton"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "Amanites comestibles"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. Récoltes (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "Amanites oniriques non comestibles"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. Culture & brassage (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "Déjections animales"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. Quotidien (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. Quotidien (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "Toute carte d’accès"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. Armes et munitions (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "Tout chargeur"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "Rail et sous-canon"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "Crosses et canons"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "Pièces spéciales"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",

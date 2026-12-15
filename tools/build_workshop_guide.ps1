@@ -81,7 +81,7 @@ $C_RED      = [System.Drawing.Color]::FromArgb(255, 133, 55, 55)
 $C_CREAM    = [System.Drawing.Color]::FromArgb(255, 246, 234, 214)
 
 $fontBadgeFixed = [System.Drawing.Font]::new('Consolas', 14, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
-$fontBadgeMax   = [System.Drawing.Font]::new('Consolas', 13, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$fontGrid   = [System.Drawing.Font]::new('Consolas', 16, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
 
 function Draw-Sprite($g, [string]$path, [int]$x, [int]$y, [int]$scale = 2) {
     if (!(Test-Path -LiteralPath $path)) { throw "Missing sprite: $path" }
@@ -117,15 +117,19 @@ function Draw-HandArrow($g, [float]$x1, [float]$y1, [float]$x2, [float]$y2, $col
     $pen.Dispose(); $g.SmoothingMode = $oldS
 }
 
-function Draw-CornerBadge($g, [int]$rightX, [int]$bottomY, [string]$text, [bool]$isMax) {
+function Draw-CornerBadge($g, [int]$rightX, [int]$bottomY, [string]$text, [bool]$isGrid) {
     $oldS = $g.SmoothingMode; $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-    $font = if ($isMax) { $fontBadgeMax } else { $fontBadgeFixed }
-    $bg = if ($isMax) { $C_RED } else { $C_INK_BLUE }
+    $font = if ($isGrid) { $fontGrid } else { $fontBadgeFixed }
+    $bg = if ($isGrid) { $C_RED } else { $C_INK_BLUE }
     $sz = $g.MeasureString($text, $font)
     $pw = [Math]::Ceiling($sz.Width) + 10
     $ph = [Math]::Ceiling($sz.Height) + 3
     $x = $rightX - $pw + 12
     $y = $bottomY - $ph + 6
+    if ($isGrid) {
+        $pw = 51; $ph = 24
+        $x = $rightX - 34; $y = $bottomY - 16
+    }
     $r = $ph / 2.0
     $path = [System.Drawing.Drawing2D.GraphicsPath]::new()
     $d = $r * 2
@@ -138,67 +142,151 @@ function Draw-CornerBadge($g, [int]$rightX, [int]$bottomY, [string]$text, [bool]
 
     $brFg = [System.Drawing.SolidBrush]::new($C_CREAM)
     $sf = [System.Drawing.StringFormat]::new(); $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
+    if ($isGrid) {
+        # Three rows of three filled squares, then the slot count.
+        $g.SmoothingMode = 'None'
+        for ($i = 0; $i -lt 3; $i++) {
+            for ($j = 0; $j -lt 3; $j++) {
+                $g.FillRectangle($brFg, ($x+8+$i*5), ($y+5+$j*5), 4, 4)
+            }
+        }
+        $x += 20; $pw -= 20
+    }
     $g.DrawString($text, $font, $brFg, [System.Drawing.RectangleF]::new($x, $y + 0.5, $pw, $ph), $sf)
     $brFg.Dispose(); $sf.Dispose()
     $g.SmoothingMode = $oldS
 }
 
+# One active output sprite per catalog row. The native seed packet has no mod sprite.
+$catalogRecipes = @{}
+foreach ($line in [IO.File]::ReadLines((Join-Path $modRoot 'resources\packaging.tsv'))) {
+    if ($line.StartsWith('#') -or [string]::IsNullOrWhiteSpace($line)) { continue }
+    $f = $line.Split([char]9)
+    if ($f[4] -ne 'active') { continue }
+    $key = if ($f[8]) { $f[8] } else { $f[9] }
+    $grid = ($f.Length -gt 13 -and $f[13]) -or ($f.Length -gt 14 -and $f[14])
+    $catalogRecipes.Add($key, @{
+        Id = $f[1]; Count = [int]$f[5]; Grid = $grid
+        Capacity = [int]$f[6] * [int]$f[7]
+        Inputs = @($f[1]) + @(if ($f.Length -gt 12 -and $f[12]) { $f[12].Split(',') })
+    })
+}
+
+# The other locales replace these two book defaults through guide.text.mix_*.
+$familyHints = @{
+    raw_meat = @('任意生肉', 'Any raw meat')
+    large_fish_fillet = @('任意鱼肉片', 'Any fish fillet')
+    eel_fillet = @('任意鳗鱼肉片', 'Any eel fillet')
+    nutrifruit = @('任意营养果', 'Any nutrifruit')
+    fillerweed = @('任意填料草', 'Any fillerweed')
+    kotton_fiber = @('任意韧棉纤维', 'Any kotton fiber')
+    meal_cap = @('可食用帽菇', 'Edible caps')
+    dream_cap = @('不可食用梦帽菇', 'Inedible dream caps')
+    feces_medium = @('任意动物粪便', 'Any animal dung')
+    blank_keycard = @('任意钥匙卡', 'Any keycard')
+    mag_10mm = @('任意弹匣', 'Any magazine')
+    rds = @('导轨与下挂配件', 'Rail & underbarrel')
+    stock = @('枪托与枪管配件', 'Stocks & barrels')
+    internal_springs = @('特殊配件', 'Special parts')
+}
+$groupIcons = @{
+    kitchen_cleaver = Van '近战武器/切肉刀.png'
+    tazer = Van '安保装备/电击枪.png'
+    glass_cullet = Van '基础材料/碎玻璃料.png'
+    glass_shard_shiv = Van '近战武器/玻璃刀.png'
+}
+
+function E([string]$source, [string]$output, [string]$key = [IO.Path]::GetFileNameWithoutExtension($output)) {
+    $recipe = $catalogRecipes[$key]
+    if (!$recipe -or $recipe.Listed) { throw "Missing or duplicate catalog entry: $key" }
+    $recipe.Listed = $true
+    $hint = if ($familyHints.ContainsKey($recipe.Id)) { $recipe.Id }
+    $icons = @($source)
+    if (!$hint -and $recipe.Inputs.Count -gt 1) {
+        foreach ($id in $recipe.Inputs | Select-Object -Skip 1) {
+            if (!$groupIcons[$id]) { throw "Missing grouped input icon: $id" }
+            $icons += $groupIcons[$id]
+        }
+        # Put the taller icon above the baton.
+        if ($recipe.Id -eq 'stun_baton') { [array]::Reverse($icons) }
+    }
+    if ($recipe.Grid -and !$hint -and $icons.Count -eq 1) { throw "Missing mixed recipe layout: $key" }
+    return @{ Icons = $icons; Out = $output; Hint = $hint; Recipe = $recipe }
+}
+
+function Draw-InputBrace($g, [int]$cy, [int]$half) {
+    $top = $cy - $half; $bottom = $cy + $half
+    $pen = [System.Drawing.Pen]::new($C_INK_BLUE, 3.3)
+    $pen.StartCap = 'Round'; $pen.EndCap = 'Round'; $pen.LineJoin = 'Round'
+    $path = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $old = $g.SmoothingMode
+    try {
+        $g.SmoothingMode = 'AntiAlias'
+        $path.AddBezier(150, $top, 174, ($top+1), 149, ($cy-6), 177, $cy)
+        $path.AddBezier(177, $cy, 150, ($cy+7), 174, ($bottom-1), 150, $bottom)
+        $g.DrawPath($pen, $path)
+    } finally { $g.SmoothingMode = $old; $pen.Dispose(); $path.Dispose() }
+}
+
+function Get-CatalogIcon($path, $limit) {
+    $im = [System.Drawing.Bitmap]::new([string]$path)
+    try {
+        $scale = if ($im.Width * 2 -le $limit) { 2 } else { 1 }
+        return @{ Path=$path; W=$im.Width*$scale; H=$im.Height*$scale; Scale=$scale }
+    } finally { $im.Dispose() }
+}
+
 function Render-CatalogImage([object[]]$entries, [string]$outFile) {
-    $arrowX1 = 194; $arrowX2 = 260
     $rows = foreach ($entry in $entries) {
-        $inputImage = [System.Drawing.Bitmap]::new([string]$entry.In)
-        $outputImage = [System.Drawing.Bitmap]::new([string]$entry.Out)
-        try {
-            # Keep wide sprites clear of the arrow at integer pixel scales.
-            $inputScale = if ($inputImage.Width * 2 -le $arrowX1 - 22) { 2 } else { 1 }
-            $outputScale = if ($outputImage.Width * 2 -le 498 - $arrowX2 - 26) { 2 } else { 1 }
-            $inputHeight = $inputImage.Height * $inputScale
-            $outputHeight = $outputImage.Height * $outputScale
-            @{
-                Entry = $entry; InScale = $inputScale; OutScale = $outputScale
-                InWidth = $inputImage.Width * $inputScale; InHeight = $inputHeight
-                OutHeight = $outputHeight; Height = [Math]::Max($inputHeight, $outputHeight)
-            }
-        } finally { $inputImage.Dispose(); $outputImage.Dispose() }
+        $group = $entry.Icons.Count -gt 1
+        $limit = if ($group) { 104 } elseif ($entry.Hint) { 112 } else { 172 }
+        $icons = @(foreach ($path in $entry.Icons) { Get-CatalogIcon $path $limit })
+        $stack = ($icons | Measure-Object -Property H -Sum).Sum + 12 * ($icons.Count - 1)
+        $product = Get-CatalogIcon $entry.Out 212
+        $minHeight = if ($group) { $stack + 12 } elseif ($entry.Hint) { [Math]::Max(96, $stack) } else { $stack }
+        @{
+            Entry=$entry; Icons=$icons; Stack=$stack; Product=$product
+            Height=[Math]::Max([int]$minHeight, [int]$product.H)
+        }
     }
     $gapY = if ($entries.Count -le 3) { 26 } elseif ($entries.Count -eq 4) { 20 } else { 14 }
     $totalH = 16 + ($rows | Measure-Object -Property Height -Sum).Sum + ($entries.Count - 1) * $gapY
+    if ($entries[-1].Recipe.Grid) { $totalH += 4 } # Leave the bottom rim of the capacity badge visible.
     $bArt = [System.Drawing.Bitmap]::new(506, $totalH, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($bArt)
+    $hints = @()
     try {
         $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
         $curY = 8
         foreach ($row in $rows) {
-            $cy = $curY + [int][Math]::Floor($row.Height / 2)
-            $inX = [Math]::Max(10, $arrowX1 - 28 - $row.InWidth)
-            $inY = [int][Math]::Floor($cy - $row.InHeight / 2)
-            $outY = [int][Math]::Floor($cy - $row.OutHeight / 2)
-            Draw-Sprite $g $row.Entry.In $inX $inY $row.InScale
-            $badgeY = $inY + $row.InHeight + $row.Entry.BadgeOffsetY
-            Draw-CornerBadge $g ($inX + $row.InWidth) $badgeY $row.Entry.Badge $row.Entry.Max
-            Draw-HandArrow $g $arrowX1 $cy $arrowX2 $cy $C_INK_BLUE 3.8
-            Draw-Sprite $g $row.Entry.Out ($arrowX2 + 26) $outY $row.OutScale
+            $cy = $curY + $row.Height / 2
+            $entry = $row.Entry; $recipe = $entry.Recipe
+            $top = $cy - $row.Stack / 2
+            $group = $row.Icons.Count -gt 1
+            foreach ($icon in $row.Icons) {
+                $left = if ($group -or $entry.Hint) { 100 - $icon.W / 2 } else { 166 - $icon.W }
+                Draw-Sprite $g $icon.Path $left $top $icon.Scale
+                if (!$recipe.Grid) { Draw-CornerBadge $g ($left+$icon.W) ($top+$icon.H) ('x'+$recipe.Count) $false }
+                $top += $icon.H + 12
+            }
+            if ($group) { Draw-InputBrace $g $cy ($row.Stack / 2 + 4) }
+            if ($entry.Hint) {
+                # The label stays selectable by locale. Store its anchor in source pixels.
+                $hints += @{ Id=$entry.Hint; X=228; Y=$cy }
+                Draw-HandArrow $g 173 $cy 283 $cy $C_INK_BLUE 3.8
+            } else {
+                Draw-HandArrow $g 194 $cy 260 $cy $C_INK_BLUE 3.8
+            }
+            $out = $row.Product
+            $outX = if ($entry.Hint -or $group) { 305 } else { 286 }
+            $outY = $cy - $out.H / 2
+            Draw-Sprite $g $out.Path $outX $outY $out.Scale
+            if ($recipe.Grid) { Draw-CornerBadge $g ($outX+$out.W) ($outY+$out.H) ([string]$recipe.Capacity) $true }
             $curY += $row.Height + $gapY
         }
         $bArt.Save($outFile, [System.Drawing.Imaging.ImageFormat]::Png)
     } finally { $g.Dispose(); $bArt.Dispose() }
-    return @{ W = 506; H = $totalH }
-}
-
-function E([string]$in, [string]$out, [string]$badge, [bool]$isMax = $false, [int]$badgeOffsetY = 0) {
-    return @{ In = $in; Out = $out; Badge = $badge; Max = $isMax; BadgeOffsetY = $badgeOffsetY }
-}
-
-$fixedCounts = @{}
-foreach ($line in [IO.File]::ReadLines((Join-Path $modRoot 'resources\packaging.tsv'))) {
-    if ($line.StartsWith('#') -or [string]::IsNullOrWhiteSpace($line)) { continue }
-    $fields = $line.Split([char]9)
-    if ($fields[4] -eq 'active' -and $fields[5] -match '^\d+$') { $fixedCounts[$fields[1]] = $fields[5] }
-}
-
-function IndustrialEntry([string]$item, [string]$in, [string]$out) {
-    if (!$fixedCounts.ContainsKey($item)) { throw "Missing fixed count for $item" }
-    return (E $in $out ('x' + $fixedCounts[$item]))
+    return @{ W = 506; H = $totalH; Hints = $hints }
 }
 
 # Packing catalog, auto-paginated at five recipes per page.
@@ -206,179 +294,178 @@ $catalogCategories = @(
     @{
         Slug = 'sec_food'; Zh = '食品'; En = 'Food'; Count = 17
         Items = @(
-            (E (Van '食品饮品\繁星果糊.png')           (ModTex 'galaxy_blend_pack.png')    'x6'),
-            (E (Van '食品饮品\合成奶酪.png')           (ModTex 'processed_cheese_pack.png') 'x6'),
-            (E (Van '食品饮品\“泥炭”合成肉.png')       (ModTex 'processed_meat_pack.png')  'x6'),
-            (E (Van '食品饮品\猫咪巧克力棒.png')       (ModTex 'cat_bar_pack.png')         'x6'),
-            (E (Van '食品饮品\轻食能量棒.png')         (ModTex 'li_eat_snackbar_pack.png') 'x6'),
-            (E (Van '食品饮品\贝氏优质香草冰淇淋.png') (ModTex 'beis_icecream_pack.png')    'x4'),
-            (E (Van '食品饮品\生肉（标准）.png')       (ModTex 'raw_meat_pack.png')         'MAX 6' $true),
-            (E (Van '水产养殖\鱼肉片（大）.png')       (ModTex 'fish_fillet_pack.png')      'MAX 6' $true),
-            (E (Van '水产养殖\鳗鱼肉片.png')       (ModTex 'eel_fillet_pack.png')       'MAX 8' $true),
-            (E (Van '水产养殖\鱼子酱.png')             (ModTex 'caviar_pack.png')           'x6'),
-            (E (Van '药品\一板零嚼.png')               (ModTex 'zerochew_pack.png')         'x8'),
-            (E (Van '食品饮品\动物脂肪.png')           (ModTex 'fat_meat_pack.png')         'x6'),
-            (E (Van '食品饮品\速食拉面.png')           (ModTex 'cup_noodle_pack.png')       'x6'),
-            (E (Van '水产养殖\罗非鱼卵.png') (ModTex 'tilapia_roe_pack.png') 'x9'),
-            (E (Van '水产养殖\阴沟罗非鱼卵.png') (ModTex 'gutter_tilapia_roe_pack.png') 'x9'),
-            (E (Van '水产养殖\植皮罗非鱼卵.png') (ModTex 'graft_tilapia_roe_pack.png') 'x9'),
-            (E (Van '水产养殖\鱼类边角料.png') (ModTex 'fish_scrap_pack.png') 'x6')
+            (E (Van '食品饮品\繁星果糊.png')           (ModTex 'galaxy_blend_pack.png')),
+            (E (Van '食品饮品\合成奶酪.png')           (ModTex 'processed_cheese_pack.png')),
+            (E (Van '食品饮品\“泥炭”合成肉.png')       (ModTex 'processed_meat_pack.png')),
+            (E (Van '食品饮品\猫咪巧克力棒.png')       (ModTex 'cat_bar_pack.png')),
+            (E (Van '食品饮品\轻食能量棒.png')         (ModTex 'li_eat_snackbar_pack.png')),
+            (E (Van '食品饮品\贝氏优质香草冰淇淋.png') (ModTex 'beis_icecream_pack.png')),
+            (E (Van '食品饮品\生肉（标准）.png')       (ModTex 'raw_meat_pack.png')),
+            (E (Van '水产养殖\鱼肉片（大）.png')       (ModTex 'fish_fillet_pack.png')),
+            (E (Van '水产养殖\鳗鱼肉片.png')       (ModTex 'eel_fillet_pack.png')),
+            (E (Van '水产养殖\鱼子酱.png')             (ModTex 'caviar_pack.png')),
+            (E (Van '药品\一板零嚼.png')               (ModTex 'zerochew_pack.png')),
+            (E (Van '食品饮品\动物脂肪.png')           (ModTex 'fat_meat_pack.png')),
+            (E (Van '食品饮品\速食拉面.png')           (ModTex 'cup_noodle_pack.png')),
+            (E (Van '水产养殖\罗非鱼卵.png') (ModTex 'tilapia_roe_pack.png')),
+            (E (Van '水产养殖\阴沟罗非鱼卵.png') (ModTex 'gutter_tilapia_roe_pack.png')),
+            (E (Van '水产养殖\植皮罗非鱼卵.png') (ModTex 'graft_tilapia_roe_pack.png')),
+            (E (Van '水产养殖\鱼类边角料.png') (ModTex 'fish_scrap_pack.png'))
         )
     },
     @{
         Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 13
         Items = @(
-            (E (Van '食品饮品\代糖果汁.png') (ModTex 'processed_juice_pack.png') 'x8'),
-            (E (Van '食品饮品\碳酸代乳.png') (ModTex 'processed_milk_pack.png')  'x8'),
-            (E (Van '食品饮品\汽水.png')     (ModTex 'soda_red_pack.png')        'x9'),
-            (E (Van '食品饮品\能量饮料.png') (ModTex 'energy_drink_pack.png')    'x9'),
-            (E (Van '酿酒用品/合成/荧光莓果酿（1档）.png') (ModTex 'wine_1_pack.png') 'x12'),
-            (E (Van '酿酒用品/合成/荧光莓果酿（2档）.png') (ModTex 'wine_2_pack.png') 'x12'),
-            (E (Van '酿酒用品/合成/阴光莓果酿.png') (ModTex 'wine_counterfeit_pack.png') 'x12'),
-            (E (Van '酿酒用品/合成/荧光莓果酿（3档）.png') (ModTex 'wine_3_pack.png') 'x12'),
-            (E (Van '酿酒用品/合成/荧光莓果酿（4档）.png') (ModTex 'wine_4_pack.png') 'x12'),
-            (E (Van '酿酒用品/合成/荧光莓果酿（5档）.png') (ModTex 'wine_5_pack.png') 'x12'),
-            (E (Van '酿酒用品/酒瓶.png') (ModTex 'wine_empty_pack.png') 'x12'),
-            (E (Van '食品饮品/空啤酒瓶.png') (ModTex 'empty_beer_bottle_pack.png') 'x8'),
-            (E (Van '酿酒用品/合成/荧光莓果酿（0档）.png') (ModTex 'wine_0_pack.png') 'x12')
+            (E (Van '食品饮品\代糖果汁.png') (ModTex 'processed_juice_pack.png')),
+            (E (Van '食品饮品\碳酸代乳.png') (ModTex 'processed_milk_pack.png')),
+            (E (Van '食品饮品\汽水.png')     (ModTex 'soda_red_pack.png')),
+            (E (Van '食品饮品\能量饮料.png') (ModTex 'energy_drink_pack.png')),
+            (E (Van '酿酒用品/合成/荧光莓果酿（1档）.png') (ModTex 'wine_1_pack.png')),
+            (E (Van '酿酒用品/合成/荧光莓果酿（2档）.png') (ModTex 'wine_2_pack.png')),
+            (E (Van '酿酒用品/合成/阴光莓果酿.png') (ModTex 'wine_counterfeit_pack.png')),
+            (E (Van '酿酒用品/合成/荧光莓果酿（3档）.png') (ModTex 'wine_3_pack.png')),
+            (E (Van '酿酒用品/合成/荧光莓果酿（4档）.png') (ModTex 'wine_4_pack.png')),
+            (E (Van '酿酒用品/合成/荧光莓果酿（5档）.png') (ModTex 'wine_5_pack.png')),
+            (E (Van '酿酒用品/酒瓶.png') (ModTex 'wine_empty_pack.png')),
+            (E (Van '食品饮品/空啤酒瓶.png') (ModTex 'empty_beer_bottle_pack.png')),
+            (E (Van '酿酒用品/合成/荧光莓果酿（0档）.png') (ModTex 'wine_0_pack.png'))
         )
     },
     @{
         Slug = 'sec_produce'; Zh = '农产品'; En = 'Produce'; Count = 8
         Items = @(
-            (E (Van '种植用品\营养果（加大）.png') (ModTex 'nutrifruit_pack.png')       'MAX 4'  $true),
-            (E (Van '种植用品\填料草.png') (ModTex 'fillerweed_pack.png')       'MAX 18' $true),
-            (E (Van '种植用品\韧棉纤维（大）.png') (ModTex 'kotton_fiber_pack.png')     'MAX 9'  $true),
-            (E (Van '种植用品\水培芦苇滤芯.png')   (ModTex 'hydroreed_filter_pack.png') 'x18'),
-            (E (Van '种植用品\食用帽菇（大）.png')   (ModTex 'meal_cap_pack.png')         'MAX 9'  $true),
-            (E (Van '种植用品\梦帽菇（大）.png')   (ModTex 'dream_cap_pack.png')        'MAX 9'  $true),
-            (E (Van '种植用品\梦魇帽菇.png')       (ModTex 'nightmare_cap_pack.png')    'x18'),
-            (E (Van '酿酒用品\荧光莓.png') (ModTex 'wine_berry_pack.png') 'x9')
+            (E (Van '种植用品\营养果（加大）.png') (ModTex 'nutrifruit_pack.png')),
+            (E (Van '种植用品\填料草.png') (ModTex 'fillerweed_pack.png')),
+            (E (Van '种植用品\韧棉纤维（大）.png') (ModTex 'kotton_fiber_pack.png')),
+            (E (Van '种植用品\水培芦苇滤芯.png')   (ModTex 'hydroreed_filter_pack.png')),
+            (E (Van '种植用品\食用帽菇（大）.png')   (ModTex 'meal_cap_pack.png')),
+            (E (Van '种植用品\梦帽菇（大）.png')   (ModTex 'dream_cap_pack.png')),
+            (E (Van '种植用品\梦魇帽菇.png')       (ModTex 'nightmare_cap_pack.png')),
+            (E (Van '酿酒用品\荧光莓.png') (ModTex 'wine_berry_pack.png'))
         )
     },
     @{
         Slug = 'sec_farming'; Zh = '种植与发酵原料'; En = 'Farming & Brewing'; Count = 11
         Items = @(
-            (E (Van '种植用品\咖啡豆.png')       (ModTex 'coffee_bean_pack.png')     'x9'),
-            (E (Van '种植用品\营养果种子.png')   (Van '种植用品\一包营养果种子.png')   'x9'),
-            (E (Van '种植用品\梦帽菇孢子.png')   (ModTex 'dream_cap_seed_pack.png')  'x9'),
-            (E (Van '种植用品\填料草种子.png')   (ModTex 'fillerweed_seed_pack.png') 'x9'),
-            (E (Van '种植用品\韧棉种子.png')     (ModTex 'kotton_seed_pack.png')     'x9'),
-            (E (Van '种植用品\水培芦苇种子.png') (ModTex 'hydroreed_seed_pack.png')  'x9'),
-            (E (Van '种植用品\荧光莓种子.png')   (ModTex 'bloomberry_seed_pack.png') 'x9'),
-            (E (Van '发酵原料\酵母.png')     (ModTex 'wine_yeast_pack.png')      'x6'),
-            (E (Van '发酵原料\超级酵母.png')     (ModTex 'wine_superyeast_pack.png') 'x6'),
-            (E (Van '发酵原料\合成酵母.png')     (ModTex 'wine_yeast_red_pack.png')  'x6'),
-            # 1x1 sample would be covered by MAX 36. Offset only this badge in source pixels.
-            (E (Van '畜牧养殖/动物粪便.png') (ModTex 'feces_medium_pack.png') 'MAX 36' $true -badgeOffsetY 22)
+            (E (Van '种植用品\咖啡豆.png')       (ModTex 'coffee_bean_pack.png')),
+            (E (Van '种植用品\营养果种子.png')   (Van '种植用品\一包营养果种子.png') 'nutrifruit_seed_packet'),
+            (E (Van '种植用品\梦帽菇孢子.png')   (ModTex 'dream_cap_seed_pack.png')),
+            (E (Van '种植用品\填料草种子.png')   (ModTex 'fillerweed_seed_pack.png')),
+            (E (Van '种植用品\韧棉种子.png')     (ModTex 'kotton_seed_pack.png')),
+            (E (Van '种植用品\水培芦苇种子.png') (ModTex 'hydroreed_seed_pack.png')),
+            (E (Van '种植用品\荧光莓种子.png')   (ModTex 'bloomberry_seed_pack.png')),
+            (E (Van '发酵原料\酵母.png')     (ModTex 'wine_yeast_pack.png')),
+            (E (Van '发酵原料\超级酵母.png')     (ModTex 'wine_superyeast_pack.png')),
+            (E (Van '发酵原料\合成酵母.png')     (ModTex 'wine_yeast_red_pack.png')),
+            (E (Van '畜牧养殖/动物粪便.png') (ModTex 'feces_medium_pack.png'))
         )
     },
     @{
         Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 10
         Items = @(
-            (E (Van '日用品\一卷厕纸.png')             (ModTex 'toilet_paper_pack.png') 'x6'),
-            (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')  'x6'),
-            (E (Van '日用品\一盒帕克斯卫生棉条.png')         (ModTex 'box_tampon_pack.png')   'x6'),
-            (E (Van '日用品\一瓶四合一洗涤剂.png') (ModTex 'shampoo_pack.png')      'x6'),
-            (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')   'x9'),
-            (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png') 'x8'),
-            (E (Van '彩票\彩票.png')             (ModTex 'lottery_ticket_pack.png') 'x10'),
-            (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')     'x6'),
-            (E (Van '杂项/一次性钥匙卡（空白）.png') (ModTex 'blank_keycard_pack.png') 'x6'),
-            (E (Van '日用品/一盒瑞克斯避孕套.png') (ModTex 'pack_condom_pack.png') 'x8')
+            (E (Van '日用品\一卷厕纸.png')             (ModTex 'toilet_paper_pack.png')),
+            (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')),
+            (E (Van '日用品\一盒帕克斯卫生棉条.png')         (ModTex 'box_tampon_pack.png')),
+            (E (Van '日用品\一瓶四合一洗涤剂.png') (ModTex 'shampoo_pack.png')),
+            (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')),
+            (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png')),
+            (E (Van '彩票\彩票.png')             (ModTex 'lottery_ticket_pack.png')),
+            (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')),
+            (E (Van '杂项/一次性钥匙卡（空白）.png') (ModTex 'blank_keycard_pack.png')),
+            (E (Van '日用品/一盒瑞克斯避孕套.png') (ModTex 'pack_condom_pack.png'))
         )
     },
     @{
         Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 5
         Items = @(
-            (E (Van '净水用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')     'x54'),
-            (E (Van '净水用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png') 'x60'),
-            (E (Van '净水用品\滤水器.png')                     (ModTex 'large_water_filter.png')    'x6'),
-            (E (Van '护甲装备\韧棉织物.png')                 (ModTex 'kotton_fabric_pack.png')     'x6'),
-            (E (Van '净水用品/高级滤水器.png') (ModTex 'self_cleaning_filter.png') 'x6')
+            (E (Van '净水用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')),
+            (E (Van '净水用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png')),
+            (E (Van '净水用品\滤水器.png')                     (ModTex 'large_water_filter.png')),
+            (E (Van '护甲装备\韧棉织物.png')                 (ModTex 'kotton_fabric_pack.png')),
+            (E (Van '净水用品/高级滤水器.png') (ModTex 'self_cleaning_filter.png'))
         )
     },
     @{
         Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 23
         Items = @(
-            (E (Van '药品\咖啡因药片.png')         (ModTex 'caffeine_pack_x8.png')               'x8'),
-            (E (Van '药品\避孕药.png')             (ModTex 'birth_control_pill_pack.png')        'x8'),
-            (E (Van '药品\山奈德片.png')           (ModTex 'zyanide_pill_pack.png')              'x8'),
-            (E (Van '药品\芬太片.png')         (ModTex 'fanta_pill_pack.png')                'x8'),
-            (E (Van '药品\噬菌霉素片.png')       (ModTex 'phagimycin_pill_pack.png')           'x8'),
-            (E (Van '药品\无证噬菌霉素片.png') (ModTex 'unlicensed_phagimycin_pill_pack.png') 'x8'),
-            (E (Van '药品\南丁格尔软膏.png')       (ModTex 'salve_pack.png')                     'x6'),
-            (E (Van '药品\纳洛通注射器.png')  (ModTex 'pure_white_injector_pack.png')       'x8'),
-            (E (Van '药品\奥克莫吸注射器.png')  (ModTex 'pink_alt_injector_pack.png')         'x8'),
-            (E (Van '药品\奥克西莫注射器.png')         (ModTex 'pink_injector_pack.png')             'x8'),
-            (E (Van '药品\免疫宁注射器.png')       (ModTex 'large_purple_injector_pack.png')     'x8'),
-            (E (Van '药品\赛纳普斯注射器.png')     (ModTex 'black_injector_pack.png')            'x8'),
-            (E (Van '药品\一小瓶“梦尘”.png')       (ModTex 'dream_dust_pack.png')                'x8'),
-            (E (Van '药品\一小瓶“梦魇尘”.png')     (ModTex 'nightmare_dust_pack.png')            'x8'),
-            (E (Van '药品\基础绷带.png')           (ModTex 'bandage_item_pack.png')              'x9'),
-            (E (Van '药品\外用药膏绷带.png')       (ModTex 'topical_bandage_item_pack.png')      'x9'),
-            (E (Van '药品\止血绷带.png')           (ModTex 'hemostatic_bandage_item_pack.png')   'x9'),
-            (E (Van '药品\罗非鱼植皮片.png')       (ModTex 'tilapia_skin_graft_pack.png')        'x9'),
-            (E (Van '药品\血袋.png')               (ModTex 'blood_bag_pack.png')                 'x5'),
-            (E (Van '药品\一袋“蓝血”.png')         (ModTex 'blue_blood_bag_pack.png')            'x5'),
-            (E (Van '药品\嗅盐.png')               (ModTex 'smelling_salt_pack.png')             'x8'),
-            (E (Van '药品\医用酒精.png') (ModTex 'large_alcohol_bottle.png') 'x4'),
-            (E (Van '基础材料\医疗用品（普通）.png') (ModTex 'common_medical_pack.png') 'x4')
+            (E (Van '药品\咖啡因药片.png')         (ModTex 'caffeine_pack_x8.png')),
+            (E (Van '药品\避孕药.png')             (ModTex 'birth_control_pill_pack.png')),
+            (E (Van '药品\山奈德片.png')           (ModTex 'zyanide_pill_pack.png')),
+            (E (Van '药品\芬太片.png')         (ModTex 'fanta_pill_pack.png')),
+            (E (Van '药品\噬菌霉素片.png')       (ModTex 'phagimycin_pill_pack.png')),
+            (E (Van '药品\无证噬菌霉素片.png') (ModTex 'unlicensed_phagimycin_pill_pack.png')),
+            (E (Van '药品\南丁格尔软膏.png')       (ModTex 'salve_pack.png')),
+            (E (Van '药品\纳洛通注射器.png')  (ModTex 'pure_white_injector_pack.png')),
+            (E (Van '药品\奥克莫吸注射器.png')  (ModTex 'pink_alt_injector_pack.png')),
+            (E (Van '药品\奥克西莫注射器.png')         (ModTex 'pink_injector_pack.png')),
+            (E (Van '药品\免疫宁注射器.png')       (ModTex 'large_purple_injector_pack.png')),
+            (E (Van '药品\赛纳普斯注射器.png')     (ModTex 'black_injector_pack.png')),
+            (E (Van '药品\一小瓶“梦尘”.png')       (ModTex 'dream_dust_pack.png')),
+            (E (Van '药品\一小瓶“梦魇尘”.png')     (ModTex 'nightmare_dust_pack.png')),
+            (E (Van '药品\基础绷带.png')           (ModTex 'bandage_item_pack.png')),
+            (E (Van '药品\外用药膏绷带.png')       (ModTex 'topical_bandage_item_pack.png')),
+            (E (Van '药品\止血绷带.png')           (ModTex 'hemostatic_bandage_item_pack.png')),
+            (E (Van '药品\罗非鱼植皮片.png')       (ModTex 'tilapia_skin_graft_pack.png')),
+            (E (Van '药品\血袋.png')               (ModTex 'blood_bag_pack.png')),
+            (E (Van '药品\一袋“蓝血”.png')         (ModTex 'blue_blood_bag_pack.png')),
+            (E (Van '药品\嗅盐.png')               (ModTex 'smelling_salt_pack.png')),
+            (E (Van '药品\医用酒精.png') (ModTex 'large_alcohol_bottle.png')),
+            (E (Van '基础材料\医疗用品（普通）.png') (ModTex 'common_medical_pack.png'))
         )
     },
     @{
         Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 17
         Items = @(
-            (IndustrialEntry 'common_electronic' (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')),
-            (IndustrialEntry 'scrap_metal' (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')),
-            (IndustrialEntry 'common_chemical' (Van '基础材料\化学用品（普通）.png') (ModTex 'common_chemical_pack.png')),
-            (IndustrialEntry 'restricted_chemical' (Van '基础材料\化学用品（管制）.png') (ModTex 'restricted_chemical_pack.png')),
-            (IndustrialEntry 'printer_plastic' (Van '基础材料\3D打印耗材.png')       (ModTex 'printer_plastic_pack.png')),
-            (IndustrialEntry 'gun_part' (Van '基础材料\枪械零件.png')         (ModTex 'gun_part_pack.png')),
-            (IndustrialEntry 'common_ore' (Van '基础材料\金属矿石.png')         (ModTex 'common_ore_pack.png')),
-            (IndustrialEntry 'metal_ingot' (Van '基础材料\金属锭.png')           (ModTex 'metal_ingot_pack.png')),
-            (IndustrialEntry 'nuts_metal' (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')),
-            (IndustrialEntry 'wire' (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')),
-            (IndustrialEntry 'artisan_workshop_yellow_crystal_slag' (ModTex 'yellow_crystal_slag.png')     (ModTex 'yellow_crystal_slag_pack.png')),
-            (IndustrialEntry 'junk' (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png')),
-            (E (Van '设备/一次性电池（100%）.png') (ModTex 'energy_credit_dis_pack.png') 'x8'),
-            (E (Van '设备/自充电能量电池（100%）.png') (ModTex 'energy_credit_breeder_pack.png') 'x8'),
-            (E (Van '设备/能量电池（100%）.png') (ModTex 'energy_credit_pack.png') 'x8'),
-            (E (Van '设备/能量电池（2型）（100%）.png') (ModTex 'energy_credit_ext_pack.png') 'x8'),
-            (E (Van '近战武器/碎玻璃.png') (ModTex 'glass_shard_pack.png') 'MAX 36' $true)
+            (E (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')),
+            (E (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')),
+            (E (Van '基础材料\化学用品（普通）.png') (ModTex 'common_chemical_pack.png')),
+            (E (Van '基础材料\化学用品（管制）.png') (ModTex 'restricted_chemical_pack.png')),
+            (E (Van '基础材料\3D打印耗材.png')       (ModTex 'printer_plastic_pack.png')),
+            (E (Van '基础材料\枪械零件.png')         (ModTex 'gun_part_pack.png')),
+            (E (Van '基础材料\金属矿石.png')         (ModTex 'common_ore_pack.png')),
+            (E (Van '基础材料\金属锭.png')           (ModTex 'metal_ingot_pack.png')),
+            (E (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')),
+            (E (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')),
+            (E (ModTex 'yellow_crystal_slag.png')     (ModTex 'yellow_crystal_slag_pack.png')),
+            (E (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png')),
+            (E (Van '设备/一次性电池（100%）.png') (ModTex 'energy_credit_dis_pack.png')),
+            (E (Van '设备/自充电能量电池（100%）.png') (ModTex 'energy_credit_breeder_pack.png')),
+            (E (Van '设备/能量电池（100%）.png') (ModTex 'energy_credit_pack.png')),
+            (E (Van '设备/能量电池（2型）（100%）.png') (ModTex 'energy_credit_ext_pack.png')),
+            (E (Van '近战武器/碎玻璃.png') (ModTex 'glass_shard_pack.png'))
         )
     },
     @{
         Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 28
         Items = @(
-            (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')    'x9'),
-            (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png') 'x9'),
-            (E (Van '安保装备\10毫米弹药（非致命）.png') (ModTex 'heavy_pistol_ammo_nl_pack.png') 'x9'),
-            (E (Van '安保装备\.22 SR弹药.png')        (ModTex 'small_pistol_ammo_pack.png')    'x9'),
-            (E (Van '安保装备\.22 SR弹药（穿甲）.png') (ModTex 'small_pistol_ammo_p_pack.png')  'x9'),
-            (E (Van '安保装备\.22 SR弹药（非致命）.png') (ModTex 'small_pistol_ammo_nl_pack.png') 'x9'),
-            (E (Van '近战武器\铅管.png')             (ModTex 'pipe_weapon_pack.png')         'x8'),
-            (E (Van '近战武器\战斗匕首.png')         (ModTex 'combat_knife_pack.png')         'x8'),
-            (E (Van '近战武器\战斗砍刀.png')         (ModTex 'combat_machete_pack.png')       'x6'),
-            (E (Van '近战武器\厨刀.png')             (ModTex 'kitchen_knife_rack.png')         'MAX 6' $true),
-            (E (Van '武器配件\10毫米弹匣.png')        (ModTex 'gun_magazine_case.png')          'MAX 10' $true),
-            (E (Van '武器配件\红点瞄准镜.png')        (ModTex 'gun_rail_case.png')              'MAX 20' $true),
-            (E (Van '武器配件\“守护者”枪托.png')     (ModTex 'gun_stock_barrel_case.png')      'MAX 3' $true),
-            (E (Van '武器配件\共用配件图标.png')  (ModTex 'gun_special_case.png')           'MAX 10' $true),
-            (E (Van '近战武器\眩晕警棍.png')         (ModTex 'stun_security_case.png')         'MAX 5' $true),
-            (E (Van '近战武器\撬棍.png')       (ModTex 'crowbar_pack.png')                'x8'),
-            (E (Van '安保装备/12号霰弹.png') (ModTex 'shotgun_ammo_pack.png') 'x9'),
-            (E (Van '安保装备/12号霰弹（穿甲）.png') (ModTex 'shotgun_ammo_p_pack.png') 'x9'),
-            (E (Van '安保装备/12号霰弹（非致命）.png') (ModTex 'shotgun_ammo_nl_pack.png') 'x9'),
-            (E (Van '安保装备/25毫米弹壳.png') (ModTex 'casing_box_25_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米弹头（高爆）.png') (ModTex 'projectile_25_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米弹头（穿甲）.png') (ModTex 'projectile_25_ap_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米弹头（低致命）.png') (ModTex 'projectile_25_nl_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米弹头（高爆空炸）.png') (ModTex 'projectile_25_ab_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米榴弹.png') (ModTex 'grenade_ammo_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米榴弹（穿甲）.png') (ModTex 'grenade_ammo_p_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米榴弹（低致命）.png') (ModTex 'grenade_ammo_nl_pack.png') 'x8'),
-            (E (Van '安保装备/25毫米榴弹（高爆空炸）.png') (ModTex 'grenade_ammo_s_pack.png') 'x8')
+            (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')),
+            (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png')),
+            (E (Van '安保装备\10毫米弹药（非致命）.png') (ModTex 'heavy_pistol_ammo_nl_pack.png')),
+            (E (Van '安保装备\.22 SR弹药.png')        (ModTex 'small_pistol_ammo_pack.png')),
+            (E (Van '安保装备\.22 SR弹药（穿甲）.png') (ModTex 'small_pistol_ammo_p_pack.png')),
+            (E (Van '安保装备\.22 SR弹药（非致命）.png') (ModTex 'small_pistol_ammo_nl_pack.png')),
+            (E (Van '近战武器\铅管.png')             (ModTex 'pipe_weapon_pack.png')),
+            (E (Van '近战武器\战斗匕首.png')         (ModTex 'combat_knife_pack.png')),
+            (E (Van '近战武器\战斗砍刀.png')         (ModTex 'combat_machete_pack.png')),
+            (E (Van '近战武器\厨刀.png')             (ModTex 'kitchen_knife_rack.png')),
+            (E (Van '武器配件\10毫米弹匣.png')        (ModTex 'gun_magazine_case.png')),
+            (E (Van '武器配件\红点瞄准镜.png')        (ModTex 'gun_rail_case.png')),
+            (E (Van '武器配件\“守护者”枪托.png')     (ModTex 'gun_stock_barrel_case.png')),
+            (E (Van '武器配件\共用配件图标.png')  (ModTex 'gun_special_case.png')),
+            (E (Van '近战武器\眩晕警棍.png')         (ModTex 'stun_security_case.png')),
+            (E (Van '近战武器\撬棍.png')       (ModTex 'crowbar_pack.png')),
+            (E (Van '安保装备/12号霰弹.png') (ModTex 'shotgun_ammo_pack.png')),
+            (E (Van '安保装备/12号霰弹（穿甲）.png') (ModTex 'shotgun_ammo_p_pack.png')),
+            (E (Van '安保装备/12号霰弹（非致命）.png') (ModTex 'shotgun_ammo_nl_pack.png')),
+            (E (Van '安保装备/25毫米弹壳.png') (ModTex 'casing_box_25_pack.png')),
+            (E (Van '安保装备/25毫米弹头（高爆）.png') (ModTex 'projectile_25_pack.png')),
+            (E (Van '安保装备/25毫米弹头（穿甲）.png') (ModTex 'projectile_25_ap_pack.png')),
+            (E (Van '安保装备/25毫米弹头（低致命）.png') (ModTex 'projectile_25_nl_pack.png')),
+            (E (Van '安保装备/25毫米弹头（高爆空炸）.png') (ModTex 'projectile_25_ab_pack.png')),
+            (E (Van '安保装备/25毫米榴弹.png') (ModTex 'grenade_ammo_pack.png')),
+            (E (Van '安保装备/25毫米榴弹（穿甲）.png') (ModTex 'grenade_ammo_p_pack.png')),
+            (E (Van '安保装备/25毫米榴弹（低致命）.png') (ModTex 'grenade_ammo_nl_pack.png')),
+            (E (Van '安保装备/25毫米榴弹（高爆空炸）.png') (ModTex 'grenade_ammo_s_pack.png'))
         )
     }
 )
@@ -397,11 +484,12 @@ foreach ($cat in $catalogCategories) {
         $renderedRecipeCount += $entries.Count
         $key = 'aw_' + $cat.Slug + '_p' + ($pi + 1)
         $dim = Render-CatalogImage $entries (Join-Path $paperOut ($key + '.png'))
-        $pageSprites += @{ Key = $key; W = $dim.W; H = $dim.H }
+        $pageSprites += @{ Key = $key; W = $dim.W; H = $dim.H; Hints = $dim.Hints }
     }
     $catalogMeta[$cat.Slug] = $pageSprites
 }
-$fontBadgeFixed.Dispose(); $fontBadgeMax.Dispose()
+$fontBadgeFixed.Dispose(); $fontGrid.Dispose()
+if ($renderedRecipeCount -ne $catalogRecipes.Count) { throw "Catalog does not cover all active recipes" }
 Write-Output "Rendered $renderedRecipeCount packing recipes across $($catalogCategories.Count) categories!"
 
 # 4. Build native PaperBookData JSONs for zh-cn and en-us
@@ -596,9 +684,9 @@ function Build-BookJson([string]$lang) {
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {
-        "点击分类直达该类首页，底部箭头可翻阅全部图鉴。`n角标显示图示原料的件数。MAX 是该原料的装入上限，混装容量随形状与占格变化。"
+        "点击分类直达该类首页，底部箭头可翻阅全部图鉴。`n蓝色数字表示件数，红色九宫格表示总格数。括号内的物品可单独装，也可混装。"
     } else {
-        "Select a category to jump to its first page, or use the bottom arrows to browse.`nBadges show the sample input's count. MAX is its limit. Mixed loads vary by shape and size."
+        "Select a category to jump to its first page, or use the bottom arrows to browse.`nBlue shows item count. The red grid shows total slots. Items in a brace can be packed separately or mixed."
     }
     $tocEls += (New-Body 'toc_intro' $tocIntro 70 40 $(if($isZh){8.1}else{7.6}) '#355271')
     $tocRows = [int][Math]::Ceiling($tocItems.Count / 2.0)
@@ -667,6 +755,18 @@ function Build-BookJson([string]$lang) {
             # Vertically center the figure cleanly inside [76..364]
             $figEl.y = [Math]::Round(76 + (288.0 - $figEl.h) / 2.0, 2)
             $pgEls = @(New-HeaderElements $hdrText $pageTitle) + @($figEl)
+            foreach ($hint in $sp.Hints) {
+                $scale = $figEl.w / $sp.W
+                $text = $familyHints[$hint.Id][$(if ($isZh) { 0 } else { 1 })]
+                $pgEls += [ordered]@{
+                    type='text'; id=('mix_' + $hint.Id); text=$text; style='section'
+                    x=[Math]::Round($figEl.x + ($hint.X - 74) * $scale, 2)
+                    y=[Math]::Round($figEl.y + ($hint.Y - 56) * $scale, 2)
+                    w=[Math]::Round(148 * $scale, 2); h=[Math]::Round(48 * $scale, 2)
+                    color='#355271'; fontSize=[Math]::Round(15 * $scale, 2)
+                    align='center'; valign='bottom'; wrap=$true; raycast=$false
+                }
+            }
             $pages += [ordered]@{
                 template     = $(if ($pi -eq 0) { $cat.Slug } else { 'catalog' })
                 guideChapter = 'catalog'

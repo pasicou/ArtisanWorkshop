@@ -164,7 +164,7 @@
     },
     {
       "key": "guide.text.toc_intro",
-      "text": "Нажмите категорию ниже для быстрого перехода или листайте стрелками.\nЧисло указано для предмета на рисунке. MAX означает его предел. Вместимость набора зависит от формы и размера."
+      "text": "Нажмите категорию ниже для быстрого перехода или листайте стрелками.\nСиним указано число предметов, красным — число ячеек. Предметы у скобки можно упаковать вместе или по отдельности."
     },
     {
       "key": "guide.text.toc_lbl_sec_original",
@@ -255,6 +255,18 @@
       "text": "3. Еда (2/4)"
     },
     {
+      "key": "guide.text.mix_raw_meat",
+      "text": "Любое сырое мясо"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "Рыбное филе"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "Филе угря"
+    },
+    {
       "key": "guide.title.aw_sec_food_p3_img",
       "text": "3. Еда (3/4)"
     },
@@ -279,8 +291,28 @@
       "text": "5. Урожай (1/2)"
     },
     {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "Нутрифрукты"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "Набей-трава"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "Волокна коттона"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "Съедобные грибы"
+    },
+    {
       "key": "guide.title.aw_sec_produce_p2_img",
       "text": "5. Урожай (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "Несъедобные сонники"
     },
     {
       "key": "guide.title.aw_sec_farming_p1_img",
@@ -295,12 +327,20 @@
       "text": "6. Выращивание и брожение (3/3)"
     },
     {
+      "key": "guide.text.mix_feces_medium",
+      "text": "Навоз животных"
+    },
+    {
       "key": "guide.title.aw_sec_household_p1_img",
       "text": "7. Хозтовары (1/2)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
       "text": "7. Хозтовары (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "Любые ключ-карты"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
@@ -353,6 +393,22 @@
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
       "text": "11. Оружие и боеприпасы (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "Любой магазин"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "Планка и подствольные"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "Приклады и стволы"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "Особые детали"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
