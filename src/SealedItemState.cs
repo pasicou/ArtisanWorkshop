@@ -7,14 +7,6 @@ namespace ArtisanWorkshop
 {
     internal static partial class SealedPacks
     {
-        private static readonly string[] FactoryPermitTags =
-            { "CONTRABAND_ITEM_TAG", "CONTRABAND_LEVEL", "RESTRICTED_LOW", "RESTRICTED_MID", "RESTRICTED_HIGH",
-              "RESTRICTED_CRITICAL" };
-
-        private static bool KeepExplicitTag(string key) =>
-            key == ChemicalHelper.CONTAINER_TEMP_TAG || key == ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG ||
-            Array.IndexOf(FactoryPermitTags, key) >= 0;
-
         private static readonly System.Reflection.FieldInfo FeaturePublicDisplay =
             AccessTools.Field(typeof(ItemFeature), "publicDisplay");
         private static readonly System.Reflection.FieldInfo FeatureActualDisplay =

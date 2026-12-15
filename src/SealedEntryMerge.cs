@@ -130,20 +130,10 @@ namespace ArtisanWorkshop
             {
                 var copy = (SealedEntry)MemberwiseClone();
                 copy.Quantity = 1;
-                // The copy of the tags that machines read holds the same empty amounts.
-                if (MachineTags != null && MachineTags.Exists(tag => tag.IsEmptyLiquidPart()))
-                {
-                    var kept = MachineTags.FindAll(tag => !tag.IsEmptyLiquidPart());
-                    copy.MachineTags = kept.Count == 0 ? null : kept;
-                }
                 if (Tags == null) return copy;
                 var tags = new List<SealedTag>(Tags.Count);
                 foreach (SealedTag tag in Tags)
                 {
-                    // The game writes a zero amount for every registered liquid onto each chemical
-                    // item and reads a missing amount as zero. An item made before a liquid was
-                    // registered is the same item as one made after.
-                    if (tag.IsEmptyLiquidPart()) continue;
                     if (!tag.Removed && tag.Enabled &&
                         (tag.Key == ChemicalHelper.CONTAINER_TEMP_TAG ||
                          tag.Key == ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG))
@@ -154,7 +144,7 @@ namespace ArtisanWorkshop
                     }
                     tags.Add(tag);
                 }
-                // All other fields, including non-zero liquid amounts and actual/visible conditions, stay in the key.
+                // All other fields, including liquid amounts and actual/visible conditions, stay in the key.
                 copy.Tags = tags.Count == 0 ? null : tags;
                 return copy;
             }
@@ -162,6 +152,9 @@ namespace ArtisanWorkshop
 
         internal sealed partial class SealedTag
         {
+            // The game writes a zero amount for every registered liquid onto each chemical item
+            // and reads a missing amount as zero, so a record leaves it out: an item made before a
+            // liquid was registered is the same item as one made after.
             internal bool IsEmptyLiquidPart() =>
                 !Removed && IsLiquidPartTag(Key) && IntValue == 0 && LongValue == 0 && FloatValue == 0f &&
                 DoubleValue == 0.0 && !BoolValue && string.IsNullOrEmpty(StringValue);
