@@ -85,6 +85,7 @@ namespace ArtisanWorkshop
         {
             if (string.IsNullOrEmpty(code)) return "en-us";
             string lower = code.ToLowerInvariant();
+            if (lower == "pt-br" || lower == "pt_br") return "ptbr";
             string language = lower.Split('-')[0];
             switch (language)
             {

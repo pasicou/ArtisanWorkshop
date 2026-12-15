@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "locale": "ptbr",
+  "strings": [
+    {
+      "key": "item_kotton_fabric_pack_desc",
+      "text": "Formado por 6 peças de Tecido Kotton, com durabilidade máxima 9 vezes a do Tecido Kotton. Não pode ser desmontado."
+    },
+    {
+      "key": "item_packaging_machine_name",
+      "text": "Empacotadora"
+    },
+    {
+      "key": "item_packaging_machine_desc",
+      "text": "Coloque itens empacotáveis e clique em Empacotar."
+    },
+    {
+      "key": "item_packaging_machine_hardcore_desc",
+      "text": "Consome 2 de energia por pacote. Use um Lingote de Metal na máquina para ampliar as áreas de Entrada e Saída ao mesmo tempo."
+    },
+    {
+      "key": "item_pack_desc",
+      "text": "Abra para retirar o conteúdo."
+    },
+    {
+      "key": "item_sealed_pack_desc",
+      "text": "Pacote selado. Abra para retirar ou colocar itens."
+    },
+    {
+      "key": "item_double_click_pack_desc",
+      "text": "Ative para retirar todo o conteúdo de uma vez."
+    },
+    {
+      "key": "item_coffee_name",
+      "text": "Café"
+    },
+    {
+      "key": "item_self_cleaning_filter_desc",
+      "text": "Formado por 6 Filtros de Água Avançados. A durabilidade máxima e a recuperação automática por ciclo enquanto instalado são 9 vezes as de uma unidade. Não pode ser desmontado."
+    },
+    {
+      "key": "item_large_water_filter_name",
+      "text": "Filtro de Água Grande"
+    },
+    {
+      "key": "item_large_water_filter_desc",
+      "text": "Empacotado a partir de 6 Filtros de Água, com durabilidade máxima 9 vezes a de um Filtro de Água. Não pode ser desmontado."
+    },
+    {
+      "key": "item_common_chem_pack_name",
+      "text": "Suprimentos Químicos Pro (Comuns)"
+    },
+    {
+      "key": "item_common_chem_pack_desc",
+      "text": "Ative para retirar um frasco de 2 L de Álcool Isopropílico, um de 1 L de Solução Ácida, um de 1 L de Solução Básica e um de 600 mL de Agente Lipobond. Reserve espaço para os quatro."
+    },
+    {
+      "key": "item_common_chem_pack_beta_desc",
+      "text": "Ative para retirar os frascos: 2 L de Álcool Isopropílico, 1 L de Solução Ácida, 1 L de Solução Básica, 600 mL de Agente Lipobond, 1 L de Enxofre e 1 L de Cultura Catalítica. Reserve espaço para os 6 frascos."
+    },
+    {
+      "key": "item_large_sulfur_bottle_name",
+      "text": "Frasco Grande de Enxofre"
+    },
+    {
+      "key": "item_large_catalytic_culture_bottle_name",
+      "text": "Frasco Grande de Cultura Catalítica"
+    },
+    {
+      "key": "item_large_saltpeter_bottle_name",
+      "text": "Frasco Grande de Salitre"
+    },
+    {
+      "key": "item_large_alcohol_bottle_name",
+      "text": "Frasco Grande de Álcool Isopropílico"
+    },
+    {
+      "key": "item_large_acid_bottle_name",
+      "text": "Frasco Grande de Solução Ácida"
+    },
+    {
+      "key": "item_large_base_bottle_name",
+      "text": "Frasco Grande de Solução Básica"
+    },
+    {
+      "key": "item_large_lipobond_bottle_name",
+      "text": "Frasco Grande de Agente Lipobond"
+    },
+    {
+      "key": "item_restricted_chem_pack_name",
+      "text": "Suprimentos Químicos Pro (Restritos)"
+    },
+    {
+      "key": "item_restricted_chem_pack_desc",
+      "text": "Ative para retirar um frasco de 2 L de Base de N-Metilol e um de 1 L de Agente Redutor. Reserve espaço para os dois."
+    },
+    {
+      "key": "item_restricted_chem_pack_beta_desc",
+      "text": "Ative para retirar os frascos: 2 L de Base de N-Metilol, 1 L de Agente Redutor e 600 mL de Salitre. Reserve espaço para os 3 frascos."
+    },
+    {
+      "key": "item_large_precursor_bottle_name",
+      "text": "Frasco Grande de Base N-Metilol"
+    },
+    {
+      "key": "item_large_reducing_agent_bottle_name",
+      "text": "Frasco Grande de Agente Redutor"
+    },
+    {
+      "key": "item_slag_chip_name",
+      "text": "Chip de Recuperação de Escória"
+    },
+    {
+      "key": "item_slag_chip_desc",
+      "text": "Instalado na Fornalha, recupera Escória de Cristal Amarelo de Minério de Metal."
+    },
+    {
+      "key": "item_yellow_crystal_slag_name",
+      "text": "Escória de Cristal Amarelo"
+    },
+    {
+      "key": "item_yellow_crystal_slag_desc",
+      "text": "Pode ser processada no Liquidificador."
+    },
+    {
+      "key": "item_yellow_crystal_slag_flavor",
+      "text": "Antigamente, os operários catavam do balde de escória pedaços com Cristal Amarelo para as crianças brincarem com eles como se fossem joias."
+    },
+    {
+      "key": "liquid_yellow_crystal_powder",
+      "text": "Pó de cristal amarelo"
+    },
+    {
+      "key": "liquid_yellow_crystal_extract",
+      "text": "Extrato de cristal amarelo"
+    },
+    {
+      "key": "liquid_yeast_component",
+      "text": "Componente de levedura"
+    },
+    {
+      "key": "liquid_steroid_intermediate",
+      "text": "Intermediário esteroide"
+    },
+    {
+      "key": "item_formula_note_name",
+      "text": "Fórmula: {0}"
+    },
+    {
+      "key": "note_zyanide_body",
+      "text": "Passo 1: Recuperar escória\n- Instale o Chip de Recuperação de Escória na Fornalha, funda Minério de Metal para obter Lingotes de Metal e retire a Escória de Cristal Amarelo\nPasso 2: Extração ácida\n- Processe a escória no Liquidificador e adicione ácido em volume igual ao do Pó de Cristal Amarelo\n- Aqueça a 85–95°C para obter o Extrato de Cristal Amarelo\nPasso 3: Conversão\n- Abaixe para 45–55°C e adicione base. Após neutralizar o ácido restante, o volume de base deve ser igual ao do extrato para converter tudo\nPasso 4: Filtragem e evaporação\n- Filtre os resíduos insolúveis com Tecido Kotton e seque no Evaporador\nPasso 5: Moldagem\n- No Finalizador Químico, selecione “Pílula de Zyanide”; cada pílula usa 0.6 mL de material seco"
+    },
+    {
+      "key": "note_birth_control_body",
+      "text": "Passo 1: Preparar os ingredientes\n- Processe Levedura ou Superlevedura no Liquidificador. Prepare também um líquido processado com Matéria vegetal (por exemplo, Meal Cap)\nPasso 2: Fermentação\n- Misture Matéria vegetal e Componente de levedura na proporção de cerca de 8:1 em volume\n- Mantenha a 28–40°C até formar o Intermediário esteroide\nPasso 3: Conversão\n- Aqueça o mesmo recipiente a 45–55°C para transformar o intermediário em Hormônios contraceptivos\nPasso 4: Filtragem e evaporação\n- Filtre os resíduos e o restante do Componente de levedura com um Filtro de Água e seque no Evaporador\nPasso 5: Moldagem\n- No Finalizador Químico, selecione “Pílula Anticoncepcional”; cada pílula usa 0.1 mL de material seco"
+    }
+  ]
+}

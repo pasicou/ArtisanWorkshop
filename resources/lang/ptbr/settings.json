@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "locale": "ptbr",
+  "strings": [
+    {
+      "key": "settings_packing_premium_label",
+      "text": "Adicional por pacote no balcão"
+    },
+    {
+      "key": "settings_packing_premium_tip",
+      "text": "Aumenta em 5% o preço cotado ao vender pacotes da Oficina com itens para clientes do balcão. Entra em vigor ao aplicar."
+    },
+    {
+      "key": "settings_whole_pack_heat_label",
+      "text": "Suspeita do pacote do Ladrãozinho pelo valor total"
+    },
+    {
+      "key": "settings_whole_pack_heat_tip",
+      "text": "Cada novo pacote do Ladrãozinho colocado à venda usa o valor base total antes dos descontos e atribui um único nível de suspeita do jogo base a todo o conteúdo. Desative para usar o valor base de cada item."
+    },
+    {
+      "key": "settings_warn_restart",
+      "text": "reiniciar o jogo"
+    },
+    {
+      "key": "settings_warn_clear_drugs",
+      "text": "(Limpe os itens e líquidos relacionados antes de desativar em um save existente.)"
+    },
+    {
+      "key": "settings_warn_remove_filters",
+      "text": "(Retire os filtros instalados no Galão de Água e no Tanque de Água antes de desativar em um save existente.)"
+    },
+    {
+      "key": "settings_warn_empty_machines",
+      "text": "Antes de ativar ou desativar, esvazie a Entrada, a Saída, o slot de bateria e o slot de manual de todas as Empacotadoras e salve o jogo."
+    },
+    {
+      "key": "settings_pure_grade_label",
+      "text": "Classificação de pureza 「Pureza Absoluta」"
+    },
+    {
+      "key": "settings_pure_grade_tip",
+      "text": "Medicamentos e café preparado com 100% de pureza podem receber a classificação 「Pureza Absoluta」 (valor +250% e marcados como Itens de luxo). Alterações no menu principal valem ao carregar o jogo; com o jogo carregado, exigem {0}."
+    },
+    {
+      "key": "settings_drug_recipes_label",
+      "text": "Fabricação de Zyanide e anticoncepcionais"
+    },
+    {
+      "key": "settings_drug_recipes_tip",
+      "text": "Ativa o Chip de Recuperação de Escória, a Escória de Cristal Amarelo, a mistura e o escaneamento de Levedura, as duas reações químicas e as notas de fórmula. {0} Alterações no menu principal valem ao carregar o jogo; com o jogo carregado, exigem {1}."
+    },
+    {
+      "key": "settings_filter_containers_label",
+      "text": "Recipientes de água multifiltro"
+    },
+    {
+      "key": "settings_filter_containers_tip",
+      "text": "Adiciona slots de filtro ao Galão de Água (2) e ao Tanque de Água (3), filtrando em sequência ao encher ou despejar. {0} Alterações no menu principal valem ao carregar o jogo; com o jogo carregado, exigem {1}."
+    },
+    {
+      "key": "settings_ras_tank_label",
+      "text": "Expansão do Tanque de Água do SAR"
+    },
+    {
+      "key": "settings_ras_tank_tip",
+      "text": "Permite expandir o Tanque de Água do SAR até 50 L usando Sucata de Metal ou Lingotes de Metal; tanques já expandidos mantêm a capacidade. Alterações no menu principal valem ao carregar o jogo; com o jogo carregado, exigem {0}."
+    },
+    {
+      "key": "settings_double_click_choice_label",
+      "text": "Clique duplo em pacote"
+    },
+    {
+      "key": "settings_double_click_open",
+      "text": "Abrir pacote"
+    },
+    {
+      "key": "settings_double_click_unpack",
+      "text": "Desempacotar"
+    },
+    {
+      "key": "settings_section_content",
+      "text": "Novidades da Oficina"
+    },
+    {
+      "key": "settings_section_packaging",
+      "text": "Embalagem de itens"
+    },
+    {
+      "key": "settings_section_pricing",
+      "text": "Cálculo de preços"
+    },
+    {
+      "key": "settings_section_performance",
+      "text": "Otimização do jogo"
+    },
+    {
+      "key": "settings_double_click_tip",
+      "text": "Define se o clique duplo em um pacote selado abre o pacote ou retira todos os itens."
+    },
+    {
+      "key": "settings_discard_empty_label",
+      "text": "Descartar pacote vazio"
+    },
+    {
+      "key": "settings_discard_empty_tip",
+      "text": "Destrói automaticamente os pacotes da Oficina após retirar ou usar o último item. Se desativado, mantém os pacotes vazios. Entra em vigor ao aplicar."
+    },
+    {
+      "key": "settings_pack_badge_label",
+      "text": "Selo de contagem no pacote"
+    },
+    {
+      "key": "settings_pack_badge_tip",
+      "text": "Mostra os itens restantes no canto inferior direito do pacote. O fundo fica laranja quando a mistura em grade atinge 90% e turquesa quando o pacote fica cheio. Entra em vigor imediatamente."
+    },
+    {
+      "key": "settings_hardcore_packing_label",
+      "text": "Modo Hardcore da Empacotadora"
+    },
+    {
+      "key": "settings_hardcore_packing_tip",
+      "text": "A Empacotadora custa 550, consome 2 de energia por pacote e começa com áreas de Entrada e Saída de 6×6, expansíveis com Lingotes de Metal. {0} Alterações no menu principal valem ao carregar o jogo; com o jogo carregado, exigem {1}."
+    },
+    {
+      "key": "settings_packed_chem_label",
+      "text": "Receitas de pacotes do Finalizador Químico"
+    },
+    {
+      "key": "settings_packed_chem_tip",
+      "text": "Ativado, permite usar 「Fabricar」 para produzir pacotes inteiros. Enquanto desligado, o pacote selecionado fica pausado; ao religar, a seleção é retomada. Entra em vigor ao aplicar."
+    },
+    {
+      "key": "settings_tooltip_cache_label",
+      "text": "Cache de valor em contêineres"
+    },
+    {
+      "key": "settings_tooltip_cache_tip",
+      "text": "Reduz os cálculos repetidos de valor ao passar o cursor, para contêineres com itens no inventário. Entra em vigor ao aplicar."
+    },
+    {
+      "key": "settings_tooltip_ondemand_label",
+      "text": "Estimativa de contêiner sob demanda"
+    },
+    {
+      "key": "settings_tooltip_ondemand_tip",
+      "text": "Ao passar o cursor sobre um contêiner, segure Alt esquerdo (tecla de dica avançada do jogo base) para calcular e mostrar o valor estimado. Ao soltar ou afastar o mouse, a próxima visualização recalcula. Os preços de negociação continuam aparecendo normalmente. Entra em vigor ao aplicar."
+    }
+  ]
+}
