@@ -115,6 +115,10 @@
       "text": "十连注彩票"
     },
     {
+      "key": "pack.artisan_workshop_pack_condom_pack",
+      "text": "盒装瑞克斯避孕套"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "大瓶净水药片"
     },
@@ -465,6 +469,66 @@
     {
       "key": "pack.artisan_workshop_feces_medium_pack",
       "text": "沤肥桶"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_pack",
+      "text": "12号霰弹箱"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_p_pack",
+      "text": "12号霰弹箱（穿甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_nl_pack",
+      "text": "12号霰弹箱（非致命）"
+    },
+    {
+      "key": "pack.artisan_workshop_casing_box_25_pack",
+      "text": "25毫米弹壳箱"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_pack",
+      "text": "25毫米弹头箱（高爆）"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ap_pack",
+      "text": "25毫米弹头箱（穿甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_nl_pack",
+      "text": "25毫米弹头箱（低致命）"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ab_pack",
+      "text": "25毫米弹头箱（高爆空炸）"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_pack",
+      "text": "25毫米榴弹箱"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_p_pack",
+      "text": "25毫米榴弹箱（穿甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_nl_pack",
+      "text": "25毫米榴弹箱（低致命）"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_s_pack",
+      "text": "25毫米榴弹箱（高爆空炸）"
+    },
+    {
+      "key": "pack.artisan_workshop_blank_keycard_pack",
+      "text": "卡包"
+    },
+    {
+      "key": "pack.artisan_workshop_self_cleaning_filter",
+      "text": "一体化自净过滤设备"
+    },
+    {
+      "key": "pack.artisan_workshop_glass_shard_pack",
+      "text": "碎玻璃袋"
     }
   ]
 }

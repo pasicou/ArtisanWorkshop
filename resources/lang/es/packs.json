@@ -115,6 +115,10 @@
       "text": "Paquete de diez billetes de lotería"
     },
     {
+      "key": "pack.artisan_workshop_pack_condom_pack",
+      "text": "Caja de preservativos Rex"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Bote grande de pastillas potabilizadoras"
     },
@@ -465,6 +469,66 @@
     {
       "key": "pack.artisan_workshop_feces_medium_pack",
       "text": "Compostador"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_pack",
+      "text": "Caja de cartuchos del 12"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_p_pack",
+      "text": "Caja del 12 (perforantes)"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_nl_pack",
+      "text": "Caja del 12 (no letales)"
+    },
+    {
+      "key": "pack.artisan_workshop_casing_box_25_pack",
+      "text": "Caja de vainas de 25 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_pack",
+      "text": "Caja de proyectiles de 25 mm (HE)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ap_pack",
+      "text": "Caja de proyectiles de 25 mm (AP)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_nl_pack",
+      "text": "Caja de proyectiles de 25 mm (letalidad reducida)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ab_pack",
+      "text": "Caja de proyectiles de 25 mm (explosión aérea)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_pack",
+      "text": "Caja de granadas de 25 mm"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_p_pack",
+      "text": "Caja de granadas de 25 mm (AP)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_nl_pack",
+      "text": "Caja de granadas de 25 mm (letalidad reducida)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_s_pack",
+      "text": "Caja de granadas de 25 mm (explosión aérea)"
+    },
+    {
+      "key": "pack.artisan_workshop_blank_keycard_pack",
+      "text": "Cartera de tarjetas de acceso"
+    },
+    {
+      "key": "pack.artisan_workshop_self_cleaning_filter",
+      "text": "Filtro autolimpiante integrado"
+    },
+    {
+      "key": "pack.artisan_workshop_glass_shard_pack",
+      "text": "Bolsa de vidrio roto"
     }
   ]
 }

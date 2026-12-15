@@ -115,6 +115,10 @@
       "text": "宝くじ10枚セット"
     },
     {
+      "key": "pack.artisan_workshop_pack_condom_pack",
+      "text": "レックスコンドーム箱"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "浄水タブレットの大瓶"
     },
@@ -465,6 +469,66 @@
     {
       "key": "pack.artisan_workshop_feces_medium_pack",
       "text": "堆肥容器"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_pack",
+      "text": "12ゲージ弾箱"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_p_pack",
+      "text": "12ゲージ弾箱（徹甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_nl_pack",
+      "text": "12ゲージ弾箱（非致死）"
+    },
+    {
+      "key": "pack.artisan_workshop_casing_box_25_pack",
+      "text": "25mm薬莢箱"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_pack",
+      "text": "25mm弾頭箱（榴弾）"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ap_pack",
+      "text": "25mm弾頭箱（徹甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_nl_pack",
+      "text": "25mm弾頭箱（低致死）"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ab_pack",
+      "text": "25mm弾頭箱（空中炸裂）"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_pack",
+      "text": "25mm榴弾箱"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_p_pack",
+      "text": "25mm榴弾箱（徹甲）"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_nl_pack",
+      "text": "25mm榴弾箱（低致死）"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_s_pack",
+      "text": "25mm榴弾箱（空中炸裂）"
+    },
+    {
+      "key": "pack.artisan_workshop_blank_keycard_pack",
+      "text": "キーカードケース"
+    },
+    {
+      "key": "pack.artisan_workshop_self_cleaning_filter",
+      "text": "一体型自浄フィルター"
+    },
+    {
+      "key": "pack.artisan_workshop_glass_shard_pack",
+      "text": "割れガラス袋"
     }
   ]
 }

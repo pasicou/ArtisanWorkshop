@@ -274,7 +274,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 8
+        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 10
         Items = @(
             (E (Van '日用品\一卷厕纸.png')             (ModTex 'toilet_paper_pack.png') 'x6'),
             (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')  'x6'),
@@ -283,16 +283,19 @@ $catalogCategories = @(
             (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')   'x9'),
             (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png') 'x8'),
             (E (Van '彩票\彩票.png')             (ModTex 'lottery_ticket_pack.png') 'x10'),
-            (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')     'x6')
+            (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')     'x6'),
+            (E (Van '杂项/一次性钥匙卡（空白）.png') (ModTex 'blank_keycard_pack.png') 'x6'),
+            (E (Van '日用品/一盒瑞克斯避孕套.png') (ModTex 'pack_condom_pack.png') 'x8')
         )
     },
     @{
-        Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 4
+        Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 5
         Items = @(
             (E (Van '净水用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')     'x54'),
             (E (Van '净水用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png') 'x60'),
             (E (Van '净水用品\滤水器.png')                     (ModTex 'large_water_filter.png')    'x6'),
-            (E (Van '护甲装备\韧棉织物.png')                 (ModTex 'kotton_fabric_pack.png')     'x6')
+            (E (Van '护甲装备\韧棉织物.png')                 (ModTex 'kotton_fabric_pack.png')     'x6'),
+            (E (Van '净水用品/高级滤水器.png') (ModTex 'self_cleaning_filter.png') 'x6')
         )
     },
     @{
@@ -324,7 +327,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 16
+        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 17
         Items = @(
             (IndustrialEntry 'common_electronic' (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')),
             (IndustrialEntry 'scrap_metal' (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')),
@@ -341,11 +344,12 @@ $catalogCategories = @(
             (E (Van '设备/一次性电池（100%）.png') (ModTex 'energy_credit_dis_pack.png') 'x8'),
             (E (Van '设备/自充电能量电池（100%）.png') (ModTex 'energy_credit_breeder_pack.png') 'x8'),
             (E (Van '设备/能量电池（100%）.png') (ModTex 'energy_credit_pack.png') 'x8'),
-            (E (Van '设备/能量电池（2型）（100%）.png') (ModTex 'energy_credit_ext_pack.png') 'x8')
+            (E (Van '设备/能量电池（2型）（100%）.png') (ModTex 'energy_credit_ext_pack.png') 'x8'),
+            (E (Van '近战武器/碎玻璃.png') (ModTex 'glass_shard_pack.png') 'MAX 36' $true)
         )
     },
     @{
-        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 16
+        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 28
         Items = @(
             (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')    'x9'),
             (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png') 'x9'),
@@ -362,7 +366,19 @@ $catalogCategories = @(
             (E (Van '武器配件\“守护者”枪托.png')     (ModTex 'gun_stock_barrel_case.png')      'MAX 3' $true),
             (E (Van '武器配件\共用配件图标.png')  (ModTex 'gun_special_case.png')           'MAX 10' $true),
             (E (Van '近战武器\眩晕警棍.png')         (ModTex 'stun_security_case.png')         'MAX 5' $true),
-            (E (Van '近战武器\撬棍.png')       (ModTex 'crowbar_pack.png')                'x8')
+            (E (Van '近战武器\撬棍.png')       (ModTex 'crowbar_pack.png')                'x8'),
+            (E (Van '安保装备/12号霰弹.png') (ModTex 'shotgun_ammo_pack.png') 'x9'),
+            (E (Van '安保装备/12号霰弹（穿甲）.png') (ModTex 'shotgun_ammo_p_pack.png') 'x9'),
+            (E (Van '安保装备/12号霰弹（非致命）.png') (ModTex 'shotgun_ammo_nl_pack.png') 'x9'),
+            (E (Van '安保装备/25毫米弹壳.png') (ModTex 'casing_box_25_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米弹头（高爆）.png') (ModTex 'projectile_25_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米弹头（穿甲）.png') (ModTex 'projectile_25_ap_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米弹头（低致命）.png') (ModTex 'projectile_25_nl_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米弹头（高爆空炸）.png') (ModTex 'projectile_25_ab_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米榴弹.png') (ModTex 'grenade_ammo_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米榴弹（穿甲）.png') (ModTex 'grenade_ammo_p_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米榴弹（低致命）.png') (ModTex 'grenade_ammo_nl_pack.png') 'x8'),
+            (E (Van '安保装备/25毫米榴弹（高爆空炸）.png') (ModTex 'grenade_ammo_s_pack.png') 'x8')
         )
     }
 )
@@ -572,11 +588,11 @@ function Build-BookJson([string]$lang) {
         @('sec_drinks',     $(if($isZh){'4. 饮品（13）'}else{'4. Drinks (13)'})),
         @('sec_produce',    $(if($isZh){'5. 农产品（8）'}else{'5. Produce (8)'})),
         @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（11）'}else{'6. Farming & Brewing (11)'})),
-        @('sec_household',  $(if($isZh){'7. 日用品（8）'}else{'7. Household (8)'})),
-        @('sec_water',      $(if($isZh){'8. 净水用品（4）'}else{'8. Water Supplies (4)'})),
+        @('sec_household',  $(if($isZh){'7. 日用品（10）'}else{'7. Household (10)'})),
+        @('sec_water',      $(if($isZh){'8. 净水用品（5）'}else{'8. Water Supplies (5)'})),
         @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（23）'}else{'9. Medical (23)'})),
-        @('sec_industrial', $(if($isZh){'10. 工业材料（16）'}else{'10. Industrial Materials (16)'})),
-        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（16）'}else{'11. Weapons & Ammunition (16)'}))
+        @('sec_industrial', $(if($isZh){'10. 工业材料（17）'}else{'10. Industrial Materials (17)'})),
+        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（28）'}else{'11. Weapons & Ammunition (28)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {

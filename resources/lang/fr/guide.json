@@ -192,11 +192,11 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Quotidien (8)"
+      "text": "7. Quotidien (10)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
-      "text": "8. Traitement de l'eau (4)"
+      "text": "8. Traitement de l'eau (5)"
     },
     {
       "key": "guide.text.toc_lbl_sec_medical",
@@ -204,11 +204,11 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_industrial",
-      "text": "10. Industrie (16)"
+      "text": "10. Industrie (17)"
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Armes et munitions (16)"
+      "text": "11. Armes et munitions (28)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -344,19 +344,27 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Armes et munitions (1/4)"
+      "text": "11. Armes et munitions (1/6)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Armes et munitions (2/4)"
+      "text": "11. Armes et munitions (2/6)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Armes et munitions (3/4)"
+      "text": "11. Armes et munitions (3/6)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Armes et munitions (4/4)"
+      "text": "11. Armes et munitions (4/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p5_img",
+      "text": "11. Armes et munitions (5/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p6_img",
+      "text": "11. Armes et munitions (6/6)"
     }
   ]
 }

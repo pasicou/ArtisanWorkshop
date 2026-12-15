@@ -916,7 +916,7 @@ namespace ArtisanWorkshop
                     }
                 }
 
-                if (recipe.OutputId == LargeWaterFilter.Id)
+                if (recipe.OutputId == LargeWaterFilter.Id || recipe.OutputId == LargeWaterFilter.AdvancedId)
                     LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch), LargeWaterFilter.VanillaMaxDurability);
                 else if (recipe.OutputId == LargeWaterFilter.FabricId)
                 {
