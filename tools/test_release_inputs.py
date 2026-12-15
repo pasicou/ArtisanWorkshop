@@ -52,9 +52,15 @@ def check_packaging(table: Path) -> None:
             )
             if status not in ("active", "candidate", "deferred"):
                 raise ValueError(f"invalid status: {status!r}")
-            if item in inputs:
+            key = item
+            if item == "wine_bottle":
+                if (status != "active" or count != "12" or not re.fullmatch(
+                        r"artisan_workshop_wine_(?:[0-5]|empty|counterfeit)_pack", output)):
+                    raise ValueError(f"invalid wine output: {output}")
+                key = output
+            if key in inputs:
                 raise ValueError(f"duplicate input ID: {item}")
-            inputs.add(item)
+            inputs.add(key)
             if mode not in ("", "grid", "food_grid", "nonfood_grid"):
                 raise ValueError(f"invalid packing mode: {mode!r}")
             if mode and count:
@@ -91,6 +97,9 @@ def check_packaging(table: Path) -> None:
             active += status == "active"
         except ValueError as error:
             raise ValueError(f"{table.name}:{number}: {error}") from None
+    expected_wine = {f"{PREFIX}wine_{kind}_pack" for kind in (*range(6), "empty", "counterfeit")}
+    if not expected_wine <= outputs:
+        raise ValueError(f"Missing wine variants: {sorted(expected_wine - outputs)}")
     for identifier, expected in LEGACY_GRIDS.items():
         if legacy_grids.get(identifier) != expected:
             width, height = expected
@@ -99,7 +108,9 @@ def check_packaging(table: Path) -> None:
 
 
 # Active sealable inputs intentionally left on the full restore fallback must state why here.
-UNAUDITED_SEALABLE_INPUTS = {}
+UNAUDITED_SEALABLE_INPUTS = {
+    "wine_bottle": "WineHelper attaches an inventory and restores finished bottles through onLoaded.",
+}
 
 
 def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:

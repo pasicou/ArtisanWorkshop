@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "Affiche le nombre d'articles restants en bas à droite des icônes de colis de l'Atelier. Effet immédiat."
+      "text": "Affiche le nombre restant en bas à droite. Fond orange dès 90 % pour les lots en grille, vert turquoise pour tout paquet plein. Effet immédiat."
     },
     {
       "key": "settings_hardcore_packing_label",

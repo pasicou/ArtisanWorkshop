@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "Muestra la cantidad restante en la esquina inferior derecha de los iconos de paquetes del taller. Aplica de inmediato."
+      "text": "Muestra la cantidad abajo a la derecha. Fondo naranja al ocupar el 90 % de las casillas y turquesa al llenar cualquier paquete. Efecto inmediato."
     },
     {
       "key": "settings_hardcore_packing_label",

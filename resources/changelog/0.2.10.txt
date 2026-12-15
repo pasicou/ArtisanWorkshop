@@ -1,0 +1,17 @@
+[h2]0.2.10[/h2]
+[h3]第九批包装[/h3]
+[list]
+[*]新增厨房刀架，可装 6 把厨刀，或 4 把厨刀加 1 把切肉刀。
+[*]新增弹匣、导轨与下挂、枪托与枪管、特殊四类配件匣，覆盖 31 种原版武器配件。每类匣内可混装，实际容量取决于配件占格。
+[*]新增眩晕警备箱，可混装眩晕警棍和电击枪，最多 5 件。
+[*]文具盒装 6 把美工刀，「倍增期」装 8 根撬棍。指南已补齐这批包装的图示。
+[/list]
+
+[h2]English[/h2]
+[h3]Eight new packs[/h3]
+[list]
+[*]The Kitchen Knife Rack holds 6 kitchen knives, or 4 kitchen knives and 1 cleaver.
+[*]Four new cases cover all 31 vanilla weapon attachments across the magazine, rail and underbarrel, stock and barrel, and special categories. Each case accepts a mix from its category, with capacity determined by item shape.
+[*]The Stun Security Case holds up to 5 stun batons and tasers in a mixed load.
+[*]The Stationery Box holds 6 box cutters, and “Double-Life” holds 8 crowbars. The Workshop Guide includes all eight new packs.
+[/list]
