@@ -16,7 +16,7 @@ namespace ArtisanWorkshop
 
         private sealed class BuyerProbeSet
         {
-            internal string Raw;
+            internal long Revision;
             internal GameItemElement[] Items;
             internal float LastUse;
         }
@@ -33,7 +33,7 @@ namespace ArtisanWorkshop
         // A sale is judged on a fresh item. A crop factory can omit tags during a harvest.
         private static bool CanKeepBuyerProbes() => saleCheckDepth == 0 && !PlantHarvest.isHarvesting;
 
-        private static GameItem FindBuyerProbe(GameItem pack, string raw, int index)
+        private static GameItem FindBuyerProbe(GameItem pack, SealedPayload payload, int index)
         {
             if (BuyerProbes.Count == 0 || !CanKeepBuyerProbes()) return null;
             SyncBuyerProbeScope();
@@ -43,7 +43,7 @@ namespace ArtisanWorkshop
                 DropBuyerProbes();
                 return null;
             }
-            if (!string.Equals(set.Raw, raw, StringComparison.Ordinal) || index >= set.Items.Length)
+            if (set.Revision != payload.Revision || index >= set.Items.Length)
             {
                 DropBuyerProbes(pack);
                 return null;
@@ -59,8 +59,9 @@ namespace ArtisanWorkshop
             return null;
         }
 
-        private static bool KeepBuyerProbe(GameItem pack, string raw, int index, int entries, GameItem item)
+        private static bool KeepBuyerProbe(GameItem pack, SealedPayload payload, int index, GameItem item)
         {
+            int entries = payload.Entries.Count;
             // Items with an inventory own a window. They are restored for each check.
             if (!(item is GameItemElement probe) || probe.contentWindow != null || probe.parentInventory != null ||
                 probe.IsDestroyed() || buyerProbeCount >= MaxBuyerProbes || !CanKeepBuyerProbes())
@@ -70,13 +71,13 @@ namespace ArtisanWorkshop
             SyncBuyerProbeScope();
             if (!EnsureBuyerProbeSweep()) return false;
             if (BuyerProbes.TryGetValue(pack, out var set) &&
-                (!string.Equals(set.Raw, raw, StringComparison.Ordinal) || set.Items.Length != entries))
+                (set.Revision != payload.Revision || set.Items.Length != entries))
             {
                 DropBuyerProbes(pack);
                 set = null;
             }
             if (set == null)
-                BuyerProbes[pack] = set = new BuyerProbeSet { Raw = raw, Items = new GameItemElement[entries] };
+                BuyerProbes[pack] = set = new BuyerProbeSet { Revision = payload.Revision, Items = new GameItemElement[entries] };
             set.LastUse = Time.unscaledTime;
             if (index >= entries || set.Items[index] != null) return false;
 

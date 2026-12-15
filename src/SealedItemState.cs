@@ -148,8 +148,11 @@ namespace ArtisanWorkshop
                     }
                 }
             }
-            return saved.Count == 0 ? null : JsonConvert.SerializeObject(saved, JsonSettings);
+            return saved.Count == 0 ? null : EncodeDescendants(saved);
         }
+
+        private static string EncodeDescendants(IReadOnlyList<SealedChild> children) =>
+            JsonConvert.SerializeObject(children, JsonSettings);
 
         private static IReadOnlyList<SealedChild> ReadDescendants(SealedEntry entry)
         {

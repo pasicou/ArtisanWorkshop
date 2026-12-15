@@ -24,6 +24,7 @@ namespace ArtisanWorkshop
             "JUST_SOLD_TAG"
         };
 
+        private static long lastRevision;
         private static readonly ConditionalWeakTable<GameItem, CachedPayload> PayloadCache =
             new ConditionalWeakTable<GameItem, CachedPayload>();
         private static readonly ConditionalWeakTable<GameItem, BuyingState> BuyingStates =
@@ -402,17 +403,14 @@ namespace ArtisanWorkshop
             return item.FindAllChildItems().Any(IsSealedPack);
         }
 
+        private static string ReadRecord(GameItem pack) =>
+            pack.IsTag(PayloadTag) ? pack.GetTagReadonly(PayloadTag).GetString() : null;
+
         internal static bool TryGetPayload(GameItem item, out SealedPayload payload)
         {
-            return TryGetPayload(item, out payload, out _);
-        }
-
-        private static bool TryGetPayload(GameItem item, out SealedPayload payload, out string raw)
-        {
             payload = null;
-            raw = null;
-            if (item == null || !item.IsTag(PayloadTag)) return false;
-            raw = item.GetTagReadonly(PayloadTag).GetString();
+            if (item == null) return false;
+            string raw = ReadRecord(item);
             if (string.IsNullOrEmpty(raw)) return false;
 
             if (PayloadCache.TryGetValue(item, out var cached) && string.Equals(cached.Raw, raw, StringComparison.Ordinal))
@@ -430,6 +428,7 @@ namespace ArtisanWorkshop
                     cached = new CachedPayload();
                     PayloadCache.Add(item, cached);
                 }
+                decoded.Revision = ++lastRevision;
                 cached.Raw = raw;
                 cached.Payload = payload = decoded;
                 return true;
@@ -455,12 +454,51 @@ namespace ArtisanWorkshop
             return true;
         }
 
+        // Changes a pack's record entry by entry: change says whether it changed the entry, and
+        // a changed record is then written. Returns whether it was.
+        internal static bool EditEntries(GameItem pack, Func<SealedEntry, bool> change)
+        {
+            if (!TryGetPayload(pack, out var payload)) return false;
+            bool changed = false;
+            try
+            {
+                foreach (SealedEntry entry in payload.Entries)
+                    if (entry.Quantity > 0) changed |= change(entry);
+            }
+            catch
+            {
+                // The decoded record may be half changed. The stored one is read again.
+                PayloadCache.Remove(pack);
+                throw;
+            }
+            if (changed) WritePayload(pack, payload);
+            return changed;
+        }
+
         internal static void WritePayload(GameItem pack, SealedPayload payload, bool recordOnly = false)
         {
             if (pack == null || payload == null) return;
+            WriteRecord(pack, payload, EncodeForWriting(payload), recordOnly);
+        }
+
+        // Writes the record unless the pack already holds the same one. False when it does.
+        internal static bool WritePayloadIfChanged(GameItem pack, SealedPayload payload)
+        {
+            string raw = EncodeForWriting(payload);
+            if (string.Equals(ReadRecord(pack), raw, StringComparison.Ordinal)) return false;
+            WriteRecord(pack, payload, raw, recordOnly: false);
+            return true;
+        }
+
+        private static string EncodeForWriting(SealedPayload payload)
+        {
             payload.InvalidateTooltipEntries();
             payload.Version = CurrentVersion;
-            string raw = EncodePayload(payload);
+            return EncodePayload(payload);
+        }
+
+        private static void WriteRecord(GameItem pack, SealedPayload payload, string raw, bool recordOnly)
+        {
             bool blendable = false;
             bool unknownBlendable = false;
             foreach (var entry in payload.Entries)
@@ -485,6 +523,9 @@ namespace ArtisanWorkshop
                 cached = new CachedPayload();
                 PayloadCache.Add(pack, cached);
             }
+            // The same record again keeps its number, so what was worked out from it stays good.
+            payload.Revision = cached.Payload != null && string.Equals(cached.Raw, raw, StringComparison.Ordinal)
+                ? cached.Payload.Revision : ++lastRevision;
             cached.Raw = raw;
             cached.Payload = payload;
             if (!SaveManager.IsDecoding && pack.parentInventory != null)
@@ -1717,17 +1758,17 @@ namespace ArtisanWorkshop
         private static void CheckSealedClientRefusal(StoreClient __instance, GameItem __0, bool __1, ref bool __result)
         {
             if (__result || __1 || !ModEntry.Enabled || __0 == null || LockHelper.IsCurrentlyLocked(__0)) return;
-            if (TryGetPayload(__0, out var payload, out string raw) && payload.TotalItemCount() > 0)
+            if (TryGetPayload(__0, out var payload) && payload.TotalItemCount() > 0)
             {
                 PackTradeTiming.Begin(__instance, __0, saleCheckDepth > 0);
-                __result = !ClientBuysAllEntries(__instance, __0, raw, payload);
+                __result = !ClientBuysAllEntries(__instance, __0, payload);
             }
         }
 
         // Every group of records the customer cannot tell apart is asked once, on a real restored item.
-        private static bool ClientBuysAllEntries(StoreClient client, GameItem pack, string raw, SealedPayload payload)
+        private static bool ClientBuysAllEntries(StoreClient client, GameItem pack, SealedPayload payload)
         {
-            int[] groups = GetBuyerGroups(payload, raw);
+            int[] groups = GetBuyerGroups(payload);
             for (int index = 0; index < payload.Entries.Count; index++)
             {
                 if (payload.Entries[index].Quantity <= 0) continue;
@@ -1737,19 +1778,18 @@ namespace ArtisanWorkshop
                     PackTradeTiming.AddSharedCheck();
                     continue;
                 }
-                if (!ClientBuysEntry(client, pack, raw, payload, index)) return false;
+                if (!ClientBuysEntry(client, pack, payload, index)) return false;
             }
             return true;
         }
 
-        private static bool ClientBuysEntry(StoreClient client, GameItem pack, string raw, SealedPayload payload,
-            int index)
+        private static bool ClientBuysEntry(StoreClient client, GameItem pack, SealedPayload payload, int index)
         {
             // Match the ordinary container path using one native item per distinct payload entry.
             SealedEntry entry = payload.Entries[index];
             long start = Stopwatch.GetTimestamp();
             long restored = start;
-            GameItem probe = FindBuyerProbe(pack, raw, index);
+            GameItem probe = FindBuyerProbe(pack, payload, index);
             bool kept = probe != null;
             bool asked = false;
             try
@@ -1779,7 +1819,7 @@ namespace ArtisanWorkshop
                         if (!asked) DropBuyerProbes(pack);
                     }
                     else if (probe != null &&
-                        !(asked && KeepBuyerProbe(pack, raw, index, payload.Entries.Count, probe)))
+                        !(asked && KeepBuyerProbe(pack, payload, index, probe)))
                         probe.Destroy();
                 }
                 finally
@@ -2041,23 +2081,19 @@ namespace ArtisanWorkshop
 
         private static void CoolSealedStolenHeat(GameItem item)
         {
-            if (!ModEntry.Enabled || item == null || !TryGetPayload(item, out var payload)) return;
-
-            bool changed = false;
-            foreach (var entry in payload.Entries)
+            if (!ModEntry.Enabled) return;
+            EditEntries(item, entry =>
             {
-                if (entry.Quantity <= 0) continue;
-                changed |= CoolSealedEntry(entry);
-                if (entry.Descendants == null) continue;
+                bool changed = CoolSealedEntry(entry);
+                if (entry.Descendants == null) return changed;
                 var children = ReadDescendants(entry);
                 bool childrenChanged = false;
                 foreach (var child in children)
                     childrenChanged |= CoolSealedEntry(child.Entry);
-                if (!childrenChanged) continue;
-                entry.Descendants = Newtonsoft.Json.JsonConvert.SerializeObject(children, JsonSettings);
-                changed = true;
-            }
-            if (changed) WritePayload(item, payload);
+                if (!childrenChanged) return changed;
+                entry.Descendants = EncodeDescendants(children);
+                return true;
+            });
         }
 
         private static bool CoolSealedEntry(SealedEntry entry)
@@ -2224,11 +2260,10 @@ namespace ArtisanWorkshop
 
         private static void ChillSealedPack(GameItem item)
         {
-            if (!ModEntry.Enabled || item == null || !TryGetPayload(item, out var payload)) return;
-            bool changed = false;
-            foreach (var entry in payload.Entries)
+            if (!ModEntry.Enabled) return;
+            EditEntries(item, entry =>
             {
-                if (entry.Quantity <= 0 || !entry.IsChillable()) continue;
+                if (!entry.IsChillable()) return false;
                 entry.ColdFlags = (entry.ColdFlags & ~4) | 1;
                 entry.RemoveFeatureById("iceCold");
                 if (entry.FindFeatureById("chilled") == null)
@@ -2236,92 +2271,54 @@ namespace ArtisanWorkshop
                     if (entry.Features == null) entry.Features = new List<SealedFeature>();
                     entry.Features.Add(CaptureFeature(MachineFridge.CreateChilledFeature()));
                 }
-                changed = true;
-            }
-            if (changed) WritePayload(item, payload);
+                return true;
+            });
         }
 
         private static void FreezeSealedPack(GameItem item)
         {
-            if (!ModEntry.Enabled || item == null || !TryGetPayload(item, out var payload)) return;
-            bool changed = false;
-            foreach (var entry in payload.Entries)
+            if (!ModEntry.Enabled) return;
+            EditEntries(item, entry =>
             {
-                if (entry.Quantity <= 0 || !entry.IsFreezable()) continue;
+                if (!entry.IsFreezable()) return false;
                 entry.ColdFlags |= 2;
                 if (entry.FindFeatureById("frozen") == null)
                 {
                     if (entry.Features == null) entry.Features = new List<SealedFeature>();
                     entry.Features.Add(CaptureFeature(MachineFridge.CreateFrozenFeature()));
                 }
-                changed = true;
-            }
-            if (changed) WritePayload(item, payload);
+                return true;
+            });
         }
 
         private static void ClearSealedColdMarkers()
         {
             if (!ModEntry.Enabled || !PlayerStore.HasInstance) return;
             foreach (GameItem item in PlayerStore.Instance.FindAllItem())
-            {
-                if (!TryGetPayload(item, out var payload)) continue;
-                bool changed = false;
-                foreach (var entry in payload.Entries)
+                EditEntries(item, entry =>
                 {
-                    if (entry.ColdFlags != 0)
-                    {
-                        entry.ColdFlags = 0;
-                        changed = true;
-                    }
-                }
-                if (changed) WritePayload(item, payload);
-            }
+                    if (entry.ColdFlags == 0) return false;
+                    entry.ColdFlags = 0;
+                    return true;
+                });
         }
 
         private static void ExpireSealedColdFeatures()
         {
             if (!ModEntry.Enabled || !PlayerStore.HasInstance) return;
             foreach (GameItem item in PlayerStore.Instance.FindAllItem())
-            {
-                if (!TryGetPayload(item, out var payload)) continue;
-                bool changed = false;
-                foreach (var entry in payload.Entries)
-                {
-                    if ((entry.ColdFlags & 1) != 0)
-                    {
-                        entry.ColdFlags &= ~1;
-                        changed = true;
-                    }
-                    else if (entry.FindFeatureById("chilled") != null)
-                    {
-                        entry.RemoveFeatureById("chilled");
-                        changed = true;
-                    }
+                EditEntries(item, entry =>
+                    ExpireColdFeature(entry, 1, "chilled") | ExpireColdFeature(entry, 2, "frozen") |
+                    ExpireColdFeature(entry, 4, "iceCold"));
+        }
 
-                    if ((entry.ColdFlags & 2) != 0)
-                    {
-                        entry.ColdFlags &= ~2;
-                        changed = true;
-                    }
-                    else if (entry.FindFeatureById("frozen") != null)
-                    {
-                        entry.RemoveFeatureById("frozen");
-                        changed = true;
-                    }
-
-                    if ((entry.ColdFlags & 4) != 0)
-                    {
-                        entry.ColdFlags &= ~4;
-                        changed = true;
-                    }
-                    else if (entry.FindFeatureById("iceCold") != null)
-                    {
-                        entry.RemoveFeatureById("iceCold");
-                        changed = true;
-                    }
-                }
-                if (changed) WritePayload(item, payload);
-            }
+        // Clears the entry's mark if it is set, otherwise removes the feature. True if either was there.
+        private static bool ExpireColdFeature(SealedEntry entry, int flag, string feature)
+        {
+            if ((entry.ColdFlags & flag) != 0) entry.ColdFlags &= ~flag;
+            else if (entry.FindFeatureById(feature) != null) entry.RemoveFeatureById(feature);
+            else return false;
+            return true;
         }
 
         // --- Permit Legalization Sync ---
@@ -2392,27 +2389,22 @@ namespace ArtisanWorkshop
             string restrictedTag = RestrictedTagForLevel(__0);
             if (restrictedTag == null) return;
 
-            foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
+            Func<SealedEntry, bool> legalize = entry =>
             {
-                if (!TryGetPayload(item, out var payload)) continue;
-                bool changed = false;
-                foreach (var entry in payload.Entries)
-                {
-                    if (entry.Quantity <= 0 || entry.ContrabandLevel != __0) continue;
-                    if (!IsEntryCoveredByPermit(entry, __1)) continue;
+                if (entry.ContrabandLevel != __0 || !IsEntryCoveredByPermit(entry, __1)) return false;
 
-                    entry.ContrabandLevel = 0;
-                    entry.ItemTypes ??= new List<string>();
-                    ApplyTradePermitTypes(entry.ItemTypes, __0, granted: true);
-                    if (entry.ExactState)
-                    {
-                        Baselines.TryGetValue(entry.Identifier, out var baseline);
-                        ApplyTradePermitTags(entry, baseline?.BuyerSnapshot, __0, granted: true);
-                    }
-                    changed = true;
+                entry.ContrabandLevel = 0;
+                entry.ItemTypes ??= new List<string>();
+                ApplyTradePermitTypes(entry.ItemTypes, __0, granted: true);
+                if (entry.ExactState)
+                {
+                    Baselines.TryGetValue(entry.Identifier, out var baseline);
+                    ApplyTradePermitTags(entry, baseline?.BuyerSnapshot, __0, granted: true);
                 }
-                if (changed) WritePayload(item, payload);
-            }
+                return true;
+            };
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
+                EditEntries(item, legalize);
         }
 
         private static void RevokeSealedPermitsByType(int __0, string __1)
@@ -2424,26 +2416,22 @@ namespace ArtisanWorkshop
             string restrictedTag = RestrictedTagForLevel(__0);
             if (restrictedTag == null) return;
 
-            foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
+            Func<SealedEntry, bool> restrict = entry =>
             {
-                if (!TryGetPayload(item, out var payload)) continue;
-                bool changed = false;
-                foreach (var entry in payload.Entries)
-                {
-                    if (entry.Quantity <= 0 || entry.ItemTypes == null || !entry.ItemTypes.Contains(restrictedTag)) continue;
-                    if (!IsEntryCoveredByPermit(entry, __1)) continue;
+                if (entry.ItemTypes == null || !entry.ItemTypes.Contains(restrictedTag)) return false;
+                if (!IsEntryCoveredByPermit(entry, __1)) return false;
 
-                    entry.ContrabandLevel = __0;
-                    ApplyTradePermitTypes(entry.ItemTypes, __0, granted: false);
-                    if (entry.ExactState)
-                    {
-                        Baselines.TryGetValue(entry.Identifier, out var baseline);
-                        ApplyTradePermitTags(entry, baseline?.BuyerSnapshot, __0, granted: false, revoked: true);
-                    }
-                    changed = true;
+                entry.ContrabandLevel = __0;
+                ApplyTradePermitTypes(entry.ItemTypes, __0, granted: false);
+                if (entry.ExactState)
+                {
+                    Baselines.TryGetValue(entry.Identifier, out var baseline);
+                    ApplyTradePermitTags(entry, baseline?.BuyerSnapshot, __0, granted: false, revoked: true);
                 }
-                if (changed) WritePayload(item, payload);
-            }
+                return true;
+            };
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
+                EditEntries(item, restrict);
         }
 
         private static string RestrictedTagForLevel(int level) => level switch

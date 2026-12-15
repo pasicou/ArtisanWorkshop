@@ -47,6 +47,9 @@ namespace ArtisanWorkshop
             [JsonProperty("v")] public int Version = CurrentVersion;
             [JsonProperty("e")] private readonly List<SealedEntry> entries = new List<SealedEntry>();
             private int totalItemCount;
+            // Which stored record this is: a new number for every record read or written that
+            // differs from the one before. What is worked out from a record remembers this number.
+            [JsonIgnore] internal long Revision;
 
             internal IReadOnlyList<SealedEntry> Entries => entries;
 
@@ -92,7 +95,8 @@ namespace ArtisanWorkshop
                 return copy;
             }
 
-            [JsonProperty("q")] public int Quantity = 1;
+            // Always written: left out, a quantity of zero would be read back as the one above.
+            [JsonProperty("q", DefaultValueHandling = DefaultValueHandling.Include)] public int Quantity = 1;
             [JsonProperty("i")] public string Identifier;
             [JsonProperty("uc")] public int UnitCount = 1;
             [JsonProperty("n")] public string Name;
