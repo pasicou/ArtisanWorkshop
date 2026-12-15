@@ -503,6 +503,10 @@ namespace ArtisanWorkshop
 
         private static void WriteRecord(GameItem pack, SealedPayload payload, string raw, bool recordOnly)
         {
+            // Before the tags below, which follow the entries.
+            if (!SaveManager.IsDecoding)
+                PackagingRecipe.FollowSealedCount(pack,
+                    TryGetItemCount(pack, out int before) && before == 0, payload.TotalItemCount());
             bool blendable = false;
             bool unknownBlendable = false;
             foreach (var entry in payload.Entries)
@@ -1214,7 +1218,7 @@ namespace ArtisanWorkshop
                     removed.TryGetValue(entry, out int count);
                     if (entry.Quantity > count) remainder.AddEntry(entry.Copy(entry.Quantity - count));
                 }
-                if (remainder.TotalItemCount() == 0) pack.Destroy();
+                if (remainder.TotalItemCount() == 0 && Options.DiscardEmptyPacks) pack.Destroy();
                 else WritePayload(pack, remainder);
                 committed = true;
             }
