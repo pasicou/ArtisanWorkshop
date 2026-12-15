@@ -35,6 +35,10 @@
       "text": "Café"
     },
     {
+      "key": "item_self_cleaning_filter_desc",
+      "text": "Combina 6 filtros avanzados. Durabilidad y recuperación por ciclo instalado ×9. No se puede separar."
+    },
+    {
       "key": "item_large_water_filter_name",
       "text": "Filtro de agua grande"
     },
@@ -52,7 +56,19 @@
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Actívalo para sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base, 600 mL de coagulante de grasas y 4 frascos pequeños de cada uno: azufre y cultivo catalítico. Deja espacio para los 12 recipientes."
+      "text": "Contiene 6 botellas: 2 L de alcohol, 1 L de ácido, 1 L de base, 600 mL de coagulante de grasas, 1 L de azufre y 1 L de cultivo catalítico."
+    },
+    {
+      "key": "item_large_sulfur_bottle_name",
+      "text": "Botella grande de azufre"
+    },
+    {
+      "key": "item_large_catalytic_culture_bottle_name",
+      "text": "Botella grande de cultivo catalítico"
+    },
+    {
+      "key": "item_large_saltpeter_bottle_name",
+      "text": "Botella grande de salitre"
     },
     {
       "key": "item_large_alcohol_bottle_name",
@@ -80,7 +96,7 @@
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Actívalo para sacar 2 L de solución de N-metilol, 1 L de agente reductor y 4 frascos pequeños de salitre. Deja espacio para los seis recipientes."
+      "text": "Contiene 3 botellas: 2 L de solución de N-metilol, 1 L de agente reductor y 600 mL de salitre."
     },
     {
       "key": "item_large_precursor_bottle_name",

@@ -35,6 +35,10 @@
       "text": "コーヒー"
     },
     {
+      "key": "item_self_cleaning_filter_desc",
+      "text": "高性能フィルター6個を合成。耐久上限と装着時の毎周期の回復量は9倍。分解不可。"
+    },
+    {
       "key": "item_large_water_filter_name",
       "text": "大型ろ過器"
     },
@@ -52,7 +56,19 @@
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "起動するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mL、硫黄と触媒培養物の小瓶各4本を取り出します。合計12本分の空きが必要です。"
+      "text": "開封するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mL、硫黄1L、触媒培養物1Lの計6本を取り出します。"
+    },
+    {
+      "key": "item_large_sulfur_bottle_name",
+      "text": "大型硫黄ボトル"
+    },
+    {
+      "key": "item_large_catalytic_culture_bottle_name",
+      "text": "大型触媒培養ボトル"
+    },
+    {
+      "key": "item_large_saltpeter_bottle_name",
+      "text": "大型硝石ボトル"
     },
     {
       "key": "item_large_alcohol_bottle_name",
@@ -80,7 +96,7 @@
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "起動するとN-メチロール塩基2L、還元剤1L、硝石の小瓶4本を取り出します。合計6本分の空きが必要です。"
+      "text": "開封するとN-メチロール塩基2L、還元剤1L、硝石600mLの計3本を取り出します。"
     },
     {
       "key": "item_large_precursor_bottle_name",

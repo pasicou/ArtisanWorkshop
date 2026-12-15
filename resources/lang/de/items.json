@@ -35,6 +35,10 @@
       "text": "Kaffee"
     },
     {
+      "key": "item_self_cleaning_filter_desc",
+      "text": "Aus 6 erweiterten Filtern. Haltbarkeit und Regeneration pro Zyklus im Einsatz ×9. Nicht zerlegbar."
+    },
+    {
       "key": "item_large_water_filter_name",
       "text": "Großer Wasserfilter"
     },
@@ -52,7 +56,19 @@
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Aktivieren, um 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder und je 4 kleine Flaschen Schwefel und katalytische Kultur auszupacken. Platz für alle 12 Flaschen freihalten."
+      "text": "Enthält 6 Flaschen mit 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder, 1 L Schwefel und 1 L katalytischer Kultur."
+    },
+    {
+      "key": "item_large_sulfur_bottle_name",
+      "text": "Große Schwefelflasche"
+    },
+    {
+      "key": "item_large_catalytic_culture_bottle_name",
+      "text": "Große Flasche katalytischer Kultur"
+    },
+    {
+      "key": "item_large_saltpeter_bottle_name",
+      "text": "Große Salpeterflasche"
     },
     {
       "key": "item_large_alcohol_bottle_name",
@@ -80,7 +96,7 @@
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Aktivieren, um 2 L N-Methylol-Base, 1 L Reduktionsmittel und 4 kleine Flaschen Salpeter auszupacken. Platz für alle sechs Flaschen freihalten."
+      "text": "Enthält 3 Flaschen mit 2 L N-Methylol-Base, 1 L Reduktionsmittel und 600 mL Salpeter."
     },
     {
       "key": "item_large_precursor_bottle_name",

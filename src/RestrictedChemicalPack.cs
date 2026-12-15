@@ -7,6 +7,7 @@ namespace ArtisanWorkshop
     internal static class RestrictedChemicalPack
     {
         internal const string Id = ModEntry.Id + "_restricted_chemical_pack";
+        internal const string SaltpeterId = ModEntry.Id + "_large_saltpeter_bottle";
         internal const string InputId = "restricted_chemical";
         internal const int InputCount = 4;
         internal const string PrecursorId = ModEntry.Id + "_large_precursor_bottle";
@@ -15,8 +16,8 @@ namespace ArtisanWorkshop
 
         internal static string Description() => SaltpeterFactory != null
             ? Loc.Get("item_restricted_chem_pack_beta_desc",
-                "激活后取出一瓶 2 L N-羟甲基碱溶液、一瓶 1 L 还原剂与 4 小瓶硝石。请先留出 6 瓶的空间。",
-                "Activate to unpack a 2 L N-methylol base bottle, a 1 L reducing agent bottle, and four small bottles of saltpeter. Leave room for all six.")
+                "激活后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。",
+                "Unpacks 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter.")
             : Loc.Get("item_restricted_chem_pack_desc",
                 "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
                 "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both.");
@@ -90,10 +91,14 @@ namespace ArtisanWorkshop
                 () => { prompt.ClosePanel(); unpack(); }, () => prompt.ClosePanel());
         }
 
+        internal static GameItem CreateSaltpeterBottle() => RestrictedChemicalPack.CreateBottle(
+            SaltpeterId, "large_saltpeter_bottle", "med_bottle_saltpeter", 600, 12,
+            Loc.Get("item_large_saltpeter_bottle_name", "大号硝石瓶", "Large Saltpeter Bottle"));
+
         private static bool CreateBottles(List<GameItem> bottles) =>
             TryAddFilledBottle(bottles, PrecursorId, PreBuildChemHelper.CreateFantaPrecusorBottle) &&
             TryAddFilledBottle(bottles, ReducingAgentId, PreBuildChemHelper.CreateReducingAgentBottle) &&
-            (SaltpeterFactory == null || TryAddNativeBottles(bottles, SaltpeterFactory, InputCount));
+            (SaltpeterFactory == null || TryAddFilledBottle(bottles, SaltpeterId, SaltpeterFactory));
 
         internal static Func<GameItem> ResolveNativeBottle(string name)
         {
@@ -125,17 +130,6 @@ namespace ArtisanWorkshop
                     foreach (GameItem bottle in bottles)
                         bottle.Destroy();
             }
-        }
-
-        internal static bool TryAddNativeBottles(List<GameItem> bottles, Func<GameItem> factory, int count)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                GameItem bottle = factory();
-                if (bottle == null) return false;
-                bottles.Add(bottle);
-            }
-            return true;
         }
 
         internal static bool TryAddFilledBottle(List<GameItem> bottles, string id, Func<GameItem> sampleFactory,

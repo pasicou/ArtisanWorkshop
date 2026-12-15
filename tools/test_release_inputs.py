@@ -17,6 +17,7 @@ CONSUMING_RECIPES = {
     PREFIX + "restricted_chemical_pack": ("restricted_chemical", 4),
     PREFIX + "common_chemical_pack": ("common_chemical", 4),
     PREFIX + "large_water_filter": ("water_filter", 6),
+    PREFIX + "self_cleaning_filter": ("water_filter_adv", 6),
     PREFIX + "kotton_fabric_pack": ("kotton_fabric", 6),
 }
 # The published 0.1.15 boxes use these saved IDs and inventory dimensions.
@@ -75,8 +76,10 @@ def check_packaging(table: Path) -> None:
                 dimensions = tuple(positive_int(dimension, "legacy dimension") for dimension in size)
                 if status == "active":
                     legacy_grids[default_id] = dimensions
-            elif alternates and not mode:
-                raise ValueError("alternate inputs require a grid recipe")
+            elif alternates and not mode and item != "blank_keycard":
+                raise ValueError("alternate inputs require a grid recipe or keycard wallet")
+            if item == "blank_keycard" and (quantity != 6 or legacy or not alternates):
+                raise ValueError("invalid six-card wallet")
             output = output or default_id
             if (legacy or mode) and (area > 36 or item in ("water_tablet", "water_test_strip")
                                       or output == SEED_PACKET or output in CONSUMING_RECIPES):
@@ -109,6 +112,8 @@ def check_packaging(table: Path) -> None:
 
 # Active sealable inputs intentionally left on the full restore fallback must state why here.
 UNAUDITED_SEALABLE_INPUTS = {
+    "hacked_blank_keycard": "MiscItemDirectory delegates to HackedKeycardHelper.Create. Restore the saved charges on the native card.",
+    "glass_shard": "MiscItemDirectory.GlassShard reapplies JUNK on load. Restore the native item for buyer checks.",
     "wine_bottle": "WineHelper attaches an inventory and restores finished bottles through onLoaded.",
 }
 

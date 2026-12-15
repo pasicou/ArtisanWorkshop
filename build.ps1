@@ -81,6 +81,7 @@ foreach ($locale in $locales) {
 $spriteFiles = @(
     'packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png', 'workshop_guide.png',
     'large_precursor_bottle.png', 'large_reducing_agent_bottle.png',
+    'large_sulfur_bottle.png', 'large_catalytic_culture_bottle.png', 'large_saltpeter_bottle.png',
     'large_acid_bottle.png', 'large_base_bottle.png', 'large_lipobond_bottle.png'
 ) + @(
     foreach ($line in [IO.File]::ReadLines($table)) {

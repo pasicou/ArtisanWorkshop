@@ -8,6 +8,8 @@ namespace ArtisanWorkshop
     internal static class LargeWaterFilter
     {
         internal const string Id = ModEntry.Id + "_large_water_filter";
+        internal const string AdvancedId = ModEntry.Id + "_self_cleaning_filter";
+        internal const string AdvancedInputId = "water_filter_adv";
         internal const string FabricId = ModEntry.Id + "_kotton_fabric_pack";
         internal const string FabricInputId = "kotton_fabric";
         internal const int FabricVanillaDurability = 1000;
@@ -20,21 +22,38 @@ namespace ArtisanWorkshop
         private const long BaseValue = 25L * InputCount;
         private const int ZeroDurabilityValue = InputCount;
 
-        internal static GameItem Create()
+        internal static GameItem Create() => CreateFilter(false);
+        internal static GameItem CreateAdvanced() => CreateFilter(true);
+
+        private static GameItem CreateFilter(bool advanced)
         {
             GameItem filter = ItemDirectory.CreateEmptyItem();
-            ModEntry.SetInventorySprite(filter, SpriteKey);
-            filter.name = Loc.Get("item_large_water_filter_name", "大型滤水器", "Large Water Filter");
-            filter.shortDescription = Loc.Get("item_large_water_filter_desc",
-                "由 6 个滤水器打包而成，耐久上限为普通滤水器的 9 倍，不可拆分。",
-                "Packed from 6 water filters with 9x max durability. Cannot be unpacked.");
+            ModEntry.SetInventorySprite(filter, advanced ? "self_cleaning_filter" : SpriteKey);
             filter.SetGameItemType("HOUSEHOLD_GOOD");
             filter.SetGameItemType("FILTER");
             filter.SetGameItemType("WATER_PURIFICATION_SUPPLY");
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
-            filter.SetValue(BaseValue);
             filter.EnableTag("WATER_FILTER");
-            DurabilityHelper.InitItemWithDurabilityPricingMode2(filter, MaxDurability, ZeroDurabilityValue);
+            if (advanced)
+            {
+                filter.name = Loc.PackName(AdvancedId, "一体化自净过滤设备", "Integrated Self-Cleaning Filter");
+                filter.shortDescription = Loc.Get("item_self_cleaning_filter_desc",
+                    "由 6 个高级滤水器合成。耐久上限和装槽后的每周期自净恢复量均为单件的 9 倍，不可拆分。",
+                    "Combines 6 advanced filters. 9× durability and recovery per cycle while installed. Cannot be unpacked.");
+                filter.SetGameItemType("LUXURY_ITEM");
+                filter.SetValue(350L * 9);
+                DurabilityHelper.InitItemWithDurability(filter, MaxDurability);
+                filter.onCycleEndSlotItemFunc = (item, _, _) => DurabilityHelper.ChangeDurability(item, 50 * 9);
+            }
+            else
+            {
+                filter.name = Loc.Get("item_large_water_filter_name", "大型滤水器", "Large Water Filter");
+                filter.shortDescription = Loc.Get("item_large_water_filter_desc",
+                    "由 6 个滤水器打包而成，耐久上限为普通滤水器的 9 倍，不可拆分。",
+                    "Packed from 6 water filters with 9x max durability. Cannot be unpacked.");
+                filter.SetValue(BaseValue);
+                DurabilityHelper.InitItemWithDurabilityPricingMode2(filter, MaxDurability, ZeroDurabilityValue);
+            }
             AudioHelper.InitPlasticContainer(filter);
             return filter;
         }

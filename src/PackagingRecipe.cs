@@ -49,7 +49,7 @@ namespace ArtisanWorkshop
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
-            OutputId == LargeWaterFilter.FabricId;
+            OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId;
         internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
@@ -239,10 +239,12 @@ namespace ArtisanWorkshop
                         legacyWidth = ReadSize(dimensions[0], number);
                         legacyHeight = ReadSize(dimensions[1], number);
                     }
-                    else if (alternatives.Length != 0 && packingMode.Length == 0)
+                    else if (alternatives.Length != 0 && packingMode.Length == 0 && fields[1] != "blank_keycard")
                     {
-                        throw new FormatException("Alternate inputs require a grid recipe on line " + number);
+                        throw new FormatException("Alternate inputs require a grid recipe or keycard wallet on line " + number);
                     }
+                    if (fields[1] == "blank_keycard" && (count != 6 || alternatives.Length == 0 || legacySize.Length != 0))
+                        throw new FormatException("Invalid six-card wallet on line " + number);
                     if (packingMode.Length != 0 && fields[5].Length != 0)
                         throw new FormatException("Size-based grid recipe cannot have a batch count on line " + number);
 
@@ -260,6 +262,9 @@ namespace ArtisanWorkshop
                     if (recipe.OutputId == CommonChemicalPack.Id && (recipe.InputId != CommonChemicalPack.InputId ||
                         (status == "active" && count != CommonChemicalPack.InputCount)))
                         throw new FormatException("Invalid common chemical pack on line " + number);
+                    if (recipe.OutputId == LargeWaterFilter.AdvancedId && (recipe.InputId != LargeWaterFilter.AdvancedInputId ||
+                        (status == "active" && count != LargeWaterFilter.InputCount) || alternatives.Length != 0))
+                        throw new FormatException("Invalid self-cleaning filter on line " + number);
                     if (recipe.OutputId == LargeWaterFilter.Id && (recipe.InputId != LargeWaterFilter.InputId ||
                         (status == "active" && count != LargeWaterFilter.InputCount)))
                         throw new FormatException("Invalid large water filter on line " + number);
@@ -383,6 +388,7 @@ namespace ArtisanWorkshop
             if (OutputId == RestrictedChemicalPack.Id) return RestrictedChemicalPack.Create();
             if (OutputId == CommonChemicalPack.Id) return CommonChemicalPack.Create();
             if (OutputId == LargeWaterFilter.Id) return LargeWaterFilter.Create();
+            if (OutputId == LargeWaterFilter.AdvancedId) return LargeWaterFilter.CreateAdvanced();
             if (OutputId == LargeWaterFilter.FabricId) return LargeWaterFilter.CreateFabric();
             var (window, contents) = DirectoryUtils.CreateInventoryWindow(width, height);
             GameItem pack = ItemDirectory.CreateEmptyItem().SetContentWindow(window);

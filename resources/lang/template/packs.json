@@ -115,6 +115,10 @@
       "text": "Ten-Pack of Lottery Tickets"
     },
     {
+      "key": "pack.artisan_workshop_pack_condom_pack",
+      "text": "Box of Rex Condoms"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Large Bottle of Water Tablets"
     },
@@ -465,6 +469,66 @@
     {
       "key": "pack.artisan_workshop_feces_medium_pack",
       "text": "Compost Bin"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_pack",
+      "text": "12 Gauge Shell Box"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_p_pack",
+      "text": "12 Gauge Shell Box (AP)"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_nl_pack",
+      "text": "12 Gauge Shell Box (Non-Lethal)"
+    },
+    {
+      "key": "pack.artisan_workshop_casing_box_25_pack",
+      "text": "25 mm Casing Box"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_pack",
+      "text": "25 mm Projectile Box (HE)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ap_pack",
+      "text": "25 mm Projectile Box (AP)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_nl_pack",
+      "text": "25 mm Projectile Box (Less-Lethal)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ab_pack",
+      "text": "25 mm Projectile Box (Airburst)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_pack",
+      "text": "25 mm Grenade Crate"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_p_pack",
+      "text": "25 mm Grenade Crate (AP)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_nl_pack",
+      "text": "25 mm Grenade Crate (Less-Lethal)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_s_pack",
+      "text": "25 mm Grenade Crate (Airburst)"
+    },
+    {
+      "key": "pack.artisan_workshop_blank_keycard_pack",
+      "text": "Keycard Wallet"
+    },
+    {
+      "key": "pack.artisan_workshop_self_cleaning_filter",
+      "text": "Integrated Self-Cleaning Filter"
+    },
+    {
+      "key": "pack.artisan_workshop_glass_shard_pack",
+      "text": "Broken Glass Bag"
     }
   ]
 }

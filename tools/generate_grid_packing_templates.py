@@ -15,6 +15,9 @@ VERSION = "# grid-packing-templates v2"
 GRID_SIZE = 16
 SPRITES = {
     "feces_small": ("items_husbandry", ("feces_small",)),
+    "glass_shard": ("items_weapons_melee", ("glass_shard",)),
+    "glass_shard_shiv": ("items_weapons_melee", ("glass_shard_shiv",)),
+    "glass_cullet": ("items_material", ("glass_cullet",)),
     "feces_medium": ("items_husbandry", ("feces",)),
     "feces_large": ("items_husbandry", ("feces_large",)),
     "raw_meat": ("items_food", ("raw_meat",)),

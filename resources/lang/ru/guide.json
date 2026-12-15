@@ -192,11 +192,11 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Хозтовары (8)"
+      "text": "7. Хозтовары (10)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
-      "text": "8. Очистка воды (4)"
+      "text": "8. Очистка воды (5)"
     },
     {
       "key": "guide.text.toc_lbl_sec_medical",
@@ -204,11 +204,11 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_industrial",
-      "text": "10. Промматериалы (16)"
+      "text": "10. Промматериалы (17)"
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Оружие и боеприпасы (16)"
+      "text": "11. Оружие и боеприпасы (28)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -344,19 +344,27 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Оружие и боеприпасы (1/4)"
+      "text": "11. Оружие и боеприпасы (1/6)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Оружие и боеприпасы (2/4)"
+      "text": "11. Оружие и боеприпасы (2/6)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Оружие и боеприпасы (3/4)"
+      "text": "11. Оружие и боеприпасы (3/6)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Оружие и боеприпасы (4/4)"
+      "text": "11. Оружие и боеприпасы (4/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p5_img",
+      "text": "11. Оружие и боеприпасы (5/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p6_img",
+      "text": "11. Оружие и боеприпасы (6/6)"
     }
   ]
 }

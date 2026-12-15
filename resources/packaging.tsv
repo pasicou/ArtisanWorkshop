@@ -28,7 +28,7 @@
 日用品	toothpaste	一支牙膏	Toothpaste	active	9	9	3	toothpaste_pack		HOUSEHOLD_GOOD	牙膏套组
 日用品	packet_red_cigarette	海明威香烟	Hemingway Cigarettes	active	8	8	4	packet_red_cigarette_pack		SUBSTANCE	条装海明威香烟
 日用品	lottery_ticket	彩票	Lottery Tickets	active	10	5	4	lottery_ticket_pack		LOTTERY	十连注彩票
-日用品	pack_condom	避孕套	Condoms	deferred	4	4	6			HOUSEHOLD_GOOD
+日用品	pack_condom	一盒瑞克斯避孕套	Box of Rex Condoms	active	8	8	6	pack_condom_pack			盒装瑞克斯避孕套
 净水用品	water_tablet	净水药片	Water Purification Tablets	active	54	9	6	water_tablet_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶净水药片
 净水用品	water_test_strip	水质检测试纸	Water Testing Strips	active	60	12	10	water_test_strip_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶水质检测试纸
 净水用品	water_filter	滤水器	Large Water Filter	active	6			large_water_filter	artisan_workshop_large_water_filter	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	大型滤水器
@@ -122,3 +122,18 @@
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
 暂缓规格	small_eel_fillet	鳗鱼肉片（小）	Small Eel Fillet	deferred						FOOD,LUXURY_ITEM
+武器与弹药	shotgun_ammo	12号霰弹	12 Gauge Shell Box	active	9	3	6	shotgun_ammo_pack		AMMUNITION	12号霰弹箱
+武器与弹药	shotgun_ammo_p	12号霰弹（穿甲）	12 Gauge Shell Box (AP)	active	9	3	6	shotgun_ammo_p_pack		AMMUNITION	12号霰弹箱（穿甲）
+武器与弹药	shotgun_ammo_nl	12号霰弹（非致命）	12 Gauge Shell Box (Non-Lethal)	active	9	3	6	shotgun_ammo_nl_pack		AMMUNITION	12号霰弹箱（非致命）
+武器与弹药	casing_box_25	25毫米弹壳	25 mm Casing Box	active	8	4	6	casing_box_25_pack			25毫米弹壳箱
+武器与弹药	projectile_25	25毫米弹头（高爆）	25 mm Projectile Box (HE)	active	8	4	2	projectile_25_pack			25毫米弹头箱（高爆）
+武器与弹药	projectile_25_ap	25毫米弹头（穿甲）	25 mm Projectile Box (AP)	active	8	4	2	projectile_25_ap_pack			25毫米弹头箱（穿甲）
+武器与弹药	projectile_25_nl	25毫米弹头（低致命）	25 mm Projectile Box (Less-Lethal)	active	8	4	2	projectile_25_nl_pack			25毫米弹头箱（低致命）
+武器与弹药	projectile_25_ab	25毫米弹头（高爆空炸）	25 mm Projectile Box (Airburst)	active	8	4	2	projectile_25_ab_pack			25毫米弹头箱（高爆空炸）
+武器与弹药	grenade_ammo	25毫米榴弹	25 mm Grenade Crate	active	8	4	6	grenade_ammo_pack		AMMUNITION	25毫米榴弹箱
+武器与弹药	grenade_ammo_p	25毫米榴弹（穿甲）	25 mm Grenade Crate (AP)	active	8	4	6	grenade_ammo_p_pack		AMMUNITION	25毫米榴弹箱（穿甲）
+武器与弹药	grenade_ammo_nl	25毫米榴弹（低致命）	25 mm Grenade Crate (Less-Lethal)	active	8	4	6	grenade_ammo_nl_pack		AMMUNITION	25毫米榴弹箱（低致命）
+武器与弹药	grenade_ammo_s	25毫米榴弹（高爆空炸）	25 mm Grenade Crate (Airburst)	active	8	4	6	grenade_ammo_s_pack		AMMUNITION	25毫米榴弹箱（高爆空炸）
+日用品	blank_keycard	一次性钥匙卡（空白）	Keycard Wallet	active	6	6	4	blank_keycard_pack			卡包	cmd_keycard,sec_keycard,sci_keycard,med_keycard,eng_keycard,sup_keycard,ser_keycard,hacked_blank_keycard
+净水用品	water_filter_adv	高级滤水器	Integrated Self-Cleaning Filter	active	6			self_cleaning_filter	artisan_workshop_self_cleaning_filter	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY,LUXURY_ITEM	一体化自净过滤设备
+工业材料	glass_shard	碎玻璃	Broken Glass Bag	active		6	6	glass_shard_pack			碎玻璃袋	glass_cullet,glass_shard_shiv		grid

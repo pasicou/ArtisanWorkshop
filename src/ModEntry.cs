@@ -268,9 +268,12 @@ namespace ArtisanWorkshop
             visit(PackagingMachine.Id, PackagingMachine.Create);
             visit(CoffeeRecipe.Id, CoffeeRecipe.Create);
             visit(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
+            visit(RestrictedChemicalPack.SaltpeterId, RestrictedChemicalPack.CreateSaltpeterBottle);
             visit(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
             visit(RestrictedChemicalPack.ReducingAgentId, RestrictedChemicalPack.CreateReducingAgentBottle);
             visit(CommonChemicalPack.Id, CommonChemicalPack.Create);
+            visit(CommonChemicalPack.CultureId, CommonChemicalPack.CreateCultureBottle);
+            visit(CommonChemicalPack.SulfurId, CommonChemicalPack.CreateSulfurBottle);
             visit(CommonChemicalPack.AcidId, CommonChemicalPack.CreateAcidBottle);
             visit(CommonChemicalPack.BaseId, CommonChemicalPack.CreateBaseBottle);
             visit(CommonChemicalPack.LipobondId, CommonChemicalPack.CreateLipobondBottle);
