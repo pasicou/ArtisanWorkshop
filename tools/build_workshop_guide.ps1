@@ -214,14 +214,14 @@ $catalogCategories = @(
             (E (Van '食品饮品\贝氏优质香草冰淇淋.png') (ModTex 'beis_icecream_pack.png')    'x4'),
             (E (Van '食品饮品\生肉（标准）.png')       (ModTex 'raw_meat_pack.png')         'MAX 6' $true),
             (E (Van '水产养殖\鱼肉片（大）.png')       (ModTex 'fish_fillet_pack.png')      'MAX 6' $true),
-            (E (Van '水产养殖\鳗鱼肉（小）.png')       (ModTex 'eel_fillet_pack.png')       'MAX 8' $true),
+            (E (Van '水产养殖\鳗鱼肉片.png')       (ModTex 'eel_fillet_pack.png')       'MAX 8' $true),
             (E (Van '水产养殖\鱼子酱.png')             (ModTex 'caviar_pack.png')           'x6'),
             (E (Van '药品\一板零嚼.png')               (ModTex 'zerochew_pack.png')         'x8'),
             (E (Van '食品饮品\动物脂肪.png')           (ModTex 'fat_meat_pack.png')         'x6'),
             (E (Van '食品饮品\速食拉面.png')           (ModTex 'cup_noodle_pack.png')       'x6'),
-            (E (Van '水产养殖\鱼籽（1）.png') (ModTex 'tilapia_roe_pack.png') 'x9'),
-            (E (Van '水产养殖\鱼籽（3）.png') (ModTex 'gutter_tilapia_roe_pack.png') 'x9'),
-            (E (Van '水产养殖\鱼籽（2）.png') (ModTex 'graft_tilapia_roe_pack.png') 'x9'),
+            (E (Van '水产养殖\罗非鱼卵.png') (ModTex 'tilapia_roe_pack.png') 'x9'),
+            (E (Van '水产养殖\阴沟罗非鱼卵.png') (ModTex 'gutter_tilapia_roe_pack.png') 'x9'),
+            (E (Van '水产养殖\植皮罗非鱼卵.png') (ModTex 'graft_tilapia_roe_pack.png') 'x9'),
             (E (Van '水产养殖\鱼类边角料.png') (ModTex 'fish_scrap_pack.png') 'x6')
         )
     },
@@ -247,10 +247,10 @@ $catalogCategories = @(
         Slug = 'sec_produce'; Zh = '农产品'; En = 'Produce'; Count = 8
         Items = @(
             (E (Van '种植用品\营养果（加大）.png') (ModTex 'nutrifruit_pack.png')       'MAX 4'  $true),
-            (E (Van '种植用品\填料草（标准）.png') (ModTex 'fillerweed_pack.png')       'MAX 18' $true),
+            (E (Van '种植用品\填料草.png') (ModTex 'fillerweed_pack.png')       'MAX 18' $true),
             (E (Van '种植用品\韧棉纤维（大）.png') (ModTex 'kotton_fiber_pack.png')     'MAX 9'  $true),
             (E (Van '种植用品\水培芦苇滤芯.png')   (ModTex 'hydroreed_filter_pack.png') 'x18'),
-            (E (Van '种植用品\食帽菇（大）.png')   (ModTex 'meal_cap_pack.png')         'MAX 9'  $true),
+            (E (Van '种植用品\食用帽菇（大）.png')   (ModTex 'meal_cap_pack.png')         'MAX 9'  $true),
             (E (Van '种植用品\梦帽菇（大）.png')   (ModTex 'dream_cap_pack.png')        'MAX 9'  $true),
             (E (Van '种植用品\梦魇帽菇.png')       (ModTex 'nightmare_cap_pack.png')    'x18'),
             (E (Van '酿酒用品\荧光莓.png') (ModTex 'wine_berry_pack.png') 'x9')
@@ -260,13 +260,13 @@ $catalogCategories = @(
         Slug = 'sec_farming'; Zh = '种植与发酵原料'; En = 'Farming & Brewing'; Count = 11
         Items = @(
             (E (Van '种植用品\咖啡豆.png')       (ModTex 'coffee_bean_pack.png')     'x9'),
-            (E (Van '种植用品\营养果种子.png')   (Van '种植用品\营养果种子包.png')   'x9'),
-            (E (Van '种植用品\梦帽菇种子.png')   (ModTex 'dream_cap_seed_pack.png')  'x9'),
+            (E (Van '种植用品\营养果种子.png')   (Van '种植用品\一包营养果种子.png')   'x9'),
+            (E (Van '种植用品\梦帽菇孢子.png')   (ModTex 'dream_cap_seed_pack.png')  'x9'),
             (E (Van '种植用品\填料草种子.png')   (ModTex 'fillerweed_seed_pack.png') 'x9'),
             (E (Van '种植用品\韧棉种子.png')     (ModTex 'kotton_seed_pack.png')     'x9'),
             (E (Van '种植用品\水培芦苇种子.png') (ModTex 'hydroreed_seed_pack.png')  'x9'),
             (E (Van '种植用品\荧光莓种子.png')   (ModTex 'bloomberry_seed_pack.png') 'x9'),
-            (E (Van '发酵原料\普通酵母.png')     (ModTex 'wine_yeast_pack.png')      'x6'),
+            (E (Van '发酵原料\酵母.png')     (ModTex 'wine_yeast_pack.png')      'x6'),
             (E (Van '发酵原料\超级酵母.png')     (ModTex 'wine_superyeast_pack.png') 'x6'),
             (E (Van '发酵原料\合成酵母.png')     (ModTex 'wine_yeast_red_pack.png')  'x6'),
             # 1x1 sample would be covered by MAX 36. Offset only this badge in source pixels.
@@ -276,22 +276,22 @@ $catalogCategories = @(
     @{
         Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 8
         Items = @(
-            (E (Van '日用品\厕纸.png')             (ModTex 'toilet_paper_pack.png') 'x6'),
+            (E (Van '日用品\一卷厕纸.png')             (ModTex 'toilet_paper_pack.png') 'x6'),
             (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')  'x6'),
-            (E (Van '日用品\卫生棉条.png')         (ModTex 'box_tampon_pack.png')   'x6'),
+            (E (Van '日用品\一盒帕克斯卫生棉条.png')         (ModTex 'box_tampon_pack.png')   'x6'),
             (E (Van '日用品\一瓶四合一洗涤剂.png') (ModTex 'shampoo_pack.png')      'x6'),
             (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')   'x9'),
             (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png') 'x8'),
-            (E (Van '日用品\彩票.png')             (ModTex 'lottery_ticket_pack.png') 'x10'),
+            (E (Van '彩票\彩票.png')             (ModTex 'lottery_ticket_pack.png') 'x10'),
             (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')     'x6')
         )
     },
     @{
         Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 4
         Items = @(
-            (E (Van '日用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')     'x54'),
-            (E (Van '日用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png') 'x60'),
-            (E (Van '日用品\滤水器.png')                     (ModTex 'large_water_filter.png')    'x6'),
+            (E (Van '净水用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')     'x54'),
+            (E (Van '净水用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png') 'x60'),
+            (E (Van '净水用品\滤水器.png')                     (ModTex 'large_water_filter.png')    'x6'),
             (E (Van '护甲装备\韧棉织物.png')                 (ModTex 'kotton_fabric_pack.png')     'x6')
         )
     },
@@ -301,13 +301,13 @@ $catalogCategories = @(
             (E (Van '药品\咖啡因药片.png')         (ModTex 'caffeine_pack_x8.png')               'x8'),
             (E (Van '药品\避孕药.png')             (ModTex 'birth_control_pill_pack.png')        'x8'),
             (E (Van '药品\山奈德片.png')           (ModTex 'zyanide_pill_pack.png')              'x8'),
-            (E (Van '药品\芬太尼药片.png')         (ModTex 'fanta_pill_pack.png')                'x8'),
-            (E (Van '药品\噬菌霉素药片.png')       (ModTex 'phagimycin_pill_pack.png')           'x8'),
-            (E (Van '药品\非授权噬菌霉素药片.png') (ModTex 'unlicensed_phagimycin_pill_pack.png') 'x8'),
+            (E (Van '药品\芬太片.png')         (ModTex 'fanta_pill_pack.png')                'x8'),
+            (E (Van '药品\噬菌霉素片.png')       (ModTex 'phagimycin_pill_pack.png')           'x8'),
+            (E (Van '药品\无证噬菌霉素片.png') (ModTex 'unlicensed_phagimycin_pill_pack.png') 'x8'),
             (E (Van '药品\南丁格尔软膏.png')       (ModTex 'salve_pack.png')                     'x6'),
-            (E (Van '药品\纯白色注射器（s）.png')  (ModTex 'pure_white_injector_pack.png')       'x8'),
-            (E (Van '药品\粉色注射器（alt）.png')  (ModTex 'pink_alt_injector_pack.png')         'x8'),
-            (E (Van '药品\粉色注射器.png')         (ModTex 'pink_injector_pack.png')             'x8'),
+            (E (Van '药品\纳洛通注射器.png')  (ModTex 'pure_white_injector_pack.png')       'x8'),
+            (E (Van '药品\奥克莫吸注射器.png')  (ModTex 'pink_alt_injector_pack.png')         'x8'),
+            (E (Van '药品\奥克西莫注射器.png')         (ModTex 'pink_injector_pack.png')             'x8'),
             (E (Van '药品\免疫宁注射器.png')       (ModTex 'large_purple_injector_pack.png')     'x8'),
             (E (Van '药品\赛纳普斯注射器.png')     (ModTex 'black_injector_pack.png')            'x8'),
             (E (Van '药品\一小瓶“梦尘”.png')       (ModTex 'dream_dust_pack.png')                'x8'),
@@ -332,16 +332,16 @@ $catalogCategories = @(
             (IndustrialEntry 'restricted_chemical' (Van '基础材料\化学用品（管制）.png') (ModTex 'restricted_chemical_pack.png')),
             (IndustrialEntry 'printer_plastic' (Van '基础材料\3D打印耗材.png')       (ModTex 'printer_plastic_pack.png')),
             (IndustrialEntry 'gun_part' (Van '基础材料\枪械零件.png')         (ModTex 'gun_part_pack.png')),
-            (IndustrialEntry 'common_ore' (Van '基础材料\普通矿石.png')         (ModTex 'common_ore_pack.png')),
+            (IndustrialEntry 'common_ore' (Van '基础材料\金属矿石.png')         (ModTex 'common_ore_pack.png')),
             (IndustrialEntry 'metal_ingot' (Van '基础材料\金属锭.png')           (ModTex 'metal_ingot_pack.png')),
             (IndustrialEntry 'nuts_metal' (Van '基础材料\金属螺丝.png')         (ModTex 'nuts_metal_pack.png')),
             (IndustrialEntry 'wire' (Van '基础材料\线缆.png')             (ModTex 'wire_pack.png')),
             (IndustrialEntry 'artisan_workshop_yellow_crystal_slag' (ModTex 'yellow_crystal_slag.png')     (ModTex 'yellow_crystal_slag_pack.png')),
             (IndustrialEntry 'junk' (Van '基础材料\垃圾.png')             (ModTex 'junk_pack.png')),
-            (E (Van '设备/battery_dis100.png') (ModTex 'energy_credit_dis_pack.png') 'x8'),
-            (E (Van '设备/自充电能量电池.png') (ModTex 'energy_credit_breeder_pack.png') 'x8'),
-            (E (Van '设备/battery100.png') (ModTex 'energy_credit_pack.png') 'x8'),
-            (E (Van '设备/battery_ext100.png') (ModTex 'energy_credit_ext_pack.png') 'x8')
+            (E (Van '设备/一次性电池（100%）.png') (ModTex 'energy_credit_dis_pack.png') 'x8'),
+            (E (Van '设备/自充电能量电池（100%）.png') (ModTex 'energy_credit_breeder_pack.png') 'x8'),
+            (E (Van '设备/能量电池（100%）.png') (ModTex 'energy_credit_pack.png') 'x8'),
+            (E (Van '设备/能量电池（2型）（100%）.png') (ModTex 'energy_credit_ext_pack.png') 'x8')
         )
     },
     @{
@@ -350,9 +350,9 @@ $catalogCategories = @(
             (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')    'x9'),
             (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png') 'x9'),
             (E (Van '安保装备\10毫米弹药（非致命）.png') (ModTex 'heavy_pistol_ammo_nl_pack.png') 'x9'),
-            (E (Van '安保装备\22 SR弹药.png')        (ModTex 'small_pistol_ammo_pack.png')    'x9'),
-            (E (Van '安保装备\22 SR弹药（穿甲）.png') (ModTex 'small_pistol_ammo_p_pack.png')  'x9'),
-            (E (Van '安保装备\22 SR弹药（非致命）.png') (ModTex 'small_pistol_ammo_nl_pack.png') 'x9'),
+            (E (Van '安保装备\.22 SR弹药.png')        (ModTex 'small_pistol_ammo_pack.png')    'x9'),
+            (E (Van '安保装备\.22 SR弹药（穿甲）.png') (ModTex 'small_pistol_ammo_p_pack.png')  'x9'),
+            (E (Van '安保装备\.22 SR弹药（非致命）.png') (ModTex 'small_pistol_ammo_nl_pack.png') 'x9'),
             (E (Van '近战武器\铅管.png')             (ModTex 'pipe_weapon_pack.png')         'x8'),
             (E (Van '近战武器\战斗匕首.png')         (ModTex 'combat_knife_pack.png')         'x8'),
             (E (Van '近战武器\战斗砍刀.png')         (ModTex 'combat_machete_pack.png')       'x6'),
@@ -360,9 +360,9 @@ $catalogCategories = @(
             (E (Van '武器配件\10毫米弹匣.png')        (ModTex 'gun_magazine_case.png')          'MAX 10' $true),
             (E (Van '武器配件\红点瞄准镜.png')        (ModTex 'gun_rail_case.png')              'MAX 20' $true),
             (E (Van '武器配件\“守护者”枪托.png')     (ModTex 'gun_stock_barrel_case.png')      'MAX 3' $true),
-            (E (Van '武器配件\高耐久内部弹簧组.png')  (ModTex 'gun_special_case.png')           'MAX 10' $true),
+            (E (Van '武器配件\共用配件图标.png')  (ModTex 'gun_special_case.png')           'MAX 10' $true),
             (E (Van '近战武器\眩晕警棍.png')         (ModTex 'stun_security_case.png')         'MAX 5' $true),
-            (E (Van '近战武器\探险补给箱.png')       (ModTex 'crowbar_pack.png')                'x8')
+            (E (Van '近战武器\撬棍.png')       (ModTex 'crowbar_pack.png')                'x8')
         )
     }
 )
