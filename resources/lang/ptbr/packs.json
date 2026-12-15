@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "locale": "ptbr",
+  "strings": [
+    {
+      "key": "pack.artisan_workshop_galaxy_blend_pack",
+      "text": "Pote de Galaxy Blend"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_cheese_pack",
+      "text": "Roda de Queijo Processado"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_meat_pack",
+      "text": "Caixa de “Peat”"
+    },
+    {
+      "key": "pack.artisan_workshop_cat_bar_pack",
+      "text": "Caixa de Barras de Chocolate Cat"
+    },
+    {
+      "key": "pack.artisan_workshop_li_eat_snackbar_pack",
+      "text": "Caixa de Barrinhas Li-Eat"
+    },
+    {
+      "key": "pack.artisan_workshop_beis_icecream_pack",
+      "text": "Pacote Familiar de Sorvete Premium de Baunilha Bei's"
+    },
+    {
+      "key": "pack.artisan_workshop_raw_meat_grid_pack",
+      "text": "Carne Crua a Vácuo"
+    },
+    {
+      "key": "pack.artisan_workshop_large_fish_fillet_grid_pack",
+      "text": "Filés de Peixe a Vácuo"
+    },
+    {
+      "key": "pack.artisan_workshop_eel_fillet_grid_pack",
+      "text": "Torre de Filés de Enguia"
+    },
+    {
+      "key": "pack.artisan_workshop_caviar_pack",
+      "text": "Estojo de Caviar"
+    },
+    {
+      "key": "pack.artisan_workshop_zerochew_pack",
+      "text": "Caixa de “ZeroChew”"
+    },
+    {
+      "key": "pack.artisan_workshop_fat_meat_pack",
+      "text": "Pacote de Gordura Animal"
+    },
+    {
+      "key": "pack.artisan_workshop_cup_noodle_pack",
+      "text": "Caixa de Lámen Instantâneo"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_roe_pack",
+      "text": "Caixinha de Ovas de Tilápia"
+    },
+    {
+      "key": "pack.artisan_workshop_gutter_tilapia_roe_pack",
+      "text": "Caixinha de Ovas de Tilápia de Esgoto"
+    },
+    {
+      "key": "pack.artisan_workshop_graft_tilapia_roe_pack",
+      "text": "Caixinha de Ovas de Tilápia de Enxerto"
+    },
+    {
+      "key": "pack.artisan_workshop_fish_scrap_pack",
+      "text": "Pilha de Restos de Peixe"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_milk_pack",
+      "text": "Caixa de Pilk"
+    },
+    {
+      "key": "pack.artisan_workshop_processed_juice_pack",
+      "text": "Caixa de Puice"
+    },
+    {
+      "key": "pack.artisan_workshop_soda_red_pack",
+      "text": "Caixa de Refrigerante"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_drink_pack",
+      "text": "Caixa de Energético"
+    },
+    {
+      "key": "pack.artisan_workshop_toilet_paper_pack_v2",
+      "text": "Pacote Grande de Papel Higiênico"
+    },
+    {
+      "key": "pack.artisan_workshop_paper_towel_pack",
+      "text": "Pacote Grande de Papel-Toalha"
+    },
+    {
+      "key": "pack.artisan_workshop_box_tampon_pack",
+      "text": "Pacote Econômico de Absorventes Internos PAX"
+    },
+    {
+      "key": "pack.artisan_workshop_shampoo_pack",
+      "text": "Frasco Grande de Sabonete 4 em 1"
+    },
+    {
+      "key": "pack.artisan_workshop_toothpaste_pack",
+      "text": "Kit de Pasta de Dente"
+    },
+    {
+      "key": "pack.artisan_workshop_packet_red_cigarette_pack",
+      "text": "Cartela de Cigarros Hemingway"
+    },
+    {
+      "key": "pack.artisan_workshop_lottery_ticket_pack",
+      "text": "Pacote de Dez Bilhetes de Loteria"
+    },
+    {
+      "key": "pack.artisan_workshop_pack_condom_pack",
+      "text": "Caixa de Preservativos REX"
+    },
+    {
+      "key": "pack.artisan_workshop_water_tablet_pack",
+      "text": "Frasco Grande de Pastilhas Purificadoras de Água"
+    },
+    {
+      "key": "pack.artisan_workshop_water_test_strip_pack",
+      "text": "Frasco Grande de Fitas de Teste de Água"
+    },
+    {
+      "key": "pack.artisan_workshop_large_water_filter",
+      "text": "Filtro de Água Grande"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fabric_pack",
+      "text": "Pacote de Tecido Kotton"
+    },
+    {
+      "key": "pack.artisan_workshop_caffeine_pack_v2",
+      "text": "Frasco de Comprimidos de Cafeína"
+    },
+    {
+      "key": "pack.artisan_workshop_salve_pack",
+      "text": "Pote de Pomada Nightingale"
+    },
+    {
+      "key": "pack.artisan_workshop_birth_control_pill_pack",
+      "text": "Frasco de Pílulas Anticoncepcionais"
+    },
+    {
+      "key": "pack.artisan_workshop_zyanide_pill_pack",
+      "text": "Frasco de Pílulas de Zyanide"
+    },
+    {
+      "key": "pack.artisan_workshop_fanta_pill_pack",
+      "text": "Frasco de Comprimidos de Phanta"
+    },
+    {
+      "key": "pack.artisan_workshop_phagimycin_pill_pack",
+      "text": "Frasco de Comprimidos de Phagimycin"
+    },
+    {
+      "key": "pack.artisan_workshop_unlicensed_phagimycin_pill_pack",
+      "text": "Frasco de Comprimidos de Phagimycin Pirata"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_alt_injector_pack",
+      "text": "Pacote de Injetores de Nomore"
+    },
+    {
+      "key": "pack.artisan_workshop_pink_injector_pack",
+      "text": "Pacote de Injetores de Oxymore"
+    },
+    {
+      "key": "pack.artisan_workshop_large_purple_injector_pack",
+      "text": "Pacote de Injetores de Immunivax"
+    },
+    {
+      "key": "pack.artisan_workshop_black_injector_pack",
+      "text": "Pacote de Injetores de Synaprest"
+    },
+    {
+      "key": "pack.artisan_workshop_pure_white_injector_pack",
+      "text": "Pacote de Injetores de Naloxgone"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_dust_pack",
+      "text": "Frasco Grande de “Dream Dust”"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_dust_pack",
+      "text": "Frasco Grande de “Nightmare Dust”"
+    },
+    {
+      "key": "pack.artisan_workshop_bandage_item_pack",
+      "text": "Pacote de Curativos Básicos"
+    },
+    {
+      "key": "pack.artisan_workshop_topical_bandage_item_pack",
+      "text": "Caixa de Curativos com Medicação Tópica"
+    },
+    {
+      "key": "pack.artisan_workshop_hemostatic_bandage_item_pack",
+      "text": "Maleta Tática de Curativos Hemostáticos"
+    },
+    {
+      "key": "pack.artisan_workshop_tilapia_skin_graft_pack",
+      "text": "Caixa de Enxertos de Pele de Tilápia"
+    },
+    {
+      "key": "pack.artisan_workshop_blood_bag_pack",
+      "text": "Cooler de Bolsas de Sangue"
+    },
+    {
+      "key": "pack.artisan_workshop_blue_blood_bag_pack",
+      "text": "Cooler de Bolsas de “Sangue Azul”"
+    },
+    {
+      "key": "pack.artisan_workshop_smelling_salt_pack",
+      "text": "Frasco de Sais Aromáticos"
+    },
+    {
+      "key": "pack.artisan_workshop_large_alcohol_bottle",
+      "text": "Frasco Grande de Álcool Isopropílico"
+    },
+    {
+      "key": "pack.artisan_workshop_common_electronic_pack",
+      "text": "Maleta de Peças Eletrônicas (Comuns)"
+    },
+    {
+      "key": "pack.artisan_workshop_scrap_metal_pack",
+      "text": "Bloco de Sucata de Metal"
+    },
+    {
+      "key": "pack.artisan_workshop_common_chemical_pack",
+      "text": "Suprimentos Químicos Pro (Comuns)"
+    },
+    {
+      "key": "pack.artisan_workshop_restricted_chemical_pack",
+      "text": "Suprimentos Químicos Pro (Restritos)"
+    },
+    {
+      "key": "pack.artisan_workshop_printer_plastic_pack",
+      "text": "Carretel de Filamento para Impressão 3D"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_part_pack",
+      "text": "Maleta de Peças de Arma"
+    },
+    {
+      "key": "pack.artisan_workshop_common_ore_pack",
+      "text": "Caixa de Minério de Metal"
+    },
+    {
+      "key": "pack.artisan_workshop_metal_ingot_pack",
+      "text": "Pilha de Lingotes de Metal"
+    },
+    {
+      "key": "pack.artisan_workshop_nuts_metal_pack",
+      "text": "Caixa de Parafusos de Metal"
+    },
+    {
+      "key": "pack.artisan_workshop_wire_pack",
+      "text": "Feixe de Fios"
+    },
+    {
+      "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
+      "text": "Pacote de Escória de Cristal Amarelo"
+    },
+    {
+      "key": "pack.artisan_workshop_junk_pack",
+      "text": "Pilha de Tralha"
+    },
+    {
+      "key": "pack.artisan_workshop_common_medical_pack",
+      "text": "Suprimentos Médicos Pro (Comuns)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
+      "text": "Caixa de Munição 10mm"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_p_pack",
+      "text": "Caixa de Munição 10mm (PB)"
+    },
+    {
+      "key": "pack.artisan_workshop_heavy_pistol_ammo_nl_pack",
+      "text": "Caixa de Munição 10mm (Não Letal)"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_pack",
+      "text": "Caixa de Munição .22 SR"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_p_pack",
+      "text": "Caixa de Munição .22 SR (PB)"
+    },
+    {
+      "key": "pack.artisan_workshop_small_pistol_ammo_nl_pack",
+      "text": "Caixa de Munição .22 SR (Não Letal)"
+    },
+    {
+      "key": "pack.artisan_workshop_pipe_weapon_pack",
+      "text": "Feixe de Canos de Chumbo"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_knife_pack",
+      "text": "Facas de Combate com Bainha"
+    },
+    {
+      "key": "pack.artisan_workshop_combat_machete_pack",
+      "text": "Facões de Combate com Bainha"
+    },
+    {
+      "key": "pack.artisan_workshop_kitchen_knife_rack",
+      "text": "Suporte de Facas de Cozinha"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_magazine_case",
+      "text": "Maleta de Acessórios (Carregadores)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_rail_case",
+      "text": "Maleta de Acessórios (Trilho e Sob o Cano)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_stock_barrel_case",
+      "text": "Maleta de Acessórios (Coronhas e Canos)"
+    },
+    {
+      "key": "pack.artisan_workshop_gun_special_case",
+      "text": "Maleta de Acessórios (Especiais)"
+    },
+    {
+      "key": "pack.artisan_workshop_box_cutter_pack",
+      "text": "Estojo de Estiletes"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_security_case",
+      "text": "Maleta de Segurança (Bastão de Choque e Taser)"
+    },
+    {
+      "key": "pack.artisan_workshop_crowbar_pack",
+      "text": "“Double-Life”"
+    },
+    {
+      "key": "pack.artisan_workshop_coffee_bean_pack",
+      "text": "Pacote de Grãos de Café"
+    },
+    {
+      "key": "pack.nutrifruit_seed_packet",
+      "text": "Pacote de Sementes de Nutrifruit"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_seed_pack",
+      "text": "Pacote de Esporos de Dream Cap"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_seed_pack",
+      "text": "Pacote de Sementes de Fillerweed"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_seed_pack",
+      "text": "Pacote de Sementes de Kotton"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_seed_pack",
+      "text": "Pacote de Sementes de Hydroreed"
+    },
+    {
+      "key": "pack.artisan_workshop_bloomberry_seed_pack",
+      "text": "Pacote de Sementes de BloomBerry"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_red_pack",
+      "text": "Pacote de Levedura Sintética"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_superyeast_pack",
+      "text": "Pacote de Superlevedura"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_yeast_pack",
+      "text": "Pacote de Levedura"
+    },
+    {
+      "key": "pack.artisan_workshop_nutrifruit_grid_pack",
+      "text": "Bolsa de Nutrifruit"
+    },
+    {
+      "key": "pack.artisan_workshop_fillerweed_grid_pack",
+      "text": "Feixe de Fillerweed"
+    },
+    {
+      "key": "pack.artisan_workshop_kotton_fiber_grid_pack",
+      "text": "Bolsa de Fibra de Kotton"
+    },
+    {
+      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "text": "Feixe de Filtros de Hydroreed"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_grid_pack",
+      "text": "Cesta de Meal Cap"
+    },
+    {
+      "key": "pack.artisan_workshop_dream_cap_chem_grid_pack",
+      "text": "Pote de Dream Cap"
+    },
+    {
+      "key": "pack.artisan_workshop_nightmare_cap_pack",
+      "text": "Pote de Nightmare Cap"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_berry_pack",
+      "text": "Balde de BloomBerry"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_dis_pack",
+      "text": "Caixa de Baterias Descartáveis"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_breeder_pack",
+      "text": "Caixa de Células de Energia Autorrecarregáveis"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_pack",
+      "text": "Blíster de Células de Energia"
+    },
+    {
+      "key": "pack.artisan_workshop_energy_credit_ext_pack",
+      "text": "Blíster de Células de Energia (Mk. II)"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_1_pack",
+      "text": "Cesta de Vinho Rústico"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_2_pack",
+      "text": "Caixa de Vinho Caseiro"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_counterfeit_pack",
+      "text": "Caixa de Vinho Quaseiro"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_3_pack",
+      "text": "Caixa de Vinho de Mesa"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_4_pack",
+      "text": "Caixa de Madeira de Vinho Reserva"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_5_pack",
+      "text": "Estojo Acolchoado de Vinho de Guarda"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_empty_pack",
+      "text": "Cesta de Garrafas de Vinho Vazias"
+    },
+    {
+      "key": "pack.artisan_workshop_empty_beer_bottle_pack",
+      "text": "Cesta de Garrafas de Cerveja Vazias"
+    },
+    {
+      "key": "pack.artisan_workshop_wine_0_pack",
+      "text": "Caixa de Vinho Intragável"
+    },
+    {
+      "key": "pack.artisan_workshop_feces_medium_pack",
+      "text": "Composteira"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_pack",
+      "text": "Caixa de Munição 12 GA"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_p_pack",
+      "text": "Caixa de Munição 12 GA (PB)"
+    },
+    {
+      "key": "pack.artisan_workshop_shotgun_ammo_nl_pack",
+      "text": "Caixa de Munição 12 GA (Não Letal)"
+    },
+    {
+      "key": "pack.artisan_workshop_casing_box_25_pack",
+      "text": "Caixa de Estojos 25mm"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_pack",
+      "text": "Caixa de Projéteis 25mm (Alto Explosivo)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ap_pack",
+      "text": "Caixa de Projéteis 25mm (PB)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_nl_pack",
+      "text": "Caixa de Projéteis 25mm (Não Letal)"
+    },
+    {
+      "key": "pack.artisan_workshop_projectile_25_ab_pack",
+      "text": "Caixa de Projéteis 25mm (Explosão Aérea)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_pack",
+      "text": "Caixa de Granadas 25mm"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_p_pack",
+      "text": "Caixa de Granadas 25mm (PB)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_nl_pack",
+      "text": "Caixa de Granadas 25mm (Não Letal)"
+    },
+    {
+      "key": "pack.artisan_workshop_grenade_ammo_s_pack",
+      "text": "Caixa de Granadas 25mm (Explosão Aérea)"
+    },
+    {
+      "key": "pack.artisan_workshop_blank_keycard_pack",
+      "text": "Carteira de Cartões de Acesso"
+    },
+    {
+      "key": "pack.artisan_workshop_self_cleaning_filter",
+      "text": "Filtro Autolimpante Integrado"
+    },
+    {
+      "key": "pack.artisan_workshop_glass_shard_pack",
+      "text": "Bolsa de Cacos de Vidro"
+    }
+  ]
+}

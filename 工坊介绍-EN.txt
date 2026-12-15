@@ -5,7 +5,8 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [list]
 [*]Dr. Jackson brings the Packaging Machine with the Artisan Workshop Guide and an illustrated recipe catalog. You can also buy your first machine at Jackson's after-hours shop.
 [*]Load food, drinks, household goods, water supplies, medical goods, chemical supplies, seeds, or industrial materials and press Pack to process full batches. Water purification tablet bottles and water test kits can go straight into the machine.
-[*]Standard water filters can be packed into a non-splittable Large Water Filter with higher max durability that fits directly into water filter slots; Common and Restricted Chemical Supplies can also be packed into consumable pro packs that unpack directly into large reagent bottles.
+[*]Combine standard filters into a Large Water Filter or advanced filters into an Integrated Self-Cleaning Filter that recovers durability while installed. Activate pro chemical packs to get large reagent bottles.
+[*]Mix keycards in a wallet or pack glass shards, cullet and glass shivs together. The catalog shows item counts in blue on the left and total slots in red on the right.
 [*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, Meal Caps, and Dream Caps. Hydroreed Filters and Nightmare Caps can also be bundled.
 [*]Box roe by tilapia species, mixing fertilized and unfertilized roe. Pack BloomBerries into buckets and fish scraps into piles.
 [*]In the Chemical Finisher's Workshop Recipe panel, choose full pill or dust bottles, Nomore injector packs, or Craft Coffee, then select Workshop Craft.
@@ -18,15 +19,15 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 
 [h2]Packs and container prices[/h2]
 [list]
-[*]Seal Packs is on by default. One eligible item is enough to start a sealed pack. Place a partial pack in Output and refill it from loose goods or a pack of the same recipe in Input. Activate a sealed pack to choose a size and quantity.
+[*]Eligible recipes produce sealed packs. Double-click or choose Open to drag items in and out. Activate takes one item and Unload takes as many as fit. Eligible legacy packs convert when you load your save.
 [*]Same Size Filling limits grid-based sealed pack refills to matching items. If no matching pack fits, each size can start a separate pack.
 [*]Regular and sealed industrial packs share capacities. A pack holds 24 metal screws, wires or printer plastic, or 12 common electronics, gun parts, scrap metal, common ore, junk or metal ingots.
 [*]Apply qualifying Metal Ingots and 3D printer filament to the Packaging Machine to expand its input and output grids. Hover over the machine to see material progress.
 [/list]
 Change other pack settings under ESC → Options → Artisan Workshop. Changes take effect when you select Apply.
 [list]
-[*]Double-Click to Unpack New Packs (off by default): Double-click newly produced regular container packs or choose Activate from the right-click menu to unpack them. This also follows the game's single-click activation setting.
-[*]Discard Empty Packs (on by default): Artisan Workshop packs are discarded when their last item is taken out or used.
+[*]Double-Click a Pack opens the pack by default. You can change it to unload as many items as fit.
+[*]Discard Empty Packs controls regular containers. Empty sealed packs disappear automatically once their window is closed.
 [*]Container Tooltip Values (off by default): Reduces repeated calculations for container contents while hovering.
 [*]Container Estimates on Demand (off by default): Hold Left Alt while hovering to see a container estimate.
 [/list]
@@ -34,7 +35,7 @@ Change other pack settings under ESC → Options → Artisan Workshop. Changes t
 [h2]Optional features (off by default)[/h2]
 Enable any of the following in Options → Artisan Workshop (main menu changes apply on load; in-game changes require restarting the game):
 [list]
-[*]Hardcore Packaging: Packaging Machines cost 550, use 2 power per pack, and start with 6×6 input/output grids expandable 8 times to 18×10 using Metal Ingots.
+[*]Hardcore Packaging raises the machine price and requires power. Expand the grids with metal ingots and printer plastic.
 [*]Absolute Pure Grade: Medicine and brewed coffee at 100% purity can earn the Absolute Pure grade.
 [*]Zyanide & Birth Control Crafting: Look for recipe notes on the customer counter after opening the shop, and buy a Slag Recovery Chip at Jackson’s after-hours shop to recover Yellow Crystal Slag from common ore in a furnace.
 [*]Multi-Filter Water Containers: Adds filter slots to the Jug of Water and Water Tank so incoming liquid passes through installed filters in order.
@@ -42,4 +43,4 @@ Enable any of the following in Options → Artisan Workshop (main menu changes a
 [/list]
 
 [h2]Languages[/h2]
-Includes Simplified Chinese, English, French, German, Japanese, Polish, Russian, and Spanish. Community translation packs can provide translations through the game's mod localization API.
+Includes Simplified Chinese, English, French, German, Japanese, Polish, Russian, Spanish and Brazilian Portuguese. Community translations can use the game's mod localization API.

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Generate official-aligned 8-language translation files and Paper Books for Artisan Workshop."""
+"""Generate nine-language translation files and Paper Books for Artisan Workshop."""
 
 import argparse
 import copy
@@ -15,7 +15,7 @@ TSV_PATH = MOD_ROOT / "resources" / "packaging.tsv"
 BOOKS_DIR = MOD_ROOT / "resources" / "Books"
 LANG_OUT = MOD_ROOT / "resources" / "lang"
 
-LOCALES = ("zh-cn", "en-us", "fr", "de", "ja", "pl", "ru", "es")
+LOCALES = ("zh-cn", "en-us", "fr", "de", "ja", "pl", "ru", "es", "ptbr")
 
 # Map key -> (group, {locale: text})
 # All official game terms aligned with live Steam Probably Stolen VERSION 100-Rev13 tables:
@@ -2223,12 +2223,20 @@ PACK_NAMES = {
     },
 }
 
+# The Brazilian translation is delivered as one key-to-text map, including the manual.
+PTBR = json.loads((MOD_ROOT / "tools" / "ptbr.json").read_text(encoding="utf-8-sig"))
+for key, (_, translations) in STRINGS.items():
+    translations["ptbr"] = PTBR[key]
+for pid, translations in PACK_NAMES.items():
+    if f"pack.{pid}" in PTBR:
+        translations["ptbr"] = PTBR[f"pack.{pid}"]
+
 TEMPLATE_README = """# Artisan Workshop Translations
 
 Community translations can be added without modifying the mod DLL.
 
 ## Supported built-in locales
-`zh-cn`, `en-us`, `fr`, `de`, `ja`, `pl`, `ru`, `es`
+`zh-cn`, `en-us`, `fr`, `de`, `ja`, `pl`, `ru`, `es`, `ptbr`
 
 ## Translation packs
 
@@ -2242,7 +2250,7 @@ Korean Translation Pack uses its own `pskb__` catalogs to populate that table.
 ## Personal translations and overrides
 1. Copy the JSON catalogs you want to translate, including `guide.json` for the manual, from `lang/template/` into your game's mod data folder:
    `ModData/artisan_workshop/lang/<locale_code>/`
-   (for example `ko`, `pt-br`, `it`, or any built-in code to override strings).
+   (for example `ko`, `ptbr`, `it`, or any built-in code to override strings).
 2. Translate the `"text"` fields only; keep `"key"` and `{0}`, `{1}`, `{2}` placeholders intact.
 3. Optional: copy `lang/en-us/workshop_guide.json` to `ModData/artisan_workshop/lang/<locale_code>/workshop_guide.json` if you also need to adjust the manual's layout.
 
@@ -2425,7 +2433,21 @@ def build_guides() -> dict:
     base_en = json.loads((BOOKS_DIR / "en-us" / "workshop_guide.json").read_text(encoding="utf-8-sig"))
     guides = {}
     for locale in LOCALES:
-        book = build_guide_for_locale(locale, base_zh, base_en)
+        if locale == "ptbr":
+            book = copy.deepcopy(base_en)
+            reference = key_guide_text(book)
+            expected = set(STRINGS) | {f"pack.{pid}" for pid in collect_active_pack_ids()} | set(reference)
+            if expected != PTBR.keys() or not all(value.strip() for value in PTBR.values()):
+                raise ValueError(f"Missing, unexpected or empty ptbr strings: {expected ^ PTBR.keys()}")
+            book["title"] = PTBR[book["titleLoc"]]
+            for field in ("name", "description"):
+                book["item"][field] = PTBR[book["item"][field + "Loc"]]
+            for block in [book["chrome"], *(x["elements"] for x in book["templates"] + book["pages"])]:
+                for element in block:
+                    if element.get("loc") in reference:
+                        element["text"] = PTBR[element["loc"]]
+        else:
+            book = build_guide_for_locale(locale, base_zh, base_en)
         guides[locale] = (book, key_guide_text(book))
     reference = guides["en-us"][1]
     for locale, (_, strings) in guides.items():

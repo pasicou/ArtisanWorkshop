@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "locale": "ptbr",
+  "strings": [
+    {
+      "key": "guide.book.title",
+      "text": "Guia da Oficina Artesanal"
+    },
+    {
+      "key": "guide.item.name",
+      "text": "Guia da Oficina Artesanal"
+    },
+    {
+      "key": "guide.item.description",
+      "text": "Explica o uso da Empacotadora, as opções da Oficina e o catálogo completo de receitas."
+    },
+    {
+      "key": "guide.text.chapter_tab_hint",
+      "text": "Abas"
+    },
+    {
+      "key": "guide.text.chapter_quickstart_label",
+      "text": "Início"
+    },
+    {
+      "key": "guide.text.chapter_settings_label",
+      "text": "Opções"
+    },
+    {
+      "key": "guide.text.chapter_catalog_label",
+      "text": "Catálogo"
+    },
+    {
+      "key": "guide.text.header",
+      "text": "Manual da Oficina Artesanal"
+    },
+    {
+      "key": "guide.title.qs_h1",
+      "text": "Primeiros Passos"
+    },
+    {
+      "key": "guide.text.qs_h1",
+      "text": "Como obter e usar"
+    },
+    {
+      "key": "guide.text.qs_b1",
+      "text": "Dr. Jackson traz uma Empacotadora na primeira visita; se você deixar passar, ela volta a aparecer aleatoriamente na loja do Jackson.\n\nColoque itens soltos na 「Entrada」 à esquerda, complete um lote e clique em 「Empacotar」 no centro; depois retire o resultado na 「Saída」 à direita. Os pacotes podem ser vendidos inteiros, abertos para retirar o conteúdo, e pacotes de materiais podem ser arrastados direto sobre o item-alvo para usar um item por vez.\n\nUse as abas à direita para trocar de capítulo e as setas na parte inferior para folhear o capítulo; os interruptores e o modo Hardcore estão no capítulo 「Opções」."
+    },
+    {
+      "key": "guide.title.qs_h2",
+      "text": "Primeiros Passos"
+    },
+    {
+      "key": "guide.text.qs_h2",
+      "text": "Quantidade fixa e mistura"
+    },
+    {
+      "key": "guide.text.qs_b2",
+      "text": "Cada caixa leva 9 Ovas de Tilápia da mesma espécie; fertilizadas e não fertilizadas podem ser misturadas. São 9 BloomBerries por balde e 6 Restos de Peixe por pilha.\n\nPacotes de Carne Crua, Filés de Peixe e similares têm a capacidade calculada pelos espaços realmente ocupados; com 「Saída de pacote cheio」 ativada, é preciso preencher pelo menos 90%.\n\nParafusos de Metal, Fios e Filamento para Impressão 3D: 24 unidades por pacote; Peças Eletrônicas (Comuns), Peças de Arma, Sucata de Metal, Minério de Metal, Tralha e Lingotes de Metal: 12 unidades por pacote."
+    },
+    {
+      "key": "guide.text.qs_h3",
+      "text": "Recipientes na Entrada e combinação"
+    },
+    {
+      "key": "guide.text.qs_b3",
+      "text": "As Pastilhas Purificadoras de Água e as Fitas de Teste de Água não precisam ser despejadas: basta colocá-las na Entrada junto com o Frasco de Pastilhas Purificadoras de Água ou o Kit de Teste de Água do jogo base; as embalagens originais vazias são limpas automaticamente.\n\n6 Filtros de Água podem ser empacotados e combinados em um único Filtro de Água Grande indivisível, que pode ser colocado diretamente no slot de filtro."
+    },
+    {
+      "key": "guide.title.st_intro",
+      "text": "Modos de empacotamento"
+    },
+    {
+      "key": "guide.text.st_intro",
+      "text": "Esc → Opções → Oficina Artesanal. As opções do menu entram em vigor imediatamente ao clicar em 「Aplicar」."
+    },
+    {
+      "key": "guide.text.st_op_h",
+      "text": "Controles"
+    },
+    {
+      "key": "guide.text.st_1",
+      "text": "· Clique duplo em pacote (padrão: Abrir pacote)"
+    },
+    {
+      "key": "guide.text.st_1b",
+      "text": "Por padrão, o clique duplo abre o pacote selado, permitindo retirar ou colocar itens um a um; com o botão direito, 「Ativar」 retira um item e 「Descarregar」 retira todos os itens.\nApós escolher 「Desempacotar」, o clique duplo retira tudo. Itens que não cabem no inventário ficam no pacote; libere espaço para continuar retirando."
+    },
+    {
+      "key": "guide.text.st_2",
+      "text": "· Descartar pacote vazio (padrão: ligado)"
+    },
+    {
+      "key": "guide.text.st_2b",
+      "text": "Pacotes selados vazios somem ao fechar a janela ou imediatamente se já estiver fechada.\nEsta opção só afeta pacotes comuns, como os de Bilhetes de Loteria."
+    },
+    {
+      "key": "guide.title.st_opt_h",
+      "text": "Modos de empacotamento"
+    },
+    {
+      "key": "guide.text.st_opt_h",
+      "text": "Desempenho"
+    },
+    {
+      "key": "guide.text.st_3",
+      "text": "· Pacotes selados"
+    },
+    {
+      "key": "guide.text.st_3b",
+      "text": "Receitas compatíveis com selagem sempre produzem pacotes selados. Pacotes incompletos podem ficar na área de Saída para reabastecimento, e itens também podem ser arrastados sobre eles. Com 「Preencher com mesmo tamanho」 ativado, pacotes em grade só aceitam o mesmo item e o mesmo tamanho. Pacotes comuns antigos elegíveis são convertidos automaticamente ao carregar o save."
+    },
+    {
+      "key": "guide.text.st_4",
+      "text": "· Cache de valor em contêineres (desligado · desempenho)"
+    },
+    {
+      "key": "guide.text.st_4b",
+      "text": "Armazena em cache o valor estimado ao passar o mouse sobre contêineres, reduzindo as travadas ao passar o cursor por pacotes, geladeiras e outros contêineres."
+    },
+    {
+      "key": "guide.text.st_5",
+      "text": "· Valor sob demanda (desligado · desempenho)"
+    },
+    {
+      "key": "guide.text.st_5b",
+      "text": "Otimização mais forte. Segure Alt esquerdo ao passar o mouse sobre um contêiner para mostrar o valor estimado; os preços de negociação não são afetados.\nSe ativada junto com a opção anterior, esta prevalece."
+    },
+    {
+      "key": "guide.title.hc_1",
+      "text": "Modo Hardcore da Empacotadora"
+    },
+    {
+      "key": "guide.text.hc_1",
+      "text": "Desligado por padrão. Alterações no menu principal entram em vigor ao carregar o save; alterações com o jogo carregado exigem reiniciar o jogo.\n\nNo modo normal, a Empacotadora custa 150, com áreas de Entrada e Saída de 18×10 cada. Com o modo Hardcore ativado, o preço sobe para 550 e ambos os lados começam em 6×6.\n\n· Energia: coloque uma fonte de energia à esquerda do botão 「Empacotar」 (bateria, Conversor de Corrente etc.); cada pacote produzido com sucesso consome 2 de energia.\n· Expansão: arraste um Lingote de Metal de qualquer pureza até a máquina; cada vez consome 1 lingote e expande os dois lados juntos, 8 vezes até 18×10. A 4ª e a 8ª vez adicionam 2 linhas cada; as demais adicionam 2 colunas."
+    },
+    {
+      "key": "guide.text.hc_warn",
+      "text": "Aviso ao alternar: antes de ativar ou desativar o Modo Hardcore, esvazie as áreas de Entrada e Saída e o slot de bateria de todas as Empacotadoras (retire também o manual, se houver) e salve o jogo."
+    },
+    {
+      "key": "guide.title.ot_h1",
+      "text": "Outras funções da Oficina"
+    },
+    {
+      "key": "guide.text.ot_h1",
+      "text": "Efeito imediato (ao clicar em 「Aplicar」)"
+    },
+    {
+      "key": "guide.text.ot_b1",
+      "text": "· Pacotes no Finalizador Químico (ligado)\nO botão 「Fabricar」 ao lado de 「Saída」 produz pacotes de frascos de pílulas ou de pó e de injetores.\nDesativar pausa a produção e mantém a seleção. Reative para continuar."
+    },
+    {
+      "key": "guide.text.ot_h2",
+      "text": "Ao carregar o save (tudo desligado por padrão)"
+    },
+    {
+      "key": "guide.text.ot_b2",
+      "text": "Se já estiver jogando, reinicie o jogo.\n· Classificação de pureza 「Pureza Absoluta」\nMedicamentos e café preparado com 100% de pureza podem receber a classificação 「Pureza Absoluta」, com +250% de valor estimado, e são marcados como Itens de luxo.\n\n· Fabricação de Zyanide e anticoncepcionais\nAtiva as duas cadeias de fabricação de medicamentos e as notas de fórmula. Antes de desligar, limpe os itens e líquidos relacionados do save.\n\n· Recipientes de água multifiltro\nAdiciona 2 slots de filtro ao Galão de Água e 3 ao Tanque de Água. Antes de desligar, retire os filtros instalados.\n\n· Expansão do Tanque de Água do SAR\nUse Sucata de Metal ou Lingotes de Metal para expandir o Tanque de Água do SAR até no máximo 50 L. A capacidade já expandida é mantida após desligar."
+    },
+    {
+      "key": "guide.title.toc_intro",
+      "text": "Índice"
+    },
+    {
+      "key": "guide.text.toc_intro",
+      "text": "Escolha uma categoria ou use as setas para folhear o catálogo.\nO número azul indica a quantidade de itens. A grade vermelha mostra o total de espaços. Itens entre chaves podem ser empacotados juntos ou separados."
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_original",
+      "text": "1. Itens originais"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_vanilla",
+      "text": "2. Receitas do jogo base"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_food",
+      "text": "3. Comida (17)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_drinks",
+      "text": "4. Bebidas (13)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_produce",
+      "text": "5. Produtos agrícolas (8)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_farming",
+      "text": "6. Cultivo e fermentação (11)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_household",
+      "text": "7. Utilidades Domésticas (10)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_water",
+      "text": "8. Água (5)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_medical",
+      "text": "9. Medicina (23)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_industrial",
+      "text": "10. Materiais (17)"
+    },
+    {
+      "key": "guide.text.toc_lbl_sec_weapons",
+      "text": "11. Armas e munição (28)"
+    },
+    {
+      "key": "guide.title.orig_txt",
+      "text": "1. Itens originais"
+    },
+    {
+      "key": "guide.text.orig_txt",
+      "text": "· Empacotadora: Dr. Jackson a traz na primeira visita; se você deixar passar, ela volta a aparecer aleatoriamente na loja do Jackson.\n· Café: escolha a receita no Finalizador Químico e clique em 「Fabricar」. Aceita mistura úmida; 200 mL por xícara, com água e cafeína consumidas na proporção 5:3 e classificação por pureza.\n· Filtro de Água Grande: sintetizado pela Empacotadora (6 em 1), indivisível; durabilidade máxima 3600 (9 vezes), calculada proporcionalmente ao misturar filtros antigos.\n· Chip de Recuperação de Escória & Escória de Cristal Amarelo (requer a opção de fabricação de medicamentos ativada): o chip é comprado na loja do Jackson e, instalado na Fornalha, refina Minério de Metal e gera Escória de Cristal Amarelo como subproduto."
+    },
+    {
+      "key": "guide.title.van_note",
+      "text": "2. Receitas do jogo base"
+    },
+    {
+      "key": "guide.text.van_note",
+      "text": "Ative a fabricação de Zyanide e anticoncepcionais. Após abrir a loja, procure as notas no balcão de clientes. Veja o fluxograma na próxima página."
+    },
+    {
+      "key": "guide.text.van_h1",
+      "text": "Pílula de Zyanide"
+    },
+    {
+      "key": "guide.text.van_b1",
+      "text": "1. Instale o Chip de Recuperação de Escória na Fornalha e refine Minério de Metal para obter Escória de Cristal Amarelo.\n2. Bata a escória no Liquidificador e adicione ácido em volume igual ao do Pó de Cristal Amarelo; extraia a 85–95°C.\n3. Reduza para 45–55°C e adicione base; após neutralizar o ácido residual, é preciso haver base em volume igual ao do Extrato de Cristal Amarelo.\n4. Filtre com Tecido Kotton e seque no Evaporador; prense no Finalizador Químico (0.6 mL por pílula; 4.8 mL por frasco inteiro)."
+    },
+    {
+      "key": "guide.text.van_h2",
+      "text": "Pílula Anticoncepcional"
+    },
+    {
+      "key": "guide.text.van_b2",
+      "text": "1. Bata Levedura (2 mL) ou Superlevedura (4 mL) no Liquidificador; prepare à parte um líquido processado com Matéria vegetal (como Meal Cap).\n2. Misture Matéria vegetal e Componente de levedura na proporção de cerca de 8:1 e fermente a 28–40°C para obter Intermediário esteroide.\n3. Aqueça o mesmo recipiente até 45–55°C para converter em Hormônios contraceptivos.\n4. Filtre com um Filtro de Água, seque no Evaporador e prense no Finalizador Químico (0.1 mL por pílula; 0.8 mL por frasco inteiro)."
+    },
+    {
+      "key": "guide.title.van_fig",
+      "text": "2. Receitas do jogo base · Fluxo"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p1_img",
+      "text": "3. Comida (1/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p2_img",
+      "text": "3. Comida (2/4)"
+    },
+    {
+      "key": "guide.text.mix_raw_meat",
+      "text": "Qualquer Carne Crua"
+    },
+    {
+      "key": "guide.text.mix_large_fish_fillet",
+      "text": "Qualquer Filé de Peixe"
+    },
+    {
+      "key": "guide.text.mix_eel_fillet",
+      "text": "Qualquer Filé de Enguia"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p3_img",
+      "text": "3. Comida (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_food_p4_img",
+      "text": "3. Comida (4/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p1_img",
+      "text": "4. Bebidas (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p2_img",
+      "text": "4. Bebidas (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_drinks_p3_img",
+      "text": "4. Bebidas (3/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p1_img",
+      "text": "5. Produtos agrícolas (1/2)"
+    },
+    {
+      "key": "guide.text.mix_nutrifruit",
+      "text": "Qualquer Nutrifruit"
+    },
+    {
+      "key": "guide.text.mix_fillerweed",
+      "text": "Qualquer Fillerweed"
+    },
+    {
+      "key": "guide.text.mix_kotton_fiber",
+      "text": "Qualquer Fibra de Kotton"
+    },
+    {
+      "key": "guide.text.mix_meal_cap",
+      "text": "Meal Cap ou Dream Cap comestível"
+    },
+    {
+      "key": "guide.title.aw_sec_produce_p2_img",
+      "text": "5. Produtos agrícolas (2/2)"
+    },
+    {
+      "key": "guide.text.mix_dream_cap",
+      "text": "Dream Cap (Não Comestível)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p1_img",
+      "text": "6. Cultivo e fermentação (1/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p2_img",
+      "text": "6. Cultivo e fermentação (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_farming_p3_img",
+      "text": "6. Cultivo e fermentação (3/3)"
+    },
+    {
+      "key": "guide.text.mix_feces_medium",
+      "text": "Fezes de qualquer animal"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p1_img",
+      "text": "7. Utilidades Domésticas (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p2_img",
+      "text": "7. Utilidades Domésticas (2/2)"
+    },
+    {
+      "key": "guide.text.mix_blank_keycard",
+      "text": "Qualquer Cartão de Acesso"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p1_img",
+      "text": "8. Água"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p1_img",
+      "text": "9. Medicina (1/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p2_img",
+      "text": "9. Medicina (2/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p3_img",
+      "text": "9. Medicina (3/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p4_img",
+      "text": "9. Medicina (4/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_medical_p5_img",
+      "text": "9. Medicina (5/5)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p1_img",
+      "text": "10. Materiais (1/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p2_img",
+      "text": "10. Materiais (2/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p3_img",
+      "text": "10. Materiais (3/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_industrial_p4_img",
+      "text": "10. Materiais (4/4)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p1_img",
+      "text": "11. Armas e munição (1/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p2_img",
+      "text": "11. Armas e munição (2/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p3_img",
+      "text": "11. Armas e munição (3/6)"
+    },
+    {
+      "key": "guide.text.mix_mag_10mm",
+      "text": "Qualquer Carregador"
+    },
+    {
+      "key": "guide.text.mix_rds",
+      "text": "Trilho e Sob o Cano"
+    },
+    {
+      "key": "guide.text.mix_stock",
+      "text": "Coronhas e Canos"
+    },
+    {
+      "key": "guide.text.mix_internal_springs",
+      "text": "Peças Especiais"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p4_img",
+      "text": "11. Armas e munição (4/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p5_img",
+      "text": "11. Armas e munição (5/6)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p6_img",
+      "text": "11. Armas e munição (6/6)"
+    }
+  ]
+}

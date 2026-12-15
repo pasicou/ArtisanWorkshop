@@ -55,7 +55,7 @@ $zhBook = Join-Path $langSource 'zh-cn\workshop_guide.json'
 $enBook = Join-Path $langSource 'en-us\workshop_guide.json'
 if (!(Test-Path -LiteralPath $zhBook -PathType Leaf)) { throw "Missing zh-cn book: $zhBook" }
 if (!(Test-Path -LiteralPath $enBook -PathType Leaf)) { throw "Missing en-us book: $enBook" }
-$locales = @('zh-cn', 'en-us', 'fr', 'de', 'ja', 'pl', 'ru', 'es')
+$locales = @('zh-cn', 'en-us', 'fr', 'de', 'ja', 'pl', 'ru', 'es', 'ptbr')
 $translationGroups = @('ui.json', 'items.json', 'packs.json', 'settings.json', 'guide.json')
 $nativeTables = @{}
 foreach ($locale in $locales) {
@@ -75,7 +75,7 @@ foreach ($locale in $locales) {
             '{0},"{1}"' -f $key, $escaped
         }
     }
-    $nativeLocale = if ($locale -eq 'en-us') { 'en' } else { $locale }
+    $nativeLocale = if ($locale -eq 'en-us') { 'en' } elseif ($locale -eq 'ptbr') { 'ptBR' } else { $locale }
     $nativeTables[$nativeLocale] = [string[]]$rows
 }
 $spriteFiles = @(

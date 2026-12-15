@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "locale": "ptbr",
+  "strings": [
+    {
+      "key": "diagnostics_copy_log_path",
+      "text": "Copiar caminho do Player.log"
+    },
+    {
+      "key": "diagnostics_log_path_copied",
+      "text": "Caminho do log copiado. Cole no campo de nome de arquivo da janela de envio."
+    },
+    {
+      "key": "diagnostics_log_path_unavailable",
+      "text": "O Unity não forneceu o caminho do log atual."
+    },
+    {
+      "key": "tooltip_partial_types",
+      "text": "Parte do conteúdo:"
+    },
+    {
+      "key": "ui_choose_workshop_recipe",
+      "text": "Escolher receita"
+    },
+    {
+      "key": "ui_workshop_no_recipes",
+      "text": "Nenhuma receita da Oficina disponível no momento."
+    },
+    {
+      "key": "diagnostics_title",
+      "text": "Relatar problema"
+    },
+    {
+      "key": "diagnostics_preview",
+      "text": "Confira o conteúdo abaixo; depois de copiar, cole na sua postagem de feedback."
+    },
+    {
+      "key": "diagnostics_record_night",
+      "text": "Registrar inventário da próxima noite"
+    },
+    {
+      "key": "diagnostics_night_queued",
+      "text": "Registro da próxima noite agendado. Reabra o relatório depois de passar a noite."
+    },
+    {
+      "key": "diagnostics_copy",
+      "text": "Copiar relatório de diagnóstico"
+    },
+    {
+      "key": "diagnostics_copied",
+      "text": "Copiado. Cole na sua postagem de feedback."
+    },
+    {
+      "key": "tooltip_sealed_missing",
+      "text": "Este pacote selado não tem conteúdo recuperável."
+    },
+    {
+      "key": "mod_name",
+      "text": "Oficina Artesanal"
+    },
+    {
+      "key": "machine_btn_pack",
+      "text": "Empacotar"
+    },
+    {
+      "key": "machine_auto_pack",
+      "text": "Empacotamento automático"
+    },
+    {
+      "key": "machine_auto_pack_desc",
+      "text": "Quando marcado, empacota automaticamente ao colocar itens na Entrada,\nao liberar espaço na Saída ou ao restaurar a energia."
+    },
+    {
+      "key": "machine_full_pack",
+      "text": "Saída de pacote cheio"
+    },
+    {
+      "key": "machine_full_pack_desc",
+      "text": "Pacotes novos só saem ao atingir a quantidade da receita.\nPacotes mistos em grade devem preencher pelo menos 90%,\ne os pacotes selados do mesmo tamanho devem preencher todos os espaços."
+    },
+    {
+      "key": "machine_block_packaged_input",
+      "text": "Bloquear pacotes na Entrada"
+    },
+    {
+      "key": "machine_block_packaged_input_desc",
+      "text": "Quando marcado, a Entrada não aceita pacotes.\nPara colocar pacotes de volta e juntar o conteúdo, desmarque esta opção."
+    },
+    {
+      "key": "machine_same_spec_pack",
+      "text": "Preencher com mesmo tamanho"
+    },
+    {
+      "key": "machine_same_spec_pack_desc",
+      "text": "Pacotes selados em grade só são completados com itens iguais e do mesmo tamanho.\nSem um pacote parcial compatível, novos pacotes são criados separados por tamanho."
+    },
+    {
+      "key": "machine_packaging_change_notice",
+      "text": "Embalagem atualizada\n\nOs dois tipos antigos de pacote agora foram unificados e funcionam do mesmo jeito. Por padrão, dê um clique duplo no pacote ou clique com o botão direito em 「Abrir」 para retirar ou colocar itens um a um, como numa caixa; você também pode arrastar itens compatíveis com a receita diretamente sobre o pacote para reabastecê-lo.\n\nNo menu do botão direito, 「Ativar」 retira um item e 「Descarregar」 retira todos os itens; o que não couber no inventário fica dentro do pacote. A ação do clique duplo pode ser escolhida em 「Clique duplo em pacote」 nas opções."
+    },
+    {
+      "key": "machine_packaging_change_reason",
+      "text": "Os pacotes selados da Oficina são parecidos com os novos itens compactados do beta; por isso, os pacotes selados mudaram bastante ultimamente."
+    },
+    {
+      "key": "machine_packaging_change_log",
+      "text": "Registro de alterações"
+    },
+    {
+      "key": "machine_packaging_change_acknowledge",
+      "text": "Entendi"
+    },
+    {
+      "key": "machine_panel_input",
+      "text": "Entrada"
+    },
+    {
+      "key": "machine_panel_output",
+      "text": "Saída"
+    },
+    {
+      "key": "machine_upgrade_pure_ingot",
+      "text": "Lingote de Metal (pureza muito alta ou superior)"
+    },
+    {
+      "key": "machine_upgrade_material_tip",
+      "text": "Também arraste para a máquina"
+    },
+    {
+      "key": "machine_hardcore_power_desc",
+      "text": "O empacotamento exige uma fonte de energia; cada pacote consome 2 de energia."
+    },
+    {
+      "key": "ui_sealed_cells",
+      "text": "Espaços"
+    },
+    {
+      "key": "ui_workshop_craft",
+      "text": "Fabricar"
+    },
+    {
+      "key": "ui_workshop_recipe",
+      "text": "Receita da Oficina"
+    },
+    {
+      "key": "ui_chem_pack_recipe_name",
+      "text": "{0} (pacote ×{1})"
+    },
+    {
+      "key": "ui_lethal_suffix",
+      "text": " (Letal)"
+    },
+    {
+      "key": "ui_grade_absolute_pure",
+      "text": "Pureza Absoluta"
+    },
+    {
+      "key": "tooltip_pack_count_of",
+      "text": "【Contagem do pacote】 {0} / {1} itens restantes"
+    },
+    {
+      "key": "tooltip_pack_count",
+      "text": "【Contagem do pacote】 {0} itens restantes"
+    },
+    {
+      "key": "tooltip_packable_count",
+      "text": "【Empacotável】: {0} por pacote"
+    },
+    {
+      "key": "tooltip_packable_grid",
+      "text": "【Empacotável】 Pacote em grade ({0}×{1})"
+    },
+    {
+      "key": "tooltip_pack_stolen_heat",
+      "text": "Contém itens roubados, suspeita máxima {0}%"
+    },
+    {
+      "key": "ui_thief_pack_partial_stolen",
+      "text": " ({0}/{1} itens roubados, suspeita máx. {2}%)"
+    },
+    {
+      "key": "ui_thief_pack_max_heat",
+      "text": " (suspeita máxima {0}%)"
+    },
+    {
+      "key": "vending_refuse_blacklisted",
+      "text": "item proibido na máquina de venda automática"
+    },
+    {
+      "key": "vending_refuse_unowned",
+      "text": "o item não pertence a você"
+    },
+    {
+      "key": "vending_refuse_contraband",
+      "text": "o item é contrabando"
+    },
+    {
+      "key": "vending_refuse_machine",
+      "text": "a máquina de venda não aceita máquinas"
+    },
+    {
+      "key": "vending_refuse_container",
+      "text": "a máquina de venda não aceita contêineres dentro de pacotes"
+    },
+    {
+      "key": "vending_refuse_liquid",
+      "text": "a máquina de venda não aceita recipientes de líquido que não sejam de vinho"
+    },
+    {
+      "key": "vending_refuse_empty",
+      "text": "o pacote está vazio"
+    },
+    {
+      "key": "vending_refuse_other",
+      "text": "item recusado pela máquina de venda automática"
+    },
+    {
+      "key": "vending_refuse_child",
+      "text": "{0} dentro do pacote: {1}"
+    },
+    {
+      "key": "vending_sale_paused",
+      "text": "Venda pausada: {0}"
+    },
+    {
+      "key": "dialogue_jackson_1",
+      "text": "Eu fiz uma maquininha que empacota itens soltos. Trouxe uma hoje para você dar uma olhada."
+    },
+    {
+      "key": "dialogue_jackson_2",
+      "text": "Coloque o que quiser empacotar na Entrada e, quando completar um lote, aperte o botão do meio. O pacote sai pela direita."
+    },
+    {
+      "key": "dialogue_jackson_3",
+      "text": "Vou deixar esta no balcão para você. Depois do expediente, passe na minha loja para ver se chegou mais."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[h2]0.2.11[/h2]
+[h3]密封包交易与装填提示[/h3]
+[list]
+[*]优化柜台反复检查密封包时的卡顿。短时间内复用已还原的内货，符合条件的同档药品合并检查。密封包提示合并同名同状态的内货，整包纯度等级相同时只显示一次。
+[*]件数角标新增底色提示。按格混装达到 90% 时变橙色，所有包装满包时变青绿色。数字仍显示件数。
+[/list]
+[h3]新增 14 种包装[/h3]
+[list]
+[*]一次性电池、自充电能量电池、能量电池与能量电池（2型）分别打包，每包 8 件。
+[*]荧光莓果酿按六档品质分别装箱，阴光莓果酿单独装箱，每箱 12 瓶。空酒瓶每筐 12 个，空啤酒瓶每筐 8 个。
+[*]沤肥桶可混装大、中、小三种动物粪便，共 36 格。更新「倍增期」贴图和打包机指南。
+[/list]
+
+[h2]English[/h2]
+[h3]Sealed pack trading and fill indicators[/h3]
+[list]
+[*]Reduced repeated work at the counter by briefly reusing restored items and sharing buyer checks for eligible medicines of the same grade. Sealed pack tooltips group matching labels and show a shared purity grade once.
+[*]Count badges turn orange at 90% for mixed grid packs and teal when any pack is full. The number still shows the item count.
+[/list]
+[h3]14 new packs[/h3]
+[list]
+[*]Disposable batteries, self-charging cells, standard energy cells and Mk. II cells each pack separately in batches of 8.
+[*]Pack each of the six BloomBerry wine grades separately, plus GloomBerry wine, in cases of 12. Crates hold 12 empty wine bottles or 8 empty beer bottles.
+[*]The 36-slot Compost Bin accepts all three sizes of animal waste. Updated the Double-Life artwork and Workshop Guide.
+[/list]

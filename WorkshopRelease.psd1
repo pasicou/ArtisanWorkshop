@@ -19,7 +19,7 @@
         'packaging.tsv', 'grid-packing-templates.tsv', 'Books/workshop_guide.json',
         'changelog/zh-cn.txt', 'changelog/en-us.txt',
         'Localization/en.csv', 'Localization/zh-cn.csv', 'Localization/fr.csv', 'Localization/de.csv',
-        'Localization/ja.csv', 'Localization/pl.csv', 'Localization/ru.csv', 'Localization/es.csv'
+        'Localization/ja.csv', 'Localization/pl.csv', 'Localization/ru.csv', 'Localization/es.csv', 'Localization/ptBR.csv', 'lang/ptbr/workshop_guide.json'
     )
     DescriptionFiles = @('工坊介绍-zh.txt', '工坊介绍-EN.txt')
 }
