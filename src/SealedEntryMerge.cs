@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Newtonsoft.Json;
 
 namespace ArtisanWorkshop
 {
@@ -42,7 +41,7 @@ namespace ArtisanWorkshop
                             BehindLock = child.BehindLock,
                             Entry = child.Entry.NormalizeForMerge(values)
                         });
-                    normalized.Descendants = JsonConvert.SerializeObject(children, JsonSettings);
+                    normalized.Descendants = EncodeDescendants(children);
                 }
                 string key = EncodeEntryKey(normalized);
                 if (!groups.TryGetValue(key, out var choices))

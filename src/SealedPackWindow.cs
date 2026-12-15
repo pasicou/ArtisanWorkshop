@@ -23,7 +23,7 @@ namespace ArtisanWorkshop
             internal PixelWindow Window;
             internal GameGridInventory Grid;
             // The record the items were restored from, or were last written as.
-            internal string Raw;
+            internal long Revision;
             // One record per unit still to restore. Null once every unit is in the window.
             internal Queue<SealedEntry> Pending;
             // Set while this code moves items itself.
@@ -102,14 +102,10 @@ namespace ArtisanWorkshop
             return view;
         }
 
-        private static string ReadPackRecord(GameItem pack) =>
-            pack.IsTag(PayloadTag) ? pack.GetTagReadonly(PayloadTag).GetString() : null;
-
         private static bool PackViewInSync(PackView view)
         {
             if (view.Pack is GameItemElement element && element.IsDestroyed()) return false;
-            string raw = ReadPackRecord(view.Pack);
-            return raw != null && (ReferenceEquals(raw, view.Raw) || string.Equals(raw, view.Raw, StringComparison.Ordinal));
+            return TryGetPayload(view.Pack, out var payload) && payload.Revision == view.Revision;
         }
 
         private static bool IsPackGone(GameItem pack) =>
@@ -199,9 +195,8 @@ namespace ArtisanWorkshop
                 Debug.LogWarning("[ArtisanWorkshop] Cannot record the sealed window: " + error.Message);
                 return false;
             }
-            if (string.Equals(EncodePayload(payload), view.Raw, StringComparison.Ordinal)) return true;
-            WritePayload(view.Pack, payload);
-            view.Raw = ReadPackRecord(view.Pack);
+            if (!WritePayloadIfChanged(view.Pack, payload)) return true;
+            view.Revision = payload.Revision;
             Debug.Log($"[ArtisanWorkshop] Window record id={view.Pack.identifier} items={payload.TotalItemCount()} entries={payload.Entries.Count}");
             return true;
         }
@@ -341,12 +336,12 @@ namespace ArtisanWorkshop
         private static void RebuildPackView(PackView view)
         {
             ClearPackViewItems(view);
-            if (!TryGetPayload(view.Pack, out var payload, out string raw))
+            if (!TryGetPayload(view.Pack, out var payload))
             {
                 DropPackView(view);
                 return;
             }
-            view.Raw = raw;
+            view.Revision = payload.Revision;
             view.Touched = false;
             view.Restored = view.BuildFrames = 0;
             view.Pending = new Queue<SealedEntry>(payload.TotalItemCount());
