@@ -144,7 +144,7 @@ namespace ArtisanWorkshop
             return true;
         }
 
-        private static bool MayUseSealed(GameItem item, GameItem target)
+        internal static bool MayUseSealed(GameItem item, GameItem target)
         {
             if (!CanUseSealedOn(item, target) || !SealedPacks.TryGetPayload(item, out var payload)) return false;
             foreach (var entry in payload.Entries)
