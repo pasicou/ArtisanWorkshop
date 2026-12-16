@@ -116,7 +116,7 @@ namespace ArtisanWorkshop
             bool placed = false;
             try
             {
-                if (!createBottles(bottles)) return;
+                if (!createBottles(bottles) || !ChemicalOutputs.Append(pack.identifier, bottles)) return;
                 CopyStolenHeat(pack, bottles);
                 foreach (GameItem bottle in bottles)
                     if (!TryPlaceBottle(pack, bottle)) return;
