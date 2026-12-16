@@ -32,28 +32,27 @@ namespace ArtisanWorkshop
                 prefix: Hook(nameof(UnloadSealedPack)));
             // Every way into an inventory asks it first, slot searches included. Each type is named
             // in its own call: the game's mod scanner refuses a lookup on a computed type.
-            KeepShut(patches, AccessTools.DeclaredMethod(typeof(GameGridInventory),
+            RefuseInto(patches, AccessTools.DeclaredMethod(typeof(GameGridInventory),
                 nameof(GameInventory.MayHaveValidInventorySlot), new[] { typeof(GameItem) }));
-            KeepShut(patches, AccessTools.DeclaredMethod(typeof(GameSlotInventory),
+            RefuseInto(patches, AccessTools.DeclaredMethod(typeof(GameSlotInventory),
                 nameof(GameInventory.MayHaveValidInventorySlot), new[] { typeof(GameItem) }));
-            KeepShut(patches, AccessTools.DeclaredMethod(typeof(GameGridScrollableInventory),
+            RefuseInto(patches, AccessTools.DeclaredMethod(typeof(GameGridScrollableInventory),
                 nameof(GameInventory.MayHaveValidInventorySlot), new[] { typeof(GameItem) }));
         }
 
-        private static void KeepShut(Harmony patches, System.Reflection.MethodInfo check)
+        private static void RefuseInto(Harmony patches, System.Reflection.MethodInfo check)
         {
-            if (check != null) patches.Patch(check, postfix: Hook(nameof(KeepPackViewItemsShut)));
+            if (check != null) patches.Patch(check, postfix: Hook(nameof(RefuseIntoPackViewItems)));
         }
 
-        // An item in a pack's window stays as it was packed: nothing goes into it where it lies.
-        private static void KeepPackViewItemsShut(GameInventory __instance, ref bool __result)
+        // An item in a pack's window may be opened, but nothing goes into it where it lies.
+        private static void RefuseIntoPackViewItems(GameInventory __instance, ref bool __result)
         {
             if (__result && PackViews.Count != 0 && IsInsidePackViewItem(__instance)) __result = false;
         }
 
         private static void OfferSealedOpenAndUnload(GameItem ___currentItem, ref bool ___canOpen, ref bool ___canUnload)
         {
-            if (IsInPackView(___currentItem)) ___canOpen = false;
             if (___currentItem == null || !IsSealedPack(___currentItem)) return;
             ___canOpen = TryGetOpenablePayload(___currentItem, out _);
             ___canUnload = !___currentItem.IsTag("IS_UNLOAD_DISABLED_TAG") &&
@@ -78,7 +77,6 @@ namespace ArtisanWorkshop
 
         private static bool OpenSealedPack(GameItem newItem)
         {
-            if (ModEntry.Enabled && IsInPackView(newItem)) return false;
             if (!ModEntry.Enabled || newItem == null || !IsSealedPack(newItem)) return true;
             ShowPackView(newItem, toggle: false);
             return false;
@@ -108,14 +106,7 @@ namespace ArtisanWorkshop
         // unloads it instead: what finds no room stays. Neither also activates the pack.
         private static void RouteSealedClick(GameItem __0, ref bool __2, ref bool __3)
         {
-            if (!ModEntry.Enabled) return;
-            // Taken out first, then opened.
-            if (IsInPackView(__0))
-            {
-                __2 = false;
-                return;
-            }
-            if (!IsSealedPack(__0)) return;
+            if (!ModEntry.Enabled || !IsSealedPack(__0)) return;
             if (ReferenceEquals(doubleClickWithdrawalTarget, __0))
             {
                 __2 = __3 = false;
