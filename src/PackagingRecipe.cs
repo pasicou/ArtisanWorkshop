@@ -166,6 +166,11 @@ namespace ArtisanWorkshop
             recipe = null;
             if (item == null) return false;
             var candidates = InputRecipes(item.identifier);
+            if (candidates.Count == 0)
+            {
+                recipe = DynamicAttachmentCase(item);
+                return recipe != null;
+            }
             for (int i = 0; i < candidates.Count; i++)
             {
                 PackagingRecipe candidate = candidates[i];
@@ -312,11 +317,30 @@ namespace ArtisanWorkshop
                 WaterHelper.GetTotalVolume(item) == 0 && GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
         }
 
+        // Keep explicit recipes authoritative. Classify unknown IDs from the live
+        // item only, since another mod can change tags between instances.
+        private static PackagingRecipe DynamicAttachmentCase(GameItem item)
+        {
+            if (string.IsNullOrEmpty(item.identifier) || item.IsTag(NotForResale) ||
+                !item.IsGameItemType("GUN_MOD") || FindByOutputId(item.identifier) != null ||
+                !DirectoryMaster.Has<GameItem>(item.identifier)) return null;
+            bool magazine = item.IsTag("MOD_MAGAZINE_TAG");
+            bool rail = item.IsTag("MOD_RAIL_TAG") || item.IsTag("MOD_UNDER_RAIL_TAG");
+            bool stock = item.IsTag("MOD_STOCK_TAG") || item.IsTag("MOD_BARREL_TAG");
+            bool special = item.IsTag("MOD_SPECIAL_TAG");
+            if ((magazine ? 1 : 0) + (rail ? 1 : 0) + (stock ? 1 : 0) + (special ? 1 : 0) != 1)
+                return null;
+            return FindByOutputId(magazine ? ModEntry.Id + "_gun_magazine_case" :
+                rail ? ModEntry.Id + "_gun_rail_case" :
+                stock ? ModEntry.Id + "_gun_stock_barrel_case" : ModEntry.Id + "_gun_special_case");
+        }
+
         internal bool Matches(GameItem item)
         {
-            if (item == null || item.IsTag(NotForResale) ||
-                (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0))
-                return false;
+            if (item == null || item.IsTag(NotForResale)) return false;
+            if (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0)
+                return itemTypes.Length == 1 && itemTypes[0] == "GUN_MOD" &&
+                    InputRecipes(item.identifier).Count == 0 && ReferenceEquals(this, DynamicAttachmentCase(item));
             if (InputId == "wine_bottle") return MatchesWine(item);
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
             if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
