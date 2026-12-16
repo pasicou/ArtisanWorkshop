@@ -30,12 +30,19 @@ namespace ArtisanWorkshop
                 prefix: Hook(nameof(OpenSealedPack)));
             patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.TryUnloadAll), new[] { typeof(bool) }),
                 prefix: Hook(nameof(UnloadSealedPack)));
-            // Every way into an inventory asks it first, slot searches included.
-            foreach (Type type in new[] { typeof(GameGridInventory), typeof(GameSlotInventory), typeof(GameGridScrollableInventory) })
-            {
-                var check = AccessTools.DeclaredMethod(type, nameof(GameInventory.MayHaveValidInventorySlot), new[] { typeof(GameItem) });
-                if (check != null) patches.Patch(check, postfix: Hook(nameof(KeepPackViewItemsShut)));
-            }
+            // Every way into an inventory asks it first, slot searches included. Each type is named
+            // in its own call: the game's mod scanner refuses a lookup on a computed type.
+            KeepShut(patches, AccessTools.DeclaredMethod(typeof(GameGridInventory),
+                nameof(GameInventory.MayHaveValidInventorySlot), new[] { typeof(GameItem) }));
+            KeepShut(patches, AccessTools.DeclaredMethod(typeof(GameSlotInventory),
+                nameof(GameInventory.MayHaveValidInventorySlot), new[] { typeof(GameItem) }));
+            KeepShut(patches, AccessTools.DeclaredMethod(typeof(GameGridScrollableInventory),
+                nameof(GameInventory.MayHaveValidInventorySlot), new[] { typeof(GameItem) }));
+        }
+
+        private static void KeepShut(Harmony patches, System.Reflection.MethodInfo check)
+        {
+            if (check != null) patches.Patch(check, postfix: Hook(nameof(KeepPackViewItemsShut)));
         }
 
         // An item in a pack's window stays as it was packed: nothing goes into it where it lies.
