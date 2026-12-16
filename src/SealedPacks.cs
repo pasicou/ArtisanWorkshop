@@ -948,8 +948,6 @@ namespace ArtisanWorkshop
         private static void RestoreEntryState(GameItem item, SealedEntry entry)
         {
             RestoreEntryValues(item, entry);
-            if (!string.IsNullOrEmpty(entry.SpriteAtlasPath) && !string.IsNullOrEmpty(entry.SpritePath))
-                item.SetSprite(entry.SpriteAtlasPath, entry.SpritePath);
 
             if (entry.Shape?.Cells != null)
                 item.SetShape(RestoreShape(entry.Shape));
@@ -968,6 +966,13 @@ namespace ArtisanWorkshop
             }
             RestoreEntryTagsAndStatus(item, entry);
             RestoreEntryFeatures(item, entry);
+            // Set last: the shape above already drew the item, with the factory's tags, and a
+            // picture can follow the tags (a mod draws a berry by its quality). Setting the sprite
+            // makes the game draw it again, with the restored ones.
+            if (!string.IsNullOrEmpty(entry.SpriteAtlasPath) && !string.IsNullOrEmpty(entry.SpritePath))
+                item.SetSprite(entry.SpriteAtlasPath, entry.SpritePath);
+            else if (!string.IsNullOrEmpty(item.spriteAtlasPath) && !string.IsNullOrEmpty(item.spritePath))
+                item.SetSprite(item.spriteAtlasPath, item.spritePath);
             item.ValidateShapeState();
         }
 
