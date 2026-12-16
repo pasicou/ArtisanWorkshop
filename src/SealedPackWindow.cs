@@ -318,7 +318,8 @@ namespace ArtisanWorkshop
             view.Shown = visible && PackViews.ContainsKey(pack);
         }
 
-        // A closed window keeps its items for the next opening. A pack left empty is gone.
+        // A closed window keeps its items for the next opening. A pack left empty is gone, unless
+        // the player keeps empty packs (Discard Empty Packs off).
         private static void SettlePackView(PackView view)
         {
             if (view.Pending != null)
@@ -329,7 +330,7 @@ namespace ArtisanWorkshop
             // Asked for or not: an item can change with no word to its grid, long after the click
             // that led to it (the label printer changes it from its own panel).
             CommitPackView(view);
-            if (!PackViewInSync(view) || view.Grid.childItems.Count != 0 ||
+            if (!Options.DiscardEmptyPacks || !PackViewInSync(view) || view.Grid.childItems.Count != 0 ||
                 !TryGetItemCount(view.Pack, out int count) || count != 0) return;
             DropPackView(view);
             view.Pack.Destroy();
