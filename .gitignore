@@ -27,3 +27,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Local player reports, logs and attachments
+/玩家反馈/
