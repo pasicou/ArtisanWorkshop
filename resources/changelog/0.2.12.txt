@@ -1,0 +1,39 @@
+[h2]0.2.12[/h2]
+[h3]打开包装，直接取放[/h3]
+[list]
+[*]默认双击或右键「打开」密封包，可逐件拖入、取出。右键「激活」取一件，「卸载」取出所有能放下的物品，余下的留在包里。双击动作可在设置中更改。
+[*]读档时，符合条件的旧容器包会自动转换为密封包。更新前建议备份存档。
+[*]优化顾客反复检查内货的流程，修正同类包装堆叠时的估价。内货已计入整包价值，部分模组单独显示的「内容物价值」可能为 0。
+[/list]
+[h3]新增 16 种配方和三种大瓶[/h3]
+[list]
+[*]卡包可混装任意 6 张钥匙卡。碎玻璃、碎玻璃料和玻璃刀可混装一袋，共 36 格。瑞克斯避孕套每包 8 盒。
+[*]25 毫米系列分品种装箱，每箱 8 件。12 号霰弹分品种装箱，每箱 9 发。
+[*]6 个高级滤水器可合成一体化自净过滤设备，装槽后每周期恢复耐久。新制普通大型滤水器改占 2×3 格。
+[*]专业化学用品激活后，硫磺、催化菌种和硝石分别由 4 小瓶改为 1 大瓶。基础包共出 6 瓶，管制包共出 3 瓶。
+[/list]
+[h3]图鉴与语言[/h3]
+[list]
+[*]蓝色数字表示件数，红色九宫格表示总格数。括号内的物品可以混装。更新包装贴图和仿品酒盒译名。
+[*]新增巴西葡萄牙语界面、物品和手册翻译。
+[/list]
+
+[h2]English[/h2]
+[h3]Open packs and move items directly[/h3]
+[list]
+[*]Double-click a sealed pack or choose Open to drag items in and out. Activate takes one item. Unload takes as many as fit and leaves the rest inside. You can change the double-click action in Settings.
+[*]Eligible legacy containers convert to sealed packs when loading a save. Back up your save before updating.
+[*]Improved repeated buyer checks and pricing for stacked packs. Contents count toward the pack price. Some mods may show zero when displaying the contents separately.
+[/list]
+[h3]16 new recipes and three large bottles[/h3]
+[list]
+[*]Mix any 6 keycards in a wallet. Glass shards, cullet and glass shivs share a 36-slot bag. Each box holds 8 packs of Rex condoms.
+[*]Pack each 25 mm variant separately in batches of 8 and each 12 gauge variant in batches of 9.
+[*]Combine 6 advanced water filters into an Integrated Self-Cleaning Filter. It recovers durability each cycle while installed. Newly crafted Large Water Filters now occupy 2×3 slots.
+[*]Pro chemical packs now give one large bottle instead of four small ones for each of sulfur, catalytic culture and saltpeter. Common packs yield 6 bottles in total and restricted packs yield 3.
+[/list]
+[h3]Catalog and languages[/h3]
+[list]
+[*]Blue badges show item counts and red grids show total slots. Items grouped by a brace can be mixed. Updated pack art and counterfeit wine names.
+[*]Added Brazilian Portuguese for the interface, items and manual.
+[/list]

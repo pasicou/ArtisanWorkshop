@@ -1,5 +1,9 @@
 # 匠作工坊 · 交接
 
+2026-12-16 · **0.2.13 已准备，未上传 Steam**。[候选包](../publish/ArtisanWorkshop/prepared/0.2.13/)对应工作区 3c2154e、原版 Build 27316719、候选尾号 36D5AF92A73249AF。发布输入干净，218 个运行文件、ZIP、离线权限、原版锚点均通过。先备份存档，用同一候选完成[实机记录](../publish/ArtisanWorkshop/prepared/0.2.13/acceptance.md)及 F8 扫描，上传前按[发布流程](../tools/workshop/README.md)复核。
+
+2026-12-16 · 同步 ArtisanWorkshop main 从 1f5b120 到 99c98b1 的 8 个源码文件。按 packaging.tsv 的 wine_bottle 行从贴图目录导入 8 张 64×80 图，普通包与密封包沿用 ModEntry.SetInventorySprite 计算 4×5 外形，仍为 12 瓶，内部 6×8。化学制剂机联装奥克莫吸优先竖放，见[维护清单](机器投料维护清单.md#化学制剂机出料)。[本地测试构建](dist/wine-chem/ArtisanWorkshop/)通过发布输入、原版锚点、图片一致性和离线矩形排布检查，未实机，未更新发布候选。
+
 2026-12-15 · **0.2.12 已准备，未上传**。[候选目录](../publish/ArtisanWorkshop/prepared/0.2.12/)对应源码 73daefc，原版 Build 27316719，候选尾号 8236AFCF6684CD53。发布输入无未提交改动，218 个运行文件、ZIP、离线权限、原版锚点和程序集引用已通过。巴葡已接入九语发布包，369 键从 ZIP 读回一致，手册沿用英文版式。旧外翻稿仅作来源，后续改 [ptbr.json](tools/ptbr.json)。先备份存档，按[候选验收单](../publish/ArtisanWorkshop/prepared/0.2.12/acceptance.md)实测并记录 F8，重点看旧包转换、窗口与部分卸载、第十一批、自净设备、共装估价和语言切换。下方记录按时间保留。
 
 2026-12-15 · 「自酿酒盒／渍酿酒盒」的七种外语仿品名改用近音、押韵或双关，正品名与中文不变。维护 [包名表](tools/build_translations.py) 的 `wine_2_pack` 和 `wine_counterfeit_pack` 时成对核对，英语回退同步到 [配方表](resources/packaging.tsv)。巴葡建议 caseiro／quaseiro，已写入外翻说明。待实机核对普通包、密封包和旧档切换语言后的名称，外语笑点待母语玩家反馈。

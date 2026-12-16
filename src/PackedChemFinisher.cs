@@ -503,6 +503,24 @@ namespace ArtisanWorkshop
                 }
             }
 
+            private SlotMarker FindPackOutput(GameItem pack, PackagingRecipe packaging)
+            {
+                // Two upright 3x4 Nomore packs fit side by side in the native 6x4 output.
+                if (packaging.InputId == "pink_alt_injector")
+                {
+                    var shape = new GridShapeBuilder(pack.modifiedShape);
+                    for (int y = 0; y < output.inventoryShape.height; y++)
+                    for (int x = 0; x < output.inventoryShape.width; x++)
+                    {
+                        shape.SetTransform(x, y, false, 1);
+                        var slot = output.TryInventorySlot(pack, pack.unitCount, shape);
+                        if (slot?.inventory == output && PackagingMachine.CanMoveWholeItem(slot, pack))
+                            return slot;
+                    }
+                }
+                return output.TryFindOneValidInventorySlot(pack);
+            }
+
             internal void ProducePack(ChemFinisherRecipe recipe, PackagingRecipe packaging, Action<GameItem> customize = null)
             {
                 var source = input.childItem;
@@ -526,7 +544,7 @@ namespace ArtisanWorkshop
                     pack = packaging.CreateForProduction(sealedPack: true);
                     if (pack == null) return;
                     pendingOutput = pack;
-                    SlotMarker slot = output.TryFindOneValidInventorySlot(pack);
+                    SlotMarker slot = FindPackOutput(pack, packaging);
                     if (slot == null || slot.inventory != output || slot.targetItem != null ||
                         slot.numTransfer < pack.unitCount) return;
 
