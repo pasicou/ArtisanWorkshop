@@ -102,6 +102,27 @@ namespace ArtisanWorkshop
             return view;
         }
 
+        // Whether the item lies in a pack's window.
+        private static bool IsInPackView(GameItem item) =>
+            item != null && PackViews.Count != 0 && IsPackViewGrid(item.parentInventory);
+
+        // Whether the inventory belongs to an item in a pack's window, at any depth. The window's
+        // own grid is not one: items go in and out of it as the record allows.
+        private static bool IsInsidePackViewItem(GameInventory inventory)
+        {
+            for (GameItem owner = inventory?.GetParentItem(); owner != null; owner = owner.parentInventory?.GetParentItem())
+                if (IsPackViewGrid(owner.parentInventory)) return true;
+            return false;
+        }
+
+        private static bool IsPackViewGrid(GameInventory inventory)
+        {
+            if (inventory == null) return false;
+            foreach (PackView view in PackViews.Values)
+                if (ReferenceEquals(view.Grid, inventory)) return true;
+            return false;
+        }
+
         private static bool PackViewInSync(PackView view)
         {
             if (view.Pack is GameItemElement element && element.IsDestroyed()) return false;
@@ -164,6 +185,8 @@ namespace ArtisanWorkshop
         private static void PackViewChanged(PackView view, GameItem added)
         {
             if (view.Filling || SaveManager.IsDecoding) return;
+            // Its own window, opened before it came in, would still let things into it.
+            if (added != null && added.contentWindow != null) added.CloseContentWindow(includeChildren: true);
             EnsurePackViewRunner();
             if (CommitPackView(view) || added == null || !ReferenceEquals(added.parentInventory, view.Grid)) return;
             // An item that cannot be recorded does not stay.
