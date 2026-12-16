@@ -253,6 +253,25 @@ namespace ArtisanWorkshop
         internal sealed partial class SealedEntry
         {
             internal IReadOnlyList<SealedChild> decodedChildren;
+
+            // See TryGetContainerSale. Not saved; a copy of the entry carries it, a write drops it.
+            private int containerSalePrice = -1;
+            private bool containerLiquidEmpty;
+
+            internal bool TryGetContainerSale(out int price, out bool empty)
+            {
+                price = containerSalePrice;
+                empty = containerLiquidEmpty;
+                return containerSalePrice >= 0;
+            }
+
+            internal void KeepContainerSale(int price, bool empty)
+            {
+                containerSalePrice = Math.Max(0, price);
+                containerLiquidEmpty = empty;
+            }
+
+            internal void ForgetContainerSale() => containerSalePrice = -1;
         }
     }
 }
