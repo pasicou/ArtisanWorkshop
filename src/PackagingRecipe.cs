@@ -466,13 +466,59 @@ namespace ArtisanWorkshop
                 string type = itemType.Trim();
                 if (type.Length != 0) pack.SetGameItemType(type);
             }
-            // Creating a sample ticket would reserve a new number in the current lottery.
-            // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
-            if (InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase)
-                ApplyInheritedMetadata(pack);
+            if (InheritsSampleMetadata) ApplyInheritedMetadata(pack);
             if (OutputId == CounterfeitWinePack) ContrabandHelper.InitContrabandItem(pack, 2);
             // A catalog shell has no commodity metadata when DirectoryMaster initializes permits.
             PermitHelper.OnNewItemCreated(pack);
+        }
+
+        // Creating a sample ticket would reserve a new number in the current lottery.
+        // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
+        private bool InheritsSampleMetadata =>
+            InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase;
+
+        // Whether the recipe gives its packs this type, by itself or from the factory sample.
+        private bool GivesType(string type)
+        {
+            foreach (string itemType in itemTypes)
+                if (itemType.Trim() == type) return true;
+            if (!InheritsSampleMetadata) return false;
+            EnsureSampleMetadata();
+            return Array.IndexOf(sampleItemTypes, type) >= 0;
+        }
+
+        // The types a sealed pack carries because every item in it has them (see FollowSealedContents).
+        internal const string ContentTypesTag = ModEntry.Id + "_content_types";
+
+        // A pack carries its recipe's types and, besides, every type that all of its items have: a
+        // pack of edible kotton is food, one with a plain fiber among them is not. What it carried
+        // that way and no longer applies is taken off; the recipe's own types stay.
+        internal static void FollowSealedContents(GameItem pack, SealedPacks.SealedPayload payload)
+        {
+            var recipe = FindByOutputId(pack.identifier);
+            if (recipe == null) return;
+            HashSet<string> shared = null;
+            foreach (var entry in payload.Entries)
+            {
+                if (entry.Quantity <= 0) continue;
+                var types = (IEnumerable<string>)entry.ItemTypes ?? Array.Empty<string>();
+                if (shared == null) shared = new HashSet<string>(types, StringComparer.Ordinal);
+                else shared.IntersectWith(types);
+            }
+            var carried = new List<string>();
+            if (shared != null)
+                foreach (string type in shared)
+                    if (!NonInheritedSampleTypes.Contains(type) && !recipe.GivesType(type)) carried.Add(type);
+            carried.Sort(StringComparer.Ordinal);
+
+            string before = pack.IsTag(ContentTypesTag) ? pack.GetTagReadonly(ContentTypesTag).GetString() : null;
+            foreach (string type in (before ?? "").Split(','))
+                if (type.Length != 0 && !carried.Contains(type) && !recipe.GivesType(type)) pack.RemoveGameItemType(type);
+            foreach (string type in carried)
+                if (!pack.IsGameItemType(type)) pack.SetGameItemType(type);
+            string after = string.Join(",", carried);
+            if (after.Length == 0) pack.DisableTag(ContentTypesTag);
+            else if (after != before) pack.ModifyTag(ContentTypesTag, tag => tag.Enable().SetString(after), skipValidate: true);
         }
 
         internal static void ClearEmptyShellMetadata(GameItem pack)
@@ -504,6 +550,7 @@ namespace ArtisanWorkshop
             pack.DisableTag("manufacturer");
             pack.DisableTag(ChemicalHelper.BLENDABLE_TAG);
             pack.DisableTag(ContainerHelper.PRE_CONTAINER_TAG);
+            pack.DisableTag(ContentTypesTag);
         }
 
         internal string SampleInputId =>

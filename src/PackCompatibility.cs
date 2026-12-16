@@ -215,6 +215,10 @@ namespace ArtisanWorkshop
                 GameItem item = node.tempLink;
                 if (legacyRestrictedShimActive) RemoveRestrictedFeaturesOn046D(item);
                 PackagingRecipe.ClearEmptyShellMetadata(item);
+                // Saved before packs carried their contents' shared types, or by another version.
+                if (SealedPacks.IsSealedPack(item) && SealedPacks.TryGetPayload(item, out var payload) &&
+                    payload.TotalItemCount() > 0)
+                    PackagingRecipe.FollowSealedContents(item, payload);
                 if (item?.identifier == CommonChemicalPack.Id)
                     item.shortDescription = CommonChemicalPack.Description();
                 else if (item?.identifier == RestrictedChemicalPack.Id)

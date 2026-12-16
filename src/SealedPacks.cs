@@ -530,6 +530,8 @@ namespace ArtisanWorkshop
             pack.ModifyTag(ItemCountTag, tag => tag.Enable().SetInt(payload.TotalItemCount()), skipValidate: true);
             if (blendable) pack.EnableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             else pack.DisableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
+            if (!SaveManager.IsDecoding && payload.TotalItemCount() > 0)
+                PackagingRecipe.FollowSealedContents(pack, payload);
             pack.SyncModifiedState();
             if (!PayloadCache.TryGetValue(pack, out var cached))
             {
