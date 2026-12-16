@@ -97,7 +97,12 @@ namespace ArtisanWorkshop
                 return tooltipEntries = grouped.Entries;
             }
 
-            internal void InvalidateTooltipEntries() => tooltipEntries = null;
+            // What is worked out from the entries goes with every write of the record.
+            internal void ForgetDerived()
+            {
+                tooltipEntries = null;
+                foreach (SealedEntry entry in entries) entry.ForgetContainerSale();
+            }
         }
 
         internal sealed partial class SealedEntry
@@ -496,7 +501,7 @@ namespace ArtisanWorkshop
 
         private static string EncodeForWriting(SealedPayload payload)
         {
-            payload.InvalidateTooltipEntries();
+            payload.ForgetDerived();
             payload.Version = CurrentVersion;
             return EncodePayload(payload);
         }
@@ -1602,27 +1607,40 @@ namespace ArtisanWorkshop
             double marketFactor = Math.Max(0.0, 1.0 + marketMult / 100.0);
             int containerPrice = entry.ContainerPrice;
             bool separateLiquidPrice = false;
-            if (nativeContainerSalePrice != null && (containerPrice > 0 || entry.HasTag("LIQUID_CONTAINER_TAG")))
+            if (nativeContainerSalePrice != null && (containerPrice > 0 || entry.HasTag("LIQUID_CONTAINER_TAG")) &&
+                TryGetContainerSale(entry, liquidProbe, out int salePrice, out bool liquidEmpty))
             {
-                var probe = liquidProbe ?? InstantiateEntry(entry, isOwned: false);
-                if (probe != null)
-                {
-                    try
-                    {
-                        containerPrice = nativeContainerSalePrice(probe);
-                        separateLiquidPrice = eventMult != 0L && containerPrice > 0 && !WaterHelper.IsEmpty(probe);
-                    }
-                    finally
-                    {
-                        if (liquidProbe == null) probe.Destroy();
-                    }
-                }
+                containerPrice = salePrice;
+                separateLiquidPrice = eventMult != 0L && containerPrice > 0 && !liquidEmpty;
             }
             double marketValue = separateLiquidPrice
                 ? innateAdjusted * marketFactor + containerPrice * Math.Max(0.0, 1.0 + (marketMult - eventMult) / 100.0)
                 : (innateAdjusted + containerPrice) * marketFactor;
             long value = (long)Math.Round((marketValue + (int)entry.LateUnitValue) * (finalFactor * inheritedDeal));
             return GameItem.CheckValueSafe(value);
+        }
+
+        // The game's price for the container itself, asked of a restored item. Restoring one costs
+        // a whole item (a wine bottle builds its fermenter window), and a tooltip prices the pack
+        // several times a frame while it is hovered: the answer is kept until the record changes.
+        private static bool TryGetContainerSale(SealedEntry entry, GameItem liquidProbe, out int price, out bool empty)
+        {
+            if (liquidProbe == null && entry.TryGetContainerSale(out price, out empty)) return true;
+            var probe = liquidProbe ?? InstantiateEntry(entry, isOwned: false);
+            price = 0;
+            empty = true;
+            if (probe == null) return false;
+            try
+            {
+                price = nativeContainerSalePrice(probe);
+                empty = WaterHelper.IsEmpty(probe);
+            }
+            finally
+            {
+                if (liquidProbe == null) probe.Destroy();
+            }
+            if (liquidProbe == null) entry.KeepContainerSale(price, empty);
+            return true;
         }
 
         private static int GetRestrictedMarkup(SealedEntry entry)
