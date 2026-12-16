@@ -630,7 +630,7 @@ namespace ArtisanWorkshop
             {
                 Quantity = quantity,
                 ExactState = true,
-                FullTags = baseline == null,
+                FullTags = true,
                 ItemClass = item.GetType() == typeof(GameItemElement) ? null : item.GetType().FullName,
                 Identifier = item.identifier,
                 UnitCount = item.unitCount,
@@ -686,35 +686,19 @@ namespace ArtisanWorkshop
             if (item.itemTypes != null)
                 entry.ItemTypes = new List<string>(item.itemTypes);
 
-            // Capture tag diffs vs factory baseline (deterministic sorted key order for reliable merging).
+            // Every saved tag, as the game saves the item (sorted, so equal items give equal
+            // records). Not only what differs from a factory sample: a factory can roll a tag at
+            // random, a berry's quality for one, so its sample says nothing about this item.
             if (item.state?.dict != null)
             {
-                var diffs = new List<SealedTag>();
-                var keys = item.state.dict.Keys.OrderBy(k => k, StringComparer.Ordinal);
-                foreach (string key in keys)
+                var tags = new List<SealedTag>();
+                foreach (string key in item.state.dict.Keys.OrderBy(k => k, StringComparer.Ordinal))
                 {
                     if (TransientTagExclusions.Contains(key)) continue;
-                    TagState state = item.state.dict[key];
-                    var captured = CaptureTag(key, state);
-                    if (baseline?.Tags != null && !KeepExplicitTag(key) &&
-                        baseline.Tags.TryGetValue(key, out var baseTag) && captured.ValueEquals(baseTag))
-                        continue;
-                    diffs.Add(captured);
+                    var captured = CaptureTag(key, item.state.dict[key]);
+                    if (!captured.IsEmptyLiquidPart()) tags.Add(captured);
                 }
-                if (baseline?.Tags != null)
-                {
-                    foreach (var pair in baseline.Tags.OrderBy(p => p.Key, StringComparer.Ordinal))
-                    {
-                        if (TransientTagExclusions.Contains(pair.Key)) continue;
-                        if (item.state.dict.ContainsKey(pair.Key)) continue;
-                        diffs.Add(new SealedTag { Key = pair.Key, Removed = true });
-                    }
-                    // Native creation may temporarily legalize an item before its saved state is applied.
-                    foreach (string key in FactoryPermitTags)
-                        if (!item.state.dict.ContainsKey(key) && !baseline.Tags.ContainsKey(key))
-                            diffs.Add(new SealedTag { Key = key, Removed = true });
-                }
-                if (diffs.Count > 0) entry.Tags = diffs;
+                if (tags.Count > 0) entry.Tags = tags;
             }
 
             entry.MachineTags = CaptureMachineTags(item, out entry.MachineTagCoverage);
@@ -779,7 +763,9 @@ namespace ArtisanWorkshop
 
             void Add(string key)
             {
-                if (state.TryGetValue(key, out var tag)) tags.Add(CaptureTag(key, tag));
+                if (!state.TryGetValue(key, out var tag)) return;
+                var captured = CaptureTag(key, tag);
+                if (!captured.IsEmptyLiquidPart()) tags.Add(captured);
             }
         }
 

@@ -128,6 +128,15 @@ namespace ArtisanWorkshop
             [JsonProperty("ox")] public int ModifiedXOrigin;
             [JsonProperty("oy")] public int ModifiedYOrigin;
             [JsonProperty("kids")] public string Descendants;
+
+            // Older records hold the empty amounts a record now leaves out (IsEmptyLiquidPart).
+            [OnDeserialized]
+            private void DropEmptyLiquidParts(StreamingContext _)
+            {
+                if (Tags != null && Tags.RemoveAll(tag => tag.IsEmptyLiquidPart()) > 0 && Tags.Count == 0) Tags = null;
+                if (MachineTags != null && MachineTags.RemoveAll(tag => tag.IsEmptyLiquidPart()) > 0 &&
+                    MachineTags.Count == 0) MachineTags = null;
+            }
         }
 
         [Flags]
@@ -165,19 +174,6 @@ namespace ArtisanWorkshop
             [JsonProperty("del")] public bool Removed;
             [JsonProperty("id")] public string Identifier;
             [JsonProperty("label")] public string Display;
-
-            internal bool ValueEquals(SealedTag other)
-            {
-                if (other == null) return false;
-                return Enabled == other.Enabled && Removed == other.Removed &&
-                    Identifier == other.Identifier && Display == other.Display &&
-                    StringValue == other.StringValue &&
-                    IntValue == other.IntValue &&
-                    FloatValue.Equals(other.FloatValue) &&
-                    LongValue == other.LongValue &&
-                    DoubleValue.Equals(other.DoubleValue) &&
-                    BoolValue == other.BoolValue;
-            }
         }
 
         internal sealed partial class SealedFeature
