@@ -6,7 +6,7 @@
 
 ## 许可证 / License
 
-- **程序代码**：本项目有权授权的原创源码、构建脚本、辅助工具及配套技术文档采用 [MIT License](LICENSE)。欢迎复用或修改，分发时请保留版权和许可声明。
+- **程序代码**：本项目的原创源码、构建脚本、辅助工具及配套技术文档采用 [MIT License](LICENSE)。Catoverflow 已同意将此前贡献的代码一并按 MIT 许可发布。欢迎复用或修改，分发时请保留版权和许可声明。
 - **美术素材**：Pasicou 有权授权的原创美术采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。欢迎非商业使用与改编，详见[适用范围和署名示例](ASSETS.md)。
 - **游戏及第三方内容**：上述许可不覆盖 *Probably Stolen* 原有素材及其他第三方权利。未明确授权的内容请先向权利人确认。
 
