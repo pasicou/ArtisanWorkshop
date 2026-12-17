@@ -19,7 +19,7 @@ CONSUMING_RECIPES = {
     PREFIX + "large_water_filter": ("water_filter", 6),
     PREFIX + "self_cleaning_filter": ("water_filter_adv", 6),
     PREFIX + "kotton_fabric_pack": ("kotton_fabric", 6),
-    PREFIX + "hydroreed_filter_pack": ("hydroreed_filter", 18),
+    PREFIX + "hydroreed_filter_pack": ("hydroreed_filter", 9),
 }
 # The published 0.1.15 boxes use these saved IDs and inventory dimensions.
 LEGACY_GRIDS = {
