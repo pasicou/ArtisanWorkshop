@@ -111,6 +111,24 @@ namespace ArtisanWorkshop
             PlantTraitList.LoadTasteFeature(fabric);
         }
 
+        // Crop genes can also put liquids (caffeine, mushroom mush) into the fabric. They add up, and
+        // the bundle goes into the blender as its fabrics did. Dream cap mush makes a fabric contraband.
+        internal static void ApplyFabricLiquids(GameItem fabric, IReadOnlyList<GameItem> inputs)
+        {
+            if (fabric == null || inputs == null) return;
+            int level = inputs.Max(ContrabandHelper.GetContrabandLevel);
+            if (level > 0) ContrabandHelper.InitContrabandItem(fabric, level);
+
+            if (!inputs.Any(item => item.IsTag(ChemicalHelper.CHEM_ITEM_TAG))) return;
+            ChemicalHelper.InitChemItem(fabric, isBlendable: inputs.Any(item => item.IsTag(ChemicalHelper.BLENDABLE_TAG)));
+            foreach (Liquid liquid in Liquid.Liquids)
+            {
+                long total = inputs.Sum(item => (long)item.ReadTagInt(liquid.currentPart));
+                if (total > 0)
+                    ChemicalHelper.SetChemContentUL(fabric, liquid.identifier, (int)Math.Min(total, int.MaxValue));
+            }
+        }
+
         internal static void RestoreFabricPricing()
         {
             foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
