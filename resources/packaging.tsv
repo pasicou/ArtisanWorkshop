@@ -5,7 +5,7 @@
 食品	cat_bar	猫咪巧克力棒	Cat Bars	active	6	6	4	cat_bar_pack		TREAT,FOOD	盒装猫咪巧克力棒
 食品	li_eat_snackbar	轻食能量棒	Li-Eat Snackbars	active	6	6	3	li_eat_snackbar_pack		TREAT,FOOD	盒装轻食能量棒
 食品	beis_icecream	贝氏优质香草冰淇淋	Bei's Premium Vanilla Icecream	active	4	6	4	beis_icecream_pack		FOOD,TREAT	贝氏优质香草冰激凌家庭装
-食品	raw_meat	生肉（标准）	Raw Meat	active	6	6	6	raw_meat_pack	artisan_workshop_raw_meat_grid_pack	FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat	fresh_grid
+食品	raw_meat	生肉（标准）	Raw Meat	active	6	6	6	raw_meat_pack	artisan_workshop_raw_meat_grid_pack	FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat,morsel,small_morsel	fresh_grid
 食品	raw_meat	生肉（标准）	Raw Meat	retired	6	10	8	raw_meat_pack		FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat
 食品	small_raw_meat	生肉（小）	Small Raw Meat	deferred						FOOD
 食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	6	6	fish_fillet_pack	artisan_workshop_large_fish_fillet_grid_pack	FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	fresh_grid
@@ -29,7 +29,7 @@
 日用品	box_tampon	卫生棉条	Tampons	active	6	9	6	box_tampon_pack		HOUSEHOLD_GOOD,LUXURY_ITEM	卫生棉条加量装
 日用品	shampoo	一瓶四合一洗涤剂	4-in-1 Detergent	active	6	6	6	shampoo_pack		HOUSEHOLD_GOOD	大瓶四合一洗涤剂
 日用品	toothpaste	一支牙膏	Toothpaste	active	9	9	3	toothpaste_pack		HOUSEHOLD_GOOD	牙膏套组
-日用品	packet_red_cigarette	海明威香烟	Hemingway Cigarettes	active	8	8	4	packet_red_cigarette_pack		SUBSTANCE	条装海明威香烟
+日用品	packet_red_cigarette	海明威香烟	Hemingway Cigarettes	active	10	10	4	packet_red_cigarette_pack		SUBSTANCE	条装海明威香烟
 日用品	lottery_ticket	彩票	Lottery Tickets	active	10	5	4	lottery_ticket_pack		LOTTERY	十连注彩票
 日用品	pack_condom	一盒瑞克斯避孕套	Box of Rex Condoms	active	8	8	6	pack_condom_pack			盒装瑞克斯避孕套
 净水用品	water_tablet	净水药片	Water Purification Tablets	active	54	9	6	water_tablet_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶净水药片
@@ -72,6 +72,13 @@
 工业材料	artisan_workshop_yellow_crystal_slag	黄晶炉渣	Yellow Crystal Slag	active	9	3	3	yellow_crystal_slag_pack	artisan_workshop_yellow_crystal_slag_pack	MATERIAL	袋装黄晶矿渣
 工业材料	junk	垃圾	Junk	active	12	6	12	junk_pack		MATERIAL,BASIC_MATERIAL,JUNK	垃圾堆
 药品与医疗用品	common_medical	医疗用品（普通）	Common Medical Supplies	active	4	6	4	common_medical_pack		MEDICAL	专业医疗用品（普通）
+武器与弹药	flashbang_grenade	闪光弹	Flashbang Bag	active	8	4	4	flashbang_grenade_pack		WEAPON,MUNITION	闪光弹帆布袋
+武器与弹药	smoke_grenade	烟雾弹	Smoke Grenade Bag	active	8	4	4	smoke_grenade_pack		WEAPON,MUNITION	烟雾弹帆布袋
+武器与弹药	printed_gun	“解放者”3D打印手枪	Liberator Pouch	active	4	8	6	printed_gun_pack		WEAPON,FIREARM	“解放者”卡头袋
+武器与弹药	glock_receiver	哨兵3型	Meridian Pistol Case	active	4	8	6	glock_receiver_pack		WEAPON,FIREARM	子午线防震手枪箱
+武器与弹药	smg	“和平使者”重型冲锋枪	Large Meridian Gun Case	active	4	14	6	smg_pack		WEAPON,FIREARM	子午线防震大型枪械箱	shotgun
+武器与弹药	revolver	兰斯维尔左轮手枪	Vintage Leather Revolver Case	active	4	8	6	revolver_pack		WEAPON,FIREARM	复古皮革手枪箱
+武器与弹药	handmade_pistol	“巢火”紧凑型手枪	Handmade Canvas Pistol Bag	active	4	8	6	handmade_pistol_pack		WEAPON,FIREARM	自制帆布手枪袋	heavy_handmade_pistol
 武器与弹药	heavy_pistol_ammo	10毫米弹药	10mm Rounds	active	9	3	3	heavy_pistol_ammo_pack		AMMUNITION	10毫米弹药箱
 武器与弹药	heavy_pistol_ammo_p	10毫米弹药（穿甲）	10mm Armor-Piercing Rounds	active	9	3	3	heavy_pistol_ammo_p_pack		AMMUNITION	10毫米弹药箱（穿甲）
 武器与弹药	heavy_pistol_ammo_nl	10毫米弹药（非致命）	10mm Non-Lethal Rounds	active	9	3	3	heavy_pistol_ammo_nl_pack		AMMUNITION	10毫米弹药箱（非致命）

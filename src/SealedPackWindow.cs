@@ -13,6 +13,14 @@ namespace ArtisanWorkshop
         // and sit outside the store's item tree, so nothing counts them a second time. A change
         // to them is written to the record at once. A record changed by anything else replaces them.
         // A closed window keeps its items for the next opening, until the night.
+        // Only the transient pack grid is tagged, never the gun or its saved state.
+        private const string BareGunGridTag = ModEntry.Id + "_bare_gun_grid";
+
+        private static void CheckPackedGun(GameItem __0, ref bool __result)
+        {
+            if (__result && __0?.parentInventory?.IsTag(BareGunGridTag) == true) __result = false;
+        }
+
         private const double PackViewBudgetMs = 6;
         private const int MaxPackViewExtraRows = 12;
 
@@ -93,6 +101,7 @@ namespace ArtisanWorkshop
             var view = new PackView { Pack = pack, Recipe = recipe, Window = window, Grid = (GameGridInventory)inventory };
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
+            if (recipe.RequiresBareGun) view.Grid.EnableTag(BareGunGridTag);
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
             view.Grid.onSlotAddItemEndFunc += (item, _, __) => PackViewChanged(view, item);

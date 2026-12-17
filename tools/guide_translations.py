@@ -45,29 +45,26 @@ GUIDE_TRANSLATIONS = {
             "10. 工业材料 (2/4)",
             "10. 工业材料 (3/4)",
             "10. 工业材料 (4/4)",
-            "11. 武器与弹药 (1/6)",
-            "11. 武器与弹药 (2/6)",
-            "11. 武器与弹药 (3/6)",
-            "11. 武器与弹药 (4/6)",
-            "11. 武器与弹药 (5/6)",
-            "11. 武器与弹药 (6/6)",
+            "11. 武器与弹药 (1/7)",
+            "11. 武器与弹药 (2/7)",
+            "11. 武器与弹药 (3/7)",
+            "11. 武器与弹药 (4/7)",
+            "11. 武器与弹药 (5/7)",
+            "11. 武器与弹药 (6/7)",
+            "11. 武器与弹药 (7/7)",
         ],
         "elements": {
             "qs_h1": "获取与操作",
             "qs_b1": (
-                "杰克逊首次上门时会带来一台打包机；错过后打包机将在杰克逊的商店随机刷新。\n\n"
-                "把散货放进左侧「投料」，凑足一批后点中间「打包」，再从右侧「成品」取走。"
-                "包装可整件出售、拆开取货，材料整包还能直接拖到目标物品上逐件使用。\n\n"
-                "用右侧页签切换章节，底部箭头在本章内翻页；各类开关与硬核模式见「设置」章。"
+                "杰克逊首次上门时会带来一台打包机。错过后，打包机会在他的商店随机刷新。\n\n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」后，固定件数的密封包也能从一件开始装。\n\n整包可出售或打开取货。材料包可拖到适用目标上逐件使用。点右侧页签切章，点下方箭头翻页。"
             ),
             "qs_h2": "固定件数与混装",
             "qs_b2": (
                 "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。\n\n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。"
             ),
-            "qs_h3": "容器投料与合成",
+            "qs_h3": "扩容、投料与合成",
             "qs_b3": (
-                "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。\n\n"
-                "6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。"
+                "普通机也能扩容。把一份 3D 打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行，最多加五行。只想打包时，请直接放进「投料」。\n\n净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。6 个普通滤水器可合成不可拆分的大型滤水器，直接装入滤水槽。"
             ),
             "st_intro": "Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。",
             "st_op_h": "操作方式",
@@ -76,7 +73,7 @@ GUIDE_TRANSLATIONS = {
                 "默认双击打开密封包，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。\n选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。"
             ),
             "st_2": "· 取空后销毁包装（默认开启）",
-            "st_2b": "密封包取空后会自动清理；窗口打开时会保留到关窗。\n此设置仅影响彩票包等普通容器包装。",
+            "st_2b": "关闭后，取出或用完最后一件物品时会保留空包装，密封包也可以补货再用。",
             "st_opt_h": "优化项",
             "st_3": "· 密封包装",
             "st_3b": "支持密封的配方统一产出密封包。未装满的包可放在成品区补货，也可将物品拖到包上。开启「同规格填充」后，按格包装只补入同款同规格物品。符合条件的旧版普通包会在读档后自动转换。",
@@ -137,7 +134,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. 净水用品（5）",
             "toc_lbl_sec_medical": "9. 药品与医疗用品（23）",
             "toc_lbl_sec_industrial": "10. 工业材料（17）",
-            "toc_lbl_sec_weapons": "11. 武器与弹药 (28)",
+            "toc_lbl_sec_weapons": "11. 武器与弹药 (35)",
             "orig_txt": (
                 "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。\n"
                 "· 咖啡：压制机选配方后点「工坊制作」。可用湿料，每杯 200 mL，水与咖啡因按 5 ∶ 3 消耗，按纯度分级。\n"
@@ -204,30 +201,26 @@ GUIDE_TRANSLATIONS = {
             "10. Industrial Materials (2/4)",
             "10. Industrial Materials (3/4)",
             "10. Industrial Materials (4/4)",
-            "11. Weapons & Ammunition (1/6)",
-            "11. Weapons & Ammunition (2/6)",
-            "11. Weapons & Ammunition (3/6)",
-            "11. Weapons & Ammunition (4/6)",
-            "11. Weapons & Ammunition (5/6)",
-            "11. Weapons & Ammunition (6/6)",
+            "11. Weapons & Ammunition (1/7)",
+            "11. Weapons & Ammunition (2/7)",
+            "11. Weapons & Ammunition (3/7)",
+            "11. Weapons & Ammunition (4/7)",
+            "11. Weapons & Ammunition (5/7)",
+            "11. Weapons & Ammunition (6/7)",
+            "11. Weapons & Ammunition (7/7)",
         ],
         "elements": {
             "qs_h1": "Getting & Using the Machine",
             "qs_b1": (
-                "Dr. Jackson brings a Packaging Machine on his first visit; if missed, it restocks randomly at his shop.\n\n"
-                "Load loose goods into Input on the left, press Pack once a batch is ready, and take finished packs from Output on the right. "
-                "Packs can be sold whole, opened for loose items, or dragged onto targets to use materials one at a time.\n\n"
-                "Use the right tabs to switch chapters and bottom arrows to turn pages."
+                "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, check his shop for restocks.\n\nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item can start a fixed-count sealed pack.\n\nSell packs whole, open them or drag material packs onto compatible targets. Use the tabs for chapters and arrows for pages."
             ),
             "qs_h2": "Fixed & Mixed Packing",
             "qs_b2": (
                 "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
             ),
-            "qs_h3": "Container Input & Crafting",
+            "qs_h3": "Expansion, Input & Crafting",
             "qs_b3": (
-                "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; "
-                "emptied source containers are cleared automatically.\n\n"
-                "Six standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots."
+                "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.\n\nLoad water tablets or test strips in their containers. Empties are removed. Six filters make one indivisible Large Water Filter that fits a filter slot."
             ),
             "st_intro": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.",
             "st_op_h": "Controls",
@@ -236,7 +229,7 @@ GUIDE_TRANSLATIONS = {
                 "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.\nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest."
             ),
             "st_2": "· Discard Empty Packs (On)",
-            "st_2b": "Empty sealed packs are removed automatically. If the window is open, they remain until it closes.\nThis setting only affects container packs, such as lottery ticket packs.",
+            "st_2b": "Turn off to keep empty packs, including sealed ones, after taking or using the last item. Refill them later.",
             "st_opt_h": "Performance Options",
             "st_3": "· Sealed Packs",
             "st_3b": "Recipes that support sealing always produce sealed packs. Refill partial packs in Output or drop items onto them. Fill with Same Size restricts grid refills to the same item and size. Eligible old regular packs are converted when loading a save.",
@@ -296,7 +289,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. Water Supplies (5)",
             "toc_lbl_sec_medical": "9. Medical (23)",
             "toc_lbl_sec_industrial": "10. Industrial Materials (17)",
-            "toc_lbl_sec_weapons": "11. Weapons & Ammunition (28)",
+            "toc_lbl_sec_weapons": "11. Weapons & Ammunition (35)",
             "orig_txt": (
                 "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n"
                 "· Coffee: Select it in the Chem Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n"
@@ -363,30 +356,26 @@ GUIDE_TRANSLATIONS = {
             "10. Industrie (2/4)",
             "10. Industrie (3/4)",
             "10. Industrie (4/4)",
-            "11. Armes et munitions (1/6)",
-            "11. Armes et munitions (2/6)",
-            "11. Armes et munitions (3/6)",
-            "11. Armes et munitions (4/6)",
-            "11. Armes et munitions (5/6)",
-            "11. Armes et munitions (6/6)",
+            "11. Armes et munitions (1/7)",
+            "11. Armes et munitions (2/7)",
+            "11. Armes et munitions (3/7)",
+            "11. Armes et munitions (4/7)",
+            "11. Armes et munitions (5/7)",
+            "11. Armes et munitions (6/7)",
+            "11. Armes et munitions (7/7)",
         ],
         "elements": {
             "qs_h1": "Obtenir et utiliser la machine",
             "qs_b1": (
-                "Le Pr Jackson apporte une machine d'emballage lors de sa première visite ; sinon, elle réapparaît aléatoirement dans sa boutique.\n\n"
-                "Placez les articles dans Entrée à gauche, cliquez sur Emballer, puis récupérez les colis en Sortie à droite. "
-                "Vendez-les entiers, ouvrez-les ou glissez un colis sur une cible pour consommer ses pièces une par une.\n\n"
-                "Utilisez les onglets à droite pour changer de chapitre et les flèches en bas pour tourner les pages."
+                "Le Dr Jackson apporte une emballeuse à sa première visite. Sinon, surveillez les arrivages de sa boutique.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Désactivez « Sortie des colis pleins » pour commencer un colis scellé à quantité fixe avec un seul article.\n\nVendez, ouvrez ou utilisez les colis sur une cible compatible. Onglets pour les chapitres, flèches pour les pages."
             ),
             "qs_h2": "Quantité fixe et assortiments",
             "qs_b2": (
                 "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots."
             ),
-            "qs_h3": "Contenants et assemblage",
+            "qs_h3": "Extension, dépôt et assemblage",
             "qs_b3": (
-                "Les tablettes assainissantes et bandelettes de test peuvent entrer avec leur flacon ou boîte d'origine ; "
-                "les contenants vidés sont détruits automatiquement.\n\n"
-                "6 filtres à eau forment un Grand filtre à eau indémontable, prêt à insérer."
+                "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Six filtres donnent un grand filtre indivisible à insérer dans un logement."
             ),
             "st_intro": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer.",
             "st_op_h": "Commandes",
@@ -395,7 +384,7 @@ GUIDE_TRANSLATIONS = {
                 "Par défaut, le double-clic ouvre un colis scellé pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace."
             ),
             "st_2": "· Détruire les colis vides (Activé)",
-            "st_2b": "Un colis scellé vidé est supprimé automatiquement ; fenêtre ouverte, il reste jusqu’à sa fermeture.\nCe réglage ne concerne que les colis conteneurs, comme ceux de billets de loterie.",
+            "st_2b": "Désactivez cette option pour garder les colis vides, même scellés, après retrait ou utilisation du dernier article.",
             "st_opt_h": "Performances",
             "st_3": "· Colis scellés",
             "st_3b": "Les recettes scellables produisent toujours des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite au même article et à la même taille. Les anciens colis ordinaires compatibles sont convertis au chargement.",
@@ -455,7 +444,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. Traitement de l'eau (5)",
             "toc_lbl_sec_medical": "9. Médical (23)",
             "toc_lbl_sec_industrial": "10. Industrie (17)",
-            "toc_lbl_sec_weapons": "11. Armes et munitions (28)",
+            "toc_lbl_sec_weapons": "11. Armes et munitions (35)",
             "orig_txt": (
                 "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n"
                 "· Café : sélectionnez-le au poste de finition puis cliquez sur Atelier. Mélange humide : 5 eau / 3 caféine (200 mL).\n"
@@ -522,30 +511,26 @@ GUIDE_TRANSLATIONS = {
             "10. Industrie (2/4)",
             "10. Industrie (3/4)",
             "10. Industrie (4/4)",
-            "11. Waffen und Munition (1/6)",
-            "11. Waffen und Munition (2/6)",
-            "11. Waffen und Munition (3/6)",
-            "11. Waffen und Munition (4/6)",
-            "11. Waffen und Munition (5/6)",
-            "11. Waffen und Munition (6/6)",
+            "11. Waffen und Munition (1/7)",
+            "11. Waffen und Munition (2/7)",
+            "11. Waffen und Munition (3/7)",
+            "11. Waffen und Munition (4/7)",
+            "11. Waffen und Munition (5/7)",
+            "11. Waffen und Munition (6/7)",
+            "11. Waffen und Munition (7/7)",
         ],
         "elements": {
             "qs_h1": "Beschaffung & Bedienung",
             "qs_b1": (
-                "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit; sonst erscheint sie zufällig in seinem Laden.\n\n"
-                "Lege Waren links in Eingabe, klicke auf Verpacken und entnimm Pakete rechts aus Ausgabe. "
-                "Pakete lassen sich ganz verkaufen, öffnen oder zum Einzelverbrauch auf Ziele ziehen.\n\n"
-                "Rechts wechselst du Kapitel, unten blätterst du."
+                "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Später kann sie in seinem Laden auftauchen.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht bei versiegelten Paketen mit fester Stückzahl ein Stück.\n\nPakete verkaufen, öffnen oder auf passende Ziele ziehen. Reiter wechseln Kapitel, Pfeile die Seite."
             ),
             "qs_h2": "Feste Menge & Mischpakete",
             "qs_b2": (
                 "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nPakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n\nEin Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren."
             ),
-            "qs_h3": "Behälter & Kombination",
+            "qs_h3": "Ausbau, Eingabe & Herstellung",
             "qs_b3": (
-                "Wasserreinigungstabletten und Wasserteststreifen können samt Originalfläschchen oder Packung eingelegt werden; "
-                "leere Behälter verschwinden automatisch.\n\n"
-                "6 Wasserfilter ergeben einen nicht trennbaren Großen Wasserfilter für Filterplätze."
+                "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. 6 Filter ergeben einen unteilbaren großen Filter für den Filterplatz."
             ),
             "st_intro": "Esc → Optionen → Handwerkswerkstatt. Die Menüoptionen werden mit Übernehmen wirksam.",
             "st_op_h": "Steuerung",
@@ -554,7 +539,7 @@ GUIDE_TRANSLATIONS = {
                 "Standardmäßig öffnet ein Doppelklick ein versiegeltes Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz."
             ),
             "st_2": "· Leere Pakete entfernen (An)",
-            "st_2b": "Ein geleertes versiegeltes Paket wird automatisch entfernt; bei offenem Fenster bleibt es bis zum Schließen.\nDie Einstellung betrifft nur Behälterpakete, etwa Lospakete.",
+            "st_2b": "Ausschalten, um auch versiegelte Pakete nach Entnahme oder Verbrauch des letzten Stücks leer zu behalten.",
             "st_opt_h": "Leistungsoptionen",
             "st_3": "· Versiegelte Pakete",
             "st_3b": "Versiegelbare Rezepte ergeben immer versiegelte Pakete. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur gleiche Ware in gleicher Größe. Geeignete alte normale Pakete werden beim Laden umgewandelt.",
@@ -614,7 +599,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. Wasserbedarf (5)",
             "toc_lbl_sec_medical": "9. Medizin (23)",
             "toc_lbl_sec_industrial": "10. Industrie (17)",
-            "toc_lbl_sec_weapons": "11. Waffen und Munition (28)",
+            "toc_lbl_sec_weapons": "11. Waffen und Munition (35)",
             "orig_txt": (
                 "· Verpackungsmaschine: Von Dr. Jackson beim 1. Besuch; sonst zufällig in seinem Laden.\n"
                 "· Kaffee: Im Konfektionsmodul wählen und Werkstatt drücken. Nassmix: 5 Wasser : 3 Koffein (200 mL).\n"
@@ -681,29 +666,26 @@ GUIDE_TRANSLATIONS = {
             "10. 工業素材 (2/4)",
             "10. 工業素材 (3/4)",
             "10. 工業素材 (4/4)",
-            "11. 武器・弾薬 (1/6)",
-            "11. 武器・弾薬 (2/6)",
-            "11. 武器・弾薬 (3/6)",
-            "11. 武器・弾薬 (4/6)",
-            "11. 武器・弾薬 (5/6)",
-            "11. 武器・弾薬 (6/6)",
+            "11. 武器・弾薬 (1/7)",
+            "11. 武器・弾薬 (2/7)",
+            "11. 武器・弾薬 (3/7)",
+            "11. 武器・弾薬 (4/7)",
+            "11. 武器・弾薬 (5/7)",
+            "11. 武器・弾薬 (6/7)",
+            "11. 武器・弾薬 (7/7)",
         ],
         "elements": {
             "qs_h1": "入手と基本操作",
             "qs_b1": (
-                "ジャックソン博士が初回来店時に梱包機を持参します。逃した場合は博士の店にランダムで入荷します。\n\n"
-                "左の「投入」に品物を入れ、中央の「梱包」を押して右の「出力」から受け取ります。"
-                "パックは丸ごと販売・開封できるほか、素材パックは対象へドラッグして1個ずつ消費できます。\n\n"
-                "右タブで章を切り替え、下部矢印でページ送りします。"
+                "ジャクソン博士は初訪問時に梱包機を持参します。逃した場合は博士の店にランダムで並びます。\n\n左の「投入」に品物を入れ、「梱包」を押して右の「出力」から受け取ります。「満杯で出荷」をオフにすると、個数固定の密封パックも1個から作れます。\n\nパックは丸ごと売るか、開いて中身を取り出せます。素材パックは対応する対象へドラッグして使えます。右のタブで章を、下の矢印でページを切り替えます。"
             ),
             "qs_h2": "固定個数と混載梱包",
             "qs_b2": (
                 "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n\n生肉や切り身などのパックは使用マス数で容量を計算します。「満杯で出荷」を有効にすると90%以上で梱包します。\n\nネジ・ケーブル・印刷材は24個、電子部品・銃部品・金属くず・鉱石・ごみ・金属インゴットは12個です。"
             ),
-            "qs_h3": "容器ごと投入と合成",
+            "qs_h3": "拡張・投入・合成",
             "qs_b3": (
-                "浄水タブレットと水質試験紙は元の瓶や箱のまま投入でき、空になった元容器は自動消去されます。\n\n"
-                "通常のろ過器6個は分解不可の「大型ろ過器」1個に合成され、ろ過器スロットへそのまま装着できます。"
+                "通常モードでも、3Dプリンター用フィラメント1個と純度が「非常に高い」以上の金属インゴット1個を別々に本体へドラッグすると、両側に1行ずつ、最大5行追加できます。梱包だけなら「投入」に入れてください。\n\n浄水錠と水質試験紙は容器ごと投入でき、空容器は消えます。通常のフィルター6個で分解できない大型フィルターを作り、フィルター枠に直接装着できます。"
             ),
             "st_intro": "Esc → 設定 → 匠作工房。メニュー内の設定は「適用」で反映されます。",
             "st_op_h": "操作設定",
@@ -712,7 +694,7 @@ GUIDE_TRANSLATIONS = {
                 "初期設定では、ダブルクリックで密封パックを開き、1個ずつ出し入れできます。「起動する」は1個、「中身を抜く」はすべて取り出します。\n「一括展開」にするとダブルクリックで全展開します。入りきらない品はパックに残ります。"
             ),
             "st_2": "・空になったパックを自動破棄（初期オン）",
-            "st_2b": "空になった密封パックは自動で破棄されます。ウィンドウを開いている間は、閉じるまで残ります。\nこの設定は宝くじパックなど、容器のパックにだけ影響します。",
+            "st_2b": "オフにすると、最後の1個を取り出したり使い切ったりしても、密封パックを含む空の包装が残ります。",
             "st_opt_h": "最適化項目",
             "st_3": "・密封包装",
             "st_3b": "密封できるレシピは必ず密封パックになります。出力欄で補充でき、品をパックに重ねても入ります。「同じ規格で補充」では同じ品・同じ規格だけ補充します。対象となる以前の通常パックは読み込み時に変換されます。",
@@ -772,7 +754,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. 浄水用品（5）",
             "toc_lbl_sec_medical": "9. 医薬品・医療品（23）",
             "toc_lbl_sec_industrial": "10. 工業素材（17）",
-            "toc_lbl_sec_weapons": "11. 武器・弾薬 (28)",
+            "toc_lbl_sec_weapons": "11. 武器・弾薬 (35)",
             "orig_txt": (
                 "・梱包機：ジャックソン博士の初回訪問時に持参。逃すと店でランダム入荷。\n"
                 "・コーヒー：化学フィニッシャーで選択し「工房製作」。湿潤液対応、1杯200 mL（水5：カフェイン3）。\n"
@@ -839,30 +821,26 @@ GUIDE_TRANSLATIONS = {
             "10. Przemysłowe (2/4)",
             "10. Przemysłowe (3/4)",
             "10. Przemysłowe (4/4)",
-            "11. Broń i amunicja (1/6)",
-            "11. Broń i amunicja (2/6)",
-            "11. Broń i amunicja (3/6)",
-            "11. Broń i amunicja (4/6)",
-            "11. Broń i amunicja (5/6)",
-            "11. Broń i amunicja (6/6)",
+            "11. Broń i amunicja (1/7)",
+            "11. Broń i amunicja (2/7)",
+            "11. Broń i amunicja (3/7)",
+            "11. Broń i amunicja (4/7)",
+            "11. Broń i amunicja (5/7)",
+            "11. Broń i amunicja (6/7)",
+            "11. Broń i amunicja (7/7)",
         ],
         "elements": {
             "qs_h1": "Zdobywanie i obsługa",
             "qs_b1": (
-                "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie; później pojawia się losowo w jego sklepie.\n\n"
-                "Włóż towar na Wejście po lewej, kliknij Pakuj i odbierz paczki z Wyjścia po prawej. "
-                "Paczki można sprzedać w całości, otworzyć lub przeciągać na cele, aby zużywać po sztuce.\n\n"
-                "Zakładki po prawej zmieniają rozdział, strzałki na dole przewijają strony."
+                "Dr Jackson przynosi pakowarkę przy pierwszej wizycie. Później może pojawić się w jego sklepie.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Wyłącz „Wydawaj pełne paczki”, aby zacząć zamkniętą paczkę o stałej liczbie sztuk od jednej sztuki.\n\nPaczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Zakładki zmieniają rozdział, strzałki stronę."
             ),
             "qs_h2": "Stała liczba i mieszane paczki",
             "qs_b2": (
                 "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
             ),
-            "qs_h3": "Pojemniki i łączenie",
+            "qs_h3": "Rozbudowa, wkład i łączenie",
             "qs_b3": (
-                "Tabletki do uzdatniania wody i papierki wskaźnikowe można wkładać razem z fiolką lub pudełkiem; "
-                "opróżnione opakowania znikają automatycznie.\n\n"
-                "6 filtrów do wody łączy się w nierozbieralny Duży filtr do wody gotowy do montażu."
+                "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach. Puste znikną. Z 6 filtrów powstaje niepodzielny duży filtr pasujący do gniazda."
             ),
             "st_intro": "Esc → Opcje → Warsztat Rzemieślniczy. Opcje menu działają po wybraniu Zastosuj.",
             "st_op_h": "Obsługa",
@@ -871,7 +849,7 @@ GUIDE_TRANSLATIONS = {
                 "Domyślnie dwuklik otwiera zapieczętowaną paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce."
             ),
             "st_2": "· Usuwaj puste paczki (Wł.)",
-            "st_2b": "Opróżniona zapieczętowana paczka znika sama; przy otwartym oknie zostaje do jego zamknięcia.\nTo ustawienie dotyczy tylko paczek-pojemników, np. z losami.",
+            "st_2b": "Wyłącz, by zachować puste paczki, także zapieczętowane, po wyjęciu lub zużyciu ostatniej sztuki.",
             "st_opt_h": "Wydajność",
             "st_3": "· Zapieczętowane paczki",
             "st_3b": "Receptury z pieczętowaniem zawsze dają zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko ten sam przedmiot i rozmiar. Pasujące stare zwykłe paczki są zamieniane po wczytaniu.",
@@ -931,7 +909,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. Uzdatnianie wody (5)",
             "toc_lbl_sec_medical": "9. Medyczne (23)",
             "toc_lbl_sec_industrial": "10. Przemysłowe (17)",
-            "toc_lbl_sec_weapons": "11. Broń i amunicja (28)",
+            "toc_lbl_sec_weapons": "11. Broń i amunicja (35)",
             "orig_txt": (
                 "· Maszyna pakująca: przynosi dr Jackson przy 1. wizycie; potem losowo w jego sklepie.\n"
                 "· Kawa: wybierz w wykańczaczu chemicznym i kliknij Warsztat. Mokry miks: 5 wody : 3 kofeiny (200 mL).\n"
@@ -998,30 +976,26 @@ GUIDE_TRANSLATIONS = {
             "10. Промматериалы (2/4)",
             "10. Промматериалы (3/4)",
             "10. Промматериалы (4/4)",
-            "11. Оружие и боеприпасы (1/6)",
-            "11. Оружие и боеприпасы (2/6)",
-            "11. Оружие и боеприпасы (3/6)",
-            "11. Оружие и боеприпасы (4/6)",
-            "11. Оружие и боеприпасы (5/6)",
-            "11. Оружие и боеприпасы (6/6)",
+            "11. Оружие и боеприпасы (1/7)",
+            "11. Оружие и боеприпасы (2/7)",
+            "11. Оружие и боеприпасы (3/7)",
+            "11. Оружие и боеприпасы (4/7)",
+            "11. Оружие и боеприпасы (5/7)",
+            "11. Оружие и боеприпасы (6/7)",
+            "11. Оружие и боеприпасы (7/7)",
         ],
         "elements": {
             "qs_h1": "Получение и работа",
             "qs_b1": (
-                "Доктор Джексон приносит упаковочную машину в первый визит; если пропустить, она появится случайно в его лавке.\n\n"
-                "Загрузите товары слева («Загрузка»), нажмите «Упаковать» и заберите справа («Выход»). "
-                "Упаковку можно продать целиком, открыть или перетащить на цель для поштучного расхода.\n\n"
-                "Вкладки справа меняют раздел, стрелки внизу листают страницы."
+                "Доктор Джексон принесёт упаковщик при первом визите. Позже он может появиться в его магазине.\n\nПоложите товар в «Загрузку», нажмите «Упаковать» и заберите его из «Выхода». Отключите «Выдача полных упаковок», чтобы начать запечатанную упаковку с фиксированным количеством с одной штуки.\n\nУпаковки можно продать, открыть или перетащить на подходящую цель. Вкладки меняют главу, стрелки — страницу."
             ),
             "qs_h2": "Фиксированный счёт и сборка",
             "qs_b2": (
                 "В коробке 9 порций икры одного вида, оплодотворённой или нет. В ведре 9 цветоягод, в кучке 6 рыбных отходов.\n\nУпаковки с мясом, филе и подобным считают занятые клетки. При «Выдаче полных упаковок» нужно 90% заполнения.\n\nУпаковка вмещает 24 винта, провода или печатных материала либо 12 электронных деталей, деталей оружия, металлолома, руды, мусора или слитков."
             ),
-            "qs_h3": "Тара и объединение",
+            "qs_h3": "Расширение, загрузка и сборка",
             "qs_b3": (
-                "Таблетки для очистки воды и тест-полоски можно загружать прямо в штатных флаконах и пачках; "
-                "опустевшая тара удаляется сама.\n\n"
-                "6 фильтров для воды собираются в неразборный Большой фильтр, готовый к установке."
+                "В обычном режиме перетащите на машину по отдельности нить для 3D-печати и слиток очень высокой чистоты или выше. Каждая пара добавляет ряд с обеих сторон, до 5 рядов. Для упаковки используйте «Загрузку».\n\nТаблетки и тест-полоски можно класть в таре. Пустая тара исчезнет. Из 6 фильтров выйдет неделимый большой фильтр для слота."
             ),
             "st_intro": "Esc → Настройки → Ремесленная мастерская. Настройки меню вступают в силу после «Применить».",
             "st_op_h": "Управление",
@@ -1030,7 +1004,7 @@ GUIDE_TRANSLATIONS = {
                 "По умолчанию двойной щелчок открывает запечатанную упаковку, чтобы доставать и добавлять предметы. «Активировать» достаёт один, «Разгрузить» — все.\nПри «Распаковать» двойной щелчок достаёт всё. Что не поместилось, остаётся внутри."
             ),
             "st_2": "· Удалять пустые упаковки (Вкл.)",
-            "st_2b": "Опустевшая запечатанная упаковка удаляется сама; при открытом окне — после его закрытия.\nНастройка влияет только на упаковки-контейнеры, например с лотерейными билетами.",
+            "st_2b": "Отключите, чтобы пустые упаковки, в том числе запечатанные, оставались после изъятия или расхода последнего предмета.",
             "st_opt_h": "Оптимизация",
             "st_3": "· Запечатанные упаковки",
             "st_3b": "Рецепты с запечатыванием всегда дают запечатанные упаковки. Пополняйте неполные на выходе или перетаскивайте предметы на них. «Дополнять тем же размером» берёт только тот же предмет того же размера. Подходящие старые обычные упаковки преобразуются при загрузке.",
@@ -1090,7 +1064,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. Очистка воды (5)",
             "toc_lbl_sec_medical": "9. Медицина (23)",
             "toc_lbl_sec_industrial": "10. Промматериалы (17)",
-            "toc_lbl_sec_weapons": "11. Оружие и боеприпасы (28)",
+            "toc_lbl_sec_weapons": "11. Оружие и боеприпасы (35)",
             "orig_txt": (
                 "· Упаковочная машина: приносит доктор Джексон в 1-й визит; иначе случайно в его лавке.\n"
                 "· Кофе: выберите в упаковщике химпродукции → «Мастерская». Жидкая смесь: 5 воды : 3 кофеина (200 мл).\n"
@@ -1157,30 +1131,26 @@ GUIDE_TRANSLATIONS = {
             "10. Industria (2/4)",
             "10. Industria (3/4)",
             "10. Industria (4/4)",
-            "11. Armas y munición (1/6)",
-            "11. Armas y munición (2/6)",
-            "11. Armas y munición (3/6)",
-            "11. Armas y munición (4/6)",
-            "11. Armas y munición (5/6)",
-            "11. Armas y munición (6/6)",
+            "11. Armas y munición (1/7)",
+            "11. Armas y munición (2/7)",
+            "11. Armas y munición (3/7)",
+            "11. Armas y munición (4/7)",
+            "11. Armas y munición (5/7)",
+            "11. Armas y munición (6/7)",
+            "11. Armas y munición (7/7)",
         ],
         "elements": {
             "qs_h1": "Cómo conseguirla y usarla",
             "qs_b1": (
-                "El Dr. Jackson trae una empaquetadora en su primera visita; si la pierdes, reaparece al azar en su tienda.\n\n"
-                "Carga artículos en Entrada a la izquierda, pulsa Empaquetar y recoge los paquetes en Salida a la derecha. "
-                "Puedes venderlos enteros, abrirlos o arrastrarlos sobre objetivos para usar piezas una a una.\n\n"
-                "Usa las pestañas derechas para cambiar de capítulo y las flechas abajo para pasar página."
+                "El Dr. Jackson trae la empaquetadora en su primera visita. Después puede aparecer en su tienda.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Desactiva «Salida de paquetes llenos» para iniciar un paquete sellado de cantidad fija con un solo artículo.\n\nVende los paquetes, ábrelos o arrástralos a un destino compatible. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
             ),
             "qs_h2": "Cantidad fija y mezcla",
             "qs_b2": (
                 "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
             ),
-            "qs_h3": "Recipientes y combinación",
+            "qs_h3": "Ampliación, entrada y combinación",
             "qs_b3": (
-                "Las pastillas potabilizadoras y tiras reactivas pueden cargarse dentro de sus frascos o cajas; "
-                "los envases vacíos se limpian solos.\n\n"
-                "6 filtros de agua forman un Filtro de agua grande inseparable, listo para ranuras de filtro."
+                "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Con 6 filtros se obtiene un filtro grande indivisible para la ranura."
             ),
             "st_intro": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar.",
             "st_op_h": "Controles",
@@ -1189,7 +1159,7 @@ GUIDE_TRANSLATIONS = {
                 "Por defecto, el doble clic abre un paquete sellado para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto."
             ),
             "st_2": "· Descartar paquetes vacíos (Sí)",
-            "st_2b": "Un paquete sellado vacío se elimina solo; con la ventana abierta, permanece hasta cerrarla.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería.",
+            "st_2b": "Desactiva esta opción para conservar los paquetes vacíos, incluso los sellados, al retirar o usar el último artículo.",
             "st_opt_h": "Rendimiento",
             "st_3": "· Paquetes sellados",
             "st_3b": "Las recetas que admiten sellado siempre dan paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite el mismo artículo y tamaño. Los paquetes normales antiguos compatibles se convierten al cargar.",
@@ -1249,7 +1219,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. Agua (5)",
             "toc_lbl_sec_medical": "9. Medicina (23)",
             "toc_lbl_sec_industrial": "10. Industria (17)",
-            "toc_lbl_sec_weapons": "11. Armas y munición (28)",
+            "toc_lbl_sec_weapons": "11. Armas y munición (35)",
             "orig_txt": (
                 "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n"
                 "· Café: elígelo en la estación de acabado y pulsa Taller. Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n"

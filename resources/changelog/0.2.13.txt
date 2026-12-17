@@ -1,0 +1,17 @@
+[h2]0.2.13[/h2]
+[list]
+[*]更新 8 种酒筐和酒盒的贴图，占格从 5×5 缩至 4×5，每箱仍装 12 瓶。
+[*]在化学制剂机上制作联装奥克莫吸时，成品优先竖放。空的输出区可以并排放下两包。
+[*]修复关闭「取空后销毁包装」后，取完或用完内货仍会销毁密封包的问题。
+[*]修复浆果等物品装包后品质或图像可能改变的问题。更新前已丢失的属性无法补回。
+[*]减少鼠标悬停时重复计算包内容器价值造成的卡顿。
+[/list]
+
+[h2]English[/h2]
+[list]
+[*]Updated the artwork for eight wine crates and boxes. They now take up 4×5 slots instead of 5×5 and still hold 12 bottles each.
+[*]The Chemical Finisher now places Nomore injector packs upright when possible. Two packs fit side by side in an empty output tray.
+[*]Fixed sealed packs disappearing when the last item was removed or used with Discard Empty Packs turned off.
+[*]Fixed an issue that could change the quality or appearance of berries and other packed items. Previously lost attributes cannot be recovered.
+[*]Reduced hover lag by avoiding repeated price calculations for containers inside packs.
+[/list]

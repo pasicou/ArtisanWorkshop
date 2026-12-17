@@ -275,6 +275,34 @@
       "text": "Pro Medical Supplies (Common)"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "Flashbang Bag"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "Smoke Grenade Bag"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "Liberator Pouch"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "Meridian Pistol Case"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "Large Meridian Gun Case"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "Vintage Leather Revolver Case"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "Handmade Canvas Pistol Bag"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "10mm Ammo Box"
     },

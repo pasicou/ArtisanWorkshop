@@ -1536,6 +1536,13 @@ STRINGS = {
 # Official-aligned pack names for all 70 active recipes in packaging.tsv
 # Keyed by output_id (resolved from TSV: col[9] or f"artisan_workshop_{input}_pack")
 PACK_NAMES = {
+    "artisan_workshop_flashbang_grenade_pack": {"zh-cn": "闪光弹帆布袋", "en-us": "Flashbang Bag", "fr": "Sac de grenades flash", "de": "Blendgranatentasche", "ja": "閃光弾用帆布袋", "pl": "Torba na granaty błyskowe", "ru": "Сумка для светошумовых гранат", "es": "Bolsa de granadas cegadoras"},
+    "artisan_workshop_smoke_grenade_pack": {"zh-cn": "烟雾弹帆布袋", "en-us": "Smoke Grenade Bag", "fr": "Sac de grenades fumigènes", "de": "Rauchgranatentasche", "ja": "煙幕弾用帆布袋", "pl": "Torba na granaty dymne", "ru": "Сумка для дымовых гранат", "es": "Bolsa de granadas de humo"},
+    "artisan_workshop_printed_gun_pack": {"zh-cn": "“解放者”卡头袋", "en-us": "Liberator Pouch", "fr": "Étui Liberator", "de": "Liberator-Hülle", "ja": "リベレーター用袋", "pl": "Pokrowiec na Liberatora", "ru": "Пакет для «Освободителя»", "es": "Funda del Liberator"},
+    "artisan_workshop_glock_receiver_pack": {"zh-cn": "子午线防震手枪箱", "en-us": "Meridian Pistol Case", "fr": "Mallette pour pistolet Meridian", "de": "Meridian-Pistolenkoffer", "ja": "メリディアン製耐衝撃ピストルケース", "pl": "Walizka na pistolet Meridian", "ru": "Кейс для пистолета Meridian", "es": "Maletín para pistola Meridian"},
+    "artisan_workshop_smg_pack": {"zh-cn": "子午线防震大型枪械箱", "en-us": "Large Meridian Gun Case", "fr": "Grande mallette Meridian", "de": "Großer Meridian-Waffenkoffer", "ja": "メリディアン製大型耐衝撃ガンケース", "pl": "Duża walizka na broń Meridian", "ru": "Большой оружейный кейс Meridian", "es": "Maletín grande para armas Meridian"},
+    "artisan_workshop_revolver_pack": {"zh-cn": "复古皮革手枪箱", "en-us": "Vintage Leather Revolver Case", "fr": "Étui en cuir rétro", "de": "Vintage-Lederkoffer für Revolver", "ja": "レトロな革製リボルバーケース", "pl": "Skórzany futerał na rewolwer retro", "ru": "Винтажный кожаный футляр для револьвера", "es": "Estuche de cuero clásico para revólver"},
+    "artisan_workshop_handmade_pistol_pack": {"zh-cn": "自制帆布手枪袋", "en-us": "Handmade Canvas Pistol Bag", "fr": "Sac à pistolet en toile fait main", "de": "Handgenähte Segeltuchtasche für Pistolen", "ja": "手製の帆布ピストル袋", "pl": "Domowa płócienna torba na pistolety", "ru": "Самодельная холщовая сумка для пистолетов", "es": "Bolsa artesanal de lona para pistolas"},
     "artisan_workshop_pack_condom_pack": {
         "zh-cn": "盒装瑞克斯避孕套", "en-us": "Box of Rex Condoms",
         "fr": "Boîte de préservatifs Rex", "de": "Schachtel Rex-Kondome",

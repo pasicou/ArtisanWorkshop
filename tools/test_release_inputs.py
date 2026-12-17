@@ -73,7 +73,10 @@ def check_packaging(table: Path) -> None:
             if status == "retired":
                 old_boxes[output or default_id] = (int(width), int(height))
             elif alternates and not mode and item != "blank_keycard":
-                raise ValueError("alternate inputs require a grid recipe or keycard wallet")
+                if quantity != 4 or (item, alternates) not in {
+                    ("smg", "shotgun"), ("handmade_pistol", "heavy_handmade_pistol")
+                }:
+                    raise ValueError("invalid fixed-count mixed recipe")
             if item == "blank_keycard" and (quantity != 6 or not alternates):
                 raise ValueError("invalid six-card wallet")
             output = output or default_id

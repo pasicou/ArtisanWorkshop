@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Dr. Jackson brings a Packaging Machine on his first visit; if missed, it restocks randomly at his shop.\n\nLoad loose goods into Input on the left, press Pack once a batch is ready, and take finished packs from Output on the right. Packs can be sold whole, opened for loose items, or dragged onto targets to use materials one at a time.\n\nUse the right tabs to switch chapters and bottom arrows to turn pages."
+      "text": "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, check his shop for restocks.\n\nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item can start a fixed-count sealed pack.\n\nSell packs whole, open them or drag material packs onto compatible targets. Use the tabs for chapters and arrows for pages."
     },
     {
       "key": "guide.title.qs_h2",
@@ -60,11 +60,11 @@
     },
     {
       "key": "guide.text.qs_h3",
-      "text": "Container Input & Crafting"
+      "text": "Expansion, Input & Crafting"
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; emptied source containers are cleared automatically.\n\nSix standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots."
+      "text": "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.\n\nLoad water tablets or test strips in their containers. Empties are removed. Six filters make one indivisible Large Water Filter that fits a filter slot."
     },
     {
       "key": "guide.title.st_intro",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Empty sealed packs are removed automatically. If the window is open, they remain until it closes.\nThis setting only affects container packs, such as lottery ticket packs."
+      "text": "Turn off to keep empty packs, including sealed ones, after taking or using the last item. Refill them later."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Weapons & Ammunition (28)"
+      "text": "11. Weapons & Ammunition (35)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -384,15 +384,15 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Weapons & Ammunition (1/6)"
+      "text": "11. Weapons & Ammunition (1/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Weapons & Ammunition (2/6)"
+      "text": "11. Weapons & Ammunition (2/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Weapons & Ammunition (3/6)"
+      "text": "11. Weapons & Ammunition (3/7)"
     },
     {
       "key": "guide.text.mix_mag_10mm",
@@ -412,15 +412,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Weapons & Ammunition (4/6)"
+      "text": "11. Weapons & Ammunition (4/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p5_img",
-      "text": "11. Weapons & Ammunition (5/6)"
+      "text": "11. Weapons & Ammunition (5/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p6_img",
-      "text": "11. Weapons & Ammunition (6/6)"
+      "text": "11. Weapons & Ammunition (6/7)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p7_img",
+      "text": "11. Weapons & Ammunition (7/7)"
     }
   ]
 }

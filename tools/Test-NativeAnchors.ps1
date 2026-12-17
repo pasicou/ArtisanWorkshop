@@ -331,6 +331,8 @@ try {
     $select = (Get-NativeMethod ($native.GetType('ItemSelectHandler')) OnEventUpdate).Body.Instructions
     Confirm-Anchor (@(Find-Calls $select 'ItemBehaviourManager::TargetTooltip' -Signature 'GameItem,GameItem').Count -eq 1) 'selected upgrade material tooltip route'
 
+    $mayMod = Get-NativeMethod ($native.GetType('GunModHelper')) MayModGun -Signature 'GameItem'
+    Confirm-Anchor ($mayMod.IsStatic -and $mayMod.ReturnType.FullName -eq 'System.Boolean') 'packed firearm modification guard'
     $wine = $native.GetType('WineHelper')
     $bottle = Get-NativeMethod ($native.GetType('WineDirectory')) WineBottle -Signature ''
     Confirm-Anchor (@(Find-Calls $bottle.Body.Instructions 'WineHelper::InitWineBottle').Count -eq 1) 'wine bottle initialization'

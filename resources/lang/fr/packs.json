@@ -275,6 +275,34 @@
       "text": "Matériel médical pro (courant)"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "Sac de grenades flash"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "Sac de grenades fumigènes"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "Étui Liberator"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "Mallette pour pistolet Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "Grande mallette Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "Étui en cuir rétro"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "Sac à pistolet en toile fait main"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "Boîte de munitions de 10 mm"
     },

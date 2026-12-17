@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit; sonst erscheint sie zufällig in seinem Laden.\n\nLege Waren links in Eingabe, klicke auf Verpacken und entnimm Pakete rechts aus Ausgabe. Pakete lassen sich ganz verkaufen, öffnen oder zum Einzelverbrauch auf Ziele ziehen.\n\nRechts wechselst du Kapitel, unten blätterst du."
+      "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Später kann sie in seinem Laden auftauchen.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht bei versiegelten Paketen mit fester Stückzahl ein Stück.\n\nPakete verkaufen, öffnen oder auf passende Ziele ziehen. Reiter wechseln Kapitel, Pfeile die Seite."
     },
     {
       "key": "guide.title.qs_h2",
@@ -60,11 +60,11 @@
     },
     {
       "key": "guide.text.qs_h3",
-      "text": "Behälter & Kombination"
+      "text": "Ausbau, Eingabe & Herstellung"
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Wasserreinigungstabletten und Wasserteststreifen können samt Originalfläschchen oder Packung eingelegt werden; leere Behälter verschwinden automatisch.\n\n6 Wasserfilter ergeben einen nicht trennbaren Großen Wasserfilter für Filterplätze."
+      "text": "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. 6 Filter ergeben einen unteilbaren großen Filter für den Filterplatz."
     },
     {
       "key": "guide.title.st_intro",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Ein geleertes versiegeltes Paket wird automatisch entfernt; bei offenem Fenster bleibt es bis zum Schließen.\nDie Einstellung betrifft nur Behälterpakete, etwa Lospakete."
+      "text": "Ausschalten, um auch versiegelte Pakete nach Entnahme oder Verbrauch des letzten Stücks leer zu behalten."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Waffen und Munition (28)"
+      "text": "11. Waffen und Munition (35)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -384,15 +384,15 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Waffen und Munition (1/6)"
+      "text": "11. Waffen und Munition (1/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Waffen und Munition (2/6)"
+      "text": "11. Waffen und Munition (2/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Waffen und Munition (3/6)"
+      "text": "11. Waffen und Munition (3/7)"
     },
     {
       "key": "guide.text.mix_mag_10mm",
@@ -412,15 +412,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Waffen und Munition (4/6)"
+      "text": "11. Waffen und Munition (4/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p5_img",
-      "text": "11. Waffen und Munition (5/6)"
+      "text": "11. Waffen und Munition (5/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p6_img",
-      "text": "11. Waffen und Munition (6/6)"
+      "text": "11. Waffen und Munition (6/7)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p7_img",
+      "text": "11. Waffen und Munition (7/7)"
     }
   ]
 }

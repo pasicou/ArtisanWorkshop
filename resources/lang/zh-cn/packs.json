@@ -275,6 +275,34 @@
       "text": "专业医疗用品（普通）"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "闪光弹帆布袋"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "烟雾弹帆布袋"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "“解放者”卡头袋"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "子午线防震手枪箱"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "子午线防震大型枪械箱"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "复古皮革手枪箱"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "自制帆布手枪袋"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "10毫米弹药箱"
     },

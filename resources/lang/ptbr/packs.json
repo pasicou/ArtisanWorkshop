@@ -275,6 +275,34 @@
       "text": "Suprimentos Médicos Pro (Comuns)"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "Bolsa de granadas de luz"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "Bolsa de granadas de fumaça"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "Embalagem da Liberator"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "Maleta de pistola Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "Maleta grande de armas Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "Estojo de couro vintage para revólver"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "Bolsa artesanal de lona para pistolas"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "Caixa de Munição 10mm"
     },

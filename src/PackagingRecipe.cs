@@ -49,6 +49,9 @@ namespace ArtisanWorkshop
         internal readonly int Count;
         internal readonly int Width;
         internal readonly int Height;
+        internal bool RequiresBareGun => InputId == "printed_gun" || InputId == "glock_receiver" ||
+            InputId == "smg" || InputId == "revolver" || InputId == "handmade_pistol";
+
         internal bool UsesGridPacking => packingMode.Length != 0;
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
@@ -242,8 +245,11 @@ namespace ArtisanWorkshop
                     int width = ReadSize(fields[6], number);
                     int height = ReadSize(fields[7], number);
                     string alternatives = fields.Length >= 13 ? fields[12] : "";
-                    if (status != "retired" && alternatives.Length != 0 && packingMode.Length == 0 && fields[1] != "blank_keycard")
-                        throw new FormatException("Alternate inputs require a grid recipe or keycard wallet on line " + number);
+                    bool mixedGuns = count == 4 && ((fields[1] == "smg" && alternatives == "shotgun") ||
+                        (fields[1] == "handmade_pistol" && alternatives == "heavy_handmade_pistol"));
+                    if (status != "retired" && alternatives.Length != 0 && packingMode.Length == 0 &&
+                        fields[1] != "blank_keycard" && !mixedGuns)
+                        throw new FormatException("Alternate inputs require a grid recipe, keycard wallet or matching gun case on line " + number);
                     if (fields[1] == "blank_keycard" && (count != 6 || alternatives.Length == 0))
                         throw new FormatException("Invalid six-card wallet on line " + number);
 
@@ -312,11 +318,14 @@ namespace ArtisanWorkshop
                 WaterHelper.GetTotalVolume(item) == 0 && GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
         }
 
+        internal bool AcceptsIdentifier(string id) => id == InputId || Array.IndexOf(alternateInputs, id) >= 0;
+
         internal bool Matches(GameItem item)
         {
-            if (item == null || item.IsTag(NotForResale) ||
-                (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0))
+            if (item == null || item.IsTag(NotForResale) || !AcceptsIdentifier(item.identifier))
                 return false;
+            // Native gun slots hold the installed mods as child items. Empty slots are not items.
+            if (RequiresBareGun) return GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
             if (InputId == "wine_bottle") return MatchesWine(item);
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
             if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");

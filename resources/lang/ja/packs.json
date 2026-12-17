@@ -275,6 +275,34 @@
       "text": "業務用医療用品（一般）"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "閃光弾用帆布袋"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "煙幕弾用帆布袋"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "リベレーター用袋"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "メリディアン製耐衝撃ピストルケース"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "メリディアン製大型耐衝撃ガンケース"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "レトロな革製リボルバーケース"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "手製の帆布ピストル袋"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "10mm弾薬箱"
     },

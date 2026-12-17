@@ -234,6 +234,9 @@ namespace ArtisanWorkshop
             {
                 BindPricingMethods();
                 patches.Patch(
+                    AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.MayModGun), new[] { typeof(GameItem) }),
+                    postfix: Hook(nameof(CheckPackedGun)));
+                patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
                     transpiler: Hook(nameof(ValueNestedSealedContents)));

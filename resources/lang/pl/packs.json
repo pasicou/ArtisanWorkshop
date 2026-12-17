@@ -275,6 +275,34 @@
       "text": "Profesjonalne środki medyczne (zwykłe)"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "Torba na granaty błyskowe"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "Torba na granaty dymne"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "Pokrowiec na Liberatora"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "Walizka na pistolet Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "Duża walizka na broń Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "Skórzany futerał na rewolwer retro"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "Domowa płócienna torba na pistolety"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "Pudełko amunicji 10 mm"
     },
