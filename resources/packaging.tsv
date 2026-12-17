@@ -1,14 +1,17 @@
-# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	legacy_grid	packing_mode
+# group	input	chinese	english	status	count	width	height	sprite	output	item_types	pack_chinese	alternate_inputs	packing_mode
 食品	galaxy_blend	繁星果糊	Galaxy Blend	active	6	6	4	galaxy_blend_pack		PROCESSED_FOOD,FOOD	罐装繁星果糊
 食品	processed_cheese	合成奶酪	Processed Cheese	active	6	6	4	processed_cheese_pack		FOOD,PROCESSED_FOOD	奶酪轮
 食品	processed_meat	“泥炭”合成肉	Processed Meat	active	6	6	4	processed_meat_pack	artisan_workshop_processed_meat_pack	FOOD,PROCESSED_FOOD	箱装“泥炭”合成肉
 食品	cat_bar	猫咪巧克力棒	Cat Bars	active	6	6	4	cat_bar_pack		TREAT,FOOD	盒装猫咪巧克力棒
 食品	li_eat_snackbar	轻食能量棒	Li-Eat Snackbars	active	6	6	3	li_eat_snackbar_pack		TREAT,FOOD	盒装轻食能量棒
 食品	beis_icecream	贝氏优质香草冰淇淋	Bei's Premium Vanilla Icecream	active	4	6	4	beis_icecream_pack		FOOD,TREAT	贝氏优质香草冰激凌家庭装
-食品	raw_meat	生肉（标准）	Raw Meat	active	6	6	6	raw_meat_pack	artisan_workshop_raw_meat_grid_pack	FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat	10x8
+食品	raw_meat	生肉（标准）	Raw Meat	active	6	6	6	raw_meat_pack	artisan_workshop_raw_meat_grid_pack	FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat	fresh_grid
+食品	raw_meat	生肉（标准）	Raw Meat	retired	6	10	8	raw_meat_pack		FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat
 食品	small_raw_meat	生肉（小）	Small Raw Meat	deferred						FOOD
-食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	6	6	fish_fillet_pack	artisan_workshop_large_fish_fillet_grid_pack	FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	12x8
-食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	4	4	eel_fillet_pack	artisan_workshop_eel_fillet_grid_pack	FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	8x4
+食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	6	6	fish_fillet_pack	artisan_workshop_large_fish_fillet_grid_pack	FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	fresh_grid
+食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	retired	6	12	8	fish_fillet_pack		FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet
+食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	4	4	eel_fillet_pack	artisan_workshop_eel_fillet_grid_pack	FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	fresh_grid
+食品	eel_fillet	鳗鱼肉片	Eel Fillets	retired	8	8	4	eel_fillet_pack		FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet
 食品	caviar	鱼子酱	Caviar	active	6	6	4	caviar_pack		FOOD,LUXURY_ITEM	精装鱼子酱
 食品	zerochew	一板零嚼	ZeroChew	active	8	4	2	zerochew_pack		FOOD,HOUSEHOLD_GOOD	一盒“零嚼”
 食品	fat_meat	动物脂肪	Animal Fat	active	6	6	4	fat_meat_pack		FOOD	五花肉
@@ -78,13 +81,13 @@
 武器与弹药	pipe_weapon	铅管	Lead Pipes	active	8	10	8	pipe_weapon_pack		WEAPON,MELEE_WEAPON,MAKESHIFT,JUNK	一捆水管
 武器与弹药	combat_knife	战斗匕首	Combat Knives	active	8	10	4	combat_knife_pack		WEAPON,MELEE_WEAPON	战斗匕首连鞘
 武器与弹药	combat_machete	战斗砍刀	Combat Machetes	active	6	9	6	combat_machete_pack		WEAPON,MELEE_WEAPON	战斗砍刀连鞘
-武器与弹药	kitchen_knife	厨刀	Kitchen Knife Rack	active		5	6	kitchen_knife_rack	artisan_workshop_kitchen_knife_rack	WEAPON,MELEE_WEAPON,HOUSEHOLD_GOOD	厨房刀架	kitchen_cleaver		grid
-武器与弹药	mag_10mm	10毫米弹匣	Attachment Case (Magazines)	active		10	2	gun_magazine_case	artisan_workshop_gun_magazine_case	GUN_MOD	配件匣（弹匣）	mag_10mm_high,mag_10mm_ext,mag_22,mag_22_high,mag_22_ext,mag_10mm_smg,mag_10mm_smg_high,mag_10mm_smg_box		grid
-武器与弹药	rds	红点瞄准镜	Attachment Case (Rail & Underbarrel)	active		4	5	gun_rail_case	artisan_workshop_gun_rail_case	GUN_MOD	配件匣（导轨与下挂）	rds_makeshift,laser,laser2,laser_toy,bipod,gl,grip		grid
-武器与弹药	stock	“守护者”枪托	Attachment Case (Stocks & Barrels)	active		4	5	gun_stock_barrel_case	artisan_workshop_gun_stock_barrel_case	GUN_MOD	配件匣（枪托与枪管）	short_stock,barrel,compensator,silencer,silencer2,silencer_makeshift		grid
-武器与弹药	internal_springs	高耐久内部弹簧组	Attachment Case (Special)	active		4	5	gun_special_case	artisan_workshop_gun_special_case	GUN_MOD	配件匣（特殊）	internal_springs_improved,trigger_group,match_barrel,pistol_switch,ammo_display,grip_gel		grid
+武器与弹药	kitchen_knife	厨刀	Kitchen Knife Rack	active		5	6	kitchen_knife_rack	artisan_workshop_kitchen_knife_rack	WEAPON,MELEE_WEAPON,HOUSEHOLD_GOOD	厨房刀架	kitchen_cleaver	grid
+武器与弹药	mag_10mm	10毫米弹匣	Attachment Case (Magazines)	active		10	2	gun_magazine_case	artisan_workshop_gun_magazine_case	GUN_MOD	配件匣（弹匣）	mag_10mm_high,mag_10mm_ext,mag_22,mag_22_high,mag_22_ext,mag_10mm_smg,mag_10mm_smg_high,mag_10mm_smg_box	grid
+武器与弹药	rds	红点瞄准镜	Attachment Case (Rail & Underbarrel)	active		4	5	gun_rail_case	artisan_workshop_gun_rail_case	GUN_MOD	配件匣（导轨与下挂）	rds_makeshift,laser,laser2,laser_toy,bipod,gl,grip	grid
+武器与弹药	stock	“守护者”枪托	Attachment Case (Stocks & Barrels)	active		4	5	gun_stock_barrel_case	artisan_workshop_gun_stock_barrel_case	GUN_MOD	配件匣（枪托与枪管）	short_stock,barrel,compensator,silencer,silencer2,silencer_makeshift	grid
+武器与弹药	internal_springs	高耐久内部弹簧组	Attachment Case (Special)	active		4	5	gun_special_case	artisan_workshop_gun_special_case	GUN_MOD	配件匣（特殊）	internal_springs_improved,trigger_group,match_barrel,pistol_switch,ammo_display,grip_gel	grid
 日用品	box_cutter	美工刀	Stationery Box	active	6	4	6	box_cutter_pack		WEAPON,MELEE_WEAPON,TOOL,HOUSEHOLD_GOOD	文具盒
-武器与弹药	stun_baton	眩晕警棍	Stun Security Case	active		6	5	stun_security_case	artisan_workshop_stun_security_case	WEAPON,MELEE_WEAPON	眩晕警备箱	tazer		grid
+武器与弹药	stun_baton	眩晕警棍	Stun Security Case	active		6	5	stun_security_case	artisan_workshop_stun_security_case	WEAPON,MELEE_WEAPON	眩晕警备箱	tazer	grid
 武器与弹药	crowbar	撬棍	“Double-Life”	active	8	6	8	crowbar_pack		TOOL,WEAPON,MELEE_WEAPON	“倍增期”
 种植与发酵原料	coffee_bean	咖啡豆	Coffee Beans	active	9	3	3	coffee_bean_pack		HOUSEHOLD_GOOD,SEED	袋装咖啡豆
 种植与发酵原料	nutrifruit_seed	营养果种子	Nutrifruit Seeds	active	9	3	3		nutrifruit_seed_packet	SEED
@@ -96,12 +99,13 @@
 种植与发酵原料	wine_yeast_red	合成酵母	Synthetic Yeast	active	6	3	4	wine_yeast_red_pack		HOUSEHOLD_GOOD	合成酵母包
 种植与发酵原料	wine_superyeast	超级酵母	Super Yeast	active	6	3	4	wine_superyeast_pack		HOUSEHOLD_GOOD	超级酵母包
 种植与发酵原料	wine_yeast	普通酵母	Yeast	active	6	3	4	wine_yeast_pack		HOUSEHOLD_GOOD	普通酵母包
-农产品	nutrifruit	营养果	Nutrifruit	active		6	6	nutrifruit_pack	artisan_workshop_nutrifruit_grid_pack	FOOD	一兜营养果			grid
-农产品	fillerweed	填料草	Fillerweed	active		6	6	fillerweed_pack	artisan_workshop_fillerweed_grid_pack	FOOD	大型填料草			grid
-农产品	kotton_fiber	韧绵纤维	Kotton Fiber	active		6	6	kotton_fiber_pack	artisan_workshop_kotton_fiber_grid_pack	MATERIAL	一袋韧绵			grid
-农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	active	18	6	6	hydroreed_filter_pack	artisan_workshop_hydroreed_filter_grid_pack	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
-农产品	meal_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇	dream_cap		food_grid
-农产品	dream_cap	梦帽菇	Dream Caps	active		6	6	dream_cap_pack	artisan_workshop_dream_cap_chem_grid_pack	CHEMICAL_SUPPLIES	罐装梦帽菇			nonfood_grid
+农产品	nutrifruit	营养果	Nutrifruit	active		6	6	nutrifruit_pack	artisan_workshop_nutrifruit_grid_pack	FOOD	一兜营养果		grid
+农产品	fillerweed	填料草	Fillerweed	active		6	6	fillerweed_pack	artisan_workshop_fillerweed_grid_pack	FOOD	大型填料草		grid
+农产品	kotton_fiber	韧绵纤维	Kotton Fiber	active		6	6	kotton_fiber_pack	artisan_workshop_kotton_fiber_grid_pack	MATERIAL	一袋韧绵		grid
+农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	active	7			hydroreed_filter_pack		HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
+农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	retired	18	6	6	hydroreed_filter_pack	artisan_workshop_hydroreed_filter_grid_pack	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
+农产品	meal_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇	dream_cap	food_grid
+农产品	dream_cap	梦帽菇	Dream Caps	active		6	6	dream_cap_pack	artisan_workshop_dream_cap_chem_grid_pack	CHEMICAL_SUPPLIES	罐装梦帽菇		nonfood_grid
 农产品	nightmare_cap	梦魇帽菇	Nightmare Caps	active	18	6	6	nightmare_cap_pack	artisan_workshop_nightmare_cap_pack	CHEMICAL_SUPPLIES,POISON	罐装梦魇菇
 农产品	wine_berry	荧光莓	BloomBerry	active	9	6	6	wine_berry_pack		FOOD	桶装荧光果
 工业材料	energy_credit_dis	一次性电池	Disposable Battery Box	active	8	4	4	energy_credit_dis_pack		ENERGY_CELL	一次性电池飞机盒
@@ -117,7 +121,7 @@
 饮品	wine_bottle	空酒瓶	Empty Wine Bottle Crate	active	12	6	8	wine_empty_pack	artisan_workshop_wine_empty_pack	HOUSEHOLD_GOOD	空酒瓶筐
 饮品	empty_beer_bottle	空啤酒瓶	Empty Beer Bottle Crate	active	8	4	8	empty_beer_bottle_pack		JUNK	空啤酒瓶筐
 饮品	wine_bottle	难以下咽	Case of Undrinkable Wine	active	12	6	8	wine_0_pack	artisan_workshop_wine_0_pack	HOUSEHOLD_GOOD	废弃酒瓶箱
-种植与发酵原料	feces_medium	动物粪便	Compost Bin	active		6	6	feces_medium_pack			沤肥桶	feces_small,feces_large		grid
+种植与发酵原料	feces_medium	动物粪便	Compost Bin	active		6	6	feces_medium_pack			沤肥桶	feces_small,feces_large	grid
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
@@ -136,4 +140,4 @@
 武器与弹药	grenade_ammo_s	25毫米榴弹（高爆空炸）	25 mm Grenade Crate (Airburst)	active	8	4	6	grenade_ammo_s_pack		AMMUNITION	25毫米榴弹箱（高爆空炸）
 日用品	blank_keycard	一次性钥匙卡（空白）	Keycard Wallet	active	6	6	4	blank_keycard_pack			卡包	cmd_keycard,sec_keycard,sci_keycard,med_keycard,eng_keycard,sup_keycard,ser_keycard,hacked_blank_keycard
 净水用品	water_filter_adv	高级滤水器	Integrated Self-Cleaning Filter	active	6			self_cleaning_filter	artisan_workshop_self_cleaning_filter	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY,LUXURY_ITEM	一体化自净过滤设备
-工业材料	glass_shard	碎玻璃	Broken Glass Bag	active		6	6	glass_shard_pack			碎玻璃袋	glass_cullet,glass_shard_shiv		grid
+工业材料	glass_shard	碎玻璃	Broken Glass Bag	active		6	6	glass_shard_pack			碎玻璃袋	glass_cullet,glass_shard_shiv	grid

@@ -164,7 +164,7 @@ foreach ($line in [IO.File]::ReadLines((Join-Path $modRoot 'resources\packaging.
     $f = $line.Split([char]9)
     if ($f[4] -ne 'active') { continue }
     $key = if ($f[8]) { $f[8] } else { $f[9] }
-    $grid = ($f.Length -gt 13 -and $f[13]) -or ($f.Length -gt 14 -and $f[14])
+    $grid = $f.Length -gt 13 -and $f[13]
     $catalogRecipes.Add($key, @{
         Id = $f[1]; Count = [int]$f[5]; Grid = $grid
         Capacity = [int]$f[6] * [int]$f[7]
