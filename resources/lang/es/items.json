@@ -7,6 +7,10 @@
       "text": "Combina 6 piezas de tela de alkotón. Tiene 9 veces la durabilidad máxima. No se puede desmontar."
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "Combina 18 filtros de hidrojuncos. Su durabilidad es la suma de todos. No se puede desmontar."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Empaquetadora"
     },

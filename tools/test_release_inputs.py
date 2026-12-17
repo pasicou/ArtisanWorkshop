@@ -19,6 +19,7 @@ CONSUMING_RECIPES = {
     PREFIX + "large_water_filter": ("water_filter", 6),
     PREFIX + "self_cleaning_filter": ("water_filter_adv", 6),
     PREFIX + "kotton_fabric_pack": ("kotton_fabric", 6),
+    PREFIX + "hydroreed_filter_pack": ("hydroreed_filter", 18),
 }
 # The published 0.1.15 boxes use these saved IDs and inventory dimensions.
 LEGACY_GRIDS = {
@@ -51,7 +52,7 @@ def check_packaging(table: Path) -> None:
             _, item, _, _, status, count, width, height, _, output, _, _, alternates, legacy, mode = (
                 fields + [""] * (15 - len(fields))
             )
-            if status not in ("active", "candidate", "deferred"):
+            if status not in ("active", "candidate", "deferred", "retired"):
                 raise ValueError(f"invalid status: {status!r}")
             key = item
             if item == "wine_bottle":
@@ -59,9 +60,11 @@ def check_packaging(table: Path) -> None:
                         r"artisan_workshop_wine_(?:[0-5]|empty|counterfeit)_pack", output)):
                     raise ValueError(f"invalid wine output: {output}")
                 key = output
-            if key in inputs:
-                raise ValueError(f"duplicate input ID: {item}")
-            inputs.add(key)
+            # A retired pack's items have a recipe of their own now.
+            if status != "retired":
+                if key in inputs:
+                    raise ValueError(f"duplicate input ID: {item}")
+                inputs.add(key)
             if mode not in ("", "grid", "food_grid", "nonfood_grid"):
                 raise ValueError(f"invalid packing mode: {mode!r}")
             if mode and count:
@@ -91,7 +94,7 @@ def check_packaging(table: Path) -> None:
                 if item != expected_item or (status == "active" and quantity != expected_count):
                     raise ValueError(f"{output} requires {expected_count} × {expected_item}")
             registered_ids = [default_id, output] if legacy else [output]
-            if status == "active" and output != SEED_PACKET and output not in CONSUMING_RECIPES and item != "lottery_ticket":
+            if status in ("active", "retired") and output != SEED_PACKET and output not in CONSUMING_RECIPES and item != "lottery_ticket":
                 registered_ids.append(output + "_sealed")
             for identifier in registered_ids:
                 if identifier in outputs:
@@ -137,7 +140,8 @@ def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:
         if len(fields) < 11:
             continue
         _, item, _, _, status, _, _, _, _, output, _, _, alternates, _, _ = fields + [""] * (15 - len(fields))
-        if status != "active":
+        # A retired pack is still read from old saves, where records can be differences from the factory.
+        if status not in ("active", "retired"):
             continue
         output = output or f"{PREFIX}{item}_pack"
         if output == SEED_PACKET or output in CONSUMING_RECIPES or item == "lottery_ticket":

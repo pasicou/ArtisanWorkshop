@@ -99,7 +99,8 @@
 农产品	nutrifruit	营养果	Nutrifruit	active		6	6	nutrifruit_pack	artisan_workshop_nutrifruit_grid_pack	FOOD	一兜营养果			grid
 农产品	fillerweed	填料草	Fillerweed	active		6	6	fillerweed_pack	artisan_workshop_fillerweed_grid_pack	FOOD	大型填料草			grid
 农产品	kotton_fiber	韧绵纤维	Kotton Fiber	active		6	6	kotton_fiber_pack	artisan_workshop_kotton_fiber_grid_pack	MATERIAL	一袋韧绵			grid
-农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	active	18	6	6	hydroreed_filter_pack	artisan_workshop_hydroreed_filter_grid_pack	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
+农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	active	18			hydroreed_filter_pack		HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
+农产品	hydroreed_filter	芦苇滤芯	Hydroreed Filters	retired	18	6	6	hydroreed_filter_pack	artisan_workshop_hydroreed_filter_grid_pack	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	一捆芦苇滤芯
 农产品	meal_cap	食用帽菇	Meal Caps	active		6	6	meal_cap_pack	artisan_workshop_dream_cap_grid_pack	FOOD	一篮食用帽菇	dream_cap		food_grid
 农产品	dream_cap	梦帽菇	Dream Caps	active		6	6	dream_cap_pack	artisan_workshop_dream_cap_chem_grid_pack	CHEMICAL_SUPPLIES	罐装梦帽菇			nonfood_grid
 农产品	nightmare_cap	梦魇帽菇	Nightmare Caps	active	18	6	6	nightmare_cap_pack	artisan_workshop_nightmare_cap_pack	CHEMICAL_SUPPLIES,POISON	罐装梦魇菇

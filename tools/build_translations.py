@@ -190,6 +190,16 @@ STRINGS = {
         "ru": "Собрано из 6 кусков коттоновой ткани. Максимальная прочность в 9 раз выше. Разобрать нельзя.",
         "es": "Combina 6 piezas de tela de alkotón. Tiene 9 veces la durabilidad máxima. No se puede desmontar.",
     }),
+    "item_hydroreed_filter_pack_desc": ("items", {
+        "zh-cn": "由 18 个芦苇滤芯合成，耐久为各个滤芯之和，不可拆分。",
+        "en-us": "Combined from 18 Hydroreed Filters. Lasts as long as all of them together. Cannot be unpacked.",
+        "fr": "Assemblé à partir de 18 filtres en hydroseau. Sa durabilité est la somme des leurs. Indémontable.",
+        "de": "Aus 18 Hydroschilffiltern. Haltbarkeit entspricht der Summe aller Filter. Nicht zerlegbar.",
+        "ja": "ろ過ハイドロリード18個を合成。耐久度は全個数分の合計。分解不可。",
+        "pl": "Połączono 18 filtrów hydrotrzcinowych. Trwałość jest sumą trwałości wszystkich filtrów. Nie można rozłożyć.",
+        "ru": "Собрано из 18 фильтров из гидротростника. Прочность равна сумме прочности всех фильтров. Разобрать нельзя.",
+        "es": "Combina 18 filtros de hidrojuncos. Su durabilidad es la suma de todos. No se puede desmontar.",
+    }),
     # --- Shared / Mod ---
     "mod_name": ("ui", {
         "zh-cn": "匠作工坊",
@@ -2201,7 +2211,7 @@ PACK_NAMES = {
         "de": "Beutel Kaumwolle", "ja": "ワタの繊維袋", "pl": "Worek włókna z baxełny",
         "ru": "Мешок коттонового волокна", "es": "Bolsa de fibra de alkotón",
     },
-    "artisan_workshop_hydroreed_filter_grid_pack": {
+    "artisan_workshop_hydroreed_filter_pack": {
         "zh-cn": "一捆芦苇滤芯", "en-us": "Bundle of Hydroreed Filters", "fr": "Botte de filtres en hydroseau",
         "de": "Bündel Hydroschilffilter", "ja": "ろ過ハイドロリードの束", "pl": "Wiązka filtrów hydrotrzcinowych",
         "ru": "Связка фильтров из гидротростника", "es": "Haz de filtros de hidrojuncos",

@@ -12,11 +12,17 @@ namespace ArtisanWorkshop
         internal const string AdvancedInputId = "water_filter_adv";
         internal const string FabricId = ModEntry.Id + "_kotton_fabric_pack";
         internal const string FabricInputId = "kotton_fabric";
-        internal const int FabricVanillaDurability = 1000;
+        private const int FabricVanillaDurability = 1000;
+        internal const string ReedId = ModEntry.Id + "_hydroreed_filter_pack";
+        internal const string ReedInputId = "hydroreed_filter";
+        internal const int ReedInputCount = 18;
+        // 200 and a quarter more: the crop grows with a rank of the Dense gene.
+        private const int ReedVanillaDurability = 250;
+        private const long ReedValue = 20L;
         internal const string InputId = "water_filter";
         internal const int InputCount = 6;
         internal const string SpriteKey = "large_water_filter";
-        internal const int VanillaMaxDurability = 400;
+        private const int VanillaMaxDurability = 400;
         internal const int MaxDurability = VanillaMaxDurability * 9;
         private const int FilterSize = 22;
         private const long BaseValue = 25L * InputCount;
@@ -77,44 +83,86 @@ namespace ArtisanWorkshop
             return filter;
         }
 
-        internal static void ApplyFabricFoodTraits(GameItem fabric, IReadOnlyList<GameItem> inputs)
+        // As durable as its 18 filters together, with no bonus: it only saves room and slots.
+        internal static GameItem CreateReed()
         {
-            if (fabric == null || inputs == null || inputs.Count != InputCount) return;
-            // One plain fabric among them makes the whole bundle inedible.
-            if (!inputs.All(item => item != null && item.IsGameItemType("FOOD"))) return;
+            GameItem filter = ItemDirectory.CreateEmptyItem();
+            ModEntry.SetInventorySprite(filter, "hydroreed_filter_pack");
+            filter.name = Loc.PackName(ReedId, "一捆芦苇滤芯", "Hydroreed Filters");
+            filter.shortDescription = Loc.Get("item_hydroreed_filter_pack_desc",
+                "由 18 个芦苇滤芯合成，耐久为各个滤芯之和，不可拆分。",
+                "Combined from 18 Hydroreed Filters. Lasts as long as all of them together. Cannot be unpacked.");
+            filter.SetGameItemType("HOUSEHOLD_GOOD");
+            filter.SetGameItemType("FILTER");
+            filter.SetGameItemType("WATER_PURIFICATION_SUPPLY");
+            filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
+            filter.SetValue(ReedValue * ReedInputCount);
+            filter.EnableTag("WATER_FILTER");
+            DurabilityHelper.InitItemWithDurability(filter, ReedVanillaDurability * ReedInputCount);
+            return filter;
+        }
 
-            // An edible fabric without an amount counts as the game's default for edible produce.
+        // What a combined filter takes over from the items it is made of.
+        internal static void TakeOver(GameItem product, IReadOnlyList<GameItem> inputs)
+        {
+            if (product == null || inputs == null || inputs.Count == 0) return;
+            switch (product.identifier)
+            {
+                case Id:
+                case AdvancedId:
+                    ApplyCombinedDurability(product, inputs, VanillaMaxDurability, 9);
+                    break;
+                case FabricId:
+                    ApplyCombinedDurability(product, inputs, FabricVanillaDurability, 9);
+                    ApplyFoodTraits(product, inputs);
+                    ApplyLiquids(product, inputs);
+                    break;
+                case ReedId:
+                    // A bundle from an earlier version can hold fewer than 18.
+                    product.SetValue(ReedValue * inputs.Count);
+                    ApplyCombinedDurability(product, inputs, ReedVanillaDurability, inputs.Count);
+                    ApplyFoodTraits(product, inputs);
+                    ApplyLiquids(product, inputs);
+                    break;
+            }
+        }
+
+        private static void ApplyFoodTraits(GameItem product, IReadOnlyList<GameItem> inputs)
+        {
+            // One plain item among them makes the whole product inedible.
+            if (!inputs.All(item => item.IsGameItemType("FOOD"))) return;
+
+            // Edible produce without an amount counts as the game's default for it.
             long totalCalories = inputs.Sum(item => item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG)
                 ? Math.Max(0L, item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt())
                 : PlantTraitList.EDIBLE_CALORIES);
-            fabric.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
-            fabric.SetGameItemType("FOOD");
-            FoodItemHelper.InitFoodItem(fabric, (int)Math.Min(totalCalories, int.MaxValue), isCanned: false);
+            product.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
+            product.SetGameItemType("FOOD");
+            FoodItemHelper.InitFoodItem(product, (int)Math.Min(totalCalories, int.MaxValue), isCanned: false);
 
             if (!inputs.All(item => item.IsTag("PLANT_TASTE_PERCENT_INT") &&
                 item.GetTagReadonly("PLANT_TASTE_DISPLAY_STRING").GetString() == "delicious")) return;
             int percent = inputs.Min(item => item.GetTagReadonly("PLANT_TASTE_PERCENT_INT").GetInt());
             if (percent <= 0) return;
-            fabric.ModifyTag("PLANT_TASTE_PERCENT_INT", state => state.Enable().SetInt(percent));
-            fabric.ModifyTag("PLANT_TASTE_DISPLAY_STRING", state => state.Enable().SetString("delicious"));
-            PlantTraitList.LoadTasteFeature(fabric);
+            product.ModifyTag("PLANT_TASTE_PERCENT_INT", state => state.Enable().SetInt(percent));
+            product.ModifyTag("PLANT_TASTE_DISPLAY_STRING", state => state.Enable().SetString("delicious"));
+            PlantTraitList.LoadTasteFeature(product);
         }
 
-        // Crop genes can also put liquids (caffeine, mushroom mush) into the fabric. They add up, and
-        // the bundle goes into the blender as its fabrics did. Dream cap mush makes a fabric contraband.
-        internal static void ApplyFabricLiquids(GameItem fabric, IReadOnlyList<GameItem> inputs)
+        // Crop genes can also put liquids (caffeine, mushroom mush) into the produce. They add up, and
+        // the product goes into the blender as its items did. Dream cap mush makes an item contraband.
+        private static void ApplyLiquids(GameItem product, IReadOnlyList<GameItem> inputs)
         {
-            if (fabric == null || inputs == null) return;
             int level = inputs.Max(ContrabandHelper.GetContrabandLevel);
-            if (level > 0) ContrabandHelper.InitContrabandItem(fabric, level);
+            if (level > 0) ContrabandHelper.InitContrabandItem(product, level);
 
             if (!inputs.Any(item => item.IsTag(ChemicalHelper.CHEM_ITEM_TAG))) return;
-            ChemicalHelper.InitChemItem(fabric, isBlendable: inputs.Any(item => item.IsTag(ChemicalHelper.BLENDABLE_TAG)));
+            ChemicalHelper.InitChemItem(product, isBlendable: inputs.Any(item => item.IsTag(ChemicalHelper.BLENDABLE_TAG)));
             foreach (Liquid liquid in Liquid.Liquids)
             {
                 long total = inputs.Sum(item => (long)item.ReadTagInt(liquid.currentPart));
                 if (total > 0)
-                    ChemicalHelper.SetChemContentUL(fabric, liquid.identifier, (int)Math.Min(total, int.MaxValue));
+                    ChemicalHelper.SetChemContentUL(product, liquid.identifier, (int)Math.Min(total, int.MaxValue));
             }
         }
 
@@ -135,10 +183,9 @@ namespace ArtisanWorkshop
             }
         }
 
-        internal static void ApplyCombinedDurability(GameItem filter, IReadOnlyList<GameItem> inputs, int vanillaMax)
+        // The product lasts as long as this many of its items, which wear and genes scale alike.
+        private static void ApplyCombinedDurability(GameItem filter, IReadOnlyList<GameItem> inputs, int vanillaMax, int worth)
         {
-            if (filter == null || inputs == null || inputs.Count == 0) return;
-
             long totalMax = 0;
             long totalReal = 0;
             long totalFake = 0;
@@ -154,15 +201,12 @@ namespace ArtisanWorkshop
             }
 
             if (totalMax <= 0) return;
-            int baseMax = DurabilityHelper.GetMaxDurability(filter);
-            if (baseMax <= 0) return;
-            long vanillaTotalMax = (long)vanillaMax * inputs.Count;
-            int maxDurability = vanillaTotalMax > 0
-                ? Math.Max(1, ScaleRounded(totalMax, baseMax, vanillaTotalMax))
-                : baseMax;
+            int maxDurability = Math.Max(1, ScaleRounded(totalMax, worth, inputs.Count));
             int scaledReal = Mathf.Clamp(ScaleRounded(totalReal, maxDurability, totalMax), 0, maxDurability);
             int scaledFake = Mathf.Clamp(ScaleRounded(totalFake, maxDurability, totalMax), 0, maxDurability);
             DurabilityHelper.SetDurability(filter, scaledReal, scaledFake, maxDurability, maxDurability);
+            // The game leaves this one alone when the real and the shown durability differ.
+            filter.ModifyTag("DEFAULT_DURABILITY_TAG", state => state.SetInt(maxDurability));
         }
 
         private static int ScaleRounded(long value, long numerator, long denominator)

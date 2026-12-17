@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 namespace ArtisanWorkshop
@@ -29,6 +30,10 @@ namespace ArtisanWorkshop
         internal const string NativeSeedPacketId = "nutrifruit_seed_packet";
         internal const string LotteryTicketId = "lottery_ticket";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
+        // Packs that are no longer made. Their IDs stay known so that a save with them loads, and
+        // the loaded pack then becomes what its items make now (SealedPacks.ConvertOldPacks).
+        internal static IReadOnlyList<PackagingRecipe> Retired { get; private set; } = Array.Empty<PackagingRecipe>();
+        internal readonly bool IsRetired;
         internal static bool IsLoaded { get; private set; }
         private static readonly Dictionary<string, PackagingRecipe> ByOutputId =
             new Dictionary<string, PackagingRecipe>(StringComparer.Ordinal);
@@ -49,7 +54,8 @@ namespace ArtisanWorkshop
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
-            OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId;
+            OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId ||
+            OutputId == LargeWaterFilter.ReedId;
         internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
@@ -68,6 +74,7 @@ namespace ArtisanWorkshop
         private PackagingRecipe(string[] fields, int count, int width, int height, int legacyWidth, int legacyHeight, string packingMode)
         {
             InputId = fields[1];
+            IsRetired = fields[4] == "retired";
             SourceContainerId = GetSourceContainerId(InputId);
             english = fields[3];
             packChinese = fields.Length >= 12 && fields[11].Length != 0 ? fields[11] : "成组" + fields[2];
@@ -106,12 +113,14 @@ namespace ArtisanWorkshop
             loadAttempted = true;
             IsLoaded = WorkshopDiagnostics.Initialize("load " + CatalogFile, () =>
             {
-                All = Parse(ModHelper.ReadModFileText(ModEntry.Id, CatalogFile));
+                var rows = Parse(ModHelper.ReadModFileText(ModEntry.Id, CatalogFile));
+                All = rows.Where(recipe => !recipe.IsRetired).ToArray();
+                Retired = rows.Where(recipe => recipe.IsRetired).ToArray();
                 RebuildIndexes();
             }, startup: true);
             if (!IsLoaded)
             {
-                All = Array.Empty<PackagingRecipe>();
+                All = Retired = Array.Empty<PackagingRecipe>();
                 ClearIndexes();
             }
             WorkshopDiagnostics.Initialize("load " + GridPackingTemplates.FileName, GridPackingTemplates.Load, startup: true);
@@ -119,7 +128,7 @@ namespace ArtisanWorkshop
 
         internal static void Reset()
         {
-            All = Array.Empty<PackagingRecipe>();
+            All = Retired = Array.Empty<PackagingRecipe>();
             ClearIndexes();
             loadAttempted = false;
             IsLoaded = false;
@@ -144,6 +153,11 @@ namespace ArtisanWorkshop
                 IndexInput(ByInputId, recipe.InputId, recipe);
                 foreach (string alt in recipe.alternateInputs) IndexInput(ByInputId, alt, recipe);
                 IndexInput(BySourceContainer, recipe.SourceContainerId, recipe);
+            }
+            foreach (PackagingRecipe recipe in Retired)
+            {
+                ByOutputId[recipe.OutputId] = recipe;
+                if (recipe.SealedOutputId != null) ByOutputId[recipe.SealedOutputId] = recipe;
             }
         }
 
@@ -206,13 +220,13 @@ namespace ArtisanWorkshop
                         throw new FormatException("Invalid product on line " + number);
 
                     string status = fields[4];
-                    if (status != "active" && status != "candidate" && status != "deferred")
+                    if (status != "active" && status != "candidate" && status != "deferred" && status != "retired")
                         throw new FormatException("Invalid status on line " + number);
 
                     // Wine variants share the vanilla bottle ID. Each state has one explicit output.
                     if (fields[1] == "wine_bottle" && !WineOutputs.Contains(fields[9]))
                         throw new FormatException("Unknown wine variant on line " + number);
-                    if (!inputs.Add(fields[1] == "wine_bottle" ? fields[9] : fields[1]))
+                    if (status != "retired" && !inputs.Add(fields[1] == "wine_bottle" ? fields[9] : fields[1]))
                         throw new FormatException("Duplicate product on line " + number);
 
                     string packingMode = fields.Length == 15 ? fields[14] : "";
@@ -271,9 +285,12 @@ namespace ArtisanWorkshop
                     if (recipe.OutputId == LargeWaterFilter.FabricId && (recipe.InputId != LargeWaterFilter.FabricInputId ||
                         (status == "active" && count != LargeWaterFilter.InputCount)))
                         throw new FormatException("Invalid kotton fabric bundle on line " + number);
+                    if (recipe.OutputId == LargeWaterFilter.ReedId && (recipe.InputId != LargeWaterFilter.ReedInputId ||
+                        (status == "active" && count != LargeWaterFilter.ReedInputCount)))
+                        throw new FormatException("Invalid hydroreed filter bundle on line " + number);
                     if (!outputs.Add(recipe.OutputId))
                         throw new FormatException("Duplicate output ID on line " + number);
-                    if (status == "active") rows.Add(recipe);
+                    if (status == "active" || recipe.IsRetired) rows.Add(recipe);
                 }
             }
             return rows;
@@ -390,6 +407,7 @@ namespace ArtisanWorkshop
             if (OutputId == LargeWaterFilter.Id) return LargeWaterFilter.Create();
             if (OutputId == LargeWaterFilter.AdvancedId) return LargeWaterFilter.CreateAdvanced();
             if (OutputId == LargeWaterFilter.FabricId) return LargeWaterFilter.CreateFabric();
+            if (OutputId == LargeWaterFilter.ReedId) return LargeWaterFilter.CreateReed();
             var (window, contents) = DirectoryUtils.CreateInventoryWindow(width, height);
             GameItem pack = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             if (sprite.Length != 0)

@@ -7,6 +7,10 @@
       "text": "Fabriqué avec 6 pièces de koton tissé. Durabilité maximale multipliée par 9. Indémontable."
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "Assemblé à partir de 18 filtres en hydroseau. Sa durabilité est la somme des leurs. Indémontable."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Machine d'emballage"
     },

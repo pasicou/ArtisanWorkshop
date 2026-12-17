@@ -7,6 +7,10 @@
       "text": "Połączono 6 sztuk tkaniny z baxełny. Maksymalna trwałość jest 9 razy większa. Nie można rozłożyć."
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "Połączono 18 filtrów hydrotrzcinowych. Trwałość jest sumą trwałości wszystkich filtrów. Nie można rozłożyć."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Maszyna pakująca"
     },

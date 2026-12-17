@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
@@ -49,7 +50,7 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGoingSleepLate += PackagingMachine.PackAllForNightEnd;
             ModHook.OnGoingSleepLate += SealedPacks.ClosePackViewsForNight;
-            ModHook.OnWakingUpLate += SealedPacks.ConvertContainerPacks;
+            ModHook.OnWakingUpLate += SealedPacks.ConvertOldPacks;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
@@ -75,7 +76,7 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGoingSleepLate -= PackagingMachine.PackAllForNightEnd;
             ModHook.OnGoingSleepLate -= SealedPacks.ClosePackViewsForNight;
-            ModHook.OnWakingUpLate -= SealedPacks.ConvertContainerPacks;
+            ModHook.OnWakingUpLate -= SealedPacks.ConvertOldPacks;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
@@ -182,7 +183,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("restore filter pricing", LargeWaterFilter.RestoreFabricPricing);
             AttachVendingToStore();
             WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
-            WorkshopDiagnostics.Initialize("convert container packs", SealedPacks.ConvertContainerPacks);
+            WorkshopDiagnostics.Initialize("convert old packs", SealedPacks.ConvertOldPacks);
             WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
             WorkshopDiagnostics.Initialize("refresh workshop guide localization", WorkshopGuide.RefreshOwnedAfterLoad);
@@ -283,7 +284,7 @@ namespace ArtisanWorkshop
                 visit(SlagRecipe.ChipId, SlagRecipe.CreateChip);
                 visit(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
             }
-            foreach (PackagingRecipe recipe in PackagingRecipe.All)
+            foreach (PackagingRecipe recipe in PackagingRecipe.All.Concat(PackagingRecipe.Retired))
             {
                 if (!recipe.UsesNativeOutput) visit(recipe.OutputId, recipe.CreatePack);
                 if (recipe.SealedOutputId != null) visit(recipe.SealedOutputId, recipe.CreateSealedPack);

@@ -7,6 +7,10 @@
       "text": "コットン生地6枚を合成。最大耐久度は9倍。分解不可。"
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "ろ過ハイドロリード18個を合成。耐久度は全個数分の合計。分解不可。"
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "梱包機"
     },

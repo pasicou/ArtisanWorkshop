@@ -7,6 +7,10 @@
       "text": "Formado por 6 peças de Tecido Kotton, com durabilidade máxima 9 vezes a do Tecido Kotton. Não pode ser desmontado."
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "Formado por 18 Filtros de Hydroreed. A durabilidade é a soma de todos. Não pode ser desmontado."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Empacotadora"
     },
