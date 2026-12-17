@@ -80,29 +80,18 @@ namespace ArtisanWorkshop
         internal static void ApplyFabricFoodTraits(GameItem fabric, IReadOnlyList<GameItem> inputs)
         {
             if (fabric == null || inputs == null || inputs.Count != InputCount) return;
+            // One plain fabric among them makes the whole bundle inedible.
+            if (!inputs.All(item => item != null && item.IsGameItemType("FOOD"))) return;
 
-            long totalCalories = 0;
-            foreach (GameItem item in inputs)
-            {
-                if (item == null) continue;
-                if (item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG))
-                {
-                    int kcal = item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt();
-                    if (kcal > 0) totalCalories += kcal;
-                }
-                else if (item.IsGameItemType("FOOD") || item.IsTag("PLANT_EDIBLE_PRODUCE_TAG"))
-                {
-                    totalCalories += 100;
-                }
-            }
-            if (totalCalories <= 0) return;
-
-            int clampedCalories = totalCalories > int.MaxValue ? int.MaxValue : (int)totalCalories;
+            // An edible fabric without an amount counts as the game's default for edible produce.
+            long totalCalories = inputs.Sum(item => item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG)
+                ? Math.Max(0L, item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt())
+                : PlantTraitList.EDIBLE_CALORIES);
             fabric.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
             fabric.SetGameItemType("FOOD");
-            FoodItemHelper.InitFoodItem(fabric, clampedCalories, isCanned: false);
+            FoodItemHelper.InitFoodItem(fabric, (int)Math.Min(totalCalories, int.MaxValue), isCanned: false);
 
-            if (!inputs.All(item => item != null && item.IsTag("PLANT_TASTE_PERCENT_INT") &&
+            if (!inputs.All(item => item.IsTag("PLANT_TASTE_PERCENT_INT") &&
                 item.GetTagReadonly("PLANT_TASTE_DISPLAY_STRING").GetString() == "delicious")) return;
             int percent = inputs.Min(item => item.GetTagReadonly("PLANT_TASTE_PERCENT_INT").GetInt());
             if (percent <= 0) return;
