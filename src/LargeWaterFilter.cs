@@ -15,7 +15,7 @@ namespace ArtisanWorkshop
         private const int FabricVanillaDurability = 1000;
         internal const string ReedId = ModEntry.Id + "_hydroreed_filter_pack";
         internal const string ReedInputId = "hydroreed_filter";
-        internal const int ReedInputCount = 9;
+        internal const int ReedInputCount = 7;
         // 200 and a quarter more: the crop grows with a rank of the Dense gene.
         private const int ReedVanillaDurability = 250;
         private const long ReedValue = 20L;
@@ -83,24 +83,26 @@ namespace ArtisanWorkshop
             return filter;
         }
 
-        // As durable as its filters together, with no bonus: it only saves room and slots.
+        // Every seven filters last as long as eight.
         internal static GameItem CreateReed()
         {
             GameItem filter = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(filter, "hydroreed_filter_pack");
             filter.name = Loc.PackName(ReedId, "一捆芦苇滤芯", "Hydroreed Filters");
             filter.shortDescription = Loc.Get("item_hydroreed_filter_pack_desc",
-                "由芦苇滤芯合成，耐久为各个滤芯之和，不可拆分。",
-                "Combined from Hydroreed Filters. Lasts as long as all of them together. Cannot be unpacked.");
+                "由芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
+                "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked.");
             filter.SetGameItemType("HOUSEHOLD_GOOD");
             filter.SetGameItemType("FILTER");
             filter.SetGameItemType("WATER_PURIFICATION_SUPPLY");
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
             filter.SetValue(ReedValue * ReedInputCount);
             filter.EnableTag("WATER_FILTER");
-            DurabilityHelper.InitItemWithDurability(filter, ReedVanillaDurability * ReedInputCount);
+            DurabilityHelper.InitItemWithDurability(filter, ReedVanillaDurability * ReedWorth(ReedInputCount));
             return filter;
         }
+
+        private static int ReedWorth(int count) => count + count / ReedInputCount;
 
         // What a combined filter takes over from the items it is made of.
         internal static void TakeOver(GameItem product, IReadOnlyList<GameItem> inputs)
@@ -120,7 +122,7 @@ namespace ArtisanWorkshop
                 case ReedId:
                     // A pack from an earlier version can hold any number up to 18.
                     product.SetValue(ReedValue * inputs.Count);
-                    ApplyCombinedDurability(product, inputs, ReedVanillaDurability, inputs.Count);
+                    ApplyCombinedDurability(product, inputs, ReedVanillaDurability, ReedWorth(inputs.Count));
                     ApplyFoodTraits(product, inputs);
                     ApplyLiquids(product, inputs);
                     break;

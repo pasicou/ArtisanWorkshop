@@ -191,14 +191,14 @@ STRINGS = {
         "es": "Combina 6 piezas de tela de alkotón. Tiene 9 veces la durabilidad máxima. No se puede desmontar.",
     }),
     "item_hydroreed_filter_pack_desc": ("items", {
-        "zh-cn": "由芦苇滤芯合成，耐久为各个滤芯之和，不可拆分。",
-        "en-us": "Combined from Hydroreed Filters. Lasts as long as all of them together. Cannot be unpacked.",
-        "fr": "Assemblé à partir de filtres en hydroseau. Sa durabilité est la somme des leurs. Indémontable.",
-        "de": "Aus Hydroschilffiltern zusammengesetzt. Haltbarkeit entspricht der Summe aller Filter. Nicht zerlegbar.",
-        "ja": "ろ過ハイドロリードを合成。耐久度は合成した分の合計。分解不可。",
-        "pl": "Połączono filtry hydrotrzcinowe. Trwałość jest sumą trwałości wszystkich filtrów. Nie można rozłożyć.",
-        "ru": "Собрано из фильтров из гидротростника. Прочность равна сумме прочности всех фильтров. Разобрать нельзя.",
-        "es": "Combina filtros de hidrojuncos. Su durabilidad es la suma de todos. No se puede desmontar.",
+        "zh-cn": "由芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
+        "en-us": "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked.",
+        "fr": "Assemblé à partir de filtres en hydroseau. 7 filtres durent autant que 8. Indémontable.",
+        "de": "Aus Hydroschilffiltern zusammengesetzt. Je 7 halten so lange wie 8. Nicht zerlegbar.",
+        "ja": "ろ過ハイドロリードを合成。7個につき8個分の耐久度。分解不可。",
+        "pl": "Połączono filtry hydrotrzcinowe. Każde 7 ma trwałość 8. Nie można rozłożyć.",
+        "ru": "Собрано из фильтров из гидротростника. Каждые 7 служат как 8. Разобрать нельзя.",
+        "es": "Combina filtros de hidrojuncos. Cada 7 duran como 8. No se puede desmontar.",
     }),
     # --- Shared / Mod ---
     "mod_name": ("ui", {
