@@ -80,35 +80,42 @@ namespace ArtisanWorkshop
         internal static void ApplyFabricFoodTraits(GameItem fabric, IReadOnlyList<GameItem> inputs)
         {
             if (fabric == null || inputs == null || inputs.Count != InputCount) return;
+            // One plain fabric among them makes the whole bundle inedible.
+            if (!inputs.All(item => item != null && item.IsGameItemType("FOOD"))) return;
 
-            long totalCalories = 0;
-            foreach (GameItem item in inputs)
-            {
-                if (item == null) continue;
-                if (item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG))
-                {
-                    int kcal = item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt();
-                    if (kcal > 0) totalCalories += kcal;
-                }
-                else if (item.IsGameItemType("FOOD") || item.IsTag("PLANT_EDIBLE_PRODUCE_TAG"))
-                {
-                    totalCalories += 100;
-                }
-            }
-            if (totalCalories <= 0) return;
-
-            int clampedCalories = totalCalories > int.MaxValue ? int.MaxValue : (int)totalCalories;
+            // An edible fabric without an amount counts as the game's default for edible produce.
+            long totalCalories = inputs.Sum(item => item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG)
+                ? Math.Max(0L, item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt())
+                : PlantTraitList.EDIBLE_CALORIES);
             fabric.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
             fabric.SetGameItemType("FOOD");
-            FoodItemHelper.InitFoodItem(fabric, clampedCalories, isCanned: false);
+            FoodItemHelper.InitFoodItem(fabric, (int)Math.Min(totalCalories, int.MaxValue), isCanned: false);
 
-            if (!inputs.All(item => item != null && item.IsTag("PLANT_TASTE_PERCENT_INT") &&
+            if (!inputs.All(item => item.IsTag("PLANT_TASTE_PERCENT_INT") &&
                 item.GetTagReadonly("PLANT_TASTE_DISPLAY_STRING").GetString() == "delicious")) return;
             int percent = inputs.Min(item => item.GetTagReadonly("PLANT_TASTE_PERCENT_INT").GetInt());
             if (percent <= 0) return;
             fabric.ModifyTag("PLANT_TASTE_PERCENT_INT", state => state.Enable().SetInt(percent));
             fabric.ModifyTag("PLANT_TASTE_DISPLAY_STRING", state => state.Enable().SetString("delicious"));
             PlantTraitList.LoadTasteFeature(fabric);
+        }
+
+        // Crop genes can also put liquids (caffeine, mushroom mush) into the fabric. They add up, and
+        // the bundle goes into the blender as its fabrics did. Dream cap mush makes a fabric contraband.
+        internal static void ApplyFabricLiquids(GameItem fabric, IReadOnlyList<GameItem> inputs)
+        {
+            if (fabric == null || inputs == null) return;
+            int level = inputs.Max(ContrabandHelper.GetContrabandLevel);
+            if (level > 0) ContrabandHelper.InitContrabandItem(fabric, level);
+
+            if (!inputs.Any(item => item.IsTag(ChemicalHelper.CHEM_ITEM_TAG))) return;
+            ChemicalHelper.InitChemItem(fabric, isBlendable: inputs.Any(item => item.IsTag(ChemicalHelper.BLENDABLE_TAG)));
+            foreach (Liquid liquid in Liquid.Liquids)
+            {
+                long total = inputs.Sum(item => (long)item.ReadTagInt(liquid.currentPart));
+                if (total > 0)
+                    ChemicalHelper.SetChemContentUL(fabric, liquid.identifier, (int)Math.Min(total, int.MaxValue));
+            }
         }
 
         internal static void RestoreFabricPricing()
