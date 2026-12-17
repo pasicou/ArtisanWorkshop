@@ -7,8 +7,8 @@ namespace ArtisanWorkshop
 {
     internal static partial class SealedPacks
     {
-        // Packs that earlier versions made as containers become sealed packs where they lie, and packs
-        // of a retired recipe become the one item that their contents make now.
+        // Packs that earlier versions made become, where they lie, what their items are made into now:
+        // a container becomes a sealed pack, a pack of a retired recipe the product of the current one.
         // A pack that cannot be converted whole stays as it is and can be emptied by hand.
         // Runs after a save is loaded and every morning, which catches a pack that entered
         // the store later or an empty one that was filled by hand.
@@ -21,13 +21,15 @@ namespace ArtisanWorkshop
             {
                 var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
                 if (recipe == null || !recipe.SupportsSealed) continue;
+                // Without a current recipe for its items, a retired pack keeps its own.
+                bool isReplaced = recipe.IsRetired && PackagingRecipe.InputRecipes(recipe.InputId).Count > 0;
                 bool isContainer = PackItemUse.TryGetContents(pack, out var contents);
-                if (!isContainer && !recipe.IsRetired) continue;
+                if (!isContainer && !isReplaced) continue;
                 int count = 0;
                 if (isContainer) count = contents.childItems.Count;
                 else TryGetItemCount(pack, out count);
                 if (count == 0) continue;
-                if (recipe.IsRetired ? TryCombinePack(pack, contents) : TryConvertContainerPack(pack, contents, recipe))
+                if (TryConvertPack(pack, contents, isReplaced ? null : recipe))
                 {
                     converted++;
                     items += count;
@@ -44,20 +46,29 @@ namespace ArtisanWorkshop
                 $"[ArtisanWorkshop] Old packs converted={converted} kept={kept} items={items} ms={ms:F2}"));
         }
 
-        // The items of a container pack are its children, those of a sealed one are rebuilt for a moment.
-        private static bool TryCombinePack(GameItem pack, GameInventory contents)
+        // The items of a container are its children, those of a sealed pack are rebuilt for a moment.
+        // Without a recipe, the one that fits all of them now is used.
+        private static bool TryConvertPack(GameItem pack, GameInventory contents, PackagingRecipe recipe)
         {
-            if (!CanReplace(pack)) return false;
+            if (pack.parentInventory == null || (pack is GameItemElement element && element.IsDestroyed()) ||
+                !GeneralHelper.IsItemEffectivelyOwned(pack)) return false;
             var items = new List<GameItem>();
             GameItem product = null;
             bool placed = false;
             try
             {
-                if (contents != null) items.AddRange(contents.childItems);
+                if (contents != null)
+                {
+                    items.AddRange(contents.childItems);
+                    foreach (GameItem item in items)
+                        if (HopperHelper.IsHopper(item) || !GeneralHelper.IsItemOwned(item) ||
+                            !DirectoryMaster.Has<GameItem>(item.identifier)) return false;
+                    SortInReadingOrder(items);
+                }
                 else
                 {
-                    if (!TryGetPayload(pack, out var payload)) return false;
-                    foreach (SealedEntry entry in payload.Entries)
+                    if (!TryGetPayload(pack, out var old)) return false;
+                    foreach (SealedEntry entry in old.Entries)
                         for (int i = 0; i < entry.Quantity; i++)
                         {
                             GameItem item = InstantiateEntry(entry);
@@ -65,12 +76,21 @@ namespace ArtisanWorkshop
                             items.Add(item);
                         }
                 }
-                if (!PackagingRecipe.TryFindForItem(items[0], out var recipe) || !recipe.ConsumesInputs ||
-                    !items.TrueForAll(item => recipe.Matches(item) && item.unitCount == 1 && GeneralHelper.IsItemOwned(item)))
-                    return false;
-                product = recipe.CreateForProduction();
+
+                recipe = recipe ?? PackagingRecipe.FindForAll(items);
+                product = recipe?.CreateForProduction(sealedPack: !recipe.ConsumesInputs);
                 if (product == null) return false;
-                LargeWaterFilter.TakeOver(product, items);
+                if (recipe.ConsumesInputs)
+                {
+                    if (!items.TrueForAll(item => item.unitCount == 1)) return false;
+                    LargeWaterFilter.TakeOver(product, items);
+                }
+                else
+                {
+                    SealedPayload payload = BuildPayloadFromItems(items);
+                    if (payload.TotalItemCount() != items.Count) return false;
+                    WritePayload(product, payload);
+                }
                 return TryReplacePack(pack, product, ref placed);
             }
             catch (Exception error)
@@ -85,10 +105,6 @@ namespace ArtisanWorkshop
                     foreach (GameItem item in items) item.Destroy();
             }
         }
-
-        private static bool CanReplace(GameItem pack) =>
-            pack.parentInventory != null && !(pack is GameItemElement element && element.IsDestroyed()) &&
-            GeneralHelper.IsItemEffectivelyOwned(pack);
 
         // Puts the replacement where the pack lies and destroys the pack, or leaves everything as it was.
         // Once placed, the replacement stays, whatever fails after that.
@@ -117,37 +133,6 @@ namespace ArtisanWorkshop
             if (pinned) ItemPinHelper.SetPinned(replacement, true);
             pack.Destroy();
             return true;
-        }
-
-        private static bool TryConvertContainerPack(GameItem pack, GameInventory contents, PackagingRecipe recipe)
-        {
-            if (!CanReplace(pack)) return false;
-            List<GameItem> children = contents.childItems;
-            foreach (GameItem child in children)
-                if (HopperHelper.IsHopper(child) || !GeneralHelper.IsItemOwned(child) ||
-                    !DirectoryMaster.Has<GameItem>(child.identifier)) return false;
-
-            GameItem replacement = null;
-            bool placed = false;
-            try
-            {
-                SortInReadingOrder(children);
-                SealedPayload payload = BuildPayloadFromItems(children);
-                if (payload.TotalItemCount() != children.Count) return false;
-                replacement = recipe.CreateForProduction(sealedPack: true);
-                if (replacement == null) return false;
-                WritePayload(replacement, payload);
-                return TryReplacePack(pack, replacement, ref placed);
-            }
-            catch (Exception error)
-            {
-                Debug.LogWarning("[ArtisanWorkshop] Container pack kept id=" + pack.identifier + ": " + error.Message);
-                return placed;
-            }
-            finally
-            {
-                if (!placed) replacement?.Destroy();
-            }
         }
     }
 }

@@ -288,7 +288,6 @@ namespace ArtisanWorkshop
             {
                 if (!recipe.UsesNativeOutput) visit(recipe.OutputId, recipe.CreatePack);
                 if (recipe.SealedOutputId != null) visit(recipe.SealedOutputId, recipe.CreateSealedPack);
-                if (recipe.LegacyOutputId != null) visit(recipe.LegacyOutputId, recipe.CreateLegacyPack);
             }
         }
 

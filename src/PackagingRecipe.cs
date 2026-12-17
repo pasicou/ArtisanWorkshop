@@ -47,10 +47,9 @@ namespace ArtisanWorkshop
         internal readonly string OutputId;
         internal readonly string SourceContainerId;
         internal readonly int Count;
-        internal readonly string LegacyOutputId;
         internal readonly int Width;
         internal readonly int Height;
-        internal bool UsesGridPacking => LegacyOutputId != null || packingMode.Length != 0;
+        internal bool UsesGridPacking => packingMode.Length != 0;
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
@@ -62,8 +61,6 @@ namespace ArtisanWorkshop
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
         internal bool ProducesSealedPack => SealedPacks.IsReady && SupportsSealed &&
             DirectoryMaster.Has<GameItem>(SealedOutputId);
-        private readonly int legacyWidth;
-        private readonly int legacyHeight;
         private readonly string sprite;
         private readonly string english;
         private readonly string packChinese;
@@ -71,7 +68,7 @@ namespace ArtisanWorkshop
         private readonly string[] alternateInputs;
         private readonly string packingMode;
 
-        private PackagingRecipe(string[] fields, int count, int width, int height, int legacyWidth, int legacyHeight, string packingMode)
+        private PackagingRecipe(string[] fields, int count, int width, int height, string packingMode)
         {
             InputId = fields[1];
             IsRetired = fields[4] == "retired";
@@ -85,12 +82,8 @@ namespace ArtisanWorkshop
                 : Array.Empty<string>();
             Width = width;
             Height = height;
-            this.legacyWidth = legacyWidth;
-            this.legacyHeight = legacyHeight;
             sprite = fields[8];
-            string defaultId = ModEntry.Id + "_" + InputId + "_pack";
-            OutputId = fields[9].Length == 0 ? defaultId : fields[9];
-            LegacyOutputId = legacyWidth > 0 ? defaultId : null;
+            OutputId = fields[9].Length == 0 ? ModEntry.Id + "_" + InputId + "_pack" : fields[9];
             itemTypes = fields[10].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
         }
 
@@ -149,7 +142,6 @@ namespace ArtisanWorkshop
             {
                 ByOutputId[recipe.OutputId] = recipe;
                 if (recipe.SealedOutputId != null) ByOutputId[recipe.SealedOutputId] = recipe;
-                if (recipe.LegacyOutputId != null) ByOutputId[recipe.LegacyOutputId] = recipe;
                 IndexInput(ByInputId, recipe.InputId, recipe);
                 foreach (string alt in recipe.alternateInputs) IndexInput(ByInputId, alt, recipe);
                 IndexInput(BySourceContainer, recipe.SourceContainerId, recipe);
@@ -159,6 +151,14 @@ namespace ArtisanWorkshop
                 ByOutputId[recipe.OutputId] = recipe;
                 if (recipe.SealedOutputId != null) ByOutputId[recipe.SealedOutputId] = recipe;
             }
+        }
+
+        // What the items of a pack are made into now.
+        internal static PackagingRecipe FindForAll(List<GameItem> items)
+        {
+            foreach (PackagingRecipe recipe in InputRecipes(items[0].identifier))
+                if (items.TrueForAll(recipe.Matches)) return recipe;
+            return null;
         }
 
         private static void IndexInput(Dictionary<string, List<PackagingRecipe>> index, string inputId, PackagingRecipe recipe)
@@ -215,7 +215,7 @@ namespace ArtisanWorkshop
                     number++;
                     if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith("#")) continue;
                     string[] fields = line.Split('\t');
-                    if (fields.Length < 11 || fields.Length > 15 || fields[1].Length == 0 ||
+                    if (fields.Length < 11 || fields.Length > 14 || fields[1].Length == 0 ||
                         fields[2].Length == 0 || fields[3].Length == 0)
                         throw new FormatException("Invalid product on line " + number);
 
@@ -229,8 +229,9 @@ namespace ArtisanWorkshop
                     if (status != "retired" && !inputs.Add(fields[1] == "wine_bottle" ? fields[9] : fields[1]))
                         throw new FormatException("Duplicate product on line " + number);
 
-                    string packingMode = fields.Length == 15 ? fields[14] : "";
-                    if (packingMode != "" && packingMode != "grid" && packingMode != "food_grid" && packingMode != "nonfood_grid")
+                    string packingMode = fields.Length == 14 ? fields[13] : "";
+                    if (packingMode != "" && packingMode != "grid" && packingMode != "food_grid" &&
+                        packingMode != "nonfood_grid" && packingMode != "fresh_grid")
                         throw new FormatException("Invalid packing mode on line " + number);
 
                     int count = 0;
@@ -241,33 +242,15 @@ namespace ArtisanWorkshop
                     int width = ReadSize(fields[6], number);
                     int height = ReadSize(fields[7], number);
                     string alternatives = fields.Length >= 13 ? fields[12] : "";
-                    string legacySize = fields.Length >= 14 ? fields[13] : "";
-                    int legacyWidth = 0;
-                    int legacyHeight = 0;
-                    if (legacySize.Length != 0)
-                    {
-                        string[] dimensions = legacySize.Split('x');
-                        if (packingMode.Length != 0 || alternatives.Length == 0 || fields[9].Length == 0 ||
-                            dimensions.Length != 2 || dimensions[0].Length == 0 || dimensions[1].Length == 0)
-                            throw new FormatException("Invalid grid recipe on line " + number);
-                        legacyWidth = ReadSize(dimensions[0], number);
-                        legacyHeight = ReadSize(dimensions[1], number);
-                    }
-                    else if (alternatives.Length != 0 && packingMode.Length == 0 && fields[1] != "blank_keycard")
-                    {
+                    if (status != "retired" && alternatives.Length != 0 && packingMode.Length == 0 && fields[1] != "blank_keycard")
                         throw new FormatException("Alternate inputs require a grid recipe or keycard wallet on line " + number);
-                    }
-                    if (fields[1] == "blank_keycard" && (count != 6 || alternatives.Length == 0 || legacySize.Length != 0))
+                    if (fields[1] == "blank_keycard" && (count != 6 || alternatives.Length == 0))
                         throw new FormatException("Invalid six-card wallet on line " + number);
-                    if (packingMode.Length != 0 && fields[5].Length != 0)
-                        throw new FormatException("Size-based grid recipe cannot have a batch count on line " + number);
 
-                    var recipe = new PackagingRecipe(fields, count, width, height, legacyWidth, legacyHeight, packingMode);
+                    var recipe = new PackagingRecipe(fields, count, width, height, packingMode);
                     if (recipe.UsesGridPacking && ((long)width * height > 36 || recipe.SourceContainerId != null ||
                         recipe.UsesNativeOutput || recipe.ConsumesInputs))
                         throw new FormatException("Invalid grid recipe on line " + number);
-                    if (recipe.LegacyOutputId != null && !outputs.Add(recipe.LegacyOutputId))
-                        throw new FormatException("Duplicate legacy package ID on line " + number);
                     if (recipe.UsesNativeOutput && recipe.InputId != "nutrifruit_seed")
                         throw new FormatException("Invalid native seed packet on line " + number);
                     if (recipe.OutputId == RestrictedChemicalPack.Id && (recipe.InputId != RestrictedChemicalPack.InputId ||
@@ -337,7 +320,7 @@ namespace ArtisanWorkshop
             if (InputId == "wine_bottle") return MatchesWine(item);
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
             if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
-            if (LegacyOutputId == null) return true;
+            if (packingMode != "fresh_grid") return true;
             return item.IsGameItemType("FOOD") && !GutterflowPelletHelper.IsTainted(item) &&
                 item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG) &&
                 item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt() > 0;
@@ -360,8 +343,6 @@ namespace ArtisanWorkshop
         }
 
         internal GameItem CreatePack() => CreatePack(Width, Height);
-
-        internal GameItem CreateLegacyPack() => CreatePack(legacyWidth, legacyHeight);
 
         internal GameItem CreateSealedPack()
         {
