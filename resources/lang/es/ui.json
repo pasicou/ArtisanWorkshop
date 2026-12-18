@@ -55,6 +55,18 @@
       "text": "Este paquete sellado no tiene contenido recuperable."
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "No se puede sacar: {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "mod no cargado"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "no se pudo restaurar"
+    },
+    {
       "key": "mod_name",
       "text": "Taller Artesanal"
     },

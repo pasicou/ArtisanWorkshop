@@ -154,7 +154,8 @@ namespace ArtisanWorkshop
 
         private static bool CanUseEntry(GameItem target, SealedPacks.SealedEntry entry)
         {
-            if (entry.Quantity <= 0 || entry.UnitCount <= 0 || entry.Descendants != null) return false;
+            if (entry.Quantity <= 0 || entry.UnitCount <= 0 || entry.Descendants != null || !SealedPacks.IsLoaded(entry))
+                return false;
             if (target.IsID(PackagingMachine.Id)) return PackagingMachine.CanUseSealedUpgradeMaterial(target, entry);
             return reactorRepaired != null && (entry.Identifier == "scrap_metal" || entry.Identifier == "junk") &&
                 ReactorHelper.CanRepair(target);

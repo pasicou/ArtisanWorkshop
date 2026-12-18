@@ -55,6 +55,18 @@
       "text": "Ce colis scellé ne contient rien à récupérer."
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "Impossible à sortir : {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "mod non chargé"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "échec de la restauration"
+    },
+    {
       "key": "mod_name",
       "text": "Atelier Artisanal"
     },

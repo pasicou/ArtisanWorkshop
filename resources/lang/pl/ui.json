@@ -55,6 +55,18 @@
       "text": "Z tej zapieczętowanej paczki nie można odzyskać zawartości."
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "Nie można wyjąć: {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "mod nie jest wczytany"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "nie udało się odtworzyć"
+    },
+    {
       "key": "mod_name",
       "text": "Warsztat Rzemieślniczy"
     },

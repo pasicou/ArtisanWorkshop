@@ -55,6 +55,18 @@
       "text": "This sealed pack has no recoverable contents."
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "Cannot be taken out: {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "mod not loaded"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "restore failed"
+    },
+    {
       "key": "mod_name",
       "text": "Artisan Workshop"
     },

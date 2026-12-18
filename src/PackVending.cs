@@ -23,7 +23,8 @@ namespace ArtisanWorkshop
             Container,
             Liquid,
             Empty,
-            Rejected
+            Rejected,
+            ModMissing
         }
 
         internal static void Install()
@@ -141,6 +142,7 @@ namespace ArtisanWorkshop
                 Refusal.Container => Loc.Get("vending_refuse_container", "售卖机不接收箱内容器", "containers inside packs are refused"),
                 Refusal.Liquid => Loc.Get("vending_refuse_liquid", "售卖机不接收非酒类液体容器", "non-wine liquid containers are refused"),
                 Refusal.Empty => Loc.Get("vending_refuse_empty", "外箱是空的", "pack is empty"),
+                Refusal.ModMissing => Loc.Get("tooltip_sealed_kept_missing", "模组未加载", "mod not loaded"),
                 _ => Loc.Get("vending_refuse_other", "售卖机拒收该物品", "item is refused by the vending machine")
             };
             if (!string.IsNullOrEmpty(childName))
@@ -162,6 +164,8 @@ namespace ArtisanWorkshop
 
         private static Refusal GetSealedEntryRefusal(SealedPacks.SealedEntry entry)
         {
+            // Sold, the pack would take with it what cannot be taken out of it.
+            if (!SealedPacks.IsLoaded(entry)) return Refusal.ModMissing;
             if (entry.HasTag("VENDING_BLACKLISTED_TAG")) return Refusal.Blacklisted;
             if (entry.ContrabandLevel > 0) return Refusal.Contraband;
             if (entry.HasTag("CONTAINER_TAG")) return Refusal.Container;

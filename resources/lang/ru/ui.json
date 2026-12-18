@@ -55,6 +55,18 @@
       "text": "Из этой запечатанной упаковки нечего извлечь."
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "Нельзя достать: {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "мод не загружен"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "не удалось восстановить"
+    },
+    {
       "key": "mod_name",
       "text": "Ремесленная мастерская"
     },

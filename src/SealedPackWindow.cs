@@ -34,6 +34,8 @@ namespace ArtisanWorkshop
             internal long Revision;
             // One record per unit still to restore. Null once every unit is in the window.
             internal Queue<SealedEntry> Pending;
+            // One record per unit that could not be restored. It stays in the record.
+            internal List<SealedEntry> Kept = new List<SealedEntry>();
             // Grid packs need the actual restored footprints before choosing a layout.
             internal Queue<GameItem> Unplaced;
             internal Queue<GridPacking.Placement> Layout;
@@ -200,7 +202,7 @@ namespace ArtisanWorkshop
             SealedPayload payload;
             try
             {
-                payload = BuildPayloadFromItems(PackViewItems(view));
+                payload = BuildPayloadFromItems(PackViewItems(view), view.Kept);
             }
             catch (InvalidOperationException error)
             {
@@ -358,6 +360,7 @@ namespace ArtisanWorkshop
             }
             view.Revision = payload.Revision;
             view.Touched = false;
+            view.Kept.Clear();
             view.Restored = view.BuildFrames = 0;
             view.Pending = new Queue<SealedEntry>(payload.TotalItemCount());
             if (view.Recipe.UsesGridPacking && payload.TotalItemCount() > 0)
@@ -414,23 +417,23 @@ namespace ArtisanWorkshop
             {
                 while (view.Pending.Count > 0)
                 {
-                    item = InstantiateEntry(view.Pending.Peek(), isOwned: true);
+                    SealedEntry entry = view.Pending.Dequeue();
+                    item = RestoreOrKeep(entry, isOwned: true);
                     if (item == null)
+                        view.Kept.Add(entry);
+                    else
                     {
-                        failure = "missing-item";
-                        break;
+                        if (view.Unplaced != null)
+                            view.Unplaced.Enqueue(item);
+                        else if (!PlaceInPackView(view, item))
+                        {
+                            failure = "no-space";
+                            break;
+                        }
+                        item = null;
+                        view.Restored++;
                     }
-                    if (view.Unplaced != null)
-                        view.Unplaced.Enqueue(item);
-                    else if (!PlaceInPackView(view, item))
-                    {
-                        failure = "no-space";
-                        break;
-                    }
-                    item = null;
-                    view.Pending.Dequeue();
-                    view.Restored++;
-                    if (view.Unplaced != null && view.Pending.Count == 0)
+                    if (view.Unplaced?.Count > 0 && view.Pending.Count == 0)
                         view.Layout = PlanWindow(view);
                     if (Stopwatch.GetTimestamp() - started > budget) break;
                 }
@@ -468,7 +471,7 @@ namespace ArtisanWorkshop
             view.Unplaced = null;
             view.Layout = null;
             view.Pending = null;
-            Debug.Log($"[ArtisanWorkshop] Window mode=sealed id={view.Pack.identifier} items={view.Restored} frames={view.BuildFrames}");
+            Debug.Log($"[ArtisanWorkshop] Window mode=sealed id={view.Pack.identifier} items={view.Restored} kept={view.Kept.Count} frames={view.BuildFrames}");
         }
 
         private static bool PlaceInPackView(PackView view, GameItem item, Queue<GridPacking.Placement> layout = null)
