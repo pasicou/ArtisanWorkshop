@@ -239,17 +239,18 @@ try {
     $null = Get-NativeMethod $achievements CheckLabPure -Signature 'GameItem'
     $null = Get-NativeMethod $achievements Unlock -Signature 'System.String'
 
+    # The pack postfix turns the game's last no into a yes. It tells that no from the refusal and the
+    # contraband-only customer; another no would need the same exclusion.
     $buying = (Get-NativeMethod ($native.GetType('StoreClient')) IsClientBuyingThisItem $itemAndBoolean).Body.Instructions
     $refusal = @(Find-Calls $buying 'StoreClient::IsClientRefusingItem' -Signature $itemAndBoolean)
-    $preference = -1
-    $noMatch = -1
-    for ($index = 0; $index -lt $buying.Count; $index++) {
-        if ($buying[$index].OpCode.Code -eq 'Ldfld' -and
-            $buying[$index].Operand.FullName -clike '* StoreClient::willAcceptItemPreference') { $preference = $index }
-        if ($buying[$index].OpCode.Code -eq 'Ldc_I4_0') { $noMatch = $index }
-    }
-    Confirm-Anchor ($refusal.Count -gt 0 -and $refusal[-1] -lt $preference -and $preference -lt $noMatch -and
-        $noMatch + 1 -lt $buying.Count -and $buying[$noMatch + 1].OpCode.Code -eq 'Ret') 'customer refusal, preference, then false return'
+    $noAnswers = @(for ($index = 0; $index + 1 -lt $buying.Count; $index++) {
+        if ($buying[$index].OpCode.Code -eq 'Ldc_I4_0' -and $buying[$index + 1].OpCode.Code -eq 'Ret') { $index }
+    })
+    $contraband = @(for ($index = 0; $index -lt $buying.Count; $index++) {
+        if ($buying[$index].OpCode.Code -eq 'Ldstr' -and $buying[$index].Operand -ceq 'ALL_TYPE_EXCEPT_CONTRABAND') { $index }
+    })
+    Confirm-Anchor ($refusal.Count -eq 1 -and $contraband.Count -eq 1 -and $noAnswers.Count -eq 3 -and
+        $refusal[0] -lt $noAnswers[0] -and $contraband[0] -lt $noAnswers[1]) 'customer says no only on refusal, the contraband rule and no match'
 
     $childSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean'
     $gameItemType = $native.GetType('GameItem')
