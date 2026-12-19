@@ -55,6 +55,10 @@
       "text": "Эта упаковка пуста."
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Не удалось прочитать содержимое упаковки."
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "Нельзя достать: {0}"
     },

@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit.\n\nVendez, ouvrez ou utilisez les colis sur une cible compatible. Le Mixeur, le Four, l'Imprimante 3D, etc. acceptent les colis de matériaux. Onglets pour les chapitres, flèches pour les pages.",
+          "text": "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit pour les colis que vous pouvez compléter.\n\nVendez, ouvrez ou utilisez les colis sur une cible compatible. Le Mixeur, le Four, l'Imprimante 3D, etc. acceptent les colis de matériaux. Onglets pour les chapitres, flèches pour les pages.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Chaque tasse : 125 mL d'eau, 75 mL de caféine ; d'autres liquides baissent la pureté.\n· Indémontables (durabilité conservée) :\n  Grand filtre à eau : 6 filtres à eau\n  Filtre autonettoyant intégré : 6 filtres à eau avancés\n  Botte de koton tissé : 6 koton tissé\n  Botte de filtres en hydroseau : 7 filtres en hydroseau\n· Matériel chimique pro : se déballe en grandes bouteilles.\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories.",
+          "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Sans impuretés, une tasse demande 125 mL d'eau et 75 mL de caféine. Les autres liquides réduisent la pureté.\n· Indémontables (durabilité conservée) :\n  Grand filtre à eau : 6 filtres à eau\n  Filtre autonettoyant intégré : 6 filtres à eau avancés\n  Botte de koton tissé : 6 koton tissé\n  Botte de filtres en hydroseau : 7 filtres en hydroseau\n· Matériel chimique pro : se déballe en grandes bouteilles.\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

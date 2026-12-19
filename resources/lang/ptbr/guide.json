@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "O Dr. Jackson traz a Empacotadora na primeira visita. Se perder, compre na loja dele depois do expediente.\n\nColoque os itens na Entrada, clique em Empacotar e retire os pacotes na Saída. Sem “Saída de pacote cheio”, basta um item.\n\nVenda os pacotes, abra-os ou arraste-os até um alvo compatível. Liquidificador, Fornalha, Impressora 3D e outras máquinas aceitam pacotes de materiais. Use as abas para mudar de capítulo e as setas para virar a página."
+      "text": "O Dr. Jackson traz a Empacotadora na primeira visita. Se perder, compre na loja dele depois do expediente.\n\nColoque os itens na Entrada, clique em Empacotar e retire os pacotes na Saída. Sem “Saída de pacote cheio”, basta um item para pacotes que aceitam reposição.\n\nVenda os pacotes, abra-os ou arraste-os até um alvo compatível. Liquidificador, Fornalha, Impressora 3D e outras máquinas aceitam pacotes de materiais. Use as abas para mudar de capítulo e as setas para virar a página."
     },
     {
       "key": "guide.title.qs_h2",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Empacotadora: vendida pelo Dr. Jackson; veja 「Primeiros Passos」.\n· Café: recipiente com água e cafeína no Finalizador Químico e Café em 「Receita da Oficina」. Cada xícara usa 125 mL de água e 75 mL de cafeína; outros líquidos reduzem a pureza.\n· Não podem ser desmontados (durabilidade mantida):\n  Filtro de Água Grande: 6 Filtros de Água\n  Filtro Autolimpante Integrado: 6 Filtros de Água Avançados\n  Pacote de Tecido Kotton: 6 Tecidos Kotton\n  Feixe de Filtros de Hydroreed: 7 Filtros de Hydroreed\n· Suprimentos Químicos Pro: ao desempacotar, viram frascos grandes.\n· Chip de Recuperação de Escória (fabricação de Zyanide): vendido pelo Jackson após o expediente; na Fornalha, o Minério de Metal gera escória."
+      "text": "· Empacotadora: vendida pelo Dr. Jackson; veja 「Primeiros Passos」.\n· Café: recipiente com água e cafeína no Finalizador Químico e Café em 「Receita da Oficina」. Sem impurezas, cada xícara usa 125 mL de água e 75 mL de cafeína. Outros líquidos reduzem a pureza.\n· Não podem ser desmontados (durabilidade mantida):\n  Filtro de Água Grande: 6 Filtros de Água\n  Filtro Autolimpante Integrado: 6 Filtros de Água Avançados\n  Pacote de Tecido Kotton: 6 Tecidos Kotton\n  Feixe de Filtros de Hydroreed: 7 Filtros de Hydroreed\n· Suprimentos Químicos Pro: ao desempacotar, viram frascos grandes.\n· Chip de Recuperação de Escória (fabricação de Zyanide): vendido pelo Jackson após o expediente; na Fornalha, o Minério de Metal gera escória."
     },
     {
       "key": "guide.title.van_note",

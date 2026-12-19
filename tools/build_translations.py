@@ -180,6 +180,12 @@ STRINGS = {
         "ja": "このパックは空です。", "pl": "Ta paczka jest pusta.",
         "ru": "Эта упаковка пуста.", "es": "Este paquete está vacío.",
     }),
+    "tooltip_sealed_unreadable": ("ui", {
+        "zh-cn": "无法读取包装内的物品。", "en-us": "Cannot read the contents of this pack.",
+        "fr": "Impossible de lire le contenu de ce colis.", "de": "Der Inhalt dieses Pakets kann nicht gelesen werden.",
+        "ja": "パックの中身を読み込めません。", "pl": "Nie można odczytać zawartości tej paczki.",
+        "ru": "Не удалось прочитать содержимое упаковки.", "es": "No se puede leer el contenido de este paquete.",
+    }),
     "tooltip_sealed_kept": ("ui", {
         "zh-cn": "无法取出：{0}",
         "en-us": "Cannot be taken out: {0}",

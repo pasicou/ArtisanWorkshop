@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n\nPakete verkaufen, öffnen oder auf passende Ziele ziehen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Materialpakete an. Reiter wechseln Kapitel, Pfeile die Seite."
+      "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht bei nachfüllbaren Paketen ein Stück.\n\nPakete verkaufen, öffnen oder auf passende Ziele ziehen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Materialpakete an. Reiter wechseln Kapitel, Pfeile die Seite."
     },
     {
       "key": "guide.title.qs_h2",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Je Tasse 125 mL Wasser, 75 mL Koffein; andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Auspacken ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
+      "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Ohne Verunreinigungen pro Tasse 125 mL Wasser und 75 mL Koffein. Andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Auspacken ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
     },
     {
       "key": "guide.title.van_note",

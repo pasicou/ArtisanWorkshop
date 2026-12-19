@@ -55,6 +55,10 @@
       "text": "Ta paczka jest pusta."
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Nie można odczytać zawartości tej paczki."
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "Nie można wyjąć: {0}"
     },

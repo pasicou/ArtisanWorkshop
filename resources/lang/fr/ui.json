@@ -55,6 +55,10 @@
       "text": "Ce colis est vide."
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Impossible de lire le contenu de ce colis."
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "Impossible à sortir : {0}"
     },

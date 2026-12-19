@@ -55,6 +55,10 @@
       "text": "Dieses Paket ist leer."
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Der Inhalt dieses Pakets kann nicht gelesen werden."
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "Nicht entnehmbar: {0}"
     },

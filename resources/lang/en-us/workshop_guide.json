@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.\n\nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item makes a pack.\n\nSell packs whole, open them or drag material packs onto compatible targets. The Blender, Furnace, 3D Printer and others accept material packs. Use the tabs for chapters and arrows for pages.",
+          "text": "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.\n\nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, refillable packs can ship with just one item.\n\nSell packs whole, open them or drag material packs onto compatible targets. The Blender, Furnace, 3D Printer and others accept material packs. Use the tabs for chapters and arrows for pages.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Each cup uses 125 mL water and 75 mL caffeine; other liquids lower purity.\n· Cannot be unpacked (durability carries over):\n  Large Water Filter: 6 Water Filters\n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters\n  Kotton Fabric Bundle: 6 Kotton Fabric\n  Bundle of Hydroreed Filters: 7 Hydroreed Filters\n· Pro Chemical Supplies: unpack into large bottles.\n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag.",
+          "text": "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.\n· Cannot be unpacked (durability carries over):\n  Large Water Filter: 6 Water Filters\n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters\n  Kotton Fabric Bundle: 6 Kotton Fabric\n  Bundle of Hydroreed Filters: 7 Hydroreed Filters\n· Pro Chemical Supplies: unpack into large bottles.\n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

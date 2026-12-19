@@ -58,7 +58,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "杰克逊博士首次上门时会带来一台打包机。错过后，可在打烊后到他店里购买。\n"
                 "\n"
-                "把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，一件也能出包。\n"
+                "把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，可补货的包装只放一件也能出包。\n"
                 "\n"
                 "整包可出售或打开取货。材料包可拖到适用目标上逐件使用。搅拌机、熔炉、3D打印机等可接收材料包装。点右侧页签切章，点下方箭头翻页。"
             ),
@@ -148,7 +148,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. 武器与弹药（35）",
             "orig_txt": (
                 "· 打包机：杰克逊博士出售，见「快速上手」。\n"
-                "· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。\n"
+                "· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。无杂质时每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。\n"
                 "· 不可拆分（耐久按原料折算）：\n"
                 "　大型滤水器：6 个滤水器\n"
                 "　一体化自净过滤设备：6 个高级滤水器\n"
@@ -230,7 +230,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.\n"
                 "\n"
-                "Load Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item makes a pack.\n"
+                "Load Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, refillable packs can ship with just one item.\n"
                 "\n"
                 "Sell packs whole, open them or drag material packs onto compatible targets. The Blender, Furnace, 3D Printer and others accept material packs. Use the tabs for chapters and arrows for pages."
             ),
@@ -318,7 +318,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. Weapons & Ammunition (35)",
             "orig_txt": (
                 "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n"
-                "· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Each cup uses 125 mL water and 75 mL caffeine; other liquids lower purity.\n"
+                "· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.\n"
                 "· Cannot be unpacked (durability carries over):\n"
                 "  Large Water Filter: 6 Water Filters\n"
                 "  Integrated Self-Cleaning Filter: 6 Advanced Water Filters\n"
@@ -400,7 +400,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n"
                 "\n"
-                "Placez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit.\n"
+                "Placez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit pour les colis que vous pouvez compléter.\n"
                 "\n"
                 "Vendez, ouvrez ou utilisez les colis sur une cible compatible. Le Mixeur, le Four, l'Imprimante 3D, etc. acceptent les colis de matériaux. Onglets pour les chapitres, flèches pour les pages."
             ),
@@ -488,7 +488,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. Armes et munitions (35)",
             "orig_txt": (
                 "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n"
-                "· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Chaque tasse : 125 mL d'eau, 75 mL de caféine ; d'autres liquides baissent la pureté.\n"
+                "· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Sans impuretés, une tasse demande 125 mL d'eau et 75 mL de caféine. Les autres liquides réduisent la pureté.\n"
                 "· Indémontables (durabilité conservée) :\n"
                 "  Grand filtre à eau : 6 filtres à eau\n"
                 "  Filtre autonettoyant intégré : 6 filtres à eau avancés\n"
@@ -570,7 +570,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n"
                 "\n"
-                "Ware links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n"
+                "Ware links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht bei nachfüllbaren Paketen ein Stück.\n"
                 "\n"
                 "Pakete verkaufen, öffnen oder auf passende Ziele ziehen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Materialpakete an. Reiter wechseln Kapitel, Pfeile die Seite."
             ),
@@ -658,7 +658,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. Waffen und Munition (35)",
             "orig_txt": (
                 "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n"
-                "· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Je Tasse 125 mL Wasser, 75 mL Koffein; andere Flüssigkeiten senken die Reinheit.\n"
+                "· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Ohne Verunreinigungen pro Tasse 125 mL Wasser und 75 mL Koffein. Andere Flüssigkeiten senken die Reinheit.\n"
                 "· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n"
                 "  Großer Wasserfilter: 6 Wasserfilter\n"
                 "  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n"
@@ -740,7 +740,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "ジャックソン博士は初訪問時に梱包機を持参します。逃した場合は、閉店後に博士の店で購入できます。\n"
                 "\n"
-                "左の「投入」に品物を入れ、「梱包」を押して右の「出力」から受け取ります。「満杯で出荷」がオフなら1個でも梱包できます。\n"
+                "左の「投入」に品物を入れ、「梱包」を押して右の「出力」から受け取ります。「満杯で出荷」がオフなら補充できるパックは1個から作れます。\n"
                 "\n"
                 "パックは丸ごと売るか、開いて中身を取り出せます。素材パックは対応する対象へドラッグして使えます。ブレンダー・溶鉱炉・3Dプリンター等は素材パックを受け付けます。右のタブで章を、下の矢印でページを切り替えます。"
             ),
@@ -828,7 +828,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. 武器・弾薬（35）",
             "orig_txt": (
                 "・梱包機：ジャックソン博士が販売（「基本ガイド」参照）。\n"
-                "・コーヒー：水とカフェインを含む容器を化学フィニッシャーに入れ、「工房レシピ」で選択。1杯に水125 mL、カフェイン75 mLを使用。他の液体は純度を下げます。\n"
+                "・コーヒー：水とカフェインを含む容器を化学フィニッシャーに入れ、「工房レシピ」で選択。不純物がなければ1杯に水125 mL、カフェイン75 mLを使用。他の液体は純度を下げます。\n"
                 "・分解不可（耐久度は引き継ぎ）：\n"
                 "　大型ろ過器：ろ過器6個\n"
                 "　一体型自浄フィルター：高度なろ過器6個\n"
@@ -910,7 +910,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n"
                 "\n"
-                "Włóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n"
+                "Włóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” jedna sztuka wystarczy do paczek, które można uzupełniać.\n"
                 "\n"
                 "Paczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Blender, Piec, Drukarka 3D i inne przyjmują paczki materiałów. Zakładki zmieniają rozdział, strzałki stronę."
             ),
@@ -998,7 +998,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. Broń i amunicja (35)",
             "orig_txt": (
                 "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n"
-                "· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Filiżanka zużywa 125 mL wody i 75 mL kofeiny; inne płyny obniżają czystość.\n"
+                "· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Bez domieszek na filiżankę potrzeba 125 mL wody i 75 mL kofeiny. Inne płyny obniżają czystość.\n"
                 "· Nie można rozłożyć (trwałość zostaje):\n"
                 "  Duży filtr do wody: 6 filtrów do wody\n"
                 "  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n"
@@ -1080,7 +1080,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "Доктор Джексон принесёт упаковочную машину при первом визите. Если пропустите, купите её в его лавке после закрытия.\n"
                 "\n"
-                "Положите товар в «Загрузку», нажмите «Упаковать» и заберите его из «Выхода». Без «Выдачи полных упаковок» хватит одной штуки.\n"
+                "Положите товар в «Загрузку», нажмите «Упаковать» и заберите его из «Выхода». Без «Выдачи полных упаковок» для пополняемых упаковок хватит одной штуки.\n"
                 "\n"
                 "Упаковки можно продать, открыть или перетащить на подходящую цель. Блендер, горн, 3D-принтер и др. принимают упаковки материалов. Вкладки меняют главу, стрелки — страницу."
             ),
@@ -1168,7 +1168,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. Оружие и боеприпасы (35)",
             "orig_txt": (
                 "· Упаковочная машина: у доктора Джексона, см. «Быстрый старт».\n"
-                "· Кофе: ёмкость с водой и кофеином — в упаковщик химической продукции, кофе — в «Рецепте мастерской». Чашка: 125 мл воды и 75 мл кофеина; другие жидкости снижают чистоту.\n"
+                "· Кофе: ёмкость с водой и кофеином — в упаковщик химической продукции, кофе — в «Рецепте мастерской». Без примесей на чашку нужно 125 мл воды и 75 мл кофеина. Другие жидкости снижают чистоту.\n"
                 "· Нельзя разобрать (прочность сохраняется):\n"
                 "  Большой фильтр для воды: 6 фильтров для воды\n"
                 "  Встроенный самоочищающийся фильтр: 6 продвинутых фильтров\n"
@@ -1250,7 +1250,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b1": (
                 "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n"
                 "\n"
-                "Pon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo.\n"
+                "Pon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo si el paquete admite reposición.\n"
                 "\n"
                 "Vende los paquetes, ábrelos o arrástralos a un destino compatible. La Mezcladora, la Fragua, la Impresora 3D y otras aceptan paquetes de materiales. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
             ),
@@ -1338,7 +1338,7 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_weapons": "11. Armas y munición (35)",
             "orig_txt": (
                 "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n"
-                "· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Cada taza usa 125 mL de agua y 75 mL de cafeína; otros líquidos bajan la pureza.\n"
+                "· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Sin impurezas, cada taza usa 125 mL de agua y 75 mL de cafeína. Otros líquidos reducen la pureza.\n"
                 "· No se pueden desmontar (conservan la durabilidad):\n"
                 "  Filtro de agua grande: 6 filtros de agua\n"
                 "  Filtro autolimpiante integrado: 6 filtros mejorados\n"

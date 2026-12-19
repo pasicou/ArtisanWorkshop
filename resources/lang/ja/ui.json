@@ -55,6 +55,10 @@
       "text": "このパックは空です。"
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "パックの中身を読み込めません。"
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "取り出せません：{0}"
     },

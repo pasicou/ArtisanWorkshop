@@ -55,6 +55,10 @@
       "text": "Este pacote está vazio."
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Não foi possível ler o conteúdo deste pacote."
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "Não pode ser retirado: {0}"
     },

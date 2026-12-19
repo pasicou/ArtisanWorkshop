@@ -55,6 +55,10 @@
       "text": "包装是空的。"
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "无法读取包装内的物品。"
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "无法取出：{0}"
     },

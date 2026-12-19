@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo.\n\nVende los paquetes, ábrelos o arrástralos a un destino compatible. La Mezcladora, la Fragua, la Impresora 3D y otras aceptan paquetes de materiales. Usa las pestañas para cambiar de capítulo y las flechas para pasar página.",
+          "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo si el paquete admite reposición.\n\nVende los paquetes, ábrelos o arrástralos a un destino compatible. La Mezcladora, la Fragua, la Impresora 3D y otras aceptan paquetes de materiales. Usa las pestañas para cambiar de capítulo y las flechas para pasar página.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Cada taza usa 125 mL de agua y 75 mL de cafeína; otros líquidos bajan la pureza.\n· No se pueden desmontar (conservan la durabilidad):\n  Filtro de agua grande: 6 filtros de agua\n  Filtro autolimpiante integrado: 6 filtros mejorados\n  Fardo de tela de alkotón: 6 telas de alkotón\n  Haz de filtros de hidrojuncos: 7 filtros de hidrojuncos\n· Suministros químicos pro: al desempaquetarlos dan botellas grandes.\n· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria.",
+          "text": "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Sin impurezas, cada taza usa 125 mL de agua y 75 mL de cafeína. Otros líquidos reducen la pureza.\n· No se pueden desmontar (conservan la durabilidad):\n  Filtro de agua grande: 6 filtros de agua\n  Filtro autolimpiante integrado: 6 filtros mejorados\n  Fardo de tela de alkotón: 6 telas de alkotón\n  Haz de filtros de hidrojuncos: 7 filtros de hidrojuncos\n· Suministros químicos pro: al desempaquetarlos dan botellas grandes.\n· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

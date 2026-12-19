@@ -11,7 +11,7 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, Meal Caps, and Dream Caps. Jar Nightmare Caps or combine Hydroreed Filters into a longer-lasting filter that cannot be unpacked.
 [*]Flashbangs and smoke grenades have separate bags. Remove all attachments before packing guns. The large Meridian case and handmade canvas pistol bag each accept a mix of two models.
 [*]Box roe by tilapia species, mixing fertilized and unfertilized roe. Pack BloomBerries into buckets and fish scraps into piles.
-[*]In the Chem Finisher's Workshop Recipe panel, choose full pill or dust bottles, Nomore injector packs, or Coffee (125 mL water and 75 mL caffeine per cup), then select Workshop Craft.
+[*]In the Chem Finisher's Workshop Recipe panel, choose full pill or dust bottles, Nomore injector packs, or Coffee (125 mL of water and 75 mL of caffeine per cup without impurities), then select Workshop Craft.
 [*]Open packs to take out individual items or sell each pack as a single product; customers check each item inside Workshop packs when buying.
 [*]Eligible Workshop packs can go into the Vending Machine. Hover over a paused pack to see why.
 [*]Hover over a Workshop pack to see the current highest heat among the stolen goods inside.

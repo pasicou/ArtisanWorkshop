@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n\nPaczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Blender, Piec, Drukarka 3D i inne przyjmują paczki materiałów. Zakładki zmieniają rozdział, strzałki stronę.",
+          "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” jedna sztuka wystarczy do paczek, które można uzupełniać.\n\nPaczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Blender, Piec, Drukarka 3D i inne przyjmują paczki materiałów. Zakładki zmieniają rozdział, strzałki stronę.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Filiżanka zużywa 125 mL wody i 75 mL kofeiny; inne płyny obniżają czystość.\n· Nie można rozłożyć (trwałość zostaje):\n  Duży filtr do wody: 6 filtrów do wody\n  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n· Profesjonalne środki chemiczne: po rozpakowaniu duże butelki.\n· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel.",
+          "text": "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Bez domieszek na filiżankę potrzeba 125 mL wody i 75 mL kofeiny. Inne płyny obniżają czystość.\n· Nie można rozłożyć (trwałość zostaje):\n  Duży filtr do wody: 6 filtrów do wody\n  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n· Profesjonalne środki chemiczne: po rozpakowaniu duże butelki.\n· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,

@@ -591,7 +591,7 @@ function Build-BookJson([string]$lang) {
     if ($isZh) {
         $p1 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h1' '获取与操作' 70 11.0 16),
-            (New-Body 'qs_b1' "杰克逊博士首次上门时会带来一台打包机。错过后，可在打烊后到他店里购买。`n`n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，一件也能出包。`n`n整包可出售或打开取货。材料包可拖到适用目标上逐件使用。搅拌机、熔炉、3D打印机等可接收材料包装。点右侧页签切章，点下方箭头翻页。" 90 128 8.6),
+            (New-Body 'qs_b1' "杰克逊博士首次上门时会带来一台打包机。错过后，可在打烊后到他店里购买。`n`n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，可补货的包装只放一件也能出包。`n`n整包可出售或打开取货。材料包可拖到适用目标上逐件使用。搅拌机、熔炉、3D打印机等可接收材料包装。点右侧页签切章，点下方箭头翻页。" 90 128 8.6),
             (New-Figure 'qs_fig' 'aw_quick_start_flow' 224 253 136)
         )
         $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
@@ -603,7 +603,7 @@ function Build-BookJson([string]$lang) {
     } else {
         $p1 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h1' 'Getting & Using the Machine' 70 10.5 16),
-            (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.`n`nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item makes a pack.`n`nSell packs whole, open them or drag material packs onto compatible targets. The Blender, Furnace, 3D Printer and others accept material packs. Use the tabs for chapters and arrows for pages." 90 130 8.0),
+            (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.`n`nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, refillable packs can ship with just one item.`n`nSell packs whole, open them or drag material packs onto compatible targets. The Blender, Furnace, 3D Printer and others accept material packs. Use the tabs for chapters and arrows for pages." 90 130 8.0),
             (New-Figure 'qs_fig' 'aw_quick_start_flow' 226 253 134)
         )
         $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
@@ -718,12 +718,12 @@ function Build-BookJson([string]$lang) {
     # 1. Original Items (sec_original)
     if ($isZh) {
         $origEls = @(New-HeaderElements $hdrText '1. 原创物品') + @(
-            (New-Body 'orig_txt' "· 打包机：杰克逊博士出售，见「快速上手」。`n· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。`n· 不可拆分（耐久按原料折算）：`n　大型滤水器：6 个滤水器`n　一体化自净过滤设备：6 个高级滤水器`n　韧棉织物包：6 件韧棉织物`n　一捆芦苇滤芯：7 个水培芦苇滤芯`n· 专业化学用品：拆开后变成大瓶试剂。`n· 炉渣回收芯片（需开启「山奈德片与避孕药制作」）：打烊后在杰克逊博士店里购买；装入熔炉，炼金属矿石时产出黄晶炉渣。" 70 156 8.2),
+            (New-Body 'orig_txt' "· 打包机：杰克逊博士出售，见「快速上手」。`n· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。无杂质时每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。`n· 不可拆分（耐久按原料折算）：`n　大型滤水器：6 个滤水器`n　一体化自净过滤设备：6 个高级滤水器`n　韧棉织物包：6 件韧棉织物`n　一捆芦苇滤芯：7 个水培芦苇滤芯`n· 专业化学用品：拆开后变成大瓶试剂。`n· 炉渣回收芯片（需开启「山奈德片与避孕药制作」）：打烊后在杰克逊博士店里购买；装入熔炉，炼金属矿石时产出黄晶炉渣。" 70 156 8.2),
             (New-Figure 'orig_fig' 'aw_original_items_coffee' 230 253 132)
         )
     } else {
         $origEls = @(New-HeaderElements $hdrText '1. Original Items') + @(
-            (New-Body 'orig_txt' "· Packaging Machine: sold by Dr. Jackson; see Quick Start.`n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Each cup uses 125 mL water and 75 mL caffeine; other liquids lower purity.`n· Cannot be unpacked (durability carries over):`n  Large Water Filter: 6 Water Filters`n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters`n  Kotton Fabric Bundle: 6 Kotton Fabric`n  Bundle of Hydroreed Filters: 7 Hydroreed Filters`n· Pro Chemical Supplies: unpack into large bottles.`n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag." 70 158 7.5),
+            (New-Body 'orig_txt' "· Packaging Machine: sold by Dr. Jackson; see Quick Start.`n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.`n· Cannot be unpacked (durability carries over):`n  Large Water Filter: 6 Water Filters`n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters`n  Kotton Fabric Bundle: 6 Kotton Fabric`n  Bundle of Hydroreed Filters: 7 Hydroreed Filters`n· Pro Chemical Supplies: unpack into large bottles.`n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag." 70 158 7.5),
             (New-Figure 'orig_fig' 'aw_original_items_coffee' 232 253 130)
         )
     }

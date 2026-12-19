@@ -55,6 +55,10 @@
       "text": "This pack is empty."
     },
     {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Cannot read the contents of this pack."
+    },
+    {
       "key": "tooltip_sealed_kept",
       "text": "Cannot be taken out: {0}"
     },
