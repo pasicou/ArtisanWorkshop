@@ -13,7 +13,8 @@ namespace ArtisanWorkshop
     {
         internal const string PayloadTag = ModEntry.Id + "_sealed_payload";
         private const string ItemCountTag = ModEntry.Id + "_sealed_count";
-        // On a pack the machine would ship (PackFill.Ready or Full), for hopper filters that read tags.
+        // On a pack the machine would ship (PackFill.Ready or Full) and on every product that consumes its
+        // inputs (their factories set it), for hopper filters that read tags.
         internal const string FullTag = ModEntry.Id + "_pack_full";
         internal const string SealedSuffix = "_sealed";
         private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
