@@ -98,6 +98,37 @@ foreach ($sprite in $spriteFiles) {
     }
 }
 
+# Width and height from a PNG header (big-endian at bytes 16 and 20).
+function Get-PngSize([string]$Path) {
+    $bytes = [IO.File]::ReadAllBytes($Path)
+    $width = [int]$bytes[16] * 16777216 + [int]$bytes[17] * 65536 + [int]$bytes[18] * 256 + [int]$bytes[19]
+    $height = [int]$bytes[20] * 16777216 + [int]$bytes[21] * 65536 + [int]$bytes[22] * 256 + [int]$bytes[23]
+    "${width}x${height}"
+}
+
+# A pack's fill pictures, <sprite>_fill75/50/25/0.png. The pack takes its shape from the full picture's size,
+# so each must have that size.
+$fillFiles = @(
+    foreach ($sprite in $spriteFiles) {
+        $base = [IO.Path]::GetFileNameWithoutExtension($sprite)
+        foreach ($level in 75, 50, 25, 0) {
+            $fill = "${base}_fill$level.png"
+            $path = Join-Path $textures $fill
+            if (!(Test-Path -LiteralPath $path -PathType Leaf)) { continue }
+            $size = Get-PngSize $path
+            $fullSize = Get-PngSize (Join-Path $textures $sprite)
+            if ($size -ne $fullSize) { throw "Fill picture $fill is $size, but $sprite is $fullSize." }
+            $fill
+        }
+    }
+)
+foreach ($texture in (Get-ChildItem -LiteralPath $textures -Filter '*_fill*.png' -File)) {
+    if ($texture.Name -cmatch '_fill\d+\.png$' -and $fillFiles -notcontains $texture.Name) {
+        throw "Fill picture $($texture.Name) belongs to no pack picture, or its level is not 75, 50, 25 or 0."
+    }
+}
+$spriteFiles = @($spriteFiles) + $fillFiles
+
 Add-Type -AssemblyName Microsoft.CodeAnalysis.CSharp
 $references = [System.Collections.Generic.List[Microsoft.CodeAnalysis.MetadataReference]]::new()
 $refs = @('mscorlib.dll', 'System.dll', 'System.Core.dll', 'netstandard.dll',
