@@ -1960,7 +1960,9 @@ namespace ArtisanWorkshop
 
         private static void InspectSealedPackOnPlace(GameItem targetItem)
         {
-            if (!ModEntry.Enabled || targetItem == null || LockHelper.IsCurrentlyLocked(targetItem)) return;
+            // A pinned item is not for sale: the game inspects nothing on it (PlacedItemForSelling).
+            if (!ModEntry.Enabled || targetItem == null || ItemPinHelper.IsPinned(targetItem) ||
+                LockHelper.IsCurrentlyLocked(targetItem)) return;
             StoreClient client = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
             if (client?.canClientExposeFeature != null && TryGetPayload(targetItem, out var payload) &&
                 payload.TotalItemCount() > 0 && client.IsClientBuyingThisItem(targetItem))
