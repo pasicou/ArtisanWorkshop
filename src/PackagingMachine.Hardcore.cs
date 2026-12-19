@@ -27,7 +27,7 @@ namespace ArtisanWorkshop
         private bool upgrading;
 
         private static string Description(bool hardcore) => hardcore
-            ? Loc.Get("item_packaging_machine_hardcore_desc", "每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。",
+            ? Loc.Get("item_packaging_machine_hardcore_desc", "每包耗电 2 点。对机身使用金属锭可同时扩大「投料」和「成品」。",
                 "Uses 2 power per pack. Use a Metal Ingot on the machine to expand both grids.")
             : Loc.Get("item_packaging_machine_desc", "放入可打包的商品，再点击打包。", "Load compatible goods, then press Pack.");
 

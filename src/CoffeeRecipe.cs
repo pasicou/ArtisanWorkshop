@@ -21,10 +21,41 @@ namespace ArtisanWorkshop
                 .SetShape(new GridShapeBuilder().SetDataFill(2, 2));
             ModEntry.SetInventorySprite(item, Sprite);
             item.name = Name;
+            item.shortDescription = Loc.Get("item_coffee_desc", "由水和咖啡因按 5∶3 制成，按纯度分级。",
+                "Made from water and caffeine at 5:3. Graded by purity.");
             item.unitValue = BaseCaffeineValue + WaterFeatureHelper.GetWaterPrice(125000);
             item.SetGameItemType("BREVAGE");
             item.SetGameItemType("HOUSEHOLD_GOOD");
             return item;
+        }
+
+        // The two ingredients as the machine shows them: "Water:Caffeine = 5:3".
+        internal static string Ratio => Loc.Format("ui_coffee_ratio", "{0}∶{1} = 5∶3", "{0}:{1} = 5:3",
+            LocHelper.GetLocalizedMechanic("liquid_water"), LocHelper.GetLocalizedMechanic("liquid_caffeine"));
+
+        // The game ID of the ingredient a cup lacks, or null when it lacks neither or only volume.
+        internal static string Lacking(int[] source)
+        {
+            int water = source[Liquid.Liquids.IndexOf(Liquid.GetLiquidFromId("water"))];
+            int caffeine = source[Liquid.Liquids.IndexOf(Liquid.GetLiquidFromId("caffeine"))];
+            if (water <= 0 && caffeine <= 0) return null;
+            if (water <= 0) return "water";
+            if (caffeine <= 0) return "caffeine";
+            int groups = Groups(source, water, caffeine);
+            if (groups <= 0) return null;
+            if (groups > water / WaterParts) return "water";
+            return groups > caffeine / CaffeineParts ? "caffeine" : null;
+        }
+
+        // Each cup takes the water and caffeine share of 200 mL, in whole 5:3 groups. Zero when the
+        // container holds less than one cup.
+        private static int Groups(int[] source, int water, int caffeine)
+        {
+            long total = source.Sum(part => (long)part);
+            if (total < Volume) return 0;
+            // Whole microlitre groups preserve 5:3 without rounding the ingredients separately.
+            long denominator = PartsPerGroup * total;
+            return (int)((Volume * ((long)water + caffeine) + denominator - 1) / denominator);
         }
 
         internal static bool TryPlan(int[] source, out int[] dose)
@@ -34,13 +65,9 @@ namespace ArtisanWorkshop
             int caffeineIndex = Liquid.Liquids.IndexOf(Liquid.GetLiquidFromId("caffeine"));
             int water = source[waterIndex];
             int caffeine = source[caffeineIndex];
-            long total = source.Sum(part => (long)part);
-            if (total < Volume || water <= 0 || caffeine <= 0) return false;
-
-            // Whole microlitre groups preserve 5:3 without rounding the ingredients separately.
-            long denominator = PartsPerGroup * total;
-            int groups = (int)((Volume * ((long)water + caffeine) + denominator - 1) / denominator);
-            if (groups > Math.Min(water / WaterParts, caffeine / CaffeineParts)) return false;
+            if (water <= 0 || caffeine <= 0) return false;
+            int groups = Groups(source, water, caffeine);
+            if (groups <= 0 || groups > Math.Min(water / WaterParts, caffeine / CaffeineParts)) return false;
 
             int[] impurities = (int[])source.Clone();
             impurities[waterIndex] = impurities[caffeineIndex] = 0;

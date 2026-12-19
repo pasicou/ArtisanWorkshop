@@ -2607,11 +2607,19 @@ namespace ArtisanWorkshop
         internal static void AddTooltip(RichTextBuilder builder, GameItem item)
         {
             if (!ModEntry.Enabled || item == null) return;
-            if (!TryGetPayload(item, out var payload) || payload.Entries.Count == 0)
+            if (!TryGetPayload(item, out var payload))
             {
                 if (!IsRegisteredSealedId(item.identifier)) return;
-                builder.AddLine(Loc.Get("tooltip_sealed_missing", "这个密封包没有可恢复的内货。",
-                    "This sealed pack has no recoverable contents."),
+                builder.AddLine(Loc.Get("tooltip_sealed_unreadable", "无法读取包装内的物品。",
+                    "Cannot read the contents of this pack."),
+                    color: RenderHandler.ColorPalette.LightCyan);
+                return;
+            }
+            if (payload.Entries.Count == 0)
+            {
+                if (!IsRegisteredSealedId(item.identifier)) return;
+                builder.AddLine(Loc.Get("tooltip_sealed_missing", "包装是空的。",
+                    "This pack is empty."),
                     color: RenderHandler.ColorPalette.LightCyan);
                 return;
             }
