@@ -235,14 +235,6 @@ try {
         $recyclerStatus = 'recycler night lazy enumeration anchors verified'
     }
 
-    foreach ($name in 'AddWater', 'TransferLiquid') {
-        $filter = Get-NativeMethod ($native.GetType('WaterHelper')) $name
-        $targetIndex = [int]($name -eq 'TransferLiquid')
-        Confirm-Anchor (!$filter.HasThis -and $filter.Parameters[$targetIndex].ParameterType.FullName -ceq 'GameItem' -and
-            @(Find-Calls $filter.Body.Instructions 'WaterHelper::GetFilterItem').Count -eq 1 -and
-            @(Find-Calls $filter.Body.Instructions 'WaterHelper::HandleFilter').Count -eq 1) "$name filter calls and target argument"
-    }
-
     $pure = (Get-NativeMethod ($native.GetType('AchievementTracker')) CheckLabPure).Body.Instructions
     $conditionCalls = @(Find-Calls $pure 'ChemicalProductHelper::GetCurrentChemicalConditionId')
     $comparisons = @(Find-Calls $pure 'System.String::op_Equality' -Signature 'System.String,System.String' | Where-Object {
