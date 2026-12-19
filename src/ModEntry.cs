@@ -16,6 +16,7 @@ namespace ArtisanWorkshop
         private const string FilamentSpoolPatchId = Id + ".filament_spool";
         private const string WithdrawalPatchId = Id + ".withdrawal";
         private const string BatchDestroyPatchId = Id + ".batch_destroy_validate";
+        private const string ChemicalOutputsPatchId = Id + ".chemical_outputs";
         internal static bool Enabled { get; private set; }
         // The game disables every mod while it closes, one after another, with the others'
         // patches already half removed. Work that only tidies the screen is skipped then.
@@ -39,6 +40,7 @@ namespace ArtisanWorkshop
             InstallStartupPatch("sealed withdrawal input", WithdrawalPatchId, SealedPacks.InstallWithdrawal);
             InstallStartupPatch("filament spool upgrades", FilamentSpoolPatchId, PackagingMachine.InstallFilamentSpool);
             InstallStartupPatch("packaging batch destroy", BatchDestroyPatchId, PackagingMachine.InstallBatchDestroyGuard);
+            InstallStartupPatch("chemical outputs", ChemicalOutputsPatchId, ChemicalOutputs.Install);
             WorkshopDiagnostics.Initialize("initialize localization", Loc.Initialize, startup: true);
             WorkshopDiagnostics.Initialize("register settings", Options.Register, startup: true);
             WorkshopDiagnostics.Initialize("register diagnostics", WorkshopDiagnostics.Register, startup: true);
@@ -99,6 +101,8 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("hardcore packing upgrade patches", () => Unpatch(HardcoreUpgradePatchId));
             WorkshopDiagnostics.Cleanup("sealed withdrawal input", () => Unpatch(WithdrawalPatchId));
             WorkshopDiagnostics.Cleanup("packaging batch destroy", () => Unpatch(BatchDestroyPatchId));
+            WorkshopDiagnostics.Cleanup("chemical outputs", () => Unpatch(ChemicalOutputsPatchId));
+            ChemicalOutputs.Reset();
             WorkshopDiagnostics.Cleanup("remove queued Jackson visit", JacksonSale.RemoveQueuedVisit);
             WorkshopDiagnostics.Cleanup("packaging machine purchase patch", JacksonSale.Uninstall);
             WorkshopDiagnostics.Cleanup("detach thief offers", ThiefPackOffers.DetachAll);
