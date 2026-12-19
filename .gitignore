@@ -30,3 +30,8 @@ desktop.ini
 
 # Local player reports, logs and attachments
 /玩家反馈/
+
+# 贴图原稿只同步满包和差分
+/贴图/*
+!/贴图/满包/
+!/贴图/差分/

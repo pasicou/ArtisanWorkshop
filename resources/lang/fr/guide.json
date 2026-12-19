@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Le Pr Jackson apporte une machine d'emballage lors de sa première visite ; sinon, elle réapparaît aléatoirement dans sa boutique.\n\nPlacez les articles dans Entrée à gauche, cliquez sur Emballer, puis récupérez les colis en Sortie à droite. Vendez-les entiers, ouvrez-les ou glissez un colis sur une cible pour consommer ses pièces une par une.\n\nUtilisez les onglets à droite pour changer de chapitre et les flèches en bas pour tourner les pages."
+      "text": "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit pour les colis que vous pouvez compléter.\n\nVendez, ouvrez ou utilisez les colis sur une cible compatible. Le Mixeur, le Four, l'Imprimante 3D, etc. acceptent les colis de matériaux. Onglets pour les chapitres, flèches pour les pages."
     },
     {
       "key": "guide.title.qs_h2",
@@ -56,15 +56,15 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots."
+      "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais de métal, déchets ou lingots."
     },
     {
       "key": "guide.text.qs_h3",
-      "text": "Contenants et assemblage"
+      "text": "Extension, dépôt et assemblage"
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Les tablettes assainissantes et bandelettes de test peuvent entrer avec leur flacon ou boîte d'origine ; les contenants vidés sont détruits automatiquement.\n\n6 filtres à eau forment un Grand filtre à eau indémontable, prêt à insérer."
+      "text": "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Filtres à eau, filtres avancés, koton tissé et filtres en hydroseau deviennent des objets indémontables."
     },
     {
       "key": "guide.title.st_intro",
@@ -72,7 +72,7 @@
     },
     {
       "key": "guide.text.st_intro",
-      "text": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer."
+      "text": "Échap → Paramètres → Atelier Artisanal. Certaines options exigent un redémarrage."
     },
     {
       "key": "guide.text.st_op_h",
@@ -84,7 +84,7 @@
     },
     {
       "key": "guide.text.st_1b",
-      "text": "Par défaut, le double-clic ouvre un colis scellé pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace."
+      "text": "Par défaut, le double-clic ouvre un colis pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Un colis scellé vidé est supprimé automatiquement ; fenêtre ouverte, il reste jusqu’à sa fermeture.\nCe réglage ne concerne que les colis conteneurs, comme ceux de billets de loterie."
+      "text": "Désactivez cette option pour garder les colis vides après retrait ou utilisation du dernier article."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -100,15 +100,15 @@
     },
     {
       "key": "guide.text.st_opt_h",
-      "text": "Performances"
+      "text": "Affichage et performances"
     },
     {
       "key": "guide.text.st_3",
-      "text": "· Colis scellés"
+      "text": "· Badge de quantité des colis (Activé)"
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Les recettes scellables produisent toujours des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite au même article et à la même taille. Les anciens colis ordinaires compatibles sont convertis au chargement."
+      "text": "Affiche le nombre restant en bas à droite : orange dès 90 % pour les colis en grille, vert une fois plein. Remettez un colis entamé dans la Sortie de la machine d'emballage, ou déposez-y des articles de sa recette."
     },
     {
       "key": "guide.text.st_4",
@@ -156,7 +156,7 @@
     },
     {
       "key": "guide.text.ot_b2",
-      "text": "· Grade « Pureté absolue »\nLes médicaments et le café purs à 100 % gagnent Pureté absolue (+250 % valeur, Luxe).\n\n· Fabrication : Zyanide & contraceptifs\nActive les deux chaînes et notes. Retirez objets et liquides avant de désactiver.\n\n· Contenants d'eau multi-filtres\n+2 filtres sur le Bidon d'eau, +3 sur le Réservoir d'eau. Retirez les filtres avant de désactiver.\n\n· Extension du réservoir SRC\nAgrandissez le réservoir du SRC jusqu'à 50 L avec ferraille ou lingots. Capacité conservée après désactivation."
+      "text": "· Grade « Pureté absolue » : Les médicaments et le café purs à 100 % gagnent Pureté absolue (+250 % valeur, Luxe).\n\n· Fabrication : Zyanide & contraceptifs : Active les deux chaînes et notes. Retirez objets et liquides avant de désactiver.\n\n· Contenants d'eau multi-filtres : +2 filtres sur le Bidon d'eau, +3 sur le Réservoir d'eau. Retirez les filtres avant de désactiver.\n\n· Extension du réservoir SRC : Agrandissez le réservoir du SRC jusqu'à 50 L avec ferraille ou lingots. Capacité conservée après désactivation."
     },
     {
       "key": "guide.title.toc_intro",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Armes et munitions (28)"
+      "text": "11. Armes et munitions (35)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n· Café : sélectionnez-le au poste de finition puis cliquez sur Atelier. Mélange humide : 5 eau / 3 caféine (200 mL).\n· Grand filtre à eau : 6 filtres combinés (indémontable) ; durabilité max 3600 (×9), ajustée si filtres usagés.\n· Puce de récupération & scories (option chimie requise) : achetez la puce chez Jackson et placez-la dans un four."
+      "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Sans impuretés, une tasse demande 125 mL d'eau et 75 mL de caféine. Les autres liquides réduisent la pureté.\n· Indémontables (durabilité conservée) :\n  Grand filtre à eau : 6 filtres à eau\n  Filtre autonettoyant intégré : 6 filtres à eau avancés\n  Botte de koton tissé : 6 koton tissé\n  Botte de filtres en hydroseau : 7 filtres en hydroseau\n· Matériel chimique pro : se déballe en grandes bouteilles.\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories."
     },
     {
       "key": "guide.title.van_note",
@@ -232,7 +232,7 @@
     },
     {
       "key": "guide.text.van_b1",
-      "text": "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule)."
+      "text": "1. Installez la puce dans un four et fondez du minerai de métal pour obtenir des scories à cristaux jaunes.\n2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule)."
     },
     {
       "key": "guide.text.van_h2",
@@ -384,15 +384,15 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Armes et munitions (1/6)"
+      "text": "11. Armes et munitions (1/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Armes et munitions (2/6)"
+      "text": "11. Armes et munitions (2/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Armes et munitions (3/6)"
+      "text": "11. Armes et munitions (3/7)"
     },
     {
       "key": "guide.text.mix_mag_10mm",
@@ -412,15 +412,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Armes et munitions (4/6)"
+      "text": "11. Armes et munitions (4/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p5_img",
-      "text": "11. Armes et munitions (5/6)"
+      "text": "11. Armes et munitions (5/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p6_img",
-      "text": "11. Armes et munitions (6/6)"
+      "text": "11. Armes et munitions (6/7)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p7_img",
+      "text": "11. Armes et munitions (7/7)"
     }
   ]
 }

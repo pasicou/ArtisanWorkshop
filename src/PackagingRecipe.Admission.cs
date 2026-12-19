@@ -1,0 +1,103 @@
+using System;
+
+namespace ArtisanWorkshop
+{
+    internal sealed partial class PackagingRecipe
+    {
+        internal bool RequiresBareGun => InputId == "printed_gun" || InputId == "glock_receiver" ||
+            InputId == "smg" || InputId == "revolver" || InputId == "handmade_pistol";
+
+        private static bool CanBeInput(GameItem item) => item != null && !item.IsTag(NotForResale);
+
+        internal static bool TryFindForItem(GameItem item, out PackagingRecipe recipe)
+        {
+            recipe = null;
+            if (!CanBeInput(item)) return false;
+            // The input index already verifies the ID. A failed state check never enables tag matching.
+            var candidates = InputRecipes(item.identifier);
+            if (candidates.Count == 0)
+            {
+                var attachment = DynamicAttachmentCase(item);
+                if (attachment == null || !attachment.MatchesRequirements(item)) return false;
+                recipe = attachment;
+                return true;
+            }
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                PackagingRecipe candidate = candidates[i];
+                if (candidate.MatchesRequirements(item))
+                {
+                    recipe = candidate;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        internal bool Matches(GameItem item) =>
+            CanBeInput(item) && MatchesInput(item) && MatchesRequirements(item);
+
+        // ID-only checks also run on stored gun records, where there is no live item.
+        internal bool AcceptsIdentifier(string id) => id == InputId || Array.IndexOf(alternateInputs, id) >= 0;
+
+        private bool MatchesInput(GameItem item)
+        {
+            if (AcceptsIdentifier(item.identifier)) return true;
+            return itemTypes.Length == 1 && itemTypes[0] == "GUN_MOD" &&
+                InputRecipes(item.identifier).Count == 0 && ReferenceEquals(this, DynamicAttachmentCase(item));
+        }
+
+        // Keep explicit recipes authoritative. Classify unknown IDs from the live
+        // item only, since another mod can change tags between instances.
+        private static PackagingRecipe DynamicAttachmentCase(GameItem item)
+        {
+            if (string.IsNullOrEmpty(item.identifier) ||
+                !item.IsGameItemType("GUN_MOD") || FindByOutputId(item.identifier) != null ||
+                !DirectoryMaster.Has<GameItem>(item.identifier)) return null;
+            bool magazine = item.IsTag("MOD_MAGAZINE_TAG");
+            bool rail = item.IsTag("MOD_RAIL_TAG") || item.IsTag("MOD_UNDER_RAIL_TAG");
+            bool stock = item.IsTag("MOD_STOCK_TAG") || item.IsTag("MOD_BARREL_TAG");
+            bool special = item.IsTag("MOD_SPECIAL_TAG");
+            if ((magazine ? 1 : 0) + (rail ? 1 : 0) + (stock ? 1 : 0) + (special ? 1 : 0) != 1)
+                return null;
+            return FindByOutputId(magazine ? ModEntry.Id + "_gun_magazine_case" :
+                rail ? ModEntry.Id + "_gun_rail_case" :
+                stock ? StockBarrelCase : ModEntry.Id + "_gun_special_case");
+        }
+
+        private bool MatchesRequirements(GameItem item)
+        {
+            if (RequiresBareGun) return MatchesBareGun(item);
+            if (InputId == "wine_bottle") return MatchesWine(item);
+            if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
+            if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
+            return packingMode != "fresh_grid" || MatchesFreshFood(item);
+        }
+
+        // Installed mods are child items. Empty gun slots are not.
+        private static bool MatchesBareGun(GameItem item) =>
+            GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
+
+        private bool MatchesWine(GameItem item)
+        {
+            if (!item.IsTag(WineHelper.WINE_CONTAINER_TAG)) return false;
+            if (WineHelper.IsFinishedWine(item))
+            {
+                if (item.IsTag(WineHelper.WINE_COUNTERFEIT_TAG)) return OutputId == CounterfeitWinePack;
+                int tier = WineHelper.GetWineQualityTier(item);
+                return tier >= 0 && tier < WineTiers.Length && OutputId == WineTiers[tier];
+            }
+            return OutputId == EmptyWinePack && WineHelper.CanModifyLiquid(item) &&
+                WaterHelper.GetTotalVolume(item) == 0 && GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
+        }
+
+        private static bool MatchesFreshFood(GameItem item) =>
+            item.IsGameItemType("FOOD") && !GutterflowPelletHelper.IsTainted(item) &&
+            item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG) &&
+            item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt() > 0;
+
+        internal bool MatchesSourceContainer(GameItem item) =>
+            SourceContainerId != null && item != null && item.identifier == SourceContainerId &&
+            !item.IsTag(NotForResale);
+    }
+}

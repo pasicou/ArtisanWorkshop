@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 
@@ -14,6 +12,10 @@ namespace ArtisanWorkshop
         private const string RasPatchId = ModEntry.Id + ".ras_tank_upgrade";
         private static readonly ConditionalWeakTable<GameItem, GameSlotInventory[]> Banks =
             new ConditionalWeakTable<GameItem, GameSlotInventory[]>();
+        // The jug or tank each filter slot belongs to.
+        private static readonly ConditionalWeakTable<GameSlotInventory, GameItem> SlotOwners =
+            new ConditionalWeakTable<GameSlotInventory, GameItem>();
+        private static bool chaining;
         private static Harmony harmony;
         private static Harmony rasHarmony;
 
@@ -25,11 +27,12 @@ namespace ArtisanWorkshop
             var patches = new Harmony(PatchId);
             try
             {
-                var transpiler = new HarmonyMethod(typeof(FilterContainers), nameof(ChainFilters));
-                patches.Patch(AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.AddWater)),
-                    transpiler: transpiler);
-                patches.Patch(AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.TransferLiquid)),
-                    transpiler: transpiler);
+                // Only the two small functions the game's water code calls are patched, not AddWater
+                // or TransferLiquid themselves, so mods that work on those keep working.
+                patches.Patch(AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.GetFilterItem)),
+                    postfix: new HarmonyMethod(typeof(FilterContainers), nameof(FindFirstFilter)));
+                patches.Patch(AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.HandleFilter)),
+                    postfix: new HarmonyMethod(typeof(FilterContainers), nameof(ChainLaterFilters)));
                 var factory = new HarmonyMethod(typeof(FilterContainers), nameof(OnContainerCreated));
                 patches.Patch(AccessTools.Method(typeof(FoodItemDirectory), "WaterJug"), postfix: factory);
                 patches.Patch(AccessTools.Method(typeof(WaterTankHelper), nameof(WaterTankHelper.Create)),
@@ -81,6 +84,8 @@ namespace ArtisanWorkshop
                 item.CloseContentWindow();
                 item.SetContentWindow(null);
                 Banks.Remove(item);
+                foreach (GameSlotInventory slot in slots)
+                    SlotOwners.Remove(slot);
             }
         }
 
@@ -116,6 +121,7 @@ namespace ArtisanWorkshop
                     ModEntry.Enabled && GeneralHelper.IsItemOwned(__result, filter) && filter.IsTag("WATER_FILTER");
                 slot.SetBackgroundFadeSprite("Items/items_amenities", "water_filter");
                 slots[i] = slot;
+                SlotOwners.Add(slot, __result);
                 grid.Attach(slot, i, 0, 5, 5);
             }
             var window = MachineHelper.CreateMachineryWindow(true,
@@ -124,53 +130,34 @@ namespace ArtisanWorkshop
             Banks.Add(__result, slots);
         }
 
-        private static GameItem FirstFilter(GameItem container)
+        // The game asks a container for its filter before liquid goes in (AddWater, TransferLiquid):
+        // a jug or tank answers with the first filter in its slots.
+        private static void FindFirstFilter(GameItem game, ref GameItem __result)
         {
-            if (!Banks.TryGetValue(container, out var slots)) return WaterHelper.GetFilterItem(container);
-            return slots.Select(slot => slot.childItem).FirstOrDefault(item => item != null);
+            if (__result == null && game != null && Banks.TryGetValue(game, out var slots))
+                __result = slots.Select(slot => slot.childItem).FirstOrDefault(item => item != null);
         }
 
-        private static int FilterIncoming(string identifier, int amount, GameItem source, GameItem first,
-            GameItem target)
+        // After a filter in a jug or tank has filtered a liquid, the filters in the later slots of
+        // the same container filter what is left, one after another in slot order.
+        private static void ChainLaterFilters(string identifier, GameItem sourceContainer, GameItem filter,
+            ref int __result)
         {
-            if (!Banks.TryGetValue(target, out var slots))
-                return WaterHelper.HandleFilter(identifier, amount, source, first);
-            if (identifier == "water") return amount;
-
-            foreach (GameSlotInventory slot in slots)
+            if (chaining || __result <= 0 || !(filter?.parentInventory is GameSlotInventory slot) ||
+                !SlotOwners.TryGetValue(slot, out GameItem container) || !Banks.TryGetValue(container, out var slots))
+                return;
+            chaining = true;
+            try
             {
-                if (amount <= 0) break;
-                if (slot.childItem != null)
-                    amount = WaterHelper.HandleFilter(identifier, amount, source, slot.childItem);
-            }
-            return amount;
-        }
-
-        private static IEnumerable<CodeInstruction> ChainFilters(IEnumerable<CodeInstruction> instructions,
-            MethodBase original)
-        {
-            var code = instructions.ToList();
-            var get = AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.GetFilterItem));
-            var filter = AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.HandleFilter));
-            if (code.Count(instruction => instruction.Calls(get)) != 1 ||
-                code.Count(instruction => instruction.Calls(filter)) != 1)
-                throw new InvalidOperationException("Unexpected filter calls in " + original.Name);
-
-            // Both vanilla methods are static. TransferLiquid takes its destination as the second argument.
-            var loadTarget = original.Name == nameof(WaterHelper.TransferLiquid) ? OpCodes.Ldarg_1 : OpCodes.Ldarg_0;
-            foreach (CodeInstruction instruction in code)
-            {
-                if (instruction.Calls(get))
-                    instruction.operand = AccessTools.Method(typeof(FilterContainers), nameof(FirstFilter));
-                if (instruction.Calls(filter))
+                for (int i = Array.IndexOf(slots, slot) + 1; i < slots.Length && __result > 0; i++)
                 {
-                    var load = new CodeInstruction(loadTarget);
-                    load.labels.AddRange(instruction.labels);
-                    instruction.labels.Clear();
-                    yield return load;
-                    instruction.operand = AccessTools.Method(typeof(FilterContainers), nameof(FilterIncoming));
+                    if (slots[i].childItem != null)
+                        __result = WaterHelper.HandleFilter(identifier, __result, sourceContainer, slots[i].childItem);
                 }
-                yield return instruction;
+            }
+            finally
+            {
+                chaining = false;
             }
         }
     }

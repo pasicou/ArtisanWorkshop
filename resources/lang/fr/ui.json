@@ -52,7 +52,23 @@
     },
     {
       "key": "tooltip_sealed_missing",
-      "text": "Ce colis scellé ne contient rien à récupérer."
+      "text": "Ce colis est vide."
+    },
+    {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Impossible de lire le contenu de ce colis."
+    },
+    {
+      "key": "tooltip_sealed_kept",
+      "text": "Impossible à sortir : {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "mod non chargé"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "échec de la restauration"
     },
     {
       "key": "mod_name",
@@ -76,7 +92,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "Les nouveaux colis exigent la quantité de la recette.\nEn grille, les colis mixtes doivent remplir\nau moins 90 % des cases,\net les scellés de même format toutes les cases."
+      "text": "Les nouveaux colis exigent la quantité de la recette.\nEn grille, les colis mixtes doivent remplir\nau moins 90 % des cases,\net ceux de même format toutes les cases."
     },
     {
       "key": "machine_block_packaged_input",
@@ -92,15 +108,11 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Complète les colis scellés sur grille seulement\navec des articles du même type et de la même taille.\nEn l’absence de colis adapté,\ncrée des colis séparés par taille."
+      "text": "Complète les colis sur grille seulement\navec des articles du même type et de la même taille.\nEn l’absence de colis adapté,\ncrée des colis séparés par taille."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Emballage mis à jour\n\nLes deux anciens types de colis sont réunis et s’utilisent de la même façon. Par défaut, double-cliquez sur un colis ou choisissez « Ouvrir » dans le menu contextuel pour retirer ou ajouter des articles, comme dans une boîte. Vous pouvez aussi compléter un colis en y déposant directement des articles de sa recette.\n\n« Activer » retire un article. « Décharger » retire tous ceux qui tiennent dans l’inventaire et laisse le reste dans le colis. L’effet du double-clic se choisit dans le réglage « Double-clic sur un colis »."
-    },
-    {
-      "key": "machine_packaging_change_reason",
-      "text": "Les colis scellés de l’atelier ressemblent aux nouveaux objets compactés de la bêta. Ils ont donc beaucoup changé récemment."
+      "text": "Utiliser les colis\n\nDouble-cliquez sur un colis ou choisissez « Ouvrir » dans le menu contextuel pour retirer ou ajouter des articles. Vous pouvez aussi le compléter en y déposant des articles de sa recette.\n\n« Activer » retire un article. « Décharger » retire tout ce qui tient dans l’inventaire ; le surplus reste dans le colis. L’effet du double-clic se règle dans « Double-clic sur un colis »."
     },
     {
       "key": "machine_packaging_change_log",
@@ -145,6 +157,14 @@
     {
       "key": "ui_chem_pack_recipe_name",
       "text": "{0} (Lot de {1})"
+    },
+    {
+      "key": "ui_coffee_ratio",
+      "text": "{0}:{1} = 5:3"
+    },
+    {
+      "key": "ui_coffee_missing",
+      "text": "{0} ({1})"
     },
     {
       "key": "ui_lethal_suffix",

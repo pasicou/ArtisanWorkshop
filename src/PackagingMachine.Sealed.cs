@@ -114,6 +114,12 @@ namespace ArtisanWorkshop
                     foreach (var entry in donor.Entries)
                     {
                         if (entry.Quantity <= 0) continue;
+                        // A donor transfers saved entries directly without creating a GameItem for Matches.
+                        if (recipe.RequiresBareGun && (entry.Descendants != null || !recipe.AcceptsIdentifier(entry.Identifier)))
+                        {
+                            remaining.AddEntry(entry.Copy(entry.Quantity));
+                            continue;
+                        }
                         int cost = !matchSpec || specification.Value.Equals(SealedPacks.GetSpecification(entry))
                             ? SealedPacks.EntryCapacity(recipe, entry, allowFactory: false) : 0;
                         int count = cost <= 0 ? 0 : Math.Min(entry.Quantity, free / cost);

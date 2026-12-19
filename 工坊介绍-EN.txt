@@ -4,30 +4,33 @@ Pack loose goods into bundles for sale, with crafting support for more vanilla i
 [h2]Save space[/h2]
 [list]
 [*]Dr. Jackson brings the Packaging Machine with the Artisan Workshop Guide and an illustrated recipe catalog. You can also buy your first machine at Jackson's after-hours shop.
-[*]Load food, drinks, household goods, water supplies, medical goods, chemical supplies, seeds, or industrial materials and press Pack to process full batches. Water purification tablet bottles and water test kits can go straight into the machine.
-[*]Combine standard filters into a Large Water Filter or advanced filters into an Integrated Self-Cleaning Filter that recovers durability while installed. Activate pro chemical packs to get large reagent bottles.
+[*]Load food, drinks, household goods, water supplies, medical goods, chemical supplies, seeds, or industrial materials into Input and press Pack. Water purification tablet bottles and water test kits can go straight into the machine.
+[*]Turn off Full Pack Output to make partial packs.
+[*]Combine Water Filters into a Large Water Filter or Advanced Water Filters into an Integrated Self-Cleaning Filter that recovers durability while installed. These cannot be unpacked. Unpack Pro Chemical Supplies to get large reagent bottles.
 [*]Mix keycards in a wallet or pack glass shards, cullet and glass shivs together. The catalog shows item counts in blue on the left and total slots in red on the right.
-[*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, Meal Caps, and Dream Caps. Hydroreed Filters and Nightmare Caps can also be bundled.
+[*]Mix sizes within each recipe for fresh meat, fish fillets, eel fillets, Fillerweed, Kotton Fiber, Nutrifruit, Meal Caps, and Dream Caps. Jar Nightmare Caps or combine Hydroreed Filters into a longer-lasting filter that cannot be unpacked.
+[*]Flashbangs and smoke grenades have separate bags. Remove all attachments before packing guns. The large Meridian case and handmade canvas pistol bag each accept a mix of two models.
 [*]Box roe by tilapia species, mixing fertilized and unfertilized roe. Pack BloomBerries into buckets and fish scraps into piles.
-[*]In the Chemical Finisher's Workshop Recipe panel, choose full pill or dust bottles, Nomore injector packs, or Craft Coffee, then select Workshop Craft.
+[*]In the Chem Finisher's Workshop Recipe panel, choose full pill or dust bottles, Nomore injector packs, or Coffee (125 mL of water and 75 mL of caffeine per cup without impurities), then select Workshop Craft.
 [*]Open packs to take out individual items or sell each pack as a single product; customers check each item inside Workshop packs when buying.
 [*]Eligible Workshop packs can go into the Vending Machine. Hover over a paused pack to see why.
 [*]Hover over a Workshop pack to see the current highest heat among the stolen goods inside.
-[*]Drag a pack of materials onto a compatible item to use the contents one at a time.
+[*]Drag a pack of materials onto a compatible item to use the contents one at a time. The Blender, Furnace, 3D Printer and others accept material packs.
 [*]Food thieves and pickpockets drawn by the Black Lamp sometimes bring prepacked goods.
 [/list]
 
 [h2]Packs and container prices[/h2]
 [list]
-[*]Eligible recipes produce sealed packs. Double-click or choose Open to drag items in and out. Activate takes one item and Unload takes as many as fit. Eligible legacy packs convert when you load your save.
-[*]Same Size Filling limits grid-based sealed pack refills to matching items. If no matching pack fits, each size can start a separate pack.
-[*]Regular and sealed industrial packs share capacities. A pack holds 24 metal screws, wires or printer plastic, or 12 common electronics, gun parts, scrap metal, common ore, junk or metal ingots.
-[*]Apply qualifying Metal Ingots and 3D printer filament to the Packaging Machine to expand its input and output grids. Hover over the machine to see material progress.
+[*]Double-click a pack or choose Open to drag items in and out. Activate takes one item and Unload takes as many as fit. Eligible legacy packs convert when you load your save.
+[*]Fill with Same Size limits grid-based pack refills to matching items. If no matching pack fits, each size can start a separate pack.
+[*]A pack holds 24 metal screws, wires or printer plastic, or 12 common electronics, gun parts, scrap metal, metal ore, junk or metal ingots.
+[*]Standard machines can expand too. Drag 3D printer filament and Metal Ingots of Very High purity or better onto the machine separately. Each pair expands both grids. Hover to check progress.
+[*]To pack filament or ingots, open the machine and place them directly in Input on the left.
 [/list]
 Change other pack settings under ESC → Options → Artisan Workshop. Changes take effect when you select Apply.
 [list]
 [*]Double-Click a Pack opens the pack by default. You can change it to unload as many items as fit.
-[*]Discard Empty Packs controls regular containers. Empty sealed packs disappear automatically once their window is closed.
+[*]Turn off Discard Empty Packs to keep and refill empty packs after you take or use the last item.
 [*]Container Tooltip Values (off by default): Reduces repeated calculations for container contents while hovering.
 [*]Container Estimates on Demand (off by default): Hold Left Alt while hovering to see a container estimate.
 [/list]
@@ -35,9 +38,9 @@ Change other pack settings under ESC → Options → Artisan Workshop. Changes t
 [h2]Optional features (off by default)[/h2]
 Enable any of the following in Options → Artisan Workshop (main menu changes apply on load; in-game changes require restarting the game):
 [list]
-[*]Hardcore Packaging raises the machine price and requires power. Expand the grids with metal ingots and printer plastic.
-[*]Absolute Pure Grade: Medicine and brewed coffee at 100% purity can earn the Absolute Pure grade.
-[*]Zyanide & Birth Control Crafting: Look for recipe notes on the customer counter after opening the shop, and buy a Slag Recovery Chip at Jackson’s after-hours shop to recover Yellow Crystal Slag from common ore in a furnace.
+[*]Hardcore Packaging raises the machine price and requires power. Expand the grids to 18×10 with Metal Ingots of any purity.
+[*]Absolute Pure Grade: Medicine and coffee at 100% purity can earn the Absolute Pure grade.
+[*]Zyanide & Birth Control Crafting: Look for recipe notes on the customer counter after opening the shop, and buy a Slag Recovery Chip at Jackson’s after-hours shop to recover Yellow Crystal Slag from Metal Ore in a furnace.
 [*]Multi-Filter Water Containers: Adds filter slots to the Jug of Water and Water Tank so incoming liquid passes through installed filters in order.
 [*]RAS Water Tank Expansion: Use Scrap Metal or Metal Ingots to expand the capacity of the RAS Water Tank.
 [/list]

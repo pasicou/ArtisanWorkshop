@@ -7,6 +7,10 @@
       "text": "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。"
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "由水培芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。"
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "打包机"
     },
@@ -16,7 +20,7 @@
     },
     {
       "key": "item_packaging_machine_hardcore_desc",
-      "text": "每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。"
+      "text": "每包耗电 2 点。对机身使用金属锭可同时扩大「投料」和「成品」。"
     },
     {
       "key": "item_pack_desc",
@@ -24,15 +28,19 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "密封包装。打开后可取出或放入物品。"
+      "text": "打开后可取出或放入物品。"
     },
     {
       "key": "item_double_click_pack_desc",
-      "text": "激活后直接取出里面的全部物品。"
+      "text": "激活拆开后直接取出里面的全部物品。"
     },
     {
       "key": "item_coffee_name",
       "text": "咖啡"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "由水和咖啡因按 5∶3 制成，按纯度分级。"
     },
     {
       "key": "item_self_cleaning_filter_desc",
@@ -52,11 +60,11 @@
     },
     {
       "key": "item_common_chem_pack_desc",
-      "text": "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。"
+      "text": "激活拆开后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。"
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "激活后取出 2 L 酒精、1 L 酸性溶液、1 L 碱性溶液、600 mL 脂合剂、1 L 硫磺和 1 L 催化菌种各一瓶。请留出 6 瓶的空间。"
+      "text": "激活拆开后取出 2 L 酒精、1 L 酸性溶液、1 L 碱性溶液、600 mL 脂合剂、1 L 硫磺和 1 L 催化菌种各一瓶。请留出 6 瓶的空间。"
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -92,11 +100,11 @@
     },
     {
       "key": "item_restricted_chem_pack_desc",
-      "text": "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。"
+      "text": "激活拆开后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。"
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "激活后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。"
+      "text": "激活拆开后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。"
     },
     {
       "key": "item_large_precursor_bottle_name",
@@ -112,7 +120,7 @@
     },
     {
       "key": "item_slag_chip_desc",
-      "text": "装入熔炉后，从普通金属矿石回收黄晶炉渣。"
+      "text": "装入熔炉后，从金属矿石回收黄晶炉渣。"
     },
     {
       "key": "item_yellow_crystal_slag_name",
@@ -148,7 +156,7 @@
     },
     {
       "key": "note_zyanide_body",
-      "text": "第1步：回收炉渣\n- 在熔炉装上炉渣回收芯片，用普通矿石炼锭，取出黄晶炉渣\n第2步：酸萃取\n- 用搅拌机处理炉渣，按黄晶粉体积等量加酸\n- 加热至85–95°C，制成黄晶萃取液\n第3步：转制\n- 降至45–55°C，再加碱。中和残酸后，碱的体积须与萃取液等量才能全部转制\n第4步：过滤和蒸发\n- 用韧棉织物滤去不溶性碎屑，再用蒸发器干燥\n第5步：成型\n- 在化学制剂成型机中选择“山奈德片”，每片用0.6 mL干料"
+      "text": "第1步：回收炉渣\n- 在熔炉装上炉渣回收芯片，用金属矿石炼锭，取出黄晶炉渣\n第2步：酸萃取\n- 用搅拌机处理炉渣，按黄晶粉体积等量加酸\n- 加热至85–95°C，制成黄晶萃取液\n第3步：转制\n- 降至45–55°C，再加碱。中和残酸后，碱的体积须与萃取液等量才能全部转制\n第4步：过滤和蒸发\n- 用韧棉织物滤去不溶性碎屑，再用蒸发器干燥\n第5步：成型\n- 在化学制剂成型机中选择“山奈德片”，每片用0.6 mL干料"
     },
     {
       "key": "note_birth_control_body",

@@ -23,7 +23,8 @@ namespace ArtisanWorkshop
             Container,
             Liquid,
             Empty,
-            Rejected
+            Rejected,
+            ModMissing
         }
 
         internal static void Install()
@@ -138,13 +139,14 @@ namespace ArtisanWorkshop
                 Refusal.Unowned => Loc.Get("vending_refuse_unowned", "该物品不属于你", "item is not owned"),
                 Refusal.Contraband => Loc.Get("vending_refuse_contraband", "该物品属于违禁品", "item is contraband"),
                 Refusal.Machine => Loc.Get("vending_refuse_machine", "售卖机不接收机器", "machines are refused"),
-                Refusal.Container => Loc.Get("vending_refuse_container", "售卖机不接收箱内容器", "containers inside packs are refused"),
+                Refusal.Container => Loc.Get("vending_refuse_container", "售卖机不接收包装内的容器", "containers inside packs are refused"),
                 Refusal.Liquid => Loc.Get("vending_refuse_liquid", "售卖机不接收非酒类液体容器", "non-wine liquid containers are refused"),
-                Refusal.Empty => Loc.Get("vending_refuse_empty", "外箱是空的", "pack is empty"),
+                Refusal.Empty => Loc.Get("vending_refuse_empty", "包装是空的", "pack is empty"),
+                Refusal.ModMissing => Loc.Get("tooltip_sealed_kept_missing", "模组未加载", "mod not loaded"),
                 _ => Loc.Get("vending_refuse_other", "售卖机拒收该物品", "item is refused by the vending machine")
             };
             if (!string.IsNullOrEmpty(childName))
-                reason = Loc.Format("vending_refuse_child", "箱内的{0}：{1}", "{0} inside: {1}", childName, reason);
+                reason = Loc.Format("vending_refuse_child", "包装内的{0}：{1}", "{0} inside: {1}", childName, reason);
             builder.AddLine(Loc.Format("vending_sale_paused", "暂停销售：{0}", "Sale paused: {0}", reason),
                 color: RenderHandler.ColorPalette.LightRed);
         }
@@ -162,6 +164,8 @@ namespace ArtisanWorkshop
 
         private static Refusal GetSealedEntryRefusal(SealedPacks.SealedEntry entry)
         {
+            // Sold, the pack would take with it what cannot be taken out of it.
+            if (!SealedPacks.IsLoaded(entry)) return Refusal.ModMissing;
             if (entry.HasTag("VENDING_BLACKLISTED_TAG")) return Refusal.Blacklisted;
             if (entry.ContrabandLevel > 0) return Refusal.Contraband;
             if (entry.HasTag("CONTAINER_TAG")) return Refusal.Container;

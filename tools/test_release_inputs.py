@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from build_translations import MOD_ROOT, TSV_PATH, check_lang_files, collect_active_pack_ids, validate
+from flavor_catalog import check_catalog
 
 
 # Static counterparts to the special recipe contracts in src/PackagingRecipe.cs.
@@ -19,9 +20,10 @@ CONSUMING_RECIPES = {
     PREFIX + "large_water_filter": ("water_filter", 6),
     PREFIX + "self_cleaning_filter": ("water_filter_adv", 6),
     PREFIX + "kotton_fabric_pack": ("kotton_fabric", 6),
+    PREFIX + "hydroreed_filter_pack": ("hydroreed_filter", 7),
 }
 # The published 0.1.15 boxes use these saved IDs and inventory dimensions.
-LEGACY_GRIDS = {
+OLD_BOXES = {
     PREFIX + "raw_meat_pack": (10, 8),
     PREFIX + "large_fish_fillet_pack": (12, 8),
     PREFIX + "eel_fillet_pack": (8, 4),
@@ -39,19 +41,19 @@ def positive_int(text: str, field: str) -> int:
 def check_packaging(table: Path) -> None:
     inputs = set()
     outputs = {MACHINE_ID}
-    legacy_grids = {}
+    old_boxes = {}
     active = 0
     for number, line in enumerate(table.read_text(encoding="utf-8-sig").split("\n"), start=1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         try:
             fields = line.split("\t")
-            if not 11 <= len(fields) <= 15 or not all(fields[1:4]):
-                raise ValueError("expected 11 to 15 columns and an input ID, Chinese name and English name")
-            _, item, _, _, status, count, width, height, _, output, _, _, alternates, legacy, mode = (
-                fields + [""] * (15 - len(fields))
+            if not 11 <= len(fields) <= 14 or not all(fields[1:4]):
+                raise ValueError("expected 11 to 14 columns and an input ID, Chinese name and English name")
+            _, item, _, _, status, count, width, height, _, output, _, _, alternates, mode = (
+                fields + [""] * (14 - len(fields))
             )
-            if status not in ("active", "candidate", "deferred"):
+            if status not in ("active", "candidate", "deferred", "retired"):
                 raise ValueError(f"invalid status: {status!r}")
             key = item
             if item == "wine_bottle":
@@ -59,29 +61,27 @@ def check_packaging(table: Path) -> None:
                         r"artisan_workshop_wine_(?:[0-5]|empty|counterfeit)_pack", output)):
                     raise ValueError(f"invalid wine output: {output}")
                 key = output
-            if key in inputs:
-                raise ValueError(f"duplicate input ID: {item}")
-            inputs.add(key)
-            if mode not in ("", "grid", "food_grid", "nonfood_grid"):
+            # A retired pack's items have a recipe of their own now.
+            if status != "retired":
+                if key in inputs:
+                    raise ValueError(f"duplicate input ID: {item}")
+                inputs.add(key)
+            if mode not in ("", "grid", "food_grid", "nonfood_grid", "fresh_grid"):
                 raise ValueError(f"invalid packing mode: {mode!r}")
-            if mode and count:
-                raise ValueError("size-based grid recipe cannot have a fixed count")
             quantity = positive_int(count, "count") if count or (status == "active" and not mode) else 0
             area = (positive_int(width, "width") if width else 10) * (positive_int(height, "height") if height else 10)
             default_id = f"{PREFIX}{item}_pack"
-            if legacy:
-                size = legacy.split("x")
-                if mode or not alternates or not output or len(size) != 2:
-                    raise ValueError("invalid legacy grid recipe")
-                dimensions = tuple(positive_int(dimension, "legacy dimension") for dimension in size)
-                if status == "active":
-                    legacy_grids[default_id] = dimensions
+            if status == "retired":
+                old_boxes[output or default_id] = (int(width), int(height))
             elif alternates and not mode and item != "blank_keycard":
-                raise ValueError("alternate inputs require a grid recipe or keycard wallet")
-            if item == "blank_keycard" and (quantity != 6 or legacy or not alternates):
+                if quantity != 4 or (item, alternates) not in {
+                    ("smg", "shotgun"), ("handmade_pistol", "heavy_handmade_pistol")
+                }:
+                    raise ValueError("invalid fixed-count mixed recipe")
+            if item == "blank_keycard" and (quantity != 6 or not alternates):
                 raise ValueError("invalid six-card wallet")
             output = output or default_id
-            if (legacy or mode) and (area > 36 or item in ("water_tablet", "water_test_strip")
+            if mode and (area > 36 or item in ("water_tablet", "water_test_strip")
                                       or output == SEED_PACKET or output in CONSUMING_RECIPES):
                 raise ValueError("invalid grid recipe")
             if output == SEED_PACKET and item != "nutrifruit_seed":
@@ -90,8 +90,8 @@ def check_packaging(table: Path) -> None:
                 expected_item, expected_count = CONSUMING_RECIPES[output]
                 if item != expected_item or (status == "active" and quantity != expected_count):
                     raise ValueError(f"{output} requires {expected_count} × {expected_item}")
-            registered_ids = [default_id, output] if legacy else [output]
-            if status == "active" and output != SEED_PACKET and output not in CONSUMING_RECIPES and item != "lottery_ticket":
+            registered_ids = [output]
+            if status in ("active", "retired") and output != SEED_PACKET and output not in CONSUMING_RECIPES and item != "lottery_ticket":
                 registered_ids.append(output + "_sealed")
             for identifier in registered_ids:
                 if identifier in outputs:
@@ -103,10 +103,10 @@ def check_packaging(table: Path) -> None:
     expected_wine = {f"{PREFIX}wine_{kind}_pack" for kind in (*range(6), "empty", "counterfeit")}
     if not expected_wine <= outputs:
         raise ValueError(f"Missing wine variants: {sorted(expected_wine - outputs)}")
-    for identifier, expected in LEGACY_GRIDS.items():
-        if legacy_grids.get(identifier) != expected:
+    for identifier, expected in OLD_BOXES.items():
+        if old_boxes.get(identifier) != expected:
             width, height = expected
-            raise ValueError(f"{table.name}: keep the active saved box {identifier} with its {width}x{height} grid")
+            raise ValueError(f"{table.name}: keep the retired row of the saved box {identifier} with its {width}x{height} grid")
     print(f"Packaging recipes: {len(inputs)} rows, {active} active", flush=True)
 
 
@@ -136,8 +136,9 @@ def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:
         fields = line.split("\t")
         if len(fields) < 11:
             continue
-        _, item, _, _, status, _, _, _, _, output, _, _, alternates, _, _ = fields + [""] * (15 - len(fields))
-        if status != "active":
+        _, item, _, _, status, _, _, _, _, output, _, _, alternates, _ = fields + [""] * (14 - len(fields))
+        # A retired pack is still read from old saves, where records can be differences from the factory.
+        if status not in ("active", "retired"):
             continue
         output = output or f"{PREFIX}{item}_pack"
         if output == SEED_PACKET or output in CONSUMING_RECIPES or item == "lottery_ticket":
@@ -240,6 +241,7 @@ def main() -> None:
         check_self_patch_exemptions(MOD_ROOT / "src")
         validate()
         check_lang_files(collect_active_pack_ids())
+        check_catalog()
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"{error}\n")
     sys.stdout.flush()

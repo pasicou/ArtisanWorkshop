@@ -22,6 +22,8 @@ SPRITES = {
     "feces_large": ("items_husbandry", ("feces_large",)),
     "raw_meat": ("items_food", ("raw_meat",)),
     "small_raw_meat": ("items_food", ("small_raw_meat",)),
+    "morsel": ("items_food", ("morsel",)),
+    "small_morsel": ("items_food", ("morsel_small",)),
     "large_fish_fillet": ("items_aquaculture", ("meat_fish_large4",)),
     "fish_fillet": ("items_aquaculture", ("meat_fish4",)),
     "small_fish_fillet": ("items_aquaculture", ("meat_fish_small4",)),

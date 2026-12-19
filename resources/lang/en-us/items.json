@@ -7,6 +7,10 @@
       "text": "Combined from 6 pieces of Kotton Fabric with 9x max durability. Cannot be unpacked."
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Packaging Machine"
     },
@@ -24,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Sealed pack. Open to take out or add items."
+      "text": "Open to take out or add items."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -33,6 +37,10 @@
     {
       "key": "item_coffee_name",
       "text": "Coffee"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "Made from water and caffeine at 5:3. Graded by purity."
     },
     {
       "key": "item_self_cleaning_filter_desc",
@@ -56,7 +64,7 @@
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Unpacks 6 bottles: 2 L alcohol, 1 L acid, 1 L base, 600 mL lipobond, 1 L sulfur and 1 L catalytic culture."
+      "text": "Activate to unpack 6 bottles: 2 L alcohol, 1 L acid, 1 L base, 600 mL lipobond, 1 L sulfur and 1 L catalytic culture."
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -96,7 +104,7 @@
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Unpacks 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter."
+      "text": "Activate to unpack 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter."
     },
     {
       "key": "item_large_precursor_bottle_name",
@@ -112,7 +120,7 @@
     },
     {
       "key": "item_slag_chip_desc",
-      "text": "Install in a furnace to recover yellow crystal slag from common ore."
+      "text": "Install in a furnace to recover yellow crystal slag from Metal Ore."
     },
     {
       "key": "item_yellow_crystal_slag_name",
@@ -148,11 +156,11 @@
     },
     {
       "key": "note_zyanide_body",
-      "text": "Step 1: Recover slag\n- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\nStep 2: Acid extraction\n- Blend the slag, add acid to match the powder volume, and heat to 85–95°C to make Yellow Crystal Extract.\nStep 3: Conversion\n- Cool to 45–55°C and add base. For full conversion, match the extract volume with the base left after neutralization.\nStep 4: Filter and evaporate\n- Filter out insoluble debris with kotton fabric. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Zyanide Pill on the Chem Finisher. Each pill takes 0.6 mL of dry material."
+      "text": "Step 1: Recover slag\n- Fit a Slag Recovery Chip to the furnace. Smelt Metal Ore and collect the yellow crystal slag.\nStep 2: Acid extraction\n- Blend the slag, add acid to match the powder volume, and heat to 85–95°C to make Yellow Crystal Extract.\nStep 3: Conversion\n- Cool to 45–55°C and add base. For full conversion, match the extract volume with the base left after neutralization.\nStep 4: Filter and evaporate\n- Filter out insoluble debris with kotton fabric. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Zyanide Pill on the Chem Finisher. Each pill takes 0.6 mL of dry material."
     },
     {
       "key": "note_birth_control_body",
-      "text": "Step 1: Prepare ingredients\n- Blend yeast or superyeast. Prepare a mixture containing plant matter, such as blended meal caps.\nStep 2: Ferment\n- Mix plant matter and yeast component at about 8:1 by volume. Hold at 28–40°C to make the steroid intermediate.\nStep 3: Convert\n- Heat the same container to 45–55°C to turn the intermediate into contraceptive.\nStep 4: Filter and evaporate\n- Remove debris and leftover yeast component with a standard water filter. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Birth Control Pill on the Chem Finisher. Each pill takes 0.1 mL of dry material."
+      "text": "Step 1: Prepare ingredients\n- Blend Yeast or Super Yeast. Prepare a mixture containing plant matter, such as blended meal caps.\nStep 2: Ferment\n- Mix plant matter and yeast component at about 8:1 by volume. Hold at 28–40°C to make the steroid intermediate.\nStep 3: Convert\n- Heat the same container to 45–55°C to turn the intermediate into contraceptive.\nStep 4: Filter and evaporate\n- Remove debris and leftover yeast component with a standard water filter. Dry the mixture in the evaporator.\nStep 5: Press\n- Select Birth Control Pill on the Chem Finisher. Each pill takes 0.1 mL of dry material."
     }
   ]
 }

@@ -7,6 +7,10 @@
       "text": "Formado por 6 peças de Tecido Kotton, com durabilidade máxima 9 vezes a do Tecido Kotton. Não pode ser desmontado."
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "Formado por Filtros de Hydroreed. Cada 7 duram como 8. Não pode ser desmontado."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Empacotadora"
     },
@@ -24,15 +28,19 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Pacote selado. Abra para retirar ou colocar itens."
+      "text": "Abra para retirar ou colocar itens."
     },
     {
       "key": "item_double_click_pack_desc",
-      "text": "Ative para retirar todo o conteúdo de uma vez."
+      "text": "Ative para desempacotar todo o conteúdo de uma vez."
     },
     {
       "key": "item_coffee_name",
       "text": "Café"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "Feito com água e cafeína na proporção 5:3. Classificado pela pureza."
     },
     {
       "key": "item_self_cleaning_filter_desc",
@@ -52,11 +60,11 @@
     },
     {
       "key": "item_common_chem_pack_desc",
-      "text": "Ative para retirar um frasco de 2 L de Álcool Isopropílico, um de 1 L de Solução Ácida, um de 1 L de Solução Básica e um de 600 mL de Agente Lipobond. Reserve espaço para os quatro."
+      "text": "Ative para desempacotar e retirar um frasco de 2 L de Álcool Isopropílico, um de 1 L de Solução Ácida, um de 1 L de Solução Básica e um de 600 mL de Agente Lipobond. Reserve espaço para os quatro."
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Ative para retirar os frascos: 2 L de Álcool Isopropílico, 1 L de Solução Ácida, 1 L de Solução Básica, 600 mL de Agente Lipobond, 1 L de Enxofre e 1 L de Cultura Catalítica. Reserve espaço para os 6 frascos."
+      "text": "Ative para desempacotar os frascos: 2 L de Álcool Isopropílico, 1 L de Solução Ácida, 1 L de Solução Básica, 600 mL de Agente Lipobond, 1 L de Enxofre e 1 L de Cultura Catalítica. Reserve espaço para os 6 frascos."
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -92,11 +100,11 @@
     },
     {
       "key": "item_restricted_chem_pack_desc",
-      "text": "Ative para retirar um frasco de 2 L de Base de N-Metilol e um de 1 L de Agente Redutor. Reserve espaço para os dois."
+      "text": "Ative para desempacotar e retirar um frasco de 2 L de Base de N-Metilol e um de 1 L de Agente Redutor. Reserve espaço para os dois."
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Ative para retirar os frascos: 2 L de Base de N-Metilol, 1 L de Agente Redutor e 600 mL de Salitre. Reserve espaço para os 3 frascos."
+      "text": "Ative para desempacotar os frascos: 2 L de Base de N-Metilol, 1 L de Agente Redutor e 600 mL de Salitre. Reserve espaço para os 3 frascos."
     },
     {
       "key": "item_large_precursor_bottle_name",

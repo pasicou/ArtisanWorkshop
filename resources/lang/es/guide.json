@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "El Dr. Jackson trae una empaquetadora en su primera visita; si la pierdes, reaparece al azar en su tienda.\n\nCarga artículos en Entrada a la izquierda, pulsa Empaquetar y recoge los paquetes en Salida a la derecha. Puedes venderlos enteros, abrirlos o arrastrarlos sobre objetivos para usar piezas una a una.\n\nUsa las pestañas derechas para cambiar de capítulo y las flechas abajo para pasar página."
+      "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo si el paquete admite reposición.\n\nVende los paquetes, ábrelos o arrástralos a un destino compatible. La Mezcladora, la Fragua, la Impresora 3D y otras aceptan paquetes de materiales. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
     },
     {
       "key": "guide.title.qs_h2",
@@ -56,15 +56,15 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
+      "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, ferralla, mineral, chatarra o lingotes."
     },
     {
       "key": "guide.text.qs_h3",
-      "text": "Recipientes y combinación"
+      "text": "Ampliación, entrada y combinación"
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Las pastillas potabilizadoras y tiras reactivas pueden cargarse dentro de sus frascos o cajas; los envases vacíos se limpian solos.\n\n6 filtros de agua forman un Filtro de agua grande inseparable, listo para ranuras de filtro."
+      "text": "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Filtros de agua, filtros mejorados, tela de alkotón y filtros de hidrojuncos dan objetos que no se pueden desmontar."
     },
     {
       "key": "guide.title.st_intro",
@@ -72,7 +72,7 @@
     },
     {
       "key": "guide.text.st_intro",
-      "text": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar."
+      "text": "Esc → Opciones → Taller Artesanal. Pulsa Aplicar; algunas requieren reiniciar."
     },
     {
       "key": "guide.text.st_op_h",
@@ -84,7 +84,7 @@
     },
     {
       "key": "guide.text.st_1b",
-      "text": "Por defecto, el doble clic abre un paquete sellado para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto."
+      "text": "Por defecto, el doble clic abre un paquete para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto."
     },
     {
       "key": "guide.text.st_2",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Un paquete sellado vacío se elimina solo; con la ventana abierta, permanece hasta cerrarla.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería."
+      "text": "Desactiva esta opción para conservar los paquetes vacíos al retirar o usar el último artículo."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -100,15 +100,15 @@
     },
     {
       "key": "guide.text.st_opt_h",
-      "text": "Rendimiento"
+      "text": "Visualización y rendimiento"
     },
     {
       "key": "guide.text.st_3",
-      "text": "· Paquetes sellados"
+      "text": "· Insignia de cantidad en paquetes (Sí)"
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Las recetas que admiten sellado siempre dan paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite el mismo artículo y tamaño. Los paquetes normales antiguos compatibles se convierten al cargar."
+      "text": "Muestra la cantidad abajo a la derecha: naranja al 90 % en paquetes de cuadrícula y verde al llenarse. Devuelve los parciales a la Salida de la empaquetadora o suelta sobre ellos artículos de su receta."
     },
     {
       "key": "guide.text.st_4",
@@ -156,7 +156,7 @@
     },
     {
       "key": "guide.text.ot_b2",
-      "text": "· Grado «Pureza absoluta»\nMedicamentos y café al 100 % obtienen Pureza absoluta (+250 % valor, Lujo).\n\n· Fabricación de zianirina y anticonceptivos\nActiva ambas cadenas y notas. Limpia objetos y líquidos antes de desactivar.\n\n· Recipientes de agua multifiltro\n+2 ranuras a la Jarra de agua y +3 al Depósito de agua. Retira filtros antes de desactivar.\n\n· Ampliación del depósito SAR\nAmplía el depósito SAR hasta 50 L con ferralla o lingotes. La capacidad se conserva."
+      "text": "· Grado «Pureza absoluta»: Medicamentos y café al 100 % obtienen Pureza absoluta (+250 % valor, Lujo).\n\n· Fabricación de zianirina y anticonceptivos: Activa ambas cadenas y notas. Limpia objetos y líquidos antes de desactivar.\n\n· Recipientes de agua multifiltro: +2 ranuras a la Jarra de agua y +3 al Depósito de agua. Retira filtros antes de desactivar.\n\n· Ampliación del depósito SAR: Amplía el depósito SAR hasta 50 L con ferralla o lingotes. La capacidad se conserva."
     },
     {
       "key": "guide.title.toc_intro",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Armas y munición (28)"
+      "text": "11. Armas y munición (35)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n· Café: elígelo en la estación de acabado y pulsa Taller. Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n· Filtro de agua grande: 6 filtros combinados (inseparable); 3600 durabilidad (9×), proporcional si están usados.\n· Chip y escoria de cristal amarillo (requiere opción química): compra el chip a Jackson e instálalo en la fragua."
+      "text": "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Sin impurezas, cada taza usa 125 mL de agua y 75 mL de cafeína. Otros líquidos reducen la pureza.\n· No se pueden desmontar (conservan la durabilidad):\n  Filtro de agua grande: 6 filtros de agua\n  Filtro autolimpiante integrado: 6 filtros mejorados\n  Fardo de tela de alkotón: 6 telas de alkotón\n  Haz de filtros de hidrojuncos: 7 filtros de hidrojuncos\n· Suministros químicos pro: al desempaquetarlos dan botellas grandes.\n· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria."
     },
     {
       "key": "guide.title.van_note",
@@ -232,7 +232,7 @@
     },
     {
       "key": "guide.text.van_b1",
-      "text": "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.)."
+      "text": "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria de cristal amarillo.\n2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.)."
     },
     {
       "key": "guide.text.van_h2",
@@ -384,15 +384,15 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Armas y munición (1/6)"
+      "text": "11. Armas y munición (1/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Armas y munición (2/6)"
+      "text": "11. Armas y munición (2/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Armas y munición (3/6)"
+      "text": "11. Armas y munición (3/7)"
     },
     {
       "key": "guide.text.mix_mag_10mm",
@@ -412,15 +412,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Armas y munición (4/6)"
+      "text": "11. Armas y munición (4/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p5_img",
-      "text": "11. Armas y munición (5/6)"
+      "text": "11. Armas y munición (5/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p6_img",
-      "text": "11. Armas y munición (6/6)"
+      "text": "11. Armas y munición (6/7)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p7_img",
+      "text": "11. Armas y munición (7/7)"
     }
   ]
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ namespace ArtisanWorkshop
         private const string FilamentSpoolPatchId = Id + ".filament_spool";
         private const string WithdrawalPatchId = Id + ".withdrawal";
         private const string BatchDestroyPatchId = Id + ".batch_destroy_validate";
+        private const string MachineRestorePatchId = Id + ".machine_restore";
         internal static bool Enabled { get; private set; }
         // The game disables every mod while it closes, one after another, with the others'
         // patches already half removed. Work that only tidies the screen is skipped then.
@@ -33,6 +35,7 @@ namespace ArtisanWorkshop
             InstallStartupPatch("settings order", OptionOrderPatchId, OptionsOrderPatch.Install);
             InstallStartupPatch("settings text", OptionTextPatchId, OptionsTextPatch.Install);
             InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
+            InstallStartupPatch("packing machine restore", MachineRestorePatchId, PackagingMachine.InstallRestore);
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
             InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
             InstallStartupPatch("sealed withdrawal input", WithdrawalPatchId, SealedPacks.InstallWithdrawal);
@@ -49,7 +52,7 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted += PrepareNewGame;
             ModHook.OnGoingSleepLate += PackagingMachine.PackAllForNightEnd;
             ModHook.OnGoingSleepLate += SealedPacks.ClosePackViewsForNight;
-            ModHook.OnWakingUpLate += SealedPacks.ConvertContainerPacks;
+            ModHook.OnWakingUpLate += SealedPacks.ConvertOldPacks;
             ModHook.OnGenerateCustomerLate += JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate += ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
@@ -75,7 +78,7 @@ namespace ArtisanWorkshop
             ModHook.OnNewGameStarted -= PrepareNewGame;
             ModHook.OnGoingSleepLate -= PackagingMachine.PackAllForNightEnd;
             ModHook.OnGoingSleepLate -= SealedPacks.ClosePackViewsForNight;
-            ModHook.OnWakingUpLate -= SealedPacks.ConvertContainerPacks;
+            ModHook.OnWakingUpLate -= SealedPacks.ConvertOldPacks;
             ModHook.OnGenerateCustomerLate -= JacksonSale.Queue;
             ModHook.OnGenerateCustomerLate -= ThiefPackOffers.Attach;
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
@@ -93,6 +96,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("settings order patch", () => Unpatch(OptionOrderPatchId));
             WorkshopDiagnostics.Cleanup("settings text patch", () => Unpatch(OptionTextPatchId));
             WorkshopDiagnostics.Cleanup("feedback menu patch", () => Unpatch(FeedbackPatchId));
+            WorkshopDiagnostics.Cleanup("packing machine restore patch", () => Unpatch(MachineRestorePatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing battery patch", () => Unpatch(HardcoreBatteryPatchId));
             WorkshopDiagnostics.Cleanup("filament spool upgrades", () => Unpatch(FilamentSpoolPatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing upgrade patches", () => Unpatch(HardcoreUpgradePatchId));
@@ -103,6 +107,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("detach thief offers", ThiefPackOffers.DetachAll);
             WorkshopDiagnostics.Cleanup("thief offer patches", ThiefPackOffers.Uninstall);
             WorkshopDiagnostics.Cleanup("sealed buyer preview", SealedPacks.UninstallBuyerPreview);
+            WorkshopDiagnostics.Cleanup("sealed nested value", SealedPacks.UninstallNestedValue);
             WorkshopDiagnostics.Cleanup("sealed packs", SealedPacks.Uninstall);
             WorkshopDiagnostics.Cleanup("cartel dream dust packs", CartelDreamDustPacks.Uninstall);
             WorkshopDiagnostics.Cleanup("trash protection for packed items", PackTrashProtection.Uninstall);
@@ -112,10 +117,10 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("pack printer", PackPrinter.Uninstall);
             WorkshopDiagnostics.Cleanup("pack recycler", PackRecycler.Uninstall);
             WorkshopDiagnostics.Cleanup("pack feed dispenser", PackFeedDispenser.Uninstall);
-            WorkshopDiagnostics.Cleanup("blender diagnostics patches", BlenderDiagnostics.Uninstall);
             WorkshopDiagnostics.Cleanup("pack blender", PackBlender.Uninstall);
             WorkshopDiagnostics.Cleanup("pack compatibility", PackCompatibility.Uninstall);
             WorkshopDiagnostics.Cleanup("pack vending", PackVending.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack market requests", PackMarketRequests.Uninstall);
             WorkshopDiagnostics.Cleanup("pack item use", PackItemUse.Uninstall);
             WorkshopDiagnostics.Cleanup("slag recipe", SlagRecipe.Uninstall);
             WorkshopDiagnostics.Cleanup("contraceptive recipe", ContraceptiveRecipe.Uninstall);
@@ -182,7 +187,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("restore filter pricing", LargeWaterFilter.RestoreFabricPricing);
             AttachVendingToStore();
             WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
-            WorkshopDiagnostics.Initialize("convert container packs", SealedPacks.ConvertContainerPacks);
+            WorkshopDiagnostics.Initialize("convert old packs", SealedPacks.ConvertOldPacks);
             WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
             WorkshopDiagnostics.Initialize("refresh workshop guide localization", WorkshopGuide.RefreshOwnedAfterLoad);
@@ -227,19 +232,20 @@ namespace ArtisanWorkshop
             bool sealedPacksReady = WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
             WorkshopDiagnostics.Initialize("sealed buyer preview", SealedPacks.InstallBuyerPreview,
                 blockedBy: sealedPacksReady ? null : "sealed packs");
+            WorkshopDiagnostics.Initialize("sealed nested value", SealedPacks.InstallNestedValue);
             WorkshopDiagnostics.Initialize("cartel dream dust packs", CartelDreamDustPacks.Install);
             WorkshopDiagnostics.Initialize("trash protection for packed items", PackTrashProtection.Install);
             WorkshopDiagnostics.Initialize("double-click unpack", DoubleClickUnpack.Install);
             WorkshopDiagnostics.Initialize("pack item use", PackItemUse.Install);
             WorkshopDiagnostics.Initialize("pack compatibility setup", PackCompatibility.Install, reportSuccess: false);
             WorkshopDiagnostics.Initialize("pack blender", PackBlender.Install);
-            WorkshopDiagnostics.Initialize("blender diagnostics patches", BlenderDiagnostics.Install);
             WorkshopDiagnostics.Initialize("pack feed dispenser", PackFeedDispenser.Install);
             WorkshopDiagnostics.Initialize("pack furnace", PackFurnace.Install);
             WorkshopDiagnostics.Initialize("pack printer", PackPrinter.Install);
             WorkshopDiagnostics.Initialize("pack recycler", PackRecycler.Install);
             WorkshopDiagnostics.Initialize("pack count badges", PackCountBadge.Install);
             WorkshopDiagnostics.Initialize("pack vending", PackVending.Install);
+            WorkshopDiagnostics.Initialize("pack market requests", PackMarketRequests.Install);
             WorkshopDiagnostics.Initialize("workshop chem finisher", PackedChemFinisher.Install);
 
             string settingsFailure = optionsReady ? null : "lock session settings";
@@ -283,11 +289,10 @@ namespace ArtisanWorkshop
                 visit(SlagRecipe.ChipId, SlagRecipe.CreateChip);
                 visit(SlagRecipe.SlagId, SlagRecipe.CreateSlag);
             }
-            foreach (PackagingRecipe recipe in PackagingRecipe.All)
+            foreach (PackagingRecipe recipe in PackagingRecipe.All.Concat(PackagingRecipe.Retired))
             {
                 if (!recipe.UsesNativeOutput) visit(recipe.OutputId, recipe.CreatePack);
                 if (recipe.SealedOutputId != null) visit(recipe.SealedOutputId, recipe.CreateSealedPack);
-                if (recipe.LegacyOutputId != null) visit(recipe.LegacyOutputId, recipe.CreateLegacyPack);
             }
         }
 

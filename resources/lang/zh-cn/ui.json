@@ -52,7 +52,23 @@
     },
     {
       "key": "tooltip_sealed_missing",
-      "text": "这个密封包没有可恢复的内货。"
+      "text": "包装是空的。"
+    },
+    {
+      "key": "tooltip_sealed_unreadable",
+      "text": "无法读取包装内的物品。"
+    },
+    {
+      "key": "tooltip_sealed_kept",
+      "text": "无法取出：{0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "模组未加载"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "还原出错"
     },
     {
       "key": "mod_name",
@@ -68,7 +84,7 @@
     },
     {
       "key": "machine_auto_pack_desc",
-      "text": "勾选后，投料区放入物品、成品区腾出空位\n或电池就绪时自动触发打包。"
+      "text": "勾选后，「投料」放入物品、「成品」腾出空位\n或电池就绪时自动触发打包。"
     },
     {
       "key": "machine_full_pack",
@@ -76,7 +92,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "新包达到配方件数才出货。\n按格混装须排满至少九成，\n同规格密封包须排满全部格子。"
+      "text": "新包达到配方件数才出货。\n按格混装须排满至少九成，\n同规格包装须排满全部格子。"
     },
     {
       "key": "machine_block_packaged_input",
@@ -84,7 +100,7 @@
     },
     {
       "key": "machine_block_packaged_input_desc",
-      "text": "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。"
+      "text": "勾选后，「投料」不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。"
     },
     {
       "key": "machine_same_spec_pack",
@@ -92,15 +108,11 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "按格密封包装只补入同款同规格的内货。\n没有合适的半包时，按规格分别出新包。"
+      "text": "按格包装只补入同款同规格的内货。\n没有合适的半包时，按规格分别出新包。"
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "包装已更新\n\n旧版的两种包裹现已合并，使用方式统一。默认双击或右键「打开」，即可像箱子一样逐件取放；也可将符合配方的物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品；库存放不下的会留在包内。双击操作可在设置中的「双击包装」里选择。"
-    },
-    {
-      "key": "machine_packaging_change_reason",
-      "text": "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。"
+      "text": "包装用法\n\n双击或右键「打开」包装，可逐件取放；也可把同类物品拖到包上直接添加。\n\n右键「激活」取出一件，「卸载」取出全部物品，放不下的留在包内。双击的作用可在设置的「双击包装」中更改。"
     },
     {
       "key": "machine_packaging_change_log",
@@ -145,6 +157,14 @@
     {
       "key": "ui_chem_pack_recipe_name",
       "text": "{0}（整包 ×{1}）"
+    },
+    {
+      "key": "ui_coffee_ratio",
+      "text": "{0}∶{1} = 5∶3"
+    },
+    {
+      "key": "ui_coffee_missing",
+      "text": "{0}（{1}）"
     },
     {
       "key": "ui_lethal_suffix",
@@ -200,7 +220,7 @@
     },
     {
       "key": "vending_refuse_container",
-      "text": "售卖机不接收箱内容器"
+      "text": "售卖机不接收包装内的容器"
     },
     {
       "key": "vending_refuse_liquid",
@@ -208,7 +228,7 @@
     },
     {
       "key": "vending_refuse_empty",
-      "text": "外箱是空的"
+      "text": "包装是空的"
     },
     {
       "key": "vending_refuse_other",
@@ -216,7 +236,7 @@
     },
     {
       "key": "vending_refuse_child",
-      "text": "箱内的{0}：{1}"
+      "text": "包装内的{0}：{1}"
     },
     {
       "key": "vending_sale_paused",

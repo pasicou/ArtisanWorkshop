@@ -1,17 +1,31 @@
-[h2]0.2.13[/h2]
+[h2]0.2.14[/h2]
 [list]
-[*]更新 8 种酒筐和酒盒的贴图，占格从 5×5 缩至 4×5，每箱仍装 12 瓶。
-[*]在化学制剂机上制作联装奥克莫吸时，成品优先竖放。空的输出区可以并排放下两包。
-[*]修复关闭「取空后销毁包装」后，取完或用完内货仍会销毁密封包的问题。
-[*]修复浆果等物品装包后品质或图像可能改变的问题。更新前已丢失的属性无法补回。
-[*]减少鼠标悬停时重复计算包内容器价值造成的卡顿。
+[*]新增 5 种枪械包装，每包可装 4 支枪。装包前请先卸下所有配件。
+[*]子午线防震大型枪械箱可混装“和平使者”和“壁垒”，自制帆布手枪袋可混装“巢火”和“铁铸10”。
+[*]“解放者”卡头袋、子午线防震手枪箱和复古皮革手枪箱分别只收“解放者”、哨兵3型和兰斯维尔左轮手枪。
+[*]新增闪光弹帆布袋和烟雾弹帆布袋，每袋可装 8 枚同种手榴弹。
+[*]条装海明威香烟从每条 8 包增加到 10 包。旧包装保留原有数量，可以补装。
+[*]芦苇滤芯从每捆 18 个改为 7 个合成一件滤材，装入净水设备即可使用，合成后无法拆开。7 个全新滤芯合成后有 8 个的耐久。
+[*]旧存档中的芦苇滤芯捆会在读档或每天早晨按实际数量转换。想保留散装滤芯，请在更新前拆包。
+[*]韧棉织物包和芦苇滤芯捆会保留原料中的液体。只有全部原料都能食用时，成品才可食用，热量按原料相加。
+[*]真空塑封鲜肉现在也能装“一口食物”和“一小口食物”，可与两种规格的生肉混装。
+[*]密封包会继承所有内货共有的物品类型。例如，包内每件物品都是食物时，整包也会被识别为食物。
+[*]打开鲜肉、鱼片等混装包时，优先按物品的实际形状排列，减少不必要的空行。
+[*]更新桶装荧光果和佐餐酒盒的贴图。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Updated the artwork for eight wine crates and boxes. They now take up 4×5 slots instead of 5×5 and still hold 12 bottles each.
-[*]The Chemical Finisher now places Nomore injector packs upright when possible. Two packs fit side by side in an empty output tray.
-[*]Fixed sealed packs disappearing when the last item was removed or used with Discard Empty Packs turned off.
-[*]Fixed an issue that could change the quality or appearance of berries and other packed items. Previously lost attributes cannot be recovered.
-[*]Reduced hover lag by avoiding repeated price calculations for containers inside packs.
+[*]Added five firearm packs. Each holds up to four guns. Remove all attachments before packing.
+[*]The large Meridian case can mix Meridian SMGs and shotguns. The handmade canvas bag can mix both models of handmade pistol.
+[*]The Liberator bag, Meridian pistol case and vintage leather case each accept only their matching firearm — the Liberator, the Meridian pistol and the Lancewell revolver, respectively.
+[*]Added separate canvas bags for flashbangs and smoke grenades. Each holds up to eight grenades of one kind.
+[*]Hemingway cigarette cartons now hold 10 packs instead of 8. You can top up existing cartons without losing their contents.
+[*]Seven Hydroreed Filters now combine into a single filter ready for use in water purifiers. It cannot be unpacked. Seven new filters give you the durability of eight.
+[*]Old packs of up to 18 Hydroreed Filters convert on load or each morning based on the number inside. Unpack them before updating if you want to keep individual filters.
+[*]Kotton Fabric and Hydroreed Filter bundles retain the liquids in their ingredients. A bundle is edible only if every ingredient is edible, and their calories add up.
+[*]Vacuum-packed meat now accepts morsels and small morsels alongside both sizes of raw meat.
+[*]Sealed packs inherit item types shared by everything inside. For example, a pack containing only food also counts as food.
+[*]Mixed packs such as meat and fish fillets now use item shapes to arrange their contents when opened, reducing unnecessary extra rows.
+[*]Updated the artwork for the berry barrel and table wine box.
 [/list]

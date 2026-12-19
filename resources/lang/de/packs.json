@@ -275,6 +275,34 @@
       "text": "Profi-Medizinbedarf (regulär)"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "Blendgranatentasche"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "Rauchgranatentasche"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "Liberator-Hülle"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "Meridian-Pistolenkoffer"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "Großer Meridian-Waffenkoffer"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "Vintage-Lederkoffer für Revolver"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "Handgenähte Segeltuchtasche für Pistolen"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "10-mm-Munitionsschachtel"
     },
@@ -395,7 +423,7 @@
       "text": "Beutel Kaumwolle"
     },
     {
-      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "key": "pack.artisan_workshop_hydroreed_filter_pack",
       "text": "Bündel Hydroschilffilter"
     },
     {

@@ -175,10 +175,46 @@ STRINGS = {
         "ru": "Скопировано. Вставьте отчёт в своё сообщение.", "es": "Copiado. Pega el informe en tu publicación.",
     }),
     "tooltip_sealed_missing": ("ui", {
-        "zh-cn": "这个密封包没有可恢复的内货。", "en-us": "This sealed pack has no recoverable contents.",
-        "fr": "Ce colis scellé ne contient rien à récupérer.", "de": "Dieses versiegelte Paket enthält keine entnehmbaren Gegenstände.",
-        "ja": "この密封パックから取り出せる中身はありません。", "pl": "Z tej zapieczętowanej paczki nie można odzyskać zawartości.",
-        "ru": "Из этой запечатанной упаковки нечего извлечь.", "es": "Este paquete sellado no tiene contenido recuperable.",
+        "zh-cn": "包装是空的。", "en-us": "This pack is empty.",
+        "fr": "Ce colis est vide.", "de": "Dieses Paket ist leer.",
+        "ja": "このパックは空です。", "pl": "Ta paczka jest pusta.",
+        "ru": "Эта упаковка пуста.", "es": "Este paquete está vacío.",
+    }),
+    "tooltip_sealed_unreadable": ("ui", {
+        "zh-cn": "无法读取包装内的物品。", "en-us": "Cannot read the contents of this pack.",
+        "fr": "Impossible de lire le contenu de ce colis.", "de": "Der Inhalt dieses Pakets kann nicht gelesen werden.",
+        "ja": "パックの中身を読み込めません。", "pl": "Nie można odczytać zawartości tej paczki.",
+        "ru": "Не удалось прочитать содержимое упаковки.", "es": "No se puede leer el contenido de este paquete.",
+    }),
+    "tooltip_sealed_kept": ("ui", {
+        "zh-cn": "无法取出：{0}",
+        "en-us": "Cannot be taken out: {0}",
+        "fr": "Impossible à sortir : {0}",
+        "de": "Nicht entnehmbar: {0}",
+        "ja": "取り出せません：{0}",
+        "pl": "Nie można wyjąć: {0}",
+        "ru": "Нельзя достать: {0}",
+        "es": "No se puede sacar: {0}",
+    }),
+    "tooltip_sealed_kept_missing": ("ui", {
+        "zh-cn": "模组未加载",
+        "en-us": "mod not loaded",
+        "fr": "mod non chargé",
+        "de": "Mod nicht geladen",
+        "ja": "MOD未読み込み",
+        "pl": "mod nie jest wczytany",
+        "ru": "мод не загружен",
+        "es": "mod no cargado",
+    }),
+    "tooltip_sealed_kept_failed": ("ui", {
+        "zh-cn": "还原出错",
+        "en-us": "restore failed",
+        "fr": "échec de la restauration",
+        "de": "Wiederherstellung fehlgeschlagen",
+        "ja": "復元に失敗",
+        "pl": "nie udało się odtworzyć",
+        "ru": "не удалось восстановить",
+        "es": "no se pudo restaurar",
     }),
     "item_kotton_fabric_pack_desc": ("items", {
         "zh-cn": "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。",
@@ -189,6 +225,16 @@ STRINGS = {
         "pl": "Połączono 6 sztuk tkaniny z baxełny. Maksymalna trwałość jest 9 razy większa. Nie można rozłożyć.",
         "ru": "Собрано из 6 кусков коттоновой ткани. Максимальная прочность в 9 раз выше. Разобрать нельзя.",
         "es": "Combina 6 piezas de tela de alkotón. Tiene 9 veces la durabilidad máxima. No se puede desmontar.",
+    }),
+    "item_hydroreed_filter_pack_desc": ("items", {
+        "zh-cn": "由水培芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
+        "en-us": "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked.",
+        "fr": "Assemblé à partir de filtres en hydroseau. 7 filtres durent autant que 8. Indémontable.",
+        "de": "Aus Hydroschilffiltern zusammengesetzt. Je 7 halten so lange wie 8. Nicht zerlegbar.",
+        "ja": "ろ過ハイドロリードを合成。7個につき8個分の耐久度。分解不可。",
+        "pl": "Połączono filtry hydrotrzcinowe. Każde 7 ma trwałość 8. Nie można rozłożyć.",
+        "ru": "Собрано из фильтров из гидротростника. Каждые 7 служат как 8. Разобрать нельзя.",
+        "es": "Combina filtros de hidrojuncos. Cada 7 duran como 8. No se puede desmontar.",
     }),
     # --- Shared / Mod ---
     "mod_name": ("ui", {
@@ -224,7 +270,7 @@ STRINGS = {
         "es": "Autoempaquetado",
     }),
     "machine_auto_pack_desc": ("ui", {
-        "zh-cn": "勾选后，投料区放入物品、成品区腾出空位\n或电池就绪时自动触发打包。",
+        "zh-cn": "勾选后，「投料」放入物品、「成品」腾出空位\n或电池就绪时自动触发打包。",
         "en-us": "When checked, automatically packs when items enter Input,\nOutput frees space, or power is restored.",
         "fr": "Si coché, emballe automatiquement\ndès que des articles entrent, que la sortie se libère\nou que le courant revient.",
         "de": "Wenn aktiviert, wird automatisch verpackt,\nsobald Ware eingeht, der Ausgang frei wird\noder Strom verfügbar ist.",
@@ -244,14 +290,14 @@ STRINGS = {
         "es": "Salida de paquetes llenos",
     }),
     "machine_full_pack_desc": ("ui", {
-        "zh-cn": "新包达到配方件数才出货。\n按格混装须排满至少九成，\n同规格密封包须排满全部格子。",
-        "en-us": "New packs require the recipe count.\nMixed grid packs must fit at least 90% of cells;\nmatching sealed packs must fill every cell.",
-        "fr": "Les nouveaux colis exigent la quantité de la recette.\nEn grille, les colis mixtes doivent remplir\nau moins 90 % des cases,\net les scellés de même format toutes les cases.",
-        "de": "Neue Pakete brauchen die Rezeptmenge.\nGemischte Rasterpakete müssen\nmindestens 90 % der Felder füllen,\nversiegelte Pakete gleicher Größe alle Felder.",
-        "ja": "新しいパックはレシピの個数が揃うと出荷します。\nマスで詰める場合、混載は90%以上、\n同規格の密封パックは全マスを埋める必要があります。",
-        "pl": "Nowe paczki wymagają liczby sztuk z receptury.\nMieszane paczki siatkowe muszą zająć co najmniej 90% pól,\na zapieczętowane paczki jednego rozmiaru wszystkie pola.",
-        "ru": "Для новых упаковок нужно количество по рецепту.\nСмешанные упаковки должны заполнить не менее 90% клеток,\nа запечатанные упаковки одного размера — все клетки.",
-        "es": "Los paquetes nuevos requieren la cantidad de la receta.\nEn cuadrícula, los mixtos deben ocupar\nal menos el 90 % de las casillas\ny los sellados del mismo tamaño, todas.",
+        "zh-cn": "新包达到配方件数才出货。\n按格混装须排满至少九成，\n同规格包装须排满全部格子。",
+        "en-us": "New packs require the recipe count.\nMixed grid packs must fit at least 90% of cells;\nsame-size packs must fill every cell.",
+        "fr": "Les nouveaux colis exigent la quantité de la recette.\nEn grille, les colis mixtes doivent remplir\nau moins 90 % des cases,\net ceux de même format toutes les cases.",
+        "de": "Neue Pakete brauchen die Rezeptmenge.\nGemischte Rasterpakete müssen\nmindestens 90 % der Felder füllen,\nPakete gleicher Größe alle Felder.",
+        "ja": "新しいパックはレシピの個数が揃うと出荷します。\nマスで詰める場合、混載は90%以上、\n同規格のパックは全マスを埋める必要があります。",
+        "pl": "Nowe paczki wymagają liczby sztuk z receptury.\nMieszane paczki siatkowe muszą zająć co najmniej 90% pól,\na paczki jednego rozmiaru wszystkie pola.",
+        "ru": "Для новых упаковок нужно количество по рецепту.\nСмешанные упаковки должны заполнить не менее 90% клеток,\nа упаковки одного размера — все клетки.",
+        "es": "Los paquetes nuevos requieren la cantidad de la receta.\nEn cuadrícula, los mixtos deben ocupar\nal menos el 90 % de las casillas\ny los del mismo tamaño, todas.",
     }),
     "machine_block_packaged_input": ("ui", {
         "zh-cn": "禁止包装投料",
@@ -264,7 +310,7 @@ STRINGS = {
         "es": "Bloquear paquetes en la entrada",
     }),
     "machine_block_packaged_input_desc": ("ui", {
-        "zh-cn": "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
+        "zh-cn": "勾选后，「投料」不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
         "en-us": "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents.",
         "fr": "L’entrée refuse les colis.\nDécochez pour réintroduire des colis à regrouper.",
         "de": "Der Eingang lehnt Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren.",
@@ -284,34 +330,24 @@ STRINGS = {
         "es": "Rellenar con el mismo tamaño",
     }),
     "machine_same_spec_pack_desc": ("ui", {
-        "zh-cn": "按格密封包装只补入同款同规格的内货。\n没有合适的半包时，按规格分别出新包。",
-        "en-us": "Fill a grid-based sealed pack only\nwith matching items of the same size.\nIf none fits, make separate packs by size.",
-        "fr": "Complète les colis scellés sur grille seulement\navec des articles du même type et de la même taille.\nEn l’absence de colis adapté,\ncrée des colis séparés par taille.",
-        "de": "Versiegelte Rasterpackungen nur mit Artikeln\ngleicher Art und Größe auffüllen.\nIst keine passende Packung vorhanden,\nnach Größe getrennt verpacken.",
-        "ja": "マスを使う密封包装は、\n同じ品目・規格の品物だけで補充します。\n合う包装がなければ、規格ごとに新しく包装します。",
-        "pl": "Uzupełnia zapieczętowane paczki siatkowe\ntylko przedmiotami tego samego rodzaju i rozmiaru.\nGdy nie ma pasującej paczki, pakuje osobno według rozmiaru.",
-        "ru": "Дополняет запечатанные упаковки с сеткой\nпредметами того же вида и размера.\nЕсли подходящей упаковки нет,\nсоздаёт отдельные упаковки по размерам.",
-        "es": "Rellena los paquetes sellados de cuadrícula\nsolo con artículos del mismo tipo y tamaño.\nSi no hay un paquete adecuado,\ncrea paquetes separados por tamaño.",
+        "zh-cn": "按格包装只补入同款同规格的内货。\n没有合适的半包时，按规格分别出新包。",
+        "en-us": "Fill a grid-based pack only\nwith matching items of the same size.\nIf none fits, make separate packs by size.",
+        "fr": "Complète les colis sur grille seulement\navec des articles du même type et de la même taille.\nEn l’absence de colis adapté,\ncrée des colis séparés par taille.",
+        "de": "Rasterpakete nur mit Artikeln\ngleicher Art und Größe auffüllen.\nIst kein passendes Paket vorhanden,\nnach Größe getrennt verpacken.",
+        "ja": "マスを使うパックは、\n同じ品目・規格の品物だけで補充します。\n合うパックがなければ、規格ごとに新しく梱包します。",
+        "pl": "Uzupełnia paczki siatkowe\ntylko przedmiotami tego samego rodzaju i rozmiaru.\nGdy nie ma pasującej paczki, pakuje osobno według rozmiaru.",
+        "ru": "Дополняет упаковки с сеткой\nпредметами того же вида и размера.\nЕсли подходящей упаковки нет,\nсоздаёт отдельные упаковки по размерам.",
+        "es": "Rellena los paquetes de cuadrícula\nsolo con artículos del mismo tipo y tamaño.\nSi no hay un paquete adecuado,\ncrea paquetes separados por tamaño.",
     }),
     "machine_packaging_change_notice": ("ui", {
-        "zh-cn": "包装已更新\n\n旧版的两种包裹现已合并，使用方式统一。默认双击或右键「打开」，即可像箱子一样逐件取放；也可将符合配方的物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品；库存放不下的会留在包内。双击操作可在设置中的「双击包装」里选择。",
-        "en-us": "Packaging updated\n\nThe two previous pack types have been combined and now work the same way. By default, double-click a pack or right-click and select Open to take out or add items, just like a box. You can also refill a pack by dropping items that match its recipe directly onto it.\n\nActivate takes out one item. Unload takes out all items that fit in your inventory, leaving the rest inside. Choose your preferred double-click action under Double-Click a Pack in the settings.",
-        "fr": "Emballage mis à jour\n\nLes deux anciens types de colis sont réunis et s’utilisent de la même façon. Par défaut, double-cliquez sur un colis ou choisissez « Ouvrir » dans le menu contextuel pour retirer ou ajouter des articles, comme dans une boîte. Vous pouvez aussi compléter un colis en y déposant directement des articles de sa recette.\n\n« Activer » retire un article. « Décharger » retire tous ceux qui tiennent dans l’inventaire et laisse le reste dans le colis. L’effet du double-clic se choisit dans le réglage « Double-clic sur un colis ».",
-        "de": "Verpackung aktualisiert\n\nDie beiden bisherigen Paketarten sind zusammengeführt und funktionieren jetzt gleich. Standardmäßig öffnest du ein Paket per Doppelklick oder über „Öffnen“ im Kontextmenü und entnimmst oder legst Waren ein, wie bei einer Kiste. Du kannst ein Paket auch auffüllen, indem du zum Rezept passende Waren direkt darauf ziehst.\n\n„Aktivieren“ entnimmt ein Stück. „Entladen“ entnimmt alles, was ins Inventar passt, der Rest bleibt im Paket. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest.",
-        "ja": "梱包が更新されました\n\n以前の2種類のパックは統合され、同じ使い方になりました。初期設定では、ダブルクリックか右クリックの「開く」でパックを開き、箱のように1個ずつ出し入れできます。レシピに合う品をパックに直接重ねて補充することもできます。\n\n「起動する」は1個取り出します。「中身を抜く」は持ち物に入る分をすべて取り出し、残りはパックに残ります。ダブルクリックの動作は設定の「パックをダブルクリック」で選べます。",
-        "pl": "Zaktualizowano pakowanie\n\nDwa dawne rodzaje paczek połączono i działają teraz tak samo. Domyślnie dwuklik paczki albo „Otwórz” w menu kontekstowym pozwala wyjmować i dokładać przedmioty, jak w skrzynce. Paczkę można też uzupełnić, upuszczając na nią przedmioty pasujące do receptury.\n\n„Aktywuj” wyjmuje jedną sztukę. „Rozładuj” wyjmuje wszystko, co mieści się w ekwipunku, a reszta zostaje w paczce. Działanie dwukliku wybierzesz w ustawieniu „Dwuklik paczki”.",
-        "ru": "Упаковка обновлена\n\nДва прежних вида упаковок объединены и теперь работают одинаково. По умолчанию двойной щелчок по упаковке или пункт «Открыть» в контекстном меню позволяет доставать и добавлять предметы, как в ящике. Упаковку можно пополнить, перетащив на неё подходящие по рецепту предметы.\n\n«Активировать» достаёт один предмет. «Разгрузить» достаёт всё, что помещается в инвентарь, остальное остаётся внутри. Действие двойного щелчка выбирается в настройке «Двойной щелчок по упаковке».",
-        "es": "Embalaje actualizado\n\nLos dos tipos de paquete anteriores se han unificado y ahora funcionan igual. Por defecto, haz doble clic en un paquete o elige «Abrir» en el menú contextual para sacar o añadir artículos, como en una caja. También puedes rellenar un paquete soltando sobre él artículos de su receta.\n\n«Activar» saca un artículo. «Descargar» saca todos los que caben en el inventario y deja el resto dentro. Elige qué hace el doble clic en el ajuste «Doble clic en un paquete».",
-    }),
-    "machine_packaging_change_reason": ("ui", {
-        "zh-cn": "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。",
-        "en-us": "Workshop sealed packs are similar to the new beta compacted items, so sealed packs have changed quite a bit recently.",
-        "fr": "Les colis scellés de l’atelier ressemblent aux nouveaux objets compactés de la bêta. Ils ont donc beaucoup changé récemment.",
-        "de": "Die versiegelten Werkstattpakete ähneln den neuen Presswaren der Beta. Deshalb wurden sie zuletzt umfassend überarbeitet.",
-        "ja": "工房の密封梱包はベータ版の新しい圧縮品に似ているため、最近さまざまな変更が加わりました。",
-        "pl": "Zapieczętowane paczki warsztatu przypominają nowe sprasowane przedmioty z bety, dlatego ostatnio sporo się zmieniły.",
-        "ru": "Запечатанные упаковки мастерской похожи на новые прессованные предметы в бета-версии, поэтому в последнее время они заметно изменились.",
-        "es": "Los paquetes sellados del taller se parecen a los nuevos objetos compactados de la beta, por lo que han cambiado bastante últimamente.",
+        "zh-cn": "包装用法\n\n双击或右键「打开」包装，可逐件取放；也可把同类物品拖到包上直接添加。\n\n右键「激活」取出一件，「卸载」取出全部物品，放不下的留在包内。双击的作用可在设置的「双击包装」中更改。",
+        "en-us": "Using packs\n\nDouble-click a pack or right-click and select Open to take out or add items. You can also refill a pack by dropping matching items onto it.\n\nActivate takes out one item. Unload takes out all that fit in your inventory; the rest stays inside. Change what a double-click does under Double-Click a Pack in the settings.",
+        "fr": "Utiliser les colis\n\nDouble-cliquez sur un colis ou choisissez « Ouvrir » dans le menu contextuel pour retirer ou ajouter des articles. Vous pouvez aussi le compléter en y déposant des articles de sa recette.\n\n« Activer » retire un article. « Décharger » retire tout ce qui tient dans l’inventaire ; le surplus reste dans le colis. L’effet du double-clic se règle dans « Double-clic sur un colis ».",
+        "de": "Pakete benutzen\n\nPer Doppelklick oder „Öffnen“ im Kontextmenü entnimmst du Waren oder legst sie ein. Du kannst ein Paket auch auffüllen, indem du passende Waren darauf ziehst.\n\n„Aktivieren“ entnimmt ein Stück. „Entladen“ entnimmt alles, was ins Inventar passt, der Rest bleibt im Paket. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest.",
+        "ja": "パックの使い方\n\nダブルクリックか右クリックの「開く」でパックを開き、1個ずつ出し入れできます。合う品をパックに重ねて補充することもできます。\n\n「起動する」は1個取り出します。「中身を抜く」は持ち物に入る分をすべて取り出し、残りはパックに残ります。ダブルクリックの動作は設定の「パックをダブルクリック」で変更できます。",
+        "pl": "Korzystanie z paczek\n\nDwuklik paczki albo „Otwórz” w menu kontekstowym pozwala wyjmować i dokładać przedmioty. Paczkę można też uzupełnić, upuszczając na nią pasujące przedmioty.\n\n„Aktywuj” wyjmuje jedną sztukę. „Rozładuj” wyjmuje wszystko, co mieści się w ekwipunku, a reszta zostaje w paczce. Działanie dwukliku zmienisz w ustawieniu „Dwuklik paczki”.",
+        "ru": "Как пользоваться упаковками\n\nДвойной щелчок или пункт «Открыть» в контекстном меню позволяет доставать и добавлять предметы. Упаковку можно пополнить, перетащив на неё подходящие предметы.\n\n«Активировать» достаёт один предмет. «Разгрузить» достаёт всё, что помещается в инвентарь, остальное остаётся внутри. Действие двойного щелчка меняется в настройке «Двойной щелчок по упаковке».",
+        "es": "Uso de los paquetes\n\nHaz doble clic en un paquete o elige «Abrir» en el menú contextual para sacar o añadir artículos. También puedes rellenarlo soltando sobre él artículos de su receta.\n\n«Activar» saca un artículo. «Descargar» saca todos los que caben en el inventario y deja el resto dentro. Elige qué hace el doble clic en el ajuste «Doble clic en un paquete».",
     }),
     "machine_packaging_change_log": ("ui", {
         "zh-cn": "更新日志",
@@ -422,6 +458,26 @@ STRINGS = {
         "pl": "{0} (Paczka x{1})",
         "ru": "{0} (упаковка x{1})",
         "es": "{0} (Paquete x{1})",
+    }),
+    "ui_coffee_ratio": ("ui", {
+        "zh-cn": "{0}∶{1} = 5∶3",
+        "en-us": "{0}:{1} = 5:3",
+        "fr": "{0}:{1} = 5:3",
+        "de": "{0}:{1} = 5:3",
+        "ja": "{0}：{1} = 5：3",
+        "pl": "{0}:{1} = 5:3",
+        "ru": "{0}:{1} = 5:3",
+        "es": "{0}:{1} = 5:3",
+    }),
+    "ui_coffee_missing": ("ui", {
+        "zh-cn": "{0}（{1}）",
+        "en-us": "{0} ({1})",
+        "fr": "{0} ({1})",
+        "de": "{0} ({1})",
+        "ja": "{0}（{1}）",
+        "pl": "{0} ({1})",
+        "ru": "{0} ({1})",
+        "es": "{0} ({1})",
     }),
     "ui_lethal_suffix": ("ui", {
         "zh-cn": "（致命）",
@@ -558,7 +614,7 @@ STRINGS = {
         "es": "no se admiten máquinas",
     }),
     "vending_refuse_container": ("ui", {
-        "zh-cn": "售卖机不接收箱内容器",
+        "zh-cn": "售卖机不接收包装内的容器",
         "en-us": "containers inside packs are refused",
         "fr": "les contenants dans un colis sont refusés",
         "de": "Behälter in Paketen werden abgelehnt",
@@ -578,7 +634,7 @@ STRINGS = {
         "es": "no se admiten recipientes de líquido (salvo vino)",
     }),
     "vending_refuse_empty": ("ui", {
-        "zh-cn": "外箱是空的",
+        "zh-cn": "包装是空的",
         "en-us": "pack is empty",
         "fr": "le colis est vide",
         "de": "Paket ist leer",
@@ -598,7 +654,7 @@ STRINGS = {
         "es": "la máquina expendedora rechaza este artículo",
     }),
     "vending_refuse_child": ("ui", {
-        "zh-cn": "箱内的{0}：{1}",
+        "zh-cn": "包装内的{0}：{1}",
         "en-us": "{0} inside: {1}",
         "fr": "{0} à l'intérieur : {1}",
         "de": "{0} im Paket: {1}",
@@ -672,7 +728,7 @@ STRINGS = {
         "es": "Carga artículos compatibles y pulsa Empaquetar.",
     }),
     "item_packaging_machine_hardcore_desc": ("items", {
-        "zh-cn": "每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。",
+        "zh-cn": "每包耗电 2 点。对机身使用金属锭可同时扩大「投料」和「成品」。",
         "en-us": "Uses 2 power per pack. Use a Metal Ingot on the machine to expand both grids.",
         "fr": "Consomme 2 d'énergie par colis. Utilisez un Lingot de métal sur la machine pour agrandir les deux grilles.",
         "de": "Verbraucht 2 Energie pro Paket. Benutze einen Metallbarren an der Maschine, um beide Raster zu vergrößern.",
@@ -692,21 +748,21 @@ STRINGS = {
         "es": "Ábrelo para sacar el contenido.",
     }),
     "item_sealed_pack_desc": ("items", {
-        "zh-cn": "密封包装。打开后可取出或放入物品。",
-        "en-us": "Sealed pack. Open to take out or add items.",
-        "fr": "Colis scellé. Ouvrez-le pour retirer ou ajouter des objets.",
-        "de": "Versiegeltes Paket. Öffnen, um Gegenstände zu entnehmen oder hinzuzufügen.",
-        "ja": "密封パック。開いてアイテムを出し入れできます。",
-        "pl": "Zapieczętowana paczka. Otwórz, aby wyjmować i dokładać przedmioty.",
-        "ru": "Запечатанная упаковка. Откройте, чтобы доставать и добавлять предметы.",
-        "es": "Paquete sellado. Ábrelo para sacar o añadir objetos.",
+        "zh-cn": "打开后可取出或放入物品。",
+        "en-us": "Open to take out or add items.",
+        "fr": "Ouvrez-le pour retirer ou ajouter des objets.",
+        "de": "Öffnen, um Gegenstände zu entnehmen oder hinzuzufügen.",
+        "ja": "開いてアイテムを出し入れできます。",
+        "pl": "Otwórz, aby wyjmować i dokładać przedmioty.",
+        "ru": "Откройте, чтобы доставать и добавлять предметы.",
+        "es": "Ábrelo para sacar o añadir objetos.",
     }),
     "item_double_click_pack_desc": ("items", {
-        "zh-cn": "激活后直接取出里面的全部物品。",
+        "zh-cn": "激活拆开后直接取出里面的全部物品。",
         "en-us": "Activate to unpack all contents.",
         "fr": "Activez pour déballer tout le contenu.",
         "de": "Aktivieren, um den gesamten Inhalt auszupacken.",
-        "ja": "起動すると中身をすべて取り出します。",
+        "ja": "起動して開封すると中身をすべて取り出します。",
         "pl": "Aktywuj, aby rozpakować całą zawartość.",
         "ru": "Активируйте, чтобы распаковать всё содержимое.",
         "es": "Actívalo para desempaquetar todo el contenido.",
@@ -721,15 +777,25 @@ STRINGS = {
         "ru": "Кофе",
         "es": "Café",
     }),
+    "item_coffee_desc": ("items", {
+        "zh-cn": "由水和咖啡因按 5∶3 制成，按纯度分级。",
+        "en-us": "Made from water and caffeine at 5:3. Graded by purity.",
+        "fr": "Préparé avec de l'eau et de la caféine (5:3). Classé selon la pureté.",
+        "de": "Aus Wasser und Koffein im Verhältnis 5:3. Nach Reinheit eingestuft.",
+        "ja": "水とカフェインを5:3で調合。純度で等級が決まります。",
+        "pl": "Z wody i kofeiny w proporcji 5:3. Klasa zależy od czystości.",
+        "ru": "Из воды и кофеина в пропорции 5:3. Класс зависит от чистоты.",
+        "es": "Hecho con agua y cafeína en proporción 5:3. Se clasifica por pureza.",
+    }),
     "item_self_cleaning_filter_desc": ("items", {
         "zh-cn": "由 6 个高级滤水器合成。耐久上限和装槽后的每周期自净恢复量均为单件的 9 倍，不可拆分。",
         "en-us": "Combines 6 advanced filters. 9× durability and recovery per cycle while installed. Cannot be unpacked.",
-        "fr": "6 filtres avancés. Durabilité et régénération par cycle en place ×9. Indissociable.",
+        "fr": "6 filtres avancés. Durabilité et régénération par cycle en place ×9. Indémontable.",
         "de": "Aus 6 erweiterten Filtern. Haltbarkeit und Regeneration pro Zyklus im Einsatz ×9. Nicht zerlegbar.",
         "ja": "高性能フィルター6個を合成。耐久上限と装着時の毎周期の回復量は9倍。分解不可。",
-        "pl": "Z 6 zaawansowanych filtrów. Trwałość i regeneracja na cykl po zamontowaniu ×9. Nie można rozdzielić.",
-        "ru": "Из 6 улучшенных фильтров. Прочность и восстановление за цикл в слоте ×9. Нельзя разобрать.",
-        "es": "Combina 6 filtros avanzados. Durabilidad y recuperación por ciclo instalado ×9. No se puede separar.",
+        "pl": "Z 6 zaawansowanych filtrów. Trwałość i regeneracja na cykl po zamontowaniu ×9. Nie można rozłożyć.",
+        "ru": "Из 6 улучшенных фильтров. Прочность и восстановление за цикл в слоте ×9. Разобрать нельзя.",
+        "es": "Combina 6 filtros avanzados. Durabilidad y recuperación por ciclo instalado ×9. No se puede desmontar.",
     }),
     "item_large_water_filter_name": ("items", {
         "zh-cn": "大型滤水器",
@@ -744,12 +810,12 @@ STRINGS = {
     "item_large_water_filter_desc": ("items", {
         "zh-cn": "由 6 个滤水器打包而成，耐久上限为普通滤水器的 9 倍，不可拆分。",
         "en-us": "Packed from 6 water filters with 9x max durability. Cannot be unpacked.",
-        "fr": "Assemblé à partir de 6 filtres à eau, avec 9x la durabilité maximale. Ne peut pas être déballé.",
-        "de": "Aus 6 Wasserfiltern kombiniert, mit 9-facher Maximalhaltbarkeit. Kann nicht ausgepackt werden.",
-        "ja": "6個のろ過器から合成。最大耐久力は通常の9倍で、分解できません。",
-        "pl": "Złożony z 6 filtrów do wody, ma 9x większą wytrzymałość maksymalną. Nie można rozpakować.",
-        "ru": "Собран из 6 фильтров для воды, имеет в 9 раз больший запас прочности. Не разбирается.",
-        "es": "Combinado de 6 filtros de agua con 9 veces la durabilidad máxima. No se puede desempaquetar.",
+        "fr": "Assemblé à partir de 6 filtres à eau, avec 9x la durabilité maximale. Indémontable.",
+        "de": "Aus 6 Wasserfiltern kombiniert, mit 9-facher Maximalhaltbarkeit. Nicht zerlegbar.",
+        "ja": "6個のろ過器から合成。最大耐久度は通常の9倍。分解不可。",
+        "pl": "Złożony z 6 filtrów do wody, ma 9x większą wytrzymałość maksymalną. Nie można rozłożyć.",
+        "ru": "Собран из 6 фильтров для воды, имеет в 9 раз больший запас прочности. Разобрать нельзя.",
+        "es": "Combinado de 6 filtros de agua con 9 veces la durabilidad máxima. No se puede desmontar.",
     }),
     "item_common_chem_pack_name": ("items", {
         "zh-cn": "专业化学用品（基础）",
@@ -762,24 +828,24 @@ STRINGS = {
         "es": "Suministros químicos pro (común)",
     }),
     "item_common_chem_pack_desc": ("items", {
-        "zh-cn": "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。",
+        "zh-cn": "激活拆开后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。",
         "en-us": "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, and a 600 mL lipobond bottle. Leave room for all four.",
-        "fr": "Activez pour obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique et 600 mL d'agent lipo-agglomérant. Prévoyez de la place pour les quatre.",
+        "fr": "Activez pour déballer et obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique et 600 mL d'agent lipo-agglomérant. Prévoyez de la place pour les quatre.",
         "de": "Aktivieren, um 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung und 600 mL Fettbinder auszupacken. Platz für alle vier freihalten.",
-        "ja": "起動するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mLを取り出します。4本分の空きが必要です。",
+        "ja": "起動して開封するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mLを取り出します。4本分の空きが必要です。",
         "pl": "Aktywuj, aby wypakować 2 L alkoholu, 1 L roztworu kwasowego, 1 L zasadowego i 600 mL czynnika wiążącego lipidy. Zostaw miejsce na cztery butelki.",
-        "ru": "Активируйте, чтобы достать 2 л алкоголя, 1 л кислотного раствора, 1 л щелочного раствора и 600 мл жиросвязывающего агента. Освободите место для всех четырёх.",
-        "es": "Actívalo para sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base y 600 mL de coagulante de grasas. Deja espacio para los cuatro.",
+        "ru": "Активируйте, чтобы распаковать и достать 2 л алкоголя, 1 л кислотного раствора, 1 л щелочного раствора и 600 мл жиросвязывающего агента. Освободите место для всех четырёх.",
+        "es": "Actívalo para desempaquetar y sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base y 600 mL de coagulante de grasas. Deja espacio para los cuatro.",
     }),
     "item_common_chem_pack_beta_desc": ("items", {
-        "zh-cn": "激活后取出 2 L 酒精、1 L 酸性溶液、1 L 碱性溶液、600 mL 脂合剂、1 L 硫磺和 1 L 催化菌种各一瓶。请留出 6 瓶的空间。",
-        "en-us": "Unpacks 6 bottles: 2 L alcohol, 1 L acid, 1 L base, 600 mL lipobond, 1 L sulfur and 1 L catalytic culture.",
-        "fr": "Contient 6 flacons : 2 L d’alcool, 1 L de solution acide, 1 L de solution basique, 600 mL de liant lipidique, 1 L de soufre et 1 L de culture catalytique.",
-        "de": "Enthält 6 Flaschen mit 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder, 1 L Schwefel und 1 L katalytischer Kultur.",
-        "ja": "開封するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mL、硫黄1L、触媒培養物1Lの計6本を取り出します。",
-        "pl": "Zawiera 6 butelek: 2 l alkoholu, 1 l kwasu, 1 l zasady, 600 ml spoiwa lipidowego, 1 l siarki i 1 l kultury katalitycznej.",
-        "ru": "Содержит 6 бутылок: 2 л спирта, 1 л кислоты, 1 л щёлочи, 600 мл жиросвязывающего агента, 1 л серы и 1 л каталитической культуры.",
-        "es": "Contiene 6 botellas: 2 L de alcohol, 1 L de ácido, 1 L de base, 600 mL de coagulante de grasas, 1 L de azufre y 1 L de cultivo catalítico.",
+        "zh-cn": "激活拆开后取出 2 L 酒精、1 L 酸性溶液、1 L 碱性溶液、600 mL 脂合剂、1 L 硫磺和 1 L 催化菌种各一瓶。请留出 6 瓶的空间。",
+        "en-us": "Activate to unpack 6 bottles: 2 L alcohol, 1 L acid, 1 L base, 600 mL lipobond, 1 L sulfur and 1 L catalytic culture.",
+        "fr": "Activez pour déballer 6 flacons : 2 L d’alcool, 1 L de solution acide, 1 L de solution basique, 600 mL de liant lipidique, 1 L de soufre et 1 L de culture catalytique.",
+        "de": "Aktivieren, um 6 Flaschen auszupacken: 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder, 1 L Schwefel und 1 L katalytische Kultur.",
+        "ja": "起動して開封するとアルコール2L、酸性溶液1L、塩基性溶液1L、リポボンド剤600mL、硫黄1L、触媒培養物1Lの計6本を取り出します。",
+        "pl": "Aktywuj, aby wypakować 6 butelek: 2 l alkoholu, 1 l kwasu, 1 l zasady, 600 ml spoiwa lipidowego, 1 l siarki i 1 l kultury katalitycznej.",
+        "ru": "Активируйте, чтобы распаковать 6 бутылок: 2 л спирта, 1 л кислоты, 1 л щёлочи, 600 мл жиросвязывающего агента, 1 л серы и 1 л каталитической культуры.",
+        "es": "Actívalo para desempaquetar 6 botellas: 2 L de alcohol, 1 L de ácido, 1 L de base, 600 mL de coagulante de grasas, 1 L de azufre y 1 L de cultivo catalítico.",
     }),
     "item_large_sulfur_bottle_name": ("items", {
         "zh-cn": "大号硫磺瓶",
@@ -862,24 +928,24 @@ STRINGS = {
         "es": "Suministros químicos pro (acceso restringido)",
     }),
     "item_restricted_chem_pack_desc": ("items", {
-        "zh-cn": "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
+        "zh-cn": "激活拆开后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
         "en-us": "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both.",
-        "fr": "Activez pour obtenir 2 L de N-Methylol basique et 1 L d'agent réducteur. Prévoyez de la place pour les deux.",
+        "fr": "Activez pour déballer et obtenir 2 L de N-Methylol basique et 1 L d'agent réducteur. Prévoyez de la place pour les deux.",
         "de": "Aktivieren, um 2 L N-Methylol-Base und 1 L Reduktionsmittel auszupacken. Platz für beide freihalten.",
-        "ja": "起動するとN-メチロール塩基2Lと還元剤1Lを取り出します。2本分の空きが必要です。",
+        "ja": "起動して開封するとN-メチロール塩基2Lと還元剤1Lを取り出します。2本分の空きが必要です。",
         "pl": "Aktywuj, aby wypakować 2 L bazy N-metylolowej i 1 L reduktora. Zostaw miejsce na obie butelki.",
-        "ru": "Активируйте, чтобы достать 2 л N-метилолового основания и 1 л восстановителя. Освободите место для обеих.",
-        "es": "Actívalo para sacar 2 L de solución de n-metilol y 1 L de agente reductor. Deja espacio para ambos.",
+        "ru": "Активируйте, чтобы распаковать и достать 2 л N-метилолового основания и 1 л восстановителя. Освободите место для обеих.",
+        "es": "Actívalo para desempaquetar y sacar 2 L de solución de n-metilol y 1 L de agente reductor. Deja espacio para ambos.",
     }),
     "item_restricted_chem_pack_beta_desc": ("items", {
-        "zh-cn": "激活后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。",
-        "en-us": "Unpacks 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter.",
-        "fr": "Contient 3 flacons : 2 L de N-méthylol basique, 1 L d’agent réducteur et 600 mL de salpêtre.",
-        "de": "Enthält 3 Flaschen mit 2 L N-Methylol-Base, 1 L Reduktionsmittel und 600 mL Salpeter.",
-        "ja": "開封するとN-メチロール塩基2L、還元剤1L、硝石600mLの計3本を取り出します。",
-        "pl": "Zawiera 3 butelki: 2 l bazy N-metylolowej, 1 l reduktora i 600 ml saletry.",
-        "ru": "Содержит 3 бутылки: 2 л N-метилолового основания, 1 л восстановителя и 600 мл селитры.",
-        "es": "Contiene 3 botellas: 2 L de solución de N-metilol, 1 L de agente reductor y 600 mL de salitre.",
+        "zh-cn": "激活拆开后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。",
+        "en-us": "Activate to unpack 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter.",
+        "fr": "Activez pour déballer 3 flacons : 2 L de N-méthylol basique, 1 L d’agent réducteur et 600 mL de salpêtre.",
+        "de": "Aktivieren, um 3 Flaschen auszupacken: 2 L N-Methylol-Base, 1 L Reduktionsmittel und 600 mL Salpeter.",
+        "ja": "起動して開封するとN-メチロール塩基2L、還元剤1L、硝石600mLの計3本を取り出します。",
+        "pl": "Aktywuj, aby wypakować 3 butelki: 2 l bazy N-metylolowej, 1 l reduktora i 600 ml saletry.",
+        "ru": "Активируйте, чтобы распаковать 3 бутылки: 2 л N-метилолового основания, 1 л восстановителя и 600 мл селитры.",
+        "es": "Actívalo para desempaquetar 3 botellas: 2 L de solución de N-metilol, 1 L de agente reductor y 600 mL de salitre.",
     }),
     "item_large_precursor_bottle_name": ("items", {
         "zh-cn": "大号N-羟甲基碱溶液瓶",
@@ -912,8 +978,8 @@ STRINGS = {
         "es": "Chip de recuperación de escoria",
     }),
     "item_slag_chip_desc": ("items", {
-        "zh-cn": "装入熔炉后，从普通金属矿石回收黄晶炉渣。",
-        "en-us": "Install in a furnace to recover yellow crystal slag from common ore.",
+        "zh-cn": "装入熔炉后，从金属矿石回收黄晶炉渣。",
+        "en-us": "Install in a furnace to recover yellow crystal slag from Metal Ore.",
         "fr": "Installez dans un four pour récupérer des scories à cristaux jaunes à partir de minerai de métal.",
         "de": "Im Schmelzofen installieren, um Gelbkristallschlacke aus Metallerz zu gewinnen.",
         "ja": "溶鉱炉に取り付けると、鉱石の製錬時に黄晶スラグを回収できます。",
@@ -1004,7 +1070,7 @@ STRINGS = {
     "note_zyanide_body": ("items", {
         "zh-cn": (
             "第1步：回收炉渣\n"
-            "- 在熔炉装上炉渣回收芯片，用普通矿石炼锭，取出黄晶炉渣\n"
+            "- 在熔炉装上炉渣回收芯片，用金属矿石炼锭，取出黄晶炉渣\n"
             "第2步：酸萃取\n"
             "- 用搅拌机处理炉渣，按黄晶粉体积等量加酸\n"
             "- 加热至85–95°C，制成黄晶萃取液\n"
@@ -1017,7 +1083,7 @@ STRINGS = {
         ),
         "en-us": (
             "Step 1: Recover slag\n"
-            "- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\n"
+            "- Fit a Slag Recovery Chip to the furnace. Smelt Metal Ore and collect the yellow crystal slag.\n"
             "Step 2: Acid extraction\n"
             "- Blend the slag, add acid to match the powder volume, and heat to 85–95°C to make Yellow Crystal Extract.\n"
             "Step 3: Conversion\n"
@@ -1055,7 +1121,7 @@ STRINGS = {
             "手順1：スラグ回収\n"
             "- 溶鉱炉にスラグ回収チップを装着し、鉱石を製錬して黄晶スラグを得る。\n"
             "手順2：酸抽出\n"
-            "- スラグをブレンダーで処理し、黄晶粉と同じ体積の酸を加え、85〜95°Cで抽出する。\n"
+            "- スラグをブレンダーで処理し、黄晶パウダーと同じ体積の酸を加え、85〜95°Cで抽出する。\n"
             "手順3：転化\n"
             "- 45〜55°Cに冷やして塩基を加える。全量を転化するには、中和後の塩基を抽出液と同じ体積にする。\n"
             "手順4：ろ過と蒸発\n"
@@ -1116,7 +1182,7 @@ STRINGS = {
         ),
         "en-us": (
             "Step 1: Prepare ingredients\n"
-            "- Blend yeast or superyeast. Prepare a mixture containing plant matter, such as blended meal caps.\n"
+            "- Blend Yeast or Super Yeast. Prepare a mixture containing plant matter, such as blended meal caps.\n"
             "Step 2: Ferment\n"
             "- Mix plant matter and yeast component at about 8:1 by volume. Hold at 28–40°C to make the steroid intermediate.\n"
             "Step 3: Convert\n"
@@ -1232,8 +1298,8 @@ STRINGS = {
         "es": "(Retira los filtros instalados antes de desactivar en una partida guardada.)",
     }),
     "settings_warn_empty_machines": ("settings", {
-        "zh-cn": "开启或关闭前，请清空所有打包机的投料区、成品区、电池槽与说明书槽并保存。",
-        "en-us": "Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save.",
+        "zh-cn": "开启或关闭前，请清空所有打包机的「投料」、「成品」、电池槽与说明书槽并保存。",
+        "en-us": "Before enabling or disabling, empty the Input, Output, battery and manual slots of every Packaging Machine and save.",
         "fr": "Avant d'activer ou de désactiver, videz l'entrée, la sortie, la pile et le manuel de chaque machine d'emballage, puis sauvegardez.",
         "de": "Leere vor dem Ein- oder Ausschalten Eingabe, Ausgabe, Batterie- und Handbuchfach jeder Verpackungsmaschine und speichere.",
         "ja": "オン／オフ切り替え前に、すべての梱包機の投入・出力・電源・説明書スロットを空にしてセーブしてください。",
@@ -1252,8 +1318,8 @@ STRINGS = {
         "es": "Grado «Pureza absoluta»",
     }),
     "settings_pure_grade_tip": ("settings", {
-        "zh-cn": "纯度为 100% 的药品与精萃咖啡可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。",
-        "en-us": "Medicine and brewed coffee at 100% purity can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}.",
+        "zh-cn": "纯度为 100% 的药品与咖啡可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。",
+        "en-us": "Medicine and coffee at 100% purity can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}.",
         "fr": "Les médicaments et le café purs à 100 % peuvent obtenir le grade « Pureté absolue » (+250 % de valeur, article de luxe). Depuis le menu principal : au chargement ; en partie, nécessite {0}.",
         "de": "Medikamente und Kaffee mit 100 % Reinheit können den Grad „Absolut rein“ erhalten (+250 % Wert, Luxus-Tag). Im Hauptmenü beim Laden wirksam; im Spiel erfordert dies {0}.",
         "ja": "純度100%の薬品とコーヒーが「至純級」（価値+250%、贅沢品タグ）になります。メインメニュー変更はロード時反映、ゲーム内変更は{0}が必要です。",
@@ -1292,7 +1358,7 @@ STRINGS = {
         "es": "Recipientes de agua multifiltro",
     }),
     "settings_filter_containers_tip": ("settings", {
-        "zh-cn": "为桶装水（2 槽）和储水罐（3 槽）增加滤水器槽位，接水或倒水时依次过滤。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+        "zh-cn": "为水桶（2 槽）和储水罐（3 槽）增加滤水器槽位，接水或倒水时依次过滤。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
         "en-us": "Adds filter slots to the Jug of Water (2) and Water Tank (3) for chained filtration when filling or pouring. {0} Main menu changes apply on load; in-game changes require {1}.",
         "fr": "Ajoute des emplacements de filtre au Bidon d'eau (2) et au Réservoir d'eau (3) pour une filtration en série. {0} Menu principal : au chargement ; en partie, nécessite {1}.",
         "de": "Fügt dem Krug Wasser (2) und dem Wassertank (3) Filterplätze für gestaffelte Filterung hinzu. {0} Hauptmenü: beim Laden; im Spiel erfordert dies {1}.",
@@ -1392,14 +1458,14 @@ STRINGS = {
         "es": "Optimización",
     }),
     "settings_double_click_tip": ("settings", {
-        "zh-cn": "双击密封包时打开包装，还是取出全部物品。",
-        "en-us": "Whether double-clicking a sealed pack opens it or takes out all its items.",
-        "fr": "Le double-clic sur un colis scellé l’ouvre ou en retire tout.",
-        "de": "Ob ein Doppelklick ein versiegeltes Paket öffnet oder alles entnimmt.",
-        "ja": "密封パックをダブルクリックしたときに開くか、すべて取り出すかを選びます。",
-        "pl": "Czy dwuklik zapieczętowanej paczki ją otwiera, czy wyjmuje wszystko.",
-        "ru": "Открывает ли двойной щелчок запечатанную упаковку или достаёт всё содержимое.",
-        "es": "Si el doble clic en un paquete sellado lo abre o lo saca todo.",
+        "zh-cn": "双击包装时打开，还是取出全部物品。",
+        "en-us": "Whether double-clicking a pack opens it or takes out all its items.",
+        "fr": "Le double-clic sur un colis l’ouvre ou en retire tout.",
+        "de": "Ob ein Doppelklick ein Paket öffnet oder alles entnimmt.",
+        "ja": "パックをダブルクリックしたときに開くか、すべて取り出すかを選びます。",
+        "pl": "Czy dwuklik paczki ją otwiera, czy wyjmuje wszystko.",
+        "ru": "Открывает ли двойной щелчок упаковку или достаёт всё содержимое.",
+        "es": "Si el doble clic en un paquete lo abre o lo saca todo.",
     }),
     "settings_discard_empty_label": ("settings", {
         "zh-cn": "取空后销毁包装",
@@ -1432,14 +1498,14 @@ STRINGS = {
         "es": "Insignia de cantidad en paquetes",
     }),
     "settings_pack_badge_tip": ("settings", {
-        "zh-cn": "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变青绿。立即生效。",
-        "en-us": "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn teal. Applies immediately.",
-        "fr": "Affiche le nombre restant en bas à droite. Fond orange dès 90 % pour les lots en grille, vert turquoise pour tout paquet plein. Effet immédiat.",
-        "de": "Zeigt die Restmenge unten rechts. Rasterpakete werden ab 90 % orange, volle Pakete türkisgrün. Gilt sofort.",
-        "ja": "右下に残り個数を表示。マス詰めは90%以上でオレンジ、満杯のパックは青緑になります。即時反映。",
-        "pl": "Pokazuje liczbę sztuk w prawym dolnym rogu. Od 90% zajętych pól tło jest pomarańczowe, a pełne paczki mają turkusowe tło. Działa od razu.",
-        "ru": "Показывает количество справа внизу. От 90% занятых ячеек фон оранжевый, у полных упаковок — бирюзовый. Действует сразу.",
-        "es": "Muestra la cantidad abajo a la derecha. Fondo naranja al ocupar el 90 % de las casillas y turquesa al llenar cualquier paquete. Efecto inmediato.",
+        "zh-cn": "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变绿。立即生效。",
+        "en-us": "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn green. Applies immediately.",
+        "fr": "Affiche le nombre restant en bas à droite. Fond orange dès 90 % pour les lots en grille, vert pour tout paquet plein. Effet immédiat.",
+        "de": "Zeigt die Restmenge unten rechts. Rasterpakete werden ab 90 % orange, volle Pakete grün. Gilt sofort.",
+        "ja": "右下に残り個数を表示。マス詰めは90%以上でオレンジ、満杯のパックは緑になります。即時反映。",
+        "pl": "Pokazuje liczbę sztuk w prawym dolnym rogu. Od 90% zajętych pól tło jest pomarańczowe, a pełne paczki mają zielone tło. Działa od razu.",
+        "ru": "Показывает количество справа внизу. От 90% занятых ячеек фон оранжевый, у полных упаковок — зелёный. Действует сразу.",
+        "es": "Muestra la cantidad abajo a la derecha. Fondo naranja al ocupar el 90 % de las casillas y verde al llenar cualquier paquete. Efecto inmediato.",
     }),
     "settings_hardcore_packing_label": ("settings", {
         "zh-cn": "打包机硬核模式",
@@ -1452,7 +1518,7 @@ STRINGS = {
         "es": "Empaquetado hardcore",
     }),
     "settings_hardcore_packing_tip": ("settings", {
-        "zh-cn": "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+        "zh-cn": "打包机售价 550，每包耗电 2 点，「投料」和「成品」从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
         "en-us": "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. {0} Main menu changes apply on load; in-game changes require {1}.",
         "fr": "La machine coûte 550, consomme 2 d'énergie par colis et démarre en grilles 6×6 (extensibles avec des lingots de métal). {0} Menu principal : au chargement ; en partie, nécessite {1}.",
         "de": "Die Maschine kostet 550, verbraucht 2 Energie pro Paket und startet mit 6×6-Rastern (mit Metallbarren erweiterbar). {0} Hauptmenü: beim Laden; im Spiel erfordert dies {1}.",
@@ -1462,24 +1528,24 @@ STRINGS = {
         "es": "La máquina cuesta 550, usa 2 de energía por paquete y empieza con cuadrículas de 6×6 (ampliables con lingotes de metal). {0} En el menú principal aplica al cargar; en partida requiere {1}.",
     }),
     "settings_packed_chem_label": ("settings", {
-        "zh-cn": "化学压制机整包配方",
+        "zh-cn": "化学制剂成型机整包配方",
         "en-us": "Chem Finisher Pack Recipes",
         "fr": "Recettes de lots (poste de finition)",
-        "de": "Konfektionsmodul-Paketrezepte",
+        "de": "Paketrezepte (Chemikalien-Konfektionsmodul)",
         "ja": "化学フィニッシャーのパックレシピ",
         "pl": "Receptury paczek (wykańczacz chemiczny)",
-        "ru": "Рецепты упаковок (упаковщик химпродукции)",
+        "ru": "Рецепты упаковок (упаковщик химической продукции)",
         "es": "Recetas de paquetes (estación de acabado)",
     }),
     "settings_packed_chem_tip": ("settings", {
-        "zh-cn": "开启后，可用「工坊制作」压制整包。关闭期间暂停已选整包，重新开启后恢复该选择。应用后立即生效。",
-        "en-us": "Enables pack recipes on Workshop Craft. Turning it off pauses selected packs until re-enabled. Changes apply immediately.",
-        "fr": "Active les recettes de lots sur le bouton Atelier. Désactiver met en pause le lot sélectionné jusqu'à réactivation. Effet immédiat.",
-        "de": "Aktiviert Paketrezepte über den Werkstatt-Button. Beim Ausschalten pausieren gewählte Pakete bis zur Reaktivierung. Sofort wirksam.",
-        "ja": "「工房製作」でパックレシピを使用できるようにします。オフの間は選択中のパックを一時停止し、再オンで復元します。即時反映。",
-        "pl": "Włącza receptury paczek na przycisku Warsztat. Wyłączenie wstrzymuje wybraną paczkę do czasu ponownego włączenia. Działa natychmiast.",
-        "ru": "Включает рецепты упаковок на кнопке «Мастерская». При отключении выбранная упаковка ставится на паузу. Действует сразу.",
-        "es": "Activa recetas de paquetes en el botón Taller. Al desactivarlo pausa el paquete seleccionado hasta volver a activarlo. Aplica de inmediato.",
+        "zh-cn": "在「工坊配方」中加入整瓶药片、药粉和联装注射器。关闭期间暂停已选整包，重新开启后恢复该选择。应用后立即生效。",
+        "en-us": "Adds pill bottles, powder bottles and injector packs to Workshop Recipe. Turning it off pauses selected packs until re-enabled. Changes apply immediately.",
+        "fr": "Ajoute flacons de pilules, de poudre et lots de seringues à la Recette d'atelier. Désactiver met en pause le lot sélectionné jusqu'à réactivation. Effet immédiat.",
+        "de": "Fügt dem Werkstatt-Rezept Pillen-, Pulver- und Injektorpakete hinzu. Beim Ausschalten pausieren gewählte Pakete bis zur Reaktivierung. Sofort wirksam.",
+        "ja": "「工房レシピ」に錠剤瓶・粉末瓶・注射器パックを追加します。オフの間は選択中のパックを一時停止し、再オンで復元します。即時反映。",
+        "pl": "Dodaje do Receptury warsztatu paczki tabletek, proszku i strzykawek. Wyłączenie wstrzymuje wybraną paczkę do czasu ponownego włączenia. Działa natychmiast.",
+        "ru": "Добавляет в «Рецепт мастерской» фасовку таблеток, порошков и шприцов. При отключении выбранная упаковка ставится на паузу. Действует сразу.",
+        "es": "Añade a la Receta del taller paquetes de píldoras, polvo e inyectores. Al desactivarlo pausa el paquete seleccionado hasta volver a activarlo. Aplica de inmediato.",
     }),
     "settings_tooltip_cache_label": ("settings", {
         "zh-cn": "容器悬停估价",
@@ -1526,6 +1592,13 @@ STRINGS = {
 # Official-aligned pack names for all 70 active recipes in packaging.tsv
 # Keyed by output_id (resolved from TSV: col[9] or f"artisan_workshop_{input}_pack")
 PACK_NAMES = {
+    "artisan_workshop_flashbang_grenade_pack": {"zh-cn": "闪光弹帆布袋", "en-us": "Flashbang Bag", "fr": "Sac de grenades flash", "de": "Blendgranatentasche", "ja": "閃光弾用帆布袋", "pl": "Torba na granaty błyskowe", "ru": "Сумка для светошумовых гранат", "es": "Bolsa de granadas cegadoras"},
+    "artisan_workshop_smoke_grenade_pack": {"zh-cn": "烟雾弹帆布袋", "en-us": "Smoke Grenade Bag", "fr": "Sac de grenades fumigènes", "de": "Rauchgranatentasche", "ja": "煙幕弾用帆布袋", "pl": "Torba na granaty dymne", "ru": "Сумка для дымовых гранат", "es": "Bolsa de granadas de humo"},
+    "artisan_workshop_printed_gun_pack": {"zh-cn": "“解放者”卡头袋", "en-us": "Liberator Pouch", "fr": "Étui Liberator", "de": "Liberator-Hülle", "ja": "リベレーター用袋", "pl": "Pokrowiec na Liberatora", "ru": "Пакет для «Освободителя»", "es": "Funda del Liberator"},
+    "artisan_workshop_glock_receiver_pack": {"zh-cn": "子午线防震手枪箱", "en-us": "Meridian Pistol Case", "fr": "Mallette pour pistolet Meridian", "de": "Meridian-Pistolenkoffer", "ja": "メリディアン製耐衝撃ピストルケース", "pl": "Walizka na pistolet Meridian", "ru": "Кейс для пистолета Meridian", "es": "Maletín para pistola Meridian"},
+    "artisan_workshop_smg_pack": {"zh-cn": "子午线防震大型枪械箱", "en-us": "Large Meridian Gun Case", "fr": "Grande mallette Meridian", "de": "Großer Meridian-Waffenkoffer", "ja": "メリディアン製大型耐衝撃ガンケース", "pl": "Duża walizka na broń Meridian", "ru": "Большой оружейный кейс Meridian", "es": "Maletín grande para armas Meridian"},
+    "artisan_workshop_revolver_pack": {"zh-cn": "复古皮革手枪箱", "en-us": "Vintage Leather Revolver Case", "fr": "Étui en cuir rétro", "de": "Vintage-Lederkoffer für Revolver", "ja": "レトロな革製リボルバーケース", "pl": "Skórzany futerał na rewolwer retro", "ru": "Винтажный кожаный футляр для револьвера", "es": "Estuche de cuero clásico para revólver"},
+    "artisan_workshop_handmade_pistol_pack": {"zh-cn": "自制帆布手枪袋", "en-us": "Handmade Canvas Pistol Bag", "fr": "Sac à pistolet en toile fait main", "de": "Handgenähte Segeltuchtasche für Pistolen", "ja": "手製の帆布ピストル袋", "pl": "Domowa płócienna torba na pistolety", "ru": "Самодельная холщовая сумка для пистолетов", "es": "Bolsa artesanal de lona para pistolas"},
     "artisan_workshop_pack_condom_pack": {
         "zh-cn": "盒装瑞克斯避孕套", "en-us": "Box of Rex Condoms",
         "fr": "Boîte de préservatifs Rex", "de": "Schachtel Rex-Kondome",
@@ -1693,9 +1766,9 @@ PACK_NAMES = {
         "ru": "Коробка нелетальных патронов 22 SR", "es": "Caja de munición no letal 22 SR",
     },
     "artisan_workshop_yellow_crystal_slag_pack": {
-        "zh-cn": "袋装黄晶矿渣", "en-us": "Bag of Yellow Crystal Slag", "fr": "Sac de scories de cristal jaune",
-        "de": "Beutel mit Gelbkristallschlacke", "ja": "黄晶スラグの袋詰め", "pl": "Worek żużlu z żółtych kryształów",
-        "ru": "Мешок шлака жёлтых кристаллов", "es": "Saco de escoria de cristal amarillo",
+        "zh-cn": "袋装黄晶炉渣", "en-us": "Bag of Yellow Crystal Slag", "fr": "Sac de scories à cristaux jaunes",
+        "de": "Beutel mit Gelbkristallschlacke", "ja": "黄晶スラグの袋詰め", "pl": "Worek żółtokrystalicznego żużla",
+        "ru": "Мешок жёлтокристаллического шлака", "es": "Saco de escoria de cristal amarillo",
     },
     "artisan_workshop_junk_pack": {
         "zh-cn": "垃圾堆", "en-us": "Pile of Junk", "fr": "Tas de rebuts",
@@ -2182,7 +2255,7 @@ PACK_NAMES = {
         "ru": "Упаковка супер-дрожжей", "es": "Paquete de superlevadura",
     },
     "artisan_workshop_wine_yeast_pack": {
-        "zh-cn": "普通酵母包", "en-us": "Pack of Yeast", "fr": "Lot de levure",
+        "zh-cn": "酵母包", "en-us": "Pack of Yeast", "fr": "Lot de levure",
         "de": "Packung Hefe", "ja": "酵母パック", "pl": "Paczka drożdży",
         "ru": "Упаковка дрожжей", "es": "Paquete de levadura",
     },
@@ -2201,7 +2274,7 @@ PACK_NAMES = {
         "de": "Beutel Kaumwolle", "ja": "ワタの繊維袋", "pl": "Worek włókna z baxełny",
         "ru": "Мешок коттонового волокна", "es": "Bolsa de fibra de alkotón",
     },
-    "artisan_workshop_hydroreed_filter_grid_pack": {
+    "artisan_workshop_hydroreed_filter_pack": {
         "zh-cn": "一捆芦苇滤芯", "en-us": "Bundle of Hydroreed Filters", "fr": "Botte de filtres en hydroseau",
         "de": "Bündel Hydroschilffilter", "ja": "ろ過ハイドロリードの束", "pl": "Wiązka filtrów hydrotrzcinowych",
         "ru": "Связка фильтров из гидротростника", "es": "Haz de filtros de hidrojuncos",

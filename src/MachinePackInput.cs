@@ -9,7 +9,15 @@ namespace ArtisanWorkshop
         private readonly SealedPacks.SealedPayload payload;
         private bool changed;
 
-        internal IReadOnlyList<SealedPacks.SealedEntry> Entries => payload.Entries;
+        // What a machine may use. A record whose item's mod is not loaded stays in the pack.
+        internal IEnumerable<SealedPacks.SealedEntry> Entries
+        {
+            get
+            {
+                foreach (var entry in payload.Entries)
+                    if (SealedPacks.IsLoaded(entry)) yield return entry;
+            }
+        }
 
         private MachinePackInput(GameItem pack, SealedPacks.SealedPayload payload)
         {
@@ -76,8 +84,8 @@ namespace ArtisanWorkshop
         {
             if (remaining > 0 && entry.Quantity == 1)
             {
+                Edit();
                 entry.UnitCount = remaining;
-                changed = true;
                 return;
             }
             Consume(entry, 1);
@@ -97,7 +105,15 @@ namespace ArtisanWorkshop
         internal void Consume(SealedPacks.SealedEntry entry, int count)
         {
             if (count <= 0) return;
+            Edit();
             payload.SetQuantity(entry, entry.Quantity - count);
+        }
+
+        // This is the pack's cached record. Until Finish writes it, the pack still holds the old one, so the cache
+        // lets go of it: if Finish never comes, the pack is read again from its tag.
+        private void Edit()
+        {
+            if (!changed) SealedPacks.ForgetCachedPayload(pack);
             changed = true;
         }
 

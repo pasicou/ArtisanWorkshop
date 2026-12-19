@@ -264,7 +264,7 @@
     },
     {
       "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
-      "text": "袋装黄晶矿渣"
+      "text": "袋装黄晶炉渣"
     },
     {
       "key": "pack.artisan_workshop_junk_pack",
@@ -273,6 +273,34 @@
     {
       "key": "pack.artisan_workshop_common_medical_pack",
       "text": "专业医疗用品（普通）"
+    },
+    {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "闪光弹帆布袋"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "烟雾弹帆布袋"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "“解放者”卡头袋"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "子午线防震手枪箱"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "子午线防震大型枪械箱"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "复古皮革手枪箱"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "自制帆布手枪袋"
     },
     {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
@@ -380,7 +408,7 @@
     },
     {
       "key": "pack.artisan_workshop_wine_yeast_pack",
-      "text": "普通酵母包"
+      "text": "酵母包"
     },
     {
       "key": "pack.artisan_workshop_nutrifruit_grid_pack",
@@ -395,7 +423,7 @@
       "text": "一袋韧绵"
     },
     {
-      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "key": "pack.artisan_workshop_hydroreed_filter_pack",
       "text": "一捆芦苇滤芯"
     },
     {
