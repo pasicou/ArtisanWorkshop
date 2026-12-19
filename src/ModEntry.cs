@@ -16,6 +16,7 @@ namespace ArtisanWorkshop
         private const string FilamentSpoolPatchId = Id + ".filament_spool";
         private const string WithdrawalPatchId = Id + ".withdrawal";
         private const string BatchDestroyPatchId = Id + ".batch_destroy_validate";
+        private const string MachineRestorePatchId = Id + ".machine_restore";
         internal static bool Enabled { get; private set; }
         // The game disables every mod while it closes, one after another, with the others'
         // patches already half removed. Work that only tidies the screen is skipped then.
@@ -34,6 +35,7 @@ namespace ArtisanWorkshop
             InstallStartupPatch("settings order", OptionOrderPatchId, OptionsOrderPatch.Install);
             InstallStartupPatch("settings text", OptionTextPatchId, OptionsTextPatch.Install);
             InstallStartupPatch("feedback menu", FeedbackPatchId, WorkshopDiagnostics.InstallMenu);
+            InstallStartupPatch("packing machine restore", MachineRestorePatchId, PackagingMachine.InstallRestore);
             InstallStartupPatch("hardcore packing battery", HardcoreBatteryPatchId, PackagingMachine.InstallHardcoreBattery);
             InstallStartupPatch("hardcore packing upgrades", HardcoreUpgradePatchId, PackagingMachine.InstallHardcoreUpgrades);
             InstallStartupPatch("sealed withdrawal input", WithdrawalPatchId, SealedPacks.InstallWithdrawal);
@@ -94,6 +96,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("settings order patch", () => Unpatch(OptionOrderPatchId));
             WorkshopDiagnostics.Cleanup("settings text patch", () => Unpatch(OptionTextPatchId));
             WorkshopDiagnostics.Cleanup("feedback menu patch", () => Unpatch(FeedbackPatchId));
+            WorkshopDiagnostics.Cleanup("packing machine restore patch", () => Unpatch(MachineRestorePatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing battery patch", () => Unpatch(HardcoreBatteryPatchId));
             WorkshopDiagnostics.Cleanup("filament spool upgrades", () => Unpatch(FilamentSpoolPatchId));
             WorkshopDiagnostics.Cleanup("hardcore packing upgrade patches", () => Unpatch(HardcoreUpgradePatchId));
