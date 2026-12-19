@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 namespace ArtisanWorkshop
 {
@@ -36,7 +35,7 @@ namespace ArtisanWorkshop
             pack.canActivateSlotItemFunc = (item, _, __) => RestrictedChemicalPack.CanUnpack(item);
             pack.mayActivateSlotItemFunc = (item, _, __) => RestrictedChemicalPack.CanUnpack(item);
             pack.onActivateSlotItemFunc = (item, _, __) =>
-                RestrictedChemicalPack.ConfirmOrUnpack(item, () => RestrictedChemicalPack.UnpackBottles(item, CreateBottles));
+                RestrictedChemicalPack.ConfirmOrUnpack(item, () => ChemicalSupplies.Unpack(item, InputId, InputCount));
             return pack;
         }
 
@@ -59,15 +58,5 @@ namespace ArtisanWorkshop
         internal static GameItem CreateCultureBottle() => RestrictedChemicalPack.CreateBottle(
             CultureId, "large_catalytic_culture_bottle", "med_bottle_catalytic_culture", 1000, 12,
             Loc.Get("item_large_catalytic_culture_bottle_name", "大号催化菌种瓶", "Large Catalytic Culture Bottle"));
-
-        private static bool CreateBottles(List<GameItem> bottles) =>
-            RestrictedChemicalPack.TryAddFilledBottle(bottles, "large_bottled_water", PreBuildChemHelper.CreateMiniAlcoholBottle,
-                Loc.Get("item_large_alcohol_bottle_name", "一大瓶酒精", "Large Alcohol Bottle")) &&
-            RestrictedChemicalPack.TryAddFilledBottle(bottles, AcidId, PreBuildChemHelper.CreateAcidBottle) &&
-            RestrictedChemicalPack.TryAddFilledBottle(bottles, BaseId, PreBuildChemHelper.CreateBaseBottle) &&
-            RestrictedChemicalPack.TryAddFilledBottle(bottles, LipobondId, PreBuildChemHelper.CreateLipobondAgentBottle) &&
-            (!HasAdditionalBottles ||
-                (RestrictedChemicalPack.TryAddFilledBottle(bottles, SulfurId, SulfurFactory) &&
-                 RestrictedChemicalPack.TryAddFilledBottle(bottles, CultureId, CultureFactory)));
     }
 }
