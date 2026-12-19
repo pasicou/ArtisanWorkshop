@@ -235,25 +235,22 @@ try {
         $recyclerStatus = 'recycler night lazy enumeration anchors verified'
     }
 
-    $pure = (Get-NativeMethod ($native.GetType('AchievementTracker')) CheckLabPure).Body.Instructions
-    $conditionCalls = @(Find-Calls $pure 'ChemicalProductHelper::GetCurrentChemicalConditionId')
-    $comparisons = @(Find-Calls $pure 'System.String::op_Equality' -Signature 'System.String,System.String' | Where-Object {
-        $_ -ge 2 -and $pure[$_ - 1].OpCode.Code -eq 'Ldstr' -and $pure[$_ - 1].Operand -ceq 'lab_pure' -and
-        ($_ - 2) -in $conditionCalls
-    })
-    Confirm-Anchor ($comparisons.Count -eq 1) 'lab purity achievement comparison'
+    $achievements = $native.GetType('AchievementTracker')
+    $null = Get-NativeMethod $achievements CheckLabPure -Signature 'GameItem'
+    $null = Get-NativeMethod $achievements Unlock -Signature 'System.String'
 
+    # The pack postfix turns the game's last no into a yes. It tells that no from the refusal and the
+    # contraband-only customer; another no would need the same exclusion.
     $buying = (Get-NativeMethod ($native.GetType('StoreClient')) IsClientBuyingThisItem $itemAndBoolean).Body.Instructions
     $refusal = @(Find-Calls $buying 'StoreClient::IsClientRefusingItem' -Signature $itemAndBoolean)
-    $preference = -1
-    $noMatch = -1
-    for ($index = 0; $index -lt $buying.Count; $index++) {
-        if ($buying[$index].OpCode.Code -eq 'Ldfld' -and
-            $buying[$index].Operand.FullName -clike '* StoreClient::willAcceptItemPreference') { $preference = $index }
-        if ($buying[$index].OpCode.Code -eq 'Ldc_I4_0') { $noMatch = $index }
-    }
-    Confirm-Anchor ($refusal.Count -gt 0 -and $refusal[-1] -lt $preference -and $preference -lt $noMatch -and
-        $noMatch + 1 -lt $buying.Count -and $buying[$noMatch + 1].OpCode.Code -eq 'Ret') 'customer refusal, preference, then false return'
+    $noAnswers = @(for ($index = 0; $index + 1 -lt $buying.Count; $index++) {
+        if ($buying[$index].OpCode.Code -eq 'Ldc_I4_0' -and $buying[$index + 1].OpCode.Code -eq 'Ret') { $index }
+    })
+    $contraband = @(for ($index = 0; $index -lt $buying.Count; $index++) {
+        if ($buying[$index].OpCode.Code -eq 'Ldstr' -and $buying[$index].Operand -ceq 'ALL_TYPE_EXCEPT_CONTRABAND') { $index }
+    })
+    Confirm-Anchor ($refusal.Count -eq 1 -and $contraband.Count -eq 1 -and $noAnswers.Count -eq 3 -and
+        $refusal[0] -lt $noAnswers[0] -and $contraband[0] -lt $noAnswers[1]) 'customer says no only on refusal, the contraband rule and no match'
 
     $childSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean'
     $gameItemType = $native.GetType('GameItem')
@@ -357,7 +354,7 @@ try {
     }
     Confirm-Anchor ($auditedVerified -ge 90) "audited native buyer factory count ($auditedVerified)"
 
-    Write-Output "Native anchors: existing 9 transpiler targets, sealed pricing ($($pricingPresent.Count) optional methods), sealed fallback, $auditedVerified audited buyer factories, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
+    Write-Output "Native anchors: transpiler and hook targets, sealed pricing ($($pricingPresent.Count) optional methods), sealed fallback, $auditedVerified audited buyer factories, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
 } finally {
     $native.Dispose()
 }

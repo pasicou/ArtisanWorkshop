@@ -16,6 +16,8 @@ namespace ArtisanWorkshop
         internal const string SealedSuffix = "_sealed";
         private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
         private const string PatchId = ModEntry.Id + ".sealed_packs";
+        private const string NestedValuePatchId = ModEntry.Id + ".sealed_nested_value";
+        private static bool nestedValueInstalled;
 
         private static readonly HashSet<string> TransientTagExclusions = new HashSet<string>(StringComparer.Ordinal)
         {
@@ -236,10 +238,6 @@ namespace ArtisanWorkshop
                 patches.Patch(
                     AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.MayModGun), new[] { typeof(GameItem) }),
                     postfix: Hook(nameof(CheckPackedGun)));
-                patches.Patch(
-                    AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
-                        new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
-                    transpiler: Hook(nameof(ValueNestedSealedContents)));
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetItemMiscValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
@@ -465,6 +463,8 @@ namespace ArtisanWorkshop
             count = payload.TotalItemCount();
             return true;
         }
+
+        internal static void ForgetCachedPayload(GameItem pack) => PayloadCache.Remove(pack);
 
         // Changes a pack's record entry by entry: change says whether it changed the entry, and
         // a changed record is then written. Returns whether it was.
@@ -932,15 +932,11 @@ namespace ArtisanWorkshop
             {
                 if (entry.ExactState && item.GetType().FullName != (entry.ItemClass ?? typeof(GameItemElement).FullName))
                     throw new InvalidOperationException("Sealed item factory type changed: " + entry.Identifier);
-                // The native roe factory starts unfertilized. Set its use callbacks before restoring the saved age and shape.
-                if (item.IsTag("FISH_ROE_TAG") && entry.HasTag("FISH_FERTILIZED_TAG"))
-                    AquacultureHelper.SetFertilized(item);
                 RestoreEntryState(item, entry);
                 RestoreDescendants(item, entry, isOwned);
-                // WineHelper.InitWineBottle installs the native load callback that closes the
-                // fermenter window and restores drinking for a finished bottle.
-                if (entry.Identifier == "wine_bottle" && WineHelper.IsFinishedWine(item))
-                    item.onLoaded?.Invoke(item);
+                // As the game does for every item it loads: a factory's load callback redoes from the restored tags
+                // what they do not hold themselves (fertilized roe, finished wine, tainted fish, cooked noodles).
+                item.onLoaded?.Invoke(item);
                 PackagingRecipe.ClearEmptyShellMetadata(item);
                 restored = true;
                 return item;
@@ -1408,6 +1404,25 @@ namespace ArtisanWorkshop
         {
             if (IsRegisteredSealedId(__instance.identifier))
                 contrabandMarkupPacks.Remove(__instance);
+        }
+
+        // Apart from the other sealed patches: if the game's child valuation changes, a pack inside a container is
+        // valued with its own customer modifiers (AddSealedOwnValue) and everything else keeps working.
+        internal static void InstallNestedValue()
+        {
+            if (nestedValueInstalled) return;
+            ModEntry.ApplyPatchGroup("sealed nested value", NestedValuePatchId, patches => patches.Patch(
+                AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
+                    new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
+                transpiler: Hook(nameof(ValueNestedSealedContents))));
+            nestedValueInstalled = true;
+        }
+
+        internal static void UninstallNestedValue()
+        {
+            if (!nestedValueInstalled) return;
+            ModEntry.Unpatch(NestedValuePatchId);
+            nestedValueInstalled = false;
         }
 
         private static IEnumerable<CodeInstruction> ValueNestedSealedContents(IEnumerable<CodeInstruction> instructions)
@@ -1947,7 +1962,9 @@ namespace ArtisanWorkshop
 
         private static void InspectSealedPackOnPlace(GameItem targetItem)
         {
-            if (!ModEntry.Enabled || targetItem == null || LockHelper.IsCurrentlyLocked(targetItem)) return;
+            // A pinned item is not for sale: the game inspects nothing on it (PlacedItemForSelling).
+            if (!ModEntry.Enabled || targetItem == null || ItemPinHelper.IsPinned(targetItem) ||
+                LockHelper.IsCurrentlyLocked(targetItem)) return;
             StoreClient client = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
             if (client?.canClientExposeFeature != null && TryGetPayload(targetItem, out var payload) &&
                 payload.TotalItemCount() > 0 && client.IsClientBuyingThisItem(targetItem))

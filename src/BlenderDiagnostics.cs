@@ -299,6 +299,7 @@ namespace ArtisanWorkshop
 
         internal static void Reset()
         {
+            Uninstall();
             InputHistory.Clear();
             StartHistory.Clear();
             OutsideHistory.Clear();
@@ -307,6 +308,8 @@ namespace ArtisanWorkshop
 
         internal static void AppendReport(StringBuilder report)
         {
+            if (!installed)
+                report.AppendLine("Blender starts are recorded after 'Record next night's inventory', with drug recipes on.");
             report.AppendLine("Recent yeast input checks (filter checks can occur before dropping):");
             if (InputHistory.Count == 0) report.AppendLine("(none observed)");
             foreach (string entry in InputHistory) report.AppendLine(entry);

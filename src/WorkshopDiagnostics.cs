@@ -302,8 +302,10 @@ namespace ArtisanWorkshop
                 CustomUIElement captureButton = null;
                 builder.AddButton(Loc.Get("diagnostics_record_night", "记录下一夜库存", "Record next night's inventory"), () =>
                 {
-                    if (NightInventoryDiagnostics.Arm())
-                        captureButton.SetText(queuedText).SetInteractable(false);
+                    if (!NightInventoryDiagnostics.Arm()) return;
+                    // Its patches sit on every blend and machine button, so they wait for this request too.
+                    Initialize("blender diagnostics patches", BlenderDiagnostics.Install, Options.DrugRecipesActive);
+                    captureButton.SetText(queuedText).SetInteractable(false);
                 });
                 captureButton = builder.Last;
                 if (NightInventoryDiagnostics.IsArmed)

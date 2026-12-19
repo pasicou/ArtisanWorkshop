@@ -84,8 +84,8 @@ namespace ArtisanWorkshop
         {
             if (remaining > 0 && entry.Quantity == 1)
             {
+                Edit();
                 entry.UnitCount = remaining;
-                changed = true;
                 return;
             }
             Consume(entry, 1);
@@ -105,7 +105,15 @@ namespace ArtisanWorkshop
         internal void Consume(SealedPacks.SealedEntry entry, int count)
         {
             if (count <= 0) return;
+            Edit();
             payload.SetQuantity(entry, entry.Quantity - count);
+        }
+
+        // This is the pack's cached record. Until Finish writes it, the pack still holds the old one, so the cache
+        // lets go of it: if Finish never comes, the pack is read again from its tag.
+        private void Edit()
+        {
+            if (!changed) SealedPacks.ForgetCachedPayload(pack);
             changed = true;
         }
 
