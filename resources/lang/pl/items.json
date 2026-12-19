@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Zapieczętowana paczka. Otwórz, aby wyjmować i dokładać przedmioty."
+      "text": "Otwórz, aby wyjmować i dokładać przedmioty."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -39,8 +39,12 @@
       "text": "Kawa"
     },
     {
+      "key": "item_coffee_desc",
+      "text": "Z wody i kofeiny w proporcji 5:3. Klasa zależy od czystości."
+    },
+    {
       "key": "item_self_cleaning_filter_desc",
-      "text": "Z 6 zaawansowanych filtrów. Trwałość i regeneracja na cykl po zamontowaniu ×9. Nie można rozdzielić."
+      "text": "Z 6 zaawansowanych filtrów. Trwałość i regeneracja na cykl po zamontowaniu ×9. Nie można rozłożyć."
     },
     {
       "key": "item_large_water_filter_name",
@@ -48,7 +52,7 @@
     },
     {
       "key": "item_large_water_filter_desc",
-      "text": "Złożony z 6 filtrów do wody, ma 9x większą wytrzymałość maksymalną. Nie można rozpakować."
+      "text": "Złożony z 6 filtrów do wody, ma 9x większą wytrzymałość maksymalną. Nie można rozłożyć."
     },
     {
       "key": "item_common_chem_pack_name",

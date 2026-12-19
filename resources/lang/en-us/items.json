@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Sealed pack. Open to take out or add items."
+      "text": "Open to take out or add items."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -37,6 +37,10 @@
     {
       "key": "item_coffee_name",
       "text": "Coffee"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "Made from water and caffeine at 5:3. Graded by purity."
     },
     {
       "key": "item_self_cleaning_filter_desc",

@@ -52,7 +52,7 @@
     },
     {
       "key": "tooltip_sealed_missing",
-      "text": "Z tej zapieczętowanej paczki nie można odzyskać zawartości."
+      "text": "Ta paczka jest pusta."
     },
     {
       "key": "tooltip_sealed_kept",
@@ -88,7 +88,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "Nowe paczki wymagają liczby sztuk z receptury.\nMieszane paczki siatkowe muszą zająć co najmniej 90% pól,\na zapieczętowane paczki jednego rozmiaru wszystkie pola."
+      "text": "Nowe paczki wymagają liczby sztuk z receptury.\nMieszane paczki siatkowe muszą zająć co najmniej 90% pól,\na paczki jednego rozmiaru wszystkie pola."
     },
     {
       "key": "machine_block_packaged_input",
@@ -104,15 +104,11 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Uzupełnia zapieczętowane paczki siatkowe\ntylko przedmiotami tego samego rodzaju i rozmiaru.\nGdy nie ma pasującej paczki, pakuje osobno według rozmiaru."
+      "text": "Uzupełnia paczki siatkowe\ntylko przedmiotami tego samego rodzaju i rozmiaru.\nGdy nie ma pasującej paczki, pakuje osobno według rozmiaru."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Zaktualizowano pakowanie\n\nDwa dawne rodzaje paczek połączono i działają teraz tak samo. Domyślnie dwuklik paczki albo „Otwórz” w menu kontekstowym pozwala wyjmować i dokładać przedmioty, jak w skrzynce. Paczkę można też uzupełnić, upuszczając na nią przedmioty pasujące do receptury.\n\n„Aktywuj” wyjmuje jedną sztukę. „Rozładuj” wyjmuje wszystko, co mieści się w ekwipunku, a reszta zostaje w paczce. Działanie dwukliku wybierzesz w ustawieniu „Dwuklik paczki”."
-    },
-    {
-      "key": "machine_packaging_change_reason",
-      "text": "Zapieczętowane paczki warsztatu przypominają nowe sprasowane przedmioty z bety, dlatego ostatnio sporo się zmieniły."
+      "text": "Korzystanie z paczek\n\nDwuklik paczki albo „Otwórz” w menu kontekstowym pozwala wyjmować i dokładać przedmioty. Paczkę można też uzupełnić, upuszczając na nią pasujące przedmioty.\n\n„Aktywuj” wyjmuje jedną sztukę. „Rozładuj” wyjmuje wszystko, co mieści się w ekwipunku, a reszta zostaje w paczce. Działanie dwukliku zmienisz w ustawieniu „Dwuklik paczki”."
     },
     {
       "key": "machine_packaging_change_log",
@@ -157,6 +153,14 @@
     {
       "key": "ui_chem_pack_recipe_name",
       "text": "{0} (Paczka x{1})"
+    },
+    {
+      "key": "ui_coffee_ratio",
+      "text": "{0}:{1} = 5:3"
+    },
+    {
+      "key": "ui_coffee_missing",
+      "text": "{0} ({1})"
     },
     {
       "key": "ui_lethal_suffix",

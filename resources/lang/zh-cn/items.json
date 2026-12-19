@@ -8,7 +8,7 @@
     },
     {
       "key": "item_hydroreed_filter_pack_desc",
-      "text": "由芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。"
+      "text": "由水培芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。"
     },
     {
       "key": "item_packaging_machine_name",
@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "密封包装。打开后可取出或放入物品。"
+      "text": "打开后可取出或放入物品。"
     },
     {
       "key": "item_double_click_pack_desc",
@@ -37,6 +37,10 @@
     {
       "key": "item_coffee_name",
       "text": "咖啡"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "由水和咖啡因按 5∶3 制成，按纯度分级。"
     },
     {
       "key": "item_self_cleaning_filter_desc",

@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Paquete sellado. Ábrelo para sacar o añadir objetos."
+      "text": "Ábrelo para sacar o añadir objetos."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -39,8 +39,12 @@
       "text": "Café"
     },
     {
+      "key": "item_coffee_desc",
+      "text": "Hecho con agua y cafeína en proporción 5:3. Se clasifica por pureza."
+    },
+    {
       "key": "item_self_cleaning_filter_desc",
-      "text": "Combina 6 filtros avanzados. Durabilidad y recuperación por ciclo instalado ×9. No se puede separar."
+      "text": "Combina 6 filtros avanzados. Durabilidad y recuperación por ciclo instalado ×9. No se puede desmontar."
     },
     {
       "key": "item_large_water_filter_name",
@@ -48,7 +52,7 @@
     },
     {
       "key": "item_large_water_filter_desc",
-      "text": "Combinado de 6 filtros de agua con 9 veces la durabilidad máxima. No se puede desempaquetar."
+      "text": "Combinado de 6 filtros de agua con 9 veces la durabilidad máxima. No se puede desmontar."
     },
     {
       "key": "item_common_chem_pack_name",

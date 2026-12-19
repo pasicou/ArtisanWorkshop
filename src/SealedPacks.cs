@@ -2593,8 +2593,8 @@ namespace ArtisanWorkshop
             if (!TryGetPayload(item, out var payload) || payload.Entries.Count == 0)
             {
                 if (!IsRegisteredSealedId(item.identifier)) return;
-                builder.AddLine(Loc.Get("tooltip_sealed_missing", "这个密封包没有可恢复的内货。",
-                    "This sealed pack has no recoverable contents."),
+                builder.AddLine(Loc.Get("tooltip_sealed_missing", "包装是空的。",
+                    "This pack is empty."),
                     color: RenderHandler.ColorPalette.LightCyan);
                 return;
             }

@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Versiegeltes Paket. Öffnen, um Gegenstände zu entnehmen oder hinzuzufügen."
+      "text": "Öffnen, um Gegenstände zu entnehmen oder hinzuzufügen."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -37,6 +37,10 @@
     {
       "key": "item_coffee_name",
       "text": "Kaffee"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "Aus Wasser und Koffein im Verhältnis 5:3. Nach Reinheit eingestuft."
     },
     {
       "key": "item_self_cleaning_filter_desc",
@@ -48,7 +52,7 @@
     },
     {
       "key": "item_large_water_filter_desc",
-      "text": "Aus 6 Wasserfiltern kombiniert, mit 9-facher Maximalhaltbarkeit. Kann nicht ausgepackt werden."
+      "text": "Aus 6 Wasserfiltern kombiniert, mit 9-facher Maximalhaltbarkeit. Nicht zerlegbar."
     },
     {
       "key": "item_common_chem_pack_name",

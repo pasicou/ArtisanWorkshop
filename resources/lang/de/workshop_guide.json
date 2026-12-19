@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Später kann sie in seinem Laden auftauchen.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht bei versiegelten Paketen mit fester Stückzahl ein Stück.\n\nPakete verkaufen, öffnen oder auf passende Ziele ziehen. Reiter wechseln Kapitel, Pfeile die Seite.",
+          "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n\nPakete verkaufen oder öffnen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Pakete direkt an; Materialpakete auf die Verpackungsmaschine oder einen Reaktor ziehen. Reiter wechseln Kapitel, Pfeile die Seite.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1492,7 +1492,7 @@
         {
           "type": "text",
           "id": "qs_b3",
-          "text": "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. 6 Filter ergeben einen unteilbaren großen Filter für den Filterplatz.",
+          "text": "Je ein 3D-Druck-Filament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5; im Hardcore-Modus erst ab 18×10. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. Wasserfilter, fortschrittliche Wasserfilter, Kaumwollstoff und Hydroschilffilter werden zu nicht zerlegbaren Gegenständen.",
           "style": "body",
           "x": 39.3,
           "y": 240.0,
@@ -1547,7 +1547,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Esc → Optionen → Handwerkswerkstatt. Die Menüoptionen werden mit Übernehmen wirksam.",
+          "text": "Esc → Optionen → Handwerkswerkstatt. Mit Übernehmen wirksam, manche erst nach Neustart.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Standardmäßig öffnet ein Doppelklick ein versiegeltes Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz.",
+          "text": "Standardmäßig öffnet ein Doppelklick ein Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Ausschalten, um auch versiegelte Pakete nach Entnahme oder Verbrauch des letzten Stücks leer zu behalten.",
+          "text": "Ausschalten, um Pakete nach Entnahme oder Verbrauch des letzten Stücks leer zu behalten.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1682,7 +1682,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Leistungsoptionen",
+          "text": "Anzeige und Leistung",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Versiegelte Pakete",
+          "text": "· Paket-Mengenabzeichen (An)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Versiegelbare Rezepte ergeben immer versiegelte Pakete. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur gleiche Ware in gleicher Größe. Geeignete alte normale Pakete werden beim Laden umgewandelt.",
+          "text": "Zeigt die Restmenge unten rechts: Rasterpakete ab 90 % orange, volle Pakete türkisgrün. Teilpakete in der Ausgabe auffüllen oder passende Ware darauf ziehen.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
@@ -1931,7 +1931,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Konfektionsmodul-Paketrezepte (An)\nFügt neben Ausgabe den Werkstatt-Button für Pillen-, Pulver- und Injektorpakete hinzu.\nAusschalten pausiert Pakete, merkt sich aber die Auswahl.",
+          "text": "· Paketrezepte des Chemikalien-Konfektionsmoduls (An)\nFügt dem Werkstatt-Rezept Pillen-, Pulver- und Injektorpakete hinzu.\nAusschalten pausiert Pakete, merkt sich aber die Auswahl.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Verpackungsmaschine: Von Dr. Jackson beim 1. Besuch; sonst zufällig in seinem Laden.\n· Kaffee: Im Konfektionsmodul wählen und Werkstatt drücken. Nassmix: 5 Wasser : 3 Koffein (200 mL).\n· Großer Wasserfilter: Aus 6 Wasserfiltern (nicht trennbar); 3600 Haltbarkeit (9×), anteilig bei benutzten Filtern.\n· Schlacken-Chip & Gelbkristallschlacke (Chemie-Option nötig): Chip bei Jackson kaufen, im Schmelzofen nutzen.",
+          "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Tasse 200 mL: 125 mL Wasser, 75 mL Koffein (5:3); andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Aktivieren ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Erz Schlacke.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Erz zu Gelbkristallschlacke schmelzen.\n2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n4. Mit Kaumwollstoff filtern, verdampfen, im Konfektionsmodul pressen (0,6 mL/Pille).",
+          "text": "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Erz zu Gelbkristallschlacke schmelzen.\n2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n4. Mit Kaumwollstoff filtern, verdampfen, im Chemikalien-Konfektionsmodul pressen (0,6 mL/Pille; tödlich: 1,1 mL).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

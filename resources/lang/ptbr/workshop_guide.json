@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "O Dr. Jackson traz a Empacotadora na primeira visita. Depois ela pode aparecer na loja dele.\n\nColoque os itens na Entrada, clique em Empacotar e retire os pacotes na Saída. Desative “Saída de pacote cheio” para iniciar um pacote selado de quantidade fixa com um único item.\n\nVenda os pacotes, abra-os ou arraste-os até um alvo compatível. Use as abas para mudar de capítulo e as setas para virar a página.",
+          "text": "O Dr. Jackson traz a Empacotadora na primeira visita. Se perder, compre na loja dele depois do expediente.\n\nColoque os itens na Entrada, clique em Empacotar e retire os pacotes na Saída. Sem “Saída de pacote cheio”, basta um item.\n\nVenda ou abra os pacotes. Liquidificador, Fornalha, Impressora 3D e outras máquinas aceitam pacotes direto; arraste pacotes de materiais até a Empacotadora ou um reator. Use as abas para mudar de capítulo e as setas para virar a página.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1492,7 +1492,7 @@
         {
           "type": "text",
           "id": "qs_b3",
-          "text": "No modo normal, arraste separadamente até a máquina um filamento 3D e um lingote de pureza muito alta ou superior. Cada par acrescenta uma linha de cada lado, até 5. Para empacotar, use a Entrada.\n\nColoque pastilhas e tiras de teste com o recipiente. Os vazios somem. Com 6 filtros você faz um filtro grande indivisível para o encaixe.",
+          "text": "Arraste separadamente até a máquina um filamento 3D e um lingote de pureza muito alta ou superior. Cada par acrescenta uma linha de cada lado, até 5; no modo Hardcore, só após 18×10. Para empacotar, use a Entrada.\n\nColoque pastilhas e tiras de teste com o recipiente. Os vazios somem. Filtros de Água, Filtros Avançados, Tecido Kotton e Filtros de Hydroreed viram itens que não podem ser desmontados.",
           "style": "body",
           "x": 39.3,
           "y": 240.0,
@@ -1547,7 +1547,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Esc → Opções → Oficina Artesanal. As opções do menu entram em vigor imediatamente ao clicar em 「Aplicar」.",
+          "text": "Esc → Opções → Oficina Artesanal. As opções valem ao clicar em 「Aplicar」; algumas exigem reiniciar o jogo.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Por padrão, o clique duplo abre o pacote selado, permitindo retirar ou colocar itens um a um; com o botão direito, 「Ativar」 retira um item e 「Descarregar」 retira todos os itens.\nApós escolher 「Desempacotar」, o clique duplo retira tudo. Itens que não cabem no inventário ficam no pacote; libere espaço para continuar retirando.",
+          "text": "Por padrão, o clique duplo abre o pacote, permitindo retirar ou colocar itens um a um; com o botão direito, 「Ativar」 retira um item e 「Descarregar」 retira todos os itens.\nApós escolher 「Desempacotar」, o clique duplo retira tudo. Itens que não cabem no inventário ficam no pacote; libere espaço para continuar retirando.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Desative para manter os pacotes vazios, inclusive os selados, ao retirar ou usar o último item.",
+          "text": "Desative para manter os pacotes vazios ao retirar ou usar o último item.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1682,7 +1682,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Desempenho",
+          "text": "Exibição e desempenho",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Pacotes selados",
+          "text": "· Selo de contagem no pacote (padrão: ligado)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Receitas compatíveis com selagem sempre produzem pacotes selados. Pacotes incompletos podem ficar na área de Saída para reabastecimento, e itens também podem ser arrastados sobre eles. Com 「Preencher com mesmo tamanho」 ativado, pacotes em grade só aceitam o mesmo item e o mesmo tamanho. Pacotes comuns antigos elegíveis são convertidos automaticamente ao carregar o save.",
+          "text": "Mostra os itens restantes no canto inferior direito: laranja com 90% na grade e turquesa quando cheio. Complete pacotes parciais na Saída ou arraste itens compatíveis sobre eles.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
@@ -1931,7 +1931,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Pacotes no Finalizador Químico (ligado)\nO botão 「Fabricar」 ao lado de 「Saída」 produz pacotes de frascos de pílulas ou de pó e de injetores.\nDesativar pausa a produção e mantém a seleção. Reative para continuar.",
+          "text": "· Pacotes no Finalizador Químico (ligado)\nAdiciona à 「Receita da Oficina」 pacotes de pílulas, de pó e de injetores.\nDesativar pausa a produção e mantém a seleção. Reative para continuar.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -1963,7 +1963,7 @@
         {
           "type": "text",
           "id": "ot_b2",
-          "text": "Se já estiver jogando, reinicie o jogo.\n· Classificação de pureza 「Pureza Absoluta」\nMedicamentos e café preparado com 100% de pureza podem receber a classificação 「Pureza Absoluta」, com +250% de valor estimado, e são marcados como Itens de luxo.\n\n· Fabricação de Zyanide e anticoncepcionais\nAtiva as duas cadeias de fabricação de medicamentos e as notas de fórmula. Antes de desligar, limpe os itens e líquidos relacionados do save.\n\n· Recipientes de água multifiltro\nAdiciona 2 slots de filtro ao Galão de Água e 3 ao Tanque de Água. Antes de desligar, retire os filtros instalados.\n\n· Expansão do Tanque de Água do SAR\nUse Sucata de Metal ou Lingotes de Metal para expandir o Tanque de Água do SAR até no máximo 50 L. A capacidade já expandida é mantida após desligar.",
+          "text": "Se já estiver jogando, reinicie o jogo.\n· Classificação de pureza 「Pureza Absoluta」\nMedicamentos e café com 100% de pureza podem receber a classificação 「Pureza Absoluta」, com +250% de valor estimado, e são marcados como Itens de luxo.\n\n· Fabricação de Zyanide e anticoncepcionais\nAtiva as duas cadeias de fabricação de medicamentos e as notas de fórmula. Antes de desligar, limpe os itens e líquidos relacionados do save.\n\n· Recipientes de água multifiltro\nAdiciona 2 slots de filtro ao Galão de Água e 3 ao Tanque de Água. Antes de desligar, retire os filtros instalados.\n\n· Expansão do Tanque de Água do SAR\nUse Sucata de Metal ou Lingotes de Metal para expandir o Tanque de Água do SAR até no máximo 50 L. A capacidade já expandida é mantida após desligar.",
           "style": "body",
           "x": 39.3,
           "y": 162.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Empacotadora: Dr. Jackson a traz na primeira visita; se você deixar passar, ela volta a aparecer aleatoriamente na loja do Jackson.\n· Café: escolha a receita no Finalizador Químico e clique em 「Fabricar」. Aceita mistura úmida; 200 mL por xícara, com água e cafeína consumidas na proporção 5:3 e classificação por pureza.\n· Filtro de Água Grande: sintetizado pela Empacotadora (6 em 1), indivisível; durabilidade máxima 3600 (9 vezes), calculada proporcionalmente ao misturar filtros antigos.\n· Chip de Recuperação de Escória & Escória de Cristal Amarelo (requer a opção de fabricação de medicamentos ativada): o chip é comprado na loja do Jackson e, instalado na Fornalha, refina Minério de Metal e gera Escória de Cristal Amarelo como subproduto.",
+          "text": "· Empacotadora: vendida pelo Dr. Jackson; veja 「Primeiros Passos」.\n· Café: recipiente com água e cafeína no Finalizador Químico e Café em 「Receita da Oficina」. Xícara de 200 mL: 125 mL de água e 75 mL de cafeína (5:3); outros líquidos reduzem a pureza.\n· Não podem ser desmontados (durabilidade mantida):\n  Filtro de Água Grande: 6 Filtros de Água\n  Filtro Autolimpante Integrado: 6 Filtros de Água Avançados\n  Pacote de Tecido Kotton: 6 Tecidos Kotton\n  Feixe de Filtros de Hydroreed: 7 Filtros de Hydroreed\n· Suprimentos Químicos Pro: ao ativar, viram frascos grandes.\n· Chip de Recuperação de Escória (fabricação de Zyanide): vendido pelo Jackson após o expediente; na Fornalha, o minério gera escória.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Instale o Chip de Recuperação de Escória na Fornalha e refine Minério de Metal para obter Escória de Cristal Amarelo.\n2. Bata a escória no Liquidificador e adicione ácido em volume igual ao do Pó de Cristal Amarelo; extraia a 85–95°C.\n3. Reduza para 45–55°C e adicione base; após neutralizar o ácido residual, é preciso haver base em volume igual ao do Extrato de Cristal Amarelo.\n4. Filtre com Tecido Kotton e seque no Evaporador; prense no Finalizador Químico (0.6 mL por pílula; 4.8 mL por frasco inteiro).",
+          "text": "1. Instale o Chip de Recuperação de Escória na Fornalha e refine Minério de Metal para obter Escória de Cristal Amarelo.\n2. Bata a escória no Liquidificador e adicione ácido em volume igual ao do Pó de Cristal Amarelo; extraia a 85–95°C.\n3. Reduza para 45–55°C e adicione base; após neutralizar o ácido residual, é preciso haver base em volume igual ao do Extrato de Cristal Amarelo.\n4. Filtre com Tecido Kotton e seque no Evaporador; prense no Finalizador Químico (0.6 mL por pílula; 4.8 mL por frasco inteiro; letal: 1.1 mL).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

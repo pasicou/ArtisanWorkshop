@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Después puede aparecer en su tienda.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Desactiva «Salida de paquetes llenos» para iniciar un paquete sellado de cantidad fija con un solo artículo.\n\nVende los paquetes, ábrelos o arrástralos a un destino compatible. Usa las pestañas para cambiar de capítulo y las flechas para pasar página.",
+          "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo.\n\nVende o abre los paquetes. La Mezcladora, la Fragua, la Impresora 3D y otras los aceptan directamente; arrastra los de materiales a la empaquetadora o a un reactor. Usa las pestañas para cambiar de capítulo y las flechas para pasar página.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1492,7 +1492,7 @@
         {
           "type": "text",
           "id": "qs_b3",
-          "text": "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Con 6 filtros se obtiene un filtro grande indivisible para la ranura.",
+          "text": "Arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5; en modo hardcore, tras 18×10. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Filtros de agua, filtros mejorados, tela de alkotón y filtros de hidrojuncos dan objetos que no se pueden desmontar.",
           "style": "body",
           "x": 39.3,
           "y": 240.0,
@@ -1547,7 +1547,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar.",
+          "text": "Esc → Opciones → Taller Artesanal. Pulsa Aplicar; algunas requieren reiniciar.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Por defecto, el doble clic abre un paquete sellado para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto.",
+          "text": "Por defecto, el doble clic abre un paquete para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Desactiva esta opción para conservar los paquetes vacíos, incluso los sellados, al retirar o usar el último artículo.",
+          "text": "Desactiva esta opción para conservar los paquetes vacíos al retirar o usar el último artículo.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1682,7 +1682,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Rendimiento",
+          "text": "Visualización y rendimiento",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Paquetes sellados",
+          "text": "· Insignia de cantidad en paquetes (Sí)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Las recetas que admiten sellado siempre dan paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite el mismo artículo y tamaño. Los paquetes normales antiguos compatibles se convierten al cargar.",
+          "text": "Muestra la cantidad abajo a la derecha: naranja al 90 % en paquetes de cuadrícula y turquesa al llenarse. Rellena los parciales en Salida o suelta sobre ellos artículos de su receta.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
@@ -1931,7 +1931,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Recetas de paquetes de estación de acabado (Sí)\nAñade el botón Taller junto a Producir para fabricar lotes de píldoras, polvo e inyectores.\nDesactivarlo pausa el lote sin perder tu selección.",
+          "text": "· Recetas de paquetes de estación de acabado (Sí)\nAñade a la Receta del taller paquetes de píldoras, polvo e inyectores.\nDesactivarlo pausa el lote sin perder tu selección.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n· Café: elígelo en la estación de acabado y pulsa Taller. Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n· Filtro de agua grande: 6 filtros combinados (inseparable); 3600 durabilidad (9×), proporcional si están usados.\n· Chip y escoria de cristal amarillo (requiere opción química): compra el chip a Jackson e instálalo en la fragua.",
+          "text": "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Taza de 200 mL: 125 mL de agua y 75 mL de cafeína (5:3); otros líquidos bajan la pureza.\n· No se pueden desmontar (conservan la durabilidad):\n  Filtro de agua grande: 6 filtros de agua\n  Filtro autolimpiante integrado: 6 filtros mejorados\n  Fardo de tela de alkotón: 6 telas de alkotón\n  Haz de filtros de hidrojuncos: 7 filtros de hidrojuncos\n· Suministros químicos pro: al activarlos dan botellas grandes.\n· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.).",
+          "text": "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.; letal: 1,1 mL).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

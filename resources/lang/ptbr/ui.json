@@ -52,7 +52,7 @@
     },
     {
       "key": "tooltip_sealed_missing",
-      "text": "Este pacote selado não tem conteúdo recuperável."
+      "text": "Este pacote está vazio."
     },
     {
       "key": "tooltip_sealed_kept",
@@ -88,7 +88,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "Pacotes novos só saem ao atingir a quantidade da receita.\nPacotes mistos em grade devem preencher pelo menos 90%,\ne os pacotes selados do mesmo tamanho devem preencher todos os espaços."
+      "text": "Pacotes novos só saem ao atingir a quantidade da receita.\nPacotes mistos em grade devem preencher pelo menos 90%,\ne os pacotes do mesmo tamanho devem preencher todos os espaços."
     },
     {
       "key": "machine_block_packaged_input",
@@ -104,15 +104,11 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Pacotes selados em grade só são completados com itens iguais e do mesmo tamanho.\nSem um pacote parcial compatível, novos pacotes são criados separados por tamanho."
+      "text": "Pacotes em grade só são completados com itens iguais e do mesmo tamanho.\nSem um pacote parcial compatível, novos pacotes são criados separados por tamanho."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Embalagem atualizada\n\nOs dois tipos antigos de pacote agora foram unificados e funcionam do mesmo jeito. Por padrão, dê um clique duplo no pacote ou clique com o botão direito em 「Abrir」 para retirar ou colocar itens um a um, como numa caixa; você também pode arrastar itens compatíveis com a receita diretamente sobre o pacote para reabastecê-lo.\n\nNo menu do botão direito, 「Ativar」 retira um item e 「Descarregar」 retira todos os itens; o que não couber no inventário fica dentro do pacote. A ação do clique duplo pode ser escolhida em 「Clique duplo em pacote」 nas opções."
-    },
-    {
-      "key": "machine_packaging_change_reason",
-      "text": "Os pacotes selados da Oficina são parecidos com os novos itens compactados do beta; por isso, os pacotes selados mudaram bastante ultimamente."
+      "text": "Como usar os pacotes\n\nDê um clique duplo no pacote ou clique com o botão direito em 「Abrir」 para retirar ou colocar itens um a um; você também pode arrastar itens compatíveis sobre o pacote para reabastecê-lo.\n\nNo menu do botão direito, 「Ativar」 retira um item e 「Descarregar」 retira todos os itens; o que não couber no inventário fica dentro do pacote. A ação do clique duplo pode ser escolhida em 「Clique duplo em pacote」 nas opções."
     },
     {
       "key": "machine_packaging_change_log",
@@ -157,6 +153,14 @@
     {
       "key": "ui_chem_pack_recipe_name",
       "text": "{0} (pacote ×{1})"
+    },
+    {
+      "key": "ui_coffee_ratio",
+      "text": "{0}:{1} = 5:3"
+    },
+    {
+      "key": "ui_coffee_missing",
+      "text": "{0} ({1})"
     },
     {
       "key": "ui_lethal_suffix",

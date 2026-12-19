@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, check his shop for restocks.\n\nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item can start a fixed-count sealed pack.\n\nSell packs whole, open them or drag material packs onto compatible targets. Use the tabs for chapters and arrows for pages.",
+          "text": "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.\n\nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item makes a pack.\n\nSell packs whole or open them. The Blender, Furnace, 3D Printer and others take packs as input; drag material packs onto the Packaging Machine or a reactor. Tabs switch chapters, arrows turn pages.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1492,7 +1492,7 @@
         {
           "type": "text",
           "id": "qs_b3",
-          "text": "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.\n\nLoad water tablets or test strips in their containers. Empties are removed. Six filters make one indivisible Large Water Filter that fits a filter slot.",
+          "text": "Drag one 3D Printing Filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5; in Hardcore mode, after 18×10. To pack them, use Input instead.\n\nLoad water tablets or test strips in their containers. Empties are removed. Water Filters, Advanced Water Filters, Kotton Fabric and Hydroreed Filters pack into new items that cannot be unpacked.",
           "style": "body",
           "x": 39.3,
           "y": 240.0,
@@ -1547,7 +1547,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.",
+          "text": "Esc → Options → Artisan Workshop. Select Apply; some options need a restart.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.\nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest.",
+          "text": "By default, double-click a pack to take out or add items. Activate takes out one item; Unload takes out all.\nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Turn off to keep empty packs, including sealed ones, after taking or using the last item. Refill them later.",
+          "text": "Turn off to keep empty packs after taking or using the last item. Refill them later.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1682,7 +1682,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Performance Options",
+          "text": "Display & Performance",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Sealed Packs",
+          "text": "· Pack Count Badge (On)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Recipes that support sealing always produce sealed packs. Refill partial packs in Output or drop items onto them. Fill with Same Size restricts grid refills to the same item and size. Eligible old regular packs are converted when loading a save.",
+          "text": "Shows the remaining count at the bottom right: grid packs turn orange at 90%, full packs teal. Refill partial packs in Output or drop matching items onto them.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
@@ -1931,7 +1931,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Chem Finisher Pack Recipes (On)\nAdds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.\nTurning this off pauses packs and keeps your selection.",
+          "text": "· Chem Finisher Pack Recipes (On)\nAdds pill bottles, powder bottles and injector packs to Workshop Recipe.\nTurning this off pauses packs and keeps your selection.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -1963,7 +1963,7 @@
         {
           "type": "text",
           "id": "ot_b2",
-          "text": "· Absolute Pure Grade\n100% pure medicine and brewed coffee can earn Absolute Pure (+250% value, Luxury tag).\n\n· Zyanide & Birth Control Crafting\nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n\n· Multi-Filter Water Containers\nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n\n· RAS Water Tank Expansion\nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled.",
+          "text": "· Absolute Pure Grade\n100% pure medicine and coffee can earn Absolute Pure (+250% value, Luxury tag).\n\n· Zyanide & Birth Control Crafting\nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n\n· Multi-Filter Water Containers\nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n\n· RAS Water Tank Expansion\nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled.",
           "style": "body",
           "x": 39.3,
           "y": 162.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n· Coffee: Select it in the Chem Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore.",
+          "text": "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Each 200 mL cup uses 125 mL water and 75 mL caffeine (5:3); other liquids lower purity.\n· Cannot be unpacked (durability carries over):\n  Large Water Filter: 6 Water Filters\n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters\n  Kotton Fabric Bundle: 6 Kotton Fabric\n  Bundle of Hydroreed Filters: 7 Hydroreed Filters\n· Pro Chemical Supplies: Activate for large bottles.\n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.\n2. Blend slag, match powder volume with acid, and extract at 85–95°C.\n3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.\n4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill).",
+          "text": "1. Fit a Slag Recovery Chip in a furnace and smelt Metal Ore for Yellow Crystal Slag.\n2. Blend slag, match powder volume with acid, and extract at 85–95°C.\n3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.\n4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill; Lethal: 1.1 mL).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

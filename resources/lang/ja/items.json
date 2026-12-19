@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "密封パック。開いてアイテムを出し入れできます。"
+      "text": "開いてアイテムを出し入れできます。"
     },
     {
       "key": "item_double_click_pack_desc",
@@ -37,6 +37,10 @@
     {
       "key": "item_coffee_name",
       "text": "コーヒー"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "水とカフェインを5:3で調合。純度で等級が決まります。"
     },
     {
       "key": "item_self_cleaning_filter_desc",
@@ -48,7 +52,7 @@
     },
     {
       "key": "item_large_water_filter_desc",
-      "text": "6個のろ過器から合成。最大耐久力は通常の9倍で、分解できません。"
+      "text": "6個のろ過器から合成。最大耐久度は通常の9倍。分解不可。"
     },
     {
       "key": "item_common_chem_pack_name",

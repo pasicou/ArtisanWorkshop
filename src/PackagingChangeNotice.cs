@@ -28,12 +28,9 @@ namespace ArtisanWorkshop
 
             var store = PlayerStore.Instance;
             string body = Loc.Get("machine_packaging_change_notice",
-                "包装已更新\n\n旧版的两种包裹现已合并，使用方式统一。默认双击或右键「打开」，即可像箱子一样逐件取放；也可将符合配方的物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品；库存放不下的会留在包内。双击操作可在设置中的「双击包装」里选择。",
-                "Packaging updated\n\nThe two previous pack types have been combined and now work the same way. By default, double-click a pack or right-click and select Open to take out or add items, just like a box. You can also refill a pack by dropping items that match its recipe directly onto it.\n\nActivate takes out one item. Unload takes out all items that fit in your inventory, leaving the rest inside. Choose your preferred double-click action under Double-Click a Pack in the settings.");
-            string reason = Loc.Get("machine_packaging_change_reason",
-                "本工坊密封包与 beta 新压缩品相似，因此近期密封包改动较多。",
-                "Workshop sealed packs are similar to the new beta compacted items, so sealed packs have changed quite a bit recently.");
-            string message = body + "\n\n<color=#C83D39>" + reason + "</color>";
+                "包装用法\n\n双击或右键「打开」包装，可逐件取放；也可把同类物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品，放不下的留在包内。双击的作用可在设置的「双击包装」中更改。",
+                "Using packs\n\nDouble-click a pack or right-click and select Open to take out or add items. You can also refill a pack by dropping matching items onto it.\n\nActivate takes out one item. Unload takes out all that fit in your inventory; the rest stays inside. Change what a double-click does under Double-Click a Pack in the settings.");
+            string message = body;
             var labelPrefab = CustomUIManager.Instance?.GetPrefab(CustomUIManager.ElementKind.Label, meta: true);
             if (labelPrefab != null &&
                 labelPrefab.GetComponentInChildren<TextMeshProUGUI>(includeInactive: true) is TextMeshProUGUI logLabel)

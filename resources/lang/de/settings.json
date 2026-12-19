@@ -96,7 +96,7 @@
     },
     {
       "key": "settings_double_click_tip",
-      "text": "Ob ein Doppelklick ein versiegeltes Paket öffnet oder alles entnimmt."
+      "text": "Ob ein Doppelklick ein Paket öffnet oder alles entnimmt."
     },
     {
       "key": "settings_discard_empty_label",
@@ -124,11 +124,11 @@
     },
     {
       "key": "settings_packed_chem_label",
-      "text": "Konfektionsmodul-Paketrezepte"
+      "text": "Paketrezepte (Chemikalien-Konfektionsmodul)"
     },
     {
       "key": "settings_packed_chem_tip",
-      "text": "Aktiviert Paketrezepte über den Werkstatt-Button. Beim Ausschalten pausieren gewählte Pakete bis zur Reaktivierung. Sofort wirksam."
+      "text": "Fügt dem Werkstatt-Rezept Pillen-, Pulver- und Injektorpakete hinzu. Beim Ausschalten pausieren gewählte Pakete bis zur Reaktivierung. Sofort wirksam."
     },
     {
       "key": "settings_tooltip_cache_label",

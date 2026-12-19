@@ -292,8 +292,8 @@ namespace ArtisanWorkshop
         private static string Warn(string text) => "<color=" + WarnColor + ">" + text + "</color>";
 
         private static string PureGradeTooltip() => Loc.Format("settings_pure_grade_tip",
-            "纯度为 100% 的药品与精萃咖啡可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。",
-            "Medicine and brewed coffee at 100% purity can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}.",
+            "纯度为 100% 的药品与咖啡可评定为「至纯级」（+250% 估价并标记为奢侈品）。在主菜单修改后进档生效；进档后修改需{0}生效。",
+            "Medicine and coffee at 100% purity can earn the Absolute Pure grade (+250% value, tagged as Luxury). Main menu changes apply on load; in-game changes require {0}.",
             Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string DrugRecipesLabel() =>
@@ -309,7 +309,7 @@ namespace ArtisanWorkshop
             Loc.Get("settings_filter_containers_label", "大容量滤水容器", "Multi-Filter Water Containers");
 
         private static string FilterContainersTooltip() => Loc.Format("settings_filter_containers_tip",
-            "为桶装水（2 槽）和储水罐（3 槽）增加滤水器槽位，接水或倒水时依次过滤。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+            "为水桶（2 槽）和储水罐（3 槽）增加滤水器槽位，接水或倒水时依次过滤。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
             "Adds filter slots to the Jug of Water (2) and Water Tank (3) for chained filtration when filling or pouring. {0} Main menu changes apply on load; in-game changes require {1}.",
             Warn(Loc.Get("settings_warn_remove_filters", "（关闭已有存档前请先取出桶与罐内滤芯）", "(Remove installed filters before disabling on an existing save.)")),
             Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
@@ -326,8 +326,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_double_click_choice_label", "双击包装", "Double-Click a Pack");
 
         private static string DoubleClickTooltip() => Loc.Get("settings_double_click_tip",
-            "双击密封包时打开包装，还是取出全部物品。",
-            "Whether double-clicking a sealed pack opens it or takes out all its items.");
+            "双击包装时打开，还是取出全部物品。",
+            "Whether double-clicking a pack opens it or takes out all its items.");
 
         private static string WholePackHeatLabel() =>
             Loc.Get("settings_whole_pack_heat_label", "扒手整包按总价判定热度", "Use Pack Value for Petty Thief Heat");
@@ -364,15 +364,15 @@ namespace ArtisanWorkshop
             Loc.Get("settings_pack_badge_label", "包装数量角标", "Pack Count Badge");
 
         private static string ShowPackCountBadgeTooltip() => Loc.Get("settings_pack_badge_tip",
-            "在匠作工坊包装贴图右下角显示当前剩余物品数。应用后立即生效。",
-            "Shows the remaining item count in the bottom-right corner of Artisan Workshop pack icons. Changes apply immediately.");
+            "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变青绿。立即生效。",
+            "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn teal. Applies immediately.");
 
         private static string PackedChemRecipesLabel() =>
-            Loc.Get("settings_packed_chem_label", "化学压制机整包配方", "Chemical Finisher Pack Recipes");
+            Loc.Get("settings_packed_chem_label", "化学制剂成型机整包配方", "Chem Finisher Pack Recipes");
 
         private static string PackedChemRecipesTooltip() => Loc.Get("settings_packed_chem_tip",
-            "开启后，可用「工坊制作」压制整包。关闭期间暂停已选整包，重新开启后恢复该选择。应用后立即生效。",
-            "Enables pack recipes on Workshop Craft. Turning it off pauses selected packs until re-enabled. Changes apply immediately.");
+            "在「工坊配方」中加入整瓶药片、药粉和联装注射器。关闭期间暂停已选整包，重新开启后恢复该选择。应用后立即生效。",
+            "Adds pill bottles, powder bottles and injector packs to Workshop Recipe. Turning it off pauses selected packs until re-enabled. Changes apply immediately.");
 
         private static string OptimizeStorageTooltipLabel() =>
             Loc.Get("settings_tooltip_cache_label", "容器悬停估价", "Container Tooltip Values");

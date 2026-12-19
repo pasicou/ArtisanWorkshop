@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Pacote selado. Abra para retirar ou colocar itens."
+      "text": "Abra para retirar ou colocar itens."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -37,6 +37,10 @@
     {
       "key": "item_coffee_name",
       "text": "Café"
+    },
+    {
+      "key": "item_coffee_desc",
+      "text": "Feito com água e cafeína na proporção 5:3. Classificado pela pureza."
     },
     {
       "key": "item_self_cleaning_filter_desc",

@@ -56,7 +56,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "获取与操作",
             "qs_b1": (
-                "杰克逊首次上门时会带来一台打包机。错过后，打包机会在他的商店随机刷新。\n\n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」后，固定件数的密封包也能从一件开始装。\n\n整包可出售或打开取货。材料包可拖到适用目标上逐件使用。点右侧页签切章，点下方箭头翻页。"
+                "杰克逊博士首次上门时会带来一台打包机。错过后，可在打烊后到他店里购买。\n"
+                "\n"
+                "把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，一件也能出包。\n"
+                "\n"
+                "包装可整件出售或打开取货。搅拌机、熔炉、3D打印机等可直接用包装投料；材料包可拖到打包机或反应堆上逐件使用。点右侧页签切章，点下方箭头翻页。"
             ),
             "qs_h2": "固定件数与混装",
             "qs_b2": (
@@ -64,19 +68,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "扩容、投料与合成",
             "qs_b3": (
-                "普通机也能扩容。把一份 3D 打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行，最多加五行。只想打包时，请直接放进「投料」。\n\n净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。6 个普通滤水器可合成不可拆分的大型滤水器，直接装入滤水槽。"
+                "打包机可另扩五行：把一份3D打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行；硬核模式需先扩满 18×10。只想打包时，请直接放进「投料」。\n"
+                "\n"
+                "净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。滤水器、高级滤水器、韧棉织物和水培芦苇滤芯打包后是不可拆分的新物品。"
             ),
-            "st_intro": "Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。",
+            "st_intro": "Esc → 选项 → 匠作工坊。点「应用」生效；部分选项需重启游戏。",
             "st_op_h": "操作方式",
             "st_1": "· 双击包装（默认打开包装）",
             "st_1b": (
-                "默认双击打开密封包，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。\n选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。"
+                "默认双击打开包装，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。\n"
+                "选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。"
             ),
             "st_2": "· 取空后销毁包装（默认开启）",
-            "st_2b": "关闭后，取出或用完最后一件物品时会保留空包装，密封包也可以补货再用。",
-            "st_opt_h": "优化项",
-            "st_3": "· 密封包装",
-            "st_3b": "支持密封的配方统一产出密封包。未装满的包可放在成品区补货，也可将物品拖到包上。开启「同规格填充」后，按格包装只补入同款同规格物品。符合条件的旧版普通包会在读档后自动转换。",
+            "st_2b": "关闭后，取出或用完最后一件物品时会保留空包装，可以补货再用。",
+            "st_opt_h": "显示与优化",
+            "st_3": "· 包装数量角标（默认开启）",
+            "st_3b": "在包装右下角显示剩余件数：按格混装达到 90% 时变橙，满包时变青绿。未装满的包装可放回成品区补货，也可把同类物品拖到包上。",
             "st_4": "· 容器悬停估价（默认关闭 · 优化项）",
             "st_4b": "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。",
             "st_5": "· 容器按需估价（默认关闭 · 优化项）",
@@ -91,18 +98,21 @@ GUIDE_TRANSLATIONS = {
             "hc_warn": "切换提醒：开启或关闭硬核模式前，请先清空所有打包机的投料区、成品区与电池槽（若有说明书一并取出），再保存存档。",
             "ot_h1": "即时生效（点「应用」立即生效）",
             "ot_b1": (
-                "· 化学压制机整包配方（默认开启）\n"
-                "在原版「输出」旁提供独立的「工坊制作」按钮，可整包压制药片瓶、药粉瓶与联装注射器。\n"
+                "· 化学制剂成型机整包配方（默认开启）\n"
+                "在「工坊配方」中加入整瓶药片、药粉和联装注射器。\n"
                 "关闭时暂停整包并保留选择，重新开启后恢复。"
             ),
             "ot_h2": "进档前生效（均默认关闭，进档后修改需重启）",
             "ot_b2": (
                 "· 「至纯级」纯度分级\n"
-                "100% 纯度的药品和精萃咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。\n\n"
+                "100% 纯度的药品和咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。\n"
+                "\n"
                 "· 山奈德片与避孕药制作\n"
-                "开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。\n\n"
+                "开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。\n"
+                "\n"
                 "· 大容量滤水容器\n"
-                "为桶装水增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。\n\n"
+                "为水桶增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。\n"
+                "\n"
                 "· RAS 水箱扩容\n"
                 "可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。"
             ),
@@ -134,24 +144,29 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. 净水用品（5）",
             "toc_lbl_sec_medical": "9. 药品与医疗用品（23）",
             "toc_lbl_sec_industrial": "10. 工业材料（17）",
-            "toc_lbl_sec_weapons": "11. 武器与弹药 (35)",
+            "toc_lbl_sec_weapons": "11. 武器与弹药（35）",
             "orig_txt": (
-                "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。\n"
-                "· 咖啡：压制机选配方后点「工坊制作」。可用湿料，每杯 200 mL，水与咖啡因按 5 ∶ 3 消耗，按纯度分级。\n"
-                "· 大型滤水器：打包机 6 合 1 合成，不可拆分；耐久上限 3600（9 倍），混用旧滤芯按比例折算。\n"
-                "· 炉渣回收芯片 & 黄晶炉渣（需开启制药开关）：芯片购自杰克逊商店，装熔炉炼普通矿石副产黄晶炉渣。"
+                "· 打包机：杰克逊博士出售，见「快速上手」。\n"
+                "· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。每杯 200 mL，用水 125 mL、咖啡因 75 mL（5∶3）；其他液体会降低纯度。\n"
+                "· 不可拆分（耐久按原料折算）：\n"
+                "　大型滤水器：6 个滤水器\n"
+                "　一体化自净过滤设备：6 个高级滤水器\n"
+                "　韧棉织物包：6 件韧棉织物\n"
+                "　一捆芦苇滤芯：7 个水培芦苇滤芯\n"
+                "· 专业化学用品：激活后变成大瓶试剂。\n"
+                "· 炉渣回收芯片（需开启「山奈德片与避孕药制作」）：打烊后在杰克逊博士店里购买；装入熔炉，炼金属矿石时产出黄晶炉渣。"
             ),
             "van_note": "以下流程需开启「山奈德片与避孕药制作」；开门营业后顾客柜台也会发放对应配方便签（流程图见下一页）。",
             "van_h1": "山奈德片",
             "van_b1": (
-                "1. 熔炉装入炉渣回收芯片，冶炼普通矿石得黄晶炉渣。\n"
+                "1. 熔炉装入炉渣回收芯片，冶炼金属矿石得黄晶炉渣。\n"
                 "2. 搅拌炉渣，按黄晶粉体积等量加酸，85–95°C 萃取。\n"
                 "3. 降至 45–55°C 加碱，中和残酸后须有与萃取液等量的碱。\n"
-                "4. 韧棉织物过滤并蒸发至干，化学制剂成型机成型（0.6 mL/片，整瓶 4.8 mL）。"
+                "4. 韧棉织物过滤并蒸发至干，化学制剂成型机成型（0.6 mL/片，整瓶 4.8 mL；致命款 1.1 mL/片）。"
             ),
             "van_h2": "避孕药",
             "van_b2": (
-                "1. 搅拌普通酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。\n"
+                "1. 搅拌酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。\n"
                 "2. 植物质与酵母成分按约 8∶1 混合，28–40°C 发酵得甾体中间体。\n"
                 "3. 同容器升温至 45–55°C 转制为避孕药成分。\n"
                 "4. 普通滤水器过滤并蒸发至干，化学制剂成型机成型（0.1 mL/片，整瓶 0.8 mL）。"
@@ -212,7 +227,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "Getting & Using the Machine",
             "qs_b1": (
-                "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, check his shop for restocks.\n\nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item can start a fixed-count sealed pack.\n\nSell packs whole, open them or drag material packs onto compatible targets. Use the tabs for chapters and arrows for pages."
+                "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.\n"
+                "\n"
+                "Load Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item makes a pack.\n"
+                "\n"
+                "Sell packs whole or open them. The Blender, Furnace, 3D Printer and others take packs as input; drag material packs onto the Packaging Machine or a reactor. Tabs switch chapters, arrows turn pages."
             ),
             "qs_h2": "Fixed & Mixed Packing",
             "qs_b2": (
@@ -220,19 +239,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "Expansion, Input & Crafting",
             "qs_b3": (
-                "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.\n\nLoad water tablets or test strips in their containers. Empties are removed. Six filters make one indivisible Large Water Filter that fits a filter slot."
+                "Drag one 3D Printing Filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5; in Hardcore mode, after 18×10. To pack them, use Input instead.\n"
+                "\n"
+                "Load water tablets or test strips in their containers. Empties are removed. Water Filters, Advanced Water Filters, Kotton Fabric and Hydroreed Filters pack into new items that cannot be unpacked."
             ),
-            "st_intro": "Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.",
+            "st_intro": "Esc → Options → Artisan Workshop. Select Apply; some options need a restart.",
             "st_op_h": "Controls",
             "st_1": "· Double-Click a Pack (Default: Open Pack)",
             "st_1b": (
-                "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.\nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest."
+                "By default, double-click a pack to take out or add items. Activate takes out one item; Unload takes out all.\n"
+                "Select Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest."
             ),
             "st_2": "· Discard Empty Packs (On)",
-            "st_2b": "Turn off to keep empty packs, including sealed ones, after taking or using the last item. Refill them later.",
-            "st_opt_h": "Performance Options",
-            "st_3": "· Sealed Packs",
-            "st_3b": "Recipes that support sealing always produce sealed packs. Refill partial packs in Output or drop items onto them. Fill with Same Size restricts grid refills to the same item and size. Eligible old regular packs are converted when loading a save.",
+            "st_2b": "Turn off to keep empty packs after taking or using the last item. Refill them later.",
+            "st_opt_h": "Display & Performance",
+            "st_3": "· Pack Count Badge (On)",
+            "st_3b": "Shows the remaining count at the bottom right: grid packs turn orange at 90%, full packs teal. Refill partial packs in Output or drop matching items onto them.",
             "st_4": "· Container Tooltip Values (Off · Performance)",
             "st_4b": "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers.",
             "st_5": "· Container Estimates on Demand (Off · Performance)",
@@ -247,17 +269,20 @@ GUIDE_TRANSLATIONS = {
             "ot_h1": "Immediate (on Apply)",
             "ot_b1": (
                 "· Chem Finisher Pack Recipes (On)\n"
-                "Adds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.\n"
+                "Adds pill bottles, powder bottles and injector packs to Workshop Recipe.\n"
                 "Turning this off pauses packs and keeps your selection."
             ),
             "ot_h2": "Before Loading Save (All Off; Restart In-Game)",
             "ot_b2": (
                 "· Absolute Pure Grade\n"
-                "100% pure medicine and brewed coffee can earn Absolute Pure (+250% value, Luxury tag).\n\n"
+                "100% pure medicine and coffee can earn Absolute Pure (+250% value, Luxury tag).\n"
+                "\n"
                 "· Zyanide & Birth Control Crafting\n"
-                "Enables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n\n"
+                "Enables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n"
+                "\n"
                 "· Multi-Filter Water Containers\n"
-                "Adds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n\n"
+                "Adds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n"
+                "\n"
                 "· RAS Water Tank Expansion\n"
                 "Expand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled."
             ),
@@ -291,18 +316,23 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_industrial": "10. Industrial Materials (17)",
             "toc_lbl_sec_weapons": "11. Weapons & Ammunition (35)",
             "orig_txt": (
-                "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.\n"
-                "· Coffee: Select it in the Chem Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.\n"
-                "· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.\n"
-                "· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore."
+                "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n"
+                "· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Each 200 mL cup uses 125 mL water and 75 mL caffeine (5:3); other liquids lower purity.\n"
+                "· Cannot be unpacked (durability carries over):\n"
+                "  Large Water Filter: 6 Water Filters\n"
+                "  Integrated Self-Cleaning Filter: 6 Advanced Water Filters\n"
+                "  Kotton Fabric Bundle: 6 Kotton Fabric\n"
+                "  Bundle of Hydroreed Filters: 7 Hydroreed Filters\n"
+                "· Pro Chemical Supplies: Activate for large bottles.\n"
+                "· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag."
             ),
             "van_note": "Requires Zyanide & Birth Control Crafting. Opening the shop also delivers formula notes on the counter (flowchart on next page).",
             "van_h1": "Zyanide Pills",
             "van_b1": (
-                "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.\n"
+                "1. Fit a Slag Recovery Chip in a furnace and smelt Metal Ore for Yellow Crystal Slag.\n"
                 "2. Blend slag, match powder volume with acid, and extract at 85–95°C.\n"
                 "3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.\n"
-                "4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill)."
+                "4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill; Lethal: 1.1 mL)."
             ),
             "van_h2": "Birth Control Pills",
             "van_b2": (
@@ -367,7 +397,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "Obtenir et utiliser la machine",
             "qs_b1": (
-                "Le Dr Jackson apporte une emballeuse à sa première visite. Sinon, surveillez les arrivages de sa boutique.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Désactivez « Sortie des colis pleins » pour commencer un colis scellé à quantité fixe avec un seul article.\n\nVendez, ouvrez ou utilisez les colis sur une cible compatible. Onglets pour les chapitres, flèches pour les pages."
+                "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n"
+                "\n"
+                "Placez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit.\n"
+                "\n"
+                "Vendez ou ouvrez les colis. Mixeur, Four, Imprimante 3D, etc. les prennent directement ; glissez les colis de matériaux sur la machine d'emballage ou un réacteur. Onglets pour les chapitres, flèches pour les pages."
             ),
             "qs_h2": "Quantité fixe et assortiments",
             "qs_b2": (
@@ -375,19 +409,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "Extension, dépôt et assemblage",
             "qs_b3": (
-                "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Six filtres donnent un grand filtre indivisible à insérer dans un logement."
+                "Glissez séparément sur la machine un filament d'impression 3D et un lingot de pureté très élevée ou plus. Chaque paire ajoute une ligne aux deux grilles, jusqu'à 5 ; en hardcore, après 18×10. Pour emballer, utilisez Entrée.\n"
+                "\n"
+                "Chargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Filtres à eau, filtres avancés, koton tissé et filtres en hydroseau deviennent des objets indémontables."
             ),
-            "st_intro": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer.",
+            "st_intro": "Échap → Paramètres → Atelier Artisanal. Certaines options exigent un redémarrage.",
             "st_op_h": "Commandes",
             "st_1": "· Double-clic sur un colis (par défaut : L’ouvrir)",
             "st_1b": (
-                "Par défaut, le double-clic ouvre un colis scellé pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace."
+                "Par défaut, le double-clic ouvre un colis pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\n"
+                "Avec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace."
             ),
             "st_2": "· Détruire les colis vides (Activé)",
-            "st_2b": "Désactivez cette option pour garder les colis vides, même scellés, après retrait ou utilisation du dernier article.",
-            "st_opt_h": "Performances",
-            "st_3": "· Colis scellés",
-            "st_3b": "Les recettes scellables produisent toujours des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite au même article et à la même taille. Les anciens colis ordinaires compatibles sont convertis au chargement.",
+            "st_2b": "Désactivez cette option pour garder les colis vides après retrait ou utilisation du dernier article.",
+            "st_opt_h": "Affichage et performances",
+            "st_3": "· Badge de quantité des colis (Activé)",
+            "st_3b": "Affiche le nombre restant en bas à droite : orange dès 90 % pour les colis en grille, turquoise une fois plein. Complétez un colis entamé en Sortie ou déposez-y des articles de sa recette.",
             "st_4": "· Cache d'estimation (Désactivé · Perf.)",
             "st_4b": "Met en cache la valeur au survol des colis, réfrigérateurs et contenants pour limiter les saccades.",
             "st_5": "· Estimation à la demande (Désactivé · Perf.)",
@@ -402,7 +439,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h1": "Effet immédiat (sur Appliquer)",
             "ot_b1": (
                 "· Recettes de lots du poste de finition (Activé)\n"
-                "Ajoute un bouton Atelier près de Résultat pour produire flacons et lots de seringues.\n"
+                "Ajoute flacons de pilules, de poudre et lots de seringues à la Recette d'atelier.\n"
                 "Désactiver met la sélection en pause sans la perdre."
             ),
             "ot_h2": "Avant chargement (Désactivés ; redémarrer)",
@@ -446,10 +483,15 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_industrial": "10. Industrie (17)",
             "toc_lbl_sec_weapons": "11. Armes et munitions (35)",
             "orig_txt": (
-                "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n"
-                "· Café : sélectionnez-le au poste de finition puis cliquez sur Atelier. Mélange humide : 5 eau / 3 caféine (200 mL).\n"
-                "· Grand filtre à eau : 6 filtres combinés (indémontable) ; durabilité max 3600 (×9), ajustée si filtres usagés.\n"
-                "· Puce de récupération & scories (option chimie requise) : achetez la puce chez Jackson et placez-la dans un four."
+                "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n"
+                "· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Tasse de 200 mL : 125 mL d'eau, 75 mL de caféine (5:3) ; d'autres liquides baissent la pureté.\n"
+                "· Indémontables (durabilité conservée) :\n"
+                "  Grand filtre à eau : 6 filtres à eau\n"
+                "  Filtre autonettoyant intégré : 6 filtres à eau avancés\n"
+                "  Botte de koton tissé : 6 koton tissé\n"
+                "  Botte de filtres en hydroseau : 7 filtres en hydroseau\n"
+                "· Matériel chimique pro : Activer donne de grandes bouteilles.\n"
+                "· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai donne des scories."
             ),
             "van_note": "Requiert « Fabrication : Zyanide & contraceptifs ». Des notes de formule apparaissent aussi au comptoir (schéma page suivante).",
             "van_h1": "Pilules de Zyanide",
@@ -457,7 +499,7 @@ GUIDE_TRANSLATIONS = {
                 "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n"
                 "2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n"
                 "3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n"
-                "4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule)."
+                "4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule ; létale : 1,1 mL)."
             ),
             "van_h2": "Pilules contraceptives",
             "van_b2": (
@@ -522,7 +564,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "Beschaffung & Bedienung",
             "qs_b1": (
-                "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Später kann sie in seinem Laden auftauchen.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht bei versiegelten Paketen mit fester Stückzahl ein Stück.\n\nPakete verkaufen, öffnen oder auf passende Ziele ziehen. Reiter wechseln Kapitel, Pfeile die Seite."
+                "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n"
+                "\n"
+                "Ware links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n"
+                "\n"
+                "Pakete verkaufen oder öffnen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Pakete direkt an; Materialpakete auf die Verpackungsmaschine oder einen Reaktor ziehen. Reiter wechseln Kapitel, Pfeile die Seite."
             ),
             "qs_h2": "Feste Menge & Mischpakete",
             "qs_b2": (
@@ -530,19 +576,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "Ausbau, Eingabe & Herstellung",
             "qs_b3": (
-                "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. 6 Filter ergeben einen unteilbaren großen Filter für den Filterplatz."
+                "Je ein 3D-Druck-Filament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5; im Hardcore-Modus erst ab 18×10. Zum Verpacken die Eingabe nutzen.\n"
+                "\n"
+                "Tabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. Wasserfilter, fortschrittliche Wasserfilter, Kaumwollstoff und Hydroschilffilter werden zu nicht zerlegbaren Gegenständen."
             ),
-            "st_intro": "Esc → Optionen → Handwerkswerkstatt. Die Menüoptionen werden mit Übernehmen wirksam.",
+            "st_intro": "Esc → Optionen → Handwerkswerkstatt. Mit Übernehmen wirksam, manche erst nach Neustart.",
             "st_op_h": "Steuerung",
             "st_1": "· Doppelklick auf ein Paket (Standard: Öffnen)",
             "st_1b": (
-                "Standardmäßig öffnet ein Doppelklick ein versiegeltes Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\nMit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz."
+                "Standardmäßig öffnet ein Doppelklick ein Paket zum Entnehmen und Einlegen. Aktivieren entnimmt ein Stück, Entladen alles.\n"
+                "Mit „Auspacken“ entnimmt der Doppelklick alles. Was nicht passt, bleibt im Paket; schaffe zuerst Platz."
             ),
             "st_2": "· Leere Pakete entfernen (An)",
-            "st_2b": "Ausschalten, um auch versiegelte Pakete nach Entnahme oder Verbrauch des letzten Stücks leer zu behalten.",
-            "st_opt_h": "Leistungsoptionen",
-            "st_3": "· Versiegelte Pakete",
-            "st_3b": "Versiegelbare Rezepte ergeben immer versiegelte Pakete. Fülle Teilpakete in der Ausgabe auf oder ziehe Waren darauf. „Mit gleicher Größe auffüllen“ nimmt nur gleiche Ware in gleicher Größe. Geeignete alte normale Pakete werden beim Laden umgewandelt.",
+            "st_2b": "Ausschalten, um Pakete nach Entnahme oder Verbrauch des letzten Stücks leer zu behalten.",
+            "st_opt_h": "Anzeige und Leistung",
+            "st_3": "· Paket-Mengenabzeichen (An)",
+            "st_3b": "Zeigt die Restmenge unten rechts: Rasterpakete ab 90 % orange, volle Pakete türkisgrün. Teilpakete in der Ausgabe auffüllen oder passende Ware darauf ziehen.",
             "st_4": "· Behälter-Wertcache (Aus · Leistung)",
             "st_4b": "Speichert geschätzte Werte beim Überfahren von Paketen, Kühlschränken und Behältern gegen Ruckler.",
             "st_5": "· Schätzung auf Abruf (Aus · Leistung)",
@@ -556,8 +605,8 @@ GUIDE_TRANSLATIONS = {
             "hc_warn": "Vor dem Umschalten: Eingabe, Ausgabe, Strom- und Handbuchfach jeder Verpackungsmaschine leeren und speichern.",
             "ot_h1": "Sofort wirksam (nach Übernehmen)",
             "ot_b1": (
-                "· Konfektionsmodul-Paketrezepte (An)\n"
-                "Fügt neben Ausgabe den Werkstatt-Button für Pillen-, Pulver- und Injektorpakete hinzu.\n"
+                "· Paketrezepte des Chemikalien-Konfektionsmoduls (An)\n"
+                "Fügt dem Werkstatt-Rezept Pillen-, Pulver- und Injektorpakete hinzu.\n"
                 "Ausschalten pausiert Pakete, merkt sich aber die Auswahl."
             ),
             "ot_h2": "Vor Spielstand (Aus; im Spiel Neustart)",
@@ -601,10 +650,15 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_industrial": "10. Industrie (17)",
             "toc_lbl_sec_weapons": "11. Waffen und Munition (35)",
             "orig_txt": (
-                "· Verpackungsmaschine: Von Dr. Jackson beim 1. Besuch; sonst zufällig in seinem Laden.\n"
-                "· Kaffee: Im Konfektionsmodul wählen und Werkstatt drücken. Nassmix: 5 Wasser : 3 Koffein (200 mL).\n"
-                "· Großer Wasserfilter: Aus 6 Wasserfiltern (nicht trennbar); 3600 Haltbarkeit (9×), anteilig bei benutzten Filtern.\n"
-                "· Schlacken-Chip & Gelbkristallschlacke (Chemie-Option nötig): Chip bei Jackson kaufen, im Schmelzofen nutzen."
+                "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n"
+                "· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Tasse 200 mL: 125 mL Wasser, 75 mL Koffein (5:3); andere Flüssigkeiten senken die Reinheit.\n"
+                "· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n"
+                "  Großer Wasserfilter: 6 Wasserfilter\n"
+                "  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n"
+                "  Bündel Kaumwollstoff: 6 Kaumwollstoff\n"
+                "  Bündel Hydroschilffilter: 7 Hydroschilffilter\n"
+                "· Profi-Chemiezubehör: Aktivieren ergibt große Flaschen.\n"
+                "· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Erz Schlacke."
             ),
             "van_note": "Erfordert „Zyanid- & Antibabypillen-Herstellung“. Bei Ladenöffnung liegen auch Rezeptnotizen auf dem Tresen (Ablauf nächste Seite).",
             "van_h1": "Zyanid-Pillen",
@@ -612,7 +666,7 @@ GUIDE_TRANSLATIONS = {
                 "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Erz zu Gelbkristallschlacke schmelzen.\n"
                 "2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n"
                 "3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n"
-                "4. Mit Kaumwollstoff filtern, verdampfen, im Konfektionsmodul pressen (0,6 mL/Pille)."
+                "4. Mit Kaumwollstoff filtern, verdampfen, im Chemikalien-Konfektionsmodul pressen (0,6 mL/Pille; tödlich: 1,1 mL)."
             ),
             "van_h2": "Antibabypillen",
             "van_b2": (
@@ -677,7 +731,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "入手と基本操作",
             "qs_b1": (
-                "ジャクソン博士は初訪問時に梱包機を持参します。逃した場合は博士の店にランダムで並びます。\n\n左の「投入」に品物を入れ、「梱包」を押して右の「出力」から受け取ります。「満杯で出荷」をオフにすると、個数固定の密封パックも1個から作れます。\n\nパックは丸ごと売るか、開いて中身を取り出せます。素材パックは対応する対象へドラッグして使えます。右のタブで章を、下の矢印でページを切り替えます。"
+                "ジャックソン博士は初訪問時に梱包機を持参します。逃した場合は、閉店後に博士の店で購入できます。\n"
+                "\n"
+                "左の「投入」に品物を入れ、「梱包」を押して右の「出力」から受け取ります。「満杯で出荷」がオフなら1個でも梱包できます。\n"
+                "\n"
+                "パックは丸ごと売るか、開いて取り出せます。ブレンダー・溶鉱炉・3Dプリンター等はパックを直接投入でき、素材パックは梱包機や原子炉へドラッグして使えます。右のタブで章を、下の矢印でページを切り替えます。"
             ),
             "qs_h2": "固定個数と混載梱包",
             "qs_b2": (
@@ -685,19 +743,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "拡張・投入・合成",
             "qs_b3": (
-                "通常モードでも、3Dプリンター用フィラメント1個と純度が「非常に高い」以上の金属インゴット1個を別々に本体へドラッグすると、両側に1行ずつ、最大5行追加できます。梱包だけなら「投入」に入れてください。\n\n浄水錠と水質試験紙は容器ごと投入でき、空容器は消えます。通常のフィルター6個で分解できない大型フィルターを作り、フィルター枠に直接装着できます。"
+                "3Dプリント用フィラメント1個と純度「非常に高い」以上のインゴット1個を別々に本体へドラッグすると、両側に1行ずつ最大5行追加できます（ハードコアは18×10到達後）。梱包だけなら「投入」に入れてください。\n"
+                "\n"
+                "浄水錠と水質試験紙は容器ごと投入でき、空容器は消えます。ろ過器・高度なろ過器・コットン生地・ろ過ハイドロリードは分解不可の新しいアイテムになります。"
             ),
-            "st_intro": "Esc → 設定 → 匠作工房。メニュー内の設定は「適用」で反映されます。",
+            "st_intro": "Esc → 設定 → 匠作工房。「適用」で反映、一部は再起動が必要です。",
             "st_op_h": "操作設定",
             "st_1": "・パックをダブルクリック（初期設定：開く）",
             "st_1b": (
-                "初期設定では、ダブルクリックで密封パックを開き、1個ずつ出し入れできます。「起動する」は1個、「中身を抜く」はすべて取り出します。\n「一括展開」にするとダブルクリックで全展開します。入りきらない品はパックに残ります。"
+                "初期設定では、ダブルクリックでパックを開き、1個ずつ出し入れできます。「起動する」は1個、「中身を抜く」はすべて取り出します。\n"
+                "「一括展開」にするとダブルクリックで全展開します。入りきらない品はパックに残ります。"
             ),
             "st_2": "・空になったパックを自動破棄（初期オン）",
-            "st_2b": "オフにすると、最後の1個を取り出したり使い切ったりしても、密封パックを含む空の包装が残ります。",
-            "st_opt_h": "最適化項目",
-            "st_3": "・密封包装",
-            "st_3b": "密封できるレシピは必ず密封パックになります。出力欄で補充でき、品をパックに重ねても入ります。「同じ規格で補充」では同じ品・同じ規格だけ補充します。対象となる以前の通常パックは読み込み時に変換されます。",
+            "st_2b": "オフにすると、最後の1個を取り出したり使い切ったりしても空のパックが残り、補充して再利用できます。",
+            "st_opt_h": "表示と最適化",
+            "st_3": "・パック残数バッジ（初期オン）",
+            "st_3b": "パック右下に残り個数を表示します。マス詰めは90%以上でオレンジ、満杯で青緑。未満杯のパックは出力欄で補充でき、合う品を重ねても入ります。",
             "st_4": "・容器ホバー評価の最適化（初期オフ・最適化）",
             "st_4b": "パックや冷蔵庫などのホバー時評価をキャッシュし、カーソル通過時のカクつきを減らします。",
             "st_5": "・容器のオンデマンド評価（初期オフ・最適化）",
@@ -712,7 +773,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h1": "即時反映（「適用」で反映）",
             "ot_b1": (
                 "・化学フィニッシャーのパックレシピ（初期オン）\n"
-                "バニラ「出力」の横に「工房製作」ボタンを追加し、錠剤瓶・粉末瓶・注射器パックを直接製作できます。\n"
+                "「工房レシピ」に錠剤瓶・粉末瓶・注射器パックを追加します。\n"
                 "オフの間は選択を保持したまま一時停止します。"
             ),
             "ot_h2": "ロード前反映（初期オフ・ゲーム内変更は再起動）",
@@ -754,12 +815,17 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_water": "8. 浄水用品（5）",
             "toc_lbl_sec_medical": "9. 医薬品・医療品（23）",
             "toc_lbl_sec_industrial": "10. 工業素材（17）",
-            "toc_lbl_sec_weapons": "11. 武器・弾薬 (35)",
+            "toc_lbl_sec_weapons": "11. 武器・弾薬（35）",
             "orig_txt": (
-                "・梱包機：ジャックソン博士の初回訪問時に持参。逃すと店でランダム入荷。\n"
-                "・コーヒー：化学フィニッシャーで選択し「工房製作」。湿潤液対応、1杯200 mL（水5：カフェイン3）。\n"
-                "・大型ろ過器：ろ過器6個から合成（分解不可）。最大耐久3600（9倍）、中古混用時は残量按分。\n"
-                "・スラグ回収チップ＆黄晶スラグ（製薬オン必須）：博士の店で購入し溶鉱炉へ装着して副産物を回収。"
+                "・梱包機：ジャックソン博士が販売（「基本ガイド」参照）。\n"
+                "・コーヒー：水とカフェインを含む容器を化学フィニッシャーに入れ、「工房レシピ」で選択。1杯200 mL：水125 mL＋カフェイン75 mL（5:3）。他の液体は純度を下げます。\n"
+                "・分解不可（耐久度は引き継ぎ）：\n"
+                "　大型ろ過器：ろ過器6個\n"
+                "　一体型自浄フィルター：高度なろ過器6個\n"
+                "　コットン生地の束：コットン生地6枚\n"
+                "　ろ過ハイドロリードの束：ろ過ハイドロリード7個\n"
+                "・業務用化学用品：起動すると大瓶になります。\n"
+                "・スラグ回収チップ（ジアン化物錠剤＆避妊薬の製作）：閉店後に博士の店で購入。溶鉱炉で黄晶スラグを回収。"
             ),
             "van_note": "「ジアン化物錠剤＆避妊薬の製作」オンが必要です。開店時にカウンターへレシピメモも届きます（次頁に手順図）。",
             "van_h1": "ジアン化物錠剤",
@@ -767,7 +833,7 @@ GUIDE_TRANSLATIONS = {
                 "1. 溶鉱炉にスラグ回収チップを装着し、鉱石を製錬して黄晶スラグを得る。\n"
                 "2. スラグを粉砕し、黄晶粉と同じ体積の酸を加え、85〜95°Cで抽出。\n"
                 "3. 45〜55°Cに冷やして塩基を加え、中和後の塩基を抽出液と同量にする。\n"
-                "4. コットン生地でろ過→エバポレーターで乾燥→化学フィニッシャーで成形（0.6 mL/錠）。"
+                "4. コットン生地でろ過→エバポレーターで乾燥→化学フィニッシャーで成形（0.6 mL/錠、致死：1.1 mL）。"
             ),
             "van_h2": "避妊薬",
             "van_b2": (
@@ -832,7 +898,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "Zdobywanie i obsługa",
             "qs_b1": (
-                "Dr Jackson przynosi pakowarkę przy pierwszej wizycie. Później może pojawić się w jego sklepie.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Wyłącz „Wydawaj pełne paczki”, aby zacząć zamkniętą paczkę o stałej liczbie sztuk od jednej sztuki.\n\nPaczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Zakładki zmieniają rozdział, strzałki stronę."
+                "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n"
+                "\n"
+                "Włóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n"
+                "\n"
+                "Paczki można sprzedać lub otworzyć. Blender, Piec, Drukarka 3D i inne przyjmują je bezpośrednio; paczki materiałów przeciągnij na maszynę pakującą lub reaktor. Zakładki zmieniają rozdział, strzałki stronę."
             ),
             "qs_h2": "Stała liczba i mieszane paczki",
             "qs_b2": (
@@ -840,19 +910,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "Rozbudowa, wkład i łączenie",
             "qs_b3": (
-                "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach. Puste znikną. Z 6 filtrów powstaje niepodzielny duży filtr pasujący do gniazda."
+                "Przeciągnij osobno na maszynę filament do drukarki 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5; w trybie hardcore od 18×10. Do pakowania użyj pola Wejście.\n"
+                "\n"
+                "Włóż tabletki i paski w pojemnikach. Puste znikną. Filtry do wody, zaawansowane filtry, tkanina z baxełny i filtry hydrotrzcinowe stają się przedmiotami, których nie można rozłożyć."
             ),
-            "st_intro": "Esc → Opcje → Warsztat Rzemieślniczy. Opcje menu działają po wybraniu Zastosuj.",
+            "st_intro": "Esc → Opcje → Warsztat Rzemieślniczy. Działa po Zastosuj, niektóre opcje po restarcie.",
             "st_op_h": "Obsługa",
             "st_1": "· Dwuklik paczki (domyślnie: Otwórz)",
             "st_1b": (
-                "Domyślnie dwuklik otwiera zapieczętowaną paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce."
+                "Domyślnie dwuklik otwiera paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\n"
+                "Przy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce."
             ),
             "st_2": "· Usuwaj puste paczki (Wł.)",
-            "st_2b": "Wyłącz, by zachować puste paczki, także zapieczętowane, po wyjęciu lub zużyciu ostatniej sztuki.",
-            "st_opt_h": "Wydajność",
-            "st_3": "· Zapieczętowane paczki",
-            "st_3b": "Receptury z pieczętowaniem zawsze dają zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko ten sam przedmiot i rozmiar. Pasujące stare zwykłe paczki są zamieniane po wczytaniu.",
+            "st_2b": "Wyłącz, by zachować puste paczki po wyjęciu lub zużyciu ostatniej sztuki.",
+            "st_opt_h": "Wyświetlanie i wydajność",
+            "st_3": "· Znacznik liczby w paczce (Wł.)",
+            "st_3b": "Pokazuje liczbę sztuk w prawym dolnym rogu: paczki siatkowe od 90% na pomarańczowo, pełne na turkusowo. Uzupełniaj niepełne paczki w Wyjściu albo upuszczaj na nie pasujące przedmioty.",
             "st_4": "· Bufor wyceny pojemników (Wył. · Wyd.)",
             "st_4b": "Zapamiętuje wycenę po najechaniu na paczki, lodówki i pojemniki, zmniejszając przycięcia.",
             "st_5": "· Wycena na żądanie (Wył. · Wyd.)",
@@ -867,7 +940,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h1": "Natychmiastowe (po Zastosuj)",
             "ot_b1": (
                 "· Receptury paczek wykańczacza (Wł.)\n"
-                "Dodaje przycisk Warsztat obok Wyjścia do produkcji paczek tabletek, proszku i strzykawek.\n"
+                "Dodaje do Receptury warsztatu paczki tabletek, proszku i strzykawek.\n"
                 "Wyłączenie pauzuje paczki bez utraty wyboru."
             ),
             "ot_h2": "Przed wczytaniem (Wył.; w grze restart)",
@@ -911,10 +984,15 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_industrial": "10. Przemysłowe (17)",
             "toc_lbl_sec_weapons": "11. Broń i amunicja (35)",
             "orig_txt": (
-                "· Maszyna pakująca: przynosi dr Jackson przy 1. wizycie; potem losowo w jego sklepie.\n"
-                "· Kawa: wybierz w wykańczaczu chemicznym i kliknij Warsztat. Mokry miks: 5 wody : 3 kofeiny (200 mL).\n"
-                "· Duży filtr do wody: z 6 filtrów (nierozbieralny); wytrzymałość 3600 (9×), skalowana przy zużytych.\n"
-                "· Moduł odzysku żużla i żużel (wymaga opcji chemii): kup moduł u Jacksona i zamontuj w piecu."
+                "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n"
+                "· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Filiżanka 200 mL: 125 mL wody i 75 mL kofeiny (5:3); inne płyny obniżają czystość.\n"
+                "· Nie można rozłożyć (trwałość zostaje):\n"
+                "  Duży filtr do wody: 6 filtrów do wody\n"
+                "  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n"
+                "  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n"
+                "  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n"
+                "· Profesjonalne środki chemiczne: Aktywuj daje duże butelki.\n"
+                "· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel."
             ),
             "van_note": "Wymaga opcji «Wytwarzanie zyjanku i antykoncepcji». Po otwarciu sklepu notatki pojawią się też na ladzie (schemat obok).",
             "van_h1": "Tabletki zyjanku",
@@ -922,7 +1000,7 @@ GUIDE_TRANSLATIONS = {
                 "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę na żółtokrystaliczny żużel.\n"
                 "2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n"
                 "3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n"
-                "4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.)."
+                "4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.; śmiertelna: 1,1 mL)."
             ),
             "van_h2": "Tabletki antykoncepcyjne",
             "van_b2": (
@@ -987,7 +1065,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "Получение и работа",
             "qs_b1": (
-                "Доктор Джексон принесёт упаковщик при первом визите. Позже он может появиться в его магазине.\n\nПоложите товар в «Загрузку», нажмите «Упаковать» и заберите его из «Выхода». Отключите «Выдача полных упаковок», чтобы начать запечатанную упаковку с фиксированным количеством с одной штуки.\n\nУпаковки можно продать, открыть или перетащить на подходящую цель. Вкладки меняют главу, стрелки — страницу."
+                "Доктор Джексон принесёт упаковочную машину при первом визите. Если пропустите, купите её в его лавке после закрытия.\n"
+                "\n"
+                "Положите товар в «Загрузку», нажмите «Упаковать» и заберите его из «Выхода». Без «Выдачи полных упаковок» хватит одной штуки.\n"
+                "\n"
+                "Упаковки можно продать или открыть. Блендер, горн, 3D-принтер и др. принимают их напрямую; упаковки материалов перетащите на упаковочную машину или реактор. Вкладки меняют главу, стрелки — страницу."
             ),
             "qs_h2": "Фиксированный счёт и сборка",
             "qs_b2": (
@@ -995,19 +1077,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "Расширение, загрузка и сборка",
             "qs_b3": (
-                "В обычном режиме перетащите на машину по отдельности нить для 3D-печати и слиток очень высокой чистоты или выше. Каждая пара добавляет ряд с обеих сторон, до 5 рядов. Для упаковки используйте «Загрузку».\n\nТаблетки и тест-полоски можно класть в таре. Пустая тара исчезнет. Из 6 фильтров выйдет неделимый большой фильтр для слота."
+                "Перетащите на машину по отдельности нить для 3D-принтера и слиток очень высокой чистоты или выше. Каждая пара добавляет ряд с обеих сторон, до 5; в хардкорном режиме — после 18×10. Для упаковки используйте «Загрузку».\n"
+                "\n"
+                "Таблетки и тест-полоски можно класть в таре. Пустая тара исчезнет. Фильтры для воды, продвинутые фильтры, коттоновая ткань и фильтры из гидротростника станут предметами, которые нельзя разобрать."
             ),
-            "st_intro": "Esc → Настройки → Ремесленная мастерская. Настройки меню вступают в силу после «Применить».",
+            "st_intro": "Esc → Настройки → Ремесленная мастерская. Некоторые настройки требуют перезапуска.",
             "st_op_h": "Управление",
             "st_1": "· Двойной щелчок по упаковке (по умолчанию: Открыть)",
             "st_1b": (
-                "По умолчанию двойной щелчок открывает запечатанную упаковку, чтобы доставать и добавлять предметы. «Активировать» достаёт один, «Разгрузить» — все.\nПри «Распаковать» двойной щелчок достаёт всё. Что не поместилось, остаётся внутри."
+                "По умолчанию двойной щелчок открывает упаковку, чтобы доставать и добавлять предметы. «Активировать» достаёт один, «Разгрузить» — все.\n"
+                "При «Распаковать» двойной щелчок достаёт всё. Что не поместилось, остаётся внутри."
             ),
             "st_2": "· Удалять пустые упаковки (Вкл.)",
-            "st_2b": "Отключите, чтобы пустые упаковки, в том числе запечатанные, оставались после изъятия или расхода последнего предмета.",
-            "st_opt_h": "Оптимизация",
-            "st_3": "· Запечатанные упаковки",
-            "st_3b": "Рецепты с запечатыванием всегда дают запечатанные упаковки. Пополняйте неполные на выходе или перетаскивайте предметы на них. «Дополнять тем же размером» берёт только тот же предмет того же размера. Подходящие старые обычные упаковки преобразуются при загрузке.",
+            "st_2b": "Отключите, чтобы пустые упаковки оставались после изъятия или расхода последнего предмета.",
+            "st_opt_h": "Отображение и оптимизация",
+            "st_3": "· Значок количества на упаковке (Вкл.)",
+            "st_3b": "Показывает количество справа внизу: упаковки с сеткой от 90% — оранжевые, полные — бирюзовые. Пополняйте неполные на «Выходе» или перетаскивайте на них подходящие предметы.",
             "st_4": "· Кэш оценки контейнеров (Выкл. · Опт.)",
             "st_4b": "Кэширует стоимость при наведении на упаковки, холодильники и контейнеры, убирая подвисания.",
             "st_5": "· Оценка по запросу (Выкл. · Опт.)",
@@ -1021,8 +1106,8 @@ GUIDE_TRANSLATIONS = {
             "hc_warn": "Перед переключением: опустошите загрузку, выход, слот питания и справочника всех упаковочных машин и сохранитесь.",
             "ot_h1": "Сразу после «Применить»",
             "ot_b1": (
-                "· Рецепты упаковок упаковщика химпродукции (Вкл.)\n"
-                "Добавляет кнопку «Мастерская» рядом с «Запуск» для фасовки таблеток, порошков и шприцов.\n"
+                "· Рецепты упаковок упаковщика химической продукции (Вкл.)\n"
+                "Добавляет в «Рецепт мастерской» фасовку таблеток, порошков и шприцов.\n"
                 "Отключение ставит выбранный рецепт на паузу."
             ),
             "ot_h2": "До загрузки (выкл.; в игре перезапуск)",
@@ -1066,10 +1151,15 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_industrial": "10. Промматериалы (17)",
             "toc_lbl_sec_weapons": "11. Оружие и боеприпасы (35)",
             "orig_txt": (
-                "· Упаковочная машина: приносит доктор Джексон в 1-й визит; иначе случайно в его лавке.\n"
-                "· Кофе: выберите в упаковщике химпродукции → «Мастерская». Жидкая смесь: 5 воды : 3 кофеина (200 мл).\n"
-                "· Большой фильтр для воды: из 6 фильтров (неразборный); прочность 3600 (9×), с учётом износа.\n"
-                "· Чип извлечения шлака и шлак (нужна опция химии): купите у Джексона и вставьте в горн."
+                "· Упаковочная машина: у доктора Джексона, см. «Быстрый старт».\n"
+                "· Кофе: ёмкость с водой и кофеином — в упаковщик химической продукции, кофе — в «Рецепте мастерской». Чашка 200 мл: 125 мл воды и 75 мл кофеина (5:3); другие жидкости снижают чистоту.\n"
+                "· Нельзя разобрать (прочность сохраняется):\n"
+                "  Большой фильтр для воды: 6 фильтров для воды\n"
+                "  Встроенный самоочищающийся фильтр: 6 продвинутых фильтров\n"
+                "  Свёрток коттоновой ткани: 6 коттоновых тканей\n"
+                "  Связка фильтров из гидротростника: 7 таких фильтров\n"
+                "· Проф. химические припасы: при активации — большие бутылки.\n"
+                "· Чип извлечения шлака (производство зианида и контрацептивов): у Джексона после закрытия; в горне руда даёт и шлак."
             ),
             "van_note": "Требует «Производство зианида и контрацептивов». При открытии лавки записки появятся на прилавке (схема далее).",
             "van_h1": "Таблетки зианида",
@@ -1077,7 +1167,7 @@ GUIDE_TRANSLATIONS = {
                 "1. Установите чип извлечения шлака в горн и переплавьте руду в жёлтокристаллический шлак.\n"
                 "2. Измельчите шлак, добавьте кислоту в объёме порошка и экстрагируйте при 85–95°C.\n"
                 "3. Остудите до 45–55°C. После нейтрализации объём щёлочи должен равняться объёму экстракта.\n"
-                "4. Отфильтруйте коттоновой тканью, высушите в испарителе, спрессуйте в упаковщике (0,6 мл/шт.)."
+                "4. Отфильтруйте коттоновой тканью, высушите в испарителе, спрессуйте в упаковщике (0,6 мл/шт.; смертельная: 1,1 мл)."
             ),
             "van_h2": "Противозачаточные таблетки",
             "van_b2": (
@@ -1142,7 +1232,11 @@ GUIDE_TRANSLATIONS = {
         "elements": {
             "qs_h1": "Cómo conseguirla y usarla",
             "qs_b1": (
-                "El Dr. Jackson trae la empaquetadora en su primera visita. Después puede aparecer en su tienda.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Desactiva «Salida de paquetes llenos» para iniciar un paquete sellado de cantidad fija con un solo artículo.\n\nVende los paquetes, ábrelos o arrástralos a un destino compatible. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
+                "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n"
+                "\n"
+                "Pon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo.\n"
+                "\n"
+                "Vende o abre los paquetes. La Mezcladora, la Fragua, la Impresora 3D y otras los aceptan directamente; arrastra los de materiales a la empaquetadora o a un reactor. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
             ),
             "qs_h2": "Cantidad fija y mezcla",
             "qs_b2": (
@@ -1150,19 +1244,22 @@ GUIDE_TRANSLATIONS = {
             ),
             "qs_h3": "Ampliación, entrada y combinación",
             "qs_b3": (
-                "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Con 6 filtros se obtiene un filtro grande indivisible para la ranura."
+                "Arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5; en modo hardcore, tras 18×10. Para empaquetar, usa Entrada.\n"
+                "\n"
+                "Carga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Filtros de agua, filtros mejorados, tela de alkotón y filtros de hidrojuncos dan objetos que no se pueden desmontar."
             ),
-            "st_intro": "Esc → Opciones → Taller Artesanal. Los cambios del menú se aplican al pulsar Aplicar.",
+            "st_intro": "Esc → Opciones → Taller Artesanal. Pulsa Aplicar; algunas requieren reiniciar.",
             "st_op_h": "Controles",
             "st_1": "· Doble clic en un paquete (por defecto: Abrirlo)",
             "st_1b": (
-                "Por defecto, el doble clic abre un paquete sellado para sacar o añadir artículos. Activar saca uno, Descargar todos.\nCon «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto."
+                "Por defecto, el doble clic abre un paquete para sacar o añadir artículos. Activar saca uno, Descargar todos.\n"
+                "Con «Desempaquetarlo», el doble clic lo saca todo. Lo que no cabe se queda dentro; haz hueco para sacar el resto."
             ),
             "st_2": "· Descartar paquetes vacíos (Sí)",
-            "st_2b": "Desactiva esta opción para conservar los paquetes vacíos, incluso los sellados, al retirar o usar el último artículo.",
-            "st_opt_h": "Rendimiento",
-            "st_3": "· Paquetes sellados",
-            "st_3b": "Las recetas que admiten sellado siempre dan paquetes sellados. Rellena los parciales en la salida o suelta artículos sobre ellos. «Rellenar con el mismo tamaño» solo admite el mismo artículo y tamaño. Los paquetes normales antiguos compatibles se convierten al cargar.",
+            "st_2b": "Desactiva esta opción para conservar los paquetes vacíos al retirar o usar el último artículo.",
+            "st_opt_h": "Visualización y rendimiento",
+            "st_3": "· Insignia de cantidad en paquetes (Sí)",
+            "st_3b": "Muestra la cantidad abajo a la derecha: naranja al 90 % en paquetes de cuadrícula y turquesa al llenarse. Rellena los parciales en Salida o suelta sobre ellos artículos de su receta.",
             "st_4": "· Caché de valor en contenedores (No · Rend.)",
             "st_4b": "Guarda en caché el valor al pasar el cursor sobre paquetes, neveras y contenedores para reducir tirones.",
             "st_5": "· Valoración bajo demanda (No · Rend.)",
@@ -1177,7 +1274,7 @@ GUIDE_TRANSLATIONS = {
             "ot_h1": "Inmediato (al pulsar Aplicar)",
             "ot_b1": (
                 "· Recetas de paquetes de estación de acabado (Sí)\n"
-                "Añade el botón Taller junto a Producir para fabricar lotes de píldoras, polvo e inyectores.\n"
+                "Añade a la Receta del taller paquetes de píldoras, polvo e inyectores.\n"
                 "Desactivarlo pausa el lote sin perder tu selección."
             ),
             "ot_h2": "Antes de cargar (No; reiniciar en partida)",
@@ -1221,10 +1318,15 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_industrial": "10. Industria (17)",
             "toc_lbl_sec_weapons": "11. Armas y munición (35)",
             "orig_txt": (
-                "· Empaquetadora: la trae el Dr. Jackson en su 1.ª visita; si no, aparece al azar en su tienda.\n"
-                "· Café: elígelo en la estación de acabado y pulsa Taller. Mezcla húmeda: 5 agua : 3 cafeína (200 mL).\n"
-                "· Filtro de agua grande: 6 filtros combinados (inseparable); 3600 durabilidad (9×), proporcional si están usados.\n"
-                "· Chip y escoria de cristal amarillo (requiere opción química): compra el chip a Jackson e instálalo en la fragua."
+                "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n"
+                "· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Taza de 200 mL: 125 mL de agua y 75 mL de cafeína (5:3); otros líquidos bajan la pureza.\n"
+                "· No se pueden desmontar (conservan la durabilidad):\n"
+                "  Filtro de agua grande: 6 filtros de agua\n"
+                "  Filtro autolimpiante integrado: 6 filtros mejorados\n"
+                "  Fardo de tela de alkotón: 6 telas de alkotón\n"
+                "  Haz de filtros de hidrojuncos: 7 filtros de hidrojuncos\n"
+                "· Suministros químicos pro: al activarlos dan botellas grandes.\n"
+                "· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria."
             ),
             "van_note": "Requiere «Fabricación de zianirina y anticonceptivos». Al abrir la tienda aparecen notas en el mostrador (esquema siguiente).",
             "van_h1": "Píldoras de zianirina",
@@ -1232,7 +1334,7 @@ GUIDE_TRANSLATIONS = {
                 "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n"
                 "2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n"
                 "3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n"
-                "4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.)."
+                "4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.; letal: 1,1 mL)."
             ),
             "van_h2": "Píldoras anticonceptivas",
             "van_b2": (

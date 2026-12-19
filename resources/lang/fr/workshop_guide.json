@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Le Dr Jackson apporte une emballeuse à sa première visite. Sinon, surveillez les arrivages de sa boutique.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Désactivez « Sortie des colis pleins » pour commencer un colis scellé à quantité fixe avec un seul article.\n\nVendez, ouvrez ou utilisez les colis sur une cible compatible. Onglets pour les chapitres, flèches pour les pages.",
+          "text": "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit.\n\nVendez ou ouvrez les colis. Mixeur, Four, Imprimante 3D, etc. les prennent directement ; glissez les colis de matériaux sur la machine d'emballage ou un réacteur. Onglets pour les chapitres, flèches pour les pages.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1492,7 +1492,7 @@
         {
           "type": "text",
           "id": "qs_b3",
-          "text": "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Six filtres donnent un grand filtre indivisible à insérer dans un logement.",
+          "text": "Glissez séparément sur la machine un filament d'impression 3D et un lingot de pureté très élevée ou plus. Chaque paire ajoute une ligne aux deux grilles, jusqu'à 5 ; en hardcore, après 18×10. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Filtres à eau, filtres avancés, koton tissé et filtres en hydroseau deviennent des objets indémontables.",
           "style": "body",
           "x": 39.3,
           "y": 240.0,
@@ -1547,7 +1547,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Échap → Paramètres → Atelier Artisanal. Validez les options du menu avec Appliquer.",
+          "text": "Échap → Paramètres → Atelier Artisanal. Certaines options exigent un redémarrage.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Par défaut, le double-clic ouvre un colis scellé pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace.",
+          "text": "Par défaut, le double-clic ouvre un colis pour y retirer ou ajouter des articles. Activer en retire un, Décharger tous.\nAvec « Le déballer », le double-clic retire tout. Ce qui ne tient pas reste dans le colis ; libérez de l’espace.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Désactivez cette option pour garder les colis vides, même scellés, après retrait ou utilisation du dernier article.",
+          "text": "Désactivez cette option pour garder les colis vides après retrait ou utilisation du dernier article.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1682,7 +1682,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Performances",
+          "text": "Affichage et performances",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Colis scellés",
+          "text": "· Badge de quantité des colis (Activé)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Les recettes scellables produisent toujours des colis scellés. Complétez un colis entamé en sortie ou déposez-y des articles. « Compléter à taille identique » se limite au même article et à la même taille. Les anciens colis ordinaires compatibles sont convertis au chargement.",
+          "text": "Affiche le nombre restant en bas à droite : orange dès 90 % pour les colis en grille, turquoise une fois plein. Complétez un colis entamé en Sortie ou déposez-y des articles de sa recette.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
@@ -1931,7 +1931,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Recettes de lots du poste de finition (Activé)\nAjoute un bouton Atelier près de Résultat pour produire flacons et lots de seringues.\nDésactiver met la sélection en pause sans la perdre.",
+          "text": "· Recettes de lots du poste de finition (Activé)\nAjoute flacons de pilules, de poudre et lots de seringues à la Recette d'atelier.\nDésactiver met la sélection en pause sans la perdre.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Machine d'emballage : apportée par le Pr Jackson à sa 1re visite, sinon aléatoire en boutique.\n· Café : sélectionnez-le au poste de finition puis cliquez sur Atelier. Mélange humide : 5 eau / 3 caféine (200 mL).\n· Grand filtre à eau : 6 filtres combinés (indémontable) ; durabilité max 3600 (×9), ajustée si filtres usagés.\n· Puce de récupération & scories (option chimie requise) : achetez la puce chez Jackson et placez-la dans un four.",
+          "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Tasse de 200 mL : 125 mL d'eau, 75 mL de caféine (5:3) ; d'autres liquides baissent la pureté.\n· Indémontables (durabilité conservée) :\n  Grand filtre à eau : 6 filtres à eau\n  Filtre autonettoyant intégré : 6 filtres à eau avancés\n  Botte de koton tissé : 6 koton tissé\n  Botte de filtres en hydroseau : 7 filtres en hydroseau\n· Matériel chimique pro : Activer donne de grandes bouteilles.\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai donne des scories.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule).",
+          "text": "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule ; létale : 1,1 mL).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,
