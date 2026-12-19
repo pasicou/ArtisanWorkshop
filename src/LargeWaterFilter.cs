@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace ArtisanWorkshop
@@ -107,7 +106,8 @@ namespace ArtisanWorkshop
 
         private static int ReedWorth(int count) => count + count / ReedInputCount;
 
-        // What a combined filter takes over from the items it is made of.
+        // What a product takes over from the items it is made of: what its own recipe gives on top
+        // (durability), then what every such product takes over (CombinedItemTraits).
         internal static void TakeOver(GameItem product, IReadOnlyList<GameItem> inputs)
         {
             if (product == null || inputs == null || inputs.Count == 0) return;
@@ -119,56 +119,14 @@ namespace ArtisanWorkshop
                     break;
                 case FabricId:
                     ApplyCombinedDurability(product, inputs, FabricVanillaDurability, 9);
-                    ApplyFoodTraits(product, inputs);
-                    ApplyLiquids(product, inputs);
                     break;
                 case ReedId:
                     // A pack from an earlier version can hold any number up to 18.
                     product.SetValue(ReedValue * inputs.Count);
                     ApplyCombinedDurability(product, inputs, ReedVanillaDurability, ReedWorth(inputs.Count));
-                    ApplyFoodTraits(product, inputs);
-                    ApplyLiquids(product, inputs);
                     break;
             }
-        }
-
-        private static void ApplyFoodTraits(GameItem product, IReadOnlyList<GameItem> inputs)
-        {
-            // One plain item among them makes the whole product inedible.
-            if (!inputs.All(item => item.IsGameItemType("FOOD"))) return;
-
-            // Edible produce without an amount counts as the game's default for it.
-            long totalCalories = inputs.Sum(item => item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG)
-                ? Math.Max(0L, item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt())
-                : PlantTraitList.EDIBLE_CALORIES);
-            product.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
-            product.SetGameItemType("FOOD");
-            FoodItemHelper.InitFoodItem(product, (int)Math.Min(totalCalories, int.MaxValue), isCanned: false);
-
-            if (!inputs.All(item => item.IsTag("PLANT_TASTE_PERCENT_INT") &&
-                item.GetTagReadonly("PLANT_TASTE_DISPLAY_STRING").GetString() == "delicious")) return;
-            int percent = inputs.Min(item => item.GetTagReadonly("PLANT_TASTE_PERCENT_INT").GetInt());
-            if (percent <= 0) return;
-            product.ModifyTag("PLANT_TASTE_PERCENT_INT", state => state.Enable().SetInt(percent));
-            product.ModifyTag("PLANT_TASTE_DISPLAY_STRING", state => state.Enable().SetString("delicious"));
-            PlantTraitList.LoadTasteFeature(product);
-        }
-
-        // Crop genes can also put liquids (caffeine, mushroom mush) into the produce. They add up, and
-        // the product goes into the blender as its items did. Dream cap mush makes an item contraband.
-        private static void ApplyLiquids(GameItem product, IReadOnlyList<GameItem> inputs)
-        {
-            int level = inputs.Max(ContrabandHelper.GetContrabandLevel);
-            if (level > 0) ContrabandHelper.InitContrabandItem(product, level);
-
-            if (!inputs.Any(item => item.IsTag(ChemicalHelper.CHEM_ITEM_TAG))) return;
-            ChemicalHelper.InitChemItem(product, isBlendable: inputs.Any(item => item.IsTag(ChemicalHelper.BLENDABLE_TAG)));
-            foreach (Liquid liquid in Liquid.Liquids)
-            {
-                long total = inputs.Sum(item => (long)item.ReadTagInt(liquid.currentPart));
-                if (total > 0)
-                    ChemicalHelper.SetChemContentUL(product, liquid.identifier, (int)Math.Min(total, int.MaxValue));
-            }
+            CombinedItemTraits.Apply(product, inputs);
         }
 
         internal static void RestoreFabricPricing()
