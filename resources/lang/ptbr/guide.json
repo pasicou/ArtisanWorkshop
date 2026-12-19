@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "O Dr. Jackson traz a Empacotadora na primeira visita. Se perder, compre na loja dele depois do expediente.\n\nColoque os itens na Entrada, clique em Empacotar e retire os pacotes na Saída. Sem “Saída de pacote cheio”, basta um item.\n\nVenda ou abra os pacotes. Liquidificador, Fornalha, Impressora 3D e outras máquinas aceitam pacotes direto; arraste pacotes de materiais até a Empacotadora ou um reator. Use as abas para mudar de capítulo e as setas para virar a página."
+      "text": "O Dr. Jackson traz a Empacotadora na primeira visita. Se perder, compre na loja dele depois do expediente.\n\nColoque os itens na Entrada, clique em Empacotar e retire os pacotes na Saída. Sem “Saída de pacote cheio”, basta um item.\n\nVenda os pacotes, abra-os ou arraste-os até um alvo compatível. Liquidificador, Fornalha, Impressora 3D e outras máquinas aceitam pacotes de materiais. Use as abas para mudar de capítulo e as setas para virar a página."
     },
     {
       "key": "guide.title.qs_h2",
@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Arraste separadamente até a máquina um filamento 3D e um lingote de pureza muito alta ou superior. Cada par acrescenta uma linha de cada lado, até 5; no modo Hardcore, só após 18×10. Para empacotar, use a Entrada.\n\nColoque pastilhas e tiras de teste com o recipiente. Os vazios somem. Filtros de Água, Filtros Avançados, Tecido Kotton e Filtros de Hydroreed viram itens que não podem ser desmontados."
+      "text": "No modo normal, arraste separadamente até a máquina um filamento 3D e um lingote de pureza muito alta ou superior. Cada par acrescenta uma linha de cada lado, até 5. Para empacotar, use a Entrada.\n\nColoque pastilhas e tiras de teste com o recipiente. Os vazios somem. Filtros de Água, Filtros Avançados, Tecido Kotton e Filtros de Hydroreed viram itens que não podem ser desmontados."
     },
     {
       "key": "guide.title.st_intro",
@@ -108,7 +108,7 @@
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Mostra os itens restantes no canto inferior direito: laranja com 90% na grade e turquesa quando cheio. Complete pacotes parciais na Saída ou arraste itens compatíveis sobre eles."
+      "text": "Mostra os itens restantes no canto inferior direito: laranja com 90% na grade e verde quando cheio. Devolva pacotes parciais à Saída da Empacotadora ou arraste itens compatíveis sobre eles."
     },
     {
       "key": "guide.text.st_4",
@@ -148,7 +148,7 @@
     },
     {
       "key": "guide.text.ot_b1",
-      "text": "· Pacotes no Finalizador Químico (ligado)\nAdiciona à 「Receita da Oficina」 pacotes de pílulas, de pó e de injetores.\nDesativar pausa a produção e mantém a seleção. Reative para continuar."
+      "text": "· Pacotes no Finalizador Químico (ligado)\nO botão 「Fabricar」 ao lado de 「Saída」 produz pacotes de frascos de pílulas ou de pó e de injetores.\nDesativar pausa a produção e mantém a seleção. Reative para continuar."
     },
     {
       "key": "guide.text.ot_h2",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Empacotadora: vendida pelo Dr. Jackson; veja 「Primeiros Passos」.\n· Café: recipiente com água e cafeína no Finalizador Químico e Café em 「Receita da Oficina」. Xícara de 200 mL: 125 mL de água e 75 mL de cafeína (5:3); outros líquidos reduzem a pureza.\n· Não podem ser desmontados (durabilidade mantida):\n  Filtro de Água Grande: 6 Filtros de Água\n  Filtro Autolimpante Integrado: 6 Filtros de Água Avançados\n  Pacote de Tecido Kotton: 6 Tecidos Kotton\n  Feixe de Filtros de Hydroreed: 7 Filtros de Hydroreed\n· Suprimentos Químicos Pro: ao ativar, viram frascos grandes.\n· Chip de Recuperação de Escória (fabricação de Zyanide): vendido pelo Jackson após o expediente; na Fornalha, o Minério de Metal gera escória."
+      "text": "· Empacotadora: vendida pelo Dr. Jackson; veja 「Primeiros Passos」.\n· Café: recipiente com água e cafeína no Finalizador Químico e Café em 「Receita da Oficina」. Cada xícara usa 125 mL de água e 75 mL de cafeína; outros líquidos reduzem a pureza.\n· Não podem ser desmontados (durabilidade mantida):\n  Filtro de Água Grande: 6 Filtros de Água\n  Filtro Autolimpante Integrado: 6 Filtros de Água Avançados\n  Pacote de Tecido Kotton: 6 Tecidos Kotton\n  Feixe de Filtros de Hydroreed: 7 Filtros de Hydroreed\n· Suprimentos Químicos Pro: ao desempacotar, viram frascos grandes.\n· Chip de Recuperação de Escória (fabricação de Zyanide): vendido pelo Jackson após o expediente; na Fornalha, o Minério de Metal gera escória."
     },
     {
       "key": "guide.title.van_note",
@@ -232,7 +232,7 @@
     },
     {
       "key": "guide.text.van_b1",
-      "text": "1. Instale o Chip de Recuperação de Escória na Fornalha e refine Minério de Metal para obter Escória de Cristal Amarelo.\n2. Bata a escória no Liquidificador e adicione ácido em volume igual ao do Pó de Cristal Amarelo; extraia a 85–95°C.\n3. Reduza para 45–55°C e adicione base; após neutralizar o ácido residual, é preciso haver base em volume igual ao do Extrato de Cristal Amarelo.\n4. Filtre com Tecido Kotton e seque no Evaporador; prense no Finalizador Químico (0.6 mL por pílula; 4.8 mL por frasco inteiro; letal: 1.1 mL)."
+      "text": "1. Instale o Chip de Recuperação de Escória na Fornalha e refine Minério de Metal para obter Escória de Cristal Amarelo.\n2. Bata a escória no Liquidificador e adicione ácido em volume igual ao do Pó de Cristal Amarelo; extraia a 85–95°C.\n3. Reduza para 45–55°C e adicione base; após neutralizar o ácido residual, é preciso haver base em volume igual ao do Extrato de Cristal Amarelo.\n4. Filtre com Tecido Kotton e seque no Evaporador; prense no Finalizador Químico (0.6 mL por pílula; 4.8 mL por frasco inteiro)."
     },
     {
       "key": "guide.text.van_h2",

@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n\nPakete verkaufen oder öffnen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Pakete direkt an; Materialpakete auf die Verpackungsmaschine oder den Improvisierten Mikro-Atomreaktor ziehen. Reiter wechseln Kapitel, Pfeile die Seite."
+      "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n\nPakete verkaufen, öffnen oder auf passende Ziele ziehen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Materialpakete an. Reiter wechseln Kapitel, Pfeile die Seite."
     },
     {
       "key": "guide.title.qs_h2",
@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Je ein 3D-Druck-Filament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5; im Hardcore-Modus erst ab 18×10. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. Wasserfilter, fortschrittliche Wasserfilter, Kaumwollstoff und Hydroschilffilter werden zu nicht zerlegbaren Gegenständen."
+      "text": "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. Wasserfilter, fortschrittliche Wasserfilter, Kaumwollstoff und Hydroschilffilter werden zu nicht zerlegbaren Gegenständen."
     },
     {
       "key": "guide.title.st_intro",
@@ -108,7 +108,7 @@
     },
     {
       "key": "guide.text.st_3b",
-      "text": "Zeigt die Restmenge unten rechts: Rasterpakete ab 90 % orange, volle Pakete türkisgrün. Teilpakete in der Ausgabe auffüllen oder passende Ware darauf ziehen."
+      "text": "Zeigt die Restmenge unten rechts: Rasterpakete ab 90 % orange, volle Pakete grün. Teilpakete zurück in die Ausgabe der Verpackungsmaschine legen oder passende Ware direkt darauf ziehen."
     },
     {
       "key": "guide.text.st_4",
@@ -148,7 +148,7 @@
     },
     {
       "key": "guide.text.ot_b1",
-      "text": "· Paketrezepte des Chemikalien-Konfektionsmoduls (An)\nFügt dem Werkstatt-Rezept Pillen-, Pulver- und Injektorpakete hinzu.\nAusschalten pausiert Pakete, merkt sich aber die Auswahl."
+      "text": "· Paketrezepte des Chemikalien-Konfektionsmoduls (An)\nFügt neben Ausgabe den Werkstatt-Button für Pillen-, Pulver- und Injektorpakete hinzu.\nAusschalten pausiert Pakete, merkt sich aber die Auswahl."
     },
     {
       "key": "guide.text.ot_h2",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Tasse 200 mL: 125 mL Wasser, 75 mL Koffein (5:3); andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Aktivieren ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
+      "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Je Tasse 125 mL Wasser, 75 mL Koffein; andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Auspacken ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
     },
     {
       "key": "guide.title.van_note",
@@ -232,7 +232,7 @@
     },
     {
       "key": "guide.text.van_b1",
-      "text": "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Metallerz zu Gelbkristallschlacke schmelzen.\n2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n4. Mit Kaumwollstoff filtern, verdampfen, im Chemikalien-Konfektionsmodul pressen (0,6 mL/Pille; tödlich: 1,1 mL)."
+      "text": "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Metallerz zu Gelbkristallschlacke schmelzen.\n2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n4. Mit Kaumwollstoff filtern, verdampfen, im Chemikalien-Konfektionsmodul pressen (0,6 mL/Pille)."
     },
     {
       "key": "guide.text.van_h2",

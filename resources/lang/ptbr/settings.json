@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "Mostra os itens restantes no canto inferior direito do pacote. O fundo fica laranja quando a mistura em grade atinge 90% e turquesa quando o pacote fica cheio. Entra em vigor imediatamente."
+      "text": "Mostra os itens restantes no canto inferior direito do pacote. O fundo fica laranja quando a mistura em grade atinge 90% e verde quando o pacote fica cheio. Entra em vigor imediatamente."
     },
     {
       "key": "settings_hardcore_packing_label",

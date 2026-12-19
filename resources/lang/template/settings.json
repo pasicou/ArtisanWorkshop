@@ -32,7 +32,7 @@
     },
     {
       "key": "settings_warn_empty_machines",
-      "text": "Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save."
+      "text": "Before enabling or disabling, empty the Input, Output, battery and manual slots of every Packaging Machine and save."
     },
     {
       "key": "settings_pure_grade_label",
@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn teal. Applies immediately."
+      "text": "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn green. Applies immediately."
     },
     {
       "key": "settings_hardcore_packing_label",

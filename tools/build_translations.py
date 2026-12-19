@@ -264,7 +264,7 @@ STRINGS = {
         "es": "Autoempaquetado",
     }),
     "machine_auto_pack_desc": ("ui", {
-        "zh-cn": "勾选后，投料区放入物品、成品区腾出空位\n或电池就绪时自动触发打包。",
+        "zh-cn": "勾选后，「投料」放入物品、「成品」腾出空位\n或电池就绪时自动触发打包。",
         "en-us": "When checked, automatically packs when items enter Input,\nOutput frees space, or power is restored.",
         "fr": "Si coché, emballe automatiquement\ndès que des articles entrent, que la sortie se libère\nou que le courant revient.",
         "de": "Wenn aktiviert, wird automatisch verpackt,\nsobald Ware eingeht, der Ausgang frei wird\noder Strom verfügbar ist.",
@@ -304,7 +304,7 @@ STRINGS = {
         "es": "Bloquear paquetes en la entrada",
     }),
     "machine_block_packaged_input_desc": ("ui", {
-        "zh-cn": "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
+        "zh-cn": "勾选后，「投料」不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
         "en-us": "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents.",
         "fr": "L’entrée refuse les colis.\nDécochez pour réintroduire des colis à regrouper.",
         "de": "Der Eingang lehnt Pakete ab.\nZum Zusammenführen von Paketen wieder deaktivieren.",
@@ -334,7 +334,7 @@ STRINGS = {
         "es": "Rellena los paquetes de cuadrícula\nsolo con artículos del mismo tipo y tamaño.\nSi no hay un paquete adecuado,\ncrea paquetes separados por tamaño.",
     }),
     "machine_packaging_change_notice": ("ui", {
-        "zh-cn": "包装用法\n\n双击或右键「打开」包装，可逐件取放；也可把同类物品直接拖到包上补货。\n\n右键「激活」取出一件，「卸载」取出全部物品，放不下的留在包内。双击的作用可在设置的「双击包装」中更改。",
+        "zh-cn": "包装用法\n\n双击或右键「打开」包装，可逐件取放；也可把同类物品拖到包上直接添加。\n\n右键「激活」取出一件，「卸载」取出全部物品，放不下的留在包内。双击的作用可在设置的「双击包装」中更改。",
         "en-us": "Using packs\n\nDouble-click a pack or right-click and select Open to take out or add items. You can also refill a pack by dropping matching items onto it.\n\nActivate takes out one item. Unload takes out all that fit in your inventory; the rest stays inside. Change what a double-click does under Double-Click a Pack in the settings.",
         "fr": "Utiliser les colis\n\nDouble-cliquez sur un colis ou choisissez « Ouvrir » dans le menu contextuel pour retirer ou ajouter des articles. Vous pouvez aussi le compléter en y déposant des articles de sa recette.\n\n« Activer » retire un article. « Décharger » retire tout ce qui tient dans l’inventaire ; le surplus reste dans le colis. L’effet du double-clic se règle dans « Double-clic sur un colis ».",
         "de": "Pakete benutzen\n\nPer Doppelklick oder „Öffnen“ im Kontextmenü entnimmst du Waren oder legst sie ein. Du kannst ein Paket auch auffüllen, indem du passende Waren darauf ziehst.\n\n„Aktivieren“ entnimmt ein Stück. „Entladen“ entnimmt alles, was ins Inventar passt, der Rest bleibt im Paket. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest.",
@@ -722,7 +722,7 @@ STRINGS = {
         "es": "Carga artículos compatibles y pulsa Empaquetar.",
     }),
     "item_packaging_machine_hardcore_desc": ("items", {
-        "zh-cn": "每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。",
+        "zh-cn": "每包耗电 2 点。对机身使用金属锭可同时扩大「投料」和「成品」。",
         "en-us": "Uses 2 power per pack. Use a Metal Ingot on the machine to expand both grids.",
         "fr": "Consomme 2 d'énergie par colis. Utilisez un Lingot de métal sur la machine pour agrandir les deux grilles.",
         "de": "Verbraucht 2 Energie pro Paket. Benutze einen Metallbarren an der Maschine, um beide Raster zu vergrößern.",
@@ -1292,8 +1292,8 @@ STRINGS = {
         "es": "(Retira los filtros instalados antes de desactivar en una partida guardada.)",
     }),
     "settings_warn_empty_machines": ("settings", {
-        "zh-cn": "开启或关闭前，请清空所有打包机的投料区、成品区、电池槽与说明书槽并保存。",
-        "en-us": "Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save.",
+        "zh-cn": "开启或关闭前，请清空所有打包机的「投料」、「成品」、电池槽与说明书槽并保存。",
+        "en-us": "Before enabling or disabling, empty the Input, Output, battery and manual slots of every Packaging Machine and save.",
         "fr": "Avant d'activer ou de désactiver, videz l'entrée, la sortie, la pile et le manuel de chaque machine d'emballage, puis sauvegardez.",
         "de": "Leere vor dem Ein- oder Ausschalten Eingabe, Ausgabe, Batterie- und Handbuchfach jeder Verpackungsmaschine und speichere.",
         "ja": "オン／オフ切り替え前に、すべての梱包機の投入・出力・電源・説明書スロットを空にしてセーブしてください。",
@@ -1492,14 +1492,14 @@ STRINGS = {
         "es": "Insignia de cantidad en paquetes",
     }),
     "settings_pack_badge_tip": ("settings", {
-        "zh-cn": "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变青绿。立即生效。",
-        "en-us": "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn teal. Applies immediately.",
-        "fr": "Affiche le nombre restant en bas à droite. Fond orange dès 90 % pour les lots en grille, vert turquoise pour tout paquet plein. Effet immédiat.",
-        "de": "Zeigt die Restmenge unten rechts. Rasterpakete werden ab 90 % orange, volle Pakete türkisgrün. Gilt sofort.",
-        "ja": "右下に残り個数を表示。マス詰めは90%以上でオレンジ、満杯のパックは青緑になります。即時反映。",
-        "pl": "Pokazuje liczbę sztuk w prawym dolnym rogu. Od 90% zajętych pól tło jest pomarańczowe, a pełne paczki mają turkusowe tło. Działa od razu.",
-        "ru": "Показывает количество справа внизу. От 90% занятых ячеек фон оранжевый, у полных упаковок — бирюзовый. Действует сразу.",
-        "es": "Muestra la cantidad abajo a la derecha. Fondo naranja al ocupar el 90 % de las casillas y turquesa al llenar cualquier paquete. Efecto inmediato.",
+        "zh-cn": "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变绿。立即生效。",
+        "en-us": "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn green. Applies immediately.",
+        "fr": "Affiche le nombre restant en bas à droite. Fond orange dès 90 % pour les lots en grille, vert pour tout paquet plein. Effet immédiat.",
+        "de": "Zeigt die Restmenge unten rechts. Rasterpakete werden ab 90 % orange, volle Pakete grün. Gilt sofort.",
+        "ja": "右下に残り個数を表示。マス詰めは90%以上でオレンジ、満杯のパックは緑になります。即時反映。",
+        "pl": "Pokazuje liczbę sztuk w prawym dolnym rogu. Od 90% zajętych pól tło jest pomarańczowe, a pełne paczki mają zielone tło. Działa od razu.",
+        "ru": "Показывает количество справа внизу. От 90% занятых ячеек фон оранжевый, у полных упаковок — зелёный. Действует сразу.",
+        "es": "Muestra la cantidad abajo a la derecha. Fondo naranja al ocupar el 90 % de las casillas y verde al llenar cualquier paquete. Efecto inmediato.",
     }),
     "settings_hardcore_packing_label": ("settings", {
         "zh-cn": "打包机硬核模式",
@@ -1512,7 +1512,7 @@ STRINGS = {
         "es": "Empaquetado hardcore",
     }),
     "settings_hardcore_packing_tip": ("settings", {
-        "zh-cn": "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+        "zh-cn": "打包机售价 550，每包耗电 2 点，「投料」和「成品」从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
         "en-us": "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. {0} Main menu changes apply on load; in-game changes require {1}.",
         "fr": "La machine coûte 550, consomme 2 d'énergie par colis et démarre en grilles 6×6 (extensibles avec des lingots de métal). {0} Menu principal : au chargement ; en partie, nécessite {1}.",
         "de": "Die Maschine kostet 550, verbraucht 2 Energie pro Paket und startet mit 6×6-Rastern (mit Metallbarren erweiterbar). {0} Hauptmenü: beim Laden; im Spiel erfordert dies {1}.",

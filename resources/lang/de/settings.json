@@ -112,7 +112,7 @@
     },
     {
       "key": "settings_pack_badge_tip",
-      "text": "Zeigt die Restmenge unten rechts. Rasterpakete werden ab 90 % orange, volle Pakete türkisgrün. Gilt sofort."
+      "text": "Zeigt die Restmenge unten rechts. Rasterpakete werden ab 90 % orange, volle Pakete grün. Gilt sofort."
     },
     {
       "key": "settings_hardcore_packing_label",

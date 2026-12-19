@@ -351,9 +351,9 @@ namespace ArtisanWorkshop
             Loc.Get("settings_hardcore_packing_label", "打包机硬核模式", "Hardcore Packaging");
 
         private static string HardcorePackingTooltip() => Loc.Format("settings_hardcore_packing_tip",
-            "打包机售价 550，每包耗电 2 点，投料和成品区从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
+            "打包机售价 550，每包耗电 2 点，「投料」和「成品」从 6×6 起步，可用金属锭扩容。{0}在主菜单修改后进档生效；进档后修改需{1}生效。",
             "The machine costs 550, uses 2 power per pack, and starts with 6×6 input and output grids. Upgrade both with metal ingots. {0} Main menu changes apply on load; in-game changes require {1}.",
-            Warn(Loc.Get("settings_warn_empty_machines", "开启或关闭前，请清空所有打包机的投料区、成品区、电池槽与说明书槽并保存。", "Before enabling or disabling, empty the input, output, battery and manual slots of every Packaging Machine and save.")),
+            Warn(Loc.Get("settings_warn_empty_machines", "开启或关闭前，请清空所有打包机的「投料」、「成品」、电池槽与说明书槽并保存。", "Before enabling or disabling, empty the Input, Output, battery and manual slots of every Packaging Machine and save.")),
             Warn(Loc.Get("settings_warn_restart", "重启游戏", "restarting the game")));
 
         private static string DiscardEmptyPacksTooltip() => Loc.Get("settings_discard_empty_tip",
@@ -364,8 +364,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_pack_badge_label", "包装数量角标", "Pack Count Badge");
 
         private static string ShowPackCountBadgeTooltip() => Loc.Get("settings_pack_badge_tip",
-            "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变青绿。立即生效。",
-            "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn teal. Applies immediately.");
+            "在包装右下角显示剩余件数。按格混装达到 90% 时底色变橙，满包时变绿。立即生效。",
+            "Show the remaining count at the bottom right. Grid packs turn orange at 90%. All full packs turn green. Applies immediately.");
 
         private static string PackedChemRecipesLabel() =>
             Loc.Get("settings_packed_chem_label", "化学制剂成型机整包配方", "Chem Finisher Pack Recipes");

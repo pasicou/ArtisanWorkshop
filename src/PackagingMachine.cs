@@ -210,7 +210,7 @@ namespace ArtisanWorkshop
             var button = new MachineryButton(Loc.Get("machine_btn_pack", "打包", "Pack"));
             autoPackToggle = new MachineryRadioButton(Loc.Get("machine_auto_pack", "自动打包", "Auto Pack"), false, OnAutoPackToggled)
                 .SetDescription(Loc.Get("machine_auto_pack_desc",
-                    "勾选后，投料区放入物品、成品区腾出空位\n或电池就绪时自动触发打包。",
+                    "勾选后，「投料」放入物品、「成品」腾出空位\n或电池就绪时自动触发打包。",
                     "When checked, automatically packs when items enter Input,\nOutput frees space, or power is restored."));
             var sameSpecToggle = new MachineryRadioButton(
                 Loc.Get("machine_same_spec_pack", "同规格填充", "Fill with Same Size"), false, OnSameSpecToggled)
@@ -225,7 +225,7 @@ namespace ArtisanWorkshop
             var blockPackagedInputToggle = new MachineryRadioButton(
                 Loc.Get("machine_block_packaged_input", "禁止包装投料", "Block Packaged Input"), false, OnBlockPackagedInputToggled)
                 .SetDescription(Loc.Get("machine_block_packaged_input_desc",
-                    "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
+                    "勾选后，「投料」不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
                     "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents."));
             var controls = MachineryStack.Vertical(button, autoPackToggle, sameSpecToggle,
                 fullPackToggle, blockPackagedInputToggle)

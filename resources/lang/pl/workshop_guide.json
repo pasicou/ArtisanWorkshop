@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n\nPaczki można sprzedać lub otworzyć. Blender, Piec, Drukarka 3D i inne przyjmują je bezpośrednio; paczki materiałów przeciągnij na maszynę pakującą lub Prowizoryczny mikroreaktor jądrowy. Zakładki zmieniają rozdział, strzałki stronę.",
+          "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n\nPaczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Blender, Piec, Drukarka 3D i inne przyjmują paczki materiałów. Zakładki zmieniają rozdział, strzałki stronę.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1492,7 +1492,7 @@
         {
           "type": "text",
           "id": "qs_b3",
-          "text": "Przeciągnij osobno na maszynę filament do drukarki 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5; w trybie hardcore od 18×10. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach. Puste znikną. Filtry do wody, zaawansowane filtry, tkanina z baxełny i filtry hydrotrzcinowe stają się przedmiotami, których nie można rozłożyć.",
+          "text": "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach. Puste znikną. Filtry do wody, zaawansowane filtry, tkanina z baxełny i filtry hydrotrzcinowe stają się przedmiotami, których nie można rozłożyć.",
           "style": "body",
           "x": 39.3,
           "y": 240.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Pokazuje liczbę sztuk w prawym dolnym rogu: paczki siatkowe od 90% na pomarańczowo, pełne na turkusowo. Uzupełniaj niepełne paczki w Wyjściu albo upuszczaj na nie pasujące przedmioty.",
+          "text": "Pokazuje liczbę sztuk w prawym dolnym rogu: paczki siatkowe od 90% na pomarańczowo, pełne na zielono. Niepełne paczki odłóż do Wyjścia maszyny pakującej albo upuść na nie pasujące przedmioty.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
@@ -1931,7 +1931,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Receptury paczek wykańczacza (Wł.)\nDodaje do Receptury warsztatu paczki tabletek, proszku i strzykawek.\nWyłączenie pauzuje paczki bez utraty wyboru.",
+          "text": "· Receptury paczek wykańczacza chemicznego (Wł.)\nDodaje przycisk Warsztat obok Wyjścia do produkcji paczek tabletek, proszku i strzykawek.\nWyłączenie pauzuje paczki bez utraty wyboru.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Filiżanka 200 mL: 125 mL wody i 75 mL kofeiny (5:3); inne płyny obniżają czystość.\n· Nie można rozłożyć (trwałość zostaje):\n  Duży filtr do wody: 6 filtrów do wody\n  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n· Profesjonalne środki chemiczne: Aktywuj daje duże butelki.\n· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel.",
+          "text": "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Filiżanka zużywa 125 mL wody i 75 mL kofeiny; inne płyny obniżają czystość.\n· Nie można rozłożyć (trwałość zostaje):\n  Duży filtr do wody: 6 filtrów do wody\n  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n· Profesjonalne środki chemiczne: po rozpakowaniu duże butelki.\n· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę metalu na żółtokrystaliczny żużel.\n2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.; śmiertelna: 1,1 mL).",
+          "text": "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę metalu na żółtokrystaliczny żużel.\n2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,
