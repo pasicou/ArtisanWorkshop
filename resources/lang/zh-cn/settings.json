@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。"
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "包装容量倍率（测试）"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "测试用：打包机新做的包装能装配方容量的几倍。已有包装不变。窗口放不下的包装按能放下的最大倍率。立即生效。"
     }
   ]
 }

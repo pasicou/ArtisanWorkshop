@@ -93,13 +93,10 @@ namespace ArtisanWorkshop
 
         private static PackView CreatePackView(GameItem pack, PackagingRecipe recipe)
         {
-            // The recipe's own grid, which holds a full pack. Rows are added when the capacity is
-            // larger than that grid, and later for pieces that do not fit back into their box.
-            int width = recipe.Width, height = recipe.Height;
-            int holds = recipe.UsesGridPacking ? width * height : recipe.Count;
-            if (holds > 0 && recipe.SealedCapacity > holds)
-                height = (int)Math.Ceiling((double)height * recipe.SealedCapacity / holds);
-            var (window, inventory) = DirectoryUtils.CreateInventoryWindow(width, height);
+            // The recipe's own grid, which holds a full box, once for each of the pack's pages. Rows are
+            // added later for pieces that do not fit back into their box.
+            var (columns, rows) = PackPages.Arrange(recipe, Pages(pack), out _);
+            var (window, inventory) = DirectoryUtils.CreateInventoryWindow(recipe.Width * columns, recipe.Height * rows);
             var view = new PackView { Pack = pack, Recipe = recipe, Window = window, Grid = (GameGridInventory)inventory };
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
@@ -169,7 +166,7 @@ namespace ArtisanWorkshop
             int cost = PackViewCost(recipe, item);
             return cost > 0 && TryGetPayload(pack, out var payload) &&
                 TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false) &&
-                used + cost <= recipe.SealedCapacity;
+                used + cost <= Capacity(pack, recipe);
         }
 
         private static bool MayLeavePackView(PackView view) =>

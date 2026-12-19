@@ -19,6 +19,7 @@ namespace ArtisanWorkshop
         internal const string OptimizeStorageTooltipKey = "optimize_storage_tooltip";
         internal const string OnDemandContainerEstimateKey = "on_demand_container_estimate";
         internal const string HardcorePackingKey = "enable_hardcore_packing";
+        internal const string PackCapacityKey = "pack_capacity_multiplier";
 
         // The groups of the settings, by the names they are stored under. Shown translated.
         private const string ContentSection = "Content";
@@ -29,6 +30,8 @@ namespace ArtisanWorkshop
         // What a double click on a pack does, as stored. Shown translated.
         private const string DoubleClickOpens = "Open";
         private const string DoubleClickUnpacks = "Unpack";
+        // Bare numbers: shown as they are stored, in every language.
+        private static readonly string[] CapacityChoices = Array.ConvertAll(PackPages.Presets, preset => preset.ToString());
 
         private static ConfigEntry<bool> pureGrade;
         private static ConfigEntry<bool> drugRecipes;
@@ -43,6 +46,7 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> optimizeStorageTooltip;
         private static ConfigEntry<bool> onDemandContainerEstimate;
         private static ConfigEntry<bool> hardcorePacking;
+        private static ConfigEntry<string> packCapacity;
         private static bool registered;
         private static bool sessionLocked;
 
@@ -64,6 +68,8 @@ namespace ArtisanWorkshop
         internal static bool PackedChemRecipes => packedChemRecipes?.Value ?? true;
         internal static bool OptimizeStorageTooltip => optimizeStorageTooltip?.Value ?? false;
         internal static bool OnDemandContainerEstimate => onDemandContainerEstimate?.Value ?? false;
+        internal static int PackCapacityMultiplier =>
+            packCapacity != null && int.TryParse(packCapacity.Value, out int multiplier) && multiplier > 1 ? multiplier : 1;
 
         internal static void Register()
         {
@@ -89,13 +95,16 @@ namespace ArtisanWorkshop
             rasTankUpgrade = RegisterToggle(config, showInSettings, ContentSection, RasTankUpgradeKey, RasTankUpgradeLabel, RasTankUpgradeTooltip);
 
             hardcorePacking = RegisterToggle(config, showInSettings, PackagingSection, HardcorePackingKey, HardcorePackingLabel, HardcorePackingTooltip);
-            doubleClick = RegisterDoubleClick(config, showInSettings);
+            doubleClick = RegisterChoice(config, showInSettings, PackagingSection, DoubleClickKey, DoubleClickLabel,
+                new[] { DoubleClickOpens, DoubleClickUnpacks }, DoubleClickTooltip);
             discardEmptyPacks = RegisterToggle(config, showInSettings, PackagingSection, DiscardEmptyPacksKey, DiscardEmptyPacksLabel,
                 DiscardEmptyPacksTooltip, defaultValue: true, requiresRestart: false);
             showPackCountBadge = RegisterToggle(config, showInSettings, PackagingSection, ShowPackCountBadgeKey, ShowPackCountBadgeLabel,
                 ShowPackCountBadgeTooltip, defaultValue: true, requiresRestart: false, onChanged: PackCountBadge.OnToggleChanged);
             packedChemRecipes = RegisterToggle(config, showInSettings, PackagingSection, PackedChemRecipesKey, PackedChemRecipesLabel,
                 PackedChemRecipesTooltip, defaultValue: true, requiresRestart: false, onChanged: PackedChemFinisher.UpdatePackOptions);
+            packCapacity = RegisterChoice(config, showInSettings, PackagingSection, PackCapacityKey, PackCapacityLabel,
+                CapacityChoices, PackCapacityTooltip);
 
             wholePackHeat = RegisterToggle(config, showInSettings, PricingSection, WholePackHeatKey, WholePackHeatLabel,
                 WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
@@ -137,6 +146,7 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(PackedChemRecipesKey);
             RemoveTooltipLink(OptimizeStorageTooltipKey);
             RemoveTooltipLink(OnDemandContainerEstimateKey);
+            RemoveTooltipLink(PackCapacityKey);
         }
 
         private static void UpdateContainerEstimate(bool _) =>
@@ -251,28 +261,27 @@ namespace ArtisanWorkshop
             GameOptionRegistry.Add(SectionId(section), entry);
         }
 
-        // A choice of two in both settings windows. The stored words stay English.
-        private static ConfigEntry<string> RegisterDoubleClick(ModConfig config, bool showInSettings)
+        // A dropdown in both settings windows. The stored words stay as written; ChoiceName shows them translated.
+        private static ConfigEntry<string> RegisterChoice(ModConfig config, bool showInSettings, string section, string key,
+            Func<string> label, string[] choices, Func<string> tooltip)
         {
-            string[] choices = { DoubleClickOpens, DoubleClickUnpacks };
             ConfigEntry<string> entry = null;
-            bool configured = WorkshopDiagnostics.Initialize("configure " + DoubleClickKey, () =>
+            bool configured = WorkshopDiagnostics.Initialize("configure " + key, () =>
             {
-                entry = config.Get(DoubleClickKey) as ConfigEntry<string> ??
-                    config.Define(DoubleClickKey, DoubleClickOpens, PackagingSection, DoubleClickLabel, choices,
-                        DoubleClickTooltip, requiresRestart: false);
+                entry = config.Get(key) as ConfigEntry<string> ??
+                    config.Define(key, choices[0], section, label, choices, tooltip, requiresRestart: false);
             }, startup: true, reportSuccess: false);
             if (!configured) return null;
             if (showInSettings)
-                WorkshopDiagnostics.Initialize("show setting " + DoubleClickKey, () =>
+                WorkshopDiagnostics.Initialize("show setting " + key, () =>
                 {
-                    var option = GameOptionRegistry.Dropdown(OptionId(DoubleClickKey), DoubleClickLabel,
+                    var option = GameOptionRegistry.Dropdown(OptionId(key), label,
                         () => Array.ConvertAll(choices, ChoiceName),
                         () => Math.Max(0, Array.IndexOf(choices, entry.Value)),
                         index => entry.Set(choices[Math.Max(0, Math.Min(choices.Length - 1, index))]),
-                        DoubleClickTooltip);
+                        tooltip);
                     option.source = ModEntry.Id;
-                    GameOptionRegistry.Add(SectionId(PackagingSection), option);
+                    GameOptionRegistry.Add(SectionId(section), option);
                 }, startup: true, reportSuccess: false);
             return entry;
         }
@@ -387,6 +396,13 @@ namespace ArtisanWorkshop
         private static string OnDemandContainerEstimateDescription() => Loc.Get("settings_tooltip_ondemand_tip",
             "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。",
             "Hold Left Alt (the game's advanced tooltip key) while hovering over a container to calculate and show its estimated value. Release the key or move off the item to refresh it next time. Barter quotes still show normally. Changes apply immediately.");
+
+        private static string PackCapacityLabel() =>
+            Loc.Get("settings_pack_capacity_label", "包装容量倍率（测试）", "Pack Capacity Multiplier (Test)");
+
+        private static string PackCapacityTooltip() => Loc.Get("settings_pack_capacity_tip",
+            "测试用：打包机新做的包装能装配方容量的几倍。已有包装不变。窗口放不下的包装按能放下的最大倍率。立即生效。",
+            "For testing: new packs from the Packaging Machine hold this many times their recipe's capacity. Existing packs keep theirs. A pack whose window would not fit the screen gets the largest multiplier that fits. Applies immediately.");
     }
 
     // Vanilla sections may be registered after this mod's OnEnable.

@@ -586,11 +586,10 @@ namespace ArtisanWorkshop
                         bool useSealed = recipe.ProducesSealedPack;
                         // A recipe that seals has no other output.
                         if (recipe.SupportsSealed && !useSealed) continue;
+                        int pages = useSealed ? NewPackPages(recipe) : 1;
                         if (useSealed && (!fullPack || !recipe.UsesGridPacking))
                         {
-                            batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity,
-                                sameSpec && recipe.UsesGridPacking);
-                            if (fullPack && batch?.Count != recipe.Count) batch = null;
+                            batch = CollectNewSealedBatch(recipe, candidates, pages, fullPack, sameSpec);
                         }
                         else if (recipe.UsesGridPacking)
                         {
@@ -647,7 +646,7 @@ namespace ArtisanWorkshop
                         if (batch == null) continue;
                         if (!HasPower()) break;
                         long transferStarted = Stopwatch.GetTimestamp();
-                        packed = useSealed ? PackSealedBatch(recipe, batch, ref timing) : PackBatch(recipe, batch, ref timing);
+                        packed = useSealed ? PackSealedBatch(recipe, batch, pages, ref timing) : PackBatch(recipe, batch, ref timing);
                         transferTicks += Stopwatch.GetTimestamp() - transferStarted;
                         if (!packed)
                         {
@@ -749,11 +748,10 @@ namespace ArtisanWorkshop
                         bool useSealed = recipe.ProducesSealedPack;
                         // A recipe that seals has no other output.
                         if (recipe.SupportsSealed && !useSealed) continue;
+                        int pages = useSealed ? NewPackPages(recipe) : 1;
                         if (useSealed && (!fullPack || !recipe.UsesGridPacking))
                         {
-                            batch = CollectSealedBatch(recipe, candidates, recipe.SealedCapacity,
-                                sameSpec && recipe.UsesGridPacking);
-                            if (fullPack && batch?.Count != recipe.Count) batch = null;
+                            batch = CollectNewSealedBatch(recipe, candidates, pages, fullPack, sameSpec);
                         }
                         else if (recipe.UsesGridPacking)
                         {
@@ -807,7 +805,7 @@ namespace ArtisanWorkshop
                         if (batch == null) continue;
                         if (!HasPower()) yield break;
                         long transferStarted = Stopwatch.GetTimestamp();
-                        packed = useSealed ? PackSealedBatch(recipe, batch, ref timing) : PackBatch(recipe, batch, ref timing);
+                        packed = useSealed ? PackSealedBatch(recipe, batch, pages, ref timing) : PackBatch(recipe, batch, ref timing);
                         transferTicks += Stopwatch.GetTimestamp() - transferStarted;
                         if (!packed)
                         {
@@ -1004,12 +1002,27 @@ namespace ArtisanWorkshop
                 GridPacking.SameFootprint(actual, planned);
         }
 
-        private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, ref TransferTiming timing)
+        // The items of a new sealed pack, up to its capacity. With 满包出货 on (only count recipes come
+        // here then; grid recipes go through the layouts) it must be full.
+        private List<BatchEntry> CollectNewSealedBatch(PackagingRecipe recipe, List<GameItem> candidates, int pages,
+            bool fullPack, bool sameSpec)
+        {
+            int capacity = recipe.SealedCapacity * pages;
+            var batch = CollectSealedBatch(recipe, candidates, capacity, sameSpec && recipe.UsesGridPacking);
+            return fullPack && batch?.Count != capacity ? null : batch;
+        }
+
+        // The pages a new pack from the machine gets: the capacity test setting, as far as its window fits.
+        private static int NewPackPages(PackagingRecipe recipe) =>
+            PackPages.Fitting(recipe, Options.PackCapacityMultiplier);
+
+        private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, int pages, ref TransferTiming timing)
         {
             long createStarted = Stopwatch.GetTimestamp();
             GameItem pack = recipe.CreateForProduction(sealedPack: true);
             timing.CreateTicks += Stopwatch.GetTimestamp() - createStarted;
             if (pack == null) return false;
+            SealedPacks.SetPages(pack, pages);
             bool finished = false;
             try
             {

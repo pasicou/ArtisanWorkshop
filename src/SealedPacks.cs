@@ -15,6 +15,9 @@ namespace ArtisanWorkshop
         private const string ItemCountTag = ModEntry.Id + "_sealed_count";
         // On a pack the machine would ship (PackFill.Ready or Full), for hopper filters that read tags.
         internal const string FullTag = ModEntry.Id + "_pack_full";
+        // How many of its recipe's boxes a pack holds (PackPages). Written once, by the machine, and
+        // only above one: a pack without it holds what its recipe says now.
+        private const string PagesTag = ModEntry.Id + "_capacity_multiplier";
         internal const string SealedSuffix = "_sealed";
         private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
         private const string PatchId = ModEntry.Id + ".sealed_packs";
@@ -403,6 +406,18 @@ namespace ArtisanWorkshop
             pack.onLoaded += FollowFillOnLoad;
         }
 
+        internal static int Pages(GameItem pack) => Math.Max(1, pack.ReadTagInt(PagesTag));
+
+        // What the pack holds: items for a count recipe, cells for a grid recipe.
+        internal static int Capacity(GameItem pack, PackagingRecipe recipe) => recipe.SealedCapacity * Pages(pack);
+
+        internal static void SetPages(GameItem pack, int pages)
+        {
+            if (pages <= 1) return;
+            pack.ModifyTag(PagesTag, tag => tag.Enable().SetInt(pages), skipValidate: true);
+            pack.SyncModifiedState();
+        }
+
         private static void FollowFillOnLoad(GameItem pack)
         {
             if (!TryGetPayload(pack, out var payload)) return;
@@ -415,7 +430,7 @@ namespace ArtisanWorkshop
         {
             var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
             if (recipe == null || !TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false)) return;
-            PackFill fill = recipe.FillAt(used, recipe.SealedCapacity);
+            PackFill fill = recipe.FillAt(used, Capacity(pack, recipe));
             // The same size as the full picture (checked by the build), so the pack keeps its shape.
             string picture = recipe.PictureFor(fill);
             if (picture != null && picture != pack.spritePath) pack.SetSprite(ModEntry.Id, picture);
@@ -2673,7 +2688,7 @@ namespace ArtisanWorkshop
             var recipe = PackagingRecipe.FindByOutputId(item.identifier);
             if (recipe != null && TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false))
             {
-                int capacity = recipe.SealedCapacity;
+                int capacity = Capacity(item, recipe);
                 int each = 0;
                 foreach (var entry in payload.Entries)
                 {

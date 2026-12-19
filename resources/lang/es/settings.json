@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Mantén pulsado Alt izquierdo al pasar sobre un contenedor para calcular y mostrar su valor estimado. Los precios de negociación se muestran con normalidad. Aplica de inmediato."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Multiplicador de capacidad de paquetes (prueba)"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "Para pruebas: los paquetes nuevos de la empaquetadora admiten esta cantidad de veces la capacidad de su receta. Los paquetes existentes conservan la suya. Si la ventana de un paquete no cabe en la pantalla, se usa el mayor multiplicador que quepa. Efecto inmediato."
     }
   ]
 }

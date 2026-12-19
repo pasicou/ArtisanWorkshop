@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Halte beim Überfahren eines Behälters Links-Alt gedrückt, um den geschätzten Wert zu berechnen und anzuzeigen. Handelsangebote werden weiterhin normal angezeigt. Sofort wirksam."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Paket-Kapazitätsfaktor (Test)"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "Zum Testen: Neue Pakete aus der Verpackungsmaschine fassen dieses Vielfache ihrer Rezeptkapazität. Vorhandene Pakete behalten ihre. Passt das Fenster eines Pakets nicht auf den Bildschirm, gilt der größte Faktor, der passt. Gilt sofort."
     }
   ]
 }

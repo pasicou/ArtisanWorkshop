@@ -96,6 +96,8 @@
   "settings_tooltip_cache_tip": "Reduz os cálculos repetidos de valor ao passar o cursor, para contêineres com itens no inventário. Entra em vigor ao aplicar.",
   "settings_tooltip_ondemand_label": "Estimativa de contêiner sob demanda",
   "settings_tooltip_ondemand_tip": "Ao passar o cursor sobre um contêiner, segure Alt esquerdo (tecla de dica avançada do jogo base) para calcular e mostrar o valor estimado. Ao soltar ou afastar o mouse, a próxima visualização recalcula. Os preços de negociação continuam aparecendo normalmente. Entra em vigor ao aplicar.",
+  "settings_pack_capacity_label": "Multiplicador de capacidade dos pacotes (teste)",
+  "settings_pack_capacity_tip": "Para testes: os novos pacotes da Empacotadora comportam esse múltiplo da capacidade da receita. Os pacotes existentes mantêm a sua. Se a janela de um pacote não couber na tela, usa-se o maior multiplicador que caiba. Entra em vigor imediatamente.",
   "item_hydroreed_filter_pack_desc": "Formado por Filtros de Hydroreed. Cada 7 duram como 8. Não pode ser desmontado.",
   "item_kotton_fabric_pack_desc": "Formado por 6 peças de Tecido Kotton, com durabilidade máxima 9 vezes a do Tecido Kotton. Não pode ser desmontado.",
   "item_packaging_machine_name": "Empacotadora",

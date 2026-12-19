@@ -120,7 +120,7 @@ namespace ArtisanWorkshop
                 int used = 0;
                 if (payload != null && !SealedPacks.TryGetCapacityUsed(recipe, payload, out used, allowFactory: false))
                     return null;
-                return (used, recipe.SealedCapacity);
+                return (used, SealedPacks.Capacity(item, recipe));
             }
 
             // Only packs counted by items are still containers.
