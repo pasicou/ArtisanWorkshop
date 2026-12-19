@@ -310,13 +310,19 @@ namespace ArtisanWorkshop
         {
             if (!__state || !__runOriginal) return;
             var touched = new HashSet<MachinePackInput>();
-            foreach (Ingredient ingredient in current.Selection)
+            try
             {
-                if (ingredient.Pack == null) continue;
-                touched.Add(ingredient.Pack);
-                ingredient.Pack.Consume(ingredient.Entry, 1);
+                foreach (Ingredient ingredient in current.Selection)
+                {
+                    if (ingredient.Pack == null) continue;
+                    touched.Add(ingredient.Pack);
+                    ingredient.Pack.Consume(ingredient.Entry, 1);
+                }
             }
-            foreach (MachinePackInput pack in touched) pack.Finish();
+            finally
+            {
+                foreach (MachinePackInput pack in touched) pack.Finish();
+            }
         }
 
         // What GetItemsToConsume answers for the tray while the game's own method runs (SelectIngredients).

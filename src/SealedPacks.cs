@@ -464,6 +464,8 @@ namespace ArtisanWorkshop
             return true;
         }
 
+        internal static void ForgetCachedPayload(GameItem pack) => PayloadCache.Remove(pack);
+
         // Changes a pack's record entry by entry: change says whether it changed the entry, and
         // a changed record is then written. Returns whether it was.
         internal static bool EditEntries(GameItem pack, Func<SealedEntry, bool> change)
