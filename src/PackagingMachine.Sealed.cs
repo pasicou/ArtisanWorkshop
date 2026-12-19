@@ -1,25 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace ArtisanWorkshop
 {
     internal sealed partial class PackagingMachine
     {
-        private static readonly ConditionalWeakTable<GameInventory, GameItem> PackingInputs =
-            new ConditionalWeakTable<GameInventory, GameItem>();
-
-        internal static bool IsPackingInput(GameInventory inventory)
-        {
-            while (inventory != null)
-            {
-                if (PackingInputs.TryGetValue(inventory, out _)) return true;
-                inventory = inventory.GetParentItem()?.parentInventory;
-            }
-            return false;
-        }
-
         private static bool IsFilledSealedPack(GameItem item) =>
             item != null && SealedPacks.IsRegisteredSealedId(item.identifier) &&
             SealedPacks.TryGetItemCount(item, out int count) && count > 0;

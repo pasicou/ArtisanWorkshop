@@ -1292,8 +1292,7 @@ namespace ArtisanWorkshop
 
         private static void AddDestination(List<GraphNodeStorage> destinations, GraphNodeStorage candidate, GameItem pack)
         {
-            if (candidate == null || ReferenceEquals(candidate, pack) ||
-                (candidate is GameInventory inventory && PackagingMachine.IsPackingInput(inventory))) return;
+            if (candidate == null || ReferenceEquals(candidate, pack)) return;
             if (!destinations.Contains(candidate)) destinations.Add(candidate);
         }
 
@@ -1302,15 +1301,14 @@ namespace ArtisanWorkshop
             foreach (GraphNodeStorage destination in destinations)
             {
                 SlotMarker slot = destination.TryFindOneValidInventorySlot(item);
-                if (slot?.targetItem != null && slot.inventory != null && !PackagingMachine.IsPackingInput(slot.inventory))
+                if (slot?.targetItem != null && slot.inventory != null)
                 {
                     if (slot.inventory is GameGridInventory grid)
                         slot = FindEmptyWithdrawalSlot(grid, item, grid.inventoryShape.width, grid.inventoryShape.height);
                     else if (slot.inventory is GameGridScrollableInventory scrollable)
                         slot = FindEmptyWithdrawalSlot(scrollable, item, scrollable.width, scrollable.height);
                 }
-                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null ||
-                    PackagingMachine.IsPackingInput(slot.inventory))
+                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null)
                     continue;
                 int count = item.unitCount;
                 if (slot.TryAcceptOnce(count) == count && ReferenceEquals(item.parentInventory, slot.inventory))
