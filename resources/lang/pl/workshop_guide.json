@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Dr Jackson przynosi pakowarkę przy pierwszej wizycie. Później może pojawić się w jego sklepie.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Wyłącz „Wydawaj pełne paczki”, aby zacząć zamkniętą paczkę o stałej liczbie sztuk od jednej sztuki.\n\nPaczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Zakładki zmieniają rozdział, strzałki stronę.",
+          "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n\nPaczki można sprzedać, otworzyć lub przeciągnąć na pasujący cel. Blender, Piec, Drukarka 3D i inne przyjmują paczki materiałów. Zakładki zmieniają rozdział, strzałki stronę.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek.",
+          "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy metalu, szrotu lub sztabek.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -1492,7 +1492,7 @@
         {
           "type": "text",
           "id": "qs_b3",
-          "text": "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach. Puste znikną. Z 6 filtrów powstaje niepodzielny duży filtr pasujący do gniazda.",
+          "text": "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach. Puste znikną. Filtry do wody, zaawansowane filtry, tkanina z baxełny i filtry hydrotrzcinowe stają się przedmiotami, których nie można rozłożyć.",
           "style": "body",
           "x": 39.3,
           "y": 240.0,
@@ -1547,7 +1547,7 @@
         {
           "type": "text",
           "id": "st_intro",
-          "text": "Esc → Opcje → Warsztat Rzemieślniczy. Opcje menu działają po wybraniu Zastosuj.",
+          "text": "Esc → Opcje → Warsztat Rzemieślniczy. Działa po Zastosuj, niektóre opcje po restarcie.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -1595,7 +1595,7 @@
         {
           "type": "text",
           "id": "st_1b",
-          "text": "Domyślnie dwuklik otwiera zapieczętowaną paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce.",
+          "text": "Domyślnie dwuklik otwiera paczkę, by wyjmować i dokładać. Aktywuj wyjmuje sztukę, Rozładuj wszystko.\nPrzy „Rozpakuj” dwuklik wyjmuje wszystko. Co się nie zmieści, zostaje w paczce.",
           "style": "body",
           "x": 39.3,
           "y": 141.0,
@@ -1627,7 +1627,7 @@
         {
           "type": "text",
           "id": "st_2b",
-          "text": "Wyłącz, by zachować puste paczki, także zapieczętowane, po wyjęciu lub zużyciu ostatniej sztuki.",
+          "text": "Wyłącz, by zachować puste paczki po wyjęciu lub zużyciu ostatniej sztuki.",
           "style": "body",
           "x": 39.3,
           "y": 224.0,
@@ -1682,7 +1682,7 @@
         {
           "type": "text",
           "id": "st_opt_h",
-          "text": "Wydajność",
+          "text": "Wyświetlanie i wydajność",
           "style": "section",
           "x": 36,
           "y": 72.0,
@@ -1698,7 +1698,7 @@
         {
           "type": "text",
           "id": "st_3",
-          "text": "· Zapieczętowane paczki",
+          "text": "· Znacznik liczby w paczce (Wł.)",
           "style": "section",
           "x": 36,
           "y": 92.0,
@@ -1714,7 +1714,7 @@
         {
           "type": "text",
           "id": "st_3b",
-          "text": "Receptury z pieczętowaniem zawsze dają zapieczętowane paczki. Uzupełniaj je w wyjściu albo upuszczaj na nie przedmioty. „Uzupełniaj tym samym rozmiarem” bierze tylko ten sam przedmiot i rozmiar. Pasujące stare zwykłe paczki są zamieniane po wczytaniu.",
+          "text": "Pokazuje liczbę sztuk w prawym dolnym rogu: paczki siatkowe od 90% na pomarańczowo, pełne na zielono. Niepełne paczki odłóż do Wyjścia maszyny pakującej albo upuść na nie pasujące przedmioty.",
           "style": "body",
           "x": 39.3,
           "y": 108.0,
@@ -1931,7 +1931,7 @@
         {
           "type": "text",
           "id": "ot_b1",
-          "text": "· Receptury paczek wykańczacza (Wł.)\nDodaje przycisk Warsztat obok Wyjścia do produkcji paczek tabletek, proszku i strzykawek.\nWyłączenie pauzuje paczki bez utraty wyboru.",
+          "text": "· Receptury paczek wykańczacza chemicznego (Wł.)\nDodaje przycisk Warsztat obok Wyjścia do produkcji paczek tabletek, proszku i strzykawek.\nWyłączenie pauzuje paczki bez utraty wyboru.",
           "style": "body",
           "x": 39.3,
           "y": 88.0,
@@ -1963,7 +1963,7 @@
         {
           "type": "text",
           "id": "ot_b2",
-          "text": "· Klasa «Absolutna czystość»\nLeki i kawa o czystości 100% otrzymują Absolutną czystość (+250% wartości, Luksus).\n\n· Wytwarzanie zyjanku i antykoncepcji\nWłącza oba łańcuchy i notatki. Usuń przedmioty i płyny przed wyłączeniem.\n\n· Wielofiltrowe pojemniki na wodę\n+2 sloty filtrów w Dzbanku wody, +3 w Zbiorniku na wodę. Wyjmij filtry przed wyłączeniem.\n\n· Rozbudowa zbiornika RAS\nPowiększ zbiornik RAS do 50 L złomem lub sztabkami metalu. Pojemność pozostaje po wyłączeniu.",
+          "text": "· Klasa «Absolutna czystość»: Leki i kawa o czystości 100% otrzymują Absolutną czystość (+250% wartości, Luksus).\n\n· Wytwarzanie zyjanku i antykoncepcji: Włącza oba łańcuchy i notatki. Usuń przedmioty i płyny przed wyłączeniem.\n\n· Wielofiltrowe pojemniki na wodę: +2 sloty filtrów w Dzbanku wody, +3 w Zbiorniku na wodę. Wyjmij filtry przed wyłączeniem.\n\n· Rozbudowa zbiornika RAS: Powiększ zbiornik RAS do 50 L złomem lub sztabkami metalu. Pojemność pozostaje po wyłączeniu.",
           "style": "body",
           "x": 39.3,
           "y": 162.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Maszyna pakująca: przynosi dr Jackson przy 1. wizycie; potem losowo w jego sklepie.\n· Kawa: wybierz w wykańczaczu chemicznym i kliknij Warsztat. Mokry miks: 5 wody : 3 kofeiny (200 mL).\n· Duży filtr do wody: z 6 filtrów (nierozbieralny); wytrzymałość 3600 (9×), skalowana przy zużytych.\n· Moduł odzysku żużla i żużel (wymaga opcji chemii): kup moduł u Jacksona i zamontuj w piecu.",
+          "text": "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Filiżanka zużywa 125 mL wody i 75 mL kofeiny; inne płyny obniżają czystość.\n· Nie można rozłożyć (trwałość zostaje):\n  Duży filtr do wody: 6 filtrów do wody\n  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n· Profesjonalne środki chemiczne: po rozpakowaniu duże butelki.\n· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę na żółtokrystaliczny żużel.\n2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.).",
+          "text": "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę metalu na żółtokrystaliczny żużel.\n2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

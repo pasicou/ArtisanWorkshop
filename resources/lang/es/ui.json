@@ -52,7 +52,7 @@
     },
     {
       "key": "tooltip_sealed_missing",
-      "text": "Este paquete sellado no tiene contenido recuperable."
+      "text": "Este paquete está vacío."
     },
     {
       "key": "tooltip_sealed_kept",
@@ -88,7 +88,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "Los paquetes nuevos requieren la cantidad de la receta.\nEn cuadrícula, los mixtos deben ocupar\nal menos el 90 % de las casillas\ny los sellados del mismo tamaño, todas."
+      "text": "Los paquetes nuevos requieren la cantidad de la receta.\nEn cuadrícula, los mixtos deben ocupar\nal menos el 90 % de las casillas\ny los del mismo tamaño, todas."
     },
     {
       "key": "machine_block_packaged_input",
@@ -104,15 +104,11 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Rellena los paquetes sellados de cuadrícula\nsolo con artículos del mismo tipo y tamaño.\nSi no hay un paquete adecuado,\ncrea paquetes separados por tamaño."
+      "text": "Rellena los paquetes de cuadrícula\nsolo con artículos del mismo tipo y tamaño.\nSi no hay un paquete adecuado,\ncrea paquetes separados por tamaño."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Embalaje actualizado\n\nLos dos tipos de paquete anteriores se han unificado y ahora funcionan igual. Por defecto, haz doble clic en un paquete o elige «Abrir» en el menú contextual para sacar o añadir artículos, como en una caja. También puedes rellenar un paquete soltando sobre él artículos de su receta.\n\n«Activar» saca un artículo. «Descargar» saca todos los que caben en el inventario y deja el resto dentro. Elige qué hace el doble clic en el ajuste «Doble clic en un paquete»."
-    },
-    {
-      "key": "machine_packaging_change_reason",
-      "text": "Los paquetes sellados del taller se parecen a los nuevos objetos compactados de la beta, por lo que han cambiado bastante últimamente."
+      "text": "Uso de los paquetes\n\nHaz doble clic en un paquete o elige «Abrir» en el menú contextual para sacar o añadir artículos. También puedes rellenarlo soltando sobre él artículos de su receta.\n\n«Activar» saca un artículo. «Descargar» saca todos los que caben en el inventario y deja el resto dentro. Elige qué hace el doble clic en el ajuste «Doble clic en un paquete»."
     },
     {
       "key": "machine_packaging_change_log",
@@ -157,6 +153,14 @@
     {
       "key": "ui_chem_pack_recipe_name",
       "text": "{0} (Paquete x{1})"
+    },
+    {
+      "key": "ui_coffee_ratio",
+      "text": "{0}:{1} = 5:3"
+    },
+    {
+      "key": "ui_coffee_missing",
+      "text": "{0} ({1})"
     },
     {
       "key": "ui_lethal_suffix",

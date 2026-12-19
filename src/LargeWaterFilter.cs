@@ -88,9 +88,9 @@ namespace ArtisanWorkshop
         {
             GameItem filter = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(filter, "hydroreed_filter_pack");
-            filter.name = Loc.PackName(ReedId, "一捆芦苇滤芯", "Hydroreed Filters");
+            filter.name = Loc.PackName(ReedId, "一捆芦苇滤芯", "Bundle of Hydroreed Filters");
             filter.shortDescription = Loc.Get("item_hydroreed_filter_pack_desc",
-                "由芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
+                "由水培芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
                 "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked.");
             filter.SetGameItemType("HOUSEHOLD_GOOD");
             filter.SetGameItemType("FILTER");

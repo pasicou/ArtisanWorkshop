@@ -27,7 +27,7 @@ namespace ArtisanWorkshop
             "item_zyanide_pill_name",
             "note_zyanide_body",
             "第1步：回收炉渣\n" +
-            "- 在熔炉装上炉渣回收芯片，用普通矿石炼锭，取出黄晶炉渣\n" +
+            "- 在熔炉装上炉渣回收芯片，用金属矿石炼锭，取出黄晶炉渣\n" +
             "第2步：酸萃取\n" +
             "- 用搅拌机处理炉渣，按黄晶粉体积等量加酸\n" +
             "- 加热至85–95°C，制成黄晶萃取液\n" +
@@ -38,7 +38,7 @@ namespace ArtisanWorkshop
             "第5步：成型\n" +
             "- 在化学制剂成型机中选择“山奈德片”，每片用0.6 mL干料",
             "Step 1: Recover slag\n" +
-            "- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\n" +
+            "- Fit a Slag Recovery Chip to the furnace. Smelt Metal Ore and collect the yellow crystal slag.\n" +
             "Step 2: Acid extraction\n" +
             "- Blend the slag, add acid to match the powder volume, and heat to 85–95°C to make Yellow Crystal Extract.\n" +
             "Step 3: Conversion\n" +
@@ -46,7 +46,7 @@ namespace ArtisanWorkshop
             "Step 4: Filter and evaporate\n" +
             "- Filter out insoluble debris with kotton fabric. Dry the mixture in the evaporator.\n" +
             "Step 5: Press\n" +
-            "- Select Zyanide Pill on the chemical finisher. Each pill takes 0.6 mL of dry material.");
+            "- Select Zyanide Pill on the Chem Finisher. Each pill takes 0.6 mL of dry material.");
 
         private static GameItem CreateBirthControl() => Create(
             "item_birth_control_pill_name",
@@ -63,7 +63,7 @@ namespace ArtisanWorkshop
             "第5步：成型\n" +
             "- 在化学制剂成型机中选择“避孕药”，每片用0.1 mL干料",
             "Step 1: Prepare ingredients\n" +
-            "- Blend yeast or superyeast. Prepare a mixture containing plant matter, such as blended meal caps.\n" +
+            "- Blend Yeast or Super Yeast. Prepare a mixture containing plant matter, such as blended meal caps.\n" +
             "Step 2: Ferment\n" +
             "- Mix plant matter and yeast component at about 8:1 by volume. Hold at 28–40°C to make the steroid intermediate.\n" +
             "Step 3: Convert\n" +
@@ -71,7 +71,7 @@ namespace ArtisanWorkshop
             "Step 4: Filter and evaporate\n" +
             "- Remove debris and leftover yeast component with a standard water filter. Dry the mixture in the evaporator.\n" +
             "Step 5: Press\n" +
-            "- Select Birth Control Pill on the chemical finisher. Each pill takes 0.1 mL of dry material.");
+            "- Select Birth Control Pill on the Chem Finisher. Each pill takes 0.1 mL of dry material.");
 
         private static GameItem Create(string itemNameKey, string bodyKey, string chineseBody, string englishBody)
         {
