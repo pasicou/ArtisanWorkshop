@@ -106,27 +106,23 @@ function Get-PngSize([string]$Path) {
     "${width}x${height}"
 }
 
-# A pack's fill pictures, <sprite>_fill75/50/25/0.png. The pack takes its shape from the full picture's size,
-# so each must have that size.
+# A pack's fill pictures: <sprite>_fill0.png for the empty pack and <sprite>_fill1.png to _fill99.png, emptier
+# first, for the pack in between, as many as the artist has drawn. The pack takes its shape from the full
+# picture's size, so each must have that size.
 $fillFiles = @(
-    foreach ($sprite in $spriteFiles) {
-        $base = [IO.Path]::GetFileNameWithoutExtension($sprite)
-        foreach ($level in 75, 50, 25, 0) {
-            $fill = "${base}_fill$level.png"
-            $path = Join-Path $textures $fill
-            if (!(Test-Path -LiteralPath $path -PathType Leaf)) { continue }
-            $size = Get-PngSize $path
-            $fullSize = Get-PngSize (Join-Path $textures $sprite)
-            if ($size -ne $fullSize) { throw "Fill picture $fill is $size, but $sprite is $fullSize." }
-            $fill
+    foreach ($texture in (Get-ChildItem -LiteralPath $textures -Filter '*_fill*.png' -File)) {
+        if ($texture.Name -cnotmatch '^(.+)_fill(\d+)\.png$') { continue }
+        $sprite = $Matches[1] + '.png'
+        if ($Matches[2] -cnotmatch '^(0|[1-9]\d?)$') {
+            throw "Fill picture $($texture.Name): the level is a number from 0 to 99, without leading zeros."
         }
+        if ($spriteFiles -notcontains $sprite) { throw "Fill picture $($texture.Name) belongs to no pack picture." }
+        $size = Get-PngSize $texture.FullName
+        $fullSize = Get-PngSize (Join-Path $textures $sprite)
+        if ($size -ne $fullSize) { throw "Fill picture $($texture.Name) is $size, but $sprite is $fullSize." }
+        $texture.Name
     }
 )
-foreach ($texture in (Get-ChildItem -LiteralPath $textures -Filter '*_fill*.png' -File)) {
-    if ($texture.Name -cmatch '_fill\d+\.png$' -and $fillFiles -notcontains $texture.Name) {
-        throw "Fill picture $($texture.Name) belongs to no pack picture, or its level is not 75, 50, 25 or 0."
-    }
-}
 $spriteFiles = @($spriteFiles) + $fillFiles
 
 Add-Type -AssemblyName Microsoft.CodeAnalysis.CSharp

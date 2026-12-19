@@ -7,8 +7,8 @@ namespace ArtisanWorkshop
     // pages would not fit on the screen gets the largest multiplier that does.
     internal static class PackPages
     {
-        // The multipliers the setting offers.
-        internal static readonly int[] Presets = { 1, 2, 5, 10, 20 };
+        // The multipliers the setting offers. Squares, so that most recipes' pages form a square block.
+        internal static readonly int[] Presets = { 1, 2, 4, 9, 16 };
 
         // The cells a pack window may span. The game draws windows on a canvas about 960 × 540 units at 16:9
         // and a cell is 16 units; this leaves room for the frame and the title. Not yet checked in the game.
