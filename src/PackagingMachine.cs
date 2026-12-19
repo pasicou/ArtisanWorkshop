@@ -54,6 +54,8 @@ namespace ArtisanWorkshop
             internal readonly GameItem SourceContainer;
             internal readonly GridShape PlannedShape;
             internal readonly GridShape OriginalShape;
+            // One unit of Item, which is a block of the game's compacted material and stays where it is.
+            internal readonly bool Unit;
 
             internal BatchEntry(GameItem item, GameInventory originalParent, GameItem sourceContainer, GridShape plannedShape = null)
             {
@@ -62,7 +64,19 @@ namespace ArtisanWorkshop
                 SourceContainer = sourceContainer;
                 PlannedShape = plannedShape;
                 OriginalShape = plannedShape == null ? null : item.modifiedShape.Clone();
+                Unit = false;
             }
+
+            private BatchEntry(GameItem block, GameInventory parent)
+            {
+                Item = block;
+                OriginalParent = parent;
+                SourceContainer = null;
+                PlannedShape = OriginalShape = null;
+                Unit = true;
+            }
+
+            internal static BatchEntry UnitOf(GameItem block, GameInventory parent) => new BatchEntry(block, parent);
 
             internal BatchEntry At(GridPacking.Placement placement) =>
                 new BatchEntry(Item, OriginalParent, SourceContainer, new GridShapeBuilder(Item.modifiedShape)
@@ -437,7 +451,8 @@ namespace ArtisanWorkshop
             if (IsPackagedInputBlocked() &&
                 (SealedPacks.IsRegisteredSealedId(item.identifier) || ContainerHelper.IsStorablePackage(item)))
                 return false;
-            return IsRecipeInput(item) || IsFilledSealedPack(item) || HopperHelper.IsOutlet(item);
+            return IsRecipeInput(item) || PackCompactedMaterials.IsBlockOfRecipeInput(item) || IsFilledSealedPack(item) ||
+                HopperHelper.IsOutlet(item);
         }
 
         private static bool IsRecipeInput(GameItem item)
@@ -1017,7 +1032,7 @@ namespace ArtisanWorkshop
                 long checkStarted = Stopwatch.GetTimestamp();
                 foreach (BatchEntry entry in batch)
                 {
-                    if (!CanSeal(recipe, entry.Item, entry.OriginalParent)) return false;
+                    if (!CanSeal(recipe, entry)) return false;
                 }
                 SlotMarker reservedOutputSlot = output.TryFindOneValidInventorySlot(pack);
                 bool hasOutputSlot = CanMoveWholeItem(reservedOutputSlot, pack);
@@ -1026,7 +1041,7 @@ namespace ArtisanWorkshop
 
                 long captureStarted = Stopwatch.GetTimestamp();
                 SealedPacks.SealedPayload payload;
-                try { payload = SealedPacks.BuildPayloadFromItems(ExtractItems(batch)); }
+                try { payload = RecordBatch(recipe, batch); }
                 catch (InvalidOperationException error)
                 {
                     Debug.LogWarning("[ArtisanWorkshop] Seal cancelled: " + error.Message);
@@ -1061,7 +1076,11 @@ namespace ArtisanWorkshop
             suppressedValidateMachine = machine;
             try
             {
-                foreach (BatchEntry entry in batch) entry.Item.Destroy();
+                foreach (BatchEntry entry in batch)
+                {
+                    if (entry.Unit) MaterialCompactorHelper.ConsumeUnit(entry.Item);
+                    else entry.Item.Destroy();
+                }
                 DestroyEmptiedContainers(batch);
             }
             finally

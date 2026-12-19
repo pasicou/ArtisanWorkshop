@@ -23,8 +23,7 @@ namespace ArtisanWorkshop
             for (int left = MaterialCompactorHelper.GetCount(block); left > 0; left--)
             {
                 // One unit at a time, worth its share of the block, as the game takes one out.
-                GameItem unit = DirectoryMaster.Item(kind.materialId);
-                unit.unitValue = block.unitValue / MaterialCompactorHelper.GetCount(block);
+                GameItem unit = CreateUnit(block, block.unitValue / MaterialCompactorHelper.GetCount(block));
                 if (!SealedPacks.AddToPack(pack, unit))
                 {
                     unit.Destroy();
@@ -35,6 +34,33 @@ namespace ArtisanWorkshop
             }
             if (filled) PlayRatchet();
             return true;
+        }
+
+        // The loose item the game takes out of a block, at this worth.
+        internal static GameItem CreateUnit(GameItem block, long value)
+        {
+            GameItem unit = DirectoryMaster.Item(MaterialCompactorHelper.KindOfCompacted(block).materialId);
+            unit.unitValue = value;
+            return unit;
+        }
+
+        // The units a block in the packaging machine gives to this recipe's packs: a block is packed as
+        // the material it holds, into the same packs as the loose material.
+        internal static int UnitsFor(PackagingRecipe recipe, GameItem block)
+        {
+            MaterialCompactorHelper.Kind kind = MaterialCompactorHelper.KindOfCompacted(block);
+            return kind == null || recipe.UsesGridPacking || !recipe.AcceptsIdentifier(kind.materialId) ||
+                !GeneralHelper.IsItemOwned(block) || !DirectoryMaster.Has<GameItem>(kind.materialId)
+                ? 0 : MaterialCompactorHelper.GetCount(block);
+        }
+
+        internal static bool IsBlockOfRecipeInput(GameItem item)
+        {
+            MaterialCompactorHelper.Kind kind = MaterialCompactorHelper.KindOfCompacted(item);
+            if (kind == null) return false;
+            foreach (PackagingRecipe recipe in PackagingRecipe.InputRecipes(kind.materialId))
+                if (recipe.ProducesSealedPack && !recipe.UsesGridPacking) return true;
+            return false;
         }
 
         // A compactor tool used on a pack takes the units it would take as loose items. Read from the
