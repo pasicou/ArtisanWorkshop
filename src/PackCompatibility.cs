@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection.Emit;
 using HarmonyLib;
 
 namespace ArtisanWorkshop
@@ -10,15 +9,13 @@ namespace ArtisanWorkshop
     {
         private const string PatchId = ModEntry.Id + ".pack_compatibility";
         private const string CustomerBuyingGroup = "customer_buying";
+        private const string PackingPremiumGroup = "packing_premium";
         private const string IceCreamPackId = ModEntry.Id + "_beis_icecream_pack";
         private const string SealedIceCreamPackId = IceCreamPackId + SealedPacks.SealedSuffix;
         private static readonly HashSet<string> InstalledGroups = new HashSet<string>(StringComparer.Ordinal);
-        private static bool customerBuyingAdapted;
         private static bool legacyRestrictedShimActive;
 
-        internal static string CustomerBuyingStatus => !InstalledGroups.Contains(CustomerBuyingGroup)
-            ? "unavailable"
-            : customerBuyingAdapted ? "ready" : "skipped (expected buying checks not found)";
+        internal static string CustomerBuyingStatus => InstalledGroups.Contains(CustomerBuyingGroup) ? "ready" : "unavailable";
         [ThreadStatic] private static bool checkingPermitType;
         [ThreadStatic] private static bool trackingPackChildren;
         [ThreadStatic] private static SoldPackContext currentSoldContext;
@@ -27,6 +24,11 @@ namespace ArtisanWorkshop
         [ThreadStatic] private static int activeSealedProbeValue;
         [ThreadStatic] private static GameItem activeBuyRepPack;
         [ThreadStatic] private static float activeBuyRepBonus;
+        // The last refusal check and its answer, for the buying check that made it (AcceptCheckedWorkshopPack).
+        [ThreadStatic] private static StoreClient refusalClient;
+        [ThreadStatic] private static GameItem refusalItem;
+        [ThreadStatic] private static bool refusalIgnoreContents;
+        [ThreadStatic] private static bool refused;
 
         private sealed class NestedPremiumScope
         {
@@ -60,19 +62,23 @@ namespace ArtisanWorkshop
             InstallGroup("item_type_tooltip", patches => patches.Patch(AccessTools.Method(typeof(CommonTooltipHelper),
                 nameof(CommonTooltipHelper.CreateItemTypeTooltip), new[] { typeof(RichTextBuilder), typeof(GameItem) }),
                 prefix: new HarmonyMethod(typeof(PackTypeTooltip), nameof(PackTypeTooltip.ShowItemTypes))));
-            InstallGroup("packing_premium", patches => patches.Patch(AccessTools.Method(typeof(GameItem),
-                nameof(GameItem.GetNegociatedValue), Type.EmptyTypes),
-                prefix: Hook(nameof(BeginPackingPremiumScope)),
-                postfix: Hook(nameof(AddPackingPremium)),
-                finalizer: Hook(nameof(EndPackingPremiumScope))));
+            UpdatePackingPremium(Options.PackingPremium);
             InstallGroup("specialized_storage", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
                 nameof(ContainerHelper.InitContainerItem)), postfix: Hook(nameof(AllowPacksInSpecializedStorage))));
             InstallGroup("backpacks", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
                 nameof(ContainerHelper.IsNestingAllowed), new[] { typeof(GameItem), typeof(GameItem) }),
                 postfix: Hook(nameof(AllowPacksInBackpacks))));
-            InstallGroup(CustomerBuyingGroup, patches => patches.Patch(AccessTools.Method(typeof(StoreClient),
-                nameof(StoreClient.IsClientBuyingThisItem), new[] { typeof(GameItem), typeof(bool) }),
-                transpiler: Hook(nameof(AcceptWorkshopPackAfterRefusalChecks))), reportSuccess: false);
+            InstallGroup(CustomerBuyingGroup, patches =>
+            {
+                var signature = new[] { typeof(GameItem), typeof(bool) };
+                // Last: the answer after every mod's refusal rules, Workshop packs' contents included.
+                patches.Patch(AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem), signature),
+                    postfix: new HarmonyMethod(typeof(PackCompatibility), nameof(RecordRefusal)) { priority = Priority.Last });
+                // First: other mods' postfixes see the pack bought, as they did when this was inside the method.
+                patches.Patch(AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientBuyingThisItem), signature),
+                    prefix: Hook(nameof(ForgetRefusal)),
+                    postfix: new HarmonyMethod(typeof(PackCompatibility), nameof(AcceptCheckedWorkshopPack)) { priority = Priority.First });
+            }, reportSuccess: false);
             InstallGroup("sealed_sale_fallback", patches =>
             {
                 patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.CanSellThisItem),
@@ -171,6 +177,24 @@ namespace ArtisanWorkshop
                         new[] { typeof(GameItem) }), postfix: Hook(nameof(ClearRestrictedOnRevoke046D)));
                 }, reportSuccess: false);
             }
+        }
+
+        // Only while the setting is on: these hooks sit on the negotiated value of every item. Both settings
+        // windows change the value through the config entry, whose OnChanged calls this.
+        internal static void UpdatePackingPremium(bool on)
+        {
+            if (on)
+                InstallGroup(PackingPremiumGroup, patches => patches.Patch(AccessTools.Method(typeof(GameItem),
+                    nameof(GameItem.GetNegociatedValue), Type.EmptyTypes),
+                    prefix: Hook(nameof(BeginPackingPremiumScope)),
+                    postfix: Hook(nameof(AddPackingPremium)),
+                    finalizer: Hook(nameof(EndPackingPremiumScope))));
+            else if (InstalledGroups.Contains(PackingPremiumGroup))
+                WorkshopDiagnostics.Cleanup(GroupStep(PackingPremiumGroup), () =>
+                {
+                    ModEntry.Unpatch(GroupId(PackingPremiumGroup));
+                    InstalledGroups.Remove(PackingPremiumGroup);
+                });
         }
 
         private static void InstallGroup(string group, Action<Harmony> install, bool reportSuccess = true)
@@ -344,7 +368,7 @@ namespace ArtisanWorkshop
         private static void BeginPackingPremiumScope(GameItem __instance, out NestedPremiumScope __state)
         {
             __state = null;
-            if (!ModEntry.Enabled || !Options.PackingPremium || __instance == null ||
+            if (!ModEntry.Enabled || __instance == null ||
                 __instance.contentWindow == null || IsDirectPremiumPack(__instance) ||
                 !IsPackingPremiumActive(__instance)) return;
             var scope = new NestedPremiumScope
@@ -359,7 +383,7 @@ namespace ArtisanWorkshop
 
         private static void AddPackingPremium(GameItem __instance, ref long __result, NestedPremiumScope __state)
         {
-            if (!ModEntry.Enabled || !Options.PackingPremium || __result <= 0L || __instance == null) return;
+            if (!ModEntry.Enabled || __result <= 0L || __instance == null) return;
             if (__state != null)
             {
                 long subtotal = __state.Subtotal;
@@ -953,43 +977,34 @@ namespace ArtisanWorkshop
             };
         }
 
-        private static IEnumerable<CodeInstruction> AcceptWorkshopPackAfterRefusalChecks(
-            IEnumerable<CodeInstruction> instructions)
-        {
-            var code = instructions.ToList();
-            var refuse = AccessTools.Method(typeof(StoreClient), nameof(StoreClient.IsClientRefusingItem),
-                new[] { typeof(GameItem), typeof(bool) });
-            var preference = AccessTools.Field(typeof(StoreClient), "willAcceptItemPreference");
-            int check = refuse == null ? -1 : code.FindLastIndex(instruction => instruction.Calls(refuse));
-            int preferenceCheck = preference == null ? -1 :
-                code.FindLastIndex(instruction => instruction.LoadsField(preference));
-            int noMatch = code.FindLastIndex(instruction => instruction.opcode == OpCodes.Ldc_I4_0);
-            if (check < 0 || preferenceCheck <= check || noMatch <= preferenceCheck ||
-                noMatch + 1 >= code.Count || code[noMatch + 1].opcode != OpCodes.Ret)
-            {
-                customerBuyingAdapted = false;
-                UnityEngine.Debug.LogWarning("[ArtisanWorkshop] Skipped Workshop customer buying adaptation: expected buying checks not found.");
-                return code;
-            }
+        private static void ForgetRefusal() => refusalItem = null;
 
-            var acceptPack = AccessTools.Method(typeof(PackCompatibility), nameof(AcceptCheckedWorkshopPack));
-            // Native refusal already checked the shell and its contents.
-            code[noMatch].opcode = OpCodes.Ldarg_1;
-            code.Insert(noMatch + 1, new CodeInstruction(OpCodes.Ldarg_2));
-            code.Insert(noMatch + 2, new CodeInstruction(OpCodes.Call, acceptPack));
-            customerBuyingAdapted = true;
-            return code;
+        private static void RecordRefusal(StoreClient __instance, GameItem __0, bool __1, bool __result)
+        {
+            refusalClient = __instance;
+            refusalItem = __0;
+            refusalIgnoreContents = __1;
+            refused = __result;
         }
 
-        private static bool AcceptCheckedWorkshopPack(GameItem item, bool ignoreContents)
+        // The game answers no when nothing the customer asks for matches. A Workshop pack that passed its refusal
+        // check (contents included) is bought. The checks of its contents run inside that refusal check, so the
+        // last one recorded is this item's own.
+        private static void AcceptCheckedWorkshopPack(StoreClient __instance, GameItem __0, bool __1, bool __runOriginal,
+            ref bool __result)
         {
-            if (ignoreContents || !ModEntry.Enabled || item == null ||
-                !GeneralHelper.IsItemOwned(item) || LockHelper.IsCurrentlyLocked(item)) return false;
+            bool passed = ReferenceEquals(refusalItem, __0) && ReferenceEquals(refusalClient, __instance) &&
+                refusalIgnoreContents == __1 && !refused;
+            refusalItem = null;
+            if (__result || !__runOriginal || !passed || !ModEntry.Enabled || __1 ||
+                !GeneralHelper.IsItemOwned(__0) || LockHelper.IsCurrentlyLocked(__0)) return;
+            // This customer's no to contraband comes before the end of the game's checks.
+            if (__instance.clientBuyingTagList.Contains("ALL_TYPE_EXCEPT_CONTRABAND") && __0.IsTag("CONTRABAND")) return;
 
-            if (PackItemUse.TryGetContents(item, out var contents))
-                return item.contentWindow != null && !item.IsTag("ADV_GUN_TAG") && contents.childItems.Count > 0;
-
-            return SealedPacks.TryGetPayload(item, out var payload) && payload.TotalItemCount() > 0;
+            if (PackItemUse.TryGetContents(__0, out var contents))
+                __result = __0.contentWindow != null && !__0.IsTag("ADV_GUN_TAG") && contents.childItems.Count > 0;
+            else
+                __result = SealedPacks.TryGetPayload(__0, out var payload) && payload.TotalItemCount() > 0;
         }
 
         private static void RecognizeIceCreamPack(GameItem __0, ref bool __result)

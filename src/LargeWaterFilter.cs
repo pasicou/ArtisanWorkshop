@@ -40,6 +40,7 @@ namespace ArtisanWorkshop
             filter.SetGameItemType("WATER_PURIFICATION_SUPPLY");
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             if (advanced)
             {
                 filter.name = Loc.PackName(AdvancedId, "一体化自净过滤设备", "Integrated Self-Cleaning Filter");
@@ -78,6 +79,7 @@ namespace ArtisanWorkshop
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(150));
             filter.SetValue(65L * InputCount);
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             DurabilityHelper.InitItemWithDurability(filter, FabricVanillaDurability * 9);
             AudioHelper.InitTextile(filter);
             return filter;
@@ -88,9 +90,9 @@ namespace ArtisanWorkshop
         {
             GameItem filter = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(filter, "hydroreed_filter_pack");
-            filter.name = Loc.PackName(ReedId, "一捆芦苇滤芯", "Hydroreed Filters");
+            filter.name = Loc.PackName(ReedId, "一捆芦苇滤芯", "Bundle of Hydroreed Filters");
             filter.shortDescription = Loc.Get("item_hydroreed_filter_pack_desc",
-                "由芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
+                "由水培芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
                 "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked.");
             filter.SetGameItemType("HOUSEHOLD_GOOD");
             filter.SetGameItemType("FILTER");
@@ -98,6 +100,7 @@ namespace ArtisanWorkshop
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
             filter.SetValue(ReedValue * ReedInputCount);
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             DurabilityHelper.InitItemWithDurability(filter, ReedVanillaDurability * ReedWorth(ReedInputCount));
             return filter;
         }

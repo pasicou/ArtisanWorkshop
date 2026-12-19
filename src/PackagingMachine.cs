@@ -210,22 +210,22 @@ namespace ArtisanWorkshop
             var button = new MachineryButton(Loc.Get("machine_btn_pack", "打包", "Pack"));
             autoPackToggle = new MachineryRadioButton(Loc.Get("machine_auto_pack", "自动打包", "Auto Pack"), false, OnAutoPackToggled)
                 .SetDescription(Loc.Get("machine_auto_pack_desc",
-                    "勾选后，投料区放入物品、成品区腾出空位\n或电池就绪时自动触发打包。",
+                    "勾选后，「投料」放入物品、「成品」腾出空位\n或电池就绪时自动触发打包。",
                     "When checked, automatically packs when items enter Input,\nOutput frees space, or power is restored."));
             var sameSpecToggle = new MachineryRadioButton(
                 Loc.Get("machine_same_spec_pack", "同规格填充", "Fill with Same Size"), false, OnSameSpecToggled)
                 .SetDescription(Loc.Get("machine_same_spec_pack_desc",
-                    "按格密封包装只补入同款同规格的内货。\n没有合适的半包时，按规格分别出新包。",
-                    "Fill a grid-based sealed pack only\nwith matching items of the same size.\nIf none fits, make separate packs by size."));
+                    "按格包装只补入同款同规格的内货。\n没有合适的半包时，按规格分别出新包。",
+                    "Fill a grid-based pack only\nwith matching items of the same size.\nIf none fits, make separate packs by size."));
             var fullPackToggle = new MachineryRadioButton(
                 Loc.Get("machine_full_pack", "满包出货", "Full Pack Output"), false, OnFullPackToggled)
                 .SetDescription(Loc.Get("machine_full_pack_desc",
-                    "新包达到配方件数才出货。\n按格混装须排满至少九成，\n同规格密封包须排满全部格子。",
-                    "New packs require the recipe count.\nMixed grid packs must fit at least 90% of cells;\nmatching sealed packs must fill every cell."));
+                    "新包达到配方件数才出货。\n按格混装须排满至少九成，\n同规格包装须排满全部格子。",
+                    "New packs require the recipe count.\nMixed grid packs must fit at least 90% of cells;\nsame-size packs must fill every cell."));
             var blockPackagedInputToggle = new MachineryRadioButton(
                 Loc.Get("machine_block_packaged_input", "禁止包装投料", "Block Packaged Input"), false, OnBlockPackagedInputToggled)
                 .SetDescription(Loc.Get("machine_block_packaged_input_desc",
-                    "勾选后，投料区不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
+                    "勾选后，「投料」不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
                     "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents."));
             var controls = MachineryStack.Vertical(button, autoPackToggle, sameSpecToggle,
                 fullPackToggle, blockPackagedInputToggle)

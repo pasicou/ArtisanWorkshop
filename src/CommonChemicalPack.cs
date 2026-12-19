@@ -19,16 +19,17 @@ namespace ArtisanWorkshop
 
         internal static string Description() => HasAdditionalBottles
             ? Loc.Get("item_common_chem_pack_beta_desc",
-                "激活后取出 2 L 酒精、1 L 酸性溶液、1 L 碱性溶液、600 mL 脂合剂、1 L 硫磺和 1 L 催化菌种各一瓶。请留出 6 瓶的空间。",
-                "Unpacks 6 bottles: 2 L alcohol, 1 L acid, 1 L base, 600 mL lipobond, 1 L sulfur and 1 L catalytic culture.")
+                "激活拆开后取出 2 L 酒精、1 L 酸性溶液、1 L 碱性溶液、600 mL 脂合剂、1 L 硫磺和 1 L 催化菌种各一瓶。请留出 6 瓶的空间。",
+                "Activate to unpack 6 bottles: 2 L alcohol, 1 L acid, 1 L base, 600 mL lipobond, 1 L sulfur and 1 L catalytic culture.")
             : Loc.Get("item_common_chem_pack_desc",
-                "激活后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。",
+                "激活拆开后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。",
                 "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, and a 600 mL lipobond bottle. Leave room for all four.");
 
         internal static GameItem Create()
         {
             GameItem pack = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(pack, "common_chemical_pack");
+            pack.EnableTag(SealedPacks.FullTag);
             pack.name = Loc.Get("item_common_chem_pack_name", "专业化学用品（基础）", "Pro Basic Chemical Supplies");
             pack.shortDescription = Description();
             pack.SetGameItemType("CHEMICAL_SUPPLIES");

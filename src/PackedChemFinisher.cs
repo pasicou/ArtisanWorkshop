@@ -109,9 +109,7 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled) yield break;
             if ((selectedId == null || selectedId == CoffeeOption) && DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id))
                 yield return new WorkshopRecipe(CoffeeOption, CoffeeRecipe.Name, CoffeeRecipe.Volume, false,
-                    source => source != null && CoffeeRecipe.TryPlan(WaterHelper.GetLiquidParts(source), out _)
-                        ? ReadyStatusKey : InsufficientStatusKey,
-                    controls => controls.ProduceCoffee());
+                    CoffeeStatus, controls => controls.ProduceCoffee(), CoffeeRecipe.Ratio);
 
             if ((selectedId == null || selectedId == LethalZyanideSingleOption) && DirectoryMaster.Has<GameItem>(ZyanideItemId))
                 yield return new WorkshopRecipe(LethalZyanideSingleOption, LethalZyanideName(), LethalZyanideVolume, true,
@@ -176,11 +174,25 @@ namespace ArtisanWorkshop
             Loc.Format("ui_chem_pack_recipe_name", "{0}（整包 ×{1}）", "{0} (Pack of {1})",
                 recipe.displayName, packaging.Count);
 
+        private static string Mechanic(string key) => LocHelper.GetLocalizedMechanic(key);
+
         private static string PackStatus(GameItem source, bool requiresDry, long volume)
         {
-            if (source == null) return InsufficientStatusKey;
-            if (requiresDry && WaterHelper.IsWet(source)) return "mech_chem_finisher_status_wet_ingredient";
-            return WaterHelper.GetTotalVolume(source) >= volume ? ReadyStatusKey : InsufficientStatusKey;
+            if (source == null) return Mechanic(InsufficientStatusKey);
+            if (requiresDry && WaterHelper.IsWet(source)) return Mechanic("mech_chem_finisher_status_wet_ingredient");
+            return Mechanic(WaterHelper.GetTotalVolume(source) >= volume ? ReadyStatusKey : InsufficientStatusKey);
+        }
+
+        // Not enough reagent, naming water or caffeine when one of them is what the cup lacks.
+        private static string CoffeeStatus(GameItem source)
+        {
+            if (source == null) return Mechanic(InsufficientStatusKey);
+            int[] parts = WaterHelper.GetLiquidParts(source);
+            if (CoffeeRecipe.TryPlan(parts, out _)) return Mechanic(ReadyStatusKey);
+            string lacking = CoffeeRecipe.Lacking(parts);
+            string reagent = Mechanic(InsufficientStatusKey);
+            return lacking == null ? reagent : Loc.Format("ui_coffee_missing", "{0}（{1}）", "{0} ({1})",
+                reagent, Mechanic("liquid_" + lacking));
         }
 
         internal static void UpdatePackOptions(bool _)
@@ -196,11 +208,14 @@ namespace ArtisanWorkshop
             internal readonly string Name;
             internal readonly long Volume;
             internal readonly bool RequiresDry;
+            // The status line's text for the machine's input.
             internal readonly Func<GameItem, string> Status;
             internal readonly Action<Controls> Produce;
+            // Shown after the volume in the recipe list.
+            internal readonly string Note;
 
             internal WorkshopRecipe(string id, string name, long volume, bool requiresDry,
-                Func<GameItem, string> status, Action<Controls> produce)
+                Func<GameItem, string> status, Action<Controls> produce, string note = null)
             {
                 Id = id;
                 Name = name;
@@ -208,6 +223,7 @@ namespace ArtisanWorkshop
                 RequiresDry = requiresDry;
                 Status = status;
                 Produce = produce;
+                Note = note;
             }
         }
 
@@ -239,7 +255,7 @@ namespace ArtisanWorkshop
                 this.output = output;
                 target = new MachineryText(LocHelper.GetLocalizedMechanic("mech_chem_finisher_no_target"),
                     6, HorizontalAlignmentOptions.Center, uppercase: false);
-                status = new MachineryText(StatusText(NoTargetStatusKey),
+                status = new MachineryText(StatusText(Mechanic(NoTargetStatusKey)),
                     6, HorizontalAlignmentOptions.Center, uppercase: false);
                 button = new MachineryButton(Loc.Get("ui_workshop_craft", "工坊制作", "Workshop Craft"));
                 button.SetCallback(Produce);
@@ -365,11 +381,11 @@ namespace ArtisanWorkshop
                     foreach (var recipe in recipes)
                     {
                         builder.AddButton(recipe.Name, () => SelectRecipe(recipe.Id));
-                        string volume = LocHelper.GetLocalizedMechanic("mech_chem_required_volume",
+                        string label = LocHelper.GetLocalizedMechanic("mech_chem_required_volume",
                             (recipe.Volume / 1000d).ToString("F2"));
-                        builder.AddLabel(recipe.RequiresDry
-                            ? volume + " · " + LocHelper.GetLocalizedMechanic("mech_chem_no_wet")
-                            : volume);
+                        if (recipe.RequiresDry) label += " · " + LocHelper.GetLocalizedMechanic("mech_chem_no_wet");
+                        if (recipe.Note != null) label += " · " + recipe.Note;
+                        builder.AddLabel(label);
                     }
                     builder.End();
                 }
@@ -397,12 +413,12 @@ namespace ArtisanWorkshop
 
             private void Refresh()
             {
-                string currentStatus = StatusText(selectedRecipe?.Status(input.childItem) ?? NoTargetStatusKey);
+                string currentStatus = StatusText(selectedRecipe?.Status(input.childItem) ?? Mechanic(NoTargetStatusKey));
                 if (status.GetText() != currentStatus) status.SetText(currentStatus);
             }
 
-            private static string StatusText(string key) =>
-                LocHelper.GetLocalizedMechanic("mech_turbo_booster_status", LocHelper.GetLocalizedMechanic(key));
+            private static string StatusText(string text) =>
+                LocHelper.GetLocalizedMechanic("mech_turbo_booster_status", text);
 
             private void Produce()
             {

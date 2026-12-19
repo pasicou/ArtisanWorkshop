@@ -28,7 +28,7 @@
     },
     {
       "key": "item_sealed_pack_desc",
-      "text": "Colis scellé. Ouvrez-le pour retirer ou ajouter des objets."
+      "text": "Ouvrez-le pour retirer ou ajouter des objets."
     },
     {
       "key": "item_double_click_pack_desc",
@@ -39,8 +39,12 @@
       "text": "Café"
     },
     {
+      "key": "item_coffee_desc",
+      "text": "Préparé avec de l'eau et de la caféine (5:3). Classé selon la pureté."
+    },
+    {
       "key": "item_self_cleaning_filter_desc",
-      "text": "6 filtres avancés. Durabilité et régénération par cycle en place ×9. Indissociable."
+      "text": "6 filtres avancés. Durabilité et régénération par cycle en place ×9. Indémontable."
     },
     {
       "key": "item_large_water_filter_name",
@@ -48,7 +52,7 @@
     },
     {
       "key": "item_large_water_filter_desc",
-      "text": "Assemblé à partir de 6 filtres à eau, avec 9x la durabilité maximale. Ne peut pas être déballé."
+      "text": "Assemblé à partir de 6 filtres à eau, avec 9x la durabilité maximale. Indémontable."
     },
     {
       "key": "item_common_chem_pack_name",
@@ -56,11 +60,11 @@
     },
     {
       "key": "item_common_chem_pack_desc",
-      "text": "Activez pour obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique et 600 mL d'agent lipo-agglomérant. Prévoyez de la place pour les quatre."
+      "text": "Activez pour déballer et obtenir 2 L d'alcool, 1 L de solution acide, 1 L de solution basique et 600 mL d'agent lipo-agglomérant. Prévoyez de la place pour les quatre."
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Contient 6 flacons : 2 L d’alcool, 1 L de solution acide, 1 L de solution basique, 600 mL de liant lipidique, 1 L de soufre et 1 L de culture catalytique."
+      "text": "Activez pour déballer 6 flacons : 2 L d’alcool, 1 L de solution acide, 1 L de solution basique, 600 mL de liant lipidique, 1 L de soufre et 1 L de culture catalytique."
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -96,11 +100,11 @@
     },
     {
       "key": "item_restricted_chem_pack_desc",
-      "text": "Activez pour obtenir 2 L de N-Methylol basique et 1 L d'agent réducteur. Prévoyez de la place pour les deux."
+      "text": "Activez pour déballer et obtenir 2 L de N-Methylol basique et 1 L d'agent réducteur. Prévoyez de la place pour les deux."
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Contient 3 flacons : 2 L de N-méthylol basique, 1 L d’agent réducteur et 600 mL de salpêtre."
+      "text": "Activez pour déballer 3 flacons : 2 L de N-méthylol basique, 1 L d’agent réducteur et 600 mL de salpêtre."
     },
     {
       "key": "item_large_precursor_bottle_name",
