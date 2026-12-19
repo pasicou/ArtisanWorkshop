@@ -88,10 +88,16 @@ namespace ArtisanWorkshop
         {
             [JsonProperty("a")] public int OccupiedCells;
 
+            // A copy owns its lists: chilling, freezing and permits edit an entry's lists in place, and a split
+            // leaves the copy in another pack. Their items are only ever replaced, so both lists can hold them.
             internal SealedEntry Copy(int quantity)
             {
                 var copy = (SealedEntry)MemberwiseClone();
                 copy.Quantity = quantity;
+                copy.ItemTypes = ItemTypes == null ? null : new List<string>(ItemTypes);
+                copy.Tags = Tags == null ? null : new List<SealedTag>(Tags);
+                copy.MachineTags = MachineTags == null ? null : new List<SealedTag>(MachineTags);
+                copy.Features = Features == null ? null : new List<SealedFeature>(Features);
                 return copy;
             }
 

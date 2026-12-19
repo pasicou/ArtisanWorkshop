@@ -100,7 +100,7 @@ namespace ArtisanWorkshop
             wholePackHeat = RegisterToggle(config, showInSettings, PricingSection, WholePackHeatKey, WholePackHeatLabel,
                 WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
             packingPremium = RegisterToggle(config, showInSettings, PricingSection, PackingPremiumKey, PackingPremiumLabel,
-                PackingPremiumTooltip, defaultValue: false, requiresRestart: false);
+                PackingPremiumTooltip, defaultValue: false, requiresRestart: false, onChanged: UpdatePackingPremium);
 
             optimizeStorageTooltip = RegisterToggle(config, showInSettings, PerformanceSection, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
                 OptimizeStorageTooltipDescription, requiresRestart: false, onChanged: UpdateContainerEstimate);
@@ -120,6 +120,7 @@ namespace ArtisanWorkshop
             if (showPackCountBadge != null) showPackCountBadge.OnChanged -= PackCountBadge.OnToggleChanged;
             if (optimizeStorageTooltip != null) optimizeStorageTooltip.OnChanged -= UpdateContainerEstimate;
             if (onDemandContainerEstimate != null) onDemandContainerEstimate.OnChanged -= UpdateContainerEstimate;
+            if (packingPremium != null) packingPremium.OnChanged -= UpdatePackingPremium;
             pureGrade = drugRecipes = filterContainers = rasTankUpgrade = hardcorePacking = null;
             WorkshopDiagnostics.Cleanup("container estimate", () => ContainerTooltipValue.SetEnabled(false));
 
@@ -137,6 +138,12 @@ namespace ArtisanWorkshop
             RemoveTooltipLink(PackedChemRecipesKey);
             RemoveTooltipLink(OptimizeStorageTooltipKey);
             RemoveTooltipLink(OnDemandContainerEstimateKey);
+        }
+
+        // Before the first save is loaded, PackCompatibility.Install reads the setting itself.
+        private static void UpdatePackingPremium(bool on)
+        {
+            if (ModEntry.Enabled && PlayerStore.HasInstance) PackCompatibility.UpdatePackingPremium(on);
         }
 
         private static void UpdateContainerEstimate(bool _) =>

@@ -19,7 +19,7 @@ namespace ArtisanWorkshop
         }
 
         // The record's item, or null when it cannot be made. The record then stays where it is.
-        private static GameItem RestoreOrKeep(SealedEntry entry, bool isOwned)
+        internal static GameItem RestoreOrKeep(SealedEntry entry, bool isOwned)
         {
             try
             {
