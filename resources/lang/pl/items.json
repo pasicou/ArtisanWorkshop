@@ -64,7 +64,7 @@
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Zawiera 6 butelek: 2 l alkoholu, 1 l kwasu, 1 l zasady, 600 ml spoiwa lipidowego, 1 l siarki i 1 l kultury katalitycznej."
+      "text": "Aktywuj, aby wypakować 6 butelek: 2 l alkoholu, 1 l kwasu, 1 l zasady, 600 ml spoiwa lipidowego, 1 l siarki i 1 l kultury katalitycznej."
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -104,7 +104,7 @@
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Zawiera 3 butelki: 2 l bazy N-metylolowej, 1 l reduktora i 600 ml saletry."
+      "text": "Aktywuj, aby wypakować 3 butelki: 2 l bazy N-metylolowej, 1 l reduktora i 600 ml saletry."
     },
     {
       "key": "item_large_precursor_bottle_name",

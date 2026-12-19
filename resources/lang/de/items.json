@@ -64,7 +64,7 @@
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Enthält 6 Flaschen mit 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder, 1 L Schwefel und 1 L katalytischer Kultur."
+      "text": "Aktivieren, um 6 Flaschen auszupacken: 2 L Alkohol, 1 L Säurelösung, 1 L Basenlösung, 600 mL Fettbinder, 1 L Schwefel und 1 L katalytische Kultur."
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -104,7 +104,7 @@
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Enthält 3 Flaschen mit 2 L N-Methylol-Base, 1 L Reduktionsmittel und 600 mL Salpeter."
+      "text": "Aktivieren, um 3 Flaschen auszupacken: 2 L N-Methylol-Base, 1 L Reduktionsmittel und 600 mL Salpeter."
     },
     {
       "key": "item_large_precursor_bottle_name",
