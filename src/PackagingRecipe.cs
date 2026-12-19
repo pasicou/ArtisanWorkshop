@@ -314,6 +314,31 @@ namespace ArtisanWorkshop
             return pack;
         }
 
+        // How full a pack is: one rule for its count badge, its picture and its full tag. Capacity is
+        // given, not read from the recipe, so that a pack can come to hold its own.
+        internal PackFill FillAt(int used, int capacity)
+        {
+            if (used >= capacity) return PackFill.Full;
+            if (used <= 0) return PackFill.Empty;
+            if (UsesGridPacking && used >= GridPacking.ReadyCells(capacity)) return PackFill.Ready;
+            if ((long)used * 3 < capacity) return PackFill.Low;
+            return (long)used * 3 < (long)capacity * 2 ? PackFill.Half : PackFill.High;
+        }
+
+        // The picture for each PackFill, in its order. The full one has no suffix.
+        private static readonly string[] FillPictures = { "_fill0", "_fill25", "_fill50", "_fill75", "_fill75", "" };
+
+        // The pack's picture at this fill, or null for a recipe drawn with a game picture. A level the
+        // author has not drawn shows the next fuller picture there is.
+        internal string PictureFor(PackFill fill)
+        {
+            if (sprite.Length == 0) return null;
+            var sprites = ModEntry.Sprites;
+            for (int level = (int)fill; sprites != null && level < FillPictures.Length - 1; level++)
+                if (sprites.ContainsKey(sprite + FillPictures[level])) return sprite + FillPictures[level];
+            return sprite;
+        }
+
         internal static string SealedPackDescription() => Loc.Get("item_sealed_pack_desc",
             "密封包装。打开后可取出或放入物品。",
             "Sealed pack. Open to take out or add items.");
@@ -570,4 +595,7 @@ namespace ArtisanWorkshop
             return types.Count == 0 ? Array.Empty<string>() : types.ToArray();
         }
     }
+
+    // Emptier first. Ready: a grid pack the machine would ship, not yet full.
+    internal enum PackFill { Empty, Low, Half, High, Ready, Full }
 }
