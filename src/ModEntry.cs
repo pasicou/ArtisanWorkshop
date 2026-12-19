@@ -104,6 +104,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("detach thief offers", ThiefPackOffers.DetachAll);
             WorkshopDiagnostics.Cleanup("thief offer patches", ThiefPackOffers.Uninstall);
             WorkshopDiagnostics.Cleanup("sealed buyer preview", SealedPacks.UninstallBuyerPreview);
+            WorkshopDiagnostics.Cleanup("sealed nested value", SealedPacks.UninstallNestedValue);
             WorkshopDiagnostics.Cleanup("sealed packs", SealedPacks.Uninstall);
             WorkshopDiagnostics.Cleanup("cartel dream dust packs", CartelDreamDustPacks.Uninstall);
             WorkshopDiagnostics.Cleanup("trash protection for packed items", PackTrashProtection.Uninstall);
@@ -228,6 +229,7 @@ namespace ArtisanWorkshop
             bool sealedPacksReady = WorkshopDiagnostics.Initialize("sealed packs", SealedPacks.Install);
             WorkshopDiagnostics.Initialize("sealed buyer preview", SealedPacks.InstallBuyerPreview,
                 blockedBy: sealedPacksReady ? null : "sealed packs");
+            WorkshopDiagnostics.Initialize("sealed nested value", SealedPacks.InstallNestedValue);
             WorkshopDiagnostics.Initialize("cartel dream dust packs", CartelDreamDustPacks.Install);
             WorkshopDiagnostics.Initialize("trash protection for packed items", PackTrashProtection.Install);
             WorkshopDiagnostics.Initialize("double-click unpack", DoubleClickUnpack.Install);

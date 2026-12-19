@@ -16,6 +16,8 @@ namespace ArtisanWorkshop
         internal const string SealedSuffix = "_sealed";
         private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
         private const string PatchId = ModEntry.Id + ".sealed_packs";
+        private const string NestedValuePatchId = ModEntry.Id + ".sealed_nested_value";
+        private static bool nestedValueInstalled;
 
         private static readonly HashSet<string> TransientTagExclusions = new HashSet<string>(StringComparer.Ordinal)
         {
@@ -236,10 +238,6 @@ namespace ArtisanWorkshop
                 patches.Patch(
                     AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.MayModGun), new[] { typeof(GameItem) }),
                     postfix: Hook(nameof(CheckPackedGun)));
-                patches.Patch(
-                    AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
-                        new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
-                    transpiler: Hook(nameof(ValueNestedSealedContents)));
                 patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetItemMiscValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
@@ -1408,6 +1406,25 @@ namespace ArtisanWorkshop
         {
             if (IsRegisteredSealedId(__instance.identifier))
                 contrabandMarkupPacks.Remove(__instance);
+        }
+
+        // Apart from the other sealed patches: if the game's child valuation changes, a pack inside a container is
+        // valued with its own customer modifiers (AddSealedOwnValue) and everything else keeps working.
+        internal static void InstallNestedValue()
+        {
+            if (nestedValueInstalled) return;
+            ModEntry.ApplyPatchGroup("sealed nested value", NestedValuePatchId, patches => patches.Patch(
+                AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
+                    new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
+                transpiler: Hook(nameof(ValueNestedSealedContents))));
+            nestedValueInstalled = true;
+        }
+
+        internal static void UninstallNestedValue()
+        {
+            if (!nestedValueInstalled) return;
+            ModEntry.Unpatch(NestedValuePatchId);
+            nestedValueInstalled = false;
         }
 
         private static IEnumerable<CodeInstruction> ValueNestedSealedContents(IEnumerable<CodeInstruction> instructions)
