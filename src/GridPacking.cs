@@ -41,6 +41,9 @@ namespace ArtisanWorkshop
             return shape.width + ":" + shape.GetOutsideBounds() + ":" + new string(cells);
         }
 
+        // A grid pack is ready to ship once its items cover nine tenths of the cells, rounded up.
+        internal static int ReadyCells(int capacity) => (capacity * 9 + 9) / 10;
+
         internal static int GetArea(GridShape shape)
         {
             int area = 0;
@@ -109,7 +112,7 @@ namespace ArtisanWorkshop
                 for (int n = 0; n <= Math.Min(available[i], capacity / areas[i]); n++)
                     reachable[i] |= reachable[i + 1] << (n * areas[i]);
 
-            int minimum = requireFull ? capacity : (capacity * 9 + 9) / 10;
+            int minimum = requireFull ? capacity : ReadyCells(capacity);
             var counts = new int[areas.Length];
             for (int fill = capacity; fill >= minimum; fill--)
             {
