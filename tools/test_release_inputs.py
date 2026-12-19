@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from build_translations import MOD_ROOT, TSV_PATH, check_lang_files, collect_active_pack_ids, validate
+from flavor_catalog import check_catalog
 
 
 # Static counterparts to the special recipe contracts in src/PackagingRecipe.cs.
@@ -240,6 +241,7 @@ def main() -> None:
         check_self_patch_exemptions(MOD_ROOT / "src")
         validate()
         check_lang_files(collect_active_pack_ids())
+        check_catalog()
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"{error}\n")
     sys.stdout.flush()

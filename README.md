@@ -17,7 +17,7 @@
 
 - 新增「打包机」整理散货，当前内置 94 款包装配方（支持普通开窗容器包、双击拆包、单物品密封包与硬核模式）。
 - 扩充化学压制机工坊整包制作、精萃咖啡、药品制作、大型滤水器、炉渣回收、自动打包与饲料分配机/搅拌机/自动售货机等原版系统兼容。
-- 内置双语及多语言框架，支持 8 种游戏官方语言（`zh-cn` / `en-us` / `fr` / `de` / `ja` / `pl` / `ru` / `es`）与 32 页原生书本《匠作工坊指南》。
+- 内置九语词条（`zh-cn` / `en-us` / `fr` / `de` / `ja` / `pl` / `ru` / `es` / `ptbr`）与原生书本《匠作工坊指南》。
 - 模组运行权限保持 `<Capabilities />` 为空（零权限声明）。
 
 ## 目录结构
@@ -25,7 +25,8 @@
 | 路径 | 说明 |
 |---|---|
 | `src/` | 全部 C# 源码（100% 自包含） |
-| `resources/` | 物品贴图（`Textures/`）、指南书页图（`Paper/`）、配方表（`packaging.tsv`）、混装模板（`grid-packing-templates.tsv`）与 8 语言包（`lang/`） |
+| `resources/` | 物品贴图（`Textures/`）、指南书页图（`Paper/`）、配方表（`packaging.tsv`）、混装模板（`grid-packing-templates.tsv`）与九语词条（`lang/`） |
+| [物品风味文本清单](物品风味文本清单.md) | [#50](https://github.com/pasicou/ArtisanWorkshop/issues/50) 投稿与进度，见[维护和九语接入](项目入口.md#风味文本) |
 | `build.ps1` | 独立编译与运行包构建脚本 |
 | `manifest.xml` | 模组清单（版本号、ID、权限声明） |
 | `tools/` | 翻译生成（`build_translations.py`、`guide_translations.py`）、混装模板生成（`generate_grid_packing_templates.py`）与指南出图脚本 |
