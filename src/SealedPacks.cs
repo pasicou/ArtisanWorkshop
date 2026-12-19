@@ -414,11 +414,10 @@ namespace ArtisanWorkshop
         {
             var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
             if (recipe == null || !TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false)) return;
-            PackFill fill = recipe.FillAt(used, recipe.SealedCapacity);
             // The same size as the full picture (checked by the build), so the pack keeps its shape.
-            string picture = recipe.PictureFor(fill);
+            string picture = recipe.PictureAt(used, recipe.SealedCapacity);
             if (picture != null && picture != pack.spritePath) pack.SetSprite(ModEntry.Id, picture);
-            if (fill >= PackFill.Ready) pack.EnableTag(FullTag, skipValidate: true);
+            if (recipe.FillAt(used, recipe.SealedCapacity) >= PackFill.Ready) pack.EnableTag(FullTag, skipValidate: true);
             else pack.DisableTag(FullTag, skipValidate: true);
         }
 
