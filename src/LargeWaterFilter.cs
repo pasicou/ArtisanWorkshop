@@ -148,7 +148,7 @@ namespace ArtisanWorkshop
                     ApplyCombinedDurability(product, inputs, VanillaMaxDurability, worth);
                     break;
                 case AdvancedId:
-                    product.SetValue(350L * worth);
+                    product.SetValue(350L * count);
                     ApplyCombinedDurability(product, inputs, VanillaMaxDurability, worth);
                     break;
                 case FabricId:
@@ -182,7 +182,8 @@ namespace ArtisanWorkshop
             foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
             {
                 // Made before its price went by the six filters it is made of (TryGetCounterBonus).
-                if (item.identifier == AdvancedId && item.unitValue == 350L * 9) item.unitValue = 350L * InputCount;
+                if (item.identifier == AdvancedId && item.unitValue == 350L * 9 * SealedPacks.Pages(item))
+                    item.unitValue = 350L * InputCount * SealedPacks.Pages(item);
                 if (item.identifier != FabricId || item.GetTagReadonly("DURABILITY_PRICING_MODE_TAG").GetInt() != 2)
                     continue;
                 var feature = item.FindItemFeatureByID("DURABILITY_TAG");
