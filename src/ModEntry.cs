@@ -123,6 +123,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("pack vending", PackVending.Uninstall);
             WorkshopDiagnostics.Cleanup("pack market requests", PackMarketRequests.Uninstall);
             WorkshopDiagnostics.Cleanup("pack item use", PackItemUse.Uninstall);
+            WorkshopDiagnostics.Cleanup("chemical supplies", ChemicalSupplies.Uninstall);
             WorkshopDiagnostics.Cleanup("slag recipe", SlagRecipe.Uninstall);
             WorkshopDiagnostics.Cleanup("contraceptive recipe", ContraceptiveRecipe.Uninstall);
             WorkshopDiagnostics.Cleanup("workshop chem finisher", PackedChemFinisher.Uninstall);
