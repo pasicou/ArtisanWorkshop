@@ -47,7 +47,7 @@ namespace ArtisanWorkshop
                     "由 6 个高级滤水器合成。耐久上限和装槽后的每周期自净恢复量均为单件的 9 倍，不可拆分。",
                     "Combines 6 advanced filters. 9× durability and recovery per cycle while installed. Cannot be unpacked.");
                 filter.SetGameItemType("LUXURY_ITEM");
-                filter.SetValue(350L * 9);
+                filter.SetValue(350L * InputCount);
                 DurabilityHelper.InitItemWithDurability(filter, MaxDurability);
                 filter.onCycleEndSlotItemFunc = (item, _, _) => DurabilityHelper.ChangeDurability(item, 50 * 9);
             }
@@ -103,6 +103,29 @@ namespace ArtisanWorkshop
         }
 
         private static int ReedWorth(int count) => count + count / ReedInputCount;
+
+        // A combined filter or bundle lasts longer than the items it is made of, and is priced as those
+        // items. With the counter premium on, a customer at the counter pays for what it lasts: these
+        // two numbers, as one over the other.
+        internal static bool TryGetCounterBonus(GameItem item, out int lasts, out int made)
+        {
+            switch (item?.identifier)
+            {
+                case Id:
+                case AdvancedId:
+                case FabricId:
+                    lasts = 9;
+                    made = InputCount;
+                    return true;
+                case ReedId:
+                    lasts = ReedWorth(ReedInputCount);
+                    made = ReedInputCount;
+                    return true;
+                default:
+                    lasts = made = 1;
+                    return false;
+            }
+        }
 
         // What a combined filter takes over from the items it is made of.
         internal static void TakeOver(GameItem product, IReadOnlyList<GameItem> inputs)
@@ -172,6 +195,8 @@ namespace ArtisanWorkshop
         {
             foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
             {
+                // Made before its price went by the six filters it is made of (TryGetCounterBonus).
+                if (item.identifier == AdvancedId && item.unitValue == 350L * 9) item.unitValue = 350L * InputCount;
                 if (item.identifier != FabricId || item.GetTagReadonly("DURABILITY_PRICING_MODE_TAG").GetInt() != 2)
                     continue;
                 var feature = item.FindItemFeatureByID("DURABILITY_TAG");
