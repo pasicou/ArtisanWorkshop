@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo.\n\nVende o abre los paquetes. La Mezcladora, la Fragua, la Impresora 3D y otras los aceptan directamente; arrastra los de materiales a la empaquetadora o a un reactor. Usa las pestañas para cambiar de capítulo y las flechas para pasar página.",
+          "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Si no, cómprala en su tienda después de cerrar.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo.\n\nVende o abre los paquetes. La Mezcladora, la Fragua, la Impresora 3D y otras los aceptan directamente; arrastra los de materiales a la empaquetadora o al Microrreactor nuclear improvisado. Usa las pestañas para cambiar de capítulo y las flechas para pasar página.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes.",
+          "text": "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, ferralla, mineral, chatarra o lingotes.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.; letal: 1,1 mL).",
+          "text": "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria de cristal amarillo.\n2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.; letal: 1,1 mL).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

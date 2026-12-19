@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit.\n\nVendez ou ouvrez les colis. Mixeur, Four, Imprimante 3D, etc. les prennent directement ; glissez les colis de matériaux sur la machine d'emballage ou un réacteur. Onglets pour les chapitres, flèches pour les pages."
+      "text": "Le Pr Jackson apporte une machine d'emballage à sa première visite. Sinon, achetez-la dans sa boutique après la fermeture.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit.\n\nVendez ou ouvrez les colis. Mixeur, Four, Imprimante 3D, etc. les prennent directement ; glissez les colis de matériaux sur la machine d'emballage ou le Micro-réacteur nucléaire improvisé. Onglets pour les chapitres, flèches pour les pages."
     },
     {
       "key": "guide.title.qs_h2",
@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots."
+      "text": "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais de métal, déchets ou lingots."
     },
     {
       "key": "guide.text.qs_h3",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Tasse de 200 mL : 125 mL d'eau, 75 mL de caféine (5:3) ; d'autres liquides baissent la pureté.\n· Indémontables (durabilité conservée) :\n  Grand filtre à eau : 6 filtres à eau\n  Filtre autonettoyant intégré : 6 filtres à eau avancés\n  Botte de koton tissé : 6 koton tissé\n  Botte de filtres en hydroseau : 7 filtres en hydroseau\n· Matériel chimique pro : Activer donne de grandes bouteilles.\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai donne des scories."
+      "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Tasse de 200 mL : 125 mL d'eau, 75 mL de caféine (5:3) ; d'autres liquides baissent la pureté.\n· Indémontables (durabilité conservée) :\n  Grand filtre à eau : 6 filtres à eau\n  Filtre autonettoyant intégré : 6 filtres à eau avancés\n  Botte de koton tissé : 6 koton tissé\n  Botte de filtres en hydroseau : 7 filtres en hydroseau\n· Matériel chimique pro : Activer donne de grandes bouteilles.\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories."
     },
     {
       "key": "guide.title.van_note",
@@ -232,7 +232,7 @@
     },
     {
       "key": "guide.text.van_b1",
-      "text": "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule ; létale : 1,1 mL)."
+      "text": "1. Installez la puce dans un four et fondez du minerai de métal pour obtenir des scories à cristaux jaunes.\n2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule ; létale : 1,1 mL)."
     },
     {
       "key": "guide.text.van_h2",

@@ -264,7 +264,7 @@
     },
     {
       "key": "pack.artisan_workshop_yellow_crystal_slag_pack",
-      "text": "袋装黄晶矿渣"
+      "text": "袋装黄晶炉渣"
     },
     {
       "key": "pack.artisan_workshop_junk_pack",
@@ -408,7 +408,7 @@
     },
     {
       "key": "pack.artisan_workshop_wine_yeast_pack",
-      "text": "普通酵母包"
+      "text": "酵母包"
     },
     {
       "key": "pack.artisan_workshop_nutrifruit_grid_pack",

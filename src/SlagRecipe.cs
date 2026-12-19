@@ -81,8 +81,8 @@ namespace ArtisanWorkshop
                 .SetShape(new GridShapeBuilder().SetDataFill(1, 2));
             ModEntry.SetInventorySprite(chip, ChipSprite);
             chip.name = Loc.Get("item_slag_chip_name", "炉渣回收芯片", "Slag Recovery Chip");
-            chip.shortDescription = Loc.Get("item_slag_chip_desc", "装入熔炉后，从普通金属矿石回收黄晶炉渣。",
-                "Install in a furnace to recover yellow crystal slag from common ore.");
+            chip.shortDescription = Loc.Get("item_slag_chip_desc", "装入熔炉后，从金属矿石回收黄晶炉渣。",
+                "Install in a furnace to recover yellow crystal slag from Metal Ore.");
             chip.unitValue = 120;
             chip.SetGameItemType("MODULE");
             ModuleHelper.InitModuleItem(chip, "MODULE_TYPE_FURNACE");

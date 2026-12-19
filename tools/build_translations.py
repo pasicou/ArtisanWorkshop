@@ -972,8 +972,8 @@ STRINGS = {
         "es": "Chip de recuperación de escoria",
     }),
     "item_slag_chip_desc": ("items", {
-        "zh-cn": "装入熔炉后，从普通金属矿石回收黄晶炉渣。",
-        "en-us": "Install in a furnace to recover yellow crystal slag from common ore.",
+        "zh-cn": "装入熔炉后，从金属矿石回收黄晶炉渣。",
+        "en-us": "Install in a furnace to recover yellow crystal slag from Metal Ore.",
         "fr": "Installez dans un four pour récupérer des scories à cristaux jaunes à partir de minerai de métal.",
         "de": "Im Schmelzofen installieren, um Gelbkristallschlacke aus Metallerz zu gewinnen.",
         "ja": "溶鉱炉に取り付けると、鉱石の製錬時に黄晶スラグを回収できます。",
@@ -1064,7 +1064,7 @@ STRINGS = {
     "note_zyanide_body": ("items", {
         "zh-cn": (
             "第1步：回收炉渣\n"
-            "- 在熔炉装上炉渣回收芯片，用普通矿石炼锭，取出黄晶炉渣\n"
+            "- 在熔炉装上炉渣回收芯片，用金属矿石炼锭，取出黄晶炉渣\n"
             "第2步：酸萃取\n"
             "- 用搅拌机处理炉渣，按黄晶粉体积等量加酸\n"
             "- 加热至85–95°C，制成黄晶萃取液\n"
@@ -1077,7 +1077,7 @@ STRINGS = {
         ),
         "en-us": (
             "Step 1: Recover slag\n"
-            "- Fit a Slag Recovery Chip to the furnace. Smelt common ore and collect the yellow crystal slag.\n"
+            "- Fit a Slag Recovery Chip to the furnace. Smelt Metal Ore and collect the yellow crystal slag.\n"
             "Step 2: Acid extraction\n"
             "- Blend the slag, add acid to match the powder volume, and heat to 85–95°C to make Yellow Crystal Extract.\n"
             "Step 3: Conversion\n"
@@ -1115,7 +1115,7 @@ STRINGS = {
             "手順1：スラグ回収\n"
             "- 溶鉱炉にスラグ回収チップを装着し、鉱石を製錬して黄晶スラグを得る。\n"
             "手順2：酸抽出\n"
-            "- スラグをブレンダーで処理し、黄晶粉と同じ体積の酸を加え、85〜95°Cで抽出する。\n"
+            "- スラグをブレンダーで処理し、黄晶パウダーと同じ体積の酸を加え、85〜95°Cで抽出する。\n"
             "手順3：転化\n"
             "- 45〜55°Cに冷やして塩基を加える。全量を転化するには、中和後の塩基を抽出液と同じ体積にする。\n"
             "手順4：ろ過と蒸発\n"
@@ -1176,7 +1176,7 @@ STRINGS = {
         ),
         "en-us": (
             "Step 1: Prepare ingredients\n"
-            "- Blend yeast or superyeast. Prepare a mixture containing plant matter, such as blended meal caps.\n"
+            "- Blend Yeast or Super Yeast. Prepare a mixture containing plant matter, such as blended meal caps.\n"
             "Step 2: Ferment\n"
             "- Mix plant matter and yeast component at about 8:1 by volume. Hold at 28–40°C to make the steroid intermediate.\n"
             "Step 3: Convert\n"
@@ -1760,9 +1760,9 @@ PACK_NAMES = {
         "ru": "Коробка нелетальных патронов 22 SR", "es": "Caja de munición no letal 22 SR",
     },
     "artisan_workshop_yellow_crystal_slag_pack": {
-        "zh-cn": "袋装黄晶矿渣", "en-us": "Bag of Yellow Crystal Slag", "fr": "Sac de scories de cristal jaune",
-        "de": "Beutel mit Gelbkristallschlacke", "ja": "黄晶スラグの袋詰め", "pl": "Worek żużlu z żółtych kryształów",
-        "ru": "Мешок шлака жёлтых кристаллов", "es": "Saco de escoria de cristal amarillo",
+        "zh-cn": "袋装黄晶炉渣", "en-us": "Bag of Yellow Crystal Slag", "fr": "Sac de scories à cristaux jaunes",
+        "de": "Beutel mit Gelbkristallschlacke", "ja": "黄晶スラグの袋詰め", "pl": "Worek żółtokrystalicznego żużla",
+        "ru": "Мешок жёлтокристаллического шлака", "es": "Saco de escoria de cristal amarillo",
     },
     "artisan_workshop_junk_pack": {
         "zh-cn": "垃圾堆", "en-us": "Pile of Junk", "fr": "Tas de rebuts",
@@ -2249,7 +2249,7 @@ PACK_NAMES = {
         "ru": "Упаковка супер-дрожжей", "es": "Paquete de superlevadura",
     },
     "artisan_workshop_wine_yeast_pack": {
-        "zh-cn": "普通酵母包", "en-us": "Pack of Yeast", "fr": "Lot de levure",
+        "zh-cn": "酵母包", "en-us": "Pack of Yeast", "fr": "Lot de levure",
         "de": "Packung Hefe", "ja": "酵母パック", "pl": "Paczka drożdży",
         "ru": "Упаковка дрожжей", "es": "Paquete de levadura",
     },

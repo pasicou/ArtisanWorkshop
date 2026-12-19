@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n\nPaczki można sprzedać lub otworzyć. Blender, Piec, Drukarka 3D i inne przyjmują je bezpośrednio; paczki materiałów przeciągnij na maszynę pakującą lub reaktor. Zakładki zmieniają rozdział, strzałki stronę."
+      "text": "Dr Jackson przynosi maszynę pakującą przy pierwszej wizycie. Jeśli ją przegapisz, kup ją w jego sklepie po zamknięciu.\n\nWłóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n\nPaczki można sprzedać lub otworzyć. Blender, Piec, Drukarka 3D i inne przyjmują je bezpośrednio; paczki materiałów przeciągnij na maszynę pakującą lub Prowizoryczny mikroreaktor jądrowy. Zakładki zmieniają rozdział, strzałki stronę."
     },
     {
       "key": "guide.title.qs_h2",
@@ -56,7 +56,7 @@
     },
     {
       "key": "guide.text.qs_b2",
-      "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
+      "text": "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy metalu, szrotu lub sztabek."
     },
     {
       "key": "guide.text.qs_h3",
@@ -232,7 +232,7 @@
     },
     {
       "key": "guide.text.van_b1",
-      "text": "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę na żółtokrystaliczny żużel.\n2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.; śmiertelna: 1,1 mL)."
+      "text": "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę metalu na żółtokrystaliczny żużel.\n2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.; śmiertelna: 1,1 mL)."
     },
     {
       "key": "guide.text.van_h2",

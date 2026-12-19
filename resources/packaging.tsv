@@ -69,7 +69,7 @@
 工业材料	metal_ingot	金属锭	Metal Ingots	active	12	6	12	metal_ingot_pack		MATERIAL	金属锭堆垛
 工业材料	nuts_metal	金属螺丝	Metal Screws	active	24	6	16	nuts_metal_pack		MATERIAL	螺丝盒
 工业材料	wire	线缆	Wires	active	24	6	16	wire_pack		MATERIAL,BASIC_MATERIAL	线缆捆
-工业材料	artisan_workshop_yellow_crystal_slag	黄晶炉渣	Yellow Crystal Slag	active	9	3	3	yellow_crystal_slag_pack	artisan_workshop_yellow_crystal_slag_pack	MATERIAL	袋装黄晶矿渣
+工业材料	artisan_workshop_yellow_crystal_slag	黄晶炉渣	Yellow Crystal Slag	active	9	3	3	yellow_crystal_slag_pack	artisan_workshop_yellow_crystal_slag_pack	MATERIAL	袋装黄晶炉渣
 工业材料	junk	垃圾	Junk	active	12	6	12	junk_pack		MATERIAL,BASIC_MATERIAL,JUNK	垃圾堆
 药品与医疗用品	common_medical	医疗用品（普通）	Common Medical Supplies	active	4	6	4	common_medical_pack		MEDICAL	专业医疗用品（普通）
 武器与弹药	flashbang_grenade	闪光弹	Flashbang Bag	active	8	4	4	flashbang_grenade_pack		WEAPON,MUNITION	闪光弹帆布袋
@@ -105,7 +105,7 @@
 种植与发酵原料	bloomberry_seed	荧光莓种子	Bloomberry Seeds	active	9	3	3	bloomberry_seed_pack		SEED	荧光莓种子包
 种植与发酵原料	wine_yeast_red	合成酵母	Synthetic Yeast	active	6	3	4	wine_yeast_red_pack		HOUSEHOLD_GOOD	合成酵母包
 种植与发酵原料	wine_superyeast	超级酵母	Super Yeast	active	6	3	4	wine_superyeast_pack		HOUSEHOLD_GOOD	超级酵母包
-种植与发酵原料	wine_yeast	普通酵母	Yeast	active	6	3	4	wine_yeast_pack		HOUSEHOLD_GOOD	普通酵母包
+种植与发酵原料	wine_yeast	酵母	Yeast	active	6	3	4	wine_yeast_pack		HOUSEHOLD_GOOD	酵母包
 农产品	nutrifruit	营养果	Nutrifruit	active		6	6	nutrifruit_pack	artisan_workshop_nutrifruit_grid_pack	FOOD	一兜营养果		grid
 农产品	fillerweed	填料草	Fillerweed	active		6	6	fillerweed_pack	artisan_workshop_fillerweed_grid_pack	FOOD	大型填料草		grid
 农产品	kotton_fiber	韧绵纤维	Kotton Fiber	active		6	6	kotton_fiber_pack	artisan_workshop_kotton_fiber_grid_pack	MATERIAL	一袋韧绵		grid

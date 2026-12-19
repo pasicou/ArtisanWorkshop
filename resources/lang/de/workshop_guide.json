@@ -1378,7 +1378,7 @@
         {
           "type": "text",
           "id": "qs_b1",
-          "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n\nPakete verkaufen oder öffnen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Pakete direkt an; Materialpakete auf die Verpackungsmaschine oder einen Reaktor ziehen. Reiter wechseln Kapitel, Pfeile die Seite.",
+          "text": "Dr. Jackson bringt beim ersten Besuch eine Verpackungsmaschine mit. Sonst gibt es sie nach Ladenschluss in seinem Laden.\n\nWare links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n\nPakete verkaufen oder öffnen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Pakete direkt an; Materialpakete auf die Verpackungsmaschine oder den Improvisierten Mikro-Atomreaktor ziehen. Reiter wechseln Kapitel, Pfeile die Seite.",
           "style": "body",
           "x": 39.3,
           "y": 90.0,
@@ -1460,7 +1460,7 @@
         {
           "type": "text",
           "id": "qs_b2",
-          "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nPakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n\nEin Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren.",
+          "text": "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nPakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n\nEin Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Metallschrott, Metallerz, Müll oder Metallbarren.",
           "style": "body",
           "x": 39.3,
           "y": 94.0,
@@ -2370,7 +2370,7 @@
         {
           "type": "text",
           "id": "orig_txt",
-          "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Tasse 200 mL: 125 mL Wasser, 75 mL Koffein (5:3); andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Aktivieren ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Erz Schlacke.",
+          "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Tasse 200 mL: 125 mL Wasser, 75 mL Koffein (5:3); andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Aktivieren ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke.",
           "style": "body",
           "x": 39.3,
           "y": 70.0,
@@ -2468,7 +2468,7 @@
         {
           "type": "text",
           "id": "van_b1",
-          "text": "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Erz zu Gelbkristallschlacke schmelzen.\n2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n4. Mit Kaumwollstoff filtern, verdampfen, im Chemikalien-Konfektionsmodul pressen (0,6 mL/Pille; tödlich: 1,1 mL).",
+          "text": "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Metallerz zu Gelbkristallschlacke schmelzen.\n2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n4. Mit Kaumwollstoff filtern, verdampfen, im Chemikalien-Konfektionsmodul pressen (0,6 mL/Pille; tödlich: 1,1 mL).",
           "style": "body",
           "x": 39.3,
           "y": 122.0,

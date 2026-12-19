@@ -591,26 +591,26 @@ function Build-BookJson([string]$lang) {
     if ($isZh) {
         $p1 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h1' '获取与操作' 70 11.0 16),
-            (New-Body 'qs_b1' "杰克逊首次上门时会带来一台打包机。错过后，打包机会在他的商店随机刷新。`n`n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」后，固定件数的密封包也能从一件开始装。`n`n整包可出售或打开取货。材料包可拖到适用目标上逐件使用。点右侧页签切章，点下方箭头翻页。" 90 128 8.6),
+            (New-Body 'qs_b1' "杰克逊博士首次上门时会带来一台打包机。错过后，可在打烊后到他店里购买。`n`n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，一件也能出包。`n`n包装可整件出售或打开取货。搅拌机、熔炉、3D打印机等可直接用包装投料；材料包可拖到打包机或简易微型核反应堆上逐件使用。点右侧页签切章，点下方箭头翻页。" 90 128 8.6),
             (New-Figure 'qs_fig' 'aw_quick_start_flow' 224 253 136)
         )
         $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h2' '固定件数与混装' 72 11.0 16),
-            (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。`n`n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。" 94 114 8.6),
+            (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。`n`n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、金属矿石、垃圾和金属锭每包 12 件。" 94 114 8.6),
             (New-Heading 'qs_h3' '扩容、投料与合成' 216 11.0 16),
-            (New-Body 'qs_b3' "普通机也能扩容。把一份 3D 打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行，最多加五行。只想打包时，请直接放进「投料」。`n`n净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。6 个普通滤水器可合成不可拆分的大型滤水器，直接装入滤水槽。" 238 112 8.6)
+            (New-Body 'qs_b3' "打包机可另扩五行：把一份3D打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行；硬核模式需先扩满 18×10。只想打包时，请直接放进「投料」。`n`n净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。滤水器、高级滤水器、韧棉织物和水培芦苇滤芯打包后是不可拆分的新物品。" 238 112 8.6)
         )
     } else {
         $p1 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h1' 'Getting & Using the Machine' 70 10.5 16),
-            (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, check his shop for restocks.`n`nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item can start a fixed-count sealed pack.`n`nSell packs whole, open them or drag material packs onto compatible targets. Use the tabs for chapters and arrows for pages." 90 130 8.0),
+            (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.`n`nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item makes a pack.`n`nSell packs whole or open them. The Blender, Furnace, 3D Printer and others take packs as input; drag material packs onto the Packaging Machine or the Makeshift Micro Nuclear Reactor. Tabs switch chapters, arrows turn pages." 90 130 8.0),
             (New-Figure 'qs_fig' 'aw_quick_start_flow' 226 253 134)
         )
         $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h2' 'Fixed & Mixed Packing' 72 10.5 16),
-            (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.`n`nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots." 94 116 8.0),
+            (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.`n`nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, metal ore, junk or metal ingots." 94 116 8.0),
             (New-Heading 'qs_h3' 'Expansion, Input & Crafting' 218 10.5 16),
-            (New-Body 'qs_b3' "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.`n`nLoad water tablets or test strips in their containers. Empties are removed. Six filters make one indivisible Large Water Filter that fits a filter slot." 240 112 8.0)
+            (New-Body 'qs_b3' "Drag one 3D Printing Filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5; in Hardcore mode, after 18×10. To pack them, use Input instead.`n`nLoad water tablets or test strips in their containers. Empties are removed. Water Filters, Advanced Water Filters, Kotton Fabric and Hydroreed Filters pack into new items that cannot be unpacked." 240 112 8.0)
         )
     }
     $pages += [ordered]@{ template='quickstart'; guideChapter='quickstart'; guideRole='chapter'; elements=$p1 }
@@ -619,61 +619,61 @@ function Build-BookJson([string]$lang) {
     # ----- CHAPTER 2: SETTINGS (4 pages) -----
     if ($isZh) {
         $s1 = @(New-HeaderElements $hdrText '打包形式') + @(
-            (New-Body 'st_intro' 'Esc → 选项 → 匠作工坊。菜单内的选项点「应用」后立即生效。' 70 28 8.0 '#355271'),
+            (New-Body 'st_intro' 'Esc → 选项 → 匠作工坊。点「应用」生效；部分选项需重启游戏。' 70 28 8.0 '#355271'),
             (New-Heading 'st_op_h' '操作方式' 104 10.0 15),
             (New-Heading 'st_1' '· 双击包装（默认打开包装）' 123 9.3 14),
-            (New-Body 'st_1b' "默认双击打开密封包，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。`n选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。" 139 54 8.2),
+            (New-Body 'st_1b' "默认双击打开包装，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。`n选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。" 139 54 8.2),
             (New-Heading 'st_2' '· 取空后销毁包装（默认开启）' 198 9.3 14),
-            (New-Body 'st_2b' "关闭后，取出或用完最后一件物品时会保留空包装，密封包也可以补货再用。" 214 32 8.2)
+            (New-Body 'st_2b' "关闭后，取出或用完最后一件物品时会保留空包装，可以补货再用。" 214 32 8.2)
         )
         $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
-            (New-Heading 'st_opt_h' '优化项' 72 9.4 16 '#853737'),
-            (New-Heading 'st_3' '· 密封包装' 92 9.3 14 '#853737'),
-            (New-Body 'st_3b' "支持密封的配方统一产出密封包。未装满的包可放在成品区补货，也可将物品拖到包上。开启「同规格填充」后，按格包装只补入同款同规格物品。符合条件的旧版普通包会在读档后自动转换。" 108 62 8.2),
+            (New-Heading 'st_opt_h' '显示与优化' 72 9.4 16 '#853737'),
+            (New-Heading 'st_3' '· 包装数量角标（默认开启）' 92 9.3 14 '#853737'),
+            (New-Body 'st_3b' "在包装右下角显示剩余件数：按格混装达到 90% 时变橙，满包时变青绿。未装满的包装可放回成品区补货，也可把同类物品拖到包上。" 108 62 8.2),
             (New-Heading 'st_4' '· 容器悬停估价（默认关闭 · 优化项）' 176 9.3 14 '#853737'),
             (New-Body 'st_4b' "缓存容器悬停时的估价结果，减少鼠标扫过包装、冰箱等容器时的卡顿。" 192 26 8.2),
             (New-Heading 'st_5' '· 容器按需估价（默认关闭 · 优化项）' 224 9.3 14 '#853737'),
             (New-Body 'st_5b' "更强效的优化。悬停容器时按住左 Alt 才显示估价，议价报价不受影响。`n与上一项同时开启时，以本项为准。" 240 40 8.2)
         )
         $s2 = @(New-HeaderElements $hdrText '打包机硬核模式') + @(
-            (New-Body 'hc_1' "默认关闭。在主菜单修改后进档生效；进档后修改需重启游戏。`n`n普通模式下打包机售价 150，投料区与成品区各为 18×10。开启硬核模式后售价提高至 550，两侧均从 6×6 起步。`n`n· 供电：在「打包」按钮左侧装入常规耗电电池，每成功出一包消耗 2 点电。`n· 扩容：将任意纯度的金属锭拖到机身上，每次消耗 1 锭，两侧同步扩容，共 8 次升至 18×10。第 4 次与第 8 次各增加 2 行，其余各增加 2 列。" 70 144 8.2),
+            (New-Body 'hc_1' "默认关闭。在主菜单修改后进档生效；进档后修改需重启游戏。`n`n普通模式下打包机售价 150，投料区与成品区各为 18×10。开启硬核模式后售价提高至 550，两侧均从 6×6 起步。`n`n· 供电：在「打包」按钮左侧装入电源（电池、电流转换器等均可），每成功出一包消耗 2 点电。`n· 扩容：将任意纯度的金属锭拖到机身上，每次消耗 1 锭，两侧同步扩容，共 8 次升至 18×10。第 4 次与第 8 次各增加 2 行，其余各增加 2 列。" 70 144 8.2),
             (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
             (New-Body 'hc_warn' "切换提醒：开启或关闭硬核模式前，请先清空所有打包机的投料区、成品区与电池槽（若有说明书一并取出），再保存存档。" 326 42 8.2 '#853737')
         )
         $s3 = @(New-HeaderElements $hdrText '其他工坊功能') + @(
             (New-Heading 'ot_h1' '即时生效（点「应用」立即生效）' 70 9.8 15),
-            (New-Body 'ot_b1' "· 化学压制机整包配方（默认开启）`n在原版「输出」旁提供独立的「工坊制作」按钮，可整包压制药片瓶、药粉瓶与联装注射器。`n关闭时暂停整包并保留选择，重新开启后恢复。" 88 50 8.2),
+            (New-Body 'ot_b1' "· 化学制剂成型机整包配方（默认开启）`n在「工坊配方」中加入整瓶药片、药粉和联装注射器。`n关闭时暂停整包并保留选择，重新开启后恢复。" 88 50 8.2),
             (New-Heading 'ot_h2' '进档前生效（均默认关闭，进档后修改需重启）' 144 9.6 15),
-            (New-Body 'ot_b2' "· 药品「至纯级」纯度分级`n100% 纯度药品可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作`n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器`n为桶装水增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容`n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 162 196 8.2)
+            (New-Body 'ot_b2' "· 「至纯级」纯度分级`n100% 纯度的药品和咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作`n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器`n为水桶增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容`n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 162 196 8.2)
         )
     } else {
         $s1 = @(New-HeaderElements $hdrText 'Packing Modes') + @(
-            (New-Body 'st_intro' 'Esc → Options → Artisan Workshop. Menu options take effect when you select Apply.' 70 30 7.5 '#355271'),
+            (New-Body 'st_intro' 'Esc → Options → Artisan Workshop. Select Apply; some options need a restart.' 70 30 7.5 '#355271'),
             (New-Heading 'st_op_h' 'Controls' 106 9.6 15),
             (New-Heading 'st_1' '· Double-Click a Pack (Default: Open Pack)' 125 8.9 14),
-            (New-Body 'st_1b' "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.`nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest." 141 62 7.6),
+            (New-Body 'st_1b' "By default, double-click a pack to take out or add items. Activate takes out one item; Unload takes out all.`nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest." 141 62 7.6),
             (New-Heading 'st_2' '· Discard Empty Packs (On)' 208 8.9 14),
-            (New-Body 'st_2b' "Turn off to keep empty packs, including sealed ones, after taking or using the last item. Refill them later." 224 34 7.6)
+            (New-Body 'st_2b' "Turn off to keep empty packs after taking or using the last item. Refill them later." 224 34 7.6)
         )
         $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
-            (New-Heading 'st_opt_h' 'Performance Options' 72 8.9 16 '#853737'),
-            (New-Heading 'st_3' '· Sealed Packs' 92 8.8 14 '#853737'),
-            (New-Body 'st_3b' "Recipes that support sealing always produce sealed packs. Refill partial packs in Output or drop items onto them. Fill with Same Size restricts grid refills to the same item and size. Eligible old regular packs are converted when loading a save." 108 82 7.5),
+            (New-Heading 'st_opt_h' 'Display & Performance' 72 8.9 16 '#853737'),
+            (New-Heading 'st_3' '· Pack Count Badge (On)' 92 8.8 14 '#853737'),
+            (New-Body 'st_3b' "Shows the remaining count at the bottom right: grid packs turn orange at 90%, full packs teal. Refill partial packs in Output or drop matching items onto them." 108 82 7.5),
             (New-Heading 'st_4' '· Container Tooltip Values (Off · Performance)' 196 8.8 14 '#853737'),
             (New-Body 'st_4b' "Caches container value tooltips to reduce lag when hovering over packs, fridges, and containers." 212 28 7.6),
             (New-Heading 'st_5' '· Container Estimates on Demand (Off · Performance)' 246 8.8 14 '#853737'),
             (New-Body 'st_5b' "Stronger optimization. Hold Left Alt while hovering to show estimated value; barter quotes still display normally.`nOverrides the option above when both are enabled." 262 46 7.6)
         )
         $s2 = @(New-HeaderElements $hdrText 'Hardcore Packaging') + @(
-            (New-Body 'hc_1' "Off by default. Main menu changes apply on load; in-game changes require restarting.`n`nStandard mode costs 150 with 18×10 grids. Hardcore mode costs 550 and starts at 6×6 on both sides.`n`n· Power: Insert a consumable battery left of Pack; each completed pack uses 2 power.`n· Upgrades: Drag any Metal Ingot onto the machine (1 per upgrade, 8 times to 18×10). Steps 4 and 8 add 2 rows; the rest add 2 columns." 70 144 7.7),
+            (New-Body 'hc_1' "Off by default. Main menu changes apply on load; in-game changes require restarting.`n`nStandard mode costs 150 with 18×10 grids. Hardcore mode costs 550 and starts at 6×6 on both sides.`n`n· Power: Insert a battery or power source (including Current Converter) left of Pack; each pack uses 2 power.`n· Upgrades: Drag any Metal Ingot onto the machine (1 per upgrade, 8 times to 18×10). Steps 4 and 8 add 2 rows; the rest add 2 columns." 70 144 7.7),
             (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
             (New-Body 'hc_warn' "Before Switching: Empty Input, Output, and Battery slots (and remove the guide if slotted) on every Packaging Machine, then save." 326 42 7.8 '#853737')
         )
         $s3 = @(New-HeaderElements $hdrText 'Other Features') + @(
             (New-Heading 'ot_h1' 'Immediate (on Apply)' 70 9.6 15),
-            (New-Body 'ot_b1' "· Chemical Finisher Pack Recipes (On)`nAdds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.`nTurning this off pauses packs and keeps your selection." 88 52 7.7),
+            (New-Body 'ot_b1' "· Chem Finisher Pack Recipes (On)`nAdds pill bottles, powder bottles and injector packs to Workshop Recipe.`nTurning this off pauses packs and keeps your selection." 88 52 7.7),
             (New-Heading 'ot_h2' 'Before Loading Save (All Off; Restart In-Game)' 144 9.2 15),
-            (New-Body 'ot_b2' "· Absolute Pure Medicine Grade`n100% pure medicine can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting`nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers`nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion`nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 162 196 7.7)
+            (New-Body 'ot_b2' "· Absolute Pure Grade`n100% pure medicine and coffee can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting`nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers`nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion`nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 162 196 7.7)
         )
     }
     $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='chapter'; elements=$s1 }
@@ -718,12 +718,12 @@ function Build-BookJson([string]$lang) {
     # 1. Original Items (sec_original)
     if ($isZh) {
         $origEls = @(New-HeaderElements $hdrText '1. 原创物品') + @(
-            (New-Body 'orig_txt' "· 打包机：杰克逊首次上门带来，错过后在杰克逊商店随机刷新。`n· 咖啡：压制机选配方后点「工坊制作」。可用湿料，每杯 200 mL，水与咖啡因按 5 ∶ 3 消耗，按纯度分级。`n· 大型滤水器：打包机 6 合 1 合成，不可拆分；耐久上限 3600（9 倍），混用旧滤芯按比例折算。`n· 炉渣回收模组 & 黄晶炉渣（需开启制药开关）：模组购自杰克逊打烊店，装熔炉炼普通矿石副产黄晶炉渣。" 70 156 8.2),
+            (New-Body 'orig_txt' "· 打包机：杰克逊博士出售，见「快速上手」。`n· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。每杯 200 mL，用水 125 mL、咖啡因 75 mL（5∶3）；其他液体会降低纯度。`n· 不可拆分（耐久按原料折算）：`n　大型滤水器：6 个滤水器`n　一体化自净过滤设备：6 个高级滤水器`n　韧棉织物包：6 件韧棉织物`n　一捆芦苇滤芯：7 个水培芦苇滤芯`n· 专业化学用品：激活后变成大瓶试剂。`n· 炉渣回收芯片（需开启「山奈德片与避孕药制作」）：打烊后在杰克逊博士店里购买；装入熔炉，炼金属矿石时产出黄晶炉渣。" 70 156 8.2),
             (New-Figure 'orig_fig' 'aw_original_items_coffee' 230 253 132)
         )
     } else {
         $origEls = @(New-HeaderElements $hdrText '1. Original Items') + @(
-            (New-Body 'orig_txt' "· Packaging Machine: Brought by Dr. Jackson on his first visit; restocks randomly at his shop if missed.`n· Coffee: Select it in the Chemical Finisher and use Workshop Craft. Wet mix: 5 water to 3 caffeine per 200 mL cup.`n· Large Water Filter: Crafted from 6 standard water filters (non-splittable); 9× max durability (3600), scales proportionally from used filters.`n· Slag Recovery Chip & Yellow Crystal Slag (requires drug crafting toggle): Buy the chip at Jackson's shop and fit it in a furnace to recover slag from common ore." 70 158 7.5),
+            (New-Body 'orig_txt' "· Packaging Machine: sold by Dr. Jackson; see Quick Start.`n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Each 200 mL cup uses 125 mL water and 75 mL caffeine (5:3); other liquids lower purity.`n· Cannot be unpacked (durability carries over):`n  Large Water Filter: 6 Water Filters`n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters`n  Kotton Fabric Bundle: 6 Kotton Fabric`n  Bundle of Hydroreed Filters: 7 Hydroreed Filters`n· Pro Chemical Supplies: Activate for large bottles.`n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag." 70 158 7.5),
             (New-Figure 'orig_fig' 'aw_original_items_coffee' 232 253 130)
         )
     }
@@ -734,9 +734,9 @@ function Build-BookJson([string]$lang) {
         $vanTxtEls = @(New-HeaderElements $hdrText '2. 原版物品配方') + @(
             (New-Body 'van_note' "以下流程需开启「山奈德片与避孕药制作」；开门营业后顾客柜台也会发放对应配方便签（流程图见下一页）。" 70 30 8.0 '#853737'),
             (New-Heading 'van_h1' '山奈德片' 104 10.2 16),
-            (New-Body 'van_b1' "1. 熔炉装入炉渣回收模组，冶炼普通矿石得黄晶炉渣。`n2. 搅拌炉渣，按黄晶粉体积等量加酸，85–95°C 萃取。`n3. 降至 45–55°C 加碱，中和残酸后须有与萃取液等量的碱。`n4. 韧棉织物过滤并蒸发至干，化学压制机成型（0.6 mL/片，整瓶 4.8 mL）。" 122 104 8.2),
+            (New-Body 'van_b1' "1. 熔炉装入炉渣回收芯片，冶炼金属矿石得黄晶炉渣。`n2. 搅拌炉渣，按黄晶粉体积等量加酸，85–95°C 萃取。`n3. 降至 45–55°C 加碱，中和残酸后须有与萃取液等量的碱。`n4. 韧棉织物过滤并蒸发至干，化学制剂成型机成型（0.6 mL/片，整瓶 4.8 mL；致命款 1.1 mL/片）。" 122 104 8.2),
             (New-Heading 'van_h2' '避孕药' 232 10.2 16),
-            (New-Body 'van_b2' "1. 搅拌普通酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。`n2. 植物质与酵母成分按约 8∶1 混合，28–40°C 发酵得甾体中间体。`n3. 同容器升温至 45–55°C 转制为避孕药成分。`n4. 普通滤水器过滤并蒸发至干，化学压制机成型（0.1 mL/片，整瓶 0.8 mL）。" 250 112 8.2)
+            (New-Body 'van_b2' "1. 搅拌酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。`n2. 植物质与酵母成分按约 8∶1 混合，28–40°C 发酵得甾体中间体。`n3. 同容器升温至 45–55°C 转制为避孕药成分。`n4. 普通滤水器过滤并蒸发至干，化学制剂成型机成型（0.1 mL/片，整瓶 0.8 mL）。" 250 112 8.2)
         )
         $vanFigEls = @(New-HeaderElements $hdrText '2. 原版物品配方 · 流程') + @(
             (New-Figure 'van_fig' 'aw_vanilla_drug_recipes' 80 253 280)
@@ -745,7 +745,7 @@ function Build-BookJson([string]$lang) {
         $vanTxtEls = @(New-HeaderElements $hdrText '2. Vanilla Item Recipes') + @(
             (New-Body 'van_note' "Requires Zyanide & Birth Control Crafting. Opening the shop also delivers formula notes on the counter (flowchart on next page)." 70 30 7.6 '#853737'),
             (New-Heading 'van_h1' 'Zyanide Pills' 104 9.8 16),
-            (New-Body 'van_b1' "1. Fit a Slag Recovery Chip in a furnace and smelt common ore for Yellow Crystal Slag.`n2. Blend slag, match powder volume with acid, and extract at 85–95°C.`n3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.`n4. Filter with kotton fabric, dry in evaporator, press in Chemical Finisher (0.6 mL/pill)." 122 106 7.6),
+            (New-Body 'van_b1' "1. Fit a Slag Recovery Chip in a furnace and smelt Metal Ore for Yellow Crystal Slag.`n2. Blend slag, match powder volume with acid, and extract at 85–95°C.`n3. Cool to 45–55°C and add base to match extract volume after neutralizing acid.`n4. Filter with kotton fabric, dry in evaporator, press in Chem Finisher (0.6 mL/pill; Lethal: 1.1 mL)." 122 106 7.6),
             (New-Heading 'van_h2' 'Birth Control Pills' 234 9.8 16),
             (New-Body 'van_b2' "1. Blend Yeast (2 mL) or Super Yeast (4 mL); prepare plant matter liquid (e.g. meal caps).`n2. Mix plant matter and yeast component at ~8:1; ferment at 28–40°C.`n3. Heat the same container to 45–55°C to convert into contraceptive.`n4. Filter with a standard water filter, dry in evaporator, press (0.1 mL/pill)." 252 110 7.6)
         )

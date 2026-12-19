@@ -60,11 +60,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，一件也能出包。\n"
                 "\n"
-                "包装可整件出售或打开取货。搅拌机、熔炉、3D打印机等可直接用包装投料；材料包可拖到打包机或反应堆上逐件使用。点右侧页签切章，点下方箭头翻页。"
+                "包装可整件出售或打开取货。搅拌机、熔炉、3D打印机等可直接用包装投料；材料包可拖到打包机或简易微型核反应堆上逐件使用。点右侧页签切章，点下方箭头翻页。"
             ),
             "qs_h2": "固定件数与混装",
             "qs_b2": (
-                "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n\n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。\n\n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。"
+                "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。\n"
+                "\n"
+                "鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。\n"
+                "\n"
+                "螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、金属矿石、垃圾和金属锭每包 12 件。"
             ),
             "qs_h3": "扩容、投料与合成",
             "qs_b3": (
@@ -231,11 +235,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "Load Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item makes a pack.\n"
                 "\n"
-                "Sell packs whole or open them. The Blender, Furnace, 3D Printer and others take packs as input; drag material packs onto the Packaging Machine or a reactor. Tabs switch chapters, arrows turn pages."
+                "Sell packs whole or open them. The Blender, Furnace, 3D Printer and others take packs as input; drag material packs onto the Packaging Machine or the Makeshift Micro Nuclear Reactor. Tabs switch chapters, arrows turn pages."
             ),
             "qs_h2": "Fixed & Mixed Packing",
             "qs_b2": (
-                "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n\nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.\n\nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots."
+                "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.\n"
+                "\n"
+                "Packs of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.\n"
+                "\n"
+                "A pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, metal ore, junk or metal ingots."
             ),
             "qs_h3": "Expansion, Input & Crafting",
             "qs_b3": (
@@ -401,11 +409,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "Placez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Sans « Sortie des colis pleins », un seul article suffit.\n"
                 "\n"
-                "Vendez ou ouvrez les colis. Mixeur, Four, Imprimante 3D, etc. les prennent directement ; glissez les colis de matériaux sur la machine d'emballage ou un réacteur. Onglets pour les chapitres, flèches pour les pages."
+                "Vendez ou ouvrez les colis. Mixeur, Four, Imprimante 3D, etc. les prennent directement ; glissez les colis de matériaux sur la machine d'emballage ou le Micro-réacteur nucléaire improvisé. Onglets pour les chapitres, flèches pour les pages."
             ),
             "qs_h2": "Quantité fixe et assortiments",
             "qs_b2": (
-                "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n\nLes colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n\nUn colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais, déchets ou lingots."
+                "Par boîte : 9 œufs de la même espèce, fécondés ou non. Par seau : 9 floraisins. Par tas : 6 déchets de poisson.\n"
+                "\n"
+                "Les colis de viande, de filets et similaires comptent les cases occupées. Avec « Sortie des colis pleins », ils exigent 90 % de remplissage.\n"
+                "\n"
+                "Un colis contient 24 vis, câbles ou consommables d’impression, ou 12 composants électroniques, pièces d’arme, ferrailles, minerais de métal, déchets ou lingots."
             ),
             "qs_h3": "Extension, dépôt et assemblage",
             "qs_b3": (
@@ -491,12 +503,12 @@ GUIDE_TRANSLATIONS = {
                 "  Botte de koton tissé : 6 koton tissé\n"
                 "  Botte de filtres en hydroseau : 7 filtres en hydroseau\n"
                 "· Matériel chimique pro : Activer donne de grandes bouteilles.\n"
-                "· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai donne des scories."
+                "· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories."
             ),
             "van_note": "Requiert « Fabrication : Zyanide & contraceptifs ». Des notes de formule apparaissent aussi au comptoir (schéma page suivante).",
             "van_h1": "Pilules de Zyanide",
             "van_b1": (
-                "1. Installez la puce dans un four et fondez du minerai pour obtenir des scories à cristaux jaunes.\n"
+                "1. Installez la puce dans un four et fondez du minerai de métal pour obtenir des scories à cristaux jaunes.\n"
                 "2. Mixez, ajoutez autant d'acide que de poudre en volume, puis extrayez à 85–95 °C.\n"
                 "3. À 45–55 °C, dosez la base pour qu'il en reste autant que d'extrait après neutralisation.\n"
                 "4. Filtrez au koton tissé, séchez à l'évaporateur, pressez au poste de finition (0,6 mL/pilule ; létale : 1,1 mL)."
@@ -568,11 +580,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "Ware links in die Eingabe legen, Verpacken drücken und rechts aus der Ausgabe nehmen. Ist „Volle Pakete ausgeben“ aus, reicht ein Stück.\n"
                 "\n"
-                "Pakete verkaufen oder öffnen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Pakete direkt an; Materialpakete auf die Verpackungsmaschine oder einen Reaktor ziehen. Reiter wechseln Kapitel, Pfeile die Seite."
+                "Pakete verkaufen oder öffnen. Mixer, Schmelzofen, 3D-Drucker u. a. nehmen Pakete direkt an; Materialpakete auf die Verpackungsmaschine oder den Improvisierten Mikro-Atomreaktor ziehen. Reiter wechseln Kapitel, Pfeile die Seite."
             ),
             "qs_h2": "Feste Menge & Mischpakete",
             "qs_b2": (
-                "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n\nPakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n\nEin Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Schrott, Erz, Müll oder Metallbarren."
+                "Je Schachtel 9 Rogen einer Art, befruchtet und unbefruchtet gemischt. Je Eimer 9 Blühbeeren, je Haufen 6 Fischreste.\n"
+                "\n"
+                "Pakete mit Fleisch, Filets und Ähnlichem zählen belegte Felder. Mit „Volle Pakete ausgeben“ brauchen sie 90 % Füllgrad.\n"
+                "\n"
+                "Ein Paket fasst 24 Schrauben, Kabel oder Druckmaterial bzw. 12 Elektronikteile, Waffenteile, Metallschrott, Metallerz, Müll oder Metallbarren."
             ),
             "qs_h3": "Ausbau, Eingabe & Herstellung",
             "qs_b3": (
@@ -658,12 +674,12 @@ GUIDE_TRANSLATIONS = {
                 "  Bündel Kaumwollstoff: 6 Kaumwollstoff\n"
                 "  Bündel Hydroschilffilter: 7 Hydroschilffilter\n"
                 "· Profi-Chemiezubehör: Aktivieren ergibt große Flaschen.\n"
-                "· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Erz Schlacke."
+                "· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
             ),
             "van_note": "Erfordert „Zyanid- & Antibabypillen-Herstellung“. Bei Ladenöffnung liegen auch Rezeptnotizen auf dem Tresen (Ablauf nächste Seite).",
             "van_h1": "Zyanid-Pillen",
             "van_b1": (
-                "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Erz zu Gelbkristallschlacke schmelzen.\n"
+                "1. Schlacken-Rückgewinnungschip im Schmelzofen einsetzen, Metallerz zu Gelbkristallschlacke schmelzen.\n"
                 "2. Schlacke mixen, gleich viel Säure wie Pulver zugeben und bei 85–95 °C extrahieren.\n"
                 "3. Auf 45–55 °C abkühlen. Nach der Neutralisation muss das Basenvolumen dem Extrakt entsprechen.\n"
                 "4. Mit Kaumwollstoff filtern, verdampfen, im Chemikalien-Konfektionsmodul pressen (0,6 mL/Pille; tödlich: 1,1 mL)."
@@ -735,11 +751,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "左の「投入」に品物を入れ、「梱包」を押して右の「出力」から受け取ります。「満杯で出荷」がオフなら1個でも梱包できます。\n"
                 "\n"
-                "パックは丸ごと売るか、開いて取り出せます。ブレンダー・溶鉱炉・3Dプリンター等はパックを直接投入でき、素材パックは梱包機や原子炉へドラッグして使えます。右のタブで章を、下の矢印でページを切り替えます。"
+                "パックは丸ごと売るか、開いて取り出せます。ブレンダー・溶鉱炉・3Dプリンター等はパックを直接投入でき、素材パックは梱包機や即席のマイクロ原子炉へドラッグして使えます。右のタブで章を、下の矢印でページを切り替えます。"
             ),
             "qs_h2": "固定個数と混載梱包",
             "qs_b2": (
-                "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n\n生肉や切り身などのパックは使用マス数で容量を計算します。「満杯で出荷」を有効にすると90%以上で梱包します。\n\nネジ・ケーブル・印刷材は24個、電子部品・銃部品・金属くず・鉱石・ごみ・金属インゴットは12個です。"
+                "同じ魚種の受精卵と未受精卵は合わせて9個で1箱。ブルームベリーは9個で1バケツ、魚の内臓は6個で1山。\n"
+                "\n"
+                "生肉や切り身などのパックは使用マス数で容量を計算します。「満杯で出荷」を有効にすると90%以上で梱包します。\n"
+                "\n"
+                "ネジ・ケーブル・印刷材は24個、電子部品・銃部品・金属くず・鉱石・ガラクタ・インゴットは12個です。"
             ),
             "qs_h3": "拡張・投入・合成",
             "qs_b3": (
@@ -831,7 +851,7 @@ GUIDE_TRANSLATIONS = {
             "van_h1": "ジアン化物錠剤",
             "van_b1": (
                 "1. 溶鉱炉にスラグ回収チップを装着し、鉱石を製錬して黄晶スラグを得る。\n"
-                "2. スラグを粉砕し、黄晶粉と同じ体積の酸を加え、85〜95°Cで抽出。\n"
+                "2. スラグを粉砕し、黄晶パウダーと同じ体積の酸を加え、85〜95°Cで抽出。\n"
                 "3. 45〜55°Cに冷やして塩基を加え、中和後の塩基を抽出液と同量にする。\n"
                 "4. コットン生地でろ過→エバポレーターで乾燥→化学フィニッシャーで成形（0.6 mL/錠、致死：1.1 mL）。"
             ),
@@ -902,11 +922,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "Włóż towar na Wejście, kliknij Pakuj i odbierz go z Wyjścia. Bez „Wydawaj pełne paczki” wystarczy jedna sztuka.\n"
                 "\n"
-                "Paczki można sprzedać lub otworzyć. Blender, Piec, Drukarka 3D i inne przyjmują je bezpośrednio; paczki materiałów przeciągnij na maszynę pakującą lub reaktor. Zakładki zmieniają rozdział, strzałki stronę."
+                "Paczki można sprzedać lub otworzyć. Blender, Piec, Drukarka 3D i inne przyjmują je bezpośrednio; paczki materiałów przeciągnij na maszynę pakującą lub Prowizoryczny mikroreaktor jądrowy. Zakładki zmieniają rozdział, strzałki stronę."
             ),
             "qs_h2": "Stała liczba i mieszane paczki",
             "qs_b2": (
-                "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n\nPaczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n\nPaczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy, śmieci lub sztabek."
+                "Do pudełka wchodzi 9 sztuk ikry jednego gatunku, zapłodnionej lub nie. Wiadro mieści 9 KwiatoGód, a sterta to 6 odpadków rybnych.\n"
+                "\n"
+                "Paczki z mięsem, filetami itp. liczą zajęte pola. Przy „Wydawaj pełne paczki” wymagają 90% zapełnienia.\n"
+                "\n"
+                "Paczka mieści 24 śruby, przewody lub filament, albo 12 części elektronicznych, części broni, złomu, rudy metalu, szrotu lub sztabek."
             ),
             "qs_h3": "Rozbudowa, wkład i łączenie",
             "qs_b3": (
@@ -997,7 +1021,7 @@ GUIDE_TRANSLATIONS = {
             "van_note": "Wymaga opcji «Wytwarzanie zyjanku i antykoncepcji». Po otwarciu sklepu notatki pojawią się też na ladzie (schemat obok).",
             "van_h1": "Tabletki zyjanku",
             "van_b1": (
-                "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę na żółtokrystaliczny żużel.\n"
+                "1. Zamontuj moduł odzysku żużla w piecu i przetop rudę metalu na żółtokrystaliczny żużel.\n"
                 "2. Zblenduj żużel, dodaj tyle kwasu, ile jest proszku, i ekstrahuj w 85–95°C.\n"
                 "3. Ostudź do 45–55°C. Po neutralizacji ma pozostać tyle zasady, ile jest ekstraktu.\n"
                 "4. Przefiltruj przez tkaninę z baxełny, wysusz w parowniku, uformuj w wykańczaczu (0,6 mL/szt.; śmiertelna: 1,1 mL)."
@@ -1069,11 +1093,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "Положите товар в «Загрузку», нажмите «Упаковать» и заберите его из «Выхода». Без «Выдачи полных упаковок» хватит одной штуки.\n"
                 "\n"
-                "Упаковки можно продать или открыть. Блендер, горн, 3D-принтер и др. принимают их напрямую; упаковки материалов перетащите на упаковочную машину или реактор. Вкладки меняют главу, стрелки — страницу."
+                "Упаковки можно продать или открыть. Блендер, горн, 3D-принтер и др. принимают их напрямую; упаковки материалов перетащите на упаковочную машину или маленький самодельный ядерный реактор. Вкладки меняют главу, стрелки — страницу."
             ),
             "qs_h2": "Фиксированный счёт и сборка",
             "qs_b2": (
-                "В коробке 9 порций икры одного вида, оплодотворённой или нет. В ведре 9 цветоягод, в кучке 6 рыбных отходов.\n\nУпаковки с мясом, филе и подобным считают занятые клетки. При «Выдаче полных упаковок» нужно 90% заполнения.\n\nУпаковка вмещает 24 винта, провода или печатных материала либо 12 электронных деталей, деталей оружия, металлолома, руды, мусора или слитков."
+                "В коробке 9 порций икры одного вида, оплодотворённой или нет. В ведре 9 цветоягод, в кучке 6 рыбных отходов.\n"
+                "\n"
+                "Упаковки с мясом, филе и подобным считают занятые клетки. При «Выдаче полных упаковок» нужно 90% заполнения.\n"
+                "\n"
+                "Упаковка вмещает 24 винта, провода или печатных материала либо 12 электронных деталей, деталей оружия, металлолома, металлической руды, хлама или слитков."
             ),
             "qs_h3": "Расширение, загрузка и сборка",
             "qs_b3": (
@@ -1159,12 +1187,12 @@ GUIDE_TRANSLATIONS = {
                 "  Свёрток коттоновой ткани: 6 коттоновых тканей\n"
                 "  Связка фильтров из гидротростника: 7 таких фильтров\n"
                 "· Проф. химические припасы: при активации — большие бутылки.\n"
-                "· Чип извлечения шлака (производство зианида и контрацептивов): у Джексона после закрытия; в горне руда даёт и шлак."
+                "· Чип извлечения шлака (производство зианида и контрацептивов): у Джексона после закрытия; в горне металлическая руда даёт и шлак."
             ),
             "van_note": "Требует «Производство зианида и контрацептивов». При открытии лавки записки появятся на прилавке (схема далее).",
             "van_h1": "Таблетки зианида",
             "van_b1": (
-                "1. Установите чип извлечения шлака в горн и переплавьте руду в жёлтокристаллический шлак.\n"
+                "1. Установите чип извлечения шлака в горн и переплавьте металлическую руду в жёлтокристаллический шлак.\n"
                 "2. Измельчите шлак, добавьте кислоту в объёме порошка и экстрагируйте при 85–95°C.\n"
                 "3. Остудите до 45–55°C. После нейтрализации объём щёлочи должен равняться объёму экстракта.\n"
                 "4. Отфильтруйте коттоновой тканью, высушите в испарителе, спрессуйте в упаковщике (0,6 мл/шт.; смертельная: 1,1 мл)."
@@ -1236,11 +1264,15 @@ GUIDE_TRANSLATIONS = {
                 "\n"
                 "Pon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Sin «Salida de paquetes llenos», basta un artículo.\n"
                 "\n"
-                "Vende o abre los paquetes. La Mezcladora, la Fragua, la Impresora 3D y otras los aceptan directamente; arrastra los de materiales a la empaquetadora o a un reactor. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
+                "Vende o abre los paquetes. La Mezcladora, la Fragua, la Impresora 3D y otras los aceptan directamente; arrastra los de materiales a la empaquetadora o al Microrreactor nuclear improvisado. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
             ),
             "qs_h2": "Cantidad fija y mezcla",
             "qs_b2": (
-                "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n\nLos paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n\nUn paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, chatarra, minerales, residuos o lingotes."
+                "Cada caja lleva 9 huevas de una especie, fecundadas o no. Un cubo lleva 9 bayaúvas y un montón, 6 restos de pescado.\n"
+                "\n"
+                "Los paquetes de carne, filetes y similares cuentan celdas ocupadas. Con «Salida de paquetes llenos» requieren el 90 %.\n"
+                "\n"
+                "Un paquete admite 24 tornillos, cables o consumibles de impresión, o 12 componentes electrónicos, piezas de armas, ferralla, mineral, chatarra o lingotes."
             ),
             "qs_h3": "Ampliación, entrada y combinación",
             "qs_b3": (
@@ -1331,7 +1363,7 @@ GUIDE_TRANSLATIONS = {
             "van_note": "Requiere «Fabricación de zianirina y anticonceptivos». Al abrir la tienda aparecen notas en el mostrador (esquema siguiente).",
             "van_h1": "Píldoras de zianirina",
             "van_b1": (
-                "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria amarilla.\n"
+                "1. Instala el chip de escoria en la fragua y funde mineral para obtener escoria de cristal amarillo.\n"
                 "2. Tritura la escoria, añade el mismo volumen de ácido que de polvo y extrae a 85–95 °C.\n"
                 "3. Enfría a 45–55 °C y añade base hasta que, tras neutralizar, quede tanto como extracto.\n"
                 "4. Filtra con tela de alkotón, seca en el vaporizador y prensa (0,6 mL/píld.; letal: 1,1 mL)."
