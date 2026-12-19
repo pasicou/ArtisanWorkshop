@@ -357,8 +357,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_packing_premium_label", "整包柜台溢价", "Packed Goods Counter Premium");
 
         private static string PackingPremiumTooltip() => Loc.Get("settings_packing_premium_tip",
-            "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。应用后立即生效。",
-            "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Changes apply immediately.");
+            "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。合成滤水器、韧棉织物包和一捆芦苇滤芯改按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。",
+            "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");

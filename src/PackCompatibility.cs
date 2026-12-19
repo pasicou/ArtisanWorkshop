@@ -398,6 +398,8 @@ namespace ArtisanWorkshop
             if (!IsPackingPremiumActive(__instance)) return;
             if (IsDirectPremiumPack(__instance))
                 __result += (long)Math.Round(__result / 20.0);
+            else if (LargeWaterFilter.TryGetCounterBonus(__instance, out int lasts, out int made))
+                __result = (long)Math.Round(__result * (double)lasts / made, MidpointRounding.AwayFromZero);
         }
 
         private static void EndPackingPremiumScope(NestedPremiumScope __state)
