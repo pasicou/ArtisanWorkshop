@@ -9,6 +9,7 @@ namespace ArtisanWorkshop
     {
         private const string PatchId = ModEntry.Id + ".pack_compatibility";
         private const string CustomerBuyingGroup = "customer_buying";
+        private const string PackingPremiumGroup = "packing_premium";
         private const string IceCreamPackId = ModEntry.Id + "_beis_icecream_pack";
         private const string SealedIceCreamPackId = IceCreamPackId + SealedPacks.SealedSuffix;
         private static readonly HashSet<string> InstalledGroups = new HashSet<string>(StringComparer.Ordinal);
@@ -61,11 +62,7 @@ namespace ArtisanWorkshop
             InstallGroup("item_type_tooltip", patches => patches.Patch(AccessTools.Method(typeof(CommonTooltipHelper),
                 nameof(CommonTooltipHelper.CreateItemTypeTooltip), new[] { typeof(RichTextBuilder), typeof(GameItem) }),
                 prefix: new HarmonyMethod(typeof(PackTypeTooltip), nameof(PackTypeTooltip.ShowItemTypes))));
-            InstallGroup("packing_premium", patches => patches.Patch(AccessTools.Method(typeof(GameItem),
-                nameof(GameItem.GetNegociatedValue), Type.EmptyTypes),
-                prefix: Hook(nameof(BeginPackingPremiumScope)),
-                postfix: Hook(nameof(AddPackingPremium)),
-                finalizer: Hook(nameof(EndPackingPremiumScope))));
+            UpdatePackingPremium(Options.PackingPremium);
             InstallGroup("specialized_storage", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
                 nameof(ContainerHelper.InitContainerItem)), postfix: Hook(nameof(AllowPacksInSpecializedStorage))));
             InstallGroup("backpacks", patches => patches.Patch(AccessTools.Method(typeof(ContainerHelper),
@@ -180,6 +177,24 @@ namespace ArtisanWorkshop
                         new[] { typeof(GameItem) }), postfix: Hook(nameof(ClearRestrictedOnRevoke046D)));
                 }, reportSuccess: false);
             }
+        }
+
+        // Only while the setting is on: these hooks sit on the negotiated value of every item. Both settings
+        // windows change the value through the config entry, whose OnChanged calls this.
+        internal static void UpdatePackingPremium(bool on)
+        {
+            if (on)
+                InstallGroup(PackingPremiumGroup, patches => patches.Patch(AccessTools.Method(typeof(GameItem),
+                    nameof(GameItem.GetNegociatedValue), Type.EmptyTypes),
+                    prefix: Hook(nameof(BeginPackingPremiumScope)),
+                    postfix: Hook(nameof(AddPackingPremium)),
+                    finalizer: Hook(nameof(EndPackingPremiumScope))));
+            else if (InstalledGroups.Contains(PackingPremiumGroup))
+                WorkshopDiagnostics.Cleanup(GroupStep(PackingPremiumGroup), () =>
+                {
+                    ModEntry.Unpatch(GroupId(PackingPremiumGroup));
+                    InstalledGroups.Remove(PackingPremiumGroup);
+                });
         }
 
         private static void InstallGroup(string group, Action<Harmony> install, bool reportSuccess = true)
@@ -353,7 +368,7 @@ namespace ArtisanWorkshop
         private static void BeginPackingPremiumScope(GameItem __instance, out NestedPremiumScope __state)
         {
             __state = null;
-            if (!ModEntry.Enabled || !Options.PackingPremium || __instance == null ||
+            if (!ModEntry.Enabled || __instance == null ||
                 __instance.contentWindow == null || IsDirectPremiumPack(__instance) ||
                 !IsPackingPremiumActive(__instance)) return;
             var scope = new NestedPremiumScope
@@ -368,7 +383,7 @@ namespace ArtisanWorkshop
 
         private static void AddPackingPremium(GameItem __instance, ref long __result, NestedPremiumScope __state)
         {
-            if (!ModEntry.Enabled || !Options.PackingPremium || __result <= 0L || __instance == null) return;
+            if (!ModEntry.Enabled || __result <= 0L || __instance == null) return;
             if (__state != null)
             {
                 long subtotal = __state.Subtotal;
