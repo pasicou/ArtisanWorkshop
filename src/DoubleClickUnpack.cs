@@ -42,7 +42,7 @@ namespace ArtisanWorkshop
             pack.activateDefault = false;
             pack.EnableTag("IS_UNLOAD_DISABLED_TAG");
             pack.shortDescription = Loc.Get("item_double_click_pack_desc",
-                "激活后直接取出里面的全部物品。",
+                "激活拆开后直接取出里面的全部物品。",
                 "Activate to unpack all contents.");
         }
 

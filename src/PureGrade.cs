@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using HarmonyLib;
 
 namespace ArtisanWorkshop
@@ -13,6 +11,7 @@ namespace ArtisanWorkshop
         private const string Luxury = "LUXURY_ITEM";
         private static Harmony harmony;
         private static ItemCondition condition;
+        private static Action<AchievementTracker, string> unlockAchievement;
         [ThreadStatic] private static GameItem scannerRelabel;
 
         internal static void Install()
@@ -32,8 +31,17 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.GetGradeNumber)),
                     postfix: new HarmonyMethod(typeof(PureGrade), nameof(SetGradeNumber)));
                 stage = nameof(AchievementTracker.CheckLabPure);
-                patches.Patch(AccessTools.Method(typeof(AchievementTracker), nameof(AchievementTracker.CheckLabPure)),
-                    transpiler: new HarmonyMethod(typeof(PureGrade), nameof(ExtendLabPureCheck)));
+                var unlock = AccessTools.Method(typeof(AchievementTracker), "Unlock", new[] { typeof(string) });
+                if (unlock == null)
+                    UnityEngine.Debug.LogWarning("[ArtisanWorkshop] Laboratory purity achievement check changed.");
+                else
+                {
+                    unlockAchievement = (Action<AchievementTracker, string>)Delegate.CreateDelegate(
+                        typeof(Action<AchievementTracker, string>), unlock);
+                    patches.Patch(AccessTools.Method(typeof(AchievementTracker), nameof(AchievementTracker.CheckLabPure),
+                            new[] { typeof(GameItem) }),
+                        postfix: new HarmonyMethod(typeof(PureGrade), nameof(UnlockLabPure)));
+                }
                 stage = "purity condition registration";
                 var grade = ItemConditionList.CreateLabPure();
                 grade.identifier = GradeId;
@@ -105,26 +113,12 @@ namespace ArtisanWorkshop
             if (conditionId == GradeId) __result = 7;
         }
 
-        private static IEnumerable<CodeInstruction> ExtendLabPureCheck(IEnumerable<CodeInstruction> instructions)
+        // The game unlocks the laboratory purity achievement for lab_pure only; Absolute Pure ranks above it.
+        private static void UnlockLabPure(AchievementTracker __instance, GameItem outputItem, bool __runOriginal)
         {
-            var code = instructions.ToList();
-            var conditionId = AccessTools.Method(typeof(ChemicalProductHelper),
-                nameof(ChemicalProductHelper.GetCurrentChemicalConditionId));
-            var equal = AccessTools.Method(typeof(string), "op_Equality", new[] { typeof(string), typeof(string) });
-            var matches = new List<CodeInstruction>();
-            for (int i = 2; i < code.Count; i++)
-            {
-                if (code[i - 2].Calls(conditionId) && code[i - 1].LoadsConstant("lab_pure") && code[i].Calls(equal))
-                    matches.Add(code[i]);
-            }
-            if (matches.Count == 1)
-                matches[0].operand = AccessTools.Method(typeof(PureGrade), nameof(IsLabPureGrade));
-            else
-                UnityEngine.Debug.LogWarning("[ArtisanWorkshop] Laboratory purity achievement check changed.");
-            return code;
+            if (__runOriginal && outputItem != null &&
+                ChemicalProductHelper.GetCurrentChemicalConditionId(outputItem) == GradeId)
+                unlockAchievement(__instance, "ACH_LAB_PURE");
         }
-
-        private static bool IsLabPureGrade(string actual, string expected) =>
-            actual == expected || actual == GradeId;
     }
 }

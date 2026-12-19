@@ -27,7 +27,7 @@ namespace ArtisanWorkshop
         private bool upgrading;
 
         private static string Description(bool hardcore) => hardcore
-            ? Loc.Get("item_packaging_machine_hardcore_desc", "每包耗电 2 点。对机身使用金属锭可同时扩大投料区和成品区。",
+            ? Loc.Get("item_packaging_machine_hardcore_desc", "每包耗电 2 点。对机身使用金属锭可同时扩大「投料」和「成品」。",
                 "Uses 2 power per pack. Use a Metal Ingot on the machine to expand both grids.")
             : Loc.Get("item_packaging_machine_desc", "放入可打包的商品，再点击打包。", "Load compatible goods, then press Pack.");
 
@@ -229,22 +229,22 @@ namespace ArtisanWorkshop
             builder.AddLine(" · " + note, ignoreEmpty: true, RenderHandler.ColorPalette.Gray);
         }
 
-        // The loader must install this before save decoding restores the contents of the expanded grids.
-        [HarmonyPatch(typeof(StorageExpansionHelper), nameof(StorageExpansionHelper.RestoreTabs))]
-        private static class RestorePackingMachine
+        // At mod load, so it is there before save decoding restores the contents of the expanded grids.
+        internal static void InstallRestore(Harmony patches) =>
+            patches.Patch(AccessTools.Method(typeof(StorageExpansionHelper), nameof(StorageExpansionHelper.RestoreTabs),
+                new[] { typeof(GameItem) }), postfix: HardcoreHook(nameof(RestorePackingMachine)));
+
+        private static void RestorePackingMachine(GameItem __0)
         {
-            private static void Postfix(GameItem item)
-            {
-                if (!ModEntry.Enabled || item == null || !item.IsID(Id)) return;
-                if (!Machines.TryGetValue(item, out PackagingMachine instance)) return;
-                bool hardcore = instance.hardcore;
-                // SaveManager has restored the item tags but has yet to attach the saved contents.
-                if (instance.HardcoreLevel > 0 || instance.ExtraRows > 0) instance.ApplyCapacity();
-                if (hardcore) item.EnableTag(MachineHelper.MACHINE_RECHARGABLE_TAG);
-                else item.DisableTag(MachineHelper.MACHINE_RECHARGABLE_TAG);
-                item.shortDescription = Description(hardcore);
-                item.unitValue = hardcore ? HardcorePrice : Price;
-            }
+            if (!ModEntry.Enabled || __0 == null || !__0.IsID(Id)) return;
+            if (!Machines.TryGetValue(__0, out PackagingMachine instance)) return;
+            bool hardcore = instance.hardcore;
+            // SaveManager has restored the item tags but has yet to attach the saved contents.
+            if (instance.HardcoreLevel > 0 || instance.ExtraRows > 0) instance.ApplyCapacity();
+            if (hardcore) __0.EnableTag(MachineHelper.MACHINE_RECHARGABLE_TAG);
+            else __0.DisableTag(MachineHelper.MACHINE_RECHARGABLE_TAG);
+            __0.shortDescription = Description(hardcore);
+            __0.unitValue = hardcore ? HardcorePrice : Price;
         }
 
         internal static void InstallHardcoreBattery(Harmony patches) =>

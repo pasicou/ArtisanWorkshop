@@ -52,7 +52,11 @@
     },
     {
       "key": "tooltip_sealed_missing",
-      "text": "Dieses versiegelte Paket enthält keine entnehmbaren Gegenstände."
+      "text": "Dieses Paket ist leer."
+    },
+    {
+      "key": "tooltip_sealed_unreadable",
+      "text": "Der Inhalt dieses Pakets kann nicht gelesen werden."
     },
     {
       "key": "tooltip_sealed_kept",
@@ -88,7 +92,7 @@
     },
     {
       "key": "machine_full_pack_desc",
-      "text": "Neue Pakete brauchen die Rezeptmenge.\nGemischte Rasterpakete müssen\nmindestens 90 % der Felder füllen,\nversiegelte Pakete gleicher Größe alle Felder."
+      "text": "Neue Pakete brauchen die Rezeptmenge.\nGemischte Rasterpakete müssen\nmindestens 90 % der Felder füllen,\nPakete gleicher Größe alle Felder."
     },
     {
       "key": "machine_block_packaged_input",
@@ -104,15 +108,11 @@
     },
     {
       "key": "machine_same_spec_pack_desc",
-      "text": "Versiegelte Rasterpackungen nur mit Artikeln\ngleicher Art und Größe auffüllen.\nIst keine passende Packung vorhanden,\nnach Größe getrennt verpacken."
+      "text": "Rasterpakete nur mit Artikeln\ngleicher Art und Größe auffüllen.\nIst kein passendes Paket vorhanden,\nnach Größe getrennt verpacken."
     },
     {
       "key": "machine_packaging_change_notice",
-      "text": "Verpackung aktualisiert\n\nDie beiden bisherigen Paketarten sind zusammengeführt und funktionieren jetzt gleich. Standardmäßig öffnest du ein Paket per Doppelklick oder über „Öffnen“ im Kontextmenü und entnimmst oder legst Waren ein, wie bei einer Kiste. Du kannst ein Paket auch auffüllen, indem du zum Rezept passende Waren direkt darauf ziehst.\n\n„Aktivieren“ entnimmt ein Stück. „Entladen“ entnimmt alles, was ins Inventar passt, der Rest bleibt im Paket. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest."
-    },
-    {
-      "key": "machine_packaging_change_reason",
-      "text": "Die versiegelten Werkstattpakete ähneln den neuen Presswaren der Beta. Deshalb wurden sie zuletzt umfassend überarbeitet."
+      "text": "Pakete benutzen\n\nPer Doppelklick oder „Öffnen“ im Kontextmenü entnimmst du Waren oder legst sie ein. Du kannst ein Paket auch auffüllen, indem du passende Waren darauf ziehst.\n\n„Aktivieren“ entnimmt ein Stück. „Entladen“ entnimmt alles, was ins Inventar passt, der Rest bleibt im Paket. Was der Doppelklick tut, legst du in den Einstellungen unter „Doppelklick auf ein Paket“ fest."
     },
     {
       "key": "machine_packaging_change_log",
@@ -157,6 +157,14 @@
     {
       "key": "ui_chem_pack_recipe_name",
       "text": "{0} ({1}er-Pack)"
+    },
+    {
+      "key": "ui_coffee_ratio",
+      "text": "{0}:{1} = 5:3"
+    },
+    {
+      "key": "ui_coffee_missing",
+      "text": "{0} ({1})"
     },
     {
       "key": "ui_lethal_suffix",

@@ -16,10 +16,10 @@ namespace ArtisanWorkshop
 
         internal static string Description() => SaltpeterFactory != null
             ? Loc.Get("item_restricted_chem_pack_beta_desc",
-                "激活后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。",
-                "Unpacks 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter.")
+                "激活拆开后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。",
+                "Activate to unpack 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter.")
             : Loc.Get("item_restricted_chem_pack_desc",
-                "激活后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
+                "激活拆开后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。",
                 "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both.");
 
         internal static GameItem Create()

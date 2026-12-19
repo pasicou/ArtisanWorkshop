@@ -294,7 +294,7 @@ namespace ArtisanWorkshop
                 Loc.Get("diagnostics_title", "问题反馈", "Issue report"), layer)
                 .SetSize(680f, 500f).SetCloseOnEscape();
             builder.AddLabel(Loc.Get("diagnostics_preview", "请预览以下内容，复制后可粘贴到反馈帖。",
-                "Review the report below, then copy it to your feedback post."));
+                "Review the report below before copying it into your feedback post."));
             if (NightInventoryDiagnostics.CanArm)
             {
                 string queuedText = Loc.Get("diagnostics_night_queued", "已预约记录下一夜，过夜后重新打开报告。",
@@ -302,8 +302,10 @@ namespace ArtisanWorkshop
                 CustomUIElement captureButton = null;
                 builder.AddButton(Loc.Get("diagnostics_record_night", "记录下一夜库存", "Record next night's inventory"), () =>
                 {
-                    if (NightInventoryDiagnostics.Arm())
-                        captureButton.SetText(queuedText).SetInteractable(false);
+                    if (!NightInventoryDiagnostics.Arm()) return;
+                    // Its patches sit on every blend and machine button, so they wait for this request too.
+                    Initialize("blender diagnostics patches", BlenderDiagnostics.Install, Options.DrugRecipesActive);
+                    captureButton.SetText(queuedText).SetInteractable(false);
                 });
                 captureButton = builder.Last;
                 if (NightInventoryDiagnostics.IsArmed)
