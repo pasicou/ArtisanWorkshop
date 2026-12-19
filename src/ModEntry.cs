@@ -120,6 +120,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("pack blender", PackBlender.Uninstall);
             WorkshopDiagnostics.Cleanup("pack compatibility", PackCompatibility.Uninstall);
             WorkshopDiagnostics.Cleanup("pack vending", PackVending.Uninstall);
+            WorkshopDiagnostics.Cleanup("pack market requests", PackMarketRequests.Uninstall);
             WorkshopDiagnostics.Cleanup("pack item use", PackItemUse.Uninstall);
             WorkshopDiagnostics.Cleanup("slag recipe", SlagRecipe.Uninstall);
             WorkshopDiagnostics.Cleanup("contraceptive recipe", ContraceptiveRecipe.Uninstall);
@@ -244,6 +245,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("pack recycler", PackRecycler.Install);
             WorkshopDiagnostics.Initialize("pack count badges", PackCountBadge.Install);
             WorkshopDiagnostics.Initialize("pack vending", PackVending.Install);
+            WorkshopDiagnostics.Initialize("pack market requests", PackMarketRequests.Install);
             WorkshopDiagnostics.Initialize("workshop chem finisher", PackedChemFinisher.Install);
 
             string settingsFailure = optionsReady ? null : "lock session settings";
