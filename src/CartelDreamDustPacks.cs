@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection.Emit;
 using HarmonyLib;
 
 namespace ArtisanWorkshop
@@ -12,6 +11,7 @@ namespace ArtisanWorkshop
         private const string PackId = ModEntry.Id + "_dream_dust_pack";
         private const string PurityTag = ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG;
         private static Harmony harmony;
+        [ThreadStatic] private static bool collecting;
 
         internal static void Install()
         {
@@ -21,11 +21,17 @@ namespace ArtisanWorkshop
             {
                 var consumeDust = AccessTools.Method(typeof(StoreClientListCartel), "ConsumeDust",
                     new[] { typeof(List<GameItem>) });
+                var counters = AccessTools.Method(typeof(EmporiumEntry), nameof(EmporiumEntry.GetCountersItems), Type.EmptyTypes);
                 var confirmDelivery = WorkshopChemistry.FindCallbackWithCall(
                     AccessTools.Method(typeof(StoreClientListCartel), nameof(StoreClientListCartel.CreateCartelHandlerWeekly)),
-                    AccessTools.Method(typeof(EmporiumEntry), nameof(EmporiumEntry.GetCountersItems)));
+                    counters);
                 patches.Patch(consumeDust, postfix: Hook(nameof(ConsumeSealedDeliveries)));
-                patches.Patch(confirmDelivery, transpiler: Hook(nameof(UsePackedCounterItems)));
+                patches.Patch(confirmDelivery, prefix: Hook(nameof(BeginDelivery)), finalizer: Hook(nameof(EndDelivery)));
+                // Last, so the list already holds what other mods add (Item Drawer: a drawer's units).
+                patches.Patch(counters, postfix: new HarmonyMethod(typeof(CartelDreamDustPacks), nameof(AddSealedDust))
+                {
+                    priority = Priority.Last
+                });
                 harmony = patches;
             }
             catch
@@ -43,42 +49,35 @@ namespace ArtisanWorkshop
 
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(CartelDreamDustPacks), name);
 
-        private static IEnumerable<CodeInstruction> UsePackedCounterItems(IEnumerable<CodeInstruction> instructions)
+        // The weekly collection reads the counters once; packed dream dust joins that one list.
+        private static void BeginDelivery(out bool __state)
         {
-            var original = AccessTools.Method(typeof(EmporiumEntry), nameof(EmporiumEntry.GetCountersItems));
-            var replacement = AccessTools.Method(typeof(CartelDreamDustPacks), nameof(GetDeliveryItems));
-            var code = new List<CodeInstruction>(instructions);
-            int replaced = 0;
-            foreach (var instruction in code)
-            {
-                if (!instruction.Calls(original)) continue;
-                instruction.opcode = OpCodes.Call;
-                instruction.operand = replacement;
-                replaced++;
-            }
-            if (replaced != 1)
-                throw new InvalidOperationException("Expected one Cartel weekly counter scan, found " + replaced);
-            return code;
+            __state = collecting;
+            collecting = true;
         }
 
-        private static List<GameItem> GetDeliveryItems(EmporiumEntry emporium)
-        {
-            var items = emporium.GetCountersItems();
-            if (!ModEntry.Enabled) return items;
+        private static void EndDelivery(bool __state) => collecting = __state;
 
+        private static void AddSealedDust(List<GameItem> __result)
+        {
+            if (!collecting) return;
+            collecting = false;
+            if (!ModEntry.Enabled) return;
+
+            var seen = new HashSet<GameItem>();
             var sealedDeliveries = new List<GameItem>();
-            int counterItemCount = items.Count;
+            int counterItemCount = __result.Count;
             for (int i = 0; i < counterItemCount; i++)
             {
-                GameItem pack = items[i];
-                if (pack.identifier == PackId + SealedPacks.SealedSuffix &&
-                    SealedPacks.TryGetPayload(pack, out var payload) && AddSealedBottles(items, pack, payload))
+                GameItem pack = __result[i];
+                // Another mod can list one pack several times; its dust is handed over once.
+                if (pack.identifier != PackId + SealedPacks.SealedSuffix || !seen.Add(pack)) continue;
+                if (SealedPacks.TryGetPayload(pack, out var payload) && AddSealedBottles(__result, pack, payload))
                     sealedDeliveries.Add(pack);
             }
             // Only reserve the source packs once the whole counter snapshot is ready.
             foreach (GameItem pack in sealedDeliveries)
                 GeneralHelper.SetItemOwned(pack, own: false);
-            return items;
         }
 
         private static bool AddSealedBottles(List<GameItem> items, GameItem pack, SealedPacks.SealedPayload payload)
