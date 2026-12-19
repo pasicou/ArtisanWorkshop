@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace ArtisanWorkshop
 {
-    internal sealed class PackagingRecipe
+    internal sealed partial class PackagingRecipe
     {
         private const string NotForResale = "NOT_FOR_RESALE";
         private const string StockBarrelCase = ModEntry.Id + "_gun_stock_barrel_case";
@@ -49,9 +49,6 @@ namespace ArtisanWorkshop
         internal readonly int Count;
         internal readonly int Width;
         internal readonly int Height;
-        internal bool RequiresBareGun => InputId == "printed_gun" || InputId == "glock_receiver" ||
-            InputId == "smg" || InputId == "revolver" || InputId == "handmade_pistol";
-
         internal bool UsesGridPacking => packingMode.Length != 0;
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
@@ -178,23 +175,6 @@ namespace ArtisanWorkshop
         internal static PackagingRecipe FindByOutputId(string outputId) =>
             !string.IsNullOrEmpty(outputId) && ByOutputId.TryGetValue(outputId, out var recipe) ? recipe : null;
 
-        internal static bool TryFindForItem(GameItem item, out PackagingRecipe recipe)
-        {
-            recipe = null;
-            if (item == null) return false;
-            var candidates = InputRecipes(item.identifier);
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                PackagingRecipe candidate = candidates[i];
-                if (candidate.Matches(item))
-                {
-                    recipe = candidate;
-                    return true;
-                }
-            }
-            return false;
-        }
-
         internal static IReadOnlyList<PackagingRecipe> InputRecipes(string id) =>
             !string.IsNullOrEmpty(id) && ByInputId.TryGetValue(id, out var recipes)
                 ? (IReadOnlyList<PackagingRecipe>)recipes : Array.Empty<PackagingRecipe>();
@@ -304,40 +284,6 @@ namespace ArtisanWorkshop
 
         // The visitor makes stock from a fresh factory item, which is always an empty bottle.
         internal bool CanOfferFactoryItem => InputId != "wine_bottle" || OutputId == EmptyWinePack;
-
-        private bool MatchesWine(GameItem item)
-        {
-            if (!item.IsTag(WineHelper.WINE_CONTAINER_TAG)) return false;
-            if (WineHelper.IsFinishedWine(item))
-            {
-                if (item.IsTag(WineHelper.WINE_COUNTERFEIT_TAG)) return OutputId == CounterfeitWinePack;
-                int tier = WineHelper.GetWineQualityTier(item);
-                return tier >= 0 && tier < WineTiers.Length && OutputId == WineTiers[tier];
-            }
-            return OutputId == EmptyWinePack && WineHelper.CanModifyLiquid(item) &&
-                WaterHelper.GetTotalVolume(item) == 0 && GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
-        }
-
-        internal bool AcceptsIdentifier(string id) => id == InputId || Array.IndexOf(alternateInputs, id) >= 0;
-
-        internal bool Matches(GameItem item)
-        {
-            if (item == null || item.IsTag(NotForResale) || !AcceptsIdentifier(item.identifier))
-                return false;
-            // Native gun slots hold the installed mods as child items. Empty slots are not items.
-            if (RequiresBareGun) return GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
-            if (InputId == "wine_bottle") return MatchesWine(item);
-            if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
-            if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
-            if (packingMode != "fresh_grid") return true;
-            return item.IsGameItemType("FOOD") && !GutterflowPelletHelper.IsTainted(item) &&
-                item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG) &&
-                item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt() > 0;
-        }
-
-        internal bool MatchesSourceContainer(GameItem item) =>
-            SourceContainerId != null && item != null && item.identifier == SourceContainerId &&
-            !item.IsTag(NotForResale);
 
         internal GridPacking GetGridPacking(string[] keys, GridShape[] shapes, int[] areas)
         {
