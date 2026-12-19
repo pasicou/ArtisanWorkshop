@@ -64,6 +64,29 @@ namespace ArtisanWorkshop
             return filter;
         }
 
+        // A combined filter or bundle lasts longer than the items it is made of, and is priced as those
+        // items. With the counter premium on, a customer at the counter pays for what it lasts: these
+        // two numbers, as one over the other.
+        internal static bool TryGetCounterBonus(GameItem item, out int lasts, out int made)
+        {
+            switch (item?.identifier)
+            {
+                case Id:
+                case AdvancedId:
+                case FabricId:
+                    lasts = 9;
+                    made = InputCount;
+                    return true;
+                case ReedId:
+                    lasts = ReedWorth(ReedInputCount);
+                    made = ReedInputCount;
+                    return true;
+                default:
+                    lasts = made = 1;
+                    return false;
+            }
+        }
+
         internal static GameItem CreateFabric()
         {
             GameItem filter = ItemDirectory.CreateEmptyItem();
@@ -103,29 +126,6 @@ namespace ArtisanWorkshop
         }
 
         private static int ReedWorth(int count) => count + count / ReedInputCount;
-
-        // A combined filter or bundle lasts longer than the items it is made of, and is priced as those
-        // items. With the counter premium on, a customer at the counter pays for what it lasts: these
-        // two numbers, as one over the other.
-        internal static bool TryGetCounterBonus(GameItem item, out int lasts, out int made)
-        {
-            switch (item?.identifier)
-            {
-                case Id:
-                case AdvancedId:
-                case FabricId:
-                    lasts = 9;
-                    made = InputCount;
-                    return true;
-                case ReedId:
-                    lasts = ReedWorth(ReedInputCount);
-                    made = ReedInputCount;
-                    return true;
-                default:
-                    lasts = made = 1;
-                    return false;
-            }
-        }
 
         // What a combined filter takes over from the items it is made of.
         internal static void TakeOver(GameItem product, IReadOnlyList<GameItem> inputs)
