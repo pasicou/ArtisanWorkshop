@@ -76,7 +76,8 @@ namespace ArtisanWorkshop
 
         private static bool MayTarget(GameItem __instance, GameItem __0, ref bool __result)
         {
-            if (SealedPacks.CanAddToPack(__0, __instance) || MayUseSealed(__instance, __0))
+            if (SealedPacks.CanAddToPack(__0, __instance) || PackCompactedMaterials.CanFillPack(__0, __instance) ||
+                PackCompactedMaterials.MayCompact(__instance, __0) || MayUseSealed(__instance, __0))
             {
                 __result = true;
                 return false;
@@ -93,7 +94,8 @@ namespace ArtisanWorkshop
 
         private static bool CanTarget(GameItem __instance, GameItem __0, ref bool __result)
         {
-            if (SealedPacks.CanAddToPack(__0, __instance) || MayUseSealed(__instance, __0))
+            if (SealedPacks.CanAddToPack(__0, __instance) || PackCompactedMaterials.CanFillPack(__0, __instance) ||
+                PackCompactedMaterials.CanCompact(__instance, __0) || MayUseSealed(__instance, __0))
             {
                 __result = true;
                 return false;
@@ -110,8 +112,10 @@ namespace ArtisanWorkshop
 
         private static bool Target(GameItem __instance, GameItem __0)
         {
-            // A loose item dropped on a sealed pack joins it.
-            if (SealedPacks.AddToPack(__0, __instance) || UseSealed(__instance, __0)) return false;
+            // A loose item dropped on a sealed pack joins it. A block of the game's compacted material
+            // gives its units, and a compactor tool takes the pack's.
+            if (SealedPacks.AddToPack(__0, __instance) || PackCompactedMaterials.FillPack(__0, __instance) ||
+                PackCompactedMaterials.Compact(__instance, __0) || UseSealed(__instance, __0)) return false;
             if (!TryGetContents(__instance, __0, out var inventory)) return true;
             bool usedContents = false;
             // childItems is a snapshot. Only revisit a stack when the previous use reduced its count.

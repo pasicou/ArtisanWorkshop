@@ -167,9 +167,21 @@ namespace ArtisanWorkshop
         {
             if (!PackagingMachine.CanJoinSealedPack(recipe, item) || !GeneralHelper.IsItemOwned(pack, item)) return false;
             int cost = PackViewCost(recipe, item);
-            return cost > 0 && TryGetPayload(pack, out var payload) &&
-                TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false) &&
-                used + cost <= recipe.SealedCapacity;
+            return cost > 0 && cost <= FreeCapacity(pack, recipe);
+        }
+
+        // The room left in the pack, in what its recipe counts: items or cells.
+        private static int FreeCapacity(GameItem pack, PackagingRecipe recipe) =>
+            TryGetPayload(pack, out var payload) && TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false)
+                ? Math.Max(0, recipe.SealedCapacity - used) : 0;
+
+        // Whether the pack would take a loose item of this ID now. The item itself is judged when it
+        // is added (AddToPack): this is for what stands in for such items without being one.
+        internal static bool HasRoomFor(GameItem pack, string id)
+        {
+            if (!IsSealedPack(pack) || !TryGetOpenablePayload(pack, out _)) return false;
+            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
+            return recipe != null && recipe.AcceptsIdentifier(id) && FreeCapacity(pack, recipe) > 0;
         }
 
         private static bool MayLeavePackView(PackView view) =>
