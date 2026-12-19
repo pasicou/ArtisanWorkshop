@@ -930,15 +930,11 @@ namespace ArtisanWorkshop
             {
                 if (entry.ExactState && item.GetType().FullName != (entry.ItemClass ?? typeof(GameItemElement).FullName))
                     throw new InvalidOperationException("Sealed item factory type changed: " + entry.Identifier);
-                // The native roe factory starts unfertilized. Set its use callbacks before restoring the saved age and shape.
-                if (item.IsTag("FISH_ROE_TAG") && entry.HasTag("FISH_FERTILIZED_TAG"))
-                    AquacultureHelper.SetFertilized(item);
                 RestoreEntryState(item, entry);
                 RestoreDescendants(item, entry, isOwned);
-                // WineHelper.InitWineBottle installs the native load callback that closes the
-                // fermenter window and restores drinking for a finished bottle.
-                if (entry.Identifier == "wine_bottle" && WineHelper.IsFinishedWine(item))
-                    item.onLoaded?.Invoke(item);
+                // As the game does for every item it loads: a factory's load callback redoes from the restored tags
+                // what they do not hold themselves (fertilized roe, finished wine, tainted fish, cooked noodles).
+                item.onLoaded?.Invoke(item);
                 PackagingRecipe.ClearEmptyShellMetadata(item);
                 restored = true;
                 return item;
