@@ -109,17 +109,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "进档前生效（均默认关闭，进档后修改需重启）",
             "ot_b2": (
-                "· 「至纯级」纯度分级\n"
-                "100% 纯度的药品和咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。\n"
+                "· 「至纯级」纯度分级：100% 纯度的药品和咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。\n"
                 "\n"
-                "· 山奈德片与避孕药制作\n"
-                "开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。\n"
+                "· 山奈德片与避孕药制作：开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。\n"
                 "\n"
-                "· 大容量滤水容器\n"
-                "为水桶增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。\n"
+                "· 大容量滤水容器：为水桶增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。\n"
                 "\n"
-                "· RAS 水箱扩容\n"
-                "可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。"
+                "· RAS 水箱扩容：可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。"
             ),
             "mix_raw_meat": "任意生肉",
             "mix_large_fish_fillet": "任意鱼肉片",
@@ -283,17 +279,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "Before Loading Save (All Off; Restart In-Game)",
             "ot_b2": (
-                "· Absolute Pure Grade\n"
-                "100% pure medicine and coffee can earn Absolute Pure (+250% value, Luxury tag).\n"
+                "· Absolute Pure Grade: 100% pure medicine and coffee can earn Absolute Pure (+250% value, Luxury tag).\n"
                 "\n"
-                "· Zyanide & Birth Control Crafting\n"
-                "Enables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n"
+                "· Zyanide & Birth Control Crafting: Enables both crafting chains and recipe notes. Clear related items and liquids before disabling.\n"
                 "\n"
-                "· Multi-Filter Water Containers\n"
-                "Adds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n"
+                "· Multi-Filter Water Containers: Adds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.\n"
                 "\n"
-                "· RAS Water Tank Expansion\n"
-                "Expand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled."
+                "· RAS Water Tank Expansion: Expand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled."
             ),
             "mix_raw_meat": "Any raw meat",
             "mix_large_fish_fillet": "Any fish fillet",
@@ -457,14 +449,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "Avant chargement (Désactivés ; redémarrer)",
             "ot_b2": (
-                "· Grade « Pureté absolue »\n"
-                "Les médicaments et le café purs à 100 % gagnent Pureté absolue (+250 % valeur, Luxe).\n\n"
-                "· Fabrication : Zyanide & contraceptifs\n"
-                "Active les deux chaînes et notes. Retirez objets et liquides avant de désactiver.\n\n"
-                "· Contenants d'eau multi-filtres\n"
-                "+2 filtres sur le Bidon d'eau, +3 sur le Réservoir d'eau. Retirez les filtres avant de désactiver.\n\n"
-                "· Extension du réservoir SRC\n"
-                "Agrandissez le réservoir du SRC jusqu'à 50 L avec ferraille ou lingots. Capacité conservée après désactivation."
+                "· Grade « Pureté absolue » : Les médicaments et le café purs à 100 % gagnent Pureté absolue (+250 % valeur, Luxe).\n"
+                "\n"
+                "· Fabrication : Zyanide & contraceptifs : Active les deux chaînes et notes. Retirez objets et liquides avant de désactiver.\n"
+                "\n"
+                "· Contenants d'eau multi-filtres : +2 filtres sur le Bidon d'eau, +3 sur le Réservoir d'eau. Retirez les filtres avant de désactiver.\n"
+                "\n"
+                "· Extension du réservoir SRC : Agrandissez le réservoir du SRC jusqu'à 50 L avec ferraille ou lingots. Capacité conservée après désactivation."
             ),
             "mix_raw_meat": "Toute viande crue",
             "mix_large_fish_fillet": "Filets de poisson",
@@ -628,14 +619,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "Vor Spielstand (Aus; im Spiel Neustart)",
             "ot_b2": (
-                "· Reinheitsgrad „Absolut rein“\n"
-                "Medikamente und Kaffee mit 100 % Reinheit erhalten Absolut rein (+250 % Wert, Luxus).\n\n"
-                "· Zyanid- & Antibabypillen-Herstellung\n"
-                "Aktiviert beide Rezeptketten und Notizen. Vor Deaktivierung Artikel/Flüssigkeiten entfernen.\n\n"
-                "· Mehrfachfilter-Wasserbehälter\n"
-                "+2 Filterplätze für Krug Wasser, +3 für Wassertank. Filter vor Deaktivierung herausnehmen.\n\n"
-                "· Aquakultursystem-Tankerweiterung\n"
-                "Erweitere den Tank bis 50 L mit Metallschrott oder Metallbarren. Kapazität bleibt erhalten."
+                "· Reinheitsgrad „Absolut rein“: Medikamente und Kaffee mit 100 % Reinheit erhalten Absolut rein (+250 % Wert, Luxus).\n"
+                "\n"
+                "· Zyanid- & Antibabypillen-Herstellung: Aktiviert beide Rezeptketten und Notizen. Vor Deaktivierung Artikel/Flüssigkeiten entfernen.\n"
+                "\n"
+                "· Mehrfachfilter-Wasserbehälter: +2 Filterplätze für Krug Wasser, +3 für Wassertank. Filter vor Deaktivierung herausnehmen.\n"
+                "\n"
+                "· Aquakultursystem-Tankerweiterung: Erweitere den Tank bis 50 L mit Metallschrott oder Metallbarren. Kapazität bleibt erhalten."
             ),
             "mix_raw_meat": "Rohes Fleisch",
             "mix_large_fish_fillet": "Fischfilets",
@@ -799,14 +789,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "ロード前反映（初期オフ・ゲーム内変更は再起動）",
             "ot_b2": (
-                "・「至純級」グレード\n"
-                "純度100%の薬品とコーヒーが「至純級」（価値+250%、贅沢品）になります。\n\n"
-                "・ジアン化物錠剤＆避妊薬の製作\n"
-                "2系統の化学反応とレシピメモを追加。オフ前に既存セーブの関連品と液体を処分してください。\n\n"
-                "・大容量ろ過水容器\n"
-                "水差しに2枠、貯水タンクに3枠のろ過器スロットを追加。オフ前に装着済みろ過器を外してください。\n\n"
-                "・循環式養殖システム水タンク拡張\n"
-                "金属くずやインゴットで最大50 Lまで拡張可。オフ後も拡張済み容量は維持されます。"
+                "・「至純級」グレード：純度100%の薬品とコーヒーが「至純級」（価値+250%、贅沢品）になります。\n"
+                "\n"
+                "・ジアン化物錠剤＆避妊薬の製作：2系統の化学反応とレシピメモを追加。オフ前に既存セーブの関連品と液体を処分してください。\n"
+                "\n"
+                "・大容量ろ過水容器：水差しに2枠、貯水タンクに3枠のろ過器スロットを追加。オフ前に装着済みろ過器を外してください。\n"
+                "\n"
+                "・循環式養殖システム水タンク拡張：金属くずやインゴットで最大50 Lまで拡張可。オフ後も拡張済み容量は維持されます。"
             ),
             "mix_raw_meat": "各種生肉",
             "mix_large_fish_fillet": "各種魚の切り身",
@@ -970,14 +959,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "Przed wczytaniem (Wył.; w grze restart)",
             "ot_b2": (
-                "· Klasa «Absolutna czystość»\n"
-                "Leki i kawa o czystości 100% otrzymują Absolutną czystość (+250% wartości, Luksus).\n\n"
-                "· Wytwarzanie zyjanku i antykoncepcji\n"
-                "Włącza oba łańcuchy i notatki. Usuń przedmioty i płyny przed wyłączeniem.\n\n"
-                "· Wielofiltrowe pojemniki na wodę\n"
-                "+2 sloty filtrów w Dzbanku wody, +3 w Zbiorniku na wodę. Wyjmij filtry przed wyłączeniem.\n\n"
-                "· Rozbudowa zbiornika RAS\n"
-                "Powiększ zbiornik RAS do 50 L złomem lub sztabkami metalu. Pojemność pozostaje po wyłączeniu."
+                "· Klasa «Absolutna czystość»: Leki i kawa o czystości 100% otrzymują Absolutną czystość (+250% wartości, Luksus).\n"
+                "\n"
+                "· Wytwarzanie zyjanku i antykoncepcji: Włącza oba łańcuchy i notatki. Usuń przedmioty i płyny przed wyłączeniem.\n"
+                "\n"
+                "· Wielofiltrowe pojemniki na wodę: +2 sloty filtrów w Dzbanku wody, +3 w Zbiorniku na wodę. Wyjmij filtry przed wyłączeniem.\n"
+                "\n"
+                "· Rozbudowa zbiornika RAS: Powiększ zbiornik RAS do 50 L złomem lub sztabkami metalu. Pojemność pozostaje po wyłączeniu."
             ),
             "mix_raw_meat": "Surowe mięso",
             "mix_large_fish_fillet": "Filety rybne",
@@ -1141,14 +1129,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "До загрузки (выкл.; в игре перезапуск)",
             "ot_b2": (
-                "· Класс «Абсолютная чистота»\n"
-                "Препараты и кофе чистотой 100% получают Абсолютную чистоту (+250% цены, Роскошь).\n\n"
-                "· Производство зианида и контрацептивов\n"
-                "Включает обе цепочки и рецепты. Уберите связанные предметы и жидкости до отключения.\n\n"
-                "· Ёмкости с несколькими фильтрами\n"
-                "+2 слота фильтров для Канистры воды, +3 для Резервуара. Выньте фильтры до отключения.\n\n"
-                "· Расширение бака СЗЦ (RAS)\n"
-                "Расширьте бак до 50 л металлоломом или слитками. Объём сохраняется после отключения."
+                "· Класс «Абсолютная чистота»: Препараты и кофе чистотой 100% получают Абсолютную чистоту (+250% цены, Роскошь).\n"
+                "\n"
+                "· Производство зианида и контрацептивов: Включает обе цепочки и рецепты. Уберите связанные предметы и жидкости до отключения.\n"
+                "\n"
+                "· Ёмкости с несколькими фильтрами: +2 слота фильтров для Канистры воды, +3 для Резервуара. Выньте фильтры до отключения.\n"
+                "\n"
+                "· Расширение бака СЗЦ (RAS): Расширьте бак до 50 л металлоломом или слитками. Объём сохраняется после отключения."
             ),
             "mix_raw_meat": "Любое сырое мясо",
             "mix_large_fish_fillet": "Рыбное филе",
@@ -1312,14 +1299,13 @@ GUIDE_TRANSLATIONS = {
             ),
             "ot_h2": "Antes de cargar (No; reiniciar en partida)",
             "ot_b2": (
-                "· Grado «Pureza absoluta»\n"
-                "Medicamentos y café al 100 % obtienen Pureza absoluta (+250 % valor, Lujo).\n\n"
-                "· Fabricación de zianirina y anticonceptivos\n"
-                "Activa ambas cadenas y notas. Limpia objetos y líquidos antes de desactivar.\n\n"
-                "· Recipientes de agua multifiltro\n"
-                "+2 ranuras a la Jarra de agua y +3 al Depósito de agua. Retira filtros antes de desactivar.\n\n"
-                "· Ampliación del depósito SAR\n"
-                "Amplía el depósito SAR hasta 50 L con ferralla o lingotes. La capacidad se conserva."
+                "· Grado «Pureza absoluta»: Medicamentos y café al 100 % obtienen Pureza absoluta (+250 % valor, Lujo).\n"
+                "\n"
+                "· Fabricación de zianirina y anticonceptivos: Activa ambas cadenas y notas. Limpia objetos y líquidos antes de desactivar.\n"
+                "\n"
+                "· Recipientes de agua multifiltro: +2 ranuras a la Jarra de agua y +3 al Depósito de agua. Retira filtros antes de desactivar.\n"
+                "\n"
+                "· Ampliación del depósito SAR: Amplía el depósito SAR hasta 50 L con ferralla o lingotes. La capacidad se conserva."
             ),
             "mix_raw_meat": "Carne cruda",
             "mix_large_fish_fillet": "Filetes de pescado",

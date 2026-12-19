@@ -644,7 +644,7 @@ function Build-BookJson([string]$lang) {
             (New-Heading 'ot_h1' '即时生效（点「应用」立即生效）' 70 9.8 15),
             (New-Body 'ot_b1' "· 化学制剂成型机整包配方（默认开启）`n在原版「输出」旁提供独立的「工坊制作」按钮，可整包压制药片瓶、药粉瓶与联装注射器。`n关闭时暂停整包并保留选择，重新开启后恢复。" 88 50 8.2),
             (New-Heading 'ot_h2' '进档前生效（均默认关闭，进档后修改需重启）' 144 9.6 15),
-            (New-Body 'ot_b2' "· 「至纯级」纯度分级`n100% 纯度的药品和咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作`n开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器`n为水桶增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容`n可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 162 196 8.2)
+            (New-Body 'ot_b2' "· 「至纯级」纯度分级：100% 纯度的药品和咖啡可评为「至纯级」，估价 +250% 并归为奢侈品。`n`n· 山奈德片与避孕药制作：开启两套制药流程与配方便签。关闭前请先清理存档中相关物品与液体。`n`n· 大容量滤水容器：为水桶增加 2 个滤水器槽，为储水罐增加 3 个。关闭前请先取出已装滤水器。`n`n· RAS 水箱扩容：可用废金属或金属锭将 RAS 水箱扩至最高 50 L。关闭后已扩出的容量仍会保留。" 162 196 8.2)
         )
     } else {
         $s1 = @(New-HeaderElements $hdrText 'Packing Modes') + @(
@@ -673,7 +673,7 @@ function Build-BookJson([string]$lang) {
             (New-Heading 'ot_h1' 'Immediate (on Apply)' 70 9.6 15),
             (New-Body 'ot_b1' "· Chem Finisher Pack Recipes (On)`nAdds a separate Workshop Craft button beside vanilla Output for pill bottles, powder bottles, and injector packs.`nTurning this off pauses packs and keeps your selection." 88 52 7.7),
             (New-Heading 'ot_h2' 'Before Loading Save (All Off; Restart In-Game)' 144 9.2 15),
-            (New-Body 'ot_b2' "· Absolute Pure Grade`n100% pure medicine and coffee can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting`nEnables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers`nAdds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion`nExpand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 162 196 7.7)
+            (New-Body 'ot_b2' "· Absolute Pure Grade: 100% pure medicine and coffee can earn Absolute Pure (+250% value, Luxury tag).`n`n· Zyanide & Birth Control Crafting: Enables both crafting chains and recipe notes. Clear related items and liquids before disabling.`n`n· Multi-Filter Water Containers: Adds 2 filter slots to the Jug of Water and 3 to the Water Tank. Remove filters before disabling.`n`n· RAS Water Tank Expansion: Expand the RAS Water Tank up to 50 L with Scrap Metal or Metal Ingots. Existing capacity stays if disabled." 162 196 7.7)
         )
     }
     $pages += [ordered]@{ template='settings'; guideChapter='settings'; guideRole='chapter'; elements=$s1 }

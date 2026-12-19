@@ -156,7 +156,7 @@
     },
     {
       "key": "guide.text.ot_b2",
-      "text": "Se já estiver jogando, reinicie o jogo.\n· Classificação de pureza 「Pureza Absoluta」\nMedicamentos e café com 100% de pureza podem receber a classificação 「Pureza Absoluta」, com +250% de valor estimado, e são marcados como Itens de luxo.\n\n· Fabricação de Zyanide e anticoncepcionais\nAtiva as duas cadeias de fabricação de medicamentos e as notas de fórmula. Antes de desligar, limpe os itens e líquidos relacionados do save.\n\n· Recipientes de água multifiltro\nAdiciona 2 slots de filtro ao Galão de Água e 3 ao Tanque de Água. Antes de desligar, retire os filtros instalados.\n\n· Expansão do Tanque de Água do SAR\nUse Sucata de Metal ou Lingotes de Metal para expandir o Tanque de Água do SAR até no máximo 50 L. A capacidade já expandida é mantida após desligar."
+      "text": "Se já estiver jogando, reinicie o jogo.\n· Classificação de pureza 「Pureza Absoluta」: Medicamentos e café com 100% de pureza podem receber a classificação 「Pureza Absoluta」, com +250% de valor estimado, e são marcados como Itens de luxo.\n\n· Fabricação de Zyanide e anticoncepcionais: Ativa as duas cadeias de fabricação de medicamentos e as notas de fórmula. Antes de desligar, limpe os itens e líquidos relacionados do save.\n\n· Recipientes de água multifiltro: Adiciona 2 slots de filtro ao Galão de Água e 3 ao Tanque de Água. Antes de desligar, retire os filtros instalados.\n\n· Expansão do Tanque de Água do SAR: Use Sucata de Metal ou Lingotes de Metal para expandir o Tanque de Água do SAR até no máximo 50 L. A capacidade já expandida é mantida após desligar."
     },
     {
       "key": "guide.title.toc_intro",
