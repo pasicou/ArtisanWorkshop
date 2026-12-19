@@ -235,13 +235,9 @@ try {
         $recyclerStatus = 'recycler night lazy enumeration anchors verified'
     }
 
-    $pure = (Get-NativeMethod ($native.GetType('AchievementTracker')) CheckLabPure).Body.Instructions
-    $conditionCalls = @(Find-Calls $pure 'ChemicalProductHelper::GetCurrentChemicalConditionId')
-    $comparisons = @(Find-Calls $pure 'System.String::op_Equality' -Signature 'System.String,System.String' | Where-Object {
-        $_ -ge 2 -and $pure[$_ - 1].OpCode.Code -eq 'Ldstr' -and $pure[$_ - 1].Operand -ceq 'lab_pure' -and
-        ($_ - 2) -in $conditionCalls
-    })
-    Confirm-Anchor ($comparisons.Count -eq 1) 'lab purity achievement comparison'
+    $achievements = $native.GetType('AchievementTracker')
+    $null = Get-NativeMethod $achievements CheckLabPure -Signature 'GameItem'
+    $null = Get-NativeMethod $achievements Unlock -Signature 'System.String'
 
     $buying = (Get-NativeMethod ($native.GetType('StoreClient')) IsClientBuyingThisItem $itemAndBoolean).Body.Instructions
     $refusal = @(Find-Calls $buying 'StoreClient::IsClientRefusingItem' -Signature $itemAndBoolean)
@@ -357,7 +353,7 @@ try {
     }
     Confirm-Anchor ($auditedVerified -ge 90) "audited native buyer factory count ($auditedVerified)"
 
-    Write-Output "Native anchors: existing 9 transpiler targets, sealed pricing ($($pricingPresent.Count) optional methods), sealed fallback, $auditedVerified audited buyer factories, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
+    Write-Output "Native anchors: transpiler and hook targets, sealed pricing ($($pricingPresent.Count) optional methods), sealed fallback, $auditedVerified audited buyer factories, save grids, upgrade, tooltip and activation routes, printer ingredient cycle, $recyclerStatus"
 } finally {
     $native.Dispose()
 }
