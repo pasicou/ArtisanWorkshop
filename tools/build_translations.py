@@ -180,6 +180,36 @@ STRINGS = {
         "ja": "この密封パックから取り出せる中身はありません。", "pl": "Z tej zapieczętowanej paczki nie można odzyskać zawartości.",
         "ru": "Из этой запечатанной упаковки нечего извлечь.", "es": "Este paquete sellado no tiene contenido recuperable.",
     }),
+    "tooltip_sealed_kept": ("ui", {
+        "zh-cn": "无法取出：{0}",
+        "en-us": "Cannot be taken out: {0}",
+        "fr": "Impossible à sortir : {0}",
+        "de": "Nicht entnehmbar: {0}",
+        "ja": "取り出せません：{0}",
+        "pl": "Nie można wyjąć: {0}",
+        "ru": "Нельзя достать: {0}",
+        "es": "No se puede sacar: {0}",
+    }),
+    "tooltip_sealed_kept_missing": ("ui", {
+        "zh-cn": "模组未加载",
+        "en-us": "mod not loaded",
+        "fr": "mod non chargé",
+        "de": "Mod nicht geladen",
+        "ja": "MOD未読み込み",
+        "pl": "mod nie jest wczytany",
+        "ru": "мод не загружен",
+        "es": "mod no cargado",
+    }),
+    "tooltip_sealed_kept_failed": ("ui", {
+        "zh-cn": "还原出错",
+        "en-us": "restore failed",
+        "fr": "échec de la restauration",
+        "de": "Wiederherstellung fehlgeschlagen",
+        "ja": "復元に失敗",
+        "pl": "nie udało się odtworzyć",
+        "ru": "не удалось восстановить",
+        "es": "no se pudo restaurar",
+    }),
     "item_kotton_fabric_pack_desc": ("items", {
         "zh-cn": "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。",
         "en-us": "Combined from 6 pieces of Kotton Fabric with 9x max durability. Cannot be unpacked.",
@@ -189,6 +219,16 @@ STRINGS = {
         "pl": "Połączono 6 sztuk tkaniny z baxełny. Maksymalna trwałość jest 9 razy większa. Nie można rozłożyć.",
         "ru": "Собрано из 6 кусков коттоновой ткани. Максимальная прочность в 9 раз выше. Разобрать нельзя.",
         "es": "Combina 6 piezas de tela de alkotón. Tiene 9 veces la durabilidad máxima. No se puede desmontar.",
+    }),
+    "item_hydroreed_filter_pack_desc": ("items", {
+        "zh-cn": "由芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。",
+        "en-us": "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked.",
+        "fr": "Assemblé à partir de filtres en hydroseau. 7 filtres durent autant que 8. Indémontable.",
+        "de": "Aus Hydroschilffiltern zusammengesetzt. Je 7 halten so lange wie 8. Nicht zerlegbar.",
+        "ja": "ろ過ハイドロリードを合成。7個につき8個分の耐久度。分解不可。",
+        "pl": "Połączono filtry hydrotrzcinowe. Każde 7 ma trwałość 8. Nie można rozłożyć.",
+        "ru": "Собрано из фильтров из гидротростника. Каждые 7 служат как 8. Разобрать нельзя.",
+        "es": "Combina filtros de hidrojuncos. Cada 7 duran como 8. No se puede desmontar.",
     }),
     # --- Shared / Mod ---
     "mod_name": ("ui", {
@@ -1526,6 +1566,13 @@ STRINGS = {
 # Official-aligned pack names for all 70 active recipes in packaging.tsv
 # Keyed by output_id (resolved from TSV: col[9] or f"artisan_workshop_{input}_pack")
 PACK_NAMES = {
+    "artisan_workshop_flashbang_grenade_pack": {"zh-cn": "闪光弹帆布袋", "en-us": "Flashbang Bag", "fr": "Sac de grenades flash", "de": "Blendgranatentasche", "ja": "閃光弾用帆布袋", "pl": "Torba na granaty błyskowe", "ru": "Сумка для светошумовых гранат", "es": "Bolsa de granadas cegadoras"},
+    "artisan_workshop_smoke_grenade_pack": {"zh-cn": "烟雾弹帆布袋", "en-us": "Smoke Grenade Bag", "fr": "Sac de grenades fumigènes", "de": "Rauchgranatentasche", "ja": "煙幕弾用帆布袋", "pl": "Torba na granaty dymne", "ru": "Сумка для дымовых гранат", "es": "Bolsa de granadas de humo"},
+    "artisan_workshop_printed_gun_pack": {"zh-cn": "“解放者”卡头袋", "en-us": "Liberator Pouch", "fr": "Étui Liberator", "de": "Liberator-Hülle", "ja": "リベレーター用袋", "pl": "Pokrowiec na Liberatora", "ru": "Пакет для «Освободителя»", "es": "Funda del Liberator"},
+    "artisan_workshop_glock_receiver_pack": {"zh-cn": "子午线防震手枪箱", "en-us": "Meridian Pistol Case", "fr": "Mallette pour pistolet Meridian", "de": "Meridian-Pistolenkoffer", "ja": "メリディアン製耐衝撃ピストルケース", "pl": "Walizka na pistolet Meridian", "ru": "Кейс для пистолета Meridian", "es": "Maletín para pistola Meridian"},
+    "artisan_workshop_smg_pack": {"zh-cn": "子午线防震大型枪械箱", "en-us": "Large Meridian Gun Case", "fr": "Grande mallette Meridian", "de": "Großer Meridian-Waffenkoffer", "ja": "メリディアン製大型耐衝撃ガンケース", "pl": "Duża walizka na broń Meridian", "ru": "Большой оружейный кейс Meridian", "es": "Maletín grande para armas Meridian"},
+    "artisan_workshop_revolver_pack": {"zh-cn": "复古皮革手枪箱", "en-us": "Vintage Leather Revolver Case", "fr": "Étui en cuir rétro", "de": "Vintage-Lederkoffer für Revolver", "ja": "レトロな革製リボルバーケース", "pl": "Skórzany futerał na rewolwer retro", "ru": "Винтажный кожаный футляр для револьвера", "es": "Estuche de cuero clásico para revólver"},
+    "artisan_workshop_handmade_pistol_pack": {"zh-cn": "自制帆布手枪袋", "en-us": "Handmade Canvas Pistol Bag", "fr": "Sac à pistolet en toile fait main", "de": "Handgenähte Segeltuchtasche für Pistolen", "ja": "手製の帆布ピストル袋", "pl": "Domowa płócienna torba na pistolety", "ru": "Самодельная холщовая сумка для пистолетов", "es": "Bolsa artesanal de lona para pistolas"},
     "artisan_workshop_pack_condom_pack": {
         "zh-cn": "盒装瑞克斯避孕套", "en-us": "Box of Rex Condoms",
         "fr": "Boîte de préservatifs Rex", "de": "Schachtel Rex-Kondome",
@@ -2201,7 +2248,7 @@ PACK_NAMES = {
         "de": "Beutel Kaumwolle", "ja": "ワタの繊維袋", "pl": "Worek włókna z baxełny",
         "ru": "Мешок коттонового волокна", "es": "Bolsa de fibra de alkotón",
     },
-    "artisan_workshop_hydroreed_filter_grid_pack": {
+    "artisan_workshop_hydroreed_filter_pack": {
         "zh-cn": "一捆芦苇滤芯", "en-us": "Bundle of Hydroreed Filters", "fr": "Botte de filtres en hydroseau",
         "de": "Bündel Hydroschilffilter", "ja": "ろ過ハイドロリードの束", "pl": "Wiązka filtrów hydrotrzcinowych",
         "ru": "Связка фильтров из гидротростника", "es": "Haz de filtros de hidrojuncos",

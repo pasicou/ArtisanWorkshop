@@ -9,7 +9,15 @@ namespace ArtisanWorkshop
         private readonly SealedPacks.SealedPayload payload;
         private bool changed;
 
-        internal IReadOnlyList<SealedPacks.SealedEntry> Entries => payload.Entries;
+        // What a machine may use. A record whose item's mod is not loaded stays in the pack.
+        internal IEnumerable<SealedPacks.SealedEntry> Entries
+        {
+            get
+            {
+                foreach (var entry in payload.Entries)
+                    if (SealedPacks.IsLoaded(entry)) yield return entry;
+            }
+        }
 
         private MachinePackInput(GameItem pack, SealedPacks.SealedPayload payload)
         {

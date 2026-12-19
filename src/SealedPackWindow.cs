@@ -13,6 +13,14 @@ namespace ArtisanWorkshop
         // and sit outside the store's item tree, so nothing counts them a second time. A change
         // to them is written to the record at once. A record changed by anything else replaces them.
         // A closed window keeps its items for the next opening, until the night.
+        // Only the transient pack grid is tagged, never the gun or its saved state.
+        private const string BareGunGridTag = ModEntry.Id + "_bare_gun_grid";
+
+        private static void CheckPackedGun(GameItem __0, ref bool __result)
+        {
+            if (__result && __0?.parentInventory?.IsTag(BareGunGridTag) == true) __result = false;
+        }
+
         private const double PackViewBudgetMs = 6;
         private const int MaxPackViewExtraRows = 12;
 
@@ -26,6 +34,11 @@ namespace ArtisanWorkshop
             internal long Revision;
             // One record per unit still to restore. Null once every unit is in the window.
             internal Queue<SealedEntry> Pending;
+            // One record per unit that could not be restored. It stays in the record.
+            internal List<SealedEntry> Kept = new List<SealedEntry>();
+            // Grid packs need the actual restored footprints before choosing a layout.
+            internal Queue<GameItem> Unplaced;
+            internal Queue<GridPacking.Placement> Layout;
             // Set while this code moves items itself.
             internal bool Filling;
             // An item may have changed without entering or leaving.
@@ -90,6 +103,7 @@ namespace ArtisanWorkshop
             var view = new PackView { Pack = pack, Recipe = recipe, Window = window, Grid = (GameGridInventory)inventory };
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
+            if (recipe.RequiresBareGun) view.Grid.EnableTag(BareGunGridTag);
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
             view.Grid.onSlotAddItemEndFunc += (item, _, __) => PackViewChanged(view, item);
@@ -188,7 +202,7 @@ namespace ArtisanWorkshop
             SealedPayload payload;
             try
             {
-                payload = BuildPayloadFromItems(PackViewItems(view));
+                payload = BuildPayloadFromItems(PackViewItems(view), view.Kept);
             }
             catch (InvalidOperationException error)
             {
@@ -346,12 +360,46 @@ namespace ArtisanWorkshop
             }
             view.Revision = payload.Revision;
             view.Touched = false;
+            view.Kept.Clear();
             view.Restored = view.BuildFrames = 0;
             view.Pending = new Queue<SealedEntry>(payload.TotalItemCount());
+            if (view.Recipe.UsesGridPacking && payload.TotalItemCount() > 0)
+                view.Unplaced = new Queue<GameItem>();
             foreach (SealedEntry entry in payload.Entries)
                 for (int unit = 0; unit < entry.Quantity; unit++)
                     view.Pending.Enqueue(entry);
             FillPackView(view);
+        }
+
+        private static Queue<GridPacking.Placement> PlanWindow(PackView view)
+        {
+            var keys = new List<string>();
+            var counts = new List<int>();
+            var kinds = new List<int>();
+            foreach (GameItem item in view.Unplaced)
+            {
+                if (item.modifiedShape == null) return null;
+                string key = GridPacking.ShapeKey(item.modifiedShape);
+                int kind = keys.IndexOf(key);
+                if (kind < 0)
+                {
+                    kind = keys.Count;
+                    keys.Add(key);
+                    counts.Add(0);
+                }
+                counts[kind]++;
+                kinds.Add(kind);
+            }
+            var selection = GridPackingTemplates.Bind(view.Recipe.Width, view.Recipe.Height, keys.ToArray());
+            var layout = selection?.FindBest(counts.ToArray());
+            // Machine plans may intentionally leave leftovers. A window must show every unit.
+            if (layout == null || layout.Length != kinds.Count) return null;
+            var slots = new Queue<GridPacking.Placement>[keys.Count];
+            for (int i = 0; i < slots.Length; i++) slots[i] = new Queue<GridPacking.Placement>();
+            foreach (var slot in layout) slots[slot.Kind].Enqueue(slot);
+            var ordered = new Queue<GridPacking.Placement>();
+            foreach (int kind in kinds) ordered.Enqueue(slots[kind].Dequeue());
+            return ordered;
         }
 
         // Restores units until the frame's share of time is used. The rest follow in later frames.
@@ -369,21 +417,36 @@ namespace ArtisanWorkshop
             {
                 while (view.Pending.Count > 0)
                 {
-                    item = InstantiateEntry(view.Pending.Peek(), isOwned: true);
+                    SealedEntry entry = view.Pending.Dequeue();
+                    item = RestoreOrKeep(entry, isOwned: true);
                     if (item == null)
+                        view.Kept.Add(entry);
+                    else
                     {
-                        failure = "missing-item";
-                        break;
+                        if (view.Unplaced != null)
+                            view.Unplaced.Enqueue(item);
+                        else if (!PlaceInPackView(view, item))
+                        {
+                            failure = "no-space";
+                            break;
+                        }
+                        item = null;
+                        view.Restored++;
                     }
-                    if (!PlaceInPackView(view, item))
+                    if (view.Unplaced?.Count > 0 && view.Pending.Count == 0)
+                        view.Layout = PlanWindow(view);
+                    if (Stopwatch.GetTimestamp() - started > budget) break;
+                }
+                while (failure == null && view.Pending.Count == 0 && view.Unplaced?.Count > 0 &&
+                       Stopwatch.GetTimestamp() - started <= budget)
+                {
+                    item = view.Unplaced.Dequeue();
+                    if (!PlaceInPackView(view, item, view.Layout))
                     {
                         failure = "no-space";
                         break;
                     }
                     item = null;
-                    view.Pending.Dequeue();
-                    view.Restored++;
-                    if (Stopwatch.GetTimestamp() - started > budget) break;
                 }
             }
             catch (Exception error)
@@ -404,13 +467,28 @@ namespace ArtisanWorkshop
                 DropPackView(view);
                 return;
             }
-            if (view.Pending.Count > 0) return;
+            if (view.Pending.Count > 0 || view.Unplaced?.Count > 0) return;
+            view.Unplaced = null;
+            view.Layout = null;
             view.Pending = null;
-            Debug.Log($"[ArtisanWorkshop] Window mode=sealed id={view.Pack.identifier} items={view.Restored} frames={view.BuildFrames}");
+            Debug.Log($"[ArtisanWorkshop] Window mode=sealed id={view.Pack.identifier} items={view.Restored} kept={view.Kept.Count} frames={view.BuildFrames}");
         }
 
-        private static bool PlaceInPackView(PackView view, GameItem item)
+        private static bool PlaceInPackView(PackView view, GameItem item, Queue<GridPacking.Placement> layout = null)
         {
+            if (layout != null && layout.Count > 0)
+            {
+                var plan = layout.Dequeue();
+                var shape = new GridShapeBuilder(item.modifiedShape)
+                    .SetTransform(plan.X, plan.Y, plan.Flipped, plan.Orientation);
+                var planned = view.Grid.TryInventorySlot(item, item.unitCount, shape);
+                if (PackagingMachine.CanMoveWholeItem(planned, item))
+                {
+                    int units = item.unitCount;
+                    return planned.TryAcceptOnce(units) == units && ReferenceEquals(item.parentInventory, view.Grid);
+                }
+                layout.Clear();
+            }
             while (true)
             {
                 SlotMarker slot = FindPackViewSlot(view.Grid, item);
@@ -443,6 +521,10 @@ namespace ArtisanWorkshop
 
         private static void ClearPackViewItems(PackView view)
         {
+            if (view.Unplaced != null)
+                while (view.Unplaced.Count > 0) ReleasePackViewItem(view.Unplaced.Dequeue());
+            view.Unplaced = null;
+            view.Layout = null;
             view.Filling = true;
             try
             {

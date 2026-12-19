@@ -3,11 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 namespace ArtisanWorkshop
 {
-    internal sealed class PackagingRecipe
+    internal sealed partial class PackagingRecipe
     {
         private const string NotForResale = "NOT_FOR_RESALE";
         private const string StockBarrelCase = ModEntry.Id + "_gun_stock_barrel_case";
@@ -29,6 +30,10 @@ namespace ArtisanWorkshop
         internal const string NativeSeedPacketId = "nutrifruit_seed_packet";
         internal const string LotteryTicketId = "lottery_ticket";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
+        // Packs that are no longer made. Their IDs stay known so that a save with them loads, and
+        // the loaded pack then becomes what its items make now (SealedPacks.ConvertOldPacks).
+        internal static IReadOnlyList<PackagingRecipe> Retired { get; private set; } = Array.Empty<PackagingRecipe>();
+        internal readonly bool IsRetired;
         internal static bool IsLoaded { get; private set; }
         private static readonly Dictionary<string, PackagingRecipe> ByOutputId =
             new Dictionary<string, PackagingRecipe>(StringComparer.Ordinal);
@@ -42,22 +47,20 @@ namespace ArtisanWorkshop
         internal readonly string OutputId;
         internal readonly string SourceContainerId;
         internal readonly int Count;
-        internal readonly string LegacyOutputId;
         internal readonly int Width;
         internal readonly int Height;
-        internal bool UsesGridPacking => LegacyOutputId != null || packingMode.Length != 0;
+        internal bool UsesGridPacking => packingMode.Length != 0;
         internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
-            OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId;
+            OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId ||
+            OutputId == LargeWaterFilter.ReedId;
         internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
         internal bool ProducesSealedPack => SealedPacks.IsReady && SupportsSealed &&
             DirectoryMaster.Has<GameItem>(SealedOutputId);
-        private readonly int legacyWidth;
-        private readonly int legacyHeight;
         private readonly string sprite;
         private readonly string english;
         private readonly string packChinese;
@@ -65,9 +68,10 @@ namespace ArtisanWorkshop
         private readonly string[] alternateInputs;
         private readonly string packingMode;
 
-        private PackagingRecipe(string[] fields, int count, int width, int height, int legacyWidth, int legacyHeight, string packingMode)
+        private PackagingRecipe(string[] fields, int count, int width, int height, string packingMode)
         {
             InputId = fields[1];
+            IsRetired = fields[4] == "retired";
             SourceContainerId = GetSourceContainerId(InputId);
             english = fields[3];
             packChinese = fields.Length >= 12 && fields[11].Length != 0 ? fields[11] : "成组" + fields[2];
@@ -78,12 +82,8 @@ namespace ArtisanWorkshop
                 : Array.Empty<string>();
             Width = width;
             Height = height;
-            this.legacyWidth = legacyWidth;
-            this.legacyHeight = legacyHeight;
             sprite = fields[8];
-            string defaultId = ModEntry.Id + "_" + InputId + "_pack";
-            OutputId = fields[9].Length == 0 ? defaultId : fields[9];
-            LegacyOutputId = legacyWidth > 0 ? defaultId : null;
+            OutputId = fields[9].Length == 0 ? ModEntry.Id + "_" + InputId + "_pack" : fields[9];
             itemTypes = fields[10].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
         }
 
@@ -106,12 +106,14 @@ namespace ArtisanWorkshop
             loadAttempted = true;
             IsLoaded = WorkshopDiagnostics.Initialize("load " + CatalogFile, () =>
             {
-                All = Parse(ModHelper.ReadModFileText(ModEntry.Id, CatalogFile));
+                var rows = Parse(ModHelper.ReadModFileText(ModEntry.Id, CatalogFile));
+                All = rows.Where(recipe => !recipe.IsRetired).ToArray();
+                Retired = rows.Where(recipe => recipe.IsRetired).ToArray();
                 RebuildIndexes();
             }, startup: true);
             if (!IsLoaded)
             {
-                All = Array.Empty<PackagingRecipe>();
+                All = Retired = Array.Empty<PackagingRecipe>();
                 ClearIndexes();
             }
             WorkshopDiagnostics.Initialize("load " + GridPackingTemplates.FileName, GridPackingTemplates.Load, startup: true);
@@ -119,7 +121,7 @@ namespace ArtisanWorkshop
 
         internal static void Reset()
         {
-            All = Array.Empty<PackagingRecipe>();
+            All = Retired = Array.Empty<PackagingRecipe>();
             ClearIndexes();
             loadAttempted = false;
             IsLoaded = false;
@@ -140,11 +142,23 @@ namespace ArtisanWorkshop
             {
                 ByOutputId[recipe.OutputId] = recipe;
                 if (recipe.SealedOutputId != null) ByOutputId[recipe.SealedOutputId] = recipe;
-                if (recipe.LegacyOutputId != null) ByOutputId[recipe.LegacyOutputId] = recipe;
                 IndexInput(ByInputId, recipe.InputId, recipe);
                 foreach (string alt in recipe.alternateInputs) IndexInput(ByInputId, alt, recipe);
                 IndexInput(BySourceContainer, recipe.SourceContainerId, recipe);
             }
+            foreach (PackagingRecipe recipe in Retired)
+            {
+                ByOutputId[recipe.OutputId] = recipe;
+                if (recipe.SealedOutputId != null) ByOutputId[recipe.SealedOutputId] = recipe;
+            }
+        }
+
+        // What the items of a pack are made into now.
+        internal static PackagingRecipe FindForAll(List<GameItem> items)
+        {
+            foreach (PackagingRecipe recipe in InputRecipes(items[0].identifier))
+                if (items.TrueForAll(recipe.Matches)) return recipe;
+            return null;
         }
 
         private static void IndexInput(Dictionary<string, List<PackagingRecipe>> index, string inputId, PackagingRecipe recipe)
@@ -160,28 +174,6 @@ namespace ArtisanWorkshop
 
         internal static PackagingRecipe FindByOutputId(string outputId) =>
             !string.IsNullOrEmpty(outputId) && ByOutputId.TryGetValue(outputId, out var recipe) ? recipe : null;
-
-        internal static bool TryFindForItem(GameItem item, out PackagingRecipe recipe)
-        {
-            recipe = null;
-            if (item == null) return false;
-            var candidates = InputRecipes(item.identifier);
-            if (candidates.Count == 0)
-            {
-                recipe = DynamicAttachmentCase(item);
-                return recipe != null;
-            }
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                PackagingRecipe candidate = candidates[i];
-                if (candidate.Matches(item))
-                {
-                    recipe = candidate;
-                    return true;
-                }
-            }
-            return false;
-        }
 
         internal static IReadOnlyList<PackagingRecipe> InputRecipes(string id) =>
             !string.IsNullOrEmpty(id) && ByInputId.TryGetValue(id, out var recipes)
@@ -206,22 +198,23 @@ namespace ArtisanWorkshop
                     number++;
                     if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith("#")) continue;
                     string[] fields = line.Split('\t');
-                    if (fields.Length < 11 || fields.Length > 15 || fields[1].Length == 0 ||
+                    if (fields.Length < 11 || fields.Length > 14 || fields[1].Length == 0 ||
                         fields[2].Length == 0 || fields[3].Length == 0)
                         throw new FormatException("Invalid product on line " + number);
 
                     string status = fields[4];
-                    if (status != "active" && status != "candidate" && status != "deferred")
+                    if (status != "active" && status != "candidate" && status != "deferred" && status != "retired")
                         throw new FormatException("Invalid status on line " + number);
 
                     // Wine variants share the vanilla bottle ID. Each state has one explicit output.
                     if (fields[1] == "wine_bottle" && !WineOutputs.Contains(fields[9]))
                         throw new FormatException("Unknown wine variant on line " + number);
-                    if (!inputs.Add(fields[1] == "wine_bottle" ? fields[9] : fields[1]))
+                    if (status != "retired" && !inputs.Add(fields[1] == "wine_bottle" ? fields[9] : fields[1]))
                         throw new FormatException("Duplicate product on line " + number);
 
-                    string packingMode = fields.Length == 15 ? fields[14] : "";
-                    if (packingMode != "" && packingMode != "grid" && packingMode != "food_grid" && packingMode != "nonfood_grid")
+                    string packingMode = fields.Length == 14 ? fields[13] : "";
+                    if (packingMode != "" && packingMode != "grid" && packingMode != "food_grid" &&
+                        packingMode != "nonfood_grid" && packingMode != "fresh_grid")
                         throw new FormatException("Invalid packing mode on line " + number);
 
                     int count = 0;
@@ -232,33 +225,18 @@ namespace ArtisanWorkshop
                     int width = ReadSize(fields[6], number);
                     int height = ReadSize(fields[7], number);
                     string alternatives = fields.Length >= 13 ? fields[12] : "";
-                    string legacySize = fields.Length >= 14 ? fields[13] : "";
-                    int legacyWidth = 0;
-                    int legacyHeight = 0;
-                    if (legacySize.Length != 0)
-                    {
-                        string[] dimensions = legacySize.Split('x');
-                        if (packingMode.Length != 0 || alternatives.Length == 0 || fields[9].Length == 0 ||
-                            dimensions.Length != 2 || dimensions[0].Length == 0 || dimensions[1].Length == 0)
-                            throw new FormatException("Invalid grid recipe on line " + number);
-                        legacyWidth = ReadSize(dimensions[0], number);
-                        legacyHeight = ReadSize(dimensions[1], number);
-                    }
-                    else if (alternatives.Length != 0 && packingMode.Length == 0 && fields[1] != "blank_keycard")
-                    {
-                        throw new FormatException("Alternate inputs require a grid recipe or keycard wallet on line " + number);
-                    }
-                    if (fields[1] == "blank_keycard" && (count != 6 || alternatives.Length == 0 || legacySize.Length != 0))
+                    bool mixedGuns = count == 4 && ((fields[1] == "smg" && alternatives == "shotgun") ||
+                        (fields[1] == "handmade_pistol" && alternatives == "heavy_handmade_pistol"));
+                    if (status != "retired" && alternatives.Length != 0 && packingMode.Length == 0 &&
+                        fields[1] != "blank_keycard" && !mixedGuns)
+                        throw new FormatException("Alternate inputs require a grid recipe, keycard wallet or matching gun case on line " + number);
+                    if (fields[1] == "blank_keycard" && (count != 6 || alternatives.Length == 0))
                         throw new FormatException("Invalid six-card wallet on line " + number);
-                    if (packingMode.Length != 0 && fields[5].Length != 0)
-                        throw new FormatException("Size-based grid recipe cannot have a batch count on line " + number);
 
-                    var recipe = new PackagingRecipe(fields, count, width, height, legacyWidth, legacyHeight, packingMode);
+                    var recipe = new PackagingRecipe(fields, count, width, height, packingMode);
                     if (recipe.UsesGridPacking && ((long)width * height > 36 || recipe.SourceContainerId != null ||
                         recipe.UsesNativeOutput || recipe.ConsumesInputs))
                         throw new FormatException("Invalid grid recipe on line " + number);
-                    if (recipe.LegacyOutputId != null && !outputs.Add(recipe.LegacyOutputId))
-                        throw new FormatException("Duplicate legacy package ID on line " + number);
                     if (recipe.UsesNativeOutput && recipe.InputId != "nutrifruit_seed")
                         throw new FormatException("Invalid native seed packet on line " + number);
                     if (recipe.OutputId == RestrictedChemicalPack.Id && (recipe.InputId != RestrictedChemicalPack.InputId ||
@@ -276,9 +254,12 @@ namespace ArtisanWorkshop
                     if (recipe.OutputId == LargeWaterFilter.FabricId && (recipe.InputId != LargeWaterFilter.FabricInputId ||
                         (status == "active" && count != LargeWaterFilter.InputCount)))
                         throw new FormatException("Invalid kotton fabric bundle on line " + number);
+                    if (recipe.OutputId == LargeWaterFilter.ReedId && (recipe.InputId != LargeWaterFilter.ReedInputId ||
+                        (status == "active" && count != LargeWaterFilter.ReedInputCount)))
+                        throw new FormatException("Invalid hydroreed filter bundle on line " + number);
                     if (!outputs.Add(recipe.OutputId))
                         throw new FormatException("Duplicate output ID on line " + number);
-                    if (status == "active") rows.Add(recipe);
+                    if (status == "active" || recipe.IsRetired) rows.Add(recipe);
                 }
             }
             return rows;
@@ -304,56 +285,6 @@ namespace ArtisanWorkshop
         // The visitor makes stock from a fresh factory item, which is always an empty bottle.
         internal bool CanOfferFactoryItem => InputId != "wine_bottle" || OutputId == EmptyWinePack;
 
-        private bool MatchesWine(GameItem item)
-        {
-            if (!item.IsTag(WineHelper.WINE_CONTAINER_TAG)) return false;
-            if (WineHelper.IsFinishedWine(item))
-            {
-                if (item.IsTag(WineHelper.WINE_COUNTERFEIT_TAG)) return OutputId == CounterfeitWinePack;
-                int tier = WineHelper.GetWineQualityTier(item);
-                return tier >= 0 && tier < WineTiers.Length && OutputId == WineTiers[tier];
-            }
-            return OutputId == EmptyWinePack && WineHelper.CanModifyLiquid(item) &&
-                WaterHelper.GetTotalVolume(item) == 0 && GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
-        }
-
-        // Keep explicit recipes authoritative. Classify unknown IDs from the live
-        // item only, since another mod can change tags between instances.
-        private static PackagingRecipe DynamicAttachmentCase(GameItem item)
-        {
-            if (string.IsNullOrEmpty(item.identifier) || item.IsTag(NotForResale) ||
-                !item.IsGameItemType("GUN_MOD") || FindByOutputId(item.identifier) != null ||
-                !DirectoryMaster.Has<GameItem>(item.identifier)) return null;
-            bool magazine = item.IsTag("MOD_MAGAZINE_TAG");
-            bool rail = item.IsTag("MOD_RAIL_TAG") || item.IsTag("MOD_UNDER_RAIL_TAG");
-            bool stock = item.IsTag("MOD_STOCK_TAG") || item.IsTag("MOD_BARREL_TAG");
-            bool special = item.IsTag("MOD_SPECIAL_TAG");
-            if ((magazine ? 1 : 0) + (rail ? 1 : 0) + (stock ? 1 : 0) + (special ? 1 : 0) != 1)
-                return null;
-            return FindByOutputId(magazine ? ModEntry.Id + "_gun_magazine_case" :
-                rail ? ModEntry.Id + "_gun_rail_case" :
-                stock ? ModEntry.Id + "_gun_stock_barrel_case" : ModEntry.Id + "_gun_special_case");
-        }
-
-        internal bool Matches(GameItem item)
-        {
-            if (item == null || item.IsTag(NotForResale)) return false;
-            if (item.identifier != InputId && Array.IndexOf(alternateInputs, item.identifier) < 0)
-                return itemTypes.Length == 1 && itemTypes[0] == "GUN_MOD" &&
-                    InputRecipes(item.identifier).Count == 0 && ReferenceEquals(this, DynamicAttachmentCase(item));
-            if (InputId == "wine_bottle") return MatchesWine(item);
-            if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
-            if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
-            if (LegacyOutputId == null) return true;
-            return item.IsGameItemType("FOOD") && !GutterflowPelletHelper.IsTainted(item) &&
-                item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG) &&
-                item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt() > 0;
-        }
-
-        internal bool MatchesSourceContainer(GameItem item) =>
-            SourceContainerId != null && item != null && item.identifier == SourceContainerId &&
-            !item.IsTag(NotForResale);
-
         internal GridPacking GetGridPacking(string[] keys, GridShape[] shapes, int[] areas)
         {
             bool same = cachedShapes != null && keys.Length == cachedShapes.Length;
@@ -367,8 +298,6 @@ namespace ArtisanWorkshop
         }
 
         internal GameItem CreatePack() => CreatePack(Width, Height);
-
-        internal GameItem CreateLegacyPack() => CreatePack(legacyWidth, legacyHeight);
 
         internal GameItem CreateSealedPack()
         {
@@ -414,6 +343,7 @@ namespace ArtisanWorkshop
             if (OutputId == LargeWaterFilter.Id) return LargeWaterFilter.Create();
             if (OutputId == LargeWaterFilter.AdvancedId) return LargeWaterFilter.CreateAdvanced();
             if (OutputId == LargeWaterFilter.FabricId) return LargeWaterFilter.CreateFabric();
+            if (OutputId == LargeWaterFilter.ReedId) return LargeWaterFilter.CreateReed();
             var (window, contents) = DirectoryUtils.CreateInventoryWindow(width, height);
             GameItem pack = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             if (sprite.Length != 0)
@@ -490,13 +420,59 @@ namespace ArtisanWorkshop
                 string type = itemType.Trim();
                 if (type.Length != 0) pack.SetGameItemType(type);
             }
-            // Creating a sample ticket would reserve a new number in the current lottery.
-            // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
-            if (InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase)
-                ApplyInheritedMetadata(pack);
+            if (InheritsSampleMetadata) ApplyInheritedMetadata(pack);
             if (OutputId == CounterfeitWinePack) ContrabandHelper.InitContrabandItem(pack, 2);
             // A catalog shell has no commodity metadata when DirectoryMaster initializes permits.
             PermitHelper.OnNewItemCreated(pack);
+        }
+
+        // Creating a sample ticket would reserve a new number in the current lottery.
+        // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
+        private bool InheritsSampleMetadata =>
+            InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase;
+
+        // Whether the recipe gives its packs this type, by itself or from the factory sample.
+        private bool GivesType(string type)
+        {
+            foreach (string itemType in itemTypes)
+                if (itemType.Trim() == type) return true;
+            if (!InheritsSampleMetadata) return false;
+            EnsureSampleMetadata();
+            return Array.IndexOf(sampleItemTypes, type) >= 0;
+        }
+
+        // The types a sealed pack carries because every item in it has them (see FollowSealedContents).
+        internal const string ContentTypesTag = ModEntry.Id + "_content_types";
+
+        // A pack carries its recipe's types and, besides, every type that all of its items have: a
+        // pack of edible kotton is food, one with a plain fiber among them is not. What it carried
+        // that way and no longer applies is taken off; the recipe's own types stay.
+        internal static void FollowSealedContents(GameItem pack, SealedPacks.SealedPayload payload)
+        {
+            var recipe = FindByOutputId(pack.identifier);
+            if (recipe == null) return;
+            HashSet<string> shared = null;
+            foreach (var entry in payload.Entries)
+            {
+                if (entry.Quantity <= 0) continue;
+                var types = (IEnumerable<string>)entry.ItemTypes ?? Array.Empty<string>();
+                if (shared == null) shared = new HashSet<string>(types, StringComparer.Ordinal);
+                else shared.IntersectWith(types);
+            }
+            var carried = new List<string>();
+            if (shared != null)
+                foreach (string type in shared)
+                    if (!NonInheritedSampleTypes.Contains(type) && !recipe.GivesType(type)) carried.Add(type);
+            carried.Sort(StringComparer.Ordinal);
+
+            string before = pack.IsTag(ContentTypesTag) ? pack.GetTagReadonly(ContentTypesTag).GetString() : null;
+            foreach (string type in (before ?? "").Split(','))
+                if (type.Length != 0 && !carried.Contains(type) && !recipe.GivesType(type)) pack.RemoveGameItemType(type);
+            foreach (string type in carried)
+                if (!pack.IsGameItemType(type)) pack.SetGameItemType(type);
+            string after = string.Join(",", carried);
+            if (after.Length == 0) pack.DisableTag(ContentTypesTag);
+            else if (after != before) pack.ModifyTag(ContentTypesTag, tag => tag.Enable().SetString(after), skipValidate: true);
         }
 
         internal static void ClearEmptyShellMetadata(GameItem pack)
@@ -528,6 +504,7 @@ namespace ArtisanWorkshop
             pack.DisableTag("manufacturer");
             pack.DisableTag(ChemicalHelper.BLENDABLE_TAG);
             pack.DisableTag(ContainerHelper.PRE_CONTAINER_TAG);
+            pack.DisableTag(ContentTypesTag);
         }
 
         internal string SampleInputId =>

@@ -916,16 +916,9 @@ namespace ArtisanWorkshop
                     }
                 }
 
-                if (recipe.OutputId == LargeWaterFilter.Id || recipe.OutputId == LargeWaterFilter.AdvancedId)
-                    LargeWaterFilter.ApplyCombinedDurability(pack, ExtractItems(batch), LargeWaterFilter.VanillaMaxDurability);
-                else if (recipe.OutputId == LargeWaterFilter.FabricId)
-                {
-                    var inputs = ExtractItems(batch);
-                    LargeWaterFilter.ApplyCombinedDurability(pack, inputs, LargeWaterFilter.FabricVanillaDurability);
-                    LargeWaterFilter.ApplyFabricFoodTraits(pack, inputs);
-                }
                 if (recipe.ConsumesInputs)
                 {
+                    LargeWaterFilter.TakeOver(pack, ExtractItems(batch));
                     if (!Publish(pack, reservedOutputSlot, ref timing) || !PayForPack()) return false;
                     DestroyBatchItems(batch, ref timing);
                     finished = true;

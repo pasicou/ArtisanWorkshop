@@ -75,7 +75,8 @@ namespace ArtisanWorkshop
             {
                 var parts = new List<(string, int)>();
                 foreach (var entry in payload.Entries)
-                    if (entry.Quantity > 0 && entry.Descendants == null && TryReadParts(entry, 1, parts)) return true;
+                    if (entry.Quantity > 0 && entry.Descendants == null && SealedPacks.IsLoaded(entry) &&
+                        TryReadParts(entry, 1, parts)) return true;
                 return false;
             }
             return false;

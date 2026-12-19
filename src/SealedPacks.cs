@@ -234,6 +234,9 @@ namespace ArtisanWorkshop
             {
                 BindPricingMethods();
                 patches.Patch(
+                    AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.MayModGun), new[] { typeof(GameItem) }),
+                    postfix: Hook(nameof(CheckPackedGun)));
+                patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetCurrentChildValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
                     transpiler: Hook(nameof(ValueNestedSealedContents)));
@@ -530,6 +533,8 @@ namespace ArtisanWorkshop
             pack.ModifyTag(ItemCountTag, tag => tag.Enable().SetInt(payload.TotalItemCount()), skipValidate: true);
             if (blendable) pack.EnableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             else pack.DisableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
+            if (!SaveManager.IsDecoding && payload.TotalItemCount() > 0)
+                PackagingRecipe.FollowSealedContents(pack, payload);
             pack.SyncModifiedState();
             if (!PayloadCache.TryGetValue(pack, out var cached))
             {
@@ -600,7 +605,9 @@ namespace ArtisanWorkshop
             }
         }
 
-        internal static SealedPayload BuildPayloadFromItems(IEnumerable<GameItem> items)
+        // kept: records of units that could not be restored, written back as they are.
+        internal static SealedPayload BuildPayloadFromItems(IEnumerable<GameItem> items,
+            IEnumerable<SealedEntry> kept = null)
         {
             var payload = new SealedPayload();
             var merge = new SealedEntryMerge(payload);
@@ -609,6 +616,20 @@ namespace ArtisanWorkshop
                 if (item == null) continue;
                 merge.Add(CaptureEntry(item, 1));
             }
+            if (kept == null) return payload;
+            // Unchanged and unmerged: comparing records can need the item's factory, which is missing.
+            var units = new Dictionary<SealedEntry, int>();
+            var order = new List<SealedEntry>();
+            foreach (SealedEntry entry in kept)
+            {
+                if (units.TryGetValue(entry, out int count)) units[entry] = count + 1;
+                else
+                {
+                    units.Add(entry, 1);
+                    order.Add(entry);
+                }
+            }
+            foreach (SealedEntry entry in order) payload.AddEntry(entry.Copy(units[entry]));
             return payload;
         }
 
@@ -900,7 +921,9 @@ namespace ArtisanWorkshop
 
         internal static GameItem InstantiateEntry(SealedEntry entry, bool isOwned = true)
         {
-            if (entry.ExactState && !DirectoryMaster.Has<GameItem>(entry.Identifier)) return null;
+            // The game makes a blank stand-in for an unknown item (its mod is not loaded), which
+            // would be written back over the record.
+            if (!DirectoryMaster.Has<GameItem>(entry.Identifier)) return null;
             GameItem item = DirectoryMaster.Item(entry.Identifier, isOwned);
             if (item == null) return null;
 
@@ -1183,19 +1206,17 @@ namespace ArtisanWorkshop
                     if (remaining <= 0) break;
                     if (entry.Quantity <= 0) continue;
                     int count = Math.Min(entry.Quantity, remaining);
-                    removed.Add(entry, count);
                     for (int i = 0; i < count; i++)
                     {
                         long createStarted = Stopwatch.GetTimestamp();
-                        GameItem item = InstantiateEntry(entry, isOwned: true);
+                        GameItem item = RestoreOrKeep(entry, isOwned: true);
                         long placeStarted = Stopwatch.GetTimestamp();
                         createTicks += placeStarted - createStarted;
-                        if (item == null)
-                        {
-                            WorkshopDiagnostics.Record($"sealed unpack rolled back id={pack.identifier} reason=missing-item");
-                            return false;
-                        }
+                        // Stays in the pack; the next record is taken instead.
+                        if (item == null) break;
                         created.Add(item);
+                        removed.TryGetValue(entry, out int taken);
+                        removed[entry] = taken + 1;
                         bool placed = TryPlaceItem(destinations, item);
                         placeTicks += Stopwatch.GetTimestamp() - placeStarted;
                         if (!placed)
@@ -1206,7 +1227,9 @@ namespace ArtisanWorkshop
                     }
                 }
 
-                if (created.Count != quantity || !TryGetPayload(pack, out var current) ||
+                if (created.Count == 0)
+                    WorkshopDiagnostics.Record($"sealed unpack kept id={pack.identifier} reason=unrestorable");
+                if (created.Count == 0 || !TryGetPayload(pack, out var current) ||
                     !ReferenceEquals(current, payload)) return false;
                 var remainder = new SealedPayload();
                 foreach (SealedEntry entry in payload.Entries)
@@ -2650,6 +2673,7 @@ namespace ArtisanWorkshop
                 builder.AddLine(LocHelper.GetLocalizedMechanic("item_feature_category_chemical_purity") +
                     (cjk ? "：" : ": ") + packGrade, color: RenderHandler.ColorPalette.LightCyan);
             builder.AddLine(summary, color: RenderHandler.ColorPalette.LightCyan);
+            AddKeptLine(builder, payload, cjk);
         }
 
         private static string DescribeEntryPurity(SealedEntry entry)

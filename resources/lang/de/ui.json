@@ -55,6 +55,18 @@
       "text": "Dieses versiegelte Paket enthält keine entnehmbaren Gegenstände."
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "Nicht entnehmbar: {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "Mod nicht geladen"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "Wiederherstellung fehlgeschlagen"
+    },
+    {
       "key": "mod_name",
       "text": "Handwerkswerkstatt"
     },

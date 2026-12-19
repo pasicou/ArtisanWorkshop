@@ -275,6 +275,34 @@
       "text": "Профессиональные медматериалы (обычные)"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "Сумка для светошумовых гранат"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "Сумка для дымовых гранат"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "Пакет для «Освободителя»"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "Кейс для пистолета Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "Большой оружейный кейс Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "Винтажный кожаный футляр для револьвера"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "Самодельная холщовая сумка для пистолетов"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "Коробка патронов 10 мм"
     },
@@ -395,7 +423,7 @@
       "text": "Мешок коттонового волокна"
     },
     {
-      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "key": "pack.artisan_workshop_hydroreed_filter_pack",
       "text": "Связка фильтров из гидротростника"
     },
     {

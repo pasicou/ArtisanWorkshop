@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "Le Pr Jackson apporte une machine d'emballage lors de sa première visite ; sinon, elle réapparaît aléatoirement dans sa boutique.\n\nPlacez les articles dans Entrée à gauche, cliquez sur Emballer, puis récupérez les colis en Sortie à droite. Vendez-les entiers, ouvrez-les ou glissez un colis sur une cible pour consommer ses pièces une par une.\n\nUtilisez les onglets à droite pour changer de chapitre et les flèches en bas pour tourner les pages."
+      "text": "Le Dr Jackson apporte une emballeuse à sa première visite. Sinon, surveillez les arrivages de sa boutique.\n\nPlacez les articles dans Entrée, cliquez sur Emballer et récupérez-les en Sortie. Désactivez « Sortie des colis pleins » pour commencer un colis scellé à quantité fixe avec un seul article.\n\nVendez, ouvrez ou utilisez les colis sur une cible compatible. Onglets pour les chapitres, flèches pour les pages."
     },
     {
       "key": "guide.title.qs_h2",
@@ -60,11 +60,11 @@
     },
     {
       "key": "guide.text.qs_h3",
-      "text": "Contenants et assemblage"
+      "text": "Extension, dépôt et assemblage"
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Les tablettes assainissantes et bandelettes de test peuvent entrer avec leur flacon ou boîte d'origine ; les contenants vidés sont détruits automatiquement.\n\n6 filtres à eau forment un Grand filtre à eau indémontable, prêt à insérer."
+      "text": "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Six filtres donnent un grand filtre indivisible à insérer dans un logement."
     },
     {
       "key": "guide.title.st_intro",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Un colis scellé vidé est supprimé automatiquement ; fenêtre ouverte, il reste jusqu’à sa fermeture.\nCe réglage ne concerne que les colis conteneurs, comme ceux de billets de loterie."
+      "text": "Désactivez cette option pour garder les colis vides, même scellés, après retrait ou utilisation du dernier article."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Armes et munitions (28)"
+      "text": "11. Armes et munitions (35)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -384,15 +384,15 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Armes et munitions (1/6)"
+      "text": "11. Armes et munitions (1/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Armes et munitions (2/6)"
+      "text": "11. Armes et munitions (2/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Armes et munitions (3/6)"
+      "text": "11. Armes et munitions (3/7)"
     },
     {
       "key": "guide.text.mix_mag_10mm",
@@ -412,15 +412,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Armes et munitions (4/6)"
+      "text": "11. Armes et munitions (4/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p5_img",
-      "text": "11. Armes et munitions (5/6)"
+      "text": "11. Armes et munitions (5/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p6_img",
-      "text": "11. Armes et munitions (6/6)"
+      "text": "11. Armes et munitions (6/7)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p7_img",
+      "text": "11. Armes et munitions (7/7)"
     }
   ]
 }

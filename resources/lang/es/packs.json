@@ -275,6 +275,34 @@
       "text": "Suministros médicos profesionales (comunes)"
     },
     {
+      "key": "pack.artisan_workshop_flashbang_grenade_pack",
+      "text": "Bolsa de granadas cegadoras"
+    },
+    {
+      "key": "pack.artisan_workshop_smoke_grenade_pack",
+      "text": "Bolsa de granadas de humo"
+    },
+    {
+      "key": "pack.artisan_workshop_printed_gun_pack",
+      "text": "Funda del Liberator"
+    },
+    {
+      "key": "pack.artisan_workshop_glock_receiver_pack",
+      "text": "Maletín para pistola Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_smg_pack",
+      "text": "Maletín grande para armas Meridian"
+    },
+    {
+      "key": "pack.artisan_workshop_revolver_pack",
+      "text": "Estuche de cuero clásico para revólver"
+    },
+    {
+      "key": "pack.artisan_workshop_handmade_pistol_pack",
+      "text": "Bolsa artesanal de lona para pistolas"
+    },
+    {
       "key": "pack.artisan_workshop_heavy_pistol_ammo_pack",
       "text": "Caja de munición de 10 mm"
     },
@@ -395,7 +423,7 @@
       "text": "Bolsa de fibra de alkotón"
     },
     {
-      "key": "pack.artisan_workshop_hydroreed_filter_grid_pack",
+      "key": "pack.artisan_workshop_hydroreed_filter_pack",
       "text": "Haz de filtros de hidrojuncos"
     },
     {

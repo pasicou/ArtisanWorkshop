@@ -55,6 +55,18 @@
       "text": "Este pacote selado não tem conteúdo recuperável."
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "Não pode ser retirado: {0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "mod não carregado"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "falha ao restaurar"
+    },
+    {
       "key": "mod_name",
       "text": "Oficina Artesanal"
     },

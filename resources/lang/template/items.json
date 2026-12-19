@@ -7,6 +7,10 @@
       "text": "Combined from 6 pieces of Kotton Fabric with 9x max durability. Cannot be unpacked."
     },
     {
+      "key": "item_hydroreed_filter_pack_desc",
+      "text": "Combined from Hydroreed Filters. Every 7 last as long as 8. Cannot be unpacked."
+    },
+    {
       "key": "item_packaging_machine_name",
       "text": "Packaging Machine"
     },

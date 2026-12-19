@@ -44,7 +44,7 @@
     },
     {
       "key": "guide.text.qs_b1",
-      "text": "El Dr. Jackson trae una empaquetadora en su primera visita; si la pierdes, reaparece al azar en su tienda.\n\nCarga artículos en Entrada a la izquierda, pulsa Empaquetar y recoge los paquetes en Salida a la derecha. Puedes venderlos enteros, abrirlos o arrastrarlos sobre objetivos para usar piezas una a una.\n\nUsa las pestañas derechas para cambiar de capítulo y las flechas abajo para pasar página."
+      "text": "El Dr. Jackson trae la empaquetadora en su primera visita. Después puede aparecer en su tienda.\n\nPon artículos en Entrada, pulsa Empaquetar y recógelos en Salida. Desactiva «Salida de paquetes llenos» para iniciar un paquete sellado de cantidad fija con un solo artículo.\n\nVende los paquetes, ábrelos o arrástralos a un destino compatible. Usa las pestañas para cambiar de capítulo y las flechas para pasar página."
     },
     {
       "key": "guide.title.qs_h2",
@@ -60,11 +60,11 @@
     },
     {
       "key": "guide.text.qs_h3",
-      "text": "Recipientes y combinación"
+      "text": "Ampliación, entrada y combinación"
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Las pastillas potabilizadoras y tiras reactivas pueden cargarse dentro de sus frascos o cajas; los envases vacíos se limpian solos.\n\n6 filtros de agua forman un Filtro de agua grande inseparable, listo para ranuras de filtro."
+      "text": "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Con 6 filtros se obtiene un filtro grande indivisible para la ranura."
     },
     {
       "key": "guide.title.st_intro",
@@ -92,7 +92,7 @@
     },
     {
       "key": "guide.text.st_2b",
-      "text": "Un paquete sellado vacío se elimina solo; con la ventana abierta, permanece hasta cerrarla.\nEste ajuste solo afecta a los paquetes contenedor, como los de lotería."
+      "text": "Desactiva esta opción para conservar los paquetes vacíos, incluso los sellados, al retirar o usar el último artículo."
     },
     {
       "key": "guide.title.st_opt_h",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Armas y munición (28)"
+      "text": "11. Armas y munición (35)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -384,15 +384,15 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Armas y munición (1/6)"
+      "text": "11. Armas y munición (1/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Armas y munición (2/6)"
+      "text": "11. Armas y munición (2/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Armas y munición (3/6)"
+      "text": "11. Armas y munición (3/7)"
     },
     {
       "key": "guide.text.mix_mag_10mm",
@@ -412,15 +412,19 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Armas y munición (4/6)"
+      "text": "11. Armas y munición (4/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p5_img",
-      "text": "11. Armas y munición (5/6)"
+      "text": "11. Armas y munición (5/7)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p6_img",
-      "text": "11. Armas y munición (6/6)"
+      "text": "11. Armas y munición (6/7)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p7_img",
+      "text": "11. Armas y munición (7/7)"
     }
   ]
 }

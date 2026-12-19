@@ -1,5 +1,7 @@
 # 匠作工坊 · 交接
 
+2026-12-18 · **0.2.14 已准备，未上传 Steam**。第十二批、海明威扩容、四规格鲜肉和九语图鉴见[更新日志](更新日志.txt)及[回归用例](回归用例.md)。正式 Build 27316719 离线检查通过，实机和 F8 待验。
+
 2026-12-16 · **0.2.13 已准备，未上传 Steam**。[候选包](../publish/ArtisanWorkshop/prepared/0.2.13/)对应工作区 3c2154e、原版 Build 27316719、候选尾号 36D5AF92A73249AF。发布输入干净，218 个运行文件、ZIP、离线权限、原版锚点均通过。先备份存档，用同一候选完成[实机记录](../publish/ArtisanWorkshop/prepared/0.2.13/acceptance.md)及 F8 扫描，上传前按[发布流程](../tools/workshop/README.md)复核。
 
 2026-12-16 · 同步 ArtisanWorkshop main 从 1f5b120 到 99c98b1 的 8 个源码文件。按 packaging.tsv 的 wine_bottle 行从贴图目录导入 8 张 64×80 图，普通包与密封包沿用 ModEntry.SetInventorySprite 计算 4×5 外形，仍为 12 瓶，内部 6×8。化学制剂机联装奥克莫吸优先竖放，见[维护清单](机器投料维护清单.md#化学制剂机出料)。[本地测试构建](dist/wine-chem/ArtisanWorkshop/)通过发布输入、原版锚点、图片一致性和离线矩形排布检查，未实机，未更新发布候选。

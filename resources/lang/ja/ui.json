@@ -55,6 +55,18 @@
       "text": "この密封パックから取り出せる中身はありません。"
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "取り出せません：{0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "MOD未読み込み"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "復元に失敗"
+    },
+    {
       "key": "mod_name",
       "text": "匠作工房"
     },

@@ -164,7 +164,7 @@ foreach ($line in [IO.File]::ReadLines((Join-Path $modRoot 'resources\packaging.
     $f = $line.Split([char]9)
     if ($f[4] -ne 'active') { continue }
     $key = if ($f[8]) { $f[8] } else { $f[9] }
-    $grid = ($f.Length -gt 13 -and $f[13]) -or ($f.Length -gt 14 -and $f[14])
+    $grid = $f.Length -gt 13 -and $f[13]
     $catalogRecipes.Add($key, @{
         Id = $f[1]; Count = [int]$f[5]; Grid = $grid
         Capacity = [int]$f[6] * [int]$f[7]
@@ -190,6 +190,8 @@ $familyHints = @{
     internal_springs = @('特殊配件', 'Special parts')
 }
 $groupIcons = @{
+    shotgun = Van '远程武器/“壁垒”双动式霰弹枪.png'
+    heavy_handmade_pistol = Van '远程武器/“铁铸10”手枪.png'
     kitchen_cleaver = Van '近战武器/切肉刀.png'
     tazer = Van '安保装备/电击枪.png'
     glass_cullet = Van '基础材料/碎玻璃料.png'
@@ -266,10 +268,14 @@ function Render-CatalogImage([object[]]$entries, [string]$outFile) {
             foreach ($icon in $row.Icons) {
                 $left = if ($group -or $entry.Hint) { 100 - $icon.W / 2 } else { 166 - $icon.W }
                 Draw-Sprite $g $icon.Path $left $top $icon.Scale
-                if (!$recipe.Grid) { Draw-CornerBadge $g ($left+$icon.W) ($top+$icon.H) ('x'+$recipe.Count) $false }
+                if (!$recipe.Grid -and !$group) { Draw-CornerBadge $g ($left+$icon.W) ($top+$icon.H) ('x'+$recipe.Count) $false }
                 $top += $icon.H + 12
             }
-            if ($group) { Draw-InputBrace $g $cy ($row.Stack / 2 + 4) }
+            if ($group) {
+                Draw-InputBrace $g $cy ($row.Stack / 2 + 4)
+                # One count for both choices together.
+                if (!$recipe.Grid) { Draw-CornerBadge $g 222 ($cy-16) ('x'+$recipe.Count) $false }
+            }
             if ($entry.Hint) {
                 # The label stays selectable by locale. Store its anchor in source pixels.
                 $hints += @{ Id=$entry.Hint; X=228; Y=$cy }
@@ -436,7 +442,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 28
+        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 35
         Items = @(
             (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')),
             (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png')),
@@ -465,7 +471,14 @@ $catalogCategories = @(
             (E (Van '安保装备/25毫米榴弹.png') (ModTex 'grenade_ammo_pack.png')),
             (E (Van '安保装备/25毫米榴弹（穿甲）.png') (ModTex 'grenade_ammo_p_pack.png')),
             (E (Van '安保装备/25毫米榴弹（低致命）.png') (ModTex 'grenade_ammo_nl_pack.png')),
-            (E (Van '安保装备/25毫米榴弹（高爆空炸）.png') (ModTex 'grenade_ammo_s_pack.png'))
+            (E (Van '安保装备/25毫米榴弹（高爆空炸）.png') (ModTex 'grenade_ammo_s_pack.png')),
+            (E (Van '杂项/闪光弹.png') (ModTex 'flashbang_grenade_pack.png')),
+            (E (Van '杂项/烟雾弹.png') (ModTex 'smoke_grenade_pack.png')),
+            (E (Van '远程武器/“解放者”3D打印手枪.png') (ModTex 'printed_gun_pack.png')),
+            (E (Van '远程武器/哨兵3型。.png') (ModTex 'glock_receiver_pack.png')),
+            (E (Van '远程武器/“和平使者”重型冲锋枪.png') (ModTex 'smg_pack.png')),
+            (E (Van '远程武器/兰斯维尔左轮手枪.png') (ModTex 'revolver_pack.png')),
+            (E (Van '远程武器/“巢火”紧凑型手枪.png') (ModTex 'handmade_pistol_pack.png'))
         )
     }
 )
@@ -578,26 +591,26 @@ function Build-BookJson([string]$lang) {
     if ($isZh) {
         $p1 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h1' '获取与操作' 70 11.0 16),
-            (New-Body 'qs_b1' "杰克逊首次上门时会带来一台打包机；错过后打包机将在杰克逊的商店随机刷新。`n`n把散货放进左侧「投料」，凑足一批后点中间「打包」，再从右侧「成品」取走。包装可整件出售、拆开取货，材料整包还能直接拖到目标物品上逐件使用。`n`n用右侧页签切换章节，底部箭头在本章内翻页；各类开关与硬核模式见「设置」章。" 90 128 8.6),
+            (New-Body 'qs_b1' "杰克逊首次上门时会带来一台打包机。错过后，打包机会在他的商店随机刷新。`n`n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」后，固定件数的密封包也能从一件开始装。`n`n整包可出售或打开取货。材料包可拖到适用目标上逐件使用。点右侧页签切章，点下方箭头翻页。" 90 128 8.6),
             (New-Figure 'qs_fig' 'aw_quick_start_flow' 224 253 136)
         )
         $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h2' '固定件数与混装' 72 11.0 16),
             (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。`n`n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、普通矿石、垃圾和金属锭每包 12 件。" 94 114 8.6),
-            (New-Heading 'qs_h3' '容器投料与合成' 216 11.0 16),
-            (New-Body 'qs_b3' "净水药片和水质检测试纸无需倒出，直接连原版药片瓶或试剂盒一起投入即可，取空的原包装会自动清理。`n`n6 个普通滤水器可打包合成为一件不可拆分的大型滤水器，直接装进滤水器槽使用。" 238 112 8.6)
+            (New-Heading 'qs_h3' '扩容、投料与合成' 216 11.0 16),
+            (New-Body 'qs_b3' "普通机也能扩容。把一份 3D 打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行，最多加五行。只想打包时，请直接放进「投料」。`n`n净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。6 个普通滤水器可合成不可拆分的大型滤水器，直接装入滤水槽。" 238 112 8.6)
         )
     } else {
         $p1 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h1' 'Getting & Using the Machine' 70 10.5 16),
-            (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit; if missed, it restocks randomly at his shop.`n`nLoad loose goods into Input on the left, press Pack once a batch is ready, and take finished packs from Output on the right. Packs can be sold whole, opened for loose items, or dragged onto targets to use materials one at a time.`n`nUse the right tabs to switch chapters and bottom arrows to turn pages." 90 130 8.0),
+            (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, check his shop for restocks.`n`nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, one item can start a fixed-count sealed pack.`n`nSell packs whole, open them or drag material packs onto compatible targets. Use the tabs for chapters and arrows for pages." 90 130 8.0),
             (New-Figure 'qs_fig' 'aw_quick_start_flow' 226 253 134)
         )
         $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h2' 'Fixed & Mixed Packing' 72 10.5 16),
             (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.`n`nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, common ore, junk or metal ingots." 94 116 8.0),
-            (New-Heading 'qs_h3' 'Container Input & Crafting' 218 10.5 16),
-            (New-Body 'qs_b3' "Water purification tablets and water testing strips can be loaded inside their vanilla vials or test kits; emptied source containers are cleared automatically.`n`nSix standard water filters combine into one non-splittable Large Water Filter that fits directly into filter slots." 240 112 8.0)
+            (New-Heading 'qs_h3' 'Expansion, Input & Crafting' 218 10.5 16),
+            (New-Body 'qs_b3' "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.`n`nLoad water tablets or test strips in their containers. Empties are removed. Six filters make one indivisible Large Water Filter that fits a filter slot." 240 112 8.0)
         )
     }
     $pages += [ordered]@{ template='quickstart'; guideChapter='quickstart'; guideRole='chapter'; elements=$p1 }
@@ -611,7 +624,7 @@ function Build-BookJson([string]$lang) {
             (New-Heading 'st_1' '· 双击包装（默认打开包装）' 123 9.3 14),
             (New-Body 'st_1b' "默认双击打开密封包，可逐件取放；右键「激活」取出一件，「卸载」取出全部物品。`n选择「拆开包装」后，双击即可全部取出。库存放不下的物品会留在包内，腾出空位后可继续取出。" 139 54 8.2),
             (New-Heading 'st_2' '· 取空后销毁包装（默认开启）' 198 9.3 14),
-            (New-Body 'st_2b' "密封包取空后会自动清理；窗口打开时会保留到关窗。`n此设置仅影响彩票包等普通容器包装。" 214 32 8.2)
+            (New-Body 'st_2b' "关闭后，取出或用完最后一件物品时会保留空包装，密封包也可以补货再用。" 214 32 8.2)
         )
         $s1b = @(New-HeaderElements $hdrText '打包形式') + @(
             (New-Heading 'st_opt_h' '优化项' 72 9.4 16 '#853737'),
@@ -640,7 +653,7 @@ function Build-BookJson([string]$lang) {
             (New-Heading 'st_1' '· Double-Click a Pack (Default: Open Pack)' 125 8.9 14),
             (New-Body 'st_1b' "By default, double-click a sealed pack to take out or add items. Activate takes out one item; Unload takes out all.`nSelect Unpack to take out all items on double-click. Items that do not fit in your inventory stay inside; free up space to take out the rest." 141 62 7.6),
             (New-Heading 'st_2' '· Discard Empty Packs (On)' 208 8.9 14),
-            (New-Body 'st_2b' "Empty sealed packs are removed automatically. If the window is open, they remain until it closes.`nThis setting only affects container packs, such as lottery ticket packs." 224 34 7.6)
+            (New-Body 'st_2b' "Turn off to keep empty packs, including sealed ones, after taking or using the last item. Refill them later." 224 34 7.6)
         )
         $s1b = @(New-HeaderElements $hdrText 'Packing Modes') + @(
             (New-Heading 'st_opt_h' 'Performance Options' 72 8.9 16 '#853737'),
@@ -680,7 +693,7 @@ function Build-BookJson([string]$lang) {
         @('sec_water',      $(if($isZh){'8. 净水用品（5）'}else{'8. Water Supplies (5)'})),
         @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（23）'}else{'9. Medical (23)'})),
         @('sec_industrial', $(if($isZh){'10. 工业材料（17）'}else{'10. Industrial Materials (17)'})),
-        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（28）'}else{'11. Weapons & Ammunition (28)'}))
+        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（35）'}else{'11. Weapons & Ammunition (35)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {

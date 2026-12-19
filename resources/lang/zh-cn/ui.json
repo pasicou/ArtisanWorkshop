@@ -55,6 +55,18 @@
       "text": "这个密封包没有可恢复的内货。"
     },
     {
+      "key": "tooltip_sealed_kept",
+      "text": "无法取出：{0}"
+    },
+    {
+      "key": "tooltip_sealed_kept_missing",
+      "text": "模组未加载"
+    },
+    {
+      "key": "tooltip_sealed_kept_failed",
+      "text": "还原出错"
+    },
+    {
       "key": "mod_name",
       "text": "匠作工坊"
     },
