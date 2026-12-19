@@ -125,7 +125,10 @@ namespace ArtisanWorkshop
                         int count = cost <= 0 ? 0 : Math.Min(entry.Quantity, free / cost);
                         if (count > 0)
                         {
-                            result.AddEntry(entry.Copy(count));
+                            // Its places were in the donor's window.
+                            var moved = entry.Copy(count);
+                            moved.Positions = null;
+                            result.AddEntry(moved);
                             free -= cost * count;
                         }
                         if (count < entry.Quantity) remaining.AddEntry(entry.Copy(entry.Quantity - count));

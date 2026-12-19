@@ -21,6 +21,7 @@ namespace ArtisanWorkshop
         private const int InventoryRows = 10;
         private const int MaxHopperPullRounds = 32;
         private const double NightSolverBudgetMs = 50.0;
+        private const double PageSearchBudgetMs = 30.0;
         private static readonly ConditionalWeakTable<GameItem, GameSlotInventory> ManualSlots =
             new ConditionalWeakTable<GameItem, GameSlotInventory>();
         private static GameItem suppressedValidateMachine;
@@ -136,14 +137,15 @@ namespace ArtisanWorkshop
             private static (string Id, string Atlas, string Sprite) GetSpec(GameItem item) =>
                 (item.identifier, item.spriteAtlasPath, item.spritePath);
 
-            internal IEnumerable<GridPacking.Placement[]> FindFull(PackagingRecipe recipe)
+            internal IEnumerable<GridPacking.Placement[]> FindFull(PackagingRecipe recipe, int[] available = null)
             {
+                available = available ?? Available;
                 int capacity = recipe.Width * recipe.Height;
                 for (int kind = 0; kind < groups.Length; kind++)
                 {
                     ShapeGroup group = groups[kind];
                     int count = capacity / group.Area;
-                    if (capacity % group.Area != 0 || Available[kind] < count) continue;
+                    if (capacity % group.Area != 0 || available[kind] < count) continue;
 
                     string[] keys = { group.Key };
                     int[] needed = { count };
@@ -179,6 +181,57 @@ namespace ArtisanWorkshop
                     yield return mapped;
                     yield break;
                 }
+            }
+
+            // The layout of a pack of several pages (the capacity test setting): the first page as found, each
+            // further one from what the pages before it leave, side by side as the pack's window shows them
+            // (PackPages.Arrange). Null when the stock does not give every page: such a pack waits, as a
+            // pack counted by items does.
+            internal GridPacking.Placement[] FillPages(PackagingRecipe recipe, GridPacking.Placement[] first, int pages)
+            {
+                var (columns, _) = PackPages.Arrange(recipe, pages, out _);
+                var left = (int[])Available.Clone();
+                var layout = new List<GridPacking.Placement>(first.Length * pages);
+                long started = Stopwatch.GetTimestamp();
+                GridPacking.Placement[] page = first;
+                for (int index = 0; ; index++)
+                {
+                    int x = index % columns * recipe.Width, y = index / columns * recipe.Height;
+                    foreach (GridPacking.Placement placement in page)
+                    {
+                        left[placement.Kind]--;
+                        layout.Add(new GridPacking.Placement(placement.Kind, placement.X + x, placement.Y + y,
+                            placement.Orientation, placement.Flipped));
+                    }
+                    if (index + 1 == pages) return layout.ToArray();
+                    page = NextPage(recipe, page, left, started);
+                    if (page == null) return null;
+                }
+            }
+
+            private GridPacking.Placement[] NextPage(PackagingRecipe recipe, GridPacking.Placement[] previous, int[] left,
+                long started)
+            {
+                // The same page again while the stock lasts.
+                var needed = new int[left.Length];
+                foreach (GridPacking.Placement placement in previous) needed[placement.Kind]++;
+                bool again = true;
+                for (int kind = 0; kind < left.Length; kind++) again &= needed[kind] <= left[kind];
+                if (again) return previous;
+                if (sameSpec) return FirstFound(FindFull(recipe, left), started);
+                if (Templates != null) return Templates.FindBest(left);
+                return Solver == null ? null : FirstFound(Solver.FindBest(left), started);
+            }
+
+            // The further pages are searched in one go, within this time for all of them.
+            private static GridPacking.Placement[] FirstFound(IEnumerable<GridPacking.Placement[]> search, long started)
+            {
+                foreach (GridPacking.Placement[] step in search)
+                {
+                    if (step != null) return step;
+                    if (Milliseconds(Stopwatch.GetTimestamp() - started) >= PageSearchBudgetMs) return null;
+                }
+                return null;
             }
 
             internal List<BatchEntry> Plan(PackagingRecipe recipe, GameInventory input, GridPacking.Placement[] layout)
@@ -633,6 +686,7 @@ namespace ArtisanWorkshop
                                 break;
                             }
                             if (revision != inputRevision) break;
+                            if (layout != null && pages > 1) layout = stock.FillPages(recipe, layout, pages);
                             batch = layout == null ? null : stock.Plan(recipe, input, layout);
                             if (layout != null && batch == null) break;
                         }
@@ -646,7 +700,7 @@ namespace ArtisanWorkshop
                         if (batch == null) continue;
                         if (!HasPower()) break;
                         long transferStarted = Stopwatch.GetTimestamp();
-                        packed = useSealed ? PackSealedBatch(recipe, batch, pages, ref timing) : PackBatch(recipe, batch, ref timing);
+                        packed = useSealed ? PackSealedBatch(recipe, batch, pages, layout, ref timing) : PackBatch(recipe, batch, ref timing);
                         transferTicks += Stopwatch.GetTimestamp() - transferStarted;
                         if (!packed)
                         {
@@ -792,6 +846,7 @@ namespace ArtisanWorkshop
                                 }
                             }
                             if (revision != inputRevision) break;
+                            if (layout != null && pages > 1) layout = stock.FillPages(recipe, layout, pages);
                             batch = layout == null ? null : stock.Plan(recipe, input, layout);
                             if (layout != null && batch == null) yield break;
                         }
@@ -805,7 +860,7 @@ namespace ArtisanWorkshop
                         if (batch == null) continue;
                         if (!HasPower()) yield break;
                         long transferStarted = Stopwatch.GetTimestamp();
-                        packed = useSealed ? PackSealedBatch(recipe, batch, pages, ref timing) : PackBatch(recipe, batch, ref timing);
+                        packed = useSealed ? PackSealedBatch(recipe, batch, pages, layout, ref timing) : PackBatch(recipe, batch, ref timing);
                         transferTicks += Stopwatch.GetTimestamp() - transferStarted;
                         if (!packed)
                         {
@@ -1016,7 +1071,9 @@ namespace ArtisanWorkshop
         private static int NewPackPages(PackagingRecipe recipe) =>
             PackPages.Fitting(recipe, Options.PackCapacityMultiplier);
 
-        private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, int pages, ref TransferTiming timing)
+        // layout: where the machine planned each item of the batch, in the batch's order, or null.
+        private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, int pages,
+            GridPacking.Placement[] layout, ref TransferTiming timing)
         {
             long createStarted = Stopwatch.GetTimestamp();
             GameItem pack = recipe.CreateForProduction(sealedPack: true);
@@ -1039,7 +1096,11 @@ namespace ArtisanWorkshop
 
                 long captureStarted = Stopwatch.GetTimestamp();
                 SealedPacks.SealedPayload payload;
-                try { payload = SealedPacks.BuildPayloadFromItems(ExtractItems(batch)); }
+                try
+                {
+                    payload = layout == null ? SealedPacks.BuildPayloadFromItems(ExtractItems(batch))
+                        : SealedPacks.BuildPayloadFromLayout(PlanPlaces(batch, layout));
+                }
                 catch (InvalidOperationException error)
                 {
                     Debug.LogWarning("[ArtisanWorkshop] Seal cancelled: " + error.Message);
@@ -1101,6 +1162,19 @@ namespace ArtisanWorkshop
                 published = GraphUtils.TryAcceptAll(output, pack) == 0;
             timing.OutputTicks += Stopwatch.GetTimestamp() - start;
             return published;
+        }
+
+        private static List<(GameItem Item, GridShape Place)> PlanPlaces(List<BatchEntry> batch, GridPacking.Placement[] layout)
+        {
+            var places = new List<(GameItem Item, GridShape Place)>(batch.Count);
+            for (int index = 0; index < batch.Count; index++)
+            {
+                GameItem item = batch[index].Item;
+                GridPacking.Placement placement = layout[index];
+                places.Add((item, new GridShapeBuilder(item.modifiedShape)
+                    .SetTransform(placement.X, placement.Y, placement.Flipped, placement.Orientation)));
+            }
+            return places;
         }
 
         private static List<GameItem> ExtractItems(List<BatchEntry> batch)
