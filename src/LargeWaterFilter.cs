@@ -49,7 +49,8 @@ namespace ArtisanWorkshop
                 filter.SetGameItemType("LUXURY_ITEM");
                 filter.SetValue(350L * 9);
                 DurabilityHelper.InitItemWithDurability(filter, MaxDurability);
-                filter.onCycleEndSlotItemFunc = (item, _, _) => DurabilityHelper.ChangeDurability(item, 50 * 9);
+                filter.onCycleEndSlotItemFunc = (item, _, _) =>
+                    DurabilityHelper.ChangeDurability(item, 50 * 9 * SealedPacks.Pages(item));
             }
             else
             {
@@ -111,23 +112,47 @@ namespace ArtisanWorkshop
         internal static void TakeOver(GameItem product, IReadOnlyList<GameItem> inputs)
         {
             if (product == null || inputs == null || inputs.Count == 0) return;
+            // A product is worth and lasts by the items that went into it: the machine makes it of several
+            // times its recipe's items at a capacity multiplier, and an old pack held any number of them.
+            int count = inputs.Count;
+            // Six filters or fabrics last as long as nine.
+            int worth = count + count / 2;
             switch (product.identifier)
             {
                 case Id:
+                    product.SetValue(25L * count);
+                    product.ModifyTag("DURABILITY_ZERO_VALUE_TAG", state => state.SetInt(count));
+                    ApplyCombinedDurability(product, inputs, VanillaMaxDurability, worth);
+                    break;
                 case AdvancedId:
-                    ApplyCombinedDurability(product, inputs, VanillaMaxDurability, 9);
+                    product.SetValue(350L * worth);
+                    ApplyCombinedDurability(product, inputs, VanillaMaxDurability, worth);
                     break;
                 case FabricId:
-                    ApplyCombinedDurability(product, inputs, FabricVanillaDurability, 9);
+                    product.SetValue(65L * count);
+                    ApplyCombinedDurability(product, inputs, FabricVanillaDurability, worth);
                     break;
                 case ReedId:
-                    // A pack from an earlier version can hold any number up to 18.
-                    product.SetValue(ReedValue * inputs.Count);
-                    ApplyCombinedDurability(product, inputs, ReedVanillaDurability, ReedWorth(inputs.Count));
+                    product.SetValue(ReedValue * count);
+                    ApplyCombinedDurability(product, inputs, ReedVanillaDurability, ReedWorth(count));
+                    break;
+                case CommonChemicalPack.Id:
+                    product.SetValue(50L * count);
+                    break;
+                case RestrictedChemicalPack.Id:
+                    product.SetValue(100L * count);
                     break;
             }
+            // What stays with the product for later: the self-cleaning filter's recovery, the bottles of
+            // the chemical supplies.
+            SealedPacks.SetPages(product, count / RecipeCount(product.identifier));
             CombinedItemTraits.Apply(product, inputs);
         }
+
+        private static int RecipeCount(string id) =>
+            id == ReedId ? ReedInputCount :
+            id == CommonChemicalPack.Id ? CommonChemicalPack.InputCount :
+            id == RestrictedChemicalPack.Id ? RestrictedChemicalPack.InputCount : InputCount;
 
         internal static void RestoreFabricPricing()
         {

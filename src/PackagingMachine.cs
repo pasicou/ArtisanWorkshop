@@ -639,7 +639,7 @@ namespace ArtisanWorkshop
                         bool useSealed = recipe.ProducesSealedPack;
                         // A recipe that seals has no other output.
                         if (recipe.SupportsSealed && !useSealed) continue;
-                        int pages = useSealed ? NewPackPages(recipe) : 1;
+                        int pages = NewPackPages(recipe, useSealed);
                         if (useSealed && (!fullPack || !recipe.UsesGridPacking))
                         {
                             batch = CollectNewSealedBatch(recipe, candidates, pages, fullPack, sameSpec);
@@ -692,8 +692,8 @@ namespace ArtisanWorkshop
                         }
                         else
                         {
-                            if (recipe.Count > candidates.Count) continue;
-                            batch = CollectBatch(recipe, candidates);
+                            if (recipe.Count * pages > candidates.Count) continue;
+                            batch = CollectBatch(recipe, candidates, recipe.Count * pages);
                         }
 
                         layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
@@ -802,7 +802,7 @@ namespace ArtisanWorkshop
                         bool useSealed = recipe.ProducesSealedPack;
                         // A recipe that seals has no other output.
                         if (recipe.SupportsSealed && !useSealed) continue;
-                        int pages = useSealed ? NewPackPages(recipe) : 1;
+                        int pages = NewPackPages(recipe, useSealed);
                         if (useSealed && (!fullPack || !recipe.UsesGridPacking))
                         {
                             batch = CollectNewSealedBatch(recipe, candidates, pages, fullPack, sameSpec);
@@ -852,8 +852,8 @@ namespace ArtisanWorkshop
                         }
                         else
                         {
-                            if (recipe.Count > candidates.Count) continue;
-                            batch = CollectBatch(recipe, candidates);
+                            if (recipe.Count * pages > candidates.Count) continue;
+                            batch = CollectBatch(recipe, candidates, recipe.Count * pages);
                         }
 
                         layoutTicks += Stopwatch.GetTimestamp() - selectionStarted;
@@ -933,14 +933,14 @@ namespace ArtisanWorkshop
 
         private static double Milliseconds(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
 
-        private List<BatchEntry> CollectBatch(PackagingRecipe recipe, List<GameItem> candidates)
+        private List<BatchEntry> CollectBatch(PackagingRecipe recipe, List<GameItem> candidates, int count)
         {
-            var batch = new List<BatchEntry>(recipe.Count);
+            var batch = new List<BatchEntry>(count);
             foreach (GameItem item in candidates)
             {
                 if (item.parentInventory != input || !IsPackableItem(recipe, item)) continue;
                 batch.Add(new BatchEntry(item, item.parentInventory, null));
-                if (batch.Count == recipe.Count) return batch;
+                if (batch.Count == count) return batch;
             }
             return null;
         }
@@ -1067,9 +1067,12 @@ namespace ArtisanWorkshop
             return fullPack && batch?.Count != capacity ? null : batch;
         }
 
-        // The pages a new pack from the machine gets: the capacity test setting, as far as its window fits.
-        private static int NewPackPages(PackagingRecipe recipe) =>
-            PackPages.Fitting(recipe, Options.PackCapacityMultiplier);
+        // How many of its recipe a new product of the machine holds, by the capacity test setting: a sealed
+        // pack as far as its window fits, a product that uses up its items in full (it is made of that
+        // many times the items and has no window).
+        private static int NewPackPages(PackagingRecipe recipe, bool sealedPack) =>
+            sealedPack ? PackPages.Fitting(recipe, Options.PackCapacityMultiplier) :
+            recipe.ConsumesInputs ? Options.PackCapacityMultiplier : 1;
 
         // layout: where the machine planned each item of the batch, in the batch's order, or null.
         private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, int pages,
