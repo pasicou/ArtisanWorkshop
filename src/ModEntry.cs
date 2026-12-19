@@ -114,7 +114,6 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("pack printer", PackPrinter.Uninstall);
             WorkshopDiagnostics.Cleanup("pack recycler", PackRecycler.Uninstall);
             WorkshopDiagnostics.Cleanup("pack feed dispenser", PackFeedDispenser.Uninstall);
-            WorkshopDiagnostics.Cleanup("blender diagnostics patches", BlenderDiagnostics.Uninstall);
             WorkshopDiagnostics.Cleanup("pack blender", PackBlender.Uninstall);
             WorkshopDiagnostics.Cleanup("pack compatibility", PackCompatibility.Uninstall);
             WorkshopDiagnostics.Cleanup("pack vending", PackVending.Uninstall);
@@ -236,7 +235,6 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Initialize("pack item use", PackItemUse.Install);
             WorkshopDiagnostics.Initialize("pack compatibility setup", PackCompatibility.Install, reportSuccess: false);
             WorkshopDiagnostics.Initialize("pack blender", PackBlender.Install);
-            WorkshopDiagnostics.Initialize("blender diagnostics patches", BlenderDiagnostics.Install);
             WorkshopDiagnostics.Initialize("pack feed dispenser", PackFeedDispenser.Install);
             WorkshopDiagnostics.Initialize("pack furnace", PackFurnace.Install);
             WorkshopDiagnostics.Initialize("pack printer", PackPrinter.Install);
