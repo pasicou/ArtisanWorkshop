@@ -109,7 +109,7 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled) yield break;
             if ((selectedId == null || selectedId == CoffeeOption) && DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id))
                 yield return new WorkshopRecipe(CoffeeOption, CoffeeRecipe.Name, CoffeeRecipe.Volume, false,
-                    CoffeeStatus, controls => controls.ProduceCoffee(), CoffeeRecipe.Ratio);
+                    CoffeeStatus, controls => controls.ProduceCoffee(), CoffeeRecipe.Amounts);
 
             if ((selectedId == null || selectedId == LethalZyanideSingleOption) && DirectoryMaster.Has<GameItem>(ZyanideItemId))
                 yield return new WorkshopRecipe(LethalZyanideSingleOption, LethalZyanideName(), LethalZyanideVolume, true,
@@ -211,11 +211,11 @@ namespace ArtisanWorkshop
             // The status line's text for the machine's input.
             internal readonly Func<GameItem, string> Status;
             internal readonly Action<Controls> Produce;
-            // Shown after the volume in the recipe list.
-            internal readonly string Note;
+            // The line on what it takes, when one volume does not say it.
+            internal readonly string Needs;
 
             internal WorkshopRecipe(string id, string name, long volume, bool requiresDry,
-                Func<GameItem, string> status, Action<Controls> produce, string note = null)
+                Func<GameItem, string> status, Action<Controls> produce, string needs = null)
             {
                 Id = id;
                 Name = name;
@@ -223,7 +223,7 @@ namespace ArtisanWorkshop
                 RequiresDry = requiresDry;
                 Status = status;
                 Produce = produce;
-                Note = note;
+                Needs = needs;
             }
         }
 
@@ -381,10 +381,9 @@ namespace ArtisanWorkshop
                     foreach (var recipe in recipes)
                     {
                         builder.AddButton(recipe.Name, () => SelectRecipe(recipe.Id));
-                        string label = LocHelper.GetLocalizedMechanic("mech_chem_required_volume",
+                        string label = recipe.Needs ?? LocHelper.GetLocalizedMechanic("mech_chem_required_volume",
                             (recipe.Volume / 1000d).ToString("F2"));
                         if (recipe.RequiresDry) label += " · " + LocHelper.GetLocalizedMechanic("mech_chem_no_wet");
-                        if (recipe.Note != null) label += " · " + recipe.Note;
                         builder.AddLabel(label);
                     }
                     builder.End();

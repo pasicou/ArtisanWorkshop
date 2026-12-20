@@ -13,6 +13,12 @@ namespace ArtisanWorkshop
     {
         internal const string PayloadTag = ModEntry.Id + "_sealed_payload";
         private const string ItemCountTag = ModEntry.Id + "_sealed_count";
+        // On a pack the machine would ship (PackFill.Ready or Full) and on every product that consumes its
+        // inputs (their factories set it), for hopper filters that read tags.
+        internal const string FullTag = ModEntry.Id + "_pack_full";
+        // How many of its recipe's boxes a pack holds (PackPages). Written once, by the machine, and
+        // only above one: a pack without it holds what its recipe says now.
+        private const string PagesTag = ModEntry.Id + "_capacity_multiplier";
         internal const string SealedSuffix = "_sealed";
         private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
         private const string PatchId = ModEntry.Id + ".sealed_packs";
@@ -395,6 +401,39 @@ namespace ArtisanWorkshop
             pack.mayActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
             pack.canActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
             pack.onActivateSlotItemFunc = (item, _, __) => TakeOneFromPack(item);
+            // The save keeps the picture and the tag; a pack saved before they existed gets them here.
+            pack.onLoaded += FollowFillOnLoad;
+        }
+
+        internal static int Pages(GameItem pack) => Math.Max(1, pack.ReadTagInt(PagesTag));
+
+        // What the pack holds: items for a count recipe, cells for a grid recipe.
+        internal static int Capacity(GameItem pack, PackagingRecipe recipe) => recipe.SealedCapacity * Pages(pack);
+
+        internal static void SetPages(GameItem pack, int pages)
+        {
+            if (pages <= 1) return;
+            pack.ModifyTag(PagesTag, tag => tag.Enable().SetInt(pages), skipValidate: true);
+            pack.SyncModifiedState();
+        }
+
+        private static void FollowFillOnLoad(GameItem pack)
+        {
+            if (!TryGetPayload(pack, out var payload)) return;
+            FollowFill(pack, payload);
+            pack.SyncModifiedState();
+        }
+
+        // The pack's picture and full tag follow how full its record is. A record too old to say leaves both.
+        private static void FollowFill(GameItem pack, SealedPayload payload)
+        {
+            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
+            if (recipe == null || !TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false)) return;
+            // The same size as the full picture (checked by the build), so the pack keeps its shape.
+            string picture = recipe.PictureAt(used, Capacity(pack, recipe));
+            if (picture != null && picture != pack.spritePath) pack.SetSprite(ModEntry.Id, picture);
+            if (recipe.FillAt(used, Capacity(pack, recipe)) >= PackFill.Ready) pack.EnableTag(FullTag, skipValidate: true);
+            else pack.DisableTag(FullTag, skipValidate: true);
         }
 
         internal static bool IsRegisteredSealedId(string id) =>
@@ -505,6 +544,7 @@ namespace ArtisanWorkshop
         private static string EncodeForWriting(SealedPayload payload)
         {
             payload.ForgetDerived();
+            foreach (SealedEntry entry in payload.Entries) entry.DropSurplusPositions();
             payload.Version = CurrentVersion;
             return EncodePayload(payload);
         }
@@ -535,6 +575,7 @@ namespace ArtisanWorkshop
             else pack.DisableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             if (!SaveManager.IsDecoding && payload.TotalItemCount() > 0)
                 PackagingRecipe.FollowSealedContents(pack, payload);
+            FollowFill(pack, payload);
             pack.SyncModifiedState();
             if (!PayloadCache.TryGetValue(pack, out var cached))
             {
@@ -606,15 +647,18 @@ namespace ArtisanWorkshop
         }
 
         // kept: records of units that could not be restored, written back as they are.
+        // placed: the items lie in the pack's window; says which of them have their place written.
         internal static SealedPayload BuildPayloadFromItems(IEnumerable<GameItem> items,
-            IEnumerable<SealedEntry> kept = null)
+            IEnumerable<SealedEntry> kept = null, Func<GameItem, bool> placed = null)
         {
             var payload = new SealedPayload();
             var merge = new SealedEntryMerge(payload);
             foreach (GameItem item in items)
             {
                 if (item == null) continue;
-                merge.Add(CaptureEntry(item, 1));
+                var entry = CaptureEntry(item, 1);
+                if (placed != null && placed(item)) entry.SetPosition(item.modifiedShape);
+                merge.Add(entry);
             }
             if (kept == null) return payload;
             // Unchanged and unmerged: comparing records can need the item's factory, which is missing.
@@ -630,6 +674,37 @@ namespace ArtisanWorkshop
                 }
             }
             foreach (SealedEntry entry in order) payload.AddEntry(entry.Copy(units[entry]));
+            return payload;
+        }
+
+        // The record of a batch the machine has laid out: every item turned and placed as planned, in the
+        // order the pack's window writes them, so that looking into the pack leaves its record as it is.
+        internal static SealedPayload BuildPayloadFromLayout(List<(GameItem Item, GridShape Place)> plan)
+        {
+            plan.Sort((first, second) =>
+            {
+                int row = first.Place.minY.CompareTo(second.Place.minY);
+                return row != 0 ? row : first.Place.minX.CompareTo(second.Place.minX);
+            });
+            var payload = new SealedPayload();
+            var merge = new SealedEntryMerge(payload);
+            foreach (var (item, place) in plan)
+            {
+                GridShape own = item.modifiedShape;
+                SealedEntry entry;
+                // Read as it will lie. The item itself is left alone: the seal may still be called off.
+                item.modifiedShape = place;
+                try
+                {
+                    entry = CaptureEntry(item, 1);
+                }
+                finally
+                {
+                    item.modifiedShape = own;
+                }
+                entry.SetPosition(place);
+                merge.Add(entry);
+            }
             return payload;
         }
 
@@ -1292,8 +1367,7 @@ namespace ArtisanWorkshop
 
         private static void AddDestination(List<GraphNodeStorage> destinations, GraphNodeStorage candidate, GameItem pack)
         {
-            if (candidate == null || ReferenceEquals(candidate, pack) ||
-                (candidate is GameInventory inventory && PackagingMachine.IsPackingInput(inventory))) return;
+            if (candidate == null || ReferenceEquals(candidate, pack)) return;
             if (!destinations.Contains(candidate)) destinations.Add(candidate);
         }
 
@@ -1302,15 +1376,14 @@ namespace ArtisanWorkshop
             foreach (GraphNodeStorage destination in destinations)
             {
                 SlotMarker slot = destination.TryFindOneValidInventorySlot(item);
-                if (slot?.targetItem != null && slot.inventory != null && !PackagingMachine.IsPackingInput(slot.inventory))
+                if (slot?.targetItem != null && slot.inventory != null)
                 {
                     if (slot.inventory is GameGridInventory grid)
                         slot = FindEmptyWithdrawalSlot(grid, item, grid.inventoryShape.width, grid.inventoryShape.height);
                     else if (slot.inventory is GameGridScrollableInventory scrollable)
                         slot = FindEmptyWithdrawalSlot(scrollable, item, scrollable.width, scrollable.height);
                 }
-                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null ||
-                    PackagingMachine.IsPackingInput(slot.inventory))
+                if (!PackagingMachine.CanMoveWholeItem(slot, item) || slot.inventory == null || slot.itemGridShape == null)
                     continue;
                 int count = item.unitCount;
                 if (slot.TryAcceptOnce(count) == count && ReferenceEquals(item.parentInventory, slot.inventory))
@@ -2673,7 +2746,7 @@ namespace ArtisanWorkshop
             var recipe = PackagingRecipe.FindByOutputId(item.identifier);
             if (recipe != null && TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false))
             {
-                int capacity = recipe.SealedCapacity;
+                int capacity = Capacity(item, recipe);
                 int each = 0;
                 foreach (var entry in payload.Entries)
                 {

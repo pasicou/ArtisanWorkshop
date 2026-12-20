@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。应用后立即生效。"
+      "text": "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。合成滤水器、韧棉织物包和一捆芦苇滤芯改按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。"
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。"
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "包装容量倍率"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "打包机新做的包装能装配方容量的几倍。已有包装不变。窗口放不下的包装按能放下的最大倍率。立即生效。"
     }
   ]
 }

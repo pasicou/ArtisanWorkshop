@@ -94,7 +94,7 @@ def inventory():
     # These use native factories or paper registration, not VisitItemFactories.
     guide = json.loads((BOOKS_DIR / "zh-cn/workshop_guide.json").read_text(encoding="utf-8-sig"))
     guide_id = re.search(r'const string Id = "(\w+)";', code("WorkshopGuide"))
-    if not guide_id or 'Loc.Get("item_large_alcohol_bottle_name"' not in code("CommonChemicalPack"):
+    if not guide_id or 'Loc.Get("item_large_alcohol_bottle_name"' not in code("ChemicalSupplies"):
         raise ValueError("手册或酒精瓶入口有变化，请核对清单映射")
     items[guide_id[1]] = Item(SPECIAL, guide["item"]["name"])
     items["variant:large_alcohol_bottle"] = Item(SPECIAL, STRINGS["item_large_alcohol_bottle_name"][1]["zh-cn"])

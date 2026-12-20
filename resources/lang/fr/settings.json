@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins. S’applique immédiatement."
+      "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins. Les filtres combinés, ballots de tissu et bottes de filtres en roseau sont estimés selon le nombre d’objets que vaut leur durabilité (9 pour 6, 8 pour 7 filtres en roseau). S’applique immédiatement."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Maintenez Alt gauche au survol d'un contenant pour calculer et afficher sa valeur estimée. Relâchez ou quittez l'objet pour actualiser ensuite. Les devis d'échange restent normaux. Effet immédiat."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Multiplicateur de capacité des colis"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "Les nouveaux colis de la machine d'emballage contiennent ce multiple de la capacité de leur recette. Les colis existants gardent la leur. Un colis dont la fenêtre ne tiendrait pas à l'écran reçoit le plus grand multiplicateur qui tient. Effet immédiat."
     }
   ]
 }

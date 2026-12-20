@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace ArtisanWorkshop
 {
@@ -60,9 +61,22 @@ namespace ArtisanWorkshop
             bool special = item.IsTag("MOD_SPECIAL_TAG");
             if ((magazine ? 1 : 0) + (rail ? 1 : 0) + (stock ? 1 : 0) + (special ? 1 : 0) != 1)
                 return null;
-            return FindByOutputId(magazine ? ModEntry.Id + "_gun_magazine_case" :
-                rail ? ModEntry.Id + "_gun_rail_case" :
-                stock ? StockBarrelCase : ModEntry.Id + "_gun_special_case");
+            return FindByOutputId(magazine ? MagazineCase : rail ? RailCase : stock ? StockBarrelCase : SpecialCase);
+        }
+
+        private const string MagazineCase = ModEntry.Id + "_gun_magazine_case";
+        private const string RailCase = ModEntry.Id + "_gun_rail_case";
+        private const string SpecialCase = ModEntry.Id + "_gun_special_case";
+
+        // The recipes that also take items by their tags (DynamicAttachmentCase): where an item without
+        // a recipe of its own may lie. Which of them it is cannot be told from the item's ID.
+        internal static IEnumerable<PackagingRecipe> TagMatchedRecipes()
+        {
+            foreach (string id in new[] { MagazineCase, RailCase, StockBarrelCase, SpecialCase })
+            {
+                PackagingRecipe recipe = FindByOutputId(id);
+                if (recipe != null) yield return recipe;
+            }
         }
 
         private bool MatchesRequirements(GameItem item)

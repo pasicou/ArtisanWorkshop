@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Beim Verkauf gefüllter Werkstattpakete an der Theke steigt der Preis um 5 %. Wirkt sofort."
+      "text": "Beim Verkauf gefüllter Werkstattpakete an der Theke steigt der Preis um 5 %. Kombinierte Filter, Stoffbündel und Schilffilterbündel werden nach der Stückzahl bewertet, der ihre Haltbarkeit entspricht (9 für 6, 8 für 7 Schilffilter). Wirkt sofort."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Halte beim Überfahren eines Behälters Links-Alt gedrückt, um den geschätzten Wert zu berechnen und anzuzeigen. Handelsangebote werden weiterhin normal angezeigt. Sofort wirksam."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Paket-Kapazitätsfaktor"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "Neue Pakete aus der Verpackungsmaschine fassen dieses Vielfache ihrer Rezeptkapazität. Vorhandene Pakete behalten ihre. Passt das Fenster eines Pakets nicht auf den Bildschirm, gilt der größte Faktor, der passt. Gilt sofort."
     }
   ]
 }

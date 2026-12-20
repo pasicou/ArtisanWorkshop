@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
@@ -58,6 +59,7 @@ namespace ArtisanWorkshop
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
             ModHook.OnPlaceInventorInventoryItemLate += JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate += PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate += PackCompatibility.AddPremiumTooltip;
             ModHook.OnCreateTooltipLate += PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate += SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate += PackVending.AddTooltip;
@@ -84,6 +86,7 @@ namespace ArtisanWorkshop
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate -= PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate -= PackCompatibility.AddPremiumTooltip;
             ModHook.OnCreateTooltipLate -= PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate -= SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
@@ -122,6 +125,7 @@ namespace ArtisanWorkshop
             WorkshopDiagnostics.Cleanup("pack vending", PackVending.Uninstall);
             WorkshopDiagnostics.Cleanup("pack market requests", PackMarketRequests.Uninstall);
             WorkshopDiagnostics.Cleanup("pack item use", PackItemUse.Uninstall);
+            WorkshopDiagnostics.Cleanup("chemical supplies", ChemicalSupplies.Uninstall);
             WorkshopDiagnostics.Cleanup("slag recipe", SlagRecipe.Uninstall);
             WorkshopDiagnostics.Cleanup("contraceptive recipe", ContraceptiveRecipe.Uninstall);
             WorkshopDiagnostics.Cleanup("workshop chem finisher", PackedChemFinisher.Uninstall);
@@ -337,10 +341,14 @@ namespace ArtisanWorkshop
             });
         }
 
+        // The item pictures the game loaded from this mod's Textures/Items, by file name.
+        internal static Dictionary<string, Sprite> Sprites =>
+            ModLoader.Mods.Find(loaded => loaded.Manifest.ID == Id)?.Sprites;
+
         internal static void SetInventorySprite(GameItem item, string spriteKey)
         {
-            var mod = ModLoader.Mods.Find(loaded => loaded.Manifest.ID == Id);
-            if (mod == null || !mod.Sprites.TryGetValue(spriteKey, out var sprite))
+            var sprites = Sprites;
+            if (sprites == null || !sprites.TryGetValue(spriteKey, out var sprite))
             {
                 Debug.LogWarning("[ArtisanWorkshop] Missing inventory sprite: " + spriteKey);
                 return;

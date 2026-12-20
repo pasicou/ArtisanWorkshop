@@ -63,6 +63,10 @@
       "text": "无法取出：{0}"
     },
     {
+      "key": "tooltip_packing_premium_gain",
+      "text": "因整包溢价，售价会增加 {0}"
+    },
+    {
       "key": "tooltip_sealed_kept_missing",
       "text": "模组未加载"
     },
@@ -159,8 +163,8 @@
       "text": "{0}（整包 ×{1}）"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}∶{1} = 5∶3"
+      "key": "ui_coffee_amounts",
+      "text": "所需体积：{0}125毫升+{1}75毫升"
     },
     {
       "key": "ui_coffee_missing",

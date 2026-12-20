@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Aumenta em 5% o preço cotado ao vender pacotes da Oficina com itens para clientes do balcão. Entra em vigor ao aplicar."
+      "text": "Aumenta em 5% o preço cotado ao vender pacotes da Oficina com itens para clientes do balcão. Filtros combinados, fardos de tecido e feixes de filtros de junco são cotados pelo número de itens a que sua durabilidade equivale (9 por 6, 8 por 7 filtros de junco). Entra em vigor ao aplicar."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Ao passar o cursor sobre um contêiner, segure Alt esquerdo (tecla de dica avançada do jogo base) para calcular e mostrar o valor estimado. Ao soltar ou afastar o mouse, a próxima visualização recalcula. Os preços de negociação continuam aparecendo normalmente. Entra em vigor ao aplicar."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Multiplicador de capacidade dos pacotes"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "Os novos pacotes da Empacotadora comportam esse múltiplo da capacidade da receita. Os pacotes existentes mantêm a sua. Se a janela de um pacote não couber na tela, usa-se o maior multiplicador que caiba. Entra em vigor imediatamente."
     }
   ]
 }

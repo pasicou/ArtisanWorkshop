@@ -63,6 +63,10 @@
       "text": "Cannot be taken out: {0}"
     },
     {
+      "key": "tooltip_packing_premium_gain",
+      "text": "The counter premium adds {0} to the sell price"
+    },
+    {
       "key": "tooltip_sealed_kept_missing",
       "text": "mod not loaded"
     },
@@ -159,8 +163,8 @@
       "text": "{0} (Pack of {1})"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}:{1} = 5:3"
+      "key": "ui_coffee_amounts",
+      "text": "Required Volume: {0} 125 ml + {1} 75 ml"
     },
     {
       "key": "ui_coffee_missing",

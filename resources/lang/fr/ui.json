@@ -63,6 +63,10 @@
       "text": "Impossible à sortir : {0}"
     },
     {
+      "key": "tooltip_packing_premium_gain",
+      "text": "La prime au comptoir ajoute {0} au prix de vente"
+    },
+    {
       "key": "tooltip_sealed_kept_missing",
       "text": "mod non chargé"
     },
@@ -159,8 +163,8 @@
       "text": "{0} (Lot de {1})"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}:{1} = 5:3"
+      "key": "ui_coffee_amounts",
+      "text": "Volume requis : {0} 125 ml + {1} 75 ml"
     },
     {
       "key": "ui_coffee_missing",
