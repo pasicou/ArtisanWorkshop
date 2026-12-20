@@ -34,7 +34,7 @@ namespace ArtisanWorkshop
             pack.canActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.mayActivateSlotItemFunc = (item, _, __) => CanUnpack(item);
             pack.onActivateSlotItemFunc = (item, _, __) =>
-                ConfirmOrUnpack(item, () => ChemicalSupplies.Unpack(item, InputId, InputCount));
+                ConfirmOrUnpack(item, () => ChemicalSupplies.Unpack(item, InputId, InputCount * SealedPacks.Pages(item), InputCount));
             return pack;
         }
 

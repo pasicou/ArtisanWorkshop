@@ -1597,6 +1597,26 @@ STRINGS = {
         "ru": "Удерживайте левый Alt при наведении на контейнер, чтобы рассчитать и показать оценку. Торговые цены отображаются как обычно. Действует сразу.",
         "es": "Mantén pulsado Alt izquierdo al pasar sobre un contenedor para calcular y mostrar su valor estimado. Los precios de negociación se muestran con normalidad. Aplica de inmediato.",
     }),
+    "settings_pack_capacity_label": ("settings", {
+        "zh-cn": "包装容量倍率",
+        "en-us": "Pack Capacity Multiplier",
+        "fr": "Multiplicateur de capacité des colis",
+        "de": "Paket-Kapazitätsfaktor",
+        "ja": "パック容量倍率",
+        "pl": "Mnożnik pojemności paczek",
+        "ru": "Множитель вместимости упаковок",
+        "es": "Multiplicador de capacidad de paquetes",
+    }),
+    "settings_pack_capacity_tip": ("settings", {
+        "zh-cn": "打包机新做的包装能装配方容量的几倍。已有包装不变。窗口放不下的包装按能放下的最大倍率。立即生效。",
+        "en-us": "New packs from the Packaging Machine hold this many times their recipe's capacity. Existing packs keep theirs. A pack whose window would not fit the screen gets the largest multiplier that fits. Applies immediately.",
+        "fr": "Les nouveaux colis de la machine d'emballage contiennent ce multiple de la capacité de leur recette. Les colis existants gardent la leur. Un colis dont la fenêtre ne tiendrait pas à l'écran reçoit le plus grand multiplicateur qui tient. Effet immédiat.",
+        "de": "Neue Pakete aus der Verpackungsmaschine fassen dieses Vielfache ihrer Rezeptkapazität. Vorhandene Pakete behalten ihre. Passt das Fenster eines Pakets nicht auf den Bildschirm, gilt der größte Faktor, der passt. Gilt sofort.",
+        "ja": "梱包機で新しく作るパックの容量をレシピの何倍にするか。既存のパックは変わりません。ウィンドウが画面に収まらない場合は、収まる最大の倍率になります。即時反映。",
+        "pl": "Nowe paczki z maszyny pakującej mieszczą tyle razy więcej, niż przewiduje receptura. Istniejące paczki zachowują swoją pojemność. Jeśli okno paczki nie zmieści się na ekranie, użyty zostanie największy mnożnik, który się mieści. Działa od razu.",
+        "ru": "Новые упаковки из упаковочной машины вмещают во столько раз больше, чем по рецепту. Существующие упаковки не меняются. Если окно упаковки не помещается на экране, берётся наибольший множитель, который помещается. Действует сразу.",
+        "es": "Los paquetes nuevos de la empaquetadora admiten esta cantidad de veces la capacidad de su receta. Los paquetes existentes conservan la suya. Si la ventana de un paquete no cabe en la pantalla, se usa el mayor multiplicador que quepa. Efecto inmediato.",
+    }),
 }
 
 # Official-aligned pack names for all 70 active recipes in packaging.tsv

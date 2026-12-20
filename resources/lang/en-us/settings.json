@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Hold Left Alt (the game's advanced tooltip key) while hovering over a container to calculate and show its estimated value. Release the key or move off the item to refresh it next time. Barter quotes still show normally. Changes apply immediately."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Pack Capacity Multiplier"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "New packs from the Packaging Machine hold this many times their recipe's capacity. Existing packs keep theirs. A pack whose window would not fit the screen gets the largest multiplier that fits. Applies immediately."
     }
   ]
 }

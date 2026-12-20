@@ -80,13 +80,14 @@ namespace ArtisanWorkshop
             return false;
         }
 
-        internal static void Unpack(GameItem pack, string nativeId, int count)
+        // count: the game's packs this pack is made of. perBottle: how many of them fill one large bottle.
+        internal static void Unpack(GameItem pack, string nativeId, int count, int perBottle)
         {
             if (!RestrictedChemicalPack.CanUnpack(pack)) return;
             List<GameItem> outputs = OpenNative(nativeId, count, pack.parentInventory);
             // The game's packs could not be opened here: the player gets them back to open by hand.
             if (outputs == null) outputs = NativePacks(nativeId, count);
-            else MergeIntoLargeBottles(outputs, count);
+            else MergeIntoLargeBottles(outputs, perBottle);
 
             bool placed = false;
             try
@@ -149,35 +150,50 @@ namespace ArtisanWorkshop
             return packs;
         }
 
-        // Replaces the small bottles of one kind by the workshop's large bottle, when all of them together
-        // fill it exactly. Other outputs stay: another mod's items, a bottle the workshop has no large one
-        // for, and bottles whose number a mod has changed.
-        private static void MergeIntoLargeBottles(List<GameItem> outputs, int packs)
+        // Replaces the small bottles of one kind by the workshop's large bottles, when they fill a whole
+        // number of them exactly, each from as many of the game's packs as it stands for. Other outputs
+        // stay: another mod's items, a bottle the workshop has no large one for, and bottles whose number
+        // a mod has changed.
+        private static void MergeIntoLargeBottles(List<GameItem> outputs, int packsPerBottle)
         {
             foreach (var kind in LargeBottles)
             {
                 List<GameItem> small = outputs.FindAll(item => item.identifier == kind.Key && Holds(item, kind.Value.Liquid));
-                if (small.Count == 0 || small.Count % packs != 0 || !DirectoryMaster.Has<GameItem>(kind.Value.LargeId)) continue;
-                GameItem large = DirectoryMaster.Item(kind.Value.LargeId);
+                if (small.Count == 0 || !DirectoryMaster.Has<GameItem>(kind.Value.LargeId)) continue;
+                long capacity = 0;
+                foreach (GameItem bottle in small) capacity += WaterHelper.GetTotalCapacity(bottle);
+                var large = new List<GameItem>();
                 bool filled = false;
                 try
                 {
-                    long capacity = 0;
-                    foreach (GameItem bottle in small) capacity += WaterHelper.GetTotalCapacity(bottle);
-                    if (large == null || capacity <= 0 || capacity != WaterHelper.GetTotalCapacity(large)) continue;
-                    // One bottle of each pack stands for the pack.
-                    var candidates = new List<GameItem>(packs);
-                    for (int pack = 0; pack < packs; pack++) candidates.Add(small[pack * (small.Count / packs)]);
-                    Fill(large, PickByPurity(candidates));
-                    if (kind.Key == "mini_bottle")
-                        large.name = Loc.Get("item_large_alcohol_bottle_name", "一大瓶酒精", "Large Alcohol Bottle");
+                    GameItem first = DirectoryMaster.Item(kind.Value.LargeId);
+                    if (first == null) continue;
+                    large.Add(first);
+                    int largeCapacity = WaterHelper.GetTotalCapacity(first);
+                    if (largeCapacity <= 0 || capacity % largeCapacity != 0) continue;
+                    int bottles = (int)(capacity / largeCapacity);
+                    // The small bottles one large bottle stands for, in the order the packs were opened.
+                    int each = small.Count / bottles;
+                    if (small.Count % bottles != 0 || each % packsPerBottle != 0) continue;
+                    for (int index = 0; index < bottles; index++)
+                    {
+                        if (index > 0) large.Add(DirectoryMaster.Item(kind.Value.LargeId));
+                        // One bottle of each pack stands for the pack.
+                        var candidates = new List<GameItem>(packsPerBottle);
+                        for (int pack = 0; pack < packsPerBottle; pack++)
+                            candidates.Add(small[index * each + pack * (each / packsPerBottle)]);
+                        Fill(large[index], PickByPurity(candidates));
+                        if (kind.Key == "mini_bottle")
+                            large[index].name = Loc.Get("item_large_alcohol_bottle_name", "一大瓶酒精", "Large Alcohol Bottle");
+                    }
                     filled = true;
                 }
                 finally
                 {
-                    if (!filled) Discard(large);
+                    if (!filled)
+                        foreach (GameItem bottle in large) Discard(bottle);
                 }
-                outputs.Insert(outputs.IndexOf(small[0]), large);
+                outputs.InsertRange(outputs.IndexOf(small[0]), large);
                 foreach (GameItem bottle in small)
                 {
                     outputs.Remove(bottle);

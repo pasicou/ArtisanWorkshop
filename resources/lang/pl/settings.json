@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Przytrzymaj lewy Alt nad pojemnikiem, aby obliczyć i wyświetlić jego wartość. Wyceny podczas handlu działają normalnie. Działa natychmiast."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Mnożnik pojemności paczek"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "Nowe paczki z maszyny pakującej mieszczą tyle razy więcej, niż przewiduje receptura. Istniejące paczki zachowują swoją pojemność. Jeśli okno paczki nie zmieści się na ekranie, użyty zostanie największy mnożnik, który się mieści. Działa od razu."
     }
   ]
 }
