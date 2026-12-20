@@ -184,7 +184,8 @@ namespace ArtisanWorkshop
             loose = packs = 0;
             string id = request.requiredItem;
             var packIds = PackIdsFor(id);
-            if (packIds.Count == 0) return null;
+            // Most requests are for items no pack in the store can hold.
+            if (!owned.Exists(item => item?.identifier != null && packIds.Contains(item.identifier))) return null;
             foreach (GameItem item in owned)
                 if (request.CanThisItemFillRequest(item)) loose++;
             int missing = request.requiredItemCount - loose;
@@ -213,12 +214,14 @@ namespace ArtisanWorkshop
             SealedPacks.IsLoaded(entry) && entry.RestoreFailure == null &&
             !entry.HasTag("ITEM_BEHIND_LOCK_TAG") && !entry.HasTag("LOCKED_CONTAINER_TAG");
 
-        // The sealed packs whose recipe takes the item, so the only ones that can hold it. A recipe
-        // that takes items by their tags has to add its packs here.
+        // The sealed packs whose recipe takes the item, so the only ones that can hold it. An item no
+        // recipe names (another mod's gun part) may lie in any of the packs that take items by their tags.
         private static HashSet<string> PackIdsFor(string id)
         {
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            foreach (PackagingRecipe recipe in PackagingRecipe.InputRecipes(id))
+            IEnumerable<PackagingRecipe> recipes = PackagingRecipe.InputRecipes(id);
+            if (PackagingRecipe.InputRecipes(id).Count == 0) recipes = PackagingRecipe.TagMatchedRecipes();
+            foreach (PackagingRecipe recipe in recipes)
                 if (recipe.SealedOutputId != null) ids.Add(recipe.SealedOutputId);
             return ids;
         }

@@ -163,8 +163,8 @@
       "text": "{0}（整包 ×{1}）"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}∶{1} = 5∶3"
+      "key": "ui_coffee_amounts",
+      "text": "所需体积：{0}125毫升+{1}75毫升"
     },
     {
       "key": "ui_coffee_missing",

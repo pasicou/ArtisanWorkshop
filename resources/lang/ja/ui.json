@@ -163,8 +163,8 @@
       "text": "{0}（{1}個パック）"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}：{1} = 5：3"
+      "key": "ui_coffee_amounts",
+      "text": "必要な量：{0}125ml+{1}75ml"
     },
     {
       "key": "ui_coffee_missing",

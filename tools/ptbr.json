@@ -39,7 +39,7 @@
   "ui_workshop_craft": "Fabricar",
   "ui_workshop_recipe": "Receita da Oficina",
   "ui_chem_pack_recipe_name": "{0} (pacote ×{1})",
-  "ui_coffee_ratio": "{0}:{1} = 5:3",
+  "ui_coffee_amounts": "Volume necessário: {0} 125 ml + {1} 75 ml",
   "ui_coffee_missing": "{0} ({1})",
   "ui_lethal_suffix": " (Letal)",
   "ui_grade_absolute_pure": "Pureza Absoluta",

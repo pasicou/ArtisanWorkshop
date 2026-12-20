@@ -163,8 +163,8 @@
       "text": "{0} (Pack of {1})"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}:{1} = 5:3"
+      "key": "ui_coffee_amounts",
+      "text": "Required Volume: {0} 125 ml + {1} 75 ml"
     },
     {
       "key": "ui_coffee_missing",

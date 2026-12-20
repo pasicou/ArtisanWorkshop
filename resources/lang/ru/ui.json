@@ -163,8 +163,8 @@
       "text": "{0} (упаковка x{1})"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}:{1} = 5:3"
+      "key": "ui_coffee_amounts",
+      "text": "Требуемый объём: {0} 125 мл + {1} 75 мл"
     },
     {
       "key": "ui_coffee_missing",
