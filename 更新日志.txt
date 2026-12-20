@@ -1,31 +1,27 @@
-[h2]0.2.14[/h2]
+[h2]0.2.15[/h2]
 [list]
-[*]新增 5 种枪械包装，每包可装 4 支枪。装包前请先卸下所有配件。
-[*]子午线防震大型枪械箱可混装“和平使者”和“壁垒”，自制帆布手枪袋可混装“巢火”和“铁铸10”。
-[*]“解放者”卡头袋、子午线防震手枪箱和复古皮革手枪箱分别只收“解放者”、哨兵3型和兰斯维尔左轮手枪。
-[*]新增闪光弹帆布袋和烟雾弹帆布袋，每袋可装 8 枚同种手榴弹。
-[*]条装海明威香烟从每条 8 包增加到 10 包。旧包装保留原有数量，可以补装。
-[*]芦苇滤芯从每捆 18 个改为 7 个合成一件滤材，装入净水设备即可使用，合成后无法拆开。7 个全新滤芯合成后有 8 个的耐久。
-[*]旧存档中的芦苇滤芯捆会在读档或每天早晨按实际数量转换。想保留散装滤芯，请在更新前拆包。
-[*]韧棉织物包和芦苇滤芯捆会保留原料中的液体。只有全部原料都能食用时，成品才可食用，热量按原料相加。
-[*]真空塑封鲜肉现在也能装“一口食物”和“一小口食物”，可与两种规格的生肉混装。
-[*]密封包会继承所有内货共有的物品类型。例如，包内每件物品都是食物时，整包也会被识别为食物。
-[*]打开鲜肉、鱼片等混装包时，优先按物品的实际形状排列，减少不必要的空行。
-[*]更新桶装荧光果和佐餐酒盒的贴图。
+[*]新增 7 种包装与合成物品：箱装努特加（8 件）、箱装短柄斧（4 件）、外科手术工具箱（4 件）、“永恒”焕活精华沙龙装（4 件）、“本源”费洛蒙香水沙龙装（4 件）、“同步”神经活性香水沙龙装（4 件），以及 6 合 1 不可拆分的「海德拉科技便携净水器」（耐久提升 15%，沿用原版净水与耗电规则）。
+[*]更新南丁格尔软膏罐与专业医疗用品（普通）的贴图，九语图鉴扩充至 44 页。
+[*]弹药与弹头扩容至每包 16 件：包括 10 毫米弹药（3 种）、22 SR 弹药（3 种）、12 号霰弹（3 种）以及 4 种 25 毫米弹头；25 毫米榴弹成品维持每箱 8 枚。旧档中的原有弹药包可直接补装至 16 件。
+[*]新增 22 款包装的余量差分贴图（随包内剩余量切换显示，红/蓝血袋支持 6 帧变化）；满包与不可拆分的合成物品新增满包标签（artisan_workshop_pack_full），可配合按标签过滤料斗使用。
+[*]新增「包装容量倍率」设置（1、2、4、9、16 倍），支持多页打开并记忆包内物品位置；倍率同样适用于不可拆分的合成物品。
+[*]兼容原版压缩材料：废金属压块、垃圾压块、电子元件托盘、原版螺丝盒、线缆卷轴和打印耗材卷轴可直接填入对应包装或投入打包机，原版压缩工具也可直接对工坊包装使用。
+[*]配件匣支持按分类自动接纳其他模组的枪械配件；市场委托现可从密封包与四种配件匣中按差额取货。
+[*]合成物品（滤水器、滤材包、海德拉便携净水器与专业化学用品）统一继承原料的进价、热度、违禁品、食用与液体等标签，耐久加成售价统一归入「整包柜台溢价」开关。
+[*]专业化学用品改为沿用原版拆包并保留其他模组追加的产物；在打包机「投料」区卸载包装时物品留在机器内；扩容材料攒满后继续拖入机身会直接进入投料区。
+[*]增强模组兼容性与补丁健壮性：包内缺失模组的物品不再丢失且可安全保留，桶装水与储水罐多滤芯依次生效，并优化了游戏内手册说明与风味文本框架。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Added five firearm packs. Each holds up to four guns. Remove all attachments before packing.
-[*]The large Meridian case can mix Meridian SMGs and shotguns. The handmade canvas bag can mix both models of handmade pistol.
-[*]The Liberator bag, Meridian pistol case and vintage leather case each accept only their matching firearm — the Liberator, the Meridian pistol and the Lancewell revolver, respectively.
-[*]Added separate canvas bags for flashbangs and smoke grenades. Each holds up to eight grenades of one kind.
-[*]Hemingway cigarette cartons now hold 10 packs instead of 8. You can top up existing cartons without losing their contents.
-[*]Seven Hydroreed Filters now combine into a single filter ready for use in water purifiers. It cannot be unpacked. Seven new filters give you the durability of eight.
-[*]Old packs of up to 18 Hydroreed Filters convert on load or each morning based on the number inside. Unpack them before updating if you want to keep individual filters.
-[*]Kotton Fabric and Hydroreed Filter bundles retain the liquids in their ingredients. A bundle is edible only if every ingredient is edible, and their calories add up.
-[*]Vacuum-packed meat now accepts morsels and small morsels alongside both sizes of raw meat.
-[*]Sealed packs inherit item types shared by everything inside. For example, a pack containing only food also counts as food.
-[*]Mixed packs such as meat and fish fillets now use item shapes to arrange their contents when opened, reducing unnecessary extra rows.
-[*]Updated the artwork for the berry barrel and table wine box.
+[*]Added 7 new packs and combined items: Nudka Crate (8), Hatchet Crate (4), Surgical Tool Case (4), ETERNAL Rejuvenation Serum Salon Set (4), L'ESSENCE Pheromone Perfume Salon Set (4), SYNC Neuroactive Perfume Salon Set (4), and the ununpackable HydraTech Portable Water Purifier (combines 6 micro purifiers with +15% durability, keeping native purification and charge rules).
+[*]Updated the artwork for Nightingale Salve and Common Medical Supplies, and expanded the 9-language illustrated guide to 44 pages.
+[*]Increased pack capacity to 16 for 10mm rounds (3 types), 22 SR rounds (3 types), 12-gauge shells (3 types), and all 4 types of 25mm warheads (finished 25mm grenades remain 8 per crate). Existing packs from older saves can be topped up to 16.
+[*]Added fill-level texture variants for 22 packs (updating dynamically as items are added or removed, including 6-frame red/blue blood bag packs) and a full-pack tag (artisan_workshop_pack_full) for tag-filtering hoppers.
+[*]Added a Pack Capacity Multiplier setting (1x, 2x, 4x, 9x, 16x) with multi-page pack windows and saved item positions; the multiplier also scales combined items.
+[*]Added native compacted-material compatibility: compacted blocks, spools, and trays can fill matching packs or feed the Packaging Machine, and native compactors can work directly on Workshop packs.
+[*]Attachment cases now auto-match compatible gun mods from other mods by category, and market requests can draw items from sealed packs and attachment cases.
+[*]Unified trait inheritance for combined products (purchase price, heat, contraband, food, liquids, etc.) and moved their durability-bonus pricing under the Full-Pack Counter Premium toggle.
+[*]Pro Chemical Supplies now follow native unpacking and preserve extra outputs added by other mods; unloading a pack inside the Packaging Machine input keeps items in the machine; surplus expansion materials drop into input once maxed.
+[*]Improved mod compatibility and patch resilience: items from unloaded mods stay safely preserved inside packs, multi-slot water containers filter sequentially across slots, and in-game guide text and flavor-text support were refined.
 [/list]
