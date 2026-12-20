@@ -180,7 +180,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_drinks",
-      "text": "4. Напитки (13)"
+      "text": "4. Напитки (14)"
     },
     {
       "key": "guide.text.toc_lbl_sec_produce",
@@ -192,15 +192,15 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Хозтовары (10)"
+      "text": "7. Хозтовары (13)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
-      "text": "8. Очистка воды (5)"
+      "text": "8. Очистка воды (6)"
     },
     {
       "key": "guide.text.toc_lbl_sec_medical",
-      "text": "9. Медицина (23)"
+      "text": "9. Медицина (24)"
     },
     {
       "key": "guide.text.toc_lbl_sec_industrial",
@@ -208,7 +208,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_weapons",
-      "text": "11. Оружие и боеприпасы (35)"
+      "text": "11. Оружие и боеприпасы (36)"
     },
     {
       "key": "guide.title.orig_txt",
@@ -332,11 +332,15 @@
     },
     {
       "key": "guide.title.aw_sec_household_p1_img",
-      "text": "7. Хозтовары (1/2)"
+      "text": "7. Хозтовары (1/3)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
-      "text": "7. Хозтовары (2/2)"
+      "text": "7. Хозтовары (2/3)"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p3_img",
+      "text": "7. Хозтовары (3/3)"
     },
     {
       "key": "guide.text.mix_blank_keycard",
@@ -344,7 +348,11 @@
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",
-      "text": "8. Очистка воды"
+      "text": "8. Очистка воды (1/2)"
+    },
+    {
+      "key": "guide.title.aw_sec_water_p2_img",
+      "text": "8. Очистка воды (2/2)"
     },
     {
       "key": "guide.title.aw_sec_medical_p1_img",
@@ -384,15 +392,15 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p1_img",
-      "text": "11. Оружие и боеприпасы (1/7)"
+      "text": "11. Оружие и боеприпасы (1/8)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p2_img",
-      "text": "11. Оружие и боеприпасы (2/7)"
+      "text": "11. Оружие и боеприпасы (2/8)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p3_img",
-      "text": "11. Оружие и боеприпасы (3/7)"
+      "text": "11. Оружие и боеприпасы (3/8)"
     },
     {
       "key": "guide.text.mix_mag_10mm",
@@ -412,19 +420,23 @@
     },
     {
       "key": "guide.title.aw_sec_weapons_p4_img",
-      "text": "11. Оружие и боеприпасы (4/7)"
+      "text": "11. Оружие и боеприпасы (4/8)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p5_img",
-      "text": "11. Оружие и боеприпасы (5/7)"
+      "text": "11. Оружие и боеприпасы (5/8)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p6_img",
-      "text": "11. Оружие и боеприпасы (6/7)"
+      "text": "11. Оружие и боеприпасы (6/8)"
     },
     {
       "key": "guide.title.aw_sec_weapons_p7_img",
-      "text": "11. Оружие и боеприпасы (7/7)"
+      "text": "11. Оружие и боеприпасы (7/8)"
+    },
+    {
+      "key": "guide.title.aw_sec_weapons_p8_img",
+      "text": "11. Оружие и боеприпасы (8/8)"
     }
   ]
 }

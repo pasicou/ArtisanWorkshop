@@ -71,6 +71,10 @@
       "text": "魚の内臓の山"
     },
     {
+      "key": "pack.artisan_workshop_nudka_pack",
+      "text": "ヌトカの箱"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "PILKのケース"
     },
@@ -85,6 +89,18 @@
     {
       "key": "pack.artisan_workshop_energy_drink_pack",
       "text": "エナジードリンクのケース"
+    },
+    {
+      "key": "pack.artisan_workshop_skincare_cream_pack",
+      "text": "「ETERNAL」若返り美容液 サロンセット"
+    },
+    {
+      "key": "pack.artisan_workshop_pheromone_perfume_pack",
+      "text": "「L’ESSENCE」フェロモン香水 サロンセット"
+    },
+    {
+      "key": "pack.artisan_workshop_neuroactive_perfume_pack",
+      "text": "「SYNC」神経活性香水 サロンセット"
     },
     {
       "key": "pack.artisan_workshop_toilet_paper_pack_v2",
@@ -119,6 +135,10 @@
       "text": "レックスコンドーム箱"
     },
     {
+      "key": "pack.artisan_workshop_hydra_purifier",
+      "text": "HydraTech 携帯浄水器"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "浄水タブレットの大瓶"
     },
@@ -133,6 +153,10 @@
     {
       "key": "pack.artisan_workshop_kotton_fabric_pack",
       "text": "コットン生地の束"
+    },
+    {
+      "key": "pack.artisan_workshop_surgery_tool_pack",
+      "text": "外科手術器具ケース"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -273,6 +297,10 @@
     {
       "key": "pack.artisan_workshop_common_medical_pack",
       "text": "業務用医療用品（一般）"
+    },
+    {
+      "key": "pack.artisan_workshop_hatchet_pack",
+      "text": "手斧の木箱"
     },
     {
       "key": "pack.artisan_workshop_flashbang_grenade_pack",

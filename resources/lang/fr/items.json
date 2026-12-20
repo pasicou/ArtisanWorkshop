@@ -7,6 +7,10 @@
       "text": "Fabriqué avec 6 pièces de koton tissé. Durabilité maximale multipliée par 9. Indémontable."
     },
     {
+      "key": "item_hydra_purifier_desc",
+      "text": "Combine 6 micro-purificateurs HydraTech. Durabilité +15 %. Indissociable."
+    },
+    {
       "key": "item_hydroreed_filter_pack_desc",
       "text": "Assemblé à partir de filtres en hydroseau. 7 filtres durent autant que 8. Indémontable."
     },

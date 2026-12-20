@@ -7,6 +7,10 @@
       "text": "Formado por 6 peças de Tecido Kotton, com durabilidade máxima 9 vezes a do Tecido Kotton. Não pode ser desmontado."
     },
     {
+      "key": "item_hydra_purifier_desc",
+      "text": "Combina 6 micropurificadores HydraTech. Durabilidade +15%. Não pode ser desmontado."
+    },
+    {
       "key": "item_hydroreed_filter_pack_desc",
       "text": "Formado por Filtros de Hydroreed. Cada 7 duram como 8. Não pode ser desmontado."
     },

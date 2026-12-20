@@ -54,7 +54,7 @@ namespace ArtisanWorkshop
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
             OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId ||
-            OutputId == LargeWaterFilter.ReedId;
+            OutputId == LargeWaterFilter.ReedId || OutputId == LargeWaterFilter.HydraId;
         internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
@@ -246,6 +246,9 @@ namespace ArtisanWorkshop
                     if (recipe.OutputId == CommonChemicalPack.Id && (recipe.InputId != CommonChemicalPack.InputId ||
                         (status == "active" && count != CommonChemicalPack.InputCount)))
                         throw new FormatException("Invalid common chemical pack on line " + number);
+                    if (recipe.OutputId == LargeWaterFilter.HydraId && (recipe.InputId != LargeWaterFilter.HydraInputId ||
+                        (status == "active" && count != LargeWaterFilter.InputCount) || alternatives.Length != 0))
+                        throw new FormatException("Invalid HydraTech purifier on line " + number);
                     if (recipe.OutputId == LargeWaterFilter.AdvancedId && (recipe.InputId != LargeWaterFilter.AdvancedInputId ||
                         (status == "active" && count != LargeWaterFilter.InputCount) || alternatives.Length != 0))
                         throw new FormatException("Invalid self-cleaning filter on line " + number);
@@ -400,6 +403,7 @@ namespace ArtisanWorkshop
             if (OutputId == CommonChemicalPack.Id) return CommonChemicalPack.Create();
             if (OutputId == LargeWaterFilter.Id) return LargeWaterFilter.Create();
             if (OutputId == LargeWaterFilter.AdvancedId) return LargeWaterFilter.CreateAdvanced();
+            if (OutputId == LargeWaterFilter.HydraId) return LargeWaterFilter.CreateHydra();
             if (OutputId == LargeWaterFilter.FabricId) return LargeWaterFilter.CreateFabric();
             if (OutputId == LargeWaterFilter.ReedId) return LargeWaterFilter.CreateReed();
             var (window, contents) = DirectoryUtils.CreateInventoryWindow(width, height);

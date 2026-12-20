@@ -20,10 +20,14 @@
 食品	gutter_tilapia_roe	阴沟罗非鱼卵	Gutter Tilapia Roe	active	9	3	3	gutter_tilapia_roe_pack		FOOD	小盒阴沟罗非鱼卵
 食品	graft_tilapia_roe	植皮罗非鱼卵	Graft Tilapia Roe	active	9	3	3	graft_tilapia_roe_pack		FOOD	小盒植皮罗非鱼卵
 食品	fish_scrap	鱼类边角料	Fish Scrap	active	6	4	3	fish_scrap_pack		FOOD	鱼杂堆
+饮品	nudka	努特加	Nudka Crate	active	8	8	8	nudka_pack		ALCOHOL,SUBSTANCE	箱装努特加
 饮品	processed_milk	碳酸代乳	Processed Milk	active	8	8	6	processed_milk_pack	artisan_workshop_processed_milk_pack	PROCESSED_FOOD,BREVAGE,FOOD	箱装碳酸代乳
 饮品	processed_juice	代糖果汁	Processed Juice	active	8	8	6	processed_juice_pack		PROCESSED_FOOD,BREVAGE,FOOD	箱装代糖果汁
 饮品	soda_red	汽水	Soda	active	9	3	6	soda_red_pack		TREAT,BREVAGE,FOOD	箱装汽水
 饮品	energy_drink	能量饮料	Energy Drinks	active	9	3	6	energy_drink_pack		TREAT,BREVAGE,FOOD	箱装能量饮料
+日用品	skincare_cream	“永恒”焕活精华液	ETERNAL Rejuvenation Serum Salon Set	active	4	4	4	skincare_cream_pack		LUXURY_ITEM	“永恒”焕活精华沙龙装
+日用品	pheromone_perfume	“本源”费洛蒙香水	L'ESSENCE Pheromone Perfume Salon Set	active	4	4	4	pheromone_perfume_pack		LUXURY_ITEM	“本源”费洛蒙香水沙龙装
+日用品	neuroactive_perfume	“同步”神经活性香水	SYNC Neuroactive Perfume Salon Set	active	4	4	4	neuroactive_perfume_pack		LUXURY_ITEM	“同步”神经活性香水沙龙装
 日用品	toilet_paper	厕纸	Toilet Paper	active	6	6	4	toilet_paper_pack	artisan_workshop_toilet_paper_pack_v2	HOUSEHOLD_GOOD	大包厕纸
 日用品	paper_towel	一卷纸巾	Paper Towel	active	6	6	6	paper_towel_pack	artisan_workshop_paper_towel_pack	HOUSEHOLD_GOOD	大包纸巾
 日用品	box_tampon	卫生棉条	Tampons	active	6	9	6	box_tampon_pack		HOUSEHOLD_GOOD,LUXURY_ITEM	卫生棉条加量装
@@ -32,10 +36,12 @@
 日用品	packet_red_cigarette	海明威香烟	Hemingway Cigarettes	active	10	10	4	packet_red_cigarette_pack		SUBSTANCE	条装海明威香烟
 日用品	lottery_ticket	彩票	Lottery Tickets	active	10	5	4	lottery_ticket_pack		LOTTERY	十连注彩票
 日用品	pack_condom	一盒瑞克斯避孕套	Box of Rex Condoms	active	8	8	6	pack_condom_pack			盒装瑞克斯避孕套
+净水用品	portable_water_purifier	海德拉科技微型净水器	HydraTech Portable Water Purifier	active	6			hydra_purifier	artisan_workshop_hydra_purifier	HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY,LUXURY_ITEM	海德拉科技便携净水器
 净水用品	water_tablet	净水药片	Water Purification Tablets	active	54	9	6	water_tablet_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶净水药片
 净水用品	water_test_strip	水质检测试纸	Water Testing Strips	active	60	12	10	water_test_strip_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶水质检测试纸
 净水用品	water_filter	滤水器	Large Water Filter	active	6			large_water_filter	artisan_workshop_large_water_filter	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY	大型滤水器
 净水用品	kotton_fabric	韧棉织物	Kotton Fabric Bundle	active	6			kotton_fabric_pack		MATERIAL,FILTER	韧棉织物包
+药品与医疗用品	surgery_tool	外科手术工具套装	Surgical Tool Case	active	4	8	4	surgery_tool_pack		MEDICAL,MEDICAL_TOOL	外科手术工具箱
 药品与医疗用品	caffeine_pill	咖啡因药片	Caffeine Pills	active	8	4	2	caffeine_pack_x8	artisan_workshop_caffeine_pack_v2	MEDICAL,HOUSEHOLD_GOOD	咖啡因片瓶
 药品与医疗用品	salve	南丁格尔软膏	Nightingale Salve	active	6	6	4	salve_pack	artisan_workshop_salve_pack	MEDICAL	南丁格尔软膏罐
 药品与医疗用品	birth_control_pill	避孕药	Birth Control Pills	active	8	4	2	birth_control_pill_pack		MEDICAL	避孕药瓶
@@ -72,6 +78,7 @@
 工业材料	artisan_workshop_yellow_crystal_slag	黄晶炉渣	Yellow Crystal Slag	active	9	3	3	yellow_crystal_slag_pack	artisan_workshop_yellow_crystal_slag_pack	MATERIAL	袋装黄晶炉渣
 工业材料	junk	垃圾	Junk	active	12	6	12	junk_pack		MATERIAL,BASIC_MATERIAL,JUNK	垃圾堆
 药品与医疗用品	common_medical	医疗用品（普通）	Common Medical Supplies	active	4	6	4	common_medical_pack		MEDICAL	专业医疗用品（普通）
+武器与弹药	hatchet	短柄斧	Hatchet Crate	active	4	8	4	hatchet_pack		TOOL,WEAPON,MELEE_WEAPON	箱装短柄斧
 武器与弹药	flashbang_grenade	闪光弹	Flashbang Bag	active	8	4	4	flashbang_grenade_pack		WEAPON,MUNITION	闪光弹帆布袋
 武器与弹药	smoke_grenade	烟雾弹	Smoke Grenade Bag	active	8	4	4	smoke_grenade_pack		WEAPON,MUNITION	烟雾弹帆布袋
 武器与弹药	printed_gun	“解放者”3D打印手枪	Liberator Pouch	active	4	8	6	printed_gun_pack		WEAPON,FIREARM	“解放者”卡头袋
@@ -79,12 +86,12 @@
 武器与弹药	smg	“和平使者”重型冲锋枪	Large Meridian Gun Case	active	4	14	6	smg_pack		WEAPON,FIREARM	子午线防震大型枪械箱	shotgun
 武器与弹药	revolver	兰斯维尔左轮手枪	Vintage Leather Revolver Case	active	4	8	6	revolver_pack		WEAPON,FIREARM	复古皮革手枪箱
 武器与弹药	handmade_pistol	“巢火”紧凑型手枪	Handmade Canvas Pistol Bag	active	4	8	6	handmade_pistol_pack		WEAPON,FIREARM	自制帆布手枪袋	heavy_handmade_pistol
-武器与弹药	heavy_pistol_ammo	10毫米弹药	10mm Rounds	active	9	3	3	heavy_pistol_ammo_pack		AMMUNITION	10毫米弹药箱
-武器与弹药	heavy_pistol_ammo_p	10毫米弹药（穿甲）	10mm Armor-Piercing Rounds	active	9	3	3	heavy_pistol_ammo_p_pack		AMMUNITION	10毫米弹药箱（穿甲）
-武器与弹药	heavy_pistol_ammo_nl	10毫米弹药（非致命）	10mm Non-Lethal Rounds	active	9	3	3	heavy_pistol_ammo_nl_pack		AMMUNITION	10毫米弹药箱（非致命）
-武器与弹药	small_pistol_ammo	22 SR弹药	22 SR Rounds	active	9	3	3	small_pistol_ammo_pack		AMMUNITION	22 SR弹药盒
-武器与弹药	small_pistol_ammo_p	22 SR弹药（穿甲）	22 SR Armor-Piercing Rounds	active	9	3	3	small_pistol_ammo_p_pack		AMMUNITION	22 SR弹药盒（穿甲）
-武器与弹药	small_pistol_ammo_nl	22 SR弹药（非致命）	22 SR Non-Lethal Rounds	active	9	3	3	small_pistol_ammo_nl_pack		AMMUNITION	22 SR弹药盒（非致命）
+武器与弹药	heavy_pistol_ammo	10毫米弹药	10mm Rounds	active	16	4	4	heavy_pistol_ammo_pack		AMMUNITION	10毫米弹药箱
+武器与弹药	heavy_pistol_ammo_p	10毫米弹药（穿甲）	10mm Armor-Piercing Rounds	active	16	4	4	heavy_pistol_ammo_p_pack		AMMUNITION	10毫米弹药箱（穿甲）
+武器与弹药	heavy_pistol_ammo_nl	10毫米弹药（非致命）	10mm Non-Lethal Rounds	active	16	4	4	heavy_pistol_ammo_nl_pack		AMMUNITION	10毫米弹药箱（非致命）
+武器与弹药	small_pistol_ammo	22 SR弹药	22 SR Rounds	active	16	4	4	small_pistol_ammo_pack		AMMUNITION	22 SR弹药盒
+武器与弹药	small_pistol_ammo_p	22 SR弹药（穿甲）	22 SR Armor-Piercing Rounds	active	16	4	4	small_pistol_ammo_p_pack		AMMUNITION	22 SR弹药盒（穿甲）
+武器与弹药	small_pistol_ammo_nl	22 SR弹药（非致命）	22 SR Non-Lethal Rounds	active	16	4	4	small_pistol_ammo_nl_pack		AMMUNITION	22 SR弹药盒（非致命）
 武器与弹药	pipe_weapon	铅管	Lead Pipes	active	8	10	8	pipe_weapon_pack		WEAPON,MELEE_WEAPON,MAKESHIFT,JUNK	一捆水管
 武器与弹药	combat_knife	战斗匕首	Combat Knives	active	8	10	4	combat_knife_pack		WEAPON,MELEE_WEAPON	战斗匕首连鞘
 武器与弹药	combat_machete	战斗砍刀	Combat Machetes	active	6	9	6	combat_machete_pack		WEAPON,MELEE_WEAPON	战斗砍刀连鞘
@@ -133,14 +140,14 @@
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
 暂缓规格	small_eel_fillet	鳗鱼肉片（小）	Small Eel Fillet	deferred						FOOD,LUXURY_ITEM
-武器与弹药	shotgun_ammo	12号霰弹	12 Gauge Shell Box	active	9	3	6	shotgun_ammo_pack		AMMUNITION	12号霰弹箱
-武器与弹药	shotgun_ammo_p	12号霰弹（穿甲）	12 Gauge Shell Box (AP)	active	9	3	6	shotgun_ammo_p_pack		AMMUNITION	12号霰弹箱（穿甲）
-武器与弹药	shotgun_ammo_nl	12号霰弹（非致命）	12 Gauge Shell Box (Non-Lethal)	active	9	3	6	shotgun_ammo_nl_pack		AMMUNITION	12号霰弹箱（非致命）
+武器与弹药	shotgun_ammo	12号霰弹	12 Gauge Shell Box	active	16	4	8	shotgun_ammo_pack		AMMUNITION	12号霰弹箱
+武器与弹药	shotgun_ammo_p	12号霰弹（穿甲）	12 Gauge Shell Box (AP)	active	16	4	8	shotgun_ammo_p_pack		AMMUNITION	12号霰弹箱（穿甲）
+武器与弹药	shotgun_ammo_nl	12号霰弹（非致命）	12 Gauge Shell Box (Non-Lethal)	active	16	4	8	shotgun_ammo_nl_pack		AMMUNITION	12号霰弹箱（非致命）
 武器与弹药	casing_box_25	25毫米弹壳	25 mm Casing Box	active	8	4	6	casing_box_25_pack			25毫米弹壳箱
-武器与弹药	projectile_25	25毫米弹头（高爆）	25 mm Projectile Box (HE)	active	8	4	2	projectile_25_pack			25毫米弹头箱（高爆）
-武器与弹药	projectile_25_ap	25毫米弹头（穿甲）	25 mm Projectile Box (AP)	active	8	4	2	projectile_25_ap_pack			25毫米弹头箱（穿甲）
-武器与弹药	projectile_25_nl	25毫米弹头（低致命）	25 mm Projectile Box (Less-Lethal)	active	8	4	2	projectile_25_nl_pack			25毫米弹头箱（低致命）
-武器与弹药	projectile_25_ab	25毫米弹头（高爆空炸）	25 mm Projectile Box (Airburst)	active	8	4	2	projectile_25_ab_pack			25毫米弹头箱（高爆空炸）
+武器与弹药	projectile_25	25毫米弹头（高爆）	25 mm Projectile Box (HE)	active	16	4	4	projectile_25_pack			25毫米弹头箱（高爆）
+武器与弹药	projectile_25_ap	25毫米弹头（穿甲）	25 mm Projectile Box (AP)	active	16	4	4	projectile_25_ap_pack			25毫米弹头箱（穿甲）
+武器与弹药	projectile_25_nl	25毫米弹头（低致命）	25 mm Projectile Box (Less-Lethal)	active	16	4	4	projectile_25_nl_pack			25毫米弹头箱（低致命）
+武器与弹药	projectile_25_ab	25毫米弹头（高爆空炸）	25 mm Projectile Box (Airburst)	active	16	4	4	projectile_25_ab_pack			25毫米弹头箱（高爆空炸）
 武器与弹药	grenade_ammo	25毫米榴弹	25 mm Grenade Crate	active	8	4	6	grenade_ammo_pack		AMMUNITION	25毫米榴弹箱
 武器与弹药	grenade_ammo_p	25毫米榴弹（穿甲）	25 mm Grenade Crate (AP)	active	8	4	6	grenade_ammo_p_pack		AMMUNITION	25毫米榴弹箱（穿甲）
 武器与弹药	grenade_ammo_nl	25毫米榴弹（低致命）	25 mm Grenade Crate (Less-Lethal)	active	8	4	6	grenade_ammo_nl_pack		AMMUNITION	25毫米榴弹箱（低致命）

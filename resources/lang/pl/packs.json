@@ -71,6 +71,10 @@
       "text": "Sterta odpadków rybnych"
     },
     {
+      "key": "pack.artisan_workshop_nudka_pack",
+      "text": "Skrzynka Nudki"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Skrzynka Pleka"
     },
@@ -85,6 +89,18 @@
     {
       "key": "pack.artisan_workshop_energy_drink_pack",
       "text": "Zgrzewka energetyków"
+    },
+    {
+      "key": "pack.artisan_workshop_skincare_cream_pack",
+      "text": "Zestaw salonowy serum odmładzającego ETERNAL"
+    },
+    {
+      "key": "pack.artisan_workshop_pheromone_perfume_pack",
+      "text": "Zestaw salonowy perfum feromonowych L’ESSENCE"
+    },
+    {
+      "key": "pack.artisan_workshop_neuroactive_perfume_pack",
+      "text": "Zestaw salonowy perfum neuroaktywnych SYNC"
     },
     {
       "key": "pack.artisan_workshop_toilet_paper_pack_v2",
@@ -119,6 +135,10 @@
       "text": "Pudełko prezerwatyw Rex"
     },
     {
+      "key": "pack.artisan_workshop_hydra_purifier",
+      "text": "Przenośny oczyszczacz wody HydraTech"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Duża butelka tabletek do wody"
     },
@@ -133,6 +153,10 @@
     {
       "key": "pack.artisan_workshop_kotton_fabric_pack",
       "text": "Pęk tkaniny z baxełny"
+    },
+    {
+      "key": "pack.artisan_workshop_surgery_tool_pack",
+      "text": "Walizka narzędzi chirurgicznych"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -273,6 +297,10 @@
     {
       "key": "pack.artisan_workshop_common_medical_pack",
       "text": "Profesjonalne środki medyczne (zwykłe)"
+    },
+    {
+      "key": "pack.artisan_workshop_hatchet_pack",
+      "text": "Skrzynia toporków"
     },
     {
       "key": "pack.artisan_workshop_flashbang_grenade_pack",

@@ -320,8 +320,9 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 13
+        Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 14
         Items = @(
+            (E (Van '食品饮品/努特加.png') (ModTex 'nudka_pack.png')),
             (E (Van '食品饮品\代糖果汁.png') (ModTex 'processed_juice_pack.png')),
             (E (Van '食品饮品\碳酸代乳.png') (ModTex 'processed_milk_pack.png')),
             (E (Van '食品饮品\汽水.png')     (ModTex 'soda_red_pack.png')),
@@ -367,8 +368,11 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 10
+        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 13
         Items = @(
+            (E (Van '日用品/“永恒”焕活精华液.png') (ModTex 'skincare_cream_pack.png')),
+            (E (Van '日用品/“本源”费洛蒙香水.png') (ModTex 'pheromone_perfume_pack.png')),
+            (E (Van '日用品/“同步”神经活性香水.png') (ModTex 'neuroactive_perfume_pack.png')),
             (E (Van '日用品\一卷厕纸.png')             (ModTex 'toilet_paper_pack.png')),
             (E (Van '日用品\一卷纸巾.png')         (ModTex 'paper_towel_pack.png')),
             (E (Van '日用品\一盒帕克斯卫生棉条.png')         (ModTex 'box_tampon_pack.png')),
@@ -382,8 +386,9 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 5
+        Slug = 'sec_water'; Zh = '净水用品'; En = 'Water Supplies'; Count = 6
         Items = @(
+            (E (Van '净水用品/海德拉科技微型净水器.png') (ModTex 'hydra_purifier.png')),
             (E (Van '净水用品\净水药片.png')                   (ModTex 'water_tablet_pack.png')),
             (E (Van '净水用品\水质检测试纸（strip_new）.png')  (ModTex 'water_test_strip_pack.png')),
             (E (Van '净水用品\滤水器.png')                     (ModTex 'large_water_filter.png')),
@@ -392,8 +397,9 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 23
+        Slug = 'sec_medical'; Zh = '药品与医疗用品'; En = 'Medical'; Count = 24
         Items = @(
+            (E (Van '设备/外科手术工具套装.png') (ModTex 'surgery_tool_pack.png')),
             (E (Van '药品\咖啡因药片.png')         (ModTex 'caffeine_pack_x8.png')),
             (E (Van '药品\避孕药.png')             (ModTex 'birth_control_pill_pack.png')),
             (E (Van '药品\山奈德片.png')           (ModTex 'zyanide_pill_pack.png')),
@@ -442,8 +448,9 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 35
+        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 36
         Items = @(
+            (E (Van '近战武器/短柄斧.png') (ModTex 'hatchet_pack.png')),
             (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')),
             (E (Van '安保装备\10毫米弹药（穿甲弹）.png') (ModTex 'heavy_pistol_ammo_p_pack.png')),
             (E (Van '安保装备\10毫米弹药（非致命）.png') (ModTex 'heavy_pistol_ammo_nl_pack.png')),
@@ -686,14 +693,14 @@ function Build-BookJson([string]$lang) {
         @('sec_original',   $(if($isZh){'1. 原创物品'}else{'1. Original Items'})),
         @('sec_vanilla',    $(if($isZh){'2. 原版物品配方'}else{'2. Vanilla Item Recipes'})),
         @('sec_food',       $(if($isZh){'3. 食品（17）'}else{'3. Food (17)'})),
-        @('sec_drinks',     $(if($isZh){'4. 饮品（13）'}else{'4. Drinks (13)'})),
+        @('sec_drinks',     $(if($isZh){'4. 饮品（14）'}else{'4. Drinks (14)'})),
         @('sec_produce',    $(if($isZh){'5. 农产品（8）'}else{'5. Produce (8)'})),
         @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（11）'}else{'6. Farming & Brewing (11)'})),
-        @('sec_household',  $(if($isZh){'7. 日用品（10）'}else{'7. Household (10)'})),
-        @('sec_water',      $(if($isZh){'8. 净水用品（5）'}else{'8. Water Supplies (5)'})),
-        @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（23）'}else{'9. Medical (23)'})),
+        @('sec_household',  $(if($isZh){'7. 日用品（13）'}else{'7. Household (13)'})),
+        @('sec_water',      $(if($isZh){'8. 净水用品（6）'}else{'8. Water Supplies (6)'})),
+        @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（24）'}else{'9. Medical (24)'})),
         @('sec_industrial', $(if($isZh){'10. 工业材料（17）'}else{'10. Industrial Materials (17)'})),
-        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（35）'}else{'11. Weapons & Ammunition (35)'}))
+        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（36）'}else{'11. Weapons & Ammunition (36)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {

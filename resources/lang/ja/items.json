@@ -7,6 +7,10 @@
       "text": "コットン生地6枚を合成。最大耐久度は9倍。分解不可。"
     },
     {
+      "key": "item_hydra_purifier_desc",
+      "text": "HydraTech 小型浄水器6個を合成。耐久度が15%増加。分解不可。"
+    },
+    {
       "key": "item_hydroreed_filter_pack_desc",
       "text": "ろ過ハイドロリードを合成。7個につき8個分の耐久度。分解不可。"
     },

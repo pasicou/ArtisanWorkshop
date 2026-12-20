@@ -7,6 +7,10 @@
       "text": "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。"
     },
     {
+      "key": "item_hydra_purifier_desc",
+      "text": "由 6 件海德拉科技微型净水器合成，耐久增加 15%。不可拆分。"
+    },
+    {
       "key": "item_hydroreed_filter_pack_desc",
       "text": "由水培芦苇滤芯合成，每 7 个相当于 8 个的耐久，不可拆分。"
     },

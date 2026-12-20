@@ -71,6 +71,10 @@
       "text": "Кучка рыбных отходов"
     },
     {
+      "key": "pack.artisan_workshop_nudka_pack",
+      "text": "Ящик нудки"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Ящик PILK"
     },
@@ -85,6 +89,18 @@
     {
       "key": "pack.artisan_workshop_energy_drink_pack",
       "text": "Упаковка энергетиков"
+    },
+    {
+      "key": "pack.artisan_workshop_skincare_cream_pack",
+      "text": "Салонный набор омолаживающей сыворотки ETERNAL"
+    },
+    {
+      "key": "pack.artisan_workshop_pheromone_perfume_pack",
+      "text": "Салонный набор духов с феромонами L’ESSENCE"
+    },
+    {
+      "key": "pack.artisan_workshop_neuroactive_perfume_pack",
+      "text": "Салонный набор нейроактивных духов SYNC"
     },
     {
       "key": "pack.artisan_workshop_toilet_paper_pack_v2",
@@ -119,6 +135,10 @@
       "text": "Коробка презервативов Rex"
     },
     {
+      "key": "pack.artisan_workshop_hydra_purifier",
+      "text": "Портативный очиститель воды HydraTech"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Большая банка таблеток для воды"
     },
@@ -133,6 +153,10 @@
     {
       "key": "pack.artisan_workshop_kotton_fabric_pack",
       "text": "Свёрток коттоновой ткани"
+    },
+    {
+      "key": "pack.artisan_workshop_surgery_tool_pack",
+      "text": "Кейс хирургических инструментов"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -273,6 +297,10 @@
     {
       "key": "pack.artisan_workshop_common_medical_pack",
       "text": "Профессиональные медматериалы (обычные)"
+    },
+    {
+      "key": "pack.artisan_workshop_hatchet_pack",
+      "text": "Ящик топориков"
     },
     {
       "key": "pack.artisan_workshop_flashbang_grenade_pack",

@@ -71,6 +71,10 @@
       "text": "Haufen Fischreste"
     },
     {
+      "key": "pack.artisan_workshop_nudka_pack",
+      "text": "Nudka-Kiste"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Kiste Pilk"
     },
@@ -85,6 +89,18 @@
     {
       "key": "pack.artisan_workshop_energy_drink_pack",
       "text": "Kasten Energydrinks"
+    },
+    {
+      "key": "pack.artisan_workshop_skincare_cream_pack",
+      "text": "ETERNAL Verjüngungsserum – Salonset"
+    },
+    {
+      "key": "pack.artisan_workshop_pheromone_perfume_pack",
+      "text": "L’ESSENCE Pheromonparfüm – Salonset"
+    },
+    {
+      "key": "pack.artisan_workshop_neuroactive_perfume_pack",
+      "text": "SYNC Neuroaktives Parfüm – Salonset"
     },
     {
       "key": "pack.artisan_workshop_toilet_paper_pack_v2",
@@ -119,6 +135,10 @@
       "text": "Schachtel Rex-Kondome"
     },
     {
+      "key": "pack.artisan_workshop_hydra_purifier",
+      "text": "Tragbarer Wasserreiniger von HydraTech"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Große Flasche Wasserreinigungstabletten"
     },
@@ -133,6 +153,10 @@
     {
       "key": "pack.artisan_workshop_kotton_fabric_pack",
       "text": "Bündel Kaumwollstoff"
+    },
+    {
+      "key": "pack.artisan_workshop_surgery_tool_pack",
+      "text": "Chirurgiekoffer"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -273,6 +297,10 @@
     {
       "key": "pack.artisan_workshop_common_medical_pack",
       "text": "Profi-Medizinbedarf (regulär)"
+    },
+    {
+      "key": "pack.artisan_workshop_hatchet_pack",
+      "text": "Beilkiste"
     },
     {
       "key": "pack.artisan_workshop_flashbang_grenade_pack",

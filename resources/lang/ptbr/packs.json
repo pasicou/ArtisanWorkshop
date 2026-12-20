@@ -71,6 +71,10 @@
       "text": "Pilha de Restos de Peixe"
     },
     {
+      "key": "pack.artisan_workshop_nudka_pack",
+      "text": "Caixa de Nudka"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "Caixa de Pilk"
     },
@@ -85,6 +89,18 @@
     {
       "key": "pack.artisan_workshop_energy_drink_pack",
       "text": "Caixa de Energético"
+    },
+    {
+      "key": "pack.artisan_workshop_skincare_cream_pack",
+      "text": "Kit de salão de sérum rejuvenescedor ETERNAL"
+    },
+    {
+      "key": "pack.artisan_workshop_pheromone_perfume_pack",
+      "text": "Kit de salão de perfume de feromônios L’ESSENCE"
+    },
+    {
+      "key": "pack.artisan_workshop_neuroactive_perfume_pack",
+      "text": "Kit de salão de perfume neuroativo SYNC"
     },
     {
       "key": "pack.artisan_workshop_toilet_paper_pack_v2",
@@ -119,6 +135,10 @@
       "text": "Caixa de Preservativos REX"
     },
     {
+      "key": "pack.artisan_workshop_hydra_purifier",
+      "text": "Purificador de água portátil HydraTech"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "Frasco Grande de Pastilhas Purificadoras de Água"
     },
@@ -133,6 +153,10 @@
     {
       "key": "pack.artisan_workshop_kotton_fabric_pack",
       "text": "Pacote de Tecido Kotton"
+    },
+    {
+      "key": "pack.artisan_workshop_surgery_tool_pack",
+      "text": "Maleta de instrumentos cirúrgicos"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -273,6 +297,10 @@
     {
       "key": "pack.artisan_workshop_common_medical_pack",
       "text": "Suprimentos Médicos Pro (Comuns)"
+    },
+    {
+      "key": "pack.artisan_workshop_hatchet_pack",
+      "text": "Caixa de machadinhas"
     },
     {
       "key": "pack.artisan_workshop_flashbang_grenade_pack",

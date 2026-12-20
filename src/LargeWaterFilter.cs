@@ -9,6 +9,12 @@ namespace ArtisanWorkshop
         internal const string Id = ModEntry.Id + "_large_water_filter";
         internal const string AdvancedId = ModEntry.Id + "_self_cleaning_filter";
         internal const string AdvancedInputId = "water_filter_adv";
+        internal const string HydraId = ModEntry.Id + "_hydra_purifier";
+        internal const string HydraInputId = "portable_water_purifier";
+        private const int HydraDurability = 300;
+        private const int HydraValue = 325;
+        private const int HydraResidual = 25;
+        private const int HydraPercent = 115;
         internal const string FabricId = ModEntry.Id + "_kotton_fabric_pack";
         internal const string FabricInputId = "kotton_fabric";
         private const int FabricVanillaDurability = 1000;
@@ -72,6 +78,10 @@ namespace ArtisanWorkshop
         {
             switch (item?.identifier)
             {
+                case HydraId:
+                    lasts = HydraPercent;
+                    made = 100;
+                    return true;
                 case Id:
                 case AdvancedId:
                 case FabricId:
@@ -86,6 +96,22 @@ namespace ArtisanWorkshop
                     lasts = made = 1;
                     return false;
             }
+        }
+
+        internal static GameItem CreateHydra()
+        {
+            // Keep the native targeting, purity threshold, charge cost and use callback.
+            GameItem purifier = DirectoryMaster.Item(HydraInputId);
+            ModEntry.SetInventorySprite(purifier, "hydra_purifier");
+            purifier.name = Loc.PackName(HydraId, "海德拉科技便携净水器", "HydraTech Portable Water Purifier");
+            purifier.shortDescription = Loc.Get("item_hydra_purifier_desc",
+                "由 6 件海德拉科技微型净水器合成，耐久增加 15%。不可拆分。",
+                "Combines 6 HydraTech Micro Water Purifiers for 15% more durability. Cannot be unpacked.");
+            purifier.SetValue(HydraValue * InputCount);
+            purifier.EnableTag(SealedPacks.FullTag);
+            DurabilityHelper.InitItemWithDurabilityPricingMode2(purifier,
+                HydraDurability * InputCount * HydraPercent / 100, HydraResidual * InputCount);
+            return purifier;
         }
 
         internal static GameItem CreateFabric()
@@ -142,6 +168,11 @@ namespace ArtisanWorkshop
             int worth = count + count / 2;
             switch (product.identifier)
             {
+                case HydraId:
+                    product.SetValue(HydraValue * count);
+                    product.ModifyTag("DURABILITY_ZERO_VALUE_TAG", state => state.Enable().SetInt(HydraResidual * count));
+                    ApplyCombinedDurability(product, inputs, HydraDurability, HydraPercent, 100);
+                    break;
                 case Id:
                     product.SetValue(25L * count);
                     product.ModifyTag("DURABILITY_ZERO_VALUE_TAG", state => state.SetInt(count));
@@ -198,7 +229,8 @@ namespace ArtisanWorkshop
         }
 
         // The product lasts as long as this many of its items, which wear and genes scale alike.
-        private static void ApplyCombinedDurability(GameItem filter, IReadOnlyList<GameItem> inputs, int vanillaMax, int worth)
+        private static void ApplyCombinedDurability(GameItem filter, IReadOnlyList<GameItem> inputs, int vanillaMax,
+            int worth, int? basis = null)
         {
             long totalMax = 0;
             long totalReal = 0;
@@ -215,7 +247,7 @@ namespace ArtisanWorkshop
             }
 
             if (totalMax <= 0) return;
-            int maxDurability = Math.Max(1, ScaleRounded(totalMax, worth, inputs.Count));
+            int maxDurability = Math.Max(1, ScaleRounded(totalMax, worth, basis ?? inputs.Count));
             int scaledReal = Mathf.Clamp(ScaleRounded(totalReal, maxDurability, totalMax), 0, maxDurability);
             int scaledFake = Mathf.Clamp(ScaleRounded(totalFake, maxDurability, totalMax), 0, maxDurability);
             DurabilityHelper.SetDurability(filter, scaledReal, scaledFake, maxDurability, maxDurability);

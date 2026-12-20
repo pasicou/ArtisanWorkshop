@@ -71,6 +71,10 @@
       "text": "鱼杂堆"
     },
     {
+      "key": "pack.artisan_workshop_nudka_pack",
+      "text": "箱装努特加"
+    },
+    {
       "key": "pack.artisan_workshop_processed_milk_pack",
       "text": "箱装碳酸代乳"
     },
@@ -85,6 +89,18 @@
     {
       "key": "pack.artisan_workshop_energy_drink_pack",
       "text": "箱装能量饮料"
+    },
+    {
+      "key": "pack.artisan_workshop_skincare_cream_pack",
+      "text": "“永恒”焕活精华沙龙装"
+    },
+    {
+      "key": "pack.artisan_workshop_pheromone_perfume_pack",
+      "text": "“本源”费洛蒙香水沙龙装"
+    },
+    {
+      "key": "pack.artisan_workshop_neuroactive_perfume_pack",
+      "text": "“同步”神经活性香水沙龙装"
     },
     {
       "key": "pack.artisan_workshop_toilet_paper_pack_v2",
@@ -119,6 +135,10 @@
       "text": "盒装瑞克斯避孕套"
     },
     {
+      "key": "pack.artisan_workshop_hydra_purifier",
+      "text": "海德拉科技便携净水器"
+    },
+    {
       "key": "pack.artisan_workshop_water_tablet_pack",
       "text": "大瓶净水药片"
     },
@@ -133,6 +153,10 @@
     {
       "key": "pack.artisan_workshop_kotton_fabric_pack",
       "text": "韧棉织物包"
+    },
+    {
+      "key": "pack.artisan_workshop_surgery_tool_pack",
+      "text": "外科手术工具箱"
     },
     {
       "key": "pack.artisan_workshop_caffeine_pack_v2",
@@ -273,6 +297,10 @@
     {
       "key": "pack.artisan_workshop_common_medical_pack",
       "text": "专业医疗用品（普通）"
+    },
+    {
+      "key": "pack.artisan_workshop_hatchet_pack",
+      "text": "箱装短柄斧"
     },
     {
       "key": "pack.artisan_workshop_flashbang_grenade_pack",
