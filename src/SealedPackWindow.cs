@@ -262,7 +262,7 @@ namespace ArtisanWorkshop
             {
                 // The window's own item leaves, so none is restored a second time.
                 List<GameItem> items = PackViewItems(view);
-                if (items.Count > 0) MoveOutOfPackView(view, items.GetRange(items.Count - 1, 1));
+                if (items.Count > 0) MoveOutOfPackView(view, items.GetRange(items.Count - 1, 1), intoStore: true);
                 return;
             }
 
@@ -281,18 +281,27 @@ namespace ArtisanWorkshop
             if (!PackViewInSync(view)) RebuildPackView(view);
             while (view.Pending != null && PackViews.ContainsKey(pack)) FillPackView(view);
             if (!PackViews.ContainsKey(pack) || !PackViewInSync(view)) return;
-            MoveOutOfPackView(view, PackViewItems(view));
+            MoveOutOfPackView(view, PackViewItems(view), intoStore: false);
             AudioManager.Instance?.TryPlayOne(pack.soundContainerOpen, pack.soundActivate);
         }
 
-        // Moves items of the window to where the pack lies and records the rest.
-        private static void MoveOutOfPackView(PackView view, List<GameItem> items)
+        // Moves items of the window to where the pack lies, onto stacks and into containers there as the
+        // game's own Unload does, and records the rest. What finds no room there goes on to the store's
+        // inventories if asked to, or if the place never takes it: a packaging machine's output holds
+        // packs only.
+        private static void MoveOutOfPackView(PackView view, List<GameItem> items, bool intoStore)
         {
+            GameInventory home = view.Pack.parentInventory;
             var destinations = BuildDestinations(view.Pack);
             view.Filling = true;
             try
             {
-                foreach (GameItem item in items) TryPlaceItem(destinations, item);
+                foreach (GameItem item in items)
+                foreach (GraphNodeStorage destination in destinations)
+                {
+                    if (GraphUtils.TryAcceptAll(destination, item) == 0) break;
+                    if (!intoStore && home.MayHaveValidInventorySlot(item)) break;
+                }
             }
             finally
             {
