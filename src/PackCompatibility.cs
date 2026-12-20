@@ -402,6 +402,30 @@ namespace ArtisanWorkshop
                 __result = (long)Math.Round(__result * (double)lasts / made, MidpointRounding.AwayFromZero);
         }
 
+        // What the premium adds for a counter customer, said under the item's estimate, which leaves it
+        // out: the estimate is read by much besides the counter. Only while the setting is on.
+        internal static void AddPremiumTooltip(RichTextBuilder builder, GameItem item)
+        {
+            if (!ModEntry.Enabled || !Options.PackingPremium || builder == null || item == null ||
+                !GeneralHelper.IsItemEffectivelyOwned(item)) return;
+            int lasts = 21, made = 20;
+            if (!LargeWaterFilter.TryGetCounterBonus(item, out lasts, out made))
+            {
+                // A pack of real items is priced through all of them: left alone while the player has
+                // asked for its estimate to be spared.
+                bool sealedPack = IsNonEmptySealedPack(item);
+                if (!sealedPack && (Options.OptimizeStorageTooltip || Options.OnDemandContainerEstimate || !IsDirectPremiumPack(item)))
+                    return;
+                lasts = 21;
+                made = 20;
+            }
+            long estimate = item.GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: true, forceMarkup: false, 0L);
+            long gain = (long)Math.Round(estimate * (double)(lasts - made) / made, MidpointRounding.AwayFromZero);
+            if (gain > 0)
+                builder.AddLine(Loc.Format("tooltip_packing_premium_gain", "因整包溢价，售价会增加 {0}",
+                    "The counter premium adds {0} to the sell price", gain), ignoreEmpty: true, RenderHandler.ColorPalette.LightTurquoise);
+        }
+
         private static void EndPackingPremiumScope(NestedPremiumScope __state)
         {
             if (__state != null && ReferenceEquals(activeNestedPremium, __state))
