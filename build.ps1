@@ -176,6 +176,14 @@ try {
     foreach ($sprite in $spriteFiles) {
         Copy-Item -LiteralPath (Join-Path $textures $sprite) -Destination $outputTextures -Force
     }
+    # The game discovers levels from the output directory. Retired levels would
+    # otherwise change the fill thresholds even after rebuilding the mod.
+    foreach ($old in (Get-ChildItem -LiteralPath $outputTextures -Filter '*_fill*.png' -File)) {
+        if ($old.Name -cmatch '^(.+)_fill(?:0|[1-9][0-9]?)\.png$' -and
+            $spriteFiles -contains ($Matches[1] + '.png') -and $spriteFiles -notcontains $old.Name) {
+            Remove-Item -LiteralPath $old.FullName -Force
+        }
+    }
     foreach ($texture in (Get-ChildItem -LiteralPath $textures -Filter 'withdraw_*.png' -File)) {
         Copy-Item -LiteralPath $texture.FullName -Destination (Join-Path $output 'Textures') -Force
     }
