@@ -7,16 +7,6 @@ namespace ArtisanWorkshop
     // pages would not fit on the screen gets the largest multiplier that does.
     internal static class PackPages
     {
-        // On what was made at a multiplier, a sealed pack or a product that used up that many times its
-        // items: the setting's name and the number, which the item's own text does not say.
-        internal static void AddTooltip(RichTextBuilder builder, GameItem item)
-        {
-            if (!ModEntry.Enabled || builder == null || item == null) return;
-            int pages = SealedPacks.Pages(item);
-            if (pages > 1)
-                builder.AddLine(Options.PackCapacityName + " ×" + pages, ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
-        }
-
         // The multipliers the setting offers. Squares, so that most recipes' pages form a square block.
         internal static readonly int[] Presets = { 1, 2, 4, 9, 16 };
 

@@ -404,8 +404,6 @@ namespace ArtisanWorkshop
             "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。",
             "Hold Left Alt (the game's advanced tooltip key) while hovering over a container to calculate and show its estimated value. Release the key or move off the item to refresh it next time. Barter quotes still show normally. Changes apply immediately.");
 
-        internal static string PackCapacityName => PackCapacityLabel();
-
         private static string PackCapacityLabel() =>
             Loc.Get("settings_pack_capacity_label", "包装容量倍率", "Pack Capacity Multiplier");
 
