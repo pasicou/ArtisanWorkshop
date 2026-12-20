@@ -160,7 +160,7 @@
     },
     {
       "key": "ui_coffee_amounts",
-      "text": "{0} 125 mL + {1} 75 mL"
+      "text": "所需体积：{0}125毫升+{1}75毫升"
     },
     {
       "key": "ui_coffee_missing",

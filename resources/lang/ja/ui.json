@@ -160,7 +160,7 @@
     },
     {
       "key": "ui_coffee_amounts",
-      "text": "{0} 125 mL + {1} 75 mL"
+      "text": "必要な量：{0}125ml+{1}75ml"
     },
     {
       "key": "ui_coffee_missing",

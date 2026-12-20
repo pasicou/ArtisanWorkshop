@@ -29,8 +29,9 @@ namespace ArtisanWorkshop
             return item;
         }
 
-        // What a cup without impurities takes, as the machine shows it: "Water 125 mL + Caffeine 75 mL".
-        internal static string Amounts => Loc.Format("ui_coffee_amounts", "{0} 125 mL + {1} 75 mL", "{0} 125 mL + {1} 75 mL",
+        // What a cup without impurities takes, worded as the game's own line for a recipe's volume.
+        internal static string Amounts => Loc.Format("ui_coffee_amounts",
+            "所需体积：{0}125毫升+{1}75毫升", "Required Volume: {0} 125 ml + {1} 75 ml",
             LocHelper.GetLocalizedMechanic("liquid_water"), LocHelper.GetLocalizedMechanic("liquid_caffeine"));
 
         // The game ID of the ingredient a cup lacks, or null when it lacks neither or only volume.
