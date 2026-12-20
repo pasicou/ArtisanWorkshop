@@ -63,6 +63,10 @@
       "text": "无法取出：{0}"
     },
     {
+      "key": "tooltip_packing_premium_gain",
+      "text": "因整包溢价，售价会增加 {0}"
+    },
+    {
       "key": "tooltip_sealed_kept_missing",
       "text": "模组未加载"
     },

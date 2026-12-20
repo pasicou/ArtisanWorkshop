@@ -196,6 +196,16 @@ STRINGS = {
         "ru": "Нельзя достать: {0}",
         "es": "No se puede sacar: {0}",
     }),
+    "tooltip_packing_premium_gain": ("ui", {
+        "zh-cn": "因整包溢价，售价会增加 {0}",
+        "en-us": "The counter premium adds {0} to the sell price",
+        "fr": "La prime au comptoir ajoute {0} au prix de vente",
+        "de": "Der Thekenaufschlag erhöht den Verkaufspreis um {0}",
+        "ja": "店頭プレミアムにより売値が {0} 上がります",
+        "pl": "Premia przy ladzie podnosi cenę sprzedaży o {0}",
+        "ru": "Надбавка за прилавком повышает цену продажи на {0}",
+        "es": "La prima de mostrador suma {0} al precio de venta",
+    }),
     "tooltip_sealed_kept_missing": ("ui", {
         "zh-cn": "模组未加载",
         "en-us": "mod not loaded",

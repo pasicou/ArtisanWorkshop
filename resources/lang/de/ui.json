@@ -63,6 +63,10 @@
       "text": "Nicht entnehmbar: {0}"
     },
     {
+      "key": "tooltip_packing_premium_gain",
+      "text": "Der Thekenaufschlag erhöht den Verkaufspreis um {0}"
+    },
+    {
       "key": "tooltip_sealed_kept_missing",
       "text": "Mod nicht geladen"
     },
