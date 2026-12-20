@@ -109,7 +109,7 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled) yield break;
             if ((selectedId == null || selectedId == CoffeeOption) && DirectoryMaster.Has<GameItem>(CoffeeRecipe.Id))
                 yield return new WorkshopRecipe(CoffeeOption, CoffeeRecipe.Name, CoffeeRecipe.Volume, false,
-                    CoffeeStatus, controls => controls.ProduceCoffee(), CoffeeRecipe.Ratio);
+                    CoffeeStatus, controls => controls.ProduceCoffee(), CoffeeRecipe.Amounts);
 
             if ((selectedId == null || selectedId == LethalZyanideSingleOption) && DirectoryMaster.Has<GameItem>(ZyanideItemId))
                 yield return new WorkshopRecipe(LethalZyanideSingleOption, LethalZyanideName(), LethalZyanideVolume, true,

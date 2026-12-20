@@ -159,8 +159,8 @@
       "text": "{0} (Paquete x{1})"
     },
     {
-      "key": "ui_coffee_ratio",
-      "text": "{0}:{1} = 5:3"
+      "key": "ui_coffee_amounts",
+      "text": "{0} 125 mL + {1} 75 mL"
     },
     {
       "key": "ui_coffee_missing",

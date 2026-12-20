@@ -29,8 +29,8 @@ namespace ArtisanWorkshop
             return item;
         }
 
-        // The two ingredients as the machine shows them: "Water:Caffeine = 5:3".
-        internal static string Ratio => Loc.Format("ui_coffee_ratio", "{0}∶{1} = 5∶3", "{0}:{1} = 5:3",
+        // What a cup without impurities takes, as the machine shows it: "Water 125 mL + Caffeine 75 mL".
+        internal static string Amounts => Loc.Format("ui_coffee_amounts", "{0} 125 mL + {1} 75 mL", "{0} 125 mL + {1} 75 mL",
             LocHelper.GetLocalizedMechanic("liquid_water"), LocHelper.GetLocalizedMechanic("liquid_caffeine"));
 
         // The game ID of the ingredient a cup lacks, or null when it lacks neither or only volume.
