@@ -63,6 +63,10 @@
       "text": "No se puede sacar: {0}"
     },
     {
+      "key": "tooltip_packing_premium_gain",
+      "text": "La prima de mostrador suma {0} al precio de venta"
+    },
+    {
       "key": "tooltip_sealed_kept_missing",
       "text": "mod no cargado"
     },

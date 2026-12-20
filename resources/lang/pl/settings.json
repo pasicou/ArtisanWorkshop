@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Podnosi o 5% cenę pełnych paczek warsztatu sprzedawanych przy ladzie. Działa od razu."
+      "text": "Podnosi o 5% cenę pełnych paczek warsztatu sprzedawanych przy ladzie. Łączone filtry, bele tkaniny i wiązki filtrów trzcinowych są wyceniane według liczby sztuk, której odpowiada ich trwałość (9 za 6, 8 za 7 filtrów trzcinowych). Działa od razu."
     },
     {
       "key": "settings_whole_pack_heat_label",
@@ -145,6 +145,14 @@
     {
       "key": "settings_tooltip_ondemand_tip",
       "text": "Przytrzymaj lewy Alt nad pojemnikiem, aby obliczyć i wyświetlić jego wartość. Wyceny podczas handlu działają normalnie. Działa natychmiast."
+    },
+    {
+      "key": "settings_pack_capacity_label",
+      "text": "Mnożnik pojemności paczek"
+    },
+    {
+      "key": "settings_pack_capacity_tip",
+      "text": "Nowe paczki z maszyny pakującej mieszczą tyle razy więcej, niż przewiduje receptura. Istniejące paczki zachowują swoją pojemność. Jeśli okno paczki nie zmieści się na ekranie, użyty zostanie największy mnożnik, który się mieści. Działa od razu."
     }
   ]
 }

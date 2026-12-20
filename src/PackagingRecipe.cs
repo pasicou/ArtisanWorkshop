@@ -133,6 +133,7 @@ namespace ArtisanWorkshop
             ByOutputId.Clear();
             ByInputId.Clear();
             BySourceContainer.Clear();
+            fillPictures = null;
         }
 
         private static void RebuildIndexes()
@@ -312,6 +313,63 @@ namespace ArtisanWorkshop
             pack.unitValue = 0L;
             SealedPacks.InitSealedItem(pack);
             return pack;
+        }
+
+        // How full a pack is: one rule for its count badge and its full tag. Capacity is given, not read
+        // from the recipe, so that a pack can come to hold its own.
+        internal PackFill FillAt(int used, int capacity)
+        {
+            if (used >= capacity) return PackFill.Full;
+            if (used <= 0) return PackFill.Empty;
+            return UsesGridPacking && used >= GridPacking.ReadyCells(capacity) ? PackFill.Ready : PackFill.Partial;
+        }
+
+        private const string FillSuffix = "_fill";
+
+        // The fill pictures of every pack picture, by its name: <name>_fill0 shows the empty pack, and
+        // <name>_fill1 to <name>_fill99, emptier first, the pack that is neither empty nor full. The
+        // artist draws as many as they like. Read once from the pictures the game has loaded.
+        private static Dictionary<string, (string Empty, string[] Between)> fillPictures;
+
+        private static (string Empty, string[] Between) FillPicturesOf(string picture)
+        {
+            if (fillPictures == null)
+            {
+                var sprites = ModEntry.Sprites;
+                if (sprites == null) return default;
+                var levels = new Dictionary<string, SortedList<int, string>>(StringComparer.Ordinal);
+                foreach (string name in sprites.Keys)
+                {
+                    int at = name.LastIndexOf(FillSuffix, StringComparison.Ordinal);
+                    if (at <= 0 || !int.TryParse(name.Substring(at + FillSuffix.Length), NumberStyles.None,
+                            CultureInfo.InvariantCulture, out int level) || level > 99) continue;
+                    string full = name.Substring(0, at);
+                    if (!levels.TryGetValue(full, out var ofPicture)) levels.Add(full, ofPicture = new SortedList<int, string>());
+                    ofPicture[level] = name;
+                }
+                fillPictures = new Dictionary<string, (string, string[])>(levels.Count, StringComparer.Ordinal);
+                foreach (var entry in levels)
+                {
+                    entry.Value.TryGetValue(0, out string empty);
+                    entry.Value.Remove(0);
+                    fillPictures.Add(entry.Key, (empty, entry.Value.Values.ToArray()));
+                }
+            }
+            return fillPictures.TryGetValue(picture, out var pictures) ? pictures : default;
+        }
+
+        // The pack's picture at this fill, or null for a recipe drawn with a game picture. The pictures
+        // between empty and full share that range in equal parts: three of them change at a third and
+        // at two thirds, one alone shows whenever the pack is neither empty nor full. Without any, the
+        // pack keeps its full picture, and an empty pack without its own picture shows the emptiest there is.
+        internal string PictureAt(int used, int capacity)
+        {
+            if (sprite.Length == 0) return null;
+            if (used >= capacity) return sprite;
+            var (empty, between) = FillPicturesOf(sprite);
+            if (between == null || between.Length == 0) return used <= 0 && empty != null ? empty : sprite;
+            if (used <= 0) return empty ?? between[0];
+            return between[Math.Min(between.Length - 1, (int)((long)used * between.Length / capacity))];
         }
 
         internal static string SealedPackDescription() => Loc.Get("item_sealed_pack_desc",
@@ -570,4 +628,7 @@ namespace ArtisanWorkshop
             return types.Count == 0 ? Array.Empty<string>() : types.ToArray();
         }
     }
+
+    // Emptier first. Ready: a grid pack the machine would ship, not yet full.
+    internal enum PackFill { Empty, Partial, Ready, Full }
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace ArtisanWorkshop
@@ -40,6 +39,7 @@ namespace ArtisanWorkshop
             filter.SetGameItemType("WATER_PURIFICATION_SUPPLY");
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             if (advanced)
             {
                 filter.name = Loc.PackName(AdvancedId, "一体化自净过滤设备", "Integrated Self-Cleaning Filter");
@@ -47,9 +47,10 @@ namespace ArtisanWorkshop
                     "由 6 个高级滤水器合成。耐久上限和装槽后的每周期自净恢复量均为单件的 9 倍，不可拆分。",
                     "Combines 6 advanced filters. 9× durability and recovery per cycle while installed. Cannot be unpacked.");
                 filter.SetGameItemType("LUXURY_ITEM");
-                filter.SetValue(350L * 9);
+                filter.SetValue(350L * InputCount);
                 DurabilityHelper.InitItemWithDurability(filter, MaxDurability);
-                filter.onCycleEndSlotItemFunc = (item, _, _) => DurabilityHelper.ChangeDurability(item, 50 * 9);
+                filter.onCycleEndSlotItemFunc = (item, _, _) =>
+                    DurabilityHelper.ChangeDurability(item, 50 * 9 * SealedPacks.Pages(item));
             }
             else
             {
@@ -62,6 +63,29 @@ namespace ArtisanWorkshop
             }
             AudioHelper.InitPlasticContainer(filter);
             return filter;
+        }
+
+        // A combined filter or bundle lasts longer than the items it is made of, and is priced as those
+        // items. With the counter premium on, a customer at the counter pays for what it lasts: these
+        // two numbers, as one over the other.
+        internal static bool TryGetCounterBonus(GameItem item, out int lasts, out int made)
+        {
+            switch (item?.identifier)
+            {
+                case Id:
+                case AdvancedId:
+                case FabricId:
+                    lasts = 9;
+                    made = InputCount;
+                    return true;
+                case ReedId:
+                    lasts = ReedWorth(ReedInputCount);
+                    made = ReedInputCount;
+                    return true;
+                default:
+                    lasts = made = 1;
+                    return false;
+            }
         }
 
         internal static GameItem CreateFabric()
@@ -78,6 +102,7 @@ namespace ArtisanWorkshop
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(150));
             filter.SetValue(65L * InputCount);
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             DurabilityHelper.InitItemWithDurability(filter, FabricVanillaDurability * 9);
             AudioHelper.InitTextile(filter);
             return filter;
@@ -98,80 +123,67 @@ namespace ArtisanWorkshop
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
             filter.SetValue(ReedValue * ReedInputCount);
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             DurabilityHelper.InitItemWithDurability(filter, ReedVanillaDurability * ReedWorth(ReedInputCount));
             return filter;
         }
 
         private static int ReedWorth(int count) => count + count / ReedInputCount;
 
-        // What a combined filter takes over from the items it is made of.
+        // What a product takes over from the items it is made of: what its own recipe gives on top
+        // (durability), then what every such product takes over (CombinedItemTraits).
         internal static void TakeOver(GameItem product, IReadOnlyList<GameItem> inputs)
         {
             if (product == null || inputs == null || inputs.Count == 0) return;
+            // A product is worth and lasts by the items that went into it: the machine makes it of several
+            // times its recipe's items at a capacity multiplier, and an old pack held any number of them.
+            int count = inputs.Count;
+            // Six filters or fabrics last as long as nine.
+            int worth = count + count / 2;
             switch (product.identifier)
             {
                 case Id:
+                    product.SetValue(25L * count);
+                    product.ModifyTag("DURABILITY_ZERO_VALUE_TAG", state => state.SetInt(count));
+                    ApplyCombinedDurability(product, inputs, VanillaMaxDurability, worth);
+                    break;
                 case AdvancedId:
-                    ApplyCombinedDurability(product, inputs, VanillaMaxDurability, 9);
+                    product.SetValue(350L * count);
+                    ApplyCombinedDurability(product, inputs, VanillaMaxDurability, worth);
                     break;
                 case FabricId:
-                    ApplyCombinedDurability(product, inputs, FabricVanillaDurability, 9);
-                    ApplyFoodTraits(product, inputs);
-                    ApplyLiquids(product, inputs);
+                    product.SetValue(65L * count);
+                    ApplyCombinedDurability(product, inputs, FabricVanillaDurability, worth);
                     break;
                 case ReedId:
-                    // A pack from an earlier version can hold any number up to 18.
-                    product.SetValue(ReedValue * inputs.Count);
-                    ApplyCombinedDurability(product, inputs, ReedVanillaDurability, ReedWorth(inputs.Count));
-                    ApplyFoodTraits(product, inputs);
-                    ApplyLiquids(product, inputs);
+                    product.SetValue(ReedValue * count);
+                    ApplyCombinedDurability(product, inputs, ReedVanillaDurability, ReedWorth(count));
+                    break;
+                case CommonChemicalPack.Id:
+                    product.SetValue(50L * count);
+                    break;
+                case RestrictedChemicalPack.Id:
+                    product.SetValue(100L * count);
                     break;
             }
+            // What stays with the product for later: the self-cleaning filter's recovery, the bottles of
+            // the chemical supplies.
+            SealedPacks.SetPages(product, count / RecipeCount(product.identifier));
+            CombinedItemTraits.Apply(product, inputs);
         }
 
-        private static void ApplyFoodTraits(GameItem product, IReadOnlyList<GameItem> inputs)
-        {
-            // One plain item among them makes the whole product inedible.
-            if (!inputs.All(item => item.IsGameItemType("FOOD"))) return;
-
-            // Edible produce without an amount counts as the game's default for it.
-            long totalCalories = inputs.Sum(item => item.IsTag(FoodItemHelper.CALORIE_VALUE_TAG)
-                ? Math.Max(0L, item.GetTagReadonly(FoodItemHelper.CALORIE_VALUE_TAG).GetInt())
-                : PlantTraitList.EDIBLE_CALORIES);
-            product.EnableTag("PLANT_EDIBLE_PRODUCE_TAG");
-            product.SetGameItemType("FOOD");
-            FoodItemHelper.InitFoodItem(product, (int)Math.Min(totalCalories, int.MaxValue), isCanned: false);
-
-            if (!inputs.All(item => item.IsTag("PLANT_TASTE_PERCENT_INT") &&
-                item.GetTagReadonly("PLANT_TASTE_DISPLAY_STRING").GetString() == "delicious")) return;
-            int percent = inputs.Min(item => item.GetTagReadonly("PLANT_TASTE_PERCENT_INT").GetInt());
-            if (percent <= 0) return;
-            product.ModifyTag("PLANT_TASTE_PERCENT_INT", state => state.Enable().SetInt(percent));
-            product.ModifyTag("PLANT_TASTE_DISPLAY_STRING", state => state.Enable().SetString("delicious"));
-            PlantTraitList.LoadTasteFeature(product);
-        }
-
-        // Crop genes can also put liquids (caffeine, mushroom mush) into the produce. They add up, and
-        // the product goes into the blender as its items did. Dream cap mush makes an item contraband.
-        private static void ApplyLiquids(GameItem product, IReadOnlyList<GameItem> inputs)
-        {
-            int level = inputs.Max(ContrabandHelper.GetContrabandLevel);
-            if (level > 0) ContrabandHelper.InitContrabandItem(product, level);
-
-            if (!inputs.Any(item => item.IsTag(ChemicalHelper.CHEM_ITEM_TAG))) return;
-            ChemicalHelper.InitChemItem(product, isBlendable: inputs.Any(item => item.IsTag(ChemicalHelper.BLENDABLE_TAG)));
-            foreach (Liquid liquid in Liquid.Liquids)
-            {
-                long total = inputs.Sum(item => (long)item.ReadTagInt(liquid.currentPart));
-                if (total > 0)
-                    ChemicalHelper.SetChemContentUL(product, liquid.identifier, (int)Math.Min(total, int.MaxValue));
-            }
-        }
+        private static int RecipeCount(string id) =>
+            id == ReedId ? ReedInputCount :
+            id == CommonChemicalPack.Id ? CommonChemicalPack.InputCount :
+            id == RestrictedChemicalPack.Id ? RestrictedChemicalPack.InputCount : InputCount;
 
         internal static void RestoreFabricPricing()
         {
             foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
             {
+                // Made before its price went by the six filters it is made of (TryGetCounterBonus).
+                if (item.identifier == AdvancedId && item.unitValue == 350L * 9 * SealedPacks.Pages(item))
+                    item.unitValue = 350L * InputCount * SealedPacks.Pages(item);
                 if (item.identifier != FabricId || item.GetTagReadonly("DURABILITY_PRICING_MODE_TAG").GetInt() != 2)
                     continue;
                 var feature = item.FindItemFeatureByID("DURABILITY_TAG");
