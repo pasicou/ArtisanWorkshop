@@ -148,11 +148,11 @@
     },
     {
       "key": "settings_pack_capacity_label",
-      "text": "Mnożnik pojemności paczek (test)"
+      "text": "Mnożnik pojemności paczek"
     },
     {
       "key": "settings_pack_capacity_tip",
-      "text": "Do testów: nowe paczki z maszyny pakującej mieszczą tyle razy więcej, niż przewiduje receptura. Istniejące paczki zachowują swoją pojemność. Jeśli okno paczki nie zmieści się na ekranie, użyty zostanie największy mnożnik, który się mieści. Działa od razu."
+      "text": "Nowe paczki z maszyny pakującej mieszczą tyle razy więcej, niż przewiduje receptura. Istniejące paczki zachowują swoją pojemność. Jeśli okno paczki nie zmieści się na ekranie, użyty zostanie największy mnożnik, który się mieści. Działa od razu."
     }
   ]
 }

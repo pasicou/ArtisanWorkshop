@@ -404,12 +404,14 @@ namespace ArtisanWorkshop
             "悬停在容器上时，按住左 Alt（原版高级提示键）才计算并显示估价。松开或移开鼠标后，下次查看会重新估价。议价报价照常显示。应用后立即生效。",
             "Hold Left Alt (the game's advanced tooltip key) while hovering over a container to calculate and show its estimated value. Release the key or move off the item to refresh it next time. Barter quotes still show normally. Changes apply immediately.");
 
+        internal static string PackCapacityName => PackCapacityLabel();
+
         private static string PackCapacityLabel() =>
-            Loc.Get("settings_pack_capacity_label", "包装容量倍率（测试）", "Pack Capacity Multiplier (Test)");
+            Loc.Get("settings_pack_capacity_label", "包装容量倍率", "Pack Capacity Multiplier");
 
         private static string PackCapacityTooltip() => Loc.Get("settings_pack_capacity_tip",
-            "测试用：打包机新做的包装能装配方容量的几倍。已有包装不变。窗口放不下的包装按能放下的最大倍率。立即生效。",
-            "For testing: new packs from the Packaging Machine hold this many times their recipe's capacity. Existing packs keep theirs. A pack whose window would not fit the screen gets the largest multiplier that fits. Applies immediately.");
+            "打包机新做的包装能装配方容量的几倍。已有包装不变。窗口放不下的包装按能放下的最大倍率。立即生效。",
+            "New packs from the Packaging Machine hold this many times their recipe's capacity. Existing packs keep theirs. A pack whose window would not fit the screen gets the largest multiplier that fits. Applies immediately.");
     }
 
     // Vanilla sections may be registered after this mod's OnEnable.

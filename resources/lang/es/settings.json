@@ -148,11 +148,11 @@
     },
     {
       "key": "settings_pack_capacity_label",
-      "text": "Multiplicador de capacidad de paquetes (prueba)"
+      "text": "Multiplicador de capacidad de paquetes"
     },
     {
       "key": "settings_pack_capacity_tip",
-      "text": "Para pruebas: los paquetes nuevos de la empaquetadora admiten esta cantidad de veces la capacidad de su receta. Los paquetes existentes conservan la suya. Si la ventana de un paquete no cabe en la pantalla, se usa el mayor multiplicador que quepa. Efecto inmediato."
+      "text": "Los paquetes nuevos de la empaquetadora admiten esta cantidad de veces la capacidad de su receta. Los paquetes existentes conservan la suya. Si la ventana de un paquete no cabe en la pantalla, se usa el mayor multiplicador que quepa. Efecto inmediato."
     }
   ]
 }

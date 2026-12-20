@@ -183,7 +183,7 @@ namespace ArtisanWorkshop
                 }
             }
 
-            // The layout of a pack of several pages (the capacity test setting): the first page as found, each
+            // The layout of a pack of several pages (the capacity setting): the first page as found, each
             // further one from what the pages before it leave, side by side as the pack's window shows them
             // (PackPages.Arrange). Null when the stock does not give every page: such a pack waits, as a
             // pack counted by items does.
@@ -1067,7 +1067,7 @@ namespace ArtisanWorkshop
             return fullPack && batch?.Count != capacity ? null : batch;
         }
 
-        // How many of its recipe a new product of the machine holds, by the capacity test setting: a sealed
+        // How many of its recipe a new product of the machine holds, by the capacity setting: a sealed
         // pack as far as its window fits, a product that uses up its items in full (it is made of that
         // many times the items and has no window).
         private static int NewPackPages(PackagingRecipe recipe, bool sealedPack) =>

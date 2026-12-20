@@ -148,11 +148,11 @@
     },
     {
       "key": "settings_pack_capacity_label",
-      "text": "Pack Capacity Multiplier (Test)"
+      "text": "Pack Capacity Multiplier"
     },
     {
       "key": "settings_pack_capacity_tip",
-      "text": "For testing: new packs from the Packaging Machine hold this many times their recipe's capacity. Existing packs keep theirs. A pack whose window would not fit the screen gets the largest multiplier that fits. Applies immediately."
+      "text": "New packs from the Packaging Machine hold this many times their recipe's capacity. Existing packs keep theirs. A pack whose window would not fit the screen gets the largest multiplier that fits. Applies immediately."
     }
   ]
 }
