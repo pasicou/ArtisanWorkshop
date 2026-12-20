@@ -16,6 +16,46 @@ namespace ArtisanWorkshop
             IsPackableItem(recipe, item) && item.unitCount > 0 && item.MayRemove() &&
             item.MaxNumRemove() >= item.unitCount && DirectoryMaster.Has<GameItem>(item.identifier);
 
+        private static bool CanSeal(PackagingRecipe recipe, BatchEntry entry) => entry.Unit
+            ? ReferenceEquals(entry.Item.parentInventory, entry.OriginalParent) &&
+                PackCompactedMaterials.UnitsFor(recipe, entry.Item) > 0
+            : CanSeal(recipe, entry.Item, entry.OriginalParent);
+
+        // The record of a batch. A unit of a compacted block is recorded as the loose item the game takes
+        // out of the block, worth its share, and is checked as that item. The block loses its units when
+        // the batch is destroyed.
+        private static SealedPacks.SealedPayload RecordBatch(PackagingRecipe recipe, List<BatchEntry> batch)
+        {
+            var items = new List<GameItem>(batch.Count);
+            var units = new List<GameItem>();
+            var left = new Dictionary<GameItem, (long Value, int Count)>();
+            try
+            {
+                foreach (BatchEntry entry in batch)
+                {
+                    if (!entry.Unit)
+                    {
+                        items.Add(entry.Item);
+                        continue;
+                    }
+                    if (!left.TryGetValue(entry.Item, out var rest))
+                        rest = (entry.Item.unitValue, MaterialCompactorHelper.GetCount(entry.Item));
+                    long share = rest.Value / rest.Count;
+                    left[entry.Item] = (rest.Value - share, rest.Count - 1);
+                    GameItem unit = PackCompactedMaterials.CreateUnit(entry.Item, share);
+                    units.Add(unit);
+                    if (!CanJoinSealedPack(recipe, unit))
+                        throw new InvalidOperationException("A unit of " + entry.Item.identifier + " cannot be packed.");
+                    items.Add(unit);
+                }
+                return SealedPacks.BuildPayloadFromItems(items);
+            }
+            finally
+            {
+                foreach (GameItem unit in units) unit.Destroy();
+            }
+        }
+
         // What a hand may add to a sealed pack is what the machine would seal.
         internal static bool CanJoinSealedPack(PackagingRecipe recipe, GameItem item) =>
             item != null && (!(item is GameItemElement element) || !element.IsDestroyed()) &&
@@ -35,6 +75,13 @@ namespace ArtisanWorkshop
                         TakeLoose(item, source);
                         if (free == 0) return batch;
                     }
+                }
+                else if (PackCompactedMaterials.UnitsFor(recipe, source) > 0)
+                {
+                    // A block of the game's compacted material stands for its units.
+                    for (int units = PackCompactedMaterials.UnitsFor(recipe, source); units > 0 && free > 0; units--, free--)
+                        batch.Add(BatchEntry.UnitOf(source, input));
+                    if (free == 0) break;
                 }
                 else
                 {
@@ -131,7 +178,7 @@ namespace ArtisanWorkshop
                 long captureStarted = Stopwatch.GetTimestamp();
                 try
                 {
-                    var added = SealedPacks.BuildPayloadFromItems(ExtractItems(batch));
+                    var added = RecordBatch(recipe, batch);
                     if (added.TotalItemCount() != batch.Count) continue;
                     foreach (var entry in added.Entries) result.AddEntry(entry);
                     SealedPacks.WritePayload(target, result, recordOnly: true);
