@@ -40,6 +40,7 @@ namespace ArtisanWorkshop
             filter.SetGameItemType("WATER_PURIFICATION_SUPPLY");
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             if (advanced)
             {
                 filter.name = Loc.PackName(AdvancedId, "一体化自净过滤设备", "Integrated Self-Cleaning Filter");
@@ -78,6 +79,7 @@ namespace ArtisanWorkshop
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(150));
             filter.SetValue(65L * InputCount);
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             DurabilityHelper.InitItemWithDurability(filter, FabricVanillaDurability * 9);
             AudioHelper.InitTextile(filter);
             return filter;
@@ -98,6 +100,7 @@ namespace ArtisanWorkshop
             filter.ModifyTag("FILTER_SIZE_TAG", state => state.Enable().SetInt(FilterSize));
             filter.SetValue(ReedValue * ReedInputCount);
             filter.EnableTag("WATER_FILTER");
+            filter.EnableTag(SealedPacks.FullTag);
             DurabilityHelper.InitItemWithDurability(filter, ReedVanillaDurability * ReedWorth(ReedInputCount));
             return filter;
         }

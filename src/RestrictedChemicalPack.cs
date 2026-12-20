@@ -26,6 +26,7 @@ namespace ArtisanWorkshop
         {
             GameItem pack = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(pack, "restricted_chemical_pack");
+            pack.EnableTag(SealedPacks.FullTag);
             pack.name = Loc.Get("item_restricted_chem_pack_name", "专业化学用品（管制）", "Pro Restricted Chemical Supplies");
             pack.shortDescription = Description();
             pack.SetGameItemType("CHEMICAL_SUPPLIES");

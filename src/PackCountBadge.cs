@@ -219,12 +219,12 @@ namespace ArtisanWorkshop
         {
             var fill = PackagingApi.GetFill(item);
             if (!fill.HasValue || fill.Value.Capacity <= 0) return FillState.Partial;
-            var (used, capacity) = fill.Value;
-            if (used >= capacity) return FillState.Full;
-            if ((long)used * 10 >= (long)capacity * 9 &&
-                PackagingRecipe.FindByOutputId(item.identifier)?.UsesGridPacking == true)
-                return FillState.Ready;
-            return FillState.Partial;
+            switch (PackagingRecipe.FindByOutputId(item.identifier).FillAt(fill.Value.Used, fill.Value.Capacity))
+            {
+                case PackFill.Full: return FillState.Full;
+                case PackFill.Ready: return FillState.Ready;
+                default: return FillState.Partial;
+            }
         }
 
         private static Sprite GetBadgeSprite(int rawCount, FillState state)

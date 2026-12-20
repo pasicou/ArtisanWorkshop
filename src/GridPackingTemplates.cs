@@ -180,7 +180,7 @@ namespace ArtisanWorkshop
                 if (Width < 1 || Height < 1 || (long)Width * Height > 36)
                     throw new FormatException("Invalid template box dimensions.");
                 int capacity = Width * Height;
-                Minimum = (capacity * 9 + 9) / 10;
+                Minimum = GridPacking.ReadyCells(capacity);
 
                 string[] descriptors = fields[2].Split(',');
                 Keys = new string[descriptors.Length];

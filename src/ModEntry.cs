@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
@@ -337,10 +338,14 @@ namespace ArtisanWorkshop
             });
         }
 
+        // The item pictures the game loaded from this mod's Textures/Items, by file name.
+        internal static Dictionary<string, Sprite> Sprites =>
+            ModLoader.Mods.Find(loaded => loaded.Manifest.ID == Id)?.Sprites;
+
         internal static void SetInventorySprite(GameItem item, string spriteKey)
         {
-            var mod = ModLoader.Mods.Find(loaded => loaded.Manifest.ID == Id);
-            if (mod == null || !mod.Sprites.TryGetValue(spriteKey, out var sprite))
+            var sprites = Sprites;
+            if (sprites == null || !sprites.TryGetValue(spriteKey, out var sprite))
             {
                 Debug.LogWarning("[ArtisanWorkshop] Missing inventory sprite: " + spriteKey);
                 return;

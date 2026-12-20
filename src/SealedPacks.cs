@@ -13,6 +13,9 @@ namespace ArtisanWorkshop
     {
         internal const string PayloadTag = ModEntry.Id + "_sealed_payload";
         private const string ItemCountTag = ModEntry.Id + "_sealed_count";
+        // On a pack the machine would ship (PackFill.Ready or Full) and on every product that consumes its
+        // inputs (their factories set it), for hopper filters that read tags.
+        internal const string FullTag = ModEntry.Id + "_pack_full";
         internal const string SealedSuffix = "_sealed";
         private const string BoughtPriceTag = "BOUGHT_PRICE_TAG";
         private const string PatchId = ModEntry.Id + ".sealed_packs";
@@ -395,6 +398,27 @@ namespace ArtisanWorkshop
             pack.mayActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
             pack.canActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
             pack.onActivateSlotItemFunc = (item, _, __) => TakeOneFromPack(item);
+            // The save keeps the picture and the tag; a pack saved before they existed gets them here.
+            pack.onLoaded += FollowFillOnLoad;
+        }
+
+        private static void FollowFillOnLoad(GameItem pack)
+        {
+            if (!TryGetPayload(pack, out var payload)) return;
+            FollowFill(pack, payload);
+            pack.SyncModifiedState();
+        }
+
+        // The pack's picture and full tag follow how full its record is. A record too old to say leaves both.
+        private static void FollowFill(GameItem pack, SealedPayload payload)
+        {
+            var recipe = PackagingRecipe.FindByOutputId(pack.identifier);
+            if (recipe == null || !TryGetCapacityUsed(recipe, payload, out int used, allowFactory: false)) return;
+            // The same size as the full picture (checked by the build), so the pack keeps its shape.
+            string picture = recipe.PictureAt(used, recipe.SealedCapacity);
+            if (picture != null && picture != pack.spritePath) pack.SetSprite(ModEntry.Id, picture);
+            if (recipe.FillAt(used, recipe.SealedCapacity) >= PackFill.Ready) pack.EnableTag(FullTag, skipValidate: true);
+            else pack.DisableTag(FullTag, skipValidate: true);
         }
 
         internal static bool IsRegisteredSealedId(string id) =>
@@ -535,6 +559,7 @@ namespace ArtisanWorkshop
             else pack.DisableTag(ChemicalHelper.BLENDABLE_TAG, skipValidate: true);
             if (!SaveManager.IsDecoding && payload.TotalItemCount() > 0)
                 PackagingRecipe.FollowSealedContents(pack, payload);
+            FollowFill(pack, payload);
             pack.SyncModifiedState();
             if (!PayloadCache.TryGetValue(pack, out var cached))
             {

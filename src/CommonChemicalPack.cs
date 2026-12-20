@@ -29,6 +29,7 @@ namespace ArtisanWorkshop
         {
             GameItem pack = ItemDirectory.CreateEmptyItem();
             ModEntry.SetInventorySprite(pack, "common_chemical_pack");
+            pack.EnableTag(SealedPacks.FullTag);
             pack.name = Loc.Get("item_common_chem_pack_name", "专业化学用品（基础）", "Pro Basic Chemical Supplies");
             pack.shortDescription = Description();
             pack.SetGameItemType("CHEMICAL_SUPPLIES");
