@@ -59,6 +59,7 @@ namespace ArtisanWorkshop
             ModHook.OnPlaceInventorInventoryItemEarly += JacksonSale.AddGuaranteedStock;
             ModHook.OnPlaceInventorInventoryItemLate += JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate += PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate += PackCompatibility.AddPremiumTooltip;
             ModHook.OnCreateTooltipLate += PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate += SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate += PackVending.AddTooltip;
@@ -85,6 +86,7 @@ namespace ArtisanWorkshop
             ModHook.OnPlaceInventorInventoryItemEarly -= JacksonSale.AddGuaranteedStock;
             ModHook.OnPlaceInventorInventoryItemLate -= JacksonSale.AddAfterhoursStock;
             ModHook.OnCreateTooltipLate -= PackHeat.AddTooltip;
+            ModHook.OnCreateTooltipLate -= PackCompatibility.AddPremiumTooltip;
             ModHook.OnCreateTooltipLate -= PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate -= SealedPacks.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;

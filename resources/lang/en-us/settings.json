@@ -8,7 +8,7 @@
     },
     {
       "key": "settings_packing_premium_tip",
-      "text": "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Changes apply immediately."
+      "text": "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately."
     },
     {
       "key": "settings_whole_pack_heat_label",

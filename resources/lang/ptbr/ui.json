@@ -63,6 +63,10 @@
       "text": "Não pode ser retirado: {0}"
     },
     {
+      "key": "tooltip_packing_premium_gain",
+      "text": "O ágio do balcão soma {0} ao preço de venda"
+    },
+    {
       "key": "tooltip_sealed_kept_missing",
       "text": "mod não carregado"
     },
