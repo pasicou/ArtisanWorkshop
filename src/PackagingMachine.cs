@@ -243,7 +243,6 @@ namespace ArtisanWorkshop
             changelogButton.SetCallback(() => PackagingChangeNotice.Show(window, requested: true));
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
             Machines.Add(machine, this);
-            PackingInputs.Add(input, machine);
             machine.onItemTargetThisFunc += (source, _) => ApplyUpgradeMaterial(source);
             ModEntry.SetInventorySprite(machine, "packaging_machine");
             machine.name = Loc.Get("item_packaging_machine_name", "打包机", "Packaging Machine");
