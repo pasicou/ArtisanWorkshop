@@ -83,6 +83,10 @@
       "text": "Pakuj"
     },
     {
+      "key": "machine_shortfall",
+      "text": "Za mało\n{0} {1}/{2}"
+    },
+    {
       "key": "machine_auto_pack",
       "text": "Auto-pakowanie"
     },
