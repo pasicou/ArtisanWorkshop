@@ -192,6 +192,7 @@ namespace ArtisanWorkshop
             AttachVendingToStore();
             WorkshopDiagnostics.Initialize("sync yeast in store", ContraceptiveRecipe.SyncStoreYeastBlendable);
             WorkshopDiagnostics.Initialize("convert old packs", SealedPacks.ConvertOldPacks);
+            WorkshopDiagnostics.Initialize("normalize pack records", SealedPacks.NormalizeStorePacks);
             WorkshopDiagnostics.Initialize("sync blendable packs in store", PackBlender.SyncStorePacks);
             WorkshopDiagnostics.Initialize("refresh pack badges", PackCountBadge.RefreshAllStorePacks);
             WorkshopDiagnostics.Initialize("refresh workshop guide localization", WorkshopGuide.RefreshOwnedAfterLoad);

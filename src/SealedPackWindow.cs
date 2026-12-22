@@ -36,16 +36,17 @@ namespace ArtisanWorkshop
             internal Queue<PendingUnit> Pending;
             // One record per unit that could not be restored. It stays in the record.
             internal List<SealedEntry> Kept = new List<SealedEntry>();
-            // Restored units waiting for their place: those whose recorded place was taken, until every
-            // other recorded unit is in, and all units of a grid pack without places, which need the actual
-            // restored footprints before a layout is chosen.
+            // Restored units waiting for their place: those whose known place was taken, until every other unit
+            // with one is in, and all units of a grid pack without places, which need the actual restored
+            // footprints before a layout is chosen.
             internal Queue<GameItem> Unplaced;
             internal Queue<GridPacking.Placement> Layout;
-            // The record holds places (SealedEntry.Positions).
+            // Some units have a known place: where they lay before the record changed, or by the pack's own layout.
             internal bool Placed;
-            // Where each item lay once the record was restored, and whether the record had said so.
-            internal readonly Dictionary<GameItem, (int X, int Y, bool Recorded)> Opened =
-                new Dictionary<GameItem, (int X, int Y, bool Recorded)>();
+            // Where the items lay when the record was changed by something else, by what their record says. Only
+            // here: an arrangement made by hand lasts as long as the window's items.
+            internal readonly Dictionary<string, Queue<GridPacking.Placement>> Lay =
+                new Dictionary<string, Queue<GridPacking.Placement>>(StringComparer.Ordinal);
             // Set while this code moves items itself.
             internal bool Filling;
             // An item may have changed without entering or leaving.
@@ -62,14 +63,13 @@ namespace ArtisanWorkshop
         private readonly struct PendingUnit
         {
             internal readonly SealedEntry Entry;
-            // Where the unit stood, or -1.
-            internal readonly int X, Y;
+            // Where the unit is to lie, if known.
+            internal readonly GridPacking.Placement? Place;
 
-            internal PendingUnit(SealedEntry entry, int x, int y)
+            internal PendingUnit(SealedEntry entry, GridPacking.Placement? place)
             {
                 Entry = entry;
-                X = x;
-                Y = y;
+                Place = place;
             }
         }
 
@@ -235,8 +235,7 @@ namespace ArtisanWorkshop
             SealedPayload payload;
             try
             {
-                payload = BuildPayloadFromItems(PackViewItems(view), view.Kept,
-                    view.Recipe.UsesGridPacking ? item => KeepsPlace(view, item) : (Func<GameItem, bool>)null);
+                payload = BuildPayloadFromItems(PackViewItems(view), view.Kept);
             }
             catch (InvalidOperationException error)
             {
@@ -248,13 +247,6 @@ namespace ArtisanWorkshop
             Debug.Log($"[ArtisanWorkshop] Window record id={view.Pack.identifier} items={payload.TotalItemCount()} entries={payload.Entries.Count}");
             return true;
         }
-
-        // An item's place is written when the record had it, or when the item has been put there since
-        // the window was filled. A pack that was only looked into keeps its record, and with it stays
-        // the same item as its like for mods that stack.
-        private static bool KeepsPlace(PackView view, GameItem item) =>
-            !view.Opened.TryGetValue(item, out var opened) || opened.Recorded ||
-            opened.X != item.modifiedShape.minX || opened.Y != item.modifiedShape.minY;
 
         // A loose item dropped on a pack joins it, under the rules of the pack's window.
         internal static bool CanAddToPack(GameItem pack, GameItem item)
@@ -400,8 +392,34 @@ namespace ArtisanWorkshop
             view.Pack.Destroy();
         }
 
+        // Before the items are replaced, so that those that stay keep their places.
+        private static void RememberLay(PackView view)
+        {
+            // Not filled yet: the units still to come would have none.
+            if (view.Pending != null) return;
+            foreach (GameItem item in view.Grid.childItems)
+            {
+                string key;
+                try
+                {
+                    var one = new SealedPayload();
+                    one.AddEntry(CaptureEntry(item, 1));
+                    Normalize(one);
+                    key = RecordKey(one.Entries[0]);
+                }
+                catch (InvalidOperationException)
+                {
+                    continue;
+                }
+                if (!view.Lay.TryGetValue(key, out var places)) view.Lay.Add(key, places = new Queue<GridPacking.Placement>());
+                GridShape shape = item.modifiedShape;
+                places.Enqueue(new GridPacking.Placement(0, shape.minX, shape.minY, shape.orientation, shape.flipped));
+            }
+        }
+
         private static void RebuildPackView(PackView view)
         {
+            RememberLay(view);
             ClearPackViewItems(view);
             if (!TryGetPayload(view.Pack, out var payload))
             {
@@ -414,46 +432,69 @@ namespace ArtisanWorkshop
             view.Restored = view.BuildFrames = 0;
             view.Pending = new Queue<PendingUnit>(payload.TotalItemCount());
             view.Unplaced = new Queue<GameItem>();
-            // Units with a recorded place first, so that no other unit takes it.
+            // Units with a known place first, so that no other unit takes it.
+            var layout = view.Lay.Count > 0 ? null : ReadLayout(view.Pack);
+            var others = new List<PendingUnit>();
             foreach (SealedEntry entry in payload.Entries)
+            {
+                if (entry.Quantity <= 0) continue;
+                Queue<GridPacking.Placement> places = null;
+                if (layout == null) view.Lay.TryGetValue(RecordKey(entry), out places);
+                else if (layout.Count > 0 && entry.Shape?.Cells != null)
+                    layout.TryGetValue(Footprint(RestoreShape(entry.Shape)), out places);
                 for (int unit = 0; unit < entry.Quantity; unit++)
-                    if (entry.TryGetPosition(unit, out int x, out int y)) view.Pending.Enqueue(new PendingUnit(entry, x, y));
+                    if (places != null && places.Count > 0) view.Pending.Enqueue(new PendingUnit(entry, places.Dequeue()));
+                    else others.Add(new PendingUnit(entry, null));
+            }
             view.Placed = view.Pending.Count > 0;
-            foreach (SealedEntry entry in payload.Entries)
-                for (int unit = 0; unit < entry.Quantity; unit++)
-                    if (!entry.TryGetPosition(unit, out _, out _)) view.Pending.Enqueue(new PendingUnit(entry, -1, -1));
+            foreach (PendingUnit unit in others) view.Pending.Enqueue(unit);
+            view.Lay.Clear();
             FillPackView(view);
         }
 
-        private static Queue<GridPacking.Placement> PlanWindow(PackView view)
+        // Lays the restored items out page by page from the table, as the machine does: what it packed by the
+        // table lies as it was packed. Items beyond the last page the table can fill come after the planned ones
+        // and look for a free place.
+        private static void PlanWindow(PackView view)
         {
+            view.Layout = new Queue<GridPacking.Placement>();
+            var recipe = view.Recipe;
             var keys = new List<string>();
-            var counts = new List<int>();
-            var kinds = new List<int>();
+            var kinds = new List<Queue<GameItem>>();
             foreach (GameItem item in view.Unplaced)
             {
-                if (item.modifiedShape == null) return null;
+                if (item.modifiedShape == null) return;
                 string key = GridPacking.ShapeKey(item.modifiedShape);
                 int kind = keys.IndexOf(key);
                 if (kind < 0)
                 {
                     kind = keys.Count;
                     keys.Add(key);
-                    counts.Add(0);
+                    kinds.Add(new Queue<GameItem>());
                 }
-                counts[kind]++;
-                kinds.Add(kind);
+                kinds[kind].Enqueue(item);
             }
-            var selection = GridPackingTemplates.Bind(view.Recipe.Width, view.Recipe.Height, keys.ToArray());
-            var layout = selection?.FindBest(counts.ToArray());
-            // Machine plans may intentionally leave leftovers. A window must show every unit.
-            if (layout == null || layout.Length != kinds.Count) return null;
-            var slots = new Queue<GridPacking.Placement>[keys.Count];
-            for (int i = 0; i < slots.Length; i++) slots[i] = new Queue<GridPacking.Placement>();
-            foreach (var slot in layout) slots[slot.Kind].Enqueue(slot);
-            var ordered = new Queue<GridPacking.Placement>();
-            foreach (int kind in kinds) ordered.Enqueue(slots[kind].Dequeue());
-            return ordered;
+            var selection = GridPackingTemplates.Bind(recipe.Width, recipe.Height, keys.ToArray());
+            if (selection == null) return;
+            int pages = Pages(view.Pack);
+            var (columns, _) = PackPages.Arrange(recipe, pages, out _);
+            var planned = new Queue<GameItem>();
+            var left = new int[kinds.Count];
+            for (int page = 0; page < pages; page++)
+            {
+                for (int kind = 0; kind < left.Length; kind++) left[kind] = kinds[kind].Count;
+                var layout = selection.FindBest(left);
+                if (layout == null) break;
+                int x = page % columns * recipe.Width, y = page / columns * recipe.Height;
+                foreach (var place in layout)
+                {
+                    planned.Enqueue(kinds[place.Kind].Dequeue());
+                    view.Layout.Enqueue(new GridPacking.Placement(place.Kind, place.X + x, place.Y + y, place.Orientation, place.Flipped));
+                }
+            }
+            foreach (var rest in kinds)
+                while (rest.Count > 0) planned.Enqueue(rest.Dequeue());
+            view.Unplaced = planned;
         }
 
         // Restores units until the frame's share of time is used. The rest follow in later frames.
@@ -478,12 +519,10 @@ namespace ArtisanWorkshop
                         view.Kept.Add(unit.Entry);
                     else
                     {
-                        if (unit.X >= 0)
+                        if (unit.Place is GridPacking.Placement place)
                         {
                             // Its place is taken: it waits until the units that still have theirs are in.
-                            if (TryPlaceAt(view, item, unit.X, unit.Y, item.modifiedShape.orientation, item.modifiedShape.flipped))
-                                view.Opened[item] = (unit.X, unit.Y, true);
-                            else
+                            if (!TryPlaceAt(view, item, place.X, place.Y, place.Orientation, place.Flipped))
                                 view.Unplaced.Enqueue(item);
                         }
                         else if (templates)
@@ -497,7 +536,7 @@ namespace ArtisanWorkshop
                         view.Restored++;
                     }
                     if (templates && view.Unplaced.Count > 0 && view.Pending.Count == 0)
-                        view.Layout = PlanWindow(view);
+                        PlanWindow(view);
                     if (Stopwatch.GetTimestamp() - started > budget) break;
                 }
                 while (failure == null && view.Pending.Count == 0 && view.Unplaced.Count > 0 &&
@@ -531,9 +570,6 @@ namespace ArtisanWorkshop
                 return;
             }
             if (view.Pending.Count > 0 || view.Unplaced.Count > 0) return;
-            foreach (GameItem placed in view.Grid.childItems)
-                if (!view.Opened.ContainsKey(placed))
-                    view.Opened.Add(placed, (placed.modifiedShape.minX, placed.modifiedShape.minY, false));
             view.Unplaced = null;
             view.Layout = null;
             view.Pending = null;
@@ -577,7 +613,7 @@ namespace ArtisanWorkshop
         {
             GameGridInventory grid = view.Grid;
             int width = grid.inventoryShape.width, height = grid.inventoryShape.height;
-            // First as the item is turned, so its record reads the same after a visit to the window.
+            // First as the item is turned.
             GridShape own = item.modifiedShape;
             var shape = new GridShapeBuilder(own);
             // While the window fills, nothing leaves it: the cells before the one found for the same
@@ -605,7 +641,6 @@ namespace ArtisanWorkshop
             view.Unplaced = null;
             view.Layout = null;
             view.LastShape = null;
-            view.Opened.Clear();
             view.Filling = true;
             try
             {

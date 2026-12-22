@@ -81,6 +81,15 @@ namespace ArtisanWorkshop
                 entry.Quantity = quantity;
             }
 
+            // The same items in other records.
+            internal void Replace(SealedPayload other)
+            {
+                if (ReferenceEquals(other, this)) return;
+                entries.Clear();
+                totalItemCount = 0;
+                foreach (SealedEntry entry in other.entries) AddEntry(entry);
+            }
+
             internal void RemoveDepletedEntries() => entries.RemoveAll(entry => entry.Quantity <= 0);
         }
 
