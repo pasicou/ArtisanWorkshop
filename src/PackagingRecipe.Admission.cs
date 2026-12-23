@@ -101,8 +101,8 @@ namespace ArtisanWorkshop
                 int tier = WineHelper.GetWineQualityTier(item);
                 return tier >= 0 && tier < WineTiers.Length && OutputId == WineTiers[tier];
             }
-            return OutputId == EmptyWinePack && WineHelper.CanModifyLiquid(item) &&
-                WaterHelper.GetTotalVolume(item) == 0 && GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
+            // Not fermenting yet: empty, or prepared with water, berries and yeast. It is started outside the pack.
+            return OutputId == EmptyWinePack && WineHelper.CanModifyLiquid(item);
         }
 
         private static bool MatchesFreshFood(GameItem item) =>

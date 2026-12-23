@@ -45,6 +45,8 @@ namespace ArtisanWorkshop
             if (__result && IsPackedWine(__1)) __result = false;
         }
 
+        private static bool KeepPackedWineUnfermented(GameItem __0) => !IsPackedWine(__0);
+
         private const double PackViewBudgetMs = 6;
         private const int MaxPackViewExtraRows = 12;
 

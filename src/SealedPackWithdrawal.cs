@@ -30,6 +30,9 @@ namespace ArtisanWorkshop
                 prefix: Hook(nameof(OpenSealedPack)));
             var fill = AccessTools.Method(typeof(WineHelper), "CanFillBottle", new[] { typeof(GameItem), typeof(GameItem) });
             if (fill != null) patches.Patch(fill, postfix: Hook(nameof(RefuseFillingPackedWine)));
+            // Also what a mod's own way to ferment calls (Pen's equipped yeast bioreactor, Batch Wine).
+            patches.Patch(AccessTools.Method(typeof(WineHelper), nameof(WineHelper.StartFermentation), new[] { typeof(GameItem) }),
+                prefix: Hook(nameof(KeepPackedWineUnfermented)));
             patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.TryUnloadAll), new[] { typeof(bool) }),
                 prefix: Hook(nameof(UnloadSealedPack)));
         }
