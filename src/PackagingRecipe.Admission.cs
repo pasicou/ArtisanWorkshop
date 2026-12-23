@@ -5,7 +5,7 @@ namespace ArtisanWorkshop
 {
     internal sealed partial class PackagingRecipe
     {
-        internal bool RequiresBareGun => InputId == "printed_gun" || InputId == "glock_receiver" ||
+        internal bool HoldsGuns => InputId == "printed_gun" || InputId == "glock_receiver" ||
             InputId == "smg" || InputId == "revolver" || InputId == "handmade_pistol";
 
         private static bool CanBeInput(GameItem item) => item != null && !item.IsTag(NotForResale);
@@ -81,16 +81,11 @@ namespace ArtisanWorkshop
 
         private bool MatchesRequirements(GameItem item)
         {
-            if (RequiresBareGun) return MatchesBareGun(item);
             if (InputId == "wine_bottle") return MatchesWine(item);
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
             if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");
             return packingMode != "fresh_grid" || MatchesFreshFood(item);
         }
-
-        // Installed mods are child items. Empty gun slots are not.
-        private static bool MatchesBareGun(GameItem item) =>
-            GraphUtils.FindAllChildrenType<GameItem>(item).Count == 0;
 
         private bool MatchesWine(GameItem item)
         {

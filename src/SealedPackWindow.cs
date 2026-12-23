@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -14,11 +15,28 @@ namespace ArtisanWorkshop
         // to them is written to the record at once. A record changed by anything else replaces them.
         // A closed window keeps its items for the next opening, until the night.
         // Only the transient pack grid is tagged, never the gun or its saved state.
-        private const string BareGunGridTag = ModEntry.Id + "_bare_gun_grid";
+        private const string GunGridTag = ModEntry.Id + "_gun_grid";
+        private static readonly ConditionalWeakTable<GameItem, object> LockedGuns = new ConditionalWeakTable<GameItem, object>();
+
+        private static bool IsPackedGun(GameItem item) => item?.parentInventory?.IsTag(GunGridTag) == true;
 
         private static void CheckPackedGun(GameItem __0, ref bool __result)
         {
-            if (__result && __0?.parentInventory?.IsTag(BareGunGridTag) == true) __result = false;
+            if (__result && IsPackedGun(__0)) __result = false;
+        }
+
+        // The game asks CheckPackedGun before it puts a mod into a gun, but nothing before it takes one out. Taken
+        // from a packed gun, a mod would be outside and still in the record.
+        private static void LockPackedGun(GameItem gun)
+        {
+            if (gun == null || LockedGuns.TryGetValue(gun, out _)) return;
+            LockedGuns.Add(gun, null);
+            foreach (GraphNodeStorage node in GetInventoryNodes(gun))
+            {
+                if (!(node is GameInventory slot)) continue;
+                var before = slot.mayInventoryRemoveItemFunc;
+                slot.mayInventoryRemoveItemFunc = (mod, inventory) => !IsPackedGun(gun) && before?.Invoke(mod, inventory) != false;
+            }
         }
 
         private const double PackViewBudgetMs = 6;
@@ -124,7 +142,11 @@ namespace ArtisanWorkshop
             var view = new PackView { Pack = pack, Recipe = recipe, Window = window, Grid = (GameGridInventory)inventory };
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
-            if (recipe.RequiresBareGun) view.Grid.EnableTag(BareGunGridTag);
+            if (recipe.HoldsGuns)
+            {
+                view.Grid.EnableTag(GunGridTag);
+                view.Grid.onSlotAddItemEndFunc += (item, _, __) => LockPackedGun(item);
+            }
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
             view.Grid.onSlotAddItemEndFunc += (item, _, __) => PackViewChanged(view, item);

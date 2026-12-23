@@ -245,6 +245,9 @@ namespace ArtisanWorkshop
                     AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.MayModGun), new[] { typeof(GameItem) }),
                     postfix: Hook(nameof(CheckPackedGun)));
                 patches.Patch(
+                    AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.PlayEffect), new[] { typeof(string) }),
+                    prefix: Hook(nameof(IsNotRestoring)));
+                patches.Patch(
                     AccessTools.Method(typeof(GameItem), nameof(GameItem.GetItemMiscValue),
                         new[] { typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool) }),
                     postfix: Hook(nameof(AddSealedOwnValue)));
@@ -614,8 +617,8 @@ namespace ArtisanWorkshop
         {
             if (!TryGetPayload(pack, out var payload)) return -1;
             int highest = -1;
-            foreach (var entry in payload.Entries)
-                if (entry.Quantity > 0 && entry.StolenHeat > highest) highest = entry.StolenHeat;
+            foreach (var entry in WithContents(payload))
+                if (entry.StolenHeat > highest) highest = entry.StolenHeat;
             return highest > 0 ? highest : -1;
         }
 
@@ -623,9 +626,28 @@ namespace ArtisanWorkshop
         {
             if (!TryGetPayload(pack, out var payload)) return 0;
             int highest = 0;
-            foreach (var entry in payload.Entries)
-                if (entry.Quantity > 0 && entry.ContrabandLevel > highest) highest = entry.ContrabandLevel;
+            foreach (var entry in WithContents(payload))
+                if (entry.ContrabandLevel > highest) highest = entry.ContrabandLevel;
             return highest;
+        }
+
+        // Every packed item and what lies inside it (illegal yeast in a wine bottle), as an inspection finds them.
+        private static IEnumerable<SealedEntry> WithContents(SealedPayload payload)
+        {
+            foreach (var entry in payload.Entries)
+                if (entry.Quantity > 0)
+                    foreach (var item in WithContents(entry)) yield return item;
+        }
+
+        private static IEnumerable<SealedEntry> WithContents(SealedEntry entry)
+        {
+            yield return entry;
+            if (entry.Descendants == null) yield break;
+            IReadOnlyList<SealedChild> children;
+            try { children = ReadDescendants(entry); }
+            // A record that cannot be read stays packed (RestoreOrKeep).
+            catch (Exception) { yield break; }
+            foreach (SealedChild child in children) yield return child.Entry;
         }
 
         internal static void GetStolenSummaryCounts(GameItem pack, out int stolenCount, out int totalCount, out int maxHeat)
@@ -2355,12 +2377,16 @@ namespace ArtisanWorkshop
                 int entryRepSum = 0;
                 foreach (var entry in payload.Entries)
                 {
-                    if (entry.Quantity <= 0 || (entry.ContrabandLevel <= 0 && entry.StolenHeat <= 0)) continue;
-                    entryFineSum += Math.Max(0L, entry.UnitValue) * entry.Quantity;
-                    int perItemRep = 1 + Math.Max(0, entry.ContrabandLevel);
-                    if (entry.StolenHeat > 0)
-                        perItemRep += GetInspectionStolenValueTier(GetSealedInspectionBaseValue(entry));
-                    entryRepSum += perItemRep * entry.Quantity;
+                    if (entry.Quantity <= 0) continue;
+                    foreach (var found in WithContents(entry))
+                    {
+                        if (found.ContrabandLevel <= 0 && found.StolenHeat <= 0) continue;
+                        entryFineSum += Math.Max(0L, found.UnitValue) * entry.Quantity;
+                        int perItemRep = 1 + Math.Max(0, found.ContrabandLevel);
+                        if (found.StolenHeat > 0)
+                            perItemRep += GetInspectionStolenValueTier(GetSealedInspectionBaseValue(found));
+                        entryRepSum += perItemRep * entry.Quantity;
+                    }
                 }
 
                 if (entryFineSum > 0L)
@@ -2416,8 +2442,9 @@ namespace ArtisanWorkshop
                 long entrySum = 0L;
                 foreach (var entry in payload.Entries)
                 {
-                    if (entry.Quantity > 0 && entry.ContrabandLevel > 0)
-                        entrySum += Math.Max(0L, entry.UnitValue) * entry.Quantity;
+                    if (entry.Quantity <= 0) continue;
+                    foreach (var found in WithContents(entry))
+                        if (found.ContrabandLevel > 0) entrySum += Math.Max(0L, found.UnitValue) * entry.Quantity;
                 }
                 if (entrySum <= 0L) continue;
                 long shellVal = Math.Max(0L, item.GetValue());
