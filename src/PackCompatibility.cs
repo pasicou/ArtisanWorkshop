@@ -210,6 +210,7 @@ namespace ArtisanWorkshop
 
         internal static void Uninstall()
         {
+            SamplePermits.Clear();
             legacyRestrictedShimActive = false;
             foreach (string group in InstalledGroups.ToArray())
                 WorkshopDiagnostics.Cleanup(GroupStep(group), () =>
@@ -928,14 +929,24 @@ namespace ArtisanWorkshop
             }
         }
 
+        // What a permit type says about a fresh item of an ID. The game asks once for every active permit each
+        // time a pack is made, and a sample gun builds its window, so one sample answers for all of them.
+        private static readonly Dictionary<(string Id, string Type), bool> SamplePermits =
+            new Dictionary<(string, string), bool>();
+
         private static bool IsSampleIdCoveredByPermit(string sampleId, string itemType)
         {
             if (string.IsNullOrEmpty(sampleId)) return false;
+            if (SamplePermits.TryGetValue((sampleId, itemType), out bool covered)) return covered;
             GameItem sample = null;
             try
             {
                 sample = DirectoryMaster.Create<GameItem>(sampleId);
-                return sample != null && PermitHelper.IsCoveredType(sample, itemType);
+                if (sample == null) return false;
+                if (PlayerStore.HasInstance)
+                    foreach (var permit in PlayerStore.Instance.ActivePermits)
+                        SamplePermits[(sampleId, permit.Item1)] = PermitHelper.IsCoveredType(sample, permit.Item1);
+                return SamplePermits[(sampleId, itemType)] = PermitHelper.IsCoveredType(sample, itemType);
             }
             finally
             {
