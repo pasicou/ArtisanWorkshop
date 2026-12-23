@@ -63,6 +63,14 @@
       "text": "Нельзя достать: {0}"
     },
     {
+      "key": "tooltip_packed_wine",
+      "text": "Достаньте, чтобы использовать"
+    },
+    {
+      "key": "tooltip_packed_wine_unfermented",
+      "text": "Достаньте, чтобы начать брожение"
+    },
+    {
       "key": "tooltip_packing_premium_gain",
       "text": "Надбавка за прилавком повышает цену продажи на {0}"
     },

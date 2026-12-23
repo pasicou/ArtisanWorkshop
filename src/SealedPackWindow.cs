@@ -30,19 +30,23 @@ namespace ArtisanWorkshop
         private static void KeepWineClosed(GameGridInventory grid)
         {
             grid.EnableTag(WineGridTag);
-            grid.onSlotAddItemEndFunc += (item, _, __) => SetWineClosed(item, true);
-            grid.onSlotRemoveItemEndFunc += (item, _, __) => SetWineClosed(item, false);
+            // The game activates an item only if neither the item nor its grid says no.
+            grid.mayActivateSlotItemFunc = (_, __, ___) => false;
         }
 
-        private static void SetWineClosed(GameItem item, bool closed)
+        // Pouring from a bottle, or into one: the packed bottle is the first or the second item.
+        private static void RefusePouringPackedWine(GameItem __0, GameItem __1, ref bool __result)
         {
-            if (item == null) return;
-            item.forceDisableActivate = item.forceDisableUse = closed;
+            if (__result && (IsPackedWine(__0) || IsPackedWine(__1))) __result = false;
         }
 
-        private static void RefuseFillingPackedWine(GameItem __1, ref bool __result)
+        internal static void AddPackedWineTooltip(RichTextBuilder builder, GameItem item)
         {
-            if (__result && IsPackedWine(__1)) __result = false;
+            if (!IsPackedWine(item)) return;
+            builder.AddLine(WineHelper.IsFinishedWine(item)
+                ? Loc.Get("tooltip_packed_wine", "请取出后再使用", "Take it out to use it")
+                : Loc.Get("tooltip_packed_wine_unfermented", "请取出后再发酵", "Take it out to ferment it"),
+                color: RenderHandler.ColorPalette.LightYellow);
         }
 
         private static bool KeepPackedWineUnfermented(GameItem __0) => !IsPackedWine(__0);

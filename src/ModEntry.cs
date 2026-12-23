@@ -62,6 +62,7 @@ namespace ArtisanWorkshop
             ModHook.OnCreateTooltipLate += PackCompatibility.AddPremiumTooltip;
             ModHook.OnCreateTooltipLate += PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate += SealedPacks.AddTooltip;
+            ModHook.OnCreateTooltipLate += SealedPacks.AddPackedWineTooltip;
             ModHook.OnCreateTooltipLate += PackVending.AddTooltip;
             ModHook.OnCreateTooltipLate += PackagingMachine.AddUpgradeTooltip;
             WorkshopDiagnostics.Initialize("expose packaging API", PackagingApi.Register, startup: true);
@@ -89,6 +90,7 @@ namespace ArtisanWorkshop
             ModHook.OnCreateTooltipLate -= PackCompatibility.AddPremiumTooltip;
             ModHook.OnCreateTooltipLate -= PackCountBadge.AddTooltip;
             ModHook.OnCreateTooltipLate -= SealedPacks.AddTooltip;
+            ModHook.OnCreateTooltipLate -= SealedPacks.AddPackedWineTooltip;
             ModHook.OnCreateTooltipLate -= PackVending.AddTooltip;
             ModHook.OnCreateTooltipLate -= PackagingMachine.AddUpgradeTooltip;
             WorkshopDiagnostics.Cleanup("diagnostics", WorkshopDiagnostics.Unregister);

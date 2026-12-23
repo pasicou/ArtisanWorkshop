@@ -63,6 +63,14 @@
       "text": "Impossible à sortir : {0}"
     },
     {
+      "key": "tooltip_packed_wine",
+      "text": "Sortez-la du paquet pour l'utiliser"
+    },
+    {
+      "key": "tooltip_packed_wine_unfermented",
+      "text": "Sortez-la du paquet pour la fermentation"
+    },
+    {
       "key": "tooltip_packing_premium_gain",
       "text": "La prime au comptoir ajoute {0} au prix de vente"
     },

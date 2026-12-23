@@ -63,6 +63,14 @@
       "text": "Não pode ser retirado: {0}"
     },
     {
+      "key": "tooltip_packed_wine",
+      "text": "Retire para usar"
+    },
+    {
+      "key": "tooltip_packed_wine_unfermented",
+      "text": "Retire para fermentar"
+    },
+    {
       "key": "tooltip_packing_premium_gain",
       "text": "O ágio do balcão soma {0} ao preço de venda"
     },

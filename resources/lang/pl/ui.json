@@ -63,6 +63,14 @@
       "text": "Nie można wyjąć: {0}"
     },
     {
+      "key": "tooltip_packed_wine",
+      "text": "Wyjmij, aby użyć"
+    },
+    {
+      "key": "tooltip_packed_wine_unfermented",
+      "text": "Wyjmij, aby rozpocząć fermentację"
+    },
+    {
       "key": "tooltip_packing_premium_gain",
       "text": "Premia przy ladzie podnosi cenę sprzedaży o {0}"
     },
