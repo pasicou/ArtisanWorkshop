@@ -28,12 +28,15 @@ namespace ArtisanWorkshop
             patches.Patch(AccessTools.Method(typeof(ItemMouseDoubleClickHandler),
                 nameof(ItemMouseDoubleClickHandler.OpenContentAction), new[] { typeof(GameItem), typeof(Vector2) }),
                 prefix: Hook(nameof(OpenSealedPack)));
+            var fill = AccessTools.Method(typeof(WineHelper), "CanFillBottle", new[] { typeof(GameItem), typeof(GameItem) });
+            if (fill != null) patches.Patch(fill, postfix: Hook(nameof(RefuseFillingPackedWine)));
             patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.TryUnloadAll), new[] { typeof(bool) }),
                 prefix: Hook(nameof(UnloadSealedPack)));
         }
 
         private static void OfferSealedOpenAndUnload(GameItem ___currentItem, ref bool ___canOpen, ref bool ___canUnload)
         {
+            if (IsPackedWine(___currentItem)) ___canOpen = ___canUnload = false;
             if (___currentItem == null || !IsSealedPack(___currentItem)) return;
             ___canOpen = TryGetOpenablePayload(___currentItem, out _);
             ___canUnload = !___currentItem.IsTag("IS_UNLOAD_DISABLED_TAG") &&
@@ -58,6 +61,7 @@ namespace ArtisanWorkshop
 
         private static bool OpenSealedPack(GameItem newItem)
         {
+            if (IsPackedWine(newItem)) return false;
             if (!ModEntry.Enabled || newItem == null || !IsSealedPack(newItem)) return true;
             ShowPackView(newItem, toggle: false);
             return false;

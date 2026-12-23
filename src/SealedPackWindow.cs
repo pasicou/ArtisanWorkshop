@@ -21,6 +21,30 @@ namespace ArtisanWorkshop
             if (__result && __0?.parentInventory?.IsTag(BareGunGridTag) == true) __result = false;
         }
 
+        // A bottle in a pack stays as it is: emptied, drunk or filled it would no longer be what its pack
+        // holds. It is not opened, used or poured into; taken out, it is an ordinary bottle again.
+        private const string WineGridTag = ModEntry.Id + "_wine_grid";
+
+        private static bool IsPackedWine(GameItem item) => item?.parentInventory?.IsTag(WineGridTag) == true;
+
+        private static void KeepWineClosed(GameGridInventory grid)
+        {
+            grid.EnableTag(WineGridTag);
+            grid.onSlotAddItemEndFunc += (item, _, __) => SetWineClosed(item, true);
+            grid.onSlotRemoveItemEndFunc += (item, _, __) => SetWineClosed(item, false);
+        }
+
+        private static void SetWineClosed(GameItem item, bool closed)
+        {
+            if (item == null) return;
+            item.forceDisableActivate = item.forceDisableUse = closed;
+        }
+
+        private static void RefuseFillingPackedWine(GameItem __1, ref bool __result)
+        {
+            if (__result && IsPackedWine(__1)) __result = false;
+        }
+
         private const double PackViewBudgetMs = 6;
         private const int MaxPackViewExtraRows = 12;
 
@@ -125,6 +149,7 @@ namespace ArtisanWorkshop
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
             if (recipe.RequiresBareGun) view.Grid.EnableTag(BareGunGridTag);
+            if (recipe.InputId == "wine_bottle") KeepWineClosed(view.Grid);
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
             view.Grid.onSlotAddItemEndFunc += (item, _, __) => PackViewChanged(view, item);
