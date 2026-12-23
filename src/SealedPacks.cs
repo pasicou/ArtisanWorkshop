@@ -395,12 +395,14 @@ namespace ArtisanWorkshop
 
         private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(SealedPacks), name);
 
-        internal static void InitSealedItem(GameItem pack)
+        internal static void InitSealedItem(GameItem pack, PackagingRecipe recipe)
         {
             pack.activateDefault = false;
             pack.mayActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
             pack.canActivateSlotItemFunc = (item, _, __) => TryGetUnpackablePayload(item, out SealedPayload ignored);
             pack.onActivateSlotItemFunc = (item, _, __) => TakeOneFromPack(item);
+            if (recipe.HoldsBottles)
+                pack.onCycleEndSlotItemFunc = (item, _, __) => LetWineAge(item);
             // The save keeps the picture and the tag; a pack saved before they existed gets them here.
             pack.onLoaded += FollowFillOnLoad;
         }
@@ -2807,6 +2809,7 @@ namespace ArtisanWorkshop
 
         private static string DescribeEntryCondition(SealedEntry entry, bool includePurity)
         {
+            if (IsFermenting(entry)) return LocHelper.GetLocalizedMechanic("mech_wine_fermenting_status").TrimEnd('.', '…', ' ');
             if (entry.Features == null) return null;
             var labels = new List<string>();
             if (includePurity)

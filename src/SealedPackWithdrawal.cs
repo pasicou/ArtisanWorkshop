@@ -33,16 +33,12 @@ namespace ArtisanWorkshop
                 var pour = AccessTools.Method(typeof(WineHelper), name, new[] { typeof(GameItem), typeof(GameItem) });
                 if (pour != null) patches.Patch(pour, postfix: Hook(nameof(RefusePouringPackedWine)));
             }
-            // Also what a mod's own way to ferment calls (Pen's equipped yeast bioreactor, Batch Wine).
-            patches.Patch(AccessTools.Method(typeof(WineHelper), nameof(WineHelper.StartFermentation), new[] { typeof(GameItem) }),
-                prefix: Hook(nameof(KeepPackedWineUnfermented)));
             patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.TryUnloadAll), new[] { typeof(bool) }),
                 prefix: Hook(nameof(UnloadSealedPack)));
         }
 
         private static void OfferSealedOpenAndUnload(GameItem ___currentItem, ref bool ___canOpen, ref bool ___canUnload)
         {
-            if (IsPackedWine(___currentItem)) ___canOpen = ___canUnload = false;
             if (___currentItem == null || !IsSealedPack(___currentItem)) return;
             ___canOpen = TryGetOpenablePayload(___currentItem, out _);
             ___canUnload = !___currentItem.IsTag("IS_UNLOAD_DISABLED_TAG") &&
@@ -67,7 +63,6 @@ namespace ArtisanWorkshop
 
         private static bool OpenSealedPack(GameItem newItem)
         {
-            if (IsPackedWine(newItem)) return false;
             if (!ModEntry.Enabled || newItem == null || !IsSealedPack(newItem)) return true;
             ShowPackView(newItem, toggle: false);
             return false;

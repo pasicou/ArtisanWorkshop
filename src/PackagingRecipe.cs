@@ -314,7 +314,7 @@ namespace ArtisanWorkshop
             pack.shortDescription = SealedPackDescription();
             // Catalog callers can construct this ID for save decoding, but only producers fill it.
             pack.unitValue = 0L;
-            SealedPacks.InitSealedItem(pack);
+            SealedPacks.InitSealedItem(pack, this);
             return pack;
         }
 

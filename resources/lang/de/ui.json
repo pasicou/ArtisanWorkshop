@@ -67,10 +67,6 @@
       "text": "Zum Benutzen herausnehmen"
     },
     {
-      "key": "tooltip_packed_wine_unfermented",
-      "text": "Zum Vergären herausnehmen"
-    },
-    {
       "key": "tooltip_packing_premium_gain",
       "text": "Der Thekenaufschlag erhöht den Verkaufspreis um {0}"
     },

@@ -21,36 +21,6 @@ namespace ArtisanWorkshop
             if (__result && __0?.parentInventory?.IsTag(BareGunGridTag) == true) __result = false;
         }
 
-        // A bottle in a pack stays as it is: emptied, drunk or filled it would no longer be what its pack
-        // holds. It is not opened, used or poured into; taken out, it is an ordinary bottle again.
-        private const string WineGridTag = ModEntry.Id + "_wine_grid";
-
-        private static bool IsPackedWine(GameItem item) => item?.parentInventory?.IsTag(WineGridTag) == true;
-
-        private static void KeepWineClosed(GameGridInventory grid)
-        {
-            grid.EnableTag(WineGridTag);
-            // The game activates an item only if neither the item nor its grid says no.
-            grid.mayActivateSlotItemFunc = (_, __, ___) => false;
-        }
-
-        // Pouring from a bottle, or into one: the packed bottle is the first or the second item.
-        private static void RefusePouringPackedWine(GameItem __0, GameItem __1, ref bool __result)
-        {
-            if (__result && (IsPackedWine(__0) || IsPackedWine(__1))) __result = false;
-        }
-
-        internal static void AddPackedWineTooltip(RichTextBuilder builder, GameItem item)
-        {
-            if (!IsPackedWine(item)) return;
-            builder.AddLine(WineHelper.IsFinishedWine(item)
-                ? Loc.Get("tooltip_packed_wine", "请取出后再使用", "Take it out to use it")
-                : Loc.Get("tooltip_packed_wine_unfermented", "请取出后再发酵", "Take it out to ferment it"),
-                color: RenderHandler.ColorPalette.LightYellow);
-        }
-
-        private static bool KeepPackedWineUnfermented(GameItem __0) => !IsPackedWine(__0);
-
         private const double PackViewBudgetMs = 6;
         private const int MaxPackViewExtraRows = 12;
 
@@ -155,7 +125,7 @@ namespace ArtisanWorkshop
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
             if (recipe.RequiresBareGun) view.Grid.EnableTag(BareGunGridTag);
-            if (recipe.InputId == "wine_bottle") KeepWineClosed(view.Grid);
+            if (recipe.HoldsBottles) SetUpWineGrid(view.Grid);
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
             view.Grid.onSlotAddItemEndFunc += (item, _, __) => PackViewChanged(view, item);
@@ -422,6 +392,8 @@ namespace ArtisanWorkshop
                 DropPackView(view);
                 return;
             }
+            // A window left open would go on changing its item with no word to the record.
+            foreach (GameItem item in view.Grid.childItems) item.CloseContentWindow(includeChildren: true);
             // Asked for or not: an item can change with no word to its grid, long after the click
             // that led to it (the label printer changes it from its own panel).
             CommitPackView(view);

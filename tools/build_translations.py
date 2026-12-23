@@ -206,16 +206,6 @@ STRINGS = {
         "ru": "Достаньте, чтобы использовать",
         "es": "Sácala para usarla",
     }),
-    "tooltip_packed_wine_unfermented": ("ui", {
-        "zh-cn": "请取出后再发酵",
-        "en-us": "Take it out to ferment it",
-        "fr": "Sortez-la du paquet pour la fermentation",
-        "de": "Zum Vergären herausnehmen",
-        "ja": "取り出してから発酵させてください",
-        "pl": "Wyjmij, aby rozpocząć fermentację",
-        "ru": "Достаньте, чтобы начать брожение",
-        "es": "Sácala para fermentarla",
-    }),
     "tooltip_packing_premium_gain": ("ui", {
         "zh-cn": "因整包溢价，售价会增加 {0}",
         "en-us": "The counter premium adds {0} to the sell price",

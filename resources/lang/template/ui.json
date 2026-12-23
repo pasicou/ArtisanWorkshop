@@ -67,10 +67,6 @@
       "text": "Take it out to use it"
     },
     {
-      "key": "tooltip_packed_wine_unfermented",
-      "text": "Take it out to ferment it"
-    },
-    {
       "key": "tooltip_packing_premium_gain",
       "text": "The counter premium adds {0} to the sell price"
     },

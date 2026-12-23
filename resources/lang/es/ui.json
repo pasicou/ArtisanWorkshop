@@ -67,10 +67,6 @@
       "text": "Sácala para usarla"
     },
     {
-      "key": "tooltip_packed_wine_unfermented",
-      "text": "Sácala para fermentarla"
-    },
-    {
       "key": "tooltip_packing_premium_gain",
       "text": "La prima de mostrador suma {0} al precio de venta"
     },

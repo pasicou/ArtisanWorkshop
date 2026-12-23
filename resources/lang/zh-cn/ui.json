@@ -67,10 +67,6 @@
       "text": "请取出后再使用"
     },
     {
-      "key": "tooltip_packed_wine_unfermented",
-      "text": "请取出后再发酵"
-    },
-    {
       "key": "tooltip_packing_premium_gain",
       "text": "因整包溢价，售价会增加 {0}"
     },

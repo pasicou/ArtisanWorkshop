@@ -8,6 +8,9 @@ namespace ArtisanWorkshop
         internal bool RequiresBareGun => InputId == "printed_gun" || InputId == "glock_receiver" ||
             InputId == "smg" || InputId == "revolver" || InputId == "handmade_pistol";
 
+        // A mod can make the empty beer bottle one to brew in.
+        internal bool HoldsBottles => InputId == "wine_bottle" || InputId == "empty_beer_bottle";
+
         private static bool CanBeInput(GameItem item) => item != null && !item.IsTag(NotForResale);
 
         internal static bool TryFindForItem(GameItem item, out PackagingRecipe recipe)
@@ -101,8 +104,8 @@ namespace ArtisanWorkshop
                 int tier = WineHelper.GetWineQualityTier(item);
                 return tier >= 0 && tier < WineTiers.Length && OutputId == WineTiers[tier];
             }
-            // Not fermenting yet: empty, or prepared with water, berries and yeast. It is started outside the pack.
-            return OutputId == EmptyWinePack && WineHelper.CanModifyLiquid(item);
+            // Empty, prepared or fermenting: a bottle leaves the crate once its wine is done (LetWineAge).
+            return OutputId == EmptyWinePack;
         }
 
         private static bool MatchesFreshFood(GameItem item) =>
