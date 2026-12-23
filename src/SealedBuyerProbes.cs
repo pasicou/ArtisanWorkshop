@@ -62,8 +62,9 @@ namespace ArtisanWorkshop
         private static bool KeepBuyerProbe(GameItem pack, SealedPayload payload, int index, GameItem item)
         {
             int entries = payload.Entries.Count;
-            // Items with an inventory own a window. They are restored for each check.
-            if (!(item is GameItemElement probe) || probe.contentWindow != null || probe.parentInventory != null ||
+            // A gun or a wine bottle is kept with its window, which is hidden: building it is most of what
+            // restoring one costs, and the trade panel asks five times a second.
+            if (!(item is GameItemElement probe) || probe.parentInventory != null ||
                 probe.IsDestroyed() || buyerProbeCount >= MaxBuyerProbes || !CanKeepBuyerProbes())
                 return false;
 
