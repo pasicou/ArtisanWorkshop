@@ -1115,8 +1115,7 @@ namespace ArtisanWorkshop
                 SealedPacks.SealedPayload payload;
                 try
                 {
-                    payload = layout == null ? RecordBatch(recipe, batch)
-                        : SealedPacks.BuildPayloadFromLayout(PlanPlaces(batch, layout));
+                    payload = RecordBatch(recipe, batch);
                 }
                 catch (InvalidOperationException error)
                 {
@@ -1125,6 +1124,7 @@ namespace ArtisanWorkshop
                 }
                 if (payload.TotalItemCount() != batch.Count) return false;
                 SealedPacks.WritePayload(pack, payload);
+                if (layout != null) SealedPacks.RememberLayout(pack, recipe, PlanPlaces(batch, layout));
                 timing.MoveTicks += Stopwatch.GetTimestamp() - captureStarted;
 
                 if (!Publish(pack, reservedOutputSlot, ref timing) || !PayForPack()) return false;
