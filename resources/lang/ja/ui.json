@@ -83,6 +83,10 @@
       "text": "梱包"
     },
     {
+      "key": "machine_shortfall",
+      "text": "数が足りない\n{0} {1}/{2}"
+    },
+    {
       "key": "machine_auto_pack",
       "text": "自動梱包"
     },

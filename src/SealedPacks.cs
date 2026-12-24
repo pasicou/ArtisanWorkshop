@@ -547,13 +547,14 @@ namespace ArtisanWorkshop
         private static string EncodeForWriting(SealedPayload payload)
         {
             payload.ForgetDerived();
-            foreach (SealedEntry entry in payload.Entries) entry.DropSurplusPositions();
+            Normalize(payload);
             payload.Version = CurrentVersion;
             return EncodePayload(payload);
         }
 
         private static void WriteRecord(GameItem pack, SealedPayload payload, string raw, bool recordOnly)
         {
+            FollowLayout(pack, payload);
             // Before the tags below, which follow the entries.
             if (!SaveManager.IsDecoding)
                 PackagingRecipe.FollowSealedCount(pack,
@@ -669,21 +670,17 @@ namespace ArtisanWorkshop
         }
 
         // kept: records of units that could not be restored, written back as they are.
-        // placed: the items lie in the pack's window; says which of them have their place written.
         internal static SealedPayload BuildPayloadFromItems(IEnumerable<GameItem> items,
-            IEnumerable<SealedEntry> kept = null, Func<GameItem, bool> placed = null)
+            IEnumerable<SealedEntry> kept = null)
         {
             var payload = new SealedPayload();
             var merge = new SealedEntryMerge(payload);
             foreach (GameItem item in items)
             {
                 if (item == null) continue;
-                var entry = CaptureEntry(item, 1);
-                if (placed != null && placed(item)) entry.SetPosition(item.modifiedShape);
-                merge.Add(entry);
+                merge.Add(CaptureEntry(item, 1));
             }
             if (kept == null) return payload;
-            // Unchanged and unmerged: comparing records can need the item's factory, which is missing.
             var units = new Dictionary<SealedEntry, int>();
             var order = new List<SealedEntry>();
             foreach (SealedEntry entry in kept)
@@ -696,37 +693,6 @@ namespace ArtisanWorkshop
                 }
             }
             foreach (SealedEntry entry in order) payload.AddEntry(entry.Copy(units[entry]));
-            return payload;
-        }
-
-        // The record of a batch the machine has laid out: every item turned and placed as planned, in the
-        // order the pack's window writes them, so that looking into the pack leaves its record as it is.
-        internal static SealedPayload BuildPayloadFromLayout(List<(GameItem Item, GridShape Place)> plan)
-        {
-            plan.Sort((first, second) =>
-            {
-                int row = first.Place.minY.CompareTo(second.Place.minY);
-                return row != 0 ? row : first.Place.minX.CompareTo(second.Place.minX);
-            });
-            var payload = new SealedPayload();
-            var merge = new SealedEntryMerge(payload);
-            foreach (var (item, place) in plan)
-            {
-                GridShape own = item.modifiedShape;
-                SealedEntry entry;
-                // Read as it will lie. The item itself is left alone: the seal may still be called off.
-                item.modifiedShape = place;
-                try
-                {
-                    entry = CaptureEntry(item, 1);
-                }
-                finally
-                {
-                    item.modifiedShape = own;
-                }
-                entry.SetPosition(place);
-                merge.Add(entry);
-            }
             return payload;
         }
 
@@ -792,10 +758,9 @@ namespace ArtisanWorkshop
             // Native default shapes can differ between game branches.
             if (item.shape != null)
                 entry.Shape = CaptureShape(item.shape, preservePosition: true);
+            // How a packed item is turned is not recorded (Normalize).
             if (item.modifiedShape != null &&
-                (preservePosition || item.modifiedShape.orientation != 0 || item.modifiedShape.flipped ||
-                 item.modifiedXOrigin != 0 || item.modifiedYOrigin != 0 ||
-                 !SameSavedShape(item.modifiedShape, item.shape, comparePosition: false)))
+                (preservePosition || item.shape == null || !GridPacking.SameFootprint(item.modifiedShape, item.shape)))
             {
                 entry.ModifiedShape = CaptureShape(item.modifiedShape, preservePosition);
                 entry.ModifiedXOrigin = item.modifiedXOrigin;

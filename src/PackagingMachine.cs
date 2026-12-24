@@ -294,7 +294,7 @@ namespace ArtisanWorkshop
                 .SetDescription(Loc.Get("machine_block_packaged_input_desc",
                     "勾选后，「投料」不接收包装。\n如需将包装重新投入以合并内容物，请取消勾选。",
                     "When checked, Input does not accept packs.\nUncheck to put packs back in and combine their contents."));
-            var controls = MachineryStack.Vertical(button, autoPackToggle, sameSpecToggle,
+            var controls = MachineryStack.Vertical(button, shortfall, autoPackToggle, sameSpecToggle,
                 fullPackToggle, blockPackagedInputToggle)
                 .SetAlign(MachineryStack.Align.Start);
             var inputPanel = MachineHelper.Panel(Loc.Get("machine_panel_input", "投料", "Input"), input, "storage");
@@ -306,6 +306,7 @@ namespace ArtisanWorkshop
                 new MachineryIntake(MachineryStack.Vertical(manual, changelogButton)), "note");
             var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 3, 1, 2, 4 },
                 inputPanel, controlPanel, outputPanel, powerPanel, notePanel);
+            window.openCallback += ShowShortfall;
             window.openCallback += () => PackagingChangeNotice.Show(window);
             changelogButton.SetCallback(() => PackagingChangeNotice.Show(window, requested: true));
             machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
@@ -322,12 +323,18 @@ namespace ArtisanWorkshop
             input.onSlotAddItemEndFunc += (added, _, __) =>
             {
                 inputRevision++;
+                ClearShortfall();
                 if (added != null && !HopperHelper.IsHopper(added)) ScheduleAutoPack();
             };
-            input.onSlotRemoveItemEndFunc += (_, __, ___) => inputRevision++;
+            input.onSlotRemoveItemEndFunc += (_, __, ___) =>
+            {
+                inputRevision++;
+                ClearShortfall();
+            };
             input.onSlotChangeAmountItemFunc += (changed, _, __) =>
             {
                 inputRevision++;
+                ClearShortfall();
                 if (changed != null && !HopperHelper.IsHopper(changed)) ScheduleAutoPack();
             };
             output.mayInventoryAddItemFunc = (item, _) =>
@@ -413,6 +420,7 @@ namespace ArtisanWorkshop
             if (SaveManager.IsDecoding) return;
             machine.ModifyTag(FullPackTag, state => state.Enable().SetBool(on));
             inputRevision++;
+            ShowShortfall();
             ScheduleAutoPack();
         }
 
@@ -920,6 +928,7 @@ namespace ArtisanWorkshop
                         frameStarted = Stopwatch.GetTimestamp();
                     }
                 }
+                if (CanPack(store, generation)) ShowShortfall();
             }
             finally
             {
@@ -1115,8 +1124,7 @@ namespace ArtisanWorkshop
                 SealedPacks.SealedPayload payload;
                 try
                 {
-                    payload = layout == null ? RecordBatch(recipe, batch)
-                        : SealedPacks.BuildPayloadFromLayout(PlanPlaces(batch, layout));
+                    payload = RecordBatch(recipe, batch);
                 }
                 catch (InvalidOperationException error)
                 {
@@ -1125,6 +1133,7 @@ namespace ArtisanWorkshop
                 }
                 if (payload.TotalItemCount() != batch.Count) return false;
                 SealedPacks.WritePayload(pack, payload);
+                if (layout != null) SealedPacks.RememberLayout(pack, recipe, PlanPlaces(batch, layout));
                 timing.MoveTicks += Stopwatch.GetTimestamp() - captureStarted;
 
                 if (!Publish(pack, reservedOutputSlot, ref timing) || !PayForPack()) return false;

@@ -52,7 +52,6 @@ namespace ArtisanWorkshop
                     if (!group.CanMerge(values)) continue;
                     group.Include(values);
                     payload.SetQuantity(group.Entry, group.Entry.Quantity + entry.Quantity);
-                    group.Entry.AddPositions(entry.Positions);
                     return;
                 }
                 choices.Add(new Group(entry, values));
@@ -131,7 +130,6 @@ namespace ArtisanWorkshop
             {
                 var copy = (SealedEntry)MemberwiseClone();
                 copy.Quantity = 1;
-                copy.Positions = null;
                 if (Tags == null) return copy;
                 var tags = new List<SealedTag>(Tags.Count);
                 foreach (SealedTag tag in Tags)

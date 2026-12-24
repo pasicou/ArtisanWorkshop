@@ -210,6 +210,7 @@ namespace ArtisanWorkshop
 
         internal static void Uninstall()
         {
+            SamplePermits.Clear();
             legacyRestrictedShimActive = false;
             foreach (string group in InstalledGroups.ToArray())
                 WorkshopDiagnostics.Cleanup(GroupStep(group), () =>
@@ -928,14 +929,24 @@ namespace ArtisanWorkshop
             }
         }
 
+        // What a permit type says about a fresh item of an ID. The game asks once for every active permit each
+        // time a pack is made, and a sample gun builds its window, so one sample answers for all of them.
+        private static readonly Dictionary<(string Id, string Type), bool> SamplePermits =
+            new Dictionary<(string, string), bool>();
+
         private static bool IsSampleIdCoveredByPermit(string sampleId, string itemType)
         {
             if (string.IsNullOrEmpty(sampleId)) return false;
+            if (SamplePermits.TryGetValue((sampleId, itemType), out bool covered)) return covered;
             GameItem sample = null;
             try
             {
                 sample = DirectoryMaster.Create<GameItem>(sampleId);
-                return sample != null && PermitHelper.IsCoveredType(sample, itemType);
+                if (sample == null) return false;
+                if (PlayerStore.HasInstance)
+                    foreach (var permit in PlayerStore.Instance.ActivePermits)
+                        SamplePermits[(sampleId, permit.Item1)] = PermitHelper.IsCoveredType(sample, permit.Item1);
+                return SamplePermits[(sampleId, itemType)] = PermitHelper.IsCoveredType(sample, itemType);
             }
             finally
             {
@@ -962,6 +973,9 @@ namespace ArtisanWorkshop
         {
             if (allowedTags == null && allowedId == null) return;
             var nativeFilter = itemInventory.mayInventoryAddItemFunc;
+            var rules = nativeFilter.GetInvocationList();
+            // Another mod's rule can read anything, so its items are restored and asked.
+            bool isGameRule = rules.Length == 1 && rules[0].Method.DeclaringType?.DeclaringType == typeof(ContainerHelper);
             // Some containers wrap and invoke this delegate directly, so expose the combined result.
             itemInventory.mayInventoryAddItemFunc = (item, inventory) =>
             {
@@ -984,6 +998,9 @@ namespace ArtisanWorkshop
                     foreach (var entry in payload.Entries)
                     {
                         if (entry.Quantity <= 0) continue;
+                        bool? stored = isGameRule ? MayStoreEntry(entry, allowedTags, allowedId) : null;
+                        if (stored == false) return false;
+                        if (stored == true) continue;
                         GameItem probe = null;
                         try
                         {
@@ -1001,6 +1018,17 @@ namespace ArtisanWorkshop
 
                 return false;
             };
+        }
+
+        // The game's rule (ContainerHelper.InitContainerItem) read from the record: every bay asks while a pack is
+        // carried, and restoring a gun builds its window. Null when the record does not tell.
+        private static bool? MayStoreEntry(SealedPacks.SealedEntry entry, List<string> allowedTags, List<string> allowedId)
+        {
+            if (!SealedPacks.IsLoaded(entry)) return false;
+            if (!entry.FullTags || entry.HasTag("BACKPACK_TAG") || entry.HasTag("CONTAINER_TAG") ||
+                entry.IsGameItemType("MACHINE")) return null;
+            return allowedTags == null || allowedTags.Exists(entry.HasTag) ||
+                (allowedId != null && allowedId.Contains(entry.Identifier));
         }
 
         private static void ForgetRefusal() => refusalItem = null;

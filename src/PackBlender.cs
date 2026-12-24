@@ -113,37 +113,71 @@ namespace ArtisanWorkshop
             return false;
         }
 
+        // The items that fit whole are poured together. The game pours each in ten rounds, but as long as nothing
+        // runs over, the amounts just add up and the temperature mixes to the same. Only an item that overfills
+        // the container is poured the game's way, since then the rounds decide what runs over.
         private static void BlendSealedPack(MachinePackInput input, GameItem liquidContainer, int loss)
         {
+            // Counted here, not asked again: a mod can hold the liquids back until all items of a drop are in.
+            long free = (long)WaterHelper.GetTotalCapacity(liquidContainer) - WaterHelper.GetCurrentCapacityUL(liquidContainer);
+            if (free <= 0) return;
             double keepRatio = 1.0 - Math.Max(0, Math.Min(100, loss)) / 100.0;
             var parts = new List<(string id, int amount)>();
+            var order = new List<string>();
+            var sums = new Dictionary<string, int>(StringComparer.Ordinal);
+            var used = new List<(SealedPacks.SealedEntry Entry, int Count)>();
+            foreach (var entry in input.Entries)
+            {
+                if (entry.Quantity <= 0 || entry.Descendants != null || !TryReadParts(entry, keepRatio, parts))
+                    continue;
+                long volume = 0;
+                foreach (var part in parts) volume += part.amount;
+                int whole = volume == 0 ? entry.Quantity : (int)Math.Min(entry.Quantity, free / volume);
+                if (whole > 0)
+                {
+                    foreach (var part in parts)
+                    {
+                        if (!sums.TryGetValue(part.id, out int sum)) order.Add(part.id);
+                        sums[part.id] = sum + part.amount * whole;
+                    }
+                    free -= volume * whole;
+                    used.Add((entry, whole));
+                }
+                if (free == 0) break;
+                if (whole == entry.Quantity) continue;
+                PourSums(liquidContainer, order, sums);
+                PourInRounds(liquidContainer, parts);
+                used.Add((entry, 1));
+                order.Clear();
+                break;
+            }
+            PourSums(liquidContainer, order, sums);
             try
             {
-                foreach (var entry in input.Entries)
-                {
-                    if (WaterHelper.IsFull(liquidContainer)) break;
-                    if (entry.Quantity <= 0 || entry.Descendants != null || !TryReadParts(entry, keepRatio, parts))
-                        continue;
-
-                    while (entry.Quantity > 0 && !WaterHelper.IsFull(liquidContainer))
-                    {
-                        // BlendInto distributes each item's rounded amount over ten rounds, then trims.
-                        const int rounds = 10;
-                        for (int round = 0; round < rounds; round++)
-                        foreach (var part in parts)
-                        {
-                            int amount = part.amount / rounds + (round < part.amount % rounds ? 1 : 0);
-                            if (amount > 0) WaterHelper.AddLiquid(liquidContainer, part.id, amount);
-                        }
-                        WaterHelper.RemoveExcessLiquid(liquidContainer);
-                        input.Consume(entry, 1);
-                    }
-                }
+                foreach (var (entry, count) in used) input.Consume(entry, count);
             }
             finally
             {
                 input.Finish();
             }
+        }
+
+        private static void PourSums(GameItem liquidContainer, List<string> order, Dictionary<string, int> sums)
+        {
+            foreach (string id in order) WaterHelper.AddLiquid(liquidContainer, id, sums[id]);
+        }
+
+        // As ChemicalHelper.BlendInto pours one item.
+        private static void PourInRounds(GameItem liquidContainer, List<(string id, int amount)> parts)
+        {
+            const int rounds = 10;
+            for (int round = 0; round < rounds; round++)
+                foreach (var part in parts)
+                {
+                    int amount = part.amount / rounds + (round < part.amount % rounds ? 1 : 0);
+                    if (amount > 0) WaterHelper.AddLiquid(liquidContainer, part.id, amount);
+                }
+            WaterHelper.RemoveExcessLiquid(liquidContainer);
         }
 
         private static bool TryReadParts(SealedPacks.SealedEntry entry, double keepRatio, List<(string id, int amount)> parts)

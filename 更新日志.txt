@@ -1,27 +1,19 @@
-[h2]0.2.15[/h2]
+[h2]0.2.16[/h2]
 [list]
-[*]新增 7 种包装与合成物品：箱装努特加（8 件）、箱装短柄斧（4 件）、外科手术工具箱（4 件）、“永恒”焕活精华沙龙装（4 件）、“本源”费洛蒙香水沙龙装（4 件）、“同步”神经活性香水沙龙装（4 件），以及 6 合 1 不可拆分的「海德拉科技便携净水器」（耐久提升 15%，沿用原版净水与耗电规则）。
-[*]更新南丁格尔软膏罐与专业医疗用品（普通）的贴图，九语图鉴扩充至 44 页。
-[*]弹药与弹头扩容至每包 16 件：包括 10 毫米弹药（3 种）、22 SR 弹药（3 种）、12 号霰弹（3 种）以及 4 种 25 毫米弹头；25 毫米榴弹成品维持每箱 8 枚。旧档中的原有弹药包可直接补装至 16 件。
-[*]新增 22 款包装的余量差分贴图（随包内剩余量切换显示，红/蓝血袋支持 6 帧变化）；满包与不可拆分的合成物品新增满包标签（artisan_workshop_pack_full），可配合按标签过滤料斗使用。
-[*]新增「包装容量倍率」设置（1、2、4、9、16 倍），支持多页打开并记忆包内物品位置；倍率同样适用于不可拆分的合成物品。
-[*]兼容原版压缩材料：废金属压块、垃圾压块、电子元件托盘、原版螺丝盒、线缆卷轴和打印耗材卷轴可直接填入对应包装或投入打包机，原版压缩工具也可直接对工坊包装使用。
-[*]配件匣支持按分类自动接纳其他模组的枪械配件；市场委托现可从密封包与四种配件匣中按差额取货。
-[*]合成物品（滤水器、滤材包、海德拉便携净水器与专业化学用品）统一继承原料的进价、热度、违禁品、食用与液体等标签，耐久加成售价统一归入「整包柜台溢价」开关。
-[*]专业化学用品改为沿用原版拆包并保留其他模组追加的产物；在打包机「投料」区卸载包装时物品留在机器内；扩容材料攒满后继续拖入机身会直接进入投料区。
-[*]增强模组兼容性与补丁健壮性：包内缺失模组的物品不再丢失且可安全保留，桶装水与储水罐多滤芯依次生效，并优化了游戏内手册说明与风味文本框架。
+[*]新增第三批 15 款包装的余量差分贴图（含空包与逐件变化帧），并同步更新对应满包贴图：4 款绷带（基础、外用药膏、止血、罗非鱼植皮片）、盒装瑞克斯避孕套、能量电池与二型能量电池吸塑包、战斗匕首与战斗砍刀连鞘、厨房刀架、金属锭堆垛、大包厕纸、大包纸巾、箱装汽水与箱装能量饮料。
+[*]种子包与袋装咖啡豆扩容至每包 16 件；25 毫米弹头（4 种）扩容至每箱 32 件，25 毫米弹壳箱与 25 毫米榴弹箱（4 种）扩容至每箱 16 件。旧档中的原有包装保留原数量，可直接补装至新上限。
+[*]投料不足凑成一包时，打包机打包按钮下方新增差额提示，显示还差多少件。
+[*]优化密封包搅拌性能：能完整装入容器的内货合并为一次倒入，仅溢出件按原版逐轮处理。
+[*]修复出售枪械包和酒瓶包时的议价卡顿：顾客查看包装时仅还原一次并复用，专用储物舱直接按包装记录判断准入，创建包装时也仅用单件样品完成全部许可证检查。
+[*]精简包装记录格式：不再写入默认朝向与位置，相同内货的包装记录保持一致；打开窗口时按模板还原，自定义布局单独记录。
 [/list]
 
 [h2]English[/h2]
 [list]
-[*]Added 7 new packs and combined items: Nudka Crate (8), Hatchet Crate (4), Surgical Tool Case (4), ETERNAL Rejuvenation Serum Salon Set (4), L'ESSENCE Pheromone Perfume Salon Set (4), SYNC Neuroactive Perfume Salon Set (4), and the ununpackable HydraTech Portable Water Purifier (combines 6 micro purifiers with +15% durability, keeping native purification and charge rules).
-[*]Updated the artwork for Nightingale Salve and Common Medical Supplies, and expanded the 9-language illustrated guide to 44 pages.
-[*]Increased pack capacity to 16 for 10mm rounds (3 types), 22 SR rounds (3 types), 12-gauge shells (3 types), and all 4 types of 25mm warheads (finished 25mm grenades remain 8 per crate). Existing packs from older saves can be topped up to 16.
-[*]Added fill-level texture variants for 22 packs (updating dynamically as items are added or removed, including 6-frame red/blue blood bag packs) and a full-pack tag (artisan_workshop_pack_full) for tag-filtering hoppers.
-[*]Added a Pack Capacity Multiplier setting (1x, 2x, 4x, 9x, 16x) with multi-page pack windows and saved item positions; the multiplier also scales combined items.
-[*]Added native compacted-material compatibility: compacted blocks, spools, and trays can fill matching packs or feed the Packaging Machine, and native compactors can work directly on Workshop packs.
-[*]Attachment cases now auto-match compatible gun mods from other mods by category, and market requests can draw items from sealed packs and attachment cases.
-[*]Unified trait inheritance for combined products (purchase price, heat, contraband, food, liquids, etc.) and moved their durability-bonus pricing under the Full-Pack Counter Premium toggle.
-[*]Pro Chemical Supplies now follow native unpacking and preserve extra outputs added by other mods; unloading a pack inside the Packaging Machine input keeps items in the machine; surplus expansion materials drop into input once maxed.
-[*]Improved mod compatibility and patch resilience: items from unloaded mods stay safely preserved inside packs, multi-slot water containers filter sequentially across slots, and in-game guide text and flavor-text support were refined.
+[*]Added third-batch fill-level texture variants (including empty and per-item frames) and updated the full-pack sprites for 15 packs: all 4 bandage packs (Basic, Topical, Hemostatic, Tilapia Skin Graft), Box of Rex Condoms, Energy Cell & Mk. II Energy Cell Blister Packs, Combat Knives & Combat Machetes, Kitchen Knife Rack, Metal Ingots, Toilet Paper, Paper Towel, Soda, and Energy Drinks.
+[*]Increased pack capacity to 16 for seed packets and coffee bean bags, 32 for all 4 types of 25mm warheads, and 16 for 25mm casings and all 4 types of 25mm grenades. Existing packs from older saves keep their contents and can be topped up to the new cap.
+[*]Added a shortfall hint below the Packaging Machine Pack button showing how many more items are needed when input is not yet enough for a full pack.
+[*]Optimized blending from sealed packs: contents that fit in the target container are poured in a single batch, falling back to per-item pouring only for overflow.
+[*]Fixed counter lag when selling firearm and wine bottle packs: buyer checks now restore and reuse items once per pack, specialized storage units check admission directly from pack records, and pack creation reuses a single sample for all permit checks.
+[*]Streamlined sealed pack records: default item rotations and positions are omitted so identical contents produce identical records, restoring layouts from templates when opened and storing custom layouts separately.
 [/list]
