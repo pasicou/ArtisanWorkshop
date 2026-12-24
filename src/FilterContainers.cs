@@ -32,6 +32,7 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.GetFilterItem)),
                     postfix: new HarmonyMethod(typeof(FilterContainers), nameof(FindFirstFilter)));
                 patches.Patch(AccessTools.Method(typeof(WaterHelper), nameof(WaterHelper.HandleFilter)),
+                    prefix: new HarmonyMethod(typeof(FilterContainers), nameof(FilterInOneStep)),
                     postfix: new HarmonyMethod(typeof(FilterContainers), nameof(ChainLaterFilters)));
                 var factory = new HarmonyMethod(typeof(FilterContainers), nameof(OnContainerCreated));
                 patches.Patch(AccessTools.Method(typeof(FoodItemDirectory), "WaterJug"), postfix: factory);
@@ -137,6 +138,30 @@ namespace ArtisanWorkshop
             if (__result == null && game != null && Banks.TryGetValue(game, out var slots))
                 __result = slots.Select(slot => slot.childItem).FirstOrDefault(item => item != null);
         }
+
+        // The game wears a filter down once per 1-2 ml removed, and each time it recomputes the item, its
+        // inventory and its texts: seconds for a large filter. Same result here, with one durability change.
+        private static bool FilterInOneStep(string identifier, int amount, GameItem filter, ref int __result)
+        {
+            if (amount <= 0 || filter == null || filter.identifier == "uv_filter" || identifier == "microbe" ||
+                !filter.IsTag("WATER_FILTER"))
+                return true;
+            int durability = DurabilityHelper.GetRealDurability(filter);
+            Liquid liquid = Liquid.Liquids.FirstOrDefault(l => l.identifier == identifier);
+            if (durability <= 0 || liquid == null || liquid.filterVolumeRemoved <= 0 ||
+                liquid.filterDurabilityUsage <= 0 || filter.ReadTagInt("FILTER_SIZE_TAG") > liquid.particleSize)
+                return true;
+
+            int floor = (int)(amount * liquid.filterMinimumPurity);
+            int steps = Math.Min(10000, Math.Min(StepsFor(amount - floor, liquid.filterVolumeRemoved),
+                StepsFor(durability, liquid.filterDurabilityUsage)));
+            if (steps > 0)
+                DurabilityHelper.ChangeDurability(filter, -steps * liquid.filterDurabilityUsage);
+            __result = Math.Max(0, Math.Max(floor, amount - steps * liquid.filterVolumeRemoved));
+            return false;
+        }
+
+        private static int StepsFor(int total, int perStep) => (int)(((long)total + perStep - 1) / perStep);
 
         // After a filter in a jug or tank has filtered a liquid, the filters in the later slots of
         // the same container filter what is left, one after another in slot order.
