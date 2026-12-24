@@ -1041,6 +1041,13 @@ namespace ArtisanWorkshop
                 foreach (string key in TransientTagExclusions)
                     if (item.state.dict.TryGetValue(key, out var tag))
                         state.dict.Add(key, tag);
+                // A record leaves out empty liquid amounts (IsEmptyLiquidPart), but the item needs them: pouring
+                // writes the amounts without redrawing the item, and one it did not have would go unseen, so
+                // the same bottle could be filled again and again.
+                foreach (var pair in item.state.dict)
+                    if (IsLiquidPartTag(pair.Key) && !state.dict.ContainsKey(pair.Key))
+                        state.dict.Add(pair.Key, new TagState(pair.Value.identifier, pair.Value.identifierName)
+                            .SetEnabled(pair.Value.IsEnabled()));
                 item.state = state;
             }
             if (entry.Tags != null)
