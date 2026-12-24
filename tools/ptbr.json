@@ -20,6 +20,7 @@
   "tooltip_sealed_kept_failed": "falha ao restaurar",
   "mod_name": "Oficina Artesanal",
   "machine_btn_pack": "Empacotar",
+  "machine_shortfall": "Quantidade insuficiente\n{0} {1}/{2}",
   "machine_auto_pack": "Empacotamento automático",
   "machine_auto_pack_desc": "Quando marcado, empacota automaticamente ao colocar itens na Entrada,\nao liberar espaço na Saída ou ao restaurar a energia.",
   "machine_full_pack": "Saída de pacote cheio",

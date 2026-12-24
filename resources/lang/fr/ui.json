@@ -87,6 +87,10 @@
       "text": "Emballer"
     },
     {
+      "key": "machine_shortfall",
+      "text": "Quantité insuffisante\n{0} {1}/{2}"
+    },
+    {
       "key": "machine_auto_pack",
       "text": "Emballage auto"
     },

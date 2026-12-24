@@ -87,6 +87,10 @@
       "text": "Verpacken"
     },
     {
+      "key": "machine_shortfall",
+      "text": "Nicht genug\n{0} {1}/{2}"
+    },
+    {
       "key": "machine_auto_pack",
       "text": "Auto-Verpacken"
     },

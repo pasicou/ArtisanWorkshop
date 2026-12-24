@@ -289,6 +289,16 @@ STRINGS = {
         "ru": "Упаковать",
         "es": "Empaquetar",
     }),
+    "machine_shortfall": ("ui", {
+        "zh-cn": "数量不足\n{0} {1}/{2}",
+        "en-us": "Not enough\n{0} {1}/{2}",
+        "fr": "Quantité insuffisante\n{0} {1}/{2}",
+        "de": "Nicht genug\n{0} {1}/{2}",
+        "ja": "数が足りない\n{0} {1}/{2}",
+        "pl": "Za mało\n{0} {1}/{2}",
+        "ru": "Недостаточно\n{0} {1}/{2}",
+        "es": "No hay suficientes\n{0} {1}/{2}",
+    }),
     "machine_auto_pack": ("ui", {
         "zh-cn": "自动打包",
         "en-us": "Auto Pack",

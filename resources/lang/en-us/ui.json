@@ -87,6 +87,10 @@
       "text": "Pack"
     },
     {
+      "key": "machine_shortfall",
+      "text": "Not enough\n{0} {1}/{2}"
+    },
+    {
       "key": "machine_auto_pack",
       "text": "Auto Pack"
     },

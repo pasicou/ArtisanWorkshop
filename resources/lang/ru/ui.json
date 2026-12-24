@@ -87,6 +87,10 @@
       "text": "Упаковать"
     },
     {
+      "key": "machine_shortfall",
+      "text": "Недостаточно\n{0} {1}/{2}"
+    },
+    {
       "key": "machine_auto_pack",
       "text": "Автоупаковка"
     },
