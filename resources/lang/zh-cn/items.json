@@ -64,11 +64,11 @@
     },
     {
       "key": "item_common_chem_pack_desc",
-      "text": "激活拆开后取出一瓶 2 L 酒精、一瓶 1 L 酸性溶液、一瓶 1 L 碱性溶液与一瓶 600 mL 脂合剂。请先留出摆放空间。"
+      "text": "激活拆开后取出原版基础化学用品大瓶装，其他模组新增的产物会按 4 份原样一并拆出。请先留出摆放空间。"
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "激活拆开后取出 2 L 酒精、1 L 酸性溶液、1 L 碱性溶液、600 mL 脂合剂、1 L 硫磺和 1 L 催化菌种各一瓶。请留出 6 瓶的空间。"
+      "text": "激活拆开后取出原版基础化学用品大瓶装，其他模组新增的产物会按 4 份原样一并拆出。请先留出摆放空间。"
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -104,11 +104,11 @@
     },
     {
       "key": "item_restricted_chem_pack_desc",
-      "text": "激活拆开后取出一瓶 2 L N-羟甲基碱溶液与一瓶 1 L 还原剂。请先留出摆放空间。"
+      "text": "激活拆开后取出原版管制化学用品大瓶装，其他模组新增的产物会按 4 份原样一并拆出。请先留出摆放空间。"
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "激活拆开后取出 2 L N-羟甲基碱溶液、1 L 还原剂和 600 mL 硝石各一瓶。请留出 3 瓶的空间。"
+      "text": "激活拆开后取出原版管制化学用品大瓶装，其他模组新增的产物会按 4 份原样一并拆出。请先留出摆放空间。"
     },
     {
       "key": "item_large_precursor_bottle_name",

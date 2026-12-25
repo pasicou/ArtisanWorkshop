@@ -199,6 +199,10 @@
       "text": "[Verpackbar] {0} Stk. / Paket"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "[Irreversibel verpackbar] {0} Stk. / Paket"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "[Verpackbar] Rasterpaket ({0}x{1})"
     },

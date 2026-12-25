@@ -199,6 +199,10 @@
       "text": "[Packable] Batch size: {0} / pack"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "[Irreversible Pack] Batch size: {0} / pack"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "[Packable] Grid pack ({0}x{1})"
     },

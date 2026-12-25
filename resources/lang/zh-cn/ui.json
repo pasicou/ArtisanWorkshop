@@ -199,6 +199,10 @@
       "text": "【可打包】：{0} 件/包"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "【不可逆打包】：{0} 件/包"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "【可打包】网格打包（{0}×{1}）"
     },

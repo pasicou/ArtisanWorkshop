@@ -199,6 +199,10 @@
       "text": "[Do spakowania] {0} szt. / paczkę"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "[Nieodwracalne pakowanie] {0} szt. / paczkę"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "[Do spakowania] Siatka ({0}x{1})"
     },

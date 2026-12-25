@@ -122,12 +122,17 @@ namespace ArtisanWorkshop
 
             if (PackagingRecipe.TryFindForItem(item, out var recipe))
             {
-                string line = !recipe.UsesGridPacking && recipe.Count > 0
-                    ? Loc.Format("tooltip_packable_count", "【可打包】：{0} 件/包",
-                        "[Packable] Batch size: {0} / pack", recipe.Count)
-                    : Loc.Format("tooltip_packable_grid", "【可打包】网格打包（{0}×{1}）",
-                        "[Packable] Grid pack ({0}x{1})", recipe.Width, recipe.Height);
-                builder.AddLine(line, color: RenderHandler.ColorPalette.LightGreen);
+                bool irreversible = recipe.ConsumesInputs && !recipe.UsesGridPacking && recipe.Count > 0;
+                string line = irreversible
+                    ? Loc.Format("tooltip_packable_irreversible", "【不可逆打包】：{0} 件/包",
+                        "[Irreversible Pack] Batch size: {0} / pack", recipe.Count)
+                    : !recipe.UsesGridPacking && recipe.Count > 0
+                        ? Loc.Format("tooltip_packable_count", "【可打包】：{0} 件/包",
+                            "[Packable] Batch size: {0} / pack", recipe.Count)
+                        : Loc.Format("tooltip_packable_grid", "【可打包】网格打包（{0}×{1}）",
+                            "[Packable] Grid pack ({0}x{1})", recipe.Width, recipe.Height);
+                builder.AddLine(line,
+                    color: irreversible ? RenderHandler.ColorPalette.LightOrange : RenderHandler.ColorPalette.LightGreen);
             }
         }
 

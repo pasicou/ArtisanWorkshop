@@ -77,7 +77,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "普通机也能扩容。把一份 3D 打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行，最多加五行。只想打包时，请直接放进「投料」。\n"
                 "\n"
-                "净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。滤水器、高级滤水器、韧棉织物和水培芦苇滤芯打包后是不可拆分的新物品。"
+                "净水药片和检测试纸可连瓶或试剂盒投入，空容器会自动清理。包装分三类：可打开还原（如厕纸、药品）、不可拆分（如大型滤水器、韧棉织物包）、可拆分但不还原（专业化学用品，拆开得大瓶试剂）。"
             ),
             "st_intro": "Esc → 选项 → 匠作工坊。点「应用」生效；部分选项需重启游戏。",
             "st_op_h": "操作方式",
@@ -152,12 +152,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "· 打包机：杰克逊博士出售，见「快速上手」。\n"
                 "· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。无杂质时每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。\n"
-                "· 不可拆分（耐久按原料折算）：\n"
-                "　大型滤水器：6 个滤水器\n"
-                "　一体化自净过滤设备：6 个高级滤水器\n"
-                "　韧棉织物包：6 件韧棉织物\n"
-                "　一捆芦苇滤芯：7 个水培芦苇滤芯\n"
-                "· 专业化学用品：拆开后变成大瓶试剂。\n"
+                "· 不可拆分合成品：继承原料的液体、味道、热度、违禁及全食物热量；耐久按原料合计折算（滤水器/自净设备/韧棉 1.5 倍、芦苇滤芯 8/7 倍、海德拉净水器 +15%）。\n"
+                "· 专业化学用品：拆开得大瓶试剂，不还原原件（承接整包热度）。\n"
                 "· 炉渣回收芯片（需开启「山奈德片与避孕药制作」）：打烊后在杰克逊博士店里购买；装入熔炉，炼金属矿石时产出黄晶炉渣。"
             ),
             "van_note": "以下流程需开启「山奈德片与避孕药制作」；开门营业后顾客柜台也会发放对应配方便签（流程图见下一页）。",
@@ -252,7 +248,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.\n"
                 "\n"
-                "Load water tablets or test strips in their containers. Empties are removed. Water Filters, Advanced Water Filters, Kotton Fabric and Hydroreed Filters pack into new items that cannot be unpacked."
+                "Load water tablets or test strips in their containers; empties are cleared. Packs come in three types: openable and restorable (e.g. toilet paper, pills), non-unpackable (e.g. Large Water Filter, Kotton Fabric Bundle), and unpackable without restoring originals (Pro Chemical Supplies, opening into large bottles)."
             ),
             "st_intro": "Esc → Options → Artisan Workshop. Select Apply; some options need a restart.",
             "st_op_h": "Controls",
@@ -325,12 +321,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n"
                 "· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.\n"
-                "· Cannot be unpacked (durability carries over):\n"
-                "  Large Water Filter: 6 Water Filters\n"
-                "  Integrated Self-Cleaning Filter: 6 Advanced Water Filters\n"
-                "  Kotton Fabric Bundle: 6 Kotton Fabric\n"
-                "  Bundle of Hydroreed Filters: 7 Hydroreed Filters\n"
-                "· Pro Chemical Supplies: unpack into large bottles.\n"
+                "· Combined non-unpackables: carry liquids, taste, heat, contraband, and calories if all inputs are food; total durability scales by recipe (1.5× for filters/fabric, 8/7× for hydroreed, +15% for HydraTech).\n"
+                "· Pro Chemical Supplies: unpack into large bottles instead of the originals (bottles carry pack heat).\n"
                 "· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag."
             ),
             "van_note": "Requires Zyanide & Birth Control Crafting. Opening the shop also delivers formula notes on the counter (flowchart on next page).",
@@ -425,7 +417,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n"
                 "\n"
-                "Chargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Filtres à eau, filtres avancés, koton tissé et filtres en hydroseau deviennent des objets indémontables."
+                "Chargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Trois types de colis : ouvrables et restituables (ex. papier toilette, pilules), indémontables (ex. Grand filtre à eau, Botte de koton tissé) et ouvrables sans restitution (Matériel chimique pro, qui donne de grandes bouteilles)."
             ),
             "st_intro": "Échap → Paramètres → Atelier Artisanal. Certaines options exigent un redémarrage.",
             "st_op_h": "Commandes",
@@ -498,12 +490,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n"
                 "· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Sans impuretés, une tasse demande 125 mL d'eau et 75 mL de caféine. Les autres liquides réduisent la pureté.\n"
-                "· Indémontables (durabilité conservée) :\n"
-                "  Grand filtre à eau : 6 filtres à eau\n"
-                "  Filtre autonettoyant intégré : 6 filtres à eau avancés\n"
-                "  Botte de koton tissé : 6 koton tissé\n"
-                "  Botte de filtres en hydroseau : 7 filtres en hydroseau\n"
-                "· Matériel chimique pro : se déballe en grandes bouteilles.\n"
+                "· Objets combinés indémontables : conservent liquides, goût, suspicion, contrebande et calories si tout est comestible ; durabilité totale ajustée (×1,5 filtres/koton, ×8/7 hydroseau, +15 % HydraTech).\n"
+                "· Matériel chimique pro : s'ouvre en grandes bouteilles sans rendre l'origine (garde la suspicion).\n"
                 "· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories."
             ),
             "van_note": "Requiert « Fabrication : Zyanide & contraceptifs ». Des notes de formule apparaissent aussi au comptoir (schéma page suivante).",
@@ -598,7 +586,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n"
                 "\n"
-                "Tabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. Wasserfilter, fortschrittliche Wasserfilter, Kaumwollstoff und Hydroschilffilter werden zu nicht zerlegbaren Gegenständen."
+                "Tabletten und Teststreifen samt Behälter einlegen; leere verschwinden. Drei Paketarten: wiederherstellbar (z. B. Toilettenpapier, Pillen), nicht zerlegbar (z. B. Großer Wasserfilter, Bündel Kaumwollstoff) sowie zerlegbar ohne Rückgabe (Profi-Chemiezubehör ergibt große Flaschen)."
             ),
             "st_intro": "Esc → Optionen → Handwerkswerkstatt. Mit Übernehmen wirksam, manche erst nach Neustart.",
             "st_op_h": "Steuerung",
@@ -671,12 +659,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n"
                 "· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Ohne Verunreinigungen pro Tasse 125 mL Wasser und 75 mL Koffein. Andere Flüssigkeiten senken die Reinheit.\n"
-                "· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n"
-                "  Großer Wasserfilter: 6 Wasserfilter\n"
-                "  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n"
-                "  Bündel Kaumwollstoff: 6 Kaumwollstoff\n"
-                "  Bündel Hydroschilffilter: 7 Hydroschilffilter\n"
-                "· Profi-Chemiezubehör: Auspacken ergibt große Flaschen.\n"
+                "· Nicht zerlegbare Verbundobjekte: übernehmen Flüssigkeiten, Geschmack, Verdacht, Schmuggelware und Kalorien bei reiner Nahrung; Gesamthaltbarkeit skaliert (1,5× Filter/Stoff, 8/7× Hydroschilf, +15 % HydraTech).\n"
+                "· Profi-Chemiezubehör: ergibt große Flaschen statt der Originale (übernimmt Verdacht).\n"
                 "· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
             ),
             "van_note": "Erfordert „Zyanid- & Antibabypillen-Herstellung“. Bei Ladenöffnung liegen auch Rezeptnotizen auf dem Tresen (Ablauf nächste Seite).",
@@ -771,7 +755,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "通常モードでも、3Dプリンター用フィラメント1個と純度が「非常に高い」以上の金属インゴット1個を別々に本体へドラッグすると、両側に1行ずつ、最大5行追加できます。梱包だけなら「投入」に入れてください。\n"
                 "\n"
-                "浄水錠と水質試験紙は容器ごと投入でき、空容器は消えます。ろ過器・高度なろ過器・コットン生地・ろ過ハイドロリードは分解不可の新しいアイテムになります。"
+                "浄水錠と水質試験紙は容器ごと投入でき、空容器は消えます。パックは3種類：開けて元に戻せる品（トイレットペーパー、薬など）、分解不可の合成品（大型ろ過器、コットン生地の束など）、元に戻らず開封する品（業務用化学用品、大瓶になる）。"
             ),
             "st_intro": "Esc → 設定 → 匠作工房。「適用」で反映、一部は再起動が必要です。",
             "st_op_h": "操作設定",
@@ -844,12 +828,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "・梱包機：ジャックソン博士が販売（「基本ガイド」参照）。\n"
                 "・コーヒー：水とカフェインを含む容器を化学フィニッシャーに入れ、「工房レシピ」で選択。不純物がなければ1杯に水125 mL、カフェイン75 mLを使用。他の液体は純度を下げます。\n"
-                "・分解不可（耐久度は引き継ぎ）：\n"
-                "　大型ろ過器：ろ過器6個\n"
-                "　一体型自浄フィルター：高度なろ過器6個\n"
-                "　コットン生地の束：コットン生地6枚\n"
-                "　ろ過ハイドロリードの束：ろ過ハイドロリード7個\n"
-                "・業務用化学用品：開封すると大瓶になります。\n"
+                "・分解不可の合成品：液体・風味・盗品熱・禁制品・全食品時のカロリーを引き継ぎ、合計耐久度を換算（ろ過器/自浄/生地は1.5倍、ハイドロリードは8/7倍、HydraTechは+15%）。\n"
+                "・業務用化学用品：開封すると元に戻らず大瓶になります（盗品熱を引き継ぎ）。\n"
                 "・スラグ回収チップ（ジアン化物錠剤＆避妊薬の製作）：閉店後に博士の店で購入。溶鉱炉で黄晶スラグを回収。"
             ),
             "van_note": "「ジアン化物錠剤＆避妊薬の製作」オンが必要です。開店時にカウンターへレシピメモも届きます（次頁に手順図）。",
@@ -944,7 +924,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n"
                 "\n"
-                "Włóż tabletki i paski w pojemnikach. Puste znikną. Filtry do wody, zaawansowane filtry, tkanina z baxełny i filtry hydrotrzcinowe stają się przedmiotami, których nie można rozłożyć."
+                "Włóż tabletki i paski w pojemnikach; puste znikną. Są trzy rodzaje paczek: otwierane z odzyskiem (np. papier, tabletki), nierozkładalne (np. Duży filtr do wody, Pęk tkaniny z baxełny) oraz otwierane bez odzysku (Profesjonalne środki chemiczne dają duże butelki)."
             ),
             "st_intro": "Esc → Opcje → Warsztat Rzemieślniczy. Działa po Zastosuj, niektóre opcje po restarcie.",
             "st_op_h": "Obsługa",
@@ -1017,12 +997,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n"
                 "· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Bez domieszek na filiżankę potrzeba 125 mL wody i 75 mL kofeiny. Inne płyny obniżają czystość.\n"
-                "· Nie można rozłożyć (trwałość zostaje):\n"
-                "  Duży filtr do wody: 6 filtrów do wody\n"
-                "  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n"
-                "  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n"
-                "  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n"
-                "· Profesjonalne środki chemiczne: po rozpakowaniu duże butelki.\n"
+                "· Przedmioty nierozkładalne: przejmują płyny, smak, podejrzenie, kontrabandę i kalorie, gdy wszystko to żywność; łączna trwałość skaluje się (1,5× filtry/tkanina, 8/7× hydrotrzcina, +15% HydraTech).\n"
+                "· Profesjonalne środki chemiczne: dają duże butelki zamiast oryginałów (przejmują podejrzenie).\n"
                 "· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel."
             ),
             "van_note": "Wymaga opcji «Wytwarzanie zyjanku i antykoncepcji». Po otwarciu sklepu notatki pojawią się też na ladzie (schemat obok).",
@@ -1117,7 +1093,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "В обычном режиме перетащите на машину по отдельности нить для 3D-печати и слиток очень высокой чистоты или выше. Каждая пара добавляет ряд с обеих сторон, до 5 рядов. Для упаковки используйте «Загрузку».\n"
                 "\n"
-                "Таблетки и тест-полоски можно класть в таре. Пустая тара исчезнет. Фильтры для воды, продвинутые фильтры, коттоновая ткань и фильтры из гидротростника станут предметами, которые нельзя разобрать."
+                "Таблетки и тест-полоски можно класть в таре; пустая исчезнет. Три вида упаковок: возвращающие исходники (напр., бумага, таблетки), неразборные (напр., Большой фильтр, Свёрток коттоновой ткани) и распаковываемые без возврата (Проф. химические припасы дают большие бутылки)."
             ),
             "st_intro": "Esc → Настройки → Ремесленная мастерская. Некоторые настройки требуют перезапуска.",
             "st_op_h": "Управление",
@@ -1190,12 +1166,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "· Упаковочная машина: у доктора Джексона, см. «Быстрый старт».\n"
                 "· Кофе: ёмкость с водой и кофеином — в упаковщик химической продукции, кофе — в «Рецепте мастерской». Без примесей на чашку нужно 125 мл воды и 75 мл кофеина. Другие жидкости снижают чистоту.\n"
-                "· Нельзя разобрать (прочность сохраняется):\n"
-                "  Большой фильтр для воды: 6 фильтров для воды\n"
-                "  Встроенный самоочищающийся фильтр: 6 продвинутых фильтров\n"
-                "  Свёрток коттоновой ткани: 6 коттоновых тканей\n"
-                "  Связка фильтров из гидротростника: 7 таких фильтров\n"
-                "· Проф. химические припасы: при распаковке — большие бутылки.\n"
+                "· Неразборные составные предметы: наследуют жидкости, вкус, подозрение, контрабанду и калории, если всё сырьё — еда; общая прочность пересчитывается (×1,5 фильтры/ткань, ×8/7 гидротростник, +15% HydraTech).\n"
+                "· Проф. химические припасы: раскрываются в большие бутылки без возврата исходников (наследуют подозрение).\n"
                 "· Чип извлечения шлака (производство зианида и контрацептивов): у Джексона после закрытия; в горне металлическая руда даёт и шлак."
             ),
             "van_note": "Требует «Производство зианида и контрацептивов». При открытии лавки записки появятся на прилавке (схема далее).",
@@ -1290,7 +1262,7 @@ GUIDE_TRANSLATIONS = {
             "qs_b3": (
                 "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n"
                 "\n"
-                "Carga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Filtros de agua, filtros mejorados, tela de alkotón y filtros de hidrojuncos dan objetos que no se pueden desmontar."
+                "Carga pastillas y tiras de prueba con su envase; los vacíos desaparecen. Tres tipos de paquetes: restaurables (p. ej., papel, píldoras), no desmontables (p. ej., Filtro grande, Fardo de tela de alkotón) y desempaquetables sin restaurar (Suministros químicos pro dan botellas grandes)."
             ),
             "st_intro": "Esc → Opciones → Taller Artesanal. Pulsa Aplicar; algunas requieren reiniciar.",
             "st_op_h": "Controles",
@@ -1363,12 +1335,8 @@ GUIDE_TRANSLATIONS = {
             "orig_txt": (
                 "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n"
                 "· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Sin impurezas, cada taza usa 125 mL de agua y 75 mL de cafeína. Otros líquidos reducen la pureza.\n"
-                "· No se pueden desmontar (conservan la durabilidad):\n"
-                "  Filtro de agua grande: 6 filtros de agua\n"
-                "  Filtro autolimpiante integrado: 6 filtros mejorados\n"
-                "  Fardo de tela de alkotón: 6 telas de alkotón\n"
-                "  Haz de filtros de hidrojuncos: 7 filtros de hidrojuncos\n"
-                "· Suministros químicos pro: al desempaquetarlos dan botellas grandes.\n"
+                "· Objetos combinados no desmontables: heredan líquidos, sabor, sospecha, contrabando y calorías si todo es comida; la durabilidad total escala (×1,5 filtros/tela, ×8/7 hidrojuncos, +15 % HydraTech).\n"
+                "· Suministros químicos pro: dan botellas grandes sin devolver los originales (heredan sospecha).\n"
                 "· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria."
             ),
             "van_note": "Requiere «Fabricación de zianirina y anticonceptivos». Al abrir la tienda aparecen notas en el mostrador (esquema siguiente).",

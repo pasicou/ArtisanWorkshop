@@ -199,6 +199,10 @@
       "text": "[Emballable] Lot de {0} / colis"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "[Emballage irréversible] Lot de {0} / colis"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "[Emballable] Grille ({0}x{1})"
     },

@@ -199,6 +199,10 @@
       "text": "【梱包可】{0} 個 / パック"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "【不可逆梱包】{0} 個 / パック"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "【梱包可】グリッド梱包（{0}×{1}）"
     },

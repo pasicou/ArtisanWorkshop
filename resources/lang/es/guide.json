@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase. Los envases vacíos desaparecen. Filtros de agua, filtros mejorados, tela de alkotón y filtros de hidrojuncos dan objetos que no se pueden desmontar."
+      "text": "En modo normal, arrastra a la máquina por separado un filamento 3D y un lingote de pureza muy alta o superior. Cada par añade una fila a ambos lados, hasta 5. Para empaquetar, usa Entrada.\n\nCarga pastillas y tiras de prueba con su envase; los vacíos desaparecen. Tres tipos de paquetes: restaurables (p. ej., papel, píldoras), no desmontables (p. ej., Filtro grande, Fardo de tela de alkotón) y desempaquetables sin restaurar (Suministros químicos pro dan botellas grandes)."
     },
     {
       "key": "guide.title.st_intro",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Sin impurezas, cada taza usa 125 mL de agua y 75 mL de cafeína. Otros líquidos reducen la pureza.\n· No se pueden desmontar (conservan la durabilidad):\n  Filtro de agua grande: 6 filtros de agua\n  Filtro autolimpiante integrado: 6 filtros mejorados\n  Fardo de tela de alkotón: 6 telas de alkotón\n  Haz de filtros de hidrojuncos: 7 filtros de hidrojuncos\n· Suministros químicos pro: al desempaquetarlos dan botellas grandes.\n· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria."
+      "text": "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Sin impurezas, cada taza usa 125 mL de agua y 75 mL de cafeína. Otros líquidos reducen la pureza.\n· Objetos combinados no desmontables: heredan líquidos, sabor, sospecha, contrabando y calorías si todo es comida; la durabilidad total escala (×1,5 filtros/tela, ×8/7 hidrojuncos, +15 % HydraTech).\n· Suministros químicos pro: dan botellas grandes sin devolver los originales (heredan sospecha).\n· Chip de recuperación de escoria (zianirina y anticonceptivos): lo vende Jackson tras cerrar; en la fragua, el mineral da escoria."
     },
     {
       "key": "guide.title.van_note",

@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.\n\nLoad water tablets or test strips in their containers. Empties are removed. Water Filters, Advanced Water Filters, Kotton Fabric and Hydroreed Filters pack into new items that cannot be unpacked."
+      "text": "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.\n\nLoad water tablets or test strips in their containers; empties are cleared. Packs come in three types: openable and restorable (e.g. toilet paper, pills), non-unpackable (e.g. Large Water Filter, Kotton Fabric Bundle), and unpackable without restoring originals (Pro Chemical Supplies, opening into large bottles)."
     },
     {
       "key": "guide.title.st_intro",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.\n· Cannot be unpacked (durability carries over):\n  Large Water Filter: 6 Water Filters\n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters\n  Kotton Fabric Bundle: 6 Kotton Fabric\n  Bundle of Hydroreed Filters: 7 Hydroreed Filters\n· Pro Chemical Supplies: unpack into large bottles.\n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag."
+      "text": "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.\n· Combined non-unpackables: carry liquids, taste, heat, contraband, and calories if all inputs are food; total durability scales by recipe (1.5× for filters/fabric, 8/7× for hydroreed, +15% for HydraTech).\n· Pro Chemical Supplies: unpack into large bottles instead of the originals (bottles carry pack heat).\n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag."
     },
     {
       "key": "guide.title.van_note",
