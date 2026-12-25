@@ -235,12 +235,22 @@ namespace ArtisanWorkshop
 
         private static bool RestoreInventoryPlacement(GameInventory inventory, GameItem item)
         {
-            if (!(inventory is GameGridScrollableInventory scroll) || !scroll.alwaysStack)
-                return inventory.UncheckedAccept(item);
-            scroll.alwaysStack = false;
-            try { return scroll.UncheckedAccept(item); }
-            finally { scroll.alwaysStack = true; }
+            restoringInside = true;
+            try
+            {
+                if (!(inventory is GameGridScrollableInventory scroll) || !scroll.alwaysStack)
+                    return inventory.UncheckedAccept(item);
+                scroll.alwaysStack = false;
+                try { return scroll.UncheckedAccept(item); }
+                finally { scroll.alwaysStack = true; }
+            }
+            finally { restoringInside = false; }
         }
+
+        private static bool restoringInside;
+
+        // A gun made from its record gets its mods back without the sound of fitting them.
+        private static bool IsNotRestoring() => !restoringInside;
 
         internal sealed partial class SealedEntry
         {
