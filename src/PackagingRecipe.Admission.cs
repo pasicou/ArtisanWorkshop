@@ -102,7 +102,9 @@ namespace ArtisanWorkshop
                 return tier >= 0 && tier < WineTiers.Length && OutputId == WineTiers[tier];
             }
             // Empty, prepared or fermenting: a bottle leaves the crate once its wine is done (LetWineAge).
-            return HoldsUnfinishedWine;
+            // Fermenting without yeast power, it is brought on by another mod, which only looks for real bottles.
+            return HoldsUnfinishedWine && (item.GetTagReadonly(WineHelper.WINE_CONTAINER_STATE).GetInt() != 1 ||
+                item.GetTagReadonly(WineHelper.WINE_YEAST_POWER_INT).GetInt() > 0);
         }
 
         private static bool MatchesFreshFood(GameItem item) =>

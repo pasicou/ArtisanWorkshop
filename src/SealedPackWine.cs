@@ -115,15 +115,17 @@ namespace ArtisanWorkshop
                 if (entry.Quantity <= 0) continue;
                 SealedEntry next = entry.Copy(entry.Quantity);
                 int state = IsLoaded(entry) ? WineState(entry) : 0;
+                // Started inside the crate, and another mod brings it on: it can only do so outside.
+                bool stalled = state == 1 && TagInt(next, WineHelper.WINE_YEAST_POWER_INT) <= 0;
                 if (state == 1)
                     SetTagInt(next, WineHelper.FERMENTATION_TIME_REMAINING_INT,
                         TagInt(next, WineHelper.FERMENTATION_TIME_REMAINING_INT) - TagInt(next, WineHelper.WINE_YEAST_POWER_INT));
                 else if (state == 2)
                     AgeWine(next);
-                bool done = state == 1 && TagInt(next, WineHelper.FERMENTATION_TIME_REMAINING_INT) <= 0;
+                bool done = state == 1 && !stalled && TagInt(next, WineHelper.FERMENTATION_TIME_REMAINING_INT) <= 0;
                 // Finished on an earlier night that had no room for it.
                 bool waits = state == 2 && recipe.HoldsUnfinishedWine;
-                if (done || (waits && room))
+                if (done || ((waits || stalled) && room))
                 {
                     int gone = PutOut(pack, ref next, done, ref room);
                     if (gone > 0) next.Quantity -= gone;
