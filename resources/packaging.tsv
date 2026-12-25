@@ -5,11 +5,11 @@
 食品	cat_bar	猫咪巧克力棒	Cat Bars	active	6	6	4	cat_bar_pack		TREAT,FOOD	盒装猫咪巧克力棒
 食品	li_eat_snackbar	轻食能量棒	Li-Eat Snackbars	active	6	6	3	li_eat_snackbar_pack		TREAT,FOOD	盒装轻食能量棒
 食品	beis_icecream	贝氏优质香草冰淇淋	Bei's Premium Vanilla Icecream	active	4	6	4	beis_icecream_pack		FOOD,TREAT	贝氏优质香草冰激凌家庭装
-食品	raw_meat	生肉（标准）	Raw Meat	active	6	6	6	raw_meat_pack	artisan_workshop_raw_meat_grid_pack	FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat,morsel,small_morsel	fresh_grid
-食品	raw_meat	生肉（标准）	Raw Meat	retired	6	10	8	raw_meat_pack		FOOD,LUXURY_ITEM	真空塑封鲜肉	small_raw_meat
+食品	raw_meat	生肉（标准）	Raw Meat	active	6	6	6	raw_meat_pack	artisan_workshop_raw_meat_grid_pack	FOOD	真空塑封鲜肉	small_raw_meat,morsel,small_morsel	fresh_grid
+食品	raw_meat	生肉（标准）	Raw Meat	retired	6	10	8	raw_meat_pack		FOOD	真空塑封鲜肉	small_raw_meat
 食品	small_raw_meat	生肉（小）	Small Raw Meat	deferred						FOOD
-食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	6	6	fish_fillet_pack	artisan_workshop_large_fish_fillet_grid_pack	FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	fresh_grid
-食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	retired	6	12	8	fish_fillet_pack		FOOD,LUXURY_ITEM	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet
+食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	active	6	6	6	fish_fillet_pack	artisan_workshop_large_fish_fillet_grid_pack	FOOD	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet	fresh_grid
+食品	large_fish_fillet	鱼肉片（大）	Fish Fillets	retired	6	12	8	fish_fillet_pack		FOOD	真空塑封鱼肉	tiny_fish_fillet,small_fish_fillet,fish_fillet
 食品	eel_fillet	鳗鱼肉片	Eel Fillets	active	8	4	4	eel_fillet_pack	artisan_workshop_eel_fillet_grid_pack	FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet	fresh_grid
 食品	eel_fillet	鳗鱼肉片	Eel Fillets	retired	8	8	4	eel_fillet_pack		FOOD,LUXURY_ITEM	鳗鱼塔	small_eel_fillet
 食品	caviar	鱼子酱	Caviar	active	6	6	4	caviar_pack		FOOD,LUXURY_ITEM	精装鱼子酱
@@ -126,15 +126,15 @@
 工业材料	energy_credit_breeder	自充电能量电池	Self-Charging Cell Box	active	8	4	4	energy_credit_breeder_pack		ENERGY_CELL	自充电电池飞机盒
 工业材料	energy_credit	能量电池	Energy Cell Blister Pack	active	8	4	4	energy_credit_pack		ENERGY_CELL	能量电池吸塑包
 工业材料	energy_credit_ext	能量电池（2型）	Mk. II Energy Cell Blister Pack	active	8	4	4	energy_credit_ext_pack		ENERGY_CELL	能量电池（2型）吸塑包
-饮品	wine_bottle	粗桶劣酿	Crate of Bucket Brew	active	12	6	8	wine_1_pack	artisan_workshop_wine_1_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	粗酿酒筐
-饮品	wine_bottle	手工自酿	Homebrew Wine Box	active	12	6	8	wine_2_pack	artisan_workshop_wine_2_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	自酿酒盒
-饮品	wine_bottle	阴光莓果酿	Hoaxbrew Wine Box	active	12	6	8	wine_counterfeit_pack	artisan_workshop_wine_counterfeit_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	渍酿酒盒
-饮品	wine_bottle	量产酒液	Table Wine Box	active	12	6	8	wine_3_pack	artisan_workshop_wine_3_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL	佐餐酒盒
-饮品	wine_bottle	臻品窖藏	Wooden Reserve Wine Case	active	12	6	8	wine_4_pack	artisan_workshop_wine_4_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL,LUXURY_ITEM	酒庄原木酒盒
-饮品	wine_bottle	琼浆玉液	Padded Vintage Wine Case	active	12	6	8	wine_5_pack	artisan_workshop_wine_5_pack	HOUSEHOLD_GOOD,SUBSTANCE,ALCOHOL,LUXURY_ITEM	珍藏软包酒盒
+饮品	wine_bottle	粗桶劣酿	Crate of Bucket Brew	active	12	6	8	wine_1_pack	artisan_workshop_wine_1_pack	SUBSTANCE,ALCOHOL	粗酿酒筐
+饮品	wine_bottle	手工自酿	Homebrew Wine Box	active	12	6	8	wine_2_pack	artisan_workshop_wine_2_pack	SUBSTANCE,ALCOHOL	自酿酒盒
+饮品	wine_bottle	阴光莓果酿	Hoaxbrew Wine Box	active	12	6	8	wine_counterfeit_pack	artisan_workshop_wine_counterfeit_pack	SUBSTANCE,ALCOHOL	渍酿酒盒
+饮品	wine_bottle	量产酒液	Table Wine Box	active	12	6	8	wine_3_pack	artisan_workshop_wine_3_pack	SUBSTANCE,ALCOHOL	佐餐酒盒
+饮品	wine_bottle	臻品窖藏	Wooden Reserve Wine Case	active	12	6	8	wine_4_pack	artisan_workshop_wine_4_pack	SUBSTANCE,ALCOHOL,LUXURY_ITEM	酒庄原木酒盒
+饮品	wine_bottle	琼浆玉液	Padded Vintage Wine Case	active	12	6	8	wine_5_pack	artisan_workshop_wine_5_pack	SUBSTANCE,ALCOHOL,LUXURY_ITEM	珍藏软包酒盒
 饮品	wine_bottle	空酒瓶	Empty Wine Bottle Crate	active	12	6	8	wine_empty_pack	artisan_workshop_wine_empty_pack	HOUSEHOLD_GOOD	空酒瓶筐
 饮品	empty_beer_bottle	空啤酒瓶	Empty Beer Bottle Crate	active	8	4	8	empty_beer_bottle_pack		JUNK	空啤酒瓶筐
-饮品	wine_bottle	难以下咽	Case of Undrinkable Wine	active	12	6	8	wine_0_pack	artisan_workshop_wine_0_pack	HOUSEHOLD_GOOD	废弃酒瓶箱
+饮品	wine_bottle	难以下咽	Case of Undrinkable Wine	active	12	6	8	wine_0_pack	artisan_workshop_wine_0_pack		废弃酒瓶箱
 种植与发酵原料	feces_medium	动物粪便	Compost Bin	active		6	6	feces_medium_pack			沤肥桶	feces_small,feces_large	grid
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD

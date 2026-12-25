@@ -490,8 +490,11 @@ namespace ArtisanWorkshop
 
         // Creating a sample ticket would reserve a new number in the current lottery.
         // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
+        // Finished wine packs do not share the empty bottle's HOUSEHOLD_GOOD, and meat/fish packs mix
+        // luxury cuts with non-luxury ones (FollowSealedContents adds LUXURY_ITEM when all pieces have it).
         private bool InheritsSampleMetadata =>
-            InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase;
+            InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase &&
+            CanOfferFactoryItem && InputId != "raw_meat" && InputId != "large_fish_fillet";
 
         // Whether the recipe gives its packs this type, by itself or from the factory sample.
         private bool GivesType(string type)
