@@ -771,20 +771,7 @@ namespace ArtisanWorkshop
             if (item.itemTypes != null)
                 entry.ItemTypes = new List<string>(item.itemTypes);
 
-            // Every saved tag, as the game saves the item (sorted, so equal items give equal
-            // records). Not only what differs from a factory sample: a factory can roll a tag at
-            // random, a berry's quality for one, so its sample says nothing about this item.
-            if (item.state?.dict != null)
-            {
-                var tags = new List<SealedTag>();
-                foreach (string key in item.state.dict.Keys.OrderBy(k => k, StringComparer.Ordinal))
-                {
-                    if (TransientTagExclusions.Contains(key)) continue;
-                    var captured = CaptureTag(key, item.state.dict[key]);
-                    if (!captured.IsEmptyLiquidPart()) tags.Add(captured);
-                }
-                if (tags.Count > 0) entry.Tags = tags;
-            }
+            entry.Tags = CaptureTags(item);
 
             entry.MachineTags = CaptureMachineTags(item, out entry.MachineTagCoverage);
 
@@ -801,6 +788,22 @@ namespace ArtisanWorkshop
             }
 
             return entry;
+        }
+
+        // Every saved tag, as the game saves the item (sorted, so equal items give equal
+        // records). Not only what differs from a factory sample: a factory can roll a tag at
+        // random, a berry's quality for one, so its sample says nothing about this item.
+        private static List<SealedTag> CaptureTags(GameItem item)
+        {
+            if (item.state?.dict == null) return null;
+            var tags = new List<SealedTag>();
+            foreach (string key in item.state.dict.Keys.OrderBy(k => k, StringComparer.Ordinal))
+            {
+                if (TransientTagExclusions.Contains(key)) continue;
+                var captured = CaptureTag(key, item.state.dict[key]);
+                if (!captured.IsEmptyLiquidPart()) tags.Add(captured);
+            }
+            return tags.Count > 0 ? tags : null;
         }
 
         private static bool IsTransientFeature(ItemFeature feature) =>
@@ -1054,11 +1057,8 @@ namespace ArtisanWorkshop
             item.ValidateShapeState();
         }
 
-        private static void RestoreEntryTagsAndStatus(GameItem item, SealedEntry entry)
+        private static void RestoreEntryTags(GameItem item, SealedEntry entry)
         {
-            if (entry.ItemTypes != null)
-                item.itemTypes = new List<string>(entry.ItemTypes);
-
             if (entry.FullTags)
             {
                 var state = new TagSystem();
@@ -1112,6 +1112,13 @@ namespace ArtisanWorkshop
 
             if (entry.ExactState)
                 item.modifiedState = item.state;
+        }
+
+        private static void RestoreEntryTagsAndStatus(GameItem item, SealedEntry entry)
+        {
+            if (entry.ItemTypes != null)
+                item.itemTypes = new List<string>(entry.ItemTypes);
+            RestoreEntryTags(item, entry);
 
             if (entry.StolenHeat <= 0)
                 StolenHelper.RemoveStolenStatus(item);

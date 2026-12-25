@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ArtisanWorkshop
@@ -62,13 +63,36 @@ namespace ArtisanWorkshop
             else entry.Tags.Insert(at, CaptureTag(key, state));
         }
 
-        // As WineHelper.OnAgeWine and AgableHelper.OnAge.
+        // An item without a picture or a window, which are what makes a bottle slow to make.
+        private sealed class RecordedWine : GameItem
+        {
+            internal RecordedWine(string identifier) : base(identifier) { }
+            public override void Validate() { }
+            public override void Destroy() { }
+        }
+
+        // The game's own step on an item with the record's tags and value, so that wine ages in a pack by the rules
+        // other mods add to that step (wine that does not age, or gains value its own way).
         private static void AgeWine(SealedEntry entry)
         {
-            if (entry.HasTag(WineHelper.WINE_COUNTERFEIT_TAG)) return;
-            SetTagInt(entry, AgableHelper.AGE_INT, TagInt(entry, AgableHelper.AGE_INT) + 1);
-            entry.UnitValue += entry.HasTag(AgableHelper.AGE_VALUE_MOD_PER_DAY_INT)
-                ? TagInt(entry, AgableHelper.AGE_VALUE_MOD_PER_DAY_INT) : AgableHelper.DEFAULT_AGE_VALUE_MOD_PER_DAY;
+            try
+            {
+                var wine = new RecordedWine(entry.Identifier);
+                RestoreEntryValues(wine, entry);
+                if (entry.ItemTypes != null) wine.itemTypes = new List<string>(entry.ItemTypes);
+                RestoreEntryTags(wine, entry);
+                RestoreEntryFeatures(wine, entry);
+                WineHelper.OnAgeWine(wine);
+                entry.Tags = CaptureTags(wine);
+                entry.UnitValue = wine.unitValue;
+                entry.UnitBaseValue = wine.unitBaseValue;
+                entry.LateUnitValue = wine.lateUnitValue;
+                entry.BackupUnitValue = wine.backupUnitValue;
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("[ArtisanWorkshop] Packed wine not aged: " + entry.Identifier + ": " + error.Message);
+            }
         }
 
         // The pack's own step of the night, called by the game as for a loose bottle (WineHelper.InitWineBottle).
