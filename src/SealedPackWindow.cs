@@ -182,6 +182,7 @@ namespace ArtisanWorkshop
                 view.Grid.EnableTag(GunGridTag);
                 view.Grid.onSlotAddItemEndFunc += (item, _, __) => WatchPackedGun(item);
             }
+            if (recipe.HoldsBottles) SetUpWineGrid(view.Grid);
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
             view.Grid.onSlotAddItemEndFunc += (item, _, __) => PackViewChanged(view, item);

@@ -28,6 +28,11 @@ namespace ArtisanWorkshop
             patches.Patch(AccessTools.Method(typeof(ItemMouseDoubleClickHandler),
                 nameof(ItemMouseDoubleClickHandler.OpenContentAction), new[] { typeof(GameItem), typeof(Vector2) }),
                 prefix: Hook(nameof(OpenSealedPack)));
+            foreach (string name in new[] { "CanFillBottle", "CanBottleSourceTarget" })
+            {
+                var pour = AccessTools.Method(typeof(WineHelper), name, new[] { typeof(GameItem), typeof(GameItem) });
+                if (pour != null) patches.Patch(pour, postfix: Hook(nameof(RefusePouringPackedWine)));
+            }
             patches.Patch(AccessTools.Method(typeof(GameItem), nameof(GameItem.TryUnloadAll), new[] { typeof(bool) }),
                 prefix: Hook(nameof(UnloadSealedPack)));
         }

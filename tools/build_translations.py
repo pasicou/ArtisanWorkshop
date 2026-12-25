@@ -196,6 +196,16 @@ STRINGS = {
         "ru": "Нельзя достать: {0}",
         "es": "No se puede sacar: {0}",
     }),
+    "tooltip_packed_wine": ("ui", {
+        "zh-cn": "请取出后再使用",
+        "en-us": "Take it out to use it",
+        "fr": "Sortez-la du paquet pour l'utiliser",
+        "de": "Zum Benutzen herausnehmen",
+        "ja": "取り出してから使用してください",
+        "pl": "Wyjmij, aby użyć",
+        "ru": "Достаньте, чтобы использовать",
+        "es": "Sácala para usarla",
+    }),
     "tooltip_packing_premium_gain": ("ui", {
         "zh-cn": "因整包溢价，售价会增加 {0}",
         "en-us": "The counter premium adds {0} to the sell price",

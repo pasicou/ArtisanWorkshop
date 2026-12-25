@@ -63,6 +63,10 @@
       "text": "取り出せません：{0}"
     },
     {
+      "key": "tooltip_packed_wine",
+      "text": "取り出してから使用してください"
+    },
+    {
       "key": "tooltip_packing_premium_gain",
       "text": "店頭プレミアムにより売値が {0} 上がります"
     },

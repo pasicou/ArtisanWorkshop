@@ -63,6 +63,10 @@
       "text": "Cannot be taken out: {0}"
     },
     {
+      "key": "tooltip_packed_wine",
+      "text": "Take it out to use it"
+    },
+    {
       "key": "tooltip_packing_premium_gain",
       "text": "The counter premium adds {0} to the sell price"
     },

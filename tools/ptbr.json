@@ -14,6 +14,7 @@
   "tooltip_sealed_missing": "Este pacote está vazio.",
   "tooltip_sealed_unreadable": "Não foi possível ler o conteúdo deste pacote.",
   "tooltip_sealed_kept": "Não pode ser retirado: {0}",
+  "tooltip_packed_wine": "Retire para usar",
   "tooltip_packing_premium_gain": "O ágio do balcão soma {0} ao preço de venda",
   "tooltip_sealed_kept_missing": "mod não carregado",
   "tooltip_sealed_kept_failed": "falha ao restaurar",
