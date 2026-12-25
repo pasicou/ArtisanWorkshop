@@ -242,9 +242,6 @@ namespace ArtisanWorkshop
             {
                 BindPricingMethods();
                 patches.Patch(
-                    AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.MayModGun), new[] { typeof(GameItem) }),
-                    postfix: Hook(nameof(CheckPackedGun)));
-                patches.Patch(
                     AccessTools.Method(typeof(GunModHelper), nameof(GunModHelper.PlayEffect), new[] { typeof(string) }),
                     prefix: Hook(nameof(IsNotRestoring)));
                 patches.Patch(
