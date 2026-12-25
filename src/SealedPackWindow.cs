@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -14,13 +15,65 @@ namespace ArtisanWorkshop
         // to them is written to the record at once. A record changed by anything else replaces them.
         // A closed window keeps its items for the next opening, until the night.
         // Only the transient pack grid is tagged, never the gun or its saved state.
-        private const string BareGunGridTag = ModEntry.Id + "_bare_gun_grid";
+        private const string GunGridTag = ModEntry.Id + "_gun_grid";
+        private static readonly ConditionalWeakTable<GameItem, object> WatchedGuns = new ConditionalWeakTable<GameItem, object>();
+
+        // False for a loose gun; its view is null when its window is no longer the pack's.
+        private static bool IsPackedGun(GameItem item, out PackView view)
+        {
+            view = null;
+            GameInventory grid = item?.parentInventory;
+            if (grid == null || !grid.IsTag(GunGridTag)) return false;
+            foreach (PackView one in PackViews.Values)
+                if (ReferenceEquals(one.Grid, grid)) view = one;
+            return true;
+        }
+
+        // While the window is not what the record says, no mod moves either.
+        private static bool MayChangePackedGun(GameItem gun) =>
+            !IsPackedGun(gun, out var view) || (view != null && ModEntry.Enabled && MayLeavePackView(view));
 
         private static void CheckPackedGun(GameItem __0, ref bool __result)
         {
-            if (__result && __0?.parentInventory?.IsTag(BareGunGridTag) == true) __result = false;
+            if (__result && !MayChangePackedGun(__0)) __result = false;
         }
 
+        // A mod fitted to a packed gun or taken off is recorded at once: until then it would be both in the record
+        // and outside, or in neither.
+        private static void WatchPackedGun(GameItem gun)
+        {
+            if (gun == null || WatchedGuns.TryGetValue(gun, out _)) return;
+            WatchedGuns.Add(gun, null);
+            Action changed = () =>
+            {
+                if (!IsPackedGun(gun, out var view) || view == null) return;
+                // The game brings the gun up to date only after this.
+                gun.SyncModifiedState();
+                PackViewChanged(view, gun);
+            };
+            foreach (GraphNodeStorage node in GetInventoryNodes(gun))
+            {
+                if (!(node is GameInventory slot)) continue;
+                var before = slot.mayInventoryRemoveItemFunc;
+                slot.mayInventoryRemoveItemFunc = (mod, inventory) => MayChangePackedGun(gun) && before?.Invoke(mod, inventory) != false;
+                slot.onSlotAddItemEndFunc += (_, __, ___) => changed();
+                slot.onSlotRemoveItemEndFunc += (_, __, ___) => changed();
+            }
+        }
+
+        // Mods make a gun longer or taller, and a full pack leaves it no room: free rows to move it to.
+        private static void AddGunRows(PackView view)
+        {
+            int used = 0;
+            foreach (GameItem item in view.Grid.childItems)
+                used = Math.Max(used, item.modifiedShape.maxY + 1);
+            int height = view.Grid.inventoryShape.height;
+            if (used + SpareGunRows <= height) return;
+            view.Grid.SetShape(view.Grid.inventoryShape.width, used + SpareGunRows);
+            view.Window.Validate();
+        }
+
+        private const int SpareGunRows = 4;
         private const double PackViewBudgetMs = 6;
         private const int MaxPackViewExtraRows = 12;
 
@@ -124,7 +177,11 @@ namespace ArtisanWorkshop
             var view = new PackView { Pack = pack, Recipe = recipe, Window = window, Grid = (GameGridInventory)inventory };
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
-            if (recipe.RequiresBareGun) view.Grid.EnableTag(BareGunGridTag);
+            if (recipe.HoldsGuns)
+            {
+                view.Grid.EnableTag(GunGridTag);
+                view.Grid.onSlotAddItemEndFunc += (item, _, __) => WatchPackedGun(item);
+            }
             if (recipe.HoldsBottles) SetUpWineGrid(view.Grid);
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
@@ -576,6 +633,7 @@ namespace ArtisanWorkshop
             view.Unplaced = null;
             view.Layout = null;
             view.Pending = null;
+            if (view.Recipe.HoldsGuns) AddGunRows(view);
             Debug.Log($"[ArtisanWorkshop] Window mode=sealed id={view.Pack.identifier} items={view.Restored} kept={view.Kept.Count} frames={view.BuildFrames}");
         }
 

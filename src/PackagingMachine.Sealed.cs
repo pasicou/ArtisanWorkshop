@@ -148,7 +148,7 @@ namespace ArtisanWorkshop
                     {
                         if (entry.Quantity <= 0) continue;
                         // A donor transfers saved entries directly without creating a GameItem for Matches.
-                        if (recipe.RequiresBareGun && (entry.Descendants != null || !recipe.AcceptsIdentifier(entry.Identifier)))
+                        if (recipe.HoldsGuns && !recipe.AcceptsIdentifier(entry.Identifier))
                         {
                             remaining.AddEntry(entry.Copy(entry.Quantity));
                             continue;
