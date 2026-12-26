@@ -13,6 +13,8 @@ namespace ArtisanWorkshop
         private const string BoughtKey = "packaging_machine_bought";
         private const string PatchId = ModEntry.Id + ".jackson_sale";
         private const int RestockChance = 25;
+        private const int NormalVisitCashThreshold = 500;
+        private const int HardcoreVisitCashThreshold = 1000;
         private static Harmony harmony;
 
         internal static void Install()
@@ -63,8 +65,10 @@ namespace ArtisanWorkshop
         internal static void Queue(StoreClientManager manager)
         {
             PlayerStore store = PlayerStore.Instance;
+            int requiredCash = Options.HardcorePackingActive ? HardcoreVisitCashThreshold : NormalVisitCashThreshold;
             if (Completed(manager) || manager.clientStack.Exists(IsIntro) ||
-                (!store.skipIntro && store.enableStoryClient && StoreStation.Instance.dayCounter == 1)) return;
+                (!store.skipIntro && store.enableStoryClient && StoreStation.Instance.dayCounter == 1) ||
+                store.GetCash() < requiredCash) return;
             ModEntry.RegisterItems();
             if (!DirectoryMaster.Has<GameItem>(PackagingMachine.Id)) return;
 
