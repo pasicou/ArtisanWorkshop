@@ -515,6 +515,10 @@
       "text": "Korb leerer Weinflaschen"
     },
     {
+      "key": "pack.beerCase",
+      "text": "Red Imp-Bierkasten"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "Korb leerer Bierflaschen"
     },

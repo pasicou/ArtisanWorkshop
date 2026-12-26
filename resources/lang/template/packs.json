@@ -515,6 +515,10 @@
       "text": "Empty Wine Bottle Crate"
     },
     {
+      "key": "pack.beerCase",
+      "text": "Red Imp Beer Case"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "Empty Beer Bottle Crate"
     },

@@ -133,6 +133,7 @@
 饮品	wine_bottle	臻品窖藏	Wooden Reserve Wine Case	active	12	6	8	wine_4_pack	artisan_workshop_wine_4_pack	SUBSTANCE,ALCOHOL,LUXURY_ITEM	酒庄原木酒盒
 饮品	wine_bottle	琼浆玉液	Padded Vintage Wine Case	active	12	6	8	wine_5_pack	artisan_workshop_wine_5_pack	SUBSTANCE,ALCOHOL,LUXURY_ITEM	珍藏软包酒盒
 饮品	wine_bottle	空酒瓶	Empty Wine Bottle Crate	active	12	6	8	wine_empty_pack	artisan_workshop_wine_empty_pack	HOUSEHOLD_GOOD	空酒瓶筐
+饮品	red_beer	红魔鬼啤酒	Red Imp Beer	active	8	8	4		beerCase	SUBSTANCE,ALCOHOL,BREVAGE
 饮品	empty_beer_bottle	空啤酒瓶	Empty Beer Bottle Crate	active	8	4	8	empty_beer_bottle_pack		JUNK	空啤酒瓶筐
 饮品	wine_bottle	难以下咽	Case of Undrinkable Wine	active	12	6	8	wine_0_pack	artisan_workshop_wine_0_pack		废弃酒瓶箱
 种植与发酵原料	feces_medium	动物粪便	Compost Bin	active		6	6	feces_medium_pack			沤肥桶	feces_small,feces_large	grid

@@ -515,6 +515,10 @@
       "text": "Caisse de bouteilles de vin vides"
     },
     {
+      "key": "pack.beerCase",
+      "text": "Caisse de bière Red Imp"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "Caisse de bouteilles de bière vides"
     },

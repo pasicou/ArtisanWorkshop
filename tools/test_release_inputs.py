@@ -13,7 +13,10 @@ from flavor_catalog import check_catalog
 # Static counterparts to the special recipe contracts in src/PackagingRecipe.cs.
 PREFIX = "artisan_workshop_"
 MACHINE_ID = PREFIX + "packaging_machine"
-SEED_PACKET = "nutrifruit_seed_packet"
+NATIVE_OUTPUTS = {
+    "nutrifruit_seed_packet": ("nutrifruit_seed", 9, 3, 3),
+    "beerCase": ("red_beer", 8, 8, 4),
+}
 CONSUMING_RECIPES = {
     PREFIX + "restricted_chemical_pack": ("restricted_chemical", 4),
     PREFIX + "common_chemical_pack": ("common_chemical", 4),
@@ -43,6 +46,7 @@ def check_packaging(table: Path) -> None:
     inputs = set()
     outputs = {MACHINE_ID}
     old_boxes = {}
+    active_native = set()
     active = 0
     for number, line in enumerate(table.read_text(encoding="utf-8-sig").split("\n"), start=1):
         if not line.strip() or line.lstrip().startswith("#"):
@@ -83,24 +87,30 @@ def check_packaging(table: Path) -> None:
                 raise ValueError("invalid six-card wallet")
             output = output or default_id
             if mode and (area > 36 or item in ("water_tablet", "water_test_strip")
-                                      or output == SEED_PACKET or output in CONSUMING_RECIPES):
+                                      or output in NATIVE_OUTPUTS or output in CONSUMING_RECIPES):
                 raise ValueError("invalid grid recipe")
-            if output == SEED_PACKET and item != "nutrifruit_seed":
-                raise ValueError("native seed packet requires nutrifruit_seed")
+            if output in NATIVE_OUTPUTS and (
+                (item, quantity, int(width), int(height)) != NATIVE_OUTPUTS[output] or fields[8] or alternates
+            ):
+                raise ValueError(f"invalid native container: {output}")
             if output in CONSUMING_RECIPES:
                 expected_item, expected_count = CONSUMING_RECIPES[output]
                 if item != expected_item or (status == "active" and quantity != expected_count):
                     raise ValueError(f"{output} requires {expected_count} × {expected_item}")
             registered_ids = [output]
-            if status in ("active", "retired") and output != SEED_PACKET and output not in CONSUMING_RECIPES and item != "lottery_ticket":
+            if status in ("active", "retired") and output not in NATIVE_OUTPUTS and output not in CONSUMING_RECIPES and item != "lottery_ticket":
                 registered_ids.append(output + "_sealed")
             for identifier in registered_ids:
                 if identifier in outputs:
                     raise ValueError(f"duplicate output ID: {identifier}")
                 outputs.add(identifier)
+            if status == "active" and output in NATIVE_OUTPUTS:
+                active_native.add(output)
             active += status == "active"
         except ValueError as error:
             raise ValueError(f"{table.name}:{number}: {error}") from None
+    if active_native != NATIVE_OUTPUTS.keys():
+        raise ValueError(f"Missing native recipes: {sorted(NATIVE_OUTPUTS.keys() - active_native)}")
     expected_wine = {f"{PREFIX}wine_{kind}_pack" for kind in (*range(6), "empty", "counterfeit")}
     if not expected_wine <= outputs:
         raise ValueError(f"Missing wine variants: {sorted(expected_wine - outputs)}")
@@ -142,7 +152,7 @@ def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:
         if status not in ("active", "retired"):
             continue
         output = output or f"{PREFIX}{item}_pack"
-        if output == SEED_PACKET or output in CONSUMING_RECIPES or item == "lottery_ticket":
+        if output in NATIVE_OUTPUTS or output in CONSUMING_RECIPES or item == "lottery_ticket":
             continue
         sealable_inputs.add(item)
         if alternates:

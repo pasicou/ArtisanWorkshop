@@ -320,7 +320,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 14
+        Slug = 'sec_drinks'; Zh = '饮品'; En = 'Drinks'; Count = 15
         Items = @(
             (E (Van '食品饮品/努特加.png') (ModTex 'nudka_pack.png')),
             (E (Van '食品饮品\代糖果汁.png') (ModTex 'processed_juice_pack.png')),
@@ -335,7 +335,8 @@ $catalogCategories = @(
             (E (Van '酿酒用品/合成/荧光莓果酿（5档）.png') (ModTex 'wine_5_pack.png')),
             (E (Van '酿酒用品/酒瓶.png') (ModTex 'wine_empty_pack.png')),
             (E (Van '食品饮品/空啤酒瓶.png') (ModTex 'empty_beer_bottle_pack.png')),
-            (E (Van '酿酒用品/合成/荧光莓果酿（0档）.png') (ModTex 'wine_0_pack.png'))
+            (E (Van '酿酒用品/合成/荧光莓果酿（0档）.png') (ModTex 'wine_0_pack.png')),
+            (E (Van '食品饮品/红魔鬼啤酒.png') (Van '食品饮品/beer_case/红魔鬼啤酒箱（切片8）.png') 'beerCase')
         )
     },
     @{

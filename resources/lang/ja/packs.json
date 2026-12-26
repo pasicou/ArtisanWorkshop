@@ -515,6 +515,10 @@
       "text": "空ワイン瓶のかご"
     },
     {
+      "key": "pack.beerCase",
+      "text": "レッドインプビールのケース"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "空ビール瓶のかご"
     },

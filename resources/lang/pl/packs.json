@@ -515,6 +515,10 @@
       "text": "Skrzynka pustych butelek po winie"
     },
     {
+      "key": "pack.beerCase",
+      "text": "Skrzynka piwa Red Imp"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "Skrzynka pustych butelek po piwie"
     },

@@ -515,6 +515,10 @@
       "text": "Ящик пустых винных бутылок"
     },
     {
+      "key": "pack.beerCase",
+      "text": "Ящик пива Red Imp"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "Ящик пустых пивных бутылок"
     },

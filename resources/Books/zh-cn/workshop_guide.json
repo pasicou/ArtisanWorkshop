@@ -2125,7 +2125,7 @@
         {
           "type": "text",
           "id": "toc_lbl_sec_drinks",
-          "text": "4. 饮品（14）",
+          "text": "4. 饮品（15）",
           "style": "section",
           "x": 43.3,
           "y": 244,
@@ -2957,9 +2957,9 @@
           "type": "image",
           "id": "aw_sec_drinks_p3_img",
           "sprite": "artisan_workshop:aw_sec_drinks_p3",
-          "x": 60.76,
+          "x": 76.88,
           "y": 78,
-          "w": 210.09,
+          "w": 177.85,
           "h": 284,
           "fit": "fit",
           "raycast": false

@@ -515,6 +515,10 @@
       "text": "Cesta de Garrafas de Vinho Vazias"
     },
     {
+      "key": "pack.beerCase",
+      "text": "Caixa de Cerveja Red Imp"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "Cesta de Garrafas de Cerveja Vazias"
     },

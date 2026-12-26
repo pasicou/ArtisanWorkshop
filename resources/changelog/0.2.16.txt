@@ -1,0 +1,19 @@
+[h2]0.2.16[/h2]
+[list]
+[*]新增第三批 15 款包装的余量差分贴图（含空包与逐件变化帧），并同步更新对应满包贴图：4 款绷带（基础、外用药膏、止血、罗非鱼植皮片）、盒装瑞克斯避孕套、能量电池与二型能量电池吸塑包、战斗匕首与战斗砍刀连鞘、厨房刀架、金属锭堆垛、大包厕纸、大包纸巾、箱装汽水与箱装能量饮料。
+[*]种子包与袋装咖啡豆扩容至每包 16 件；25 毫米弹头（4 种）扩容至每箱 32 件，25 毫米弹壳箱与 25 毫米榴弹箱（4 种）扩容至每箱 16 件。旧档中的原有包装保留原数量，可直接补装至新上限。
+[*]投料不足凑成一包时，打包机打包按钮下方新增差额提示，显示还差多少件。
+[*]优化包装搅拌性能：能完整装入容器的内货合并为一次倒入，仅溢出件按原版逐轮处理。
+[*]修复出售枪械包和酒瓶包时的议价卡顿：顾客查看包装时仅还原一次并复用，专用储物舱直接按包装记录判断准入，创建包装时也仅用单件样品完成全部许可证检查。
+[*]精简包装记录格式：不再写入默认朝向与位置，相同内货的包装记录保持一致；打开窗口时按模板还原，自定义布局单独记录。
+[/list]
+
+[h2]English[/h2]
+[list]
+[*]Added third-batch fill-level texture variants (including empty and per-item frames) and updated the full-pack sprites for 15 packs: all 4 bandage packs (Basic, Topical, Hemostatic, Tilapia Skin Graft), Box of Rex Condoms, Energy Cell & Mk. II Energy Cell Blister Packs, Combat Knives & Combat Machetes, Kitchen Knife Rack, Metal Ingots, Toilet Paper, Paper Towel, Soda, and Energy Drinks.
+[*]Increased pack capacity to 16 for seed packets and coffee bean bags, 32 for all 4 types of 25mm warheads, and 16 for 25mm casings and all 4 types of 25mm grenades. Existing packs from older saves keep their contents and can be topped up to the new cap.
+[*]Added a shortfall hint below the Packaging Machine Pack button showing how many more items are needed when input is not yet enough for a full pack.
+[*]Optimized blending from packs: contents that fit in the target container are poured in a single batch, falling back to per-item pouring only for overflow.
+[*]Fixed counter lag when selling firearm and wine bottle packs: buyer checks now restore and reuse items once per pack, specialized storage units check admission directly from pack records, and pack creation reuses a single sample for all permit checks.
+[*]Streamlined pack records: default item rotations and positions are omitted so identical contents produce identical records, restoring layouts from templates when opened and storing custom layouts separately.
+[/list]

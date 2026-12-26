@@ -194,7 +194,7 @@ namespace ArtisanWorkshop
         {
             string id = item.identifier;
             return id.StartsWith(ModEntry.Id + "_", StringComparison.Ordinal) ||
-                (id == PackagingRecipe.NativeSeedPacketId ? PackHeat.IsWorkshopNativePack(item) :
+                (PackagingRecipe.IsNativeOutput(id) ? PackHeat.IsWorkshopNativePack(item) :
                     PackagingRecipe.FindByOutputId(id) != null) ||
                 item.IsTag(PureGrade.AddedLuxury) ||
                 ((id == "water_jug" || id == "water_tank") && FilterContainers.HasFilterBank(item)) ||

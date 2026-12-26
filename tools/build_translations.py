@@ -2384,6 +2384,11 @@ PACK_NAMES = {
         "de": "Beutel Kaffeebohnen", "ja": "コーヒー豆の袋", "pl": "Torba ziaren kawy",
         "ru": "Пакет кофейных зёрен", "es": "Bolsa de granos de café",
     },
+    "beerCase": {
+        "zh-cn": "红魔鬼啤酒箱", "en-us": "Red Imp Beer Case", "fr": "Caisse de bière Red Imp",
+        "de": "Red Imp-Bierkasten", "ja": "レッドインプビールのケース", "pl": "Skrzynka piwa Red Imp",
+        "ru": "Ящик пива Red Imp", "es": "Caja de cerveza Red Imp",
+    },
     "nutrifruit_seed_packet": {
         "zh-cn": "营养果种子包", "en-us": "Nutrifruit Seed Packet", "fr": "Sachet de graines de nutrifruit",
         "de": "Päckchen Nutrifrucht-Saatgut", "ja": "ニュートリフルーツの種袋", "pl": "Paczka nasion Pożywnowocu",

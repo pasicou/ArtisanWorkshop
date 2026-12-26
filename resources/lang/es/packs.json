@@ -515,6 +515,10 @@
       "text": "Cesta de botellas de vino vacías"
     },
     {
+      "key": "pack.beerCase",
+      "text": "Caja de cerveza Red Imp"
+    },
+    {
       "key": "pack.artisan_workshop_empty_beer_bottle_pack",
       "text": "Cesta de botellas de cerveza vacías"
     },

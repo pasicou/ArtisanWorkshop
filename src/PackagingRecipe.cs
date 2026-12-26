@@ -27,7 +27,15 @@ namespace ArtisanWorkshop
         private int sampleContrabandLevel;
         private bool sampleBlendable;
         internal const string CatalogFile = "packaging.tsv";
-        internal const string NativeSeedPacketId = "nutrifruit_seed_packet";
+        // Native inventory dimensions and item limits are fixed by the game's factories.
+        private static readonly Dictionary<string, (string Input, int Count, int Width, int Height)> NativeOutputs =
+            new Dictionary<string, (string, int, int, int)>(StringComparer.Ordinal)
+            {
+                ["nutrifruit_seed_packet"] = ("nutrifruit_seed", 9, 3, 3),
+                ["beerCase"] = ("red_beer", 8, 8, 4)
+            };
+
+        internal static bool IsNativeOutput(string id) => id != null && NativeOutputs.ContainsKey(id);
         internal const string LotteryTicketId = "lottery_ticket";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
         // Packs that are no longer made. Their IDs stay known so that a save with them loads, and
@@ -50,7 +58,7 @@ namespace ArtisanWorkshop
         internal readonly int Width;
         internal readonly int Height;
         internal bool UsesGridPacking => packingMode.Length != 0;
-        internal bool UsesNativeOutput => OutputId == NativeSeedPacketId;
+        internal bool UsesNativeOutput => IsNativeOutput(OutputId);
         internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
             OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId ||
@@ -238,8 +246,10 @@ namespace ArtisanWorkshop
                     if (recipe.UsesGridPacking && ((long)width * height > 36 || recipe.SourceContainerId != null ||
                         recipe.UsesNativeOutput || recipe.ConsumesInputs))
                         throw new FormatException("Invalid grid recipe on line " + number);
-                    if (recipe.UsesNativeOutput && recipe.InputId != "nutrifruit_seed")
-                        throw new FormatException("Invalid native seed packet on line " + number);
+                    if (NativeOutputs.TryGetValue(recipe.OutputId, out var native) &&
+                        (recipe.InputId != native.Input || count != native.Count || width != native.Width ||
+                         height != native.Height || recipe.sprite.Length != 0 || alternatives.Length != 0))
+                        throw new FormatException("Invalid native container on line " + number);
                     if (recipe.OutputId == RestrictedChemicalPack.Id && (recipe.InputId != RestrictedChemicalPack.InputId ||
                         (status == "active" && count != RestrictedChemicalPack.InputCount)))
                         throw new FormatException("Invalid restricted chemical pack on line " + number);
