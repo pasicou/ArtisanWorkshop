@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Filtres à eau, filtres avancés, koton tissé et filtres en hydroseau deviennent des objets indémontables."
+      "text": "En mode normal, glissez sur la machine un filament 3D et un lingot de pureté très élevée ou plus, séparément. Chaque paire ajoute une ligne aux deux grilles, jusqu’à 5. Pour emballer, utilisez Entrée.\n\nChargez pastilles et bandelettes avec leur boîte, retirée une fois vide. Trois types de colis : ouvrables et restituables (ex. papier toilette, pilules), indémontables (ex. Grand filtre à eau, Botte de koton tissé) et ouvrables sans restitution (Matériel chimique pro, qui donne de grandes bouteilles)."
     },
     {
       "key": "guide.title.st_intro",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Sans impuretés, une tasse demande 125 mL d'eau et 75 mL de caféine. Les autres liquides réduisent la pureté.\n· Indémontables (durabilité conservée) :\n  Grand filtre à eau : 6 filtres à eau\n  Filtre autonettoyant intégré : 6 filtres à eau avancés\n  Botte de koton tissé : 6 koton tissé\n  Botte de filtres en hydroseau : 7 filtres en hydroseau\n· Matériel chimique pro : se déballe en grandes bouteilles.\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories."
+      "text": "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Sans impuretés, une tasse demande 125 mL d'eau et 75 mL de caféine. Les autres liquides réduisent la pureté.\n· Objets combinés indémontables : conservent liquides, goût, suspicion, contrebande et calories si tout est comestible ; durabilité totale ajustée (×1,5 filtres/koton, ×8/7 hydroseau, +15 % HydraTech).\n· Matériel chimique pro : s'ouvre en grandes bouteilles sans rendre l'origine (garde la suspicion).\n· Puce de récupération de scories (option Zyanide & contraceptifs) : chez Jackson le soir ; au four, le minerai de métal donne des scories."
     },
     {
       "key": "guide.title.van_note",

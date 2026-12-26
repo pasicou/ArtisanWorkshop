@@ -64,11 +64,11 @@
     },
     {
       "key": "item_common_chem_pack_desc",
-      "text": "Activate to unpack a 2 L alcohol bottle, a 1 L acid bottle, a 1 L base bottle, and a 600 mL lipobond bottle. Leave room for all four."
+      "text": "Activate to unpack large bottles of vanilla basic chemical supplies; extra items added by other mods unpack as 4 standard units. Leave room first."
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Activate to unpack 6 bottles: 2 L alcohol, 1 L acid, 1 L base, 600 mL lipobond, 1 L sulfur and 1 L catalytic culture."
+      "text": "Activate to unpack large bottles of vanilla basic chemical supplies; extra items added by other mods unpack as 4 standard units. Leave room first."
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -104,11 +104,11 @@
     },
     {
       "key": "item_restricted_chem_pack_desc",
-      "text": "Activate to unpack a 2 L N-methylol base bottle and a 1 L reducing agent bottle. Leave room for both."
+      "text": "Activate to unpack large bottles of vanilla restricted chemical supplies; extra items added by other mods unpack as 4 standard units. Leave room first."
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Activate to unpack 3 bottles: 2 L N-methylol base, 1 L reducing agent and 600 mL saltpeter."
+      "text": "Activate to unpack large bottles of vanilla restricted chemical supplies; extra items added by other mods unpack as 4 standard units. Leave room first."
     },
     {
       "key": "item_large_precursor_bottle_name",

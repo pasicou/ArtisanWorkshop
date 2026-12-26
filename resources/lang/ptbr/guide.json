@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "No modo normal, arraste separadamente até a máquina um filamento 3D e um lingote de pureza muito alta ou superior. Cada par acrescenta uma linha de cada lado, até 5. Para empacotar, use a Entrada.\n\nColoque pastilhas e tiras de teste com o recipiente. Os vazios somem. Filtros de Água, Filtros Avançados, Tecido Kotton e Filtros de Hydroreed viram itens que não podem ser desmontados."
+      "text": "No modo normal, arraste separadamente até a máquina um filamento 3D e um lingote de pureza muito alta ou superior. Cada par acrescenta uma linha de cada lado, até 5. Para empacotar, use a Entrada.\n\nColoque pastilhas e tiras de teste com o recipiente; os vazios somem. Três tipos de pacotes: restauráveis (ex.: papel higiênico, pílulas), não desmontáveis (ex.: Filtro de Água Grande, Pacote de Tecido Kotton) e desmontáveis sem restaurar (Suprimentos Químicos Pro abrem em frascos grandes)."
     },
     {
       "key": "guide.title.st_intro",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Empacotadora: vendida pelo Dr. Jackson; veja 「Primeiros Passos」.\n· Café: recipiente com água e cafeína no Finalizador Químico e Café em 「Receita da Oficina」. Sem impurezas, cada xícara usa 125 mL de água e 75 mL de cafeína. Outros líquidos reduzem a pureza.\n· Não podem ser desmontados (durabilidade mantida):\n  Filtro de Água Grande: 6 Filtros de Água\n  Filtro Autolimpante Integrado: 6 Filtros de Água Avançados\n  Pacote de Tecido Kotton: 6 Tecidos Kotton\n  Feixe de Filtros de Hydroreed: 7 Filtros de Hydroreed\n· Suprimentos Químicos Pro: ao desempacotar, viram frascos grandes.\n· Chip de Recuperação de Escória (fabricação de Zyanide): vendido pelo Jackson após o expediente; na Fornalha, o Minério de Metal gera escória."
+      "text": "· Empacotadora: vendida pelo Dr. Jackson; veja 「Primeiros Passos」.\n· Café: recipiente com água e cafeína no Finalizador Químico e Café em 「Receita da Oficina」. Sem impurezas, cada xícara usa 125 mL de água e 75 mL de cafeína. Outros líquidos reduzem a pureza.\n· Itens combinados não desmontáveis: herdam líquidos, sabor, suspeita, contrabando e calorias se tudo for comida; a durabilidade total escala (1,5× filtros/tecido, 8/7× hydroreed, +15% HydraTech).\n· Suprimentos Químicos Pro: abrem em frascos grandes sem devolver os originais (herdam a suspeita).\n· Chip de Recuperação de Escória (fabricação de Zyanide): vendido pelo Jackson após o expediente; na Fornalha, o Minério de Metal gera escória."
     },
     {
       "key": "guide.title.van_note",

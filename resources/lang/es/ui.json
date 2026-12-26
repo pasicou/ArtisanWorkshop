@@ -199,6 +199,10 @@
       "text": "[Empaquetable] Lote de {0} / paquete"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "[Empaque irreversible] Lote de {0} / paquete"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "[Empaquetable] Cuadrícula ({0}x{1})"
     },

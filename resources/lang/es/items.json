@@ -64,11 +64,11 @@
     },
     {
       "key": "item_common_chem_pack_desc",
-      "text": "Actívalo para desempaquetar y sacar 2 L de alcohol, 1 L de solución ácida, 1 L de solución base y 600 mL de coagulante de grasas. Deja espacio para los cuatro."
+      "text": "Actívalo para sacar botellas grandes de los suministros químicos básicos del juego base; los artículos añadidos por otros mods salen tal cual en 4 unidades. Deja espacio."
     },
     {
       "key": "item_common_chem_pack_beta_desc",
-      "text": "Actívalo para desempaquetar 6 botellas: 2 L de alcohol, 1 L de ácido, 1 L de base, 600 mL de coagulante de grasas, 1 L de azufre y 1 L de cultivo catalítico."
+      "text": "Actívalo para sacar botellas grandes de los suministros químicos básicos del juego base; los artículos añadidos por otros mods salen tal cual en 4 unidades. Deja espacio."
     },
     {
       "key": "item_large_sulfur_bottle_name",
@@ -104,11 +104,11 @@
     },
     {
       "key": "item_restricted_chem_pack_desc",
-      "text": "Actívalo para desempaquetar y sacar 2 L de solución de n-metilol y 1 L de agente reductor. Deja espacio para ambos."
+      "text": "Actívalo para sacar botellas grandes de los suministros químicos restringidos del juego base; los artículos añadidos por otros mods salen tal cual en 4 unidades. Deja espacio."
     },
     {
       "key": "item_restricted_chem_pack_beta_desc",
-      "text": "Actívalo para desempaquetar 3 botellas: 2 L de solución de N-metilol, 1 L de agente reductor y 600 mL de salitre."
+      "text": "Actívalo para sacar botellas grandes de los suministros químicos restringidos del juego base; los artículos añadidos por otros mods salen tal cual en 4 unidades. Deja espacio."
     },
     {
       "key": "item_large_precursor_bottle_name",

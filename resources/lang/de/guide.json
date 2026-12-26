@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen. Leere Behälter verschwinden. Wasserfilter, fortschrittliche Wasserfilter, Kaumwollstoff und Hydroschilffilter werden zu nicht zerlegbaren Gegenständen."
+      "text": "Im Normalmodus je ein 3D-Druckfilament und einen Metallbarren (Reinheit sehr hoch oder besser) einzeln auf die Maschine ziehen. Pro Paar wachsen beide Raster um eine Reihe, maximal 5. Zum Verpacken die Eingabe nutzen.\n\nTabletten und Teststreifen samt Behälter einlegen; leere verschwinden. Drei Paketarten: wiederherstellbar (z. B. Toilettenpapier, Pillen), nicht zerlegbar (z. B. Großer Wasserfilter, Bündel Kaumwollstoff) sowie zerlegbar ohne Rückgabe (Profi-Chemiezubehör ergibt große Flaschen)."
     },
     {
       "key": "guide.title.st_intro",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Ohne Verunreinigungen pro Tasse 125 mL Wasser und 75 mL Koffein. Andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbar (Haltbarkeit bleibt erhalten):\n  Großer Wasserfilter: 6 Wasserfilter\n  Integrierter selbstreinigender Filter: 6 fortschrittliche Wasserfilter\n  Bündel Kaumwollstoff: 6 Kaumwollstoff\n  Bündel Hydroschilffilter: 7 Hydroschilffilter\n· Profi-Chemiezubehör: Auspacken ergibt große Flaschen.\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
+      "text": "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Ohne Verunreinigungen pro Tasse 125 mL Wasser und 75 mL Koffein. Andere Flüssigkeiten senken die Reinheit.\n· Nicht zerlegbare Verbundobjekte: übernehmen Flüssigkeiten, Geschmack, Verdacht, Schmuggelware und Kalorien bei reiner Nahrung; Gesamthaltbarkeit skaliert (1,5× Filter/Stoff, 8/7× Hydroschilf, +15 % HydraTech).\n· Profi-Chemiezubehör: ergibt große Flaschen statt der Originale (übernimmt Verdacht).\n· Schlacken-Rückgewinnungschip (Zyanid- & Antibabypillen-Herstellung): nach Ladenschluss bei Jackson; im Schmelzofen gibt Metallerz Schlacke."
     },
     {
       "key": "guide.title.van_note",

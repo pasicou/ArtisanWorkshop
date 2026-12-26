@@ -64,7 +64,7 @@
     },
     {
       "key": "guide.text.qs_b3",
-      "text": "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach. Puste znikną. Filtry do wody, zaawansowane filtry, tkanina z baxełny i filtry hydrotrzcinowe stają się przedmiotami, których nie można rozłożyć."
+      "text": "W trybie zwykłym przeciągnij osobno na maszynę filament 3D i sztabkę o co najmniej bardzo wysokiej czystości. Każda para dodaje rząd po obu stronach, maks. 5. Do pakowania użyj pola Wejście.\n\nWłóż tabletki i paski w pojemnikach; puste znikną. Są trzy rodzaje paczek: otwierane z odzyskiem (np. papier, tabletki), nierozkładalne (np. Duży filtr do wody, Pęk tkaniny z baxełny) oraz otwierane bez odzysku (Profesjonalne środki chemiczne dają duże butelki)."
     },
     {
       "key": "guide.title.st_intro",
@@ -216,7 +216,7 @@
     },
     {
       "key": "guide.text.orig_txt",
-      "text": "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Bez domieszek na filiżankę potrzeba 125 mL wody i 75 mL kofeiny. Inne płyny obniżają czystość.\n· Nie można rozłożyć (trwałość zostaje):\n  Duży filtr do wody: 6 filtrów do wody\n  Zintegrowany filtr samoczyszczący: 6 zaawansowanych filtrów wody\n  Pęk tkaniny z baxełny: 6 tkanin z baxełny\n  Wiązka filtrów hydrotrzcinowych: 7 filtrów hydrotrzcinowych\n· Profesjonalne środki chemiczne: po rozpakowaniu duże butelki.\n· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel."
+      "text": "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Bez domieszek na filiżankę potrzeba 125 mL wody i 75 mL kofeiny. Inne płyny obniżają czystość.\n· Przedmioty nierozkładalne: przejmują płyny, smak, podejrzenie, kontrabandę i kalorie, gdy wszystko to żywność; łączna trwałość skaluje się (1,5× filtry/tkanina, 8/7× hydrotrzcina, +15% HydraTech).\n· Profesjonalne środki chemiczne: dają duże butelki zamiast oryginałów (przejmują podejrzenie).\n· Moduł odzysku żużla (wytwarzanie zyjanku i antykoncepcji): u Jacksona po zamknięciu; w piecu ruda metalu daje też żużel."
     },
     {
       "key": "guide.title.van_note",

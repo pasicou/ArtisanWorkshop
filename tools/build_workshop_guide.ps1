@@ -234,7 +234,7 @@ function Get-CatalogIcon($path, $limit) {
     $im = [System.Drawing.Bitmap]::new([string]$path)
     try {
         $scale = if ($im.Width * 2 -le $limit) { 2 } else { 1 }
-        return @{ Path=$path; W=$im.Width*$scale; H=$im.Height*$scale; Scale=$scale }
+        return [pscustomobject]@{ Path=$path; W=$im.Width*$scale; H=$im.Height*$scale; Scale=$scale }
     } finally { $im.Dispose() }
 }
 
@@ -246,7 +246,7 @@ function Render-CatalogImage([object[]]$entries, [string]$outFile) {
         $stack = ($icons | Measure-Object -Property H -Sum).Sum + 12 * ($icons.Count - 1)
         $product = Get-CatalogIcon $entry.Out 212
         $minHeight = if ($group) { $stack + 12 } elseif ($entry.Hint) { [Math]::Max(96, $stack) } else { $stack }
-        @{
+        [pscustomobject]@{
             Entry=$entry; Icons=$icons; Stack=$stack; Product=$product
             Height=[Math]::Max([int]$minHeight, [int]$product.H)
         }
@@ -599,25 +599,25 @@ function Build-BookJson([string]$lang) {
         $p1 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h1' '获取与操作' 70 11.0 16),
             (New-Body 'qs_b1' "杰克逊博士首次上门时会带来一台打包机。错过后，可在打烊后到他店里购买。`n`n把散货放进左侧「投料」，点「打包」，从右侧「成品」取货。关闭「满包出货」时，可补货的包装只放一件也能出包。`n`n整包可出售或打开取货。材料包可拖到适用目标上逐件使用。搅拌机、熔炉、3D打印机等可接收材料包装。点右侧页签切章，点下方箭头翻页。" 90 128 8.6),
-            (New-Figure 'qs_fig' 'aw_quick_start_flow' 224 253 136)
+            (New-Figure 'qs_fig' 'aw_quick_start_flow' 236 253 128)
         )
         $p2 = @(New-HeaderElements $hdrText '快速上手') + @(
             (New-Heading 'qs_h2' '固定件数与混装' 72 11.0 16),
             (New-Body 'qs_b2' "同种鱼卵每盒 9 件，受精与未受精可混装。荧光莓每桶 9 个，鱼类边角料每堆 6 件。`n`n鲜肉、鱼片等包装按实际占格计算容量；开启「满包出货」后，须填满至少 90%。`n`n螺丝、线缆和打印耗材每包 24 件；电子元件、枪械零件、废金属、金属矿石、垃圾和金属锭每包 12 件。" 94 114 8.6),
             (New-Heading 'qs_h3' '扩容、投料与合成' 216 11.0 16),
-            (New-Body 'qs_b3' "普通机也能扩容。把一份 3D 打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行，最多加五行。只想打包时，请直接放进「投料」。`n`n净水药片和水质检测试纸可连瓶或试剂盒投入，空瓶和空盒会自动清理。滤水器、高级滤水器、韧棉织物和水培芦苇滤芯打包后是不可拆分的新物品。" 238 112 8.6)
+            (New-Body 'qs_b3' "普通机也能扩容。把一份 3D 打印耗材和一块金属锭（极高纯度或以上）分两次拖到机身，两侧各加一行，最多加五行。只想打包时，请直接放进「投料」。`n`n净水药片和检测试纸可连瓶或试剂盒投入，空容器会自动清理。包装分三类：可打开还原（如厕纸、药品）、不可拆分（如大型滤水器、韧棉织物包）、可拆分但不还原（专业化学用品，拆开得大瓶试剂）。" 238 124 8.6)
         )
     } else {
         $p1 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h1' 'Getting & Using the Machine' 70 10.5 16),
             (New-Body 'qs_b1' "Dr. Jackson brings a Packaging Machine on his first visit. If you miss it, buy one at his shop after closing.`n`nLoad Input on the left, press Pack and collect from Output on the right. With Full Pack Output off, refillable packs can ship with just one item.`n`nSell packs whole, open them or drag material packs onto compatible targets. The Blender, Furnace, 3D Printer and others accept material packs. Use the tabs for chapters and arrows for pages." 90 130 8.0),
-            (New-Figure 'qs_fig' 'aw_quick_start_flow' 226 253 134)
+            (New-Figure 'qs_fig' 'aw_quick_start_flow' 236 253 128)
         )
         $p2 = @(New-HeaderElements $hdrText 'Quick Start') + @(
             (New-Heading 'qs_h2' 'Fixed & Mixed Packing' 72 10.5 16),
             (New-Body 'qs_b2' "Box 9 roe of one species, fertilized or not. Pack 9 BloomBerries per bucket or 6 fish scraps per pile.`n`nPacks of fresh meat, fillets and similar items use occupied cells to measure capacity. Full Pack Output requires at least 90% fill.`n`nA pack holds 24 screws, wires or printer plastic, or 12 electronics, gun parts, scrap metal, metal ore, junk or metal ingots." 94 116 8.0),
             (New-Heading 'qs_h3' 'Expansion, Input & Crafting' 218 10.5 16),
-            (New-Body 'qs_b3' "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.`n`nLoad water tablets or test strips in their containers. Empties are removed. Water Filters, Advanced Water Filters, Kotton Fabric and Hydroreed Filters pack into new items that cannot be unpacked." 240 112 8.0)
+            (New-Body 'qs_b3' "Standard mode: drag one unit of 3D printer filament and one Metal Ingot (Very High purity or better) onto the machine separately. Each pair adds a row to both grids, up to 5. To pack them, use Input instead.`n`nLoad water tablets or test strips in their containers; empties are cleared. Packs come in three types: openable and restorable (e.g. toilet paper, pills), non-unpackable (e.g. Large Water Filter, Kotton Fabric Bundle), and unpackable without restoring originals (Pro Chemical Supplies, opening into large bottles)." 240 124 8.0)
         )
     }
     $pages += [ordered]@{ template='quickstart'; guideChapter='quickstart'; guideRole='chapter'; elements=$p1 }
@@ -644,7 +644,7 @@ function Build-BookJson([string]$lang) {
         )
         $s2 = @(New-HeaderElements $hdrText '打包机硬核模式') + @(
             (New-Body 'hc_1' "默认关闭。在主菜单修改后进档生效；进档后修改需重启游戏。`n`n普通模式下打包机售价 150，「投料」与「成品」各为 18×10。开启硬核模式后售价提高至 550，两侧均从 6×6 起步。`n`n· 供电：在「打包」按钮左侧装入电源（电池、电流转换器等均可），每成功出一包消耗 2 点电。`n· 扩容：将任意纯度的金属锭拖到机身上，每次消耗 1 锭，两侧同步扩容，共 8 次升至 18×10。第 4 次与第 8 次各增加 2 行，其余各增加 2 列。" 70 144 8.2),
-            (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
+            (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 232 253 88),
             (New-Body 'hc_warn' "切换提醒：开启或关闭硬核模式前，请先清空所有打包机的「投料」、「成品」与电池槽（若有说明书一并取出），再保存存档。" 326 42 8.2 '#853737')
         )
         $s3 = @(New-HeaderElements $hdrText '其他工坊功能') + @(
@@ -673,7 +673,7 @@ function Build-BookJson([string]$lang) {
         )
         $s2 = @(New-HeaderElements $hdrText 'Hardcore Packaging') + @(
             (New-Body 'hc_1' "Off by default. Main menu changes apply on load; in-game changes require restarting.`n`nStandard mode costs 150 with 18×10 grids. Hardcore mode costs 550 and starts at 6×6 on both sides.`n`n· Power: Insert a battery or power source (including Current Converter) left of Pack; each pack uses 2 power.`n· Upgrades: Drag any Metal Ingot onto the machine (1 per upgrade, 8 times to 18×10). Steps 4 and 8 add 2 rows; the rest add 2 columns." 70 144 7.7),
-            (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 218 253 102),
+            (New-Figure 'hc_fig' 'aw_hardcore_upgrades' 232 253 88),
             (New-Body 'hc_warn' "Before Switching: Empty Input, Output, and Battery slots (and remove the guide if slotted) on every Packaging Machine, then save." 326 42 7.8 '#853737')
         )
         $s3 = @(New-HeaderElements $hdrText 'Other Features') + @(
@@ -725,13 +725,13 @@ function Build-BookJson([string]$lang) {
     # 1. Original Items (sec_original)
     if ($isZh) {
         $origEls = @(New-HeaderElements $hdrText '1. 原创物品') + @(
-            (New-Body 'orig_txt' "· 打包机：杰克逊博士出售，见「快速上手」。`n· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。无杂质时每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。`n· 不可拆分（耐久按原料折算）：`n　大型滤水器：6 个滤水器`n　一体化自净过滤设备：6 个高级滤水器`n　韧棉织物包：6 件韧棉织物`n　一捆芦苇滤芯：7 个水培芦苇滤芯`n· 专业化学用品：拆开后变成大瓶试剂。`n· 炉渣回收芯片（需开启「山奈德片与避孕药制作」）：打烊后在杰克逊博士店里购买；装入熔炉，炼金属矿石时产出黄晶炉渣。" 70 156 8.2),
-            (New-Figure 'orig_fig' 'aw_original_items_coffee' 230 253 132)
+            (New-Body 'orig_txt' "· 打包机：杰克逊博士出售，见「快速上手」。`n· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。无杂质时每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。`n· 不可拆分合成品：继承原料的液体、味道、热度、违禁及全食物热量；耐久按原料合计折算（滤水器/自净设备/韧棉 1.5 倍、芦苇滤芯 8/7 倍、海德拉净水器 +15%）。`n· 专业化学用品：拆开得大瓶试剂，不还原原件（承接整包热度）。`n· 炉渣回收芯片（需开启「山奈德片与避孕药制作」）：打烊后在杰克逊博士店里购买；装入熔炉，炼金属矿石时产出黄晶炉渣。" 70 168 8.2),
+            (New-Figure 'orig_fig' 'aw_original_items_coffee' 246 253 118)
         )
     } else {
         $origEls = @(New-HeaderElements $hdrText '1. Original Items') + @(
-            (New-Body 'orig_txt' "· Packaging Machine: sold by Dr. Jackson; see Quick Start.`n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.`n· Cannot be unpacked (durability carries over):`n  Large Water Filter: 6 Water Filters`n  Integrated Self-Cleaning Filter: 6 Advanced Water Filters`n  Kotton Fabric Bundle: 6 Kotton Fabric`n  Bundle of Hydroreed Filters: 7 Hydroreed Filters`n· Pro Chemical Supplies: unpack into large bottles.`n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag." 70 158 7.5),
-            (New-Figure 'orig_fig' 'aw_original_items_coffee' 232 253 130)
+            (New-Body 'orig_txt' "· Packaging Machine: sold by Dr. Jackson; see Quick Start.`n· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.`n· Combined non-unpackables: carry liquids, taste, heat, contraband, and calories if all inputs are food; total durability scales by recipe (1.5× for filters/fabric, 8/7× for hydroreed, +15% for HydraTech).`n· Pro Chemical Supplies: unpack into large bottles instead of the originals (bottles carry pack heat).`n· Slag Recovery Chip (Zyanide & Birth Control Crafting): sold by Jackson after closing; in a furnace, Metal Ore also yields slag." 70 170 7.5),
+            (New-Figure 'orig_fig' 'aw_original_items_coffee' 246 253 118)
         )
     }
     $pages += [ordered]@{ template='sec_original'; guideChapter='catalog'; guideRole='subsection'; elements=$origEls }
@@ -746,7 +746,7 @@ function Build-BookJson([string]$lang) {
             (New-Body 'van_b2' "1. 搅拌酵母（2 mL）或超级酵母（4 mL），另备含植物质加工液（如食用帽菇）。`n2. 植物质与酵母成分按约 8∶1 混合，28–40°C 发酵得甾体中间体。`n3. 同容器升温至 45–55°C 转制为避孕药成分。`n4. 普通滤水器过滤并蒸发至干，化学制剂成型机成型（0.1 mL/片，整瓶 0.8 mL）。" 250 112 8.2)
         )
         $vanFigEls = @(New-HeaderElements $hdrText '2. 原版物品配方 · 流程') + @(
-            (New-Figure 'van_fig' 'aw_vanilla_drug_recipes' 80 253 280)
+            (New-Figure 'van_fig' 'aw_vanilla_drug_recipes' 108 253 240)
         )
     } else {
         $vanTxtEls = @(New-HeaderElements $hdrText '2. Vanilla Item Recipes') + @(
@@ -757,7 +757,7 @@ function Build-BookJson([string]$lang) {
             (New-Body 'van_b2' "1. Blend Yeast (2 mL) or Super Yeast (4 mL); prepare plant matter liquid (e.g. meal caps).`n2. Mix plant matter and yeast component at ~8:1; ferment at 28–40°C.`n3. Heat the same container to 45–55°C to convert into contraceptive.`n4. Filter with a standard water filter, dry in evaporator, press (0.1 mL/pill)." 252 110 7.6)
         )
         $vanFigEls = @(New-HeaderElements $hdrText '2. Vanilla Recipes · Flow') + @(
-            (New-Figure 'van_fig' 'aw_vanilla_drug_recipes' 80 253 280)
+            (New-Figure 'van_fig' 'aw_vanilla_drug_recipes' 108 253 240)
         )
     }
     $pages += [ordered]@{ template='sec_vanilla'; guideChapter='catalog'; guideRole='subsection'; elements=$vanTxtEls }

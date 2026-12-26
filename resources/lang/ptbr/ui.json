@@ -199,6 +199,10 @@
       "text": "【Empacotável】: {0} por pacote"
     },
     {
+      "key": "tooltip_packable_irreversible",
+      "text": "【Empacotamento irreversível】: {0} por pacote"
+    },
+    {
       "key": "tooltip_packable_grid",
       "text": "【Empacotável】 Pacote em grade ({0}×{1})"
     },
