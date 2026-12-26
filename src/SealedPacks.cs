@@ -2164,7 +2164,9 @@ namespace ArtisanWorkshop
             bool applyContrabandMarkup = contrabandMarkupPacks.TryGetValue(item, out _);
             bool applyRestrictedMarkup = restrictedMarkupPacks.TryGetValue(item, out _);
             bool applyRetailMarkup = item.IsApplyMarkUp() || isVending;
-            bool applyPackingPremium = !isVending && !isBarter && PackCompatibility.IsPackingPremiumActive(priceParent);
+            bool applyPackingPremium = !isVending && !isBarter &&
+                PackCompatibility.IsPackingPremiumActive(priceParent) &&
+                PackCompatibility.QualifiesForPackingPremium(item);
             double inheritedDeal = nativeDealFactor?.Invoke(priceParent) ?? 1.0;
             double formalDeal = nativeDealFactor == null
                 ? PackCompatibility.ComputeFinalFactor(priceParent, skipEventFeatures: isVending)

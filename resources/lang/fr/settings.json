@@ -7,8 +7,20 @@
       "text": "Supplément au comptoir pour les colis"
     },
     {
+      "key": "settings_packing_premium_off",
+      "text": "Désactivé"
+    },
+    {
+      "key": "settings_packing_premium_full",
+      "text": "Colis pleins uniquement"
+    },
+    {
+      "key": "settings_packing_premium_any",
+      "text": "Tout colis non vide"
+    },
+    {
       "key": "settings_packing_premium_tip",
-      "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier pleins. Les filtres combinés, ballots de tissu et bottes de filtres en roseau sont estimés selon le nombre d’objets que vaut leur durabilité (9 pour 6, 8 pour 7 filtres en roseau). S’applique immédiatement."
+      "text": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier. « Colis pleins uniquement » exige que les colis fixes soient pleins et les colis à grille remplis à au moins 90 % ; « Tout colis non vide » s’applique dès qu’il y a un objet. Quand l’option est active, les filtres combinés, ballots de tissu et bottes de filtres en roseau sont estimés selon le nombre d’objets que vaut leur durabilité (9 pour 6, 8 pour 7 filtres en roseau). S’applique immédiatement."
     },
     {
       "key": "settings_whole_pack_heat_label",

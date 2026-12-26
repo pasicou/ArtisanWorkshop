@@ -7,8 +7,20 @@
       "text": "Recargo por paquetes en el mostrador"
     },
     {
+      "key": "settings_packing_premium_off",
+      "text": "Desactivado"
+    },
+    {
+      "key": "settings_packing_premium_full",
+      "text": "Solo paquetes llenos"
+    },
+    {
+      "key": "settings_packing_premium_any",
+      "text": "Cualquier no vacío"
+    },
+    {
       "key": "settings_packing_premium_tip",
-      "text": "Añade un 5 % al precio de los paquetes llenos del taller al venderlos en el mostrador. Los filtros combinados, fardos de tela y haces de filtros de caña se tasan por el número de objetos que equivale a su durabilidad (9 por 6, 8 por 7 filtros de caña). Se aplica de inmediato."
+      "text": "Añade un 5 % al precio de los paquetes del taller al venderlos en el mostrador. «Solo paquetes llenos» exige llenar los paquetes fijos y alcanzar al menos el 90 % en los de cuadrícula; «Cualquier no vacío» se aplica a todo paquete con contenido. Mientras esté activo, los filtros combinados, fardos de tela y haces de filtros de caña se tasan por el número de objetos que equivale a su durabilidad (9 por 6, 8 por 7 filtros de caña). Se aplica de inmediato."
     },
     {
       "key": "settings_whole_pack_heat_label",

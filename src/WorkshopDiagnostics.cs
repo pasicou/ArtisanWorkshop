@@ -247,7 +247,7 @@ namespace ArtisanWorkshop
                 $"ras-tank={Options.RasTankUpgradeConfigured}/{Options.RasTankUpgradeActive}");
             report.AppendLine($"Settings: sealed-ready={SealedPacks.IsReady}, " +
                 $"hardcore={Options.HardcorePackingActive}, " +
-                $"whole-pack-heat={Options.WholePackHeat}, packing-premium={Options.PackingPremium}, " +
+                $"whole-pack-heat={Options.WholePackHeat}, packing-premium={Options.PackingPremiumMode}, " +
                 $"double-click={Options.DoubleClickUnpack}, discard-empty={Options.DiscardEmptyPacks}, " +
                 $"packed-chemistry={Options.PackedChemRecipes}, count-badge={Options.ShowPackCountBadge}, " +
                 $"storage-tooltip={Options.OptimizeStorageTooltip}, on-demand-value={Options.OnDemandContainerEstimate}");

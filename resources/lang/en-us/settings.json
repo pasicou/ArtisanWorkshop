@@ -7,8 +7,20 @@
       "text": "Packed Goods Counter Premium"
     },
     {
+      "key": "settings_packing_premium_off",
+      "text": "Off"
+    },
+    {
+      "key": "settings_packing_premium_full",
+      "text": "Full Packs Only"
+    },
+    {
+      "key": "settings_packing_premium_any",
+      "text": "Any Non-Empty"
+    },
+    {
       "key": "settings_packing_premium_tip",
-      "text": "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately."
+      "text": "Adds 5% to the quoted price when selling Workshop packs to counter customers. 'Full Packs Only' requires fixed packs to be full and grid packs to be at least 90% full; 'Any Non-Empty' applies to any pack containing items. While enabled, combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately."
     },
     {
       "key": "settings_whole_pack_heat_label",

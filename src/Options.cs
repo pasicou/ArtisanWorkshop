@@ -12,7 +12,7 @@ namespace ArtisanWorkshop
         internal const string RasTankUpgradeKey = "enable_ras_tank_upgrade";
         internal const string DoubleClickKey = "double_click_pack";
         internal const string WholePackHeatKey = "whole_pack_thief_heat";
-        internal const string PackingPremiumKey = "packing_premium";
+        internal const string PackingPremiumKey = "packing_premium_mode";
         internal const string DiscardEmptyPacksKey = "discard_empty_packs";
         internal const string ShowPackCountBadgeKey = "show_pack_count_badge";
         internal const string PackedChemRecipesKey = "enable_packed_chem_recipes";
@@ -30,6 +30,10 @@ namespace ArtisanWorkshop
         // What a double click on a pack does, as stored. Shown translated.
         private const string DoubleClickOpens = "Open";
         private const string DoubleClickUnpacks = "Unpack";
+        // When the counter premium applies, as stored. Shown translated.
+        private const string PackingPremiumOff = "Off";
+        private const string PackingPremiumFull = "Full";
+        private const string PackingPremiumAny = "Any";
         // Bare numbers: shown as they are stored, in every language.
         private static readonly string[] CapacityChoices = Array.ConvertAll(PackPages.Presets, preset => preset.ToString());
 
@@ -39,7 +43,7 @@ namespace ArtisanWorkshop
         private static ConfigEntry<bool> rasTankUpgrade;
         private static ConfigEntry<string> doubleClick;
         private static ConfigEntry<bool> wholePackHeat;
-        private static ConfigEntry<bool> packingPremium;
+        private static ConfigEntry<string> packingPremium;
         private static ConfigEntry<bool> discardEmptyPacks;
         private static ConfigEntry<bool> showPackCountBadge;
         private static ConfigEntry<bool> packedChemRecipes;
@@ -62,7 +66,10 @@ namespace ArtisanWorkshop
         internal static bool RasTankUpgradeConfigured => rasTankUpgrade != null && rasTankUpgrade.Value;
         internal static bool DoubleClickUnpack => doubleClick?.Value == DoubleClickUnpacks;
         internal static bool WholePackHeat => wholePackHeat?.Value ?? true;
-        internal static bool PackingPremium => packingPremium?.Value ?? false;
+        internal static string PackingPremiumMode => packingPremium?.Value ?? PackingPremiumOff;
+        internal static bool PackingPremium =>
+            packingPremium != null && (packingPremium.Value == PackingPremiumFull || packingPremium.Value == PackingPremiumAny);
+        internal static bool PackingPremiumRequiresFull => packingPremium?.Value == PackingPremiumFull;
         internal static bool DiscardEmptyPacks => discardEmptyPacks?.Value ?? true;
         internal static bool ShowPackCountBadge => showPackCountBadge?.Value ?? true;
         internal static bool PackedChemRecipes => packedChemRecipes?.Value ?? true;
@@ -108,8 +115,9 @@ namespace ArtisanWorkshop
 
             wholePackHeat = RegisterToggle(config, showInSettings, PricingSection, WholePackHeatKey, WholePackHeatLabel,
                 WholePackHeatTooltip, defaultValue: true, requiresRestart: false);
-            packingPremium = RegisterToggle(config, showInSettings, PricingSection, PackingPremiumKey, PackingPremiumLabel,
-                PackingPremiumTooltip, defaultValue: false, requiresRestart: false, onChanged: UpdatePackingPremium);
+            packingPremium = RegisterChoice(config, showInSettings, PricingSection, PackingPremiumKey, PackingPremiumLabel,
+                new[] { PackingPremiumOff, PackingPremiumFull, PackingPremiumAny }, PackingPremiumTooltip,
+                onChanged: UpdatePackingPremium);
 
             optimizeStorageTooltip = RegisterToggle(config, showInSettings, PerformanceSection, OptimizeStorageTooltipKey, OptimizeStorageTooltipLabel,
                 OptimizeStorageTooltipDescription, requiresRestart: false, onChanged: UpdateContainerEstimate);
@@ -151,9 +159,9 @@ namespace ArtisanWorkshop
         }
 
         // Before the first save is loaded, PackCompatibility.Install reads the setting itself.
-        private static void UpdatePackingPremium(bool on)
+        private static void UpdatePackingPremium(string _)
         {
-            if (ModEntry.Enabled && PlayerStore.HasInstance) PackCompatibility.UpdatePackingPremium(on);
+            if (ModEntry.Enabled && PlayerStore.HasInstance) PackCompatibility.UpdatePackingPremium(Options.PackingPremium);
         }
 
         private static void UpdateContainerEstimate(bool _) =>
@@ -225,13 +233,16 @@ namespace ArtisanWorkshop
             }
         }
 
-        // A double-click choice in the player's language.
+        // A dropdown choice in the player's language.
         internal static string ChoiceName(string choice)
         {
             switch (choice)
             {
                 case DoubleClickOpens: return Loc.Get("settings_double_click_open", "打开包装", "Open Pack");
                 case DoubleClickUnpacks: return Loc.Get("settings_double_click_unpack", "拆开包装", "Unpack");
+                case PackingPremiumOff: return Loc.Get("settings_packing_premium_off", "关闭", "Off");
+                case PackingPremiumFull: return Loc.Get("settings_packing_premium_full", "仅满包", "Full Packs Only");
+                case PackingPremiumAny: return Loc.Get("settings_packing_premium_any", "任意物品", "Any Non-Empty");
                 default: return choice;
             }
         }
@@ -270,13 +281,14 @@ namespace ArtisanWorkshop
 
         // A dropdown in both settings windows. The stored words stay as written; ChoiceName shows them translated.
         private static ConfigEntry<string> RegisterChoice(ModConfig config, bool showInSettings, string section, string key,
-            Func<string> label, string[] choices, Func<string> tooltip)
+            Func<string> label, string[] choices, Func<string> tooltip, Action<string> onChanged = null)
         {
             ConfigEntry<string> entry = null;
             bool configured = WorkshopDiagnostics.Initialize("configure " + key, () =>
             {
                 entry = config.Get(key) as ConfigEntry<string> ??
                     config.Define(key, choices[0], section, label, choices, tooltip, requiresRestart: false);
+                if (onChanged != null) entry.OnChanged += onChanged;
             }, startup: true, reportSuccess: false);
             if (!configured) return null;
             if (showInSettings)
@@ -357,8 +369,8 @@ namespace ArtisanWorkshop
             Loc.Get("settings_packing_premium_label", "整包柜台溢价", "Packed Goods Counter Premium");
 
         private static string PackingPremiumTooltip() => Loc.Get("settings_packing_premium_tip",
-            "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。合成滤水器、韧棉织物包和一捆芦苇滤芯改按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。",
-            "Adds 5% to the quoted price when you sell Workshop packs containing items to counter customers. Combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately.");
+            "将工坊包装卖给柜台顾客时，在原报价基础上加价 5%。「仅满包」要求固定包装装满、按格混装达 90%；「任意物品」对所有装有物品的包装生效。开启时，合成滤水器、韧棉织物包和一捆芦苇滤芯仍按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。",
+            "Adds 5% to the quoted price when selling Workshop packs to counter customers. 'Full Packs Only' requires fixed packs to be full and grid packs to be at least 90% full; 'Any Non-Empty' applies to any pack containing items. While enabled, combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately.");
 
         private static string DiscardEmptyPacksLabel() =>
             Loc.Get("settings_discard_empty_label", "取空后销毁包装", "Discard Empty Packs");
@@ -444,7 +456,7 @@ namespace ArtisanWorkshop
 
         private static void Choices(ref IList<string> __0, string __3)
         {
-            if (!ours || __0 == null || __3 != Options.DoubleClickKey) return;
+            if (!ours || __0 == null || (__3 != Options.DoubleClickKey && __3 != Options.PackingPremiumKey)) return;
             var shown = new List<string>(__0.Count);
             foreach (string choice in __0) shown.Add(Options.ChoiceName(choice));
             __0 = shown;

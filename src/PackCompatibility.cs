@@ -46,6 +46,7 @@ namespace ArtisanWorkshop
             internal bool IsVending;
             internal bool IsBarter;
             internal bool ApplyPackingPremium;
+            internal bool OuterQualifiesForPremium;
             internal SoldPackContext Previous;
         }
 
@@ -329,17 +330,27 @@ namespace ArtisanWorkshop
             IsNonEmptyContainerPack(item) || IsNonEmptySealedPack(item) ||
             (PackHeat.IsWorkshopNativePack(item) && item.FindAllChildItems().Count > 0);
 
+        internal static bool QualifiesForPackingPremium(GameItem item)
+        {
+            if (!IsDirectPremiumPack(item)) return false;
+            if (!Options.PackingPremiumRequiresFull) return true;
+            var recipe = PackagingRecipe.FindByOutputId(item.identifier);
+            var fill = PackagingApi.GetFill(item);
+            return recipe != null && fill.HasValue && fill.Value.Capacity > 0 &&
+                recipe.FillAt(fill.Value.Used, fill.Value.Capacity) >= PackFill.Ready;
+        }
+
         private static bool IsPremiumContainerPack(GameItem item) =>
             item != null && (PackItemUse.TryGetContents(item, out _) || PackHeat.IsWorkshopNativePack(item));
 
-        private static bool IsInsidePremiumContainerPack(GameItem item, GameItem stopAt)
+        private static bool IsInsideQualifyingContainerPack(GameItem item, GameItem stopAt)
         {
             if (item == null) return false;
             GameItem parent = item.parentInventory?.GetParentItem();
             int guard = 0;
             while (parent != null && !ReferenceEquals(parent, stopAt) && guard++ < 16)
             {
-                if (IsPremiumContainerPack(parent)) return true;
+                if (IsPremiumContainerPack(parent) && QualifiesForPackingPremium(parent)) return true;
                 parent = parent.parentInventory?.GetParentItem();
             }
             return false;
@@ -362,7 +373,7 @@ namespace ArtisanWorkshop
         {
             var scope = activeNestedPremium;
             if (scope == null || !ReferenceEquals(parent, scope.Parent) || value <= 0L) return;
-            if (isSealed || IsInsidePremiumContainerPack(child, parent))
+            if ((isSealed && QualifiesForPackingPremium(child)) || IsInsideQualifyingContainerPack(child, parent))
                 scope.Subtotal += value;
         }
 
@@ -397,7 +408,7 @@ namespace ArtisanWorkshop
                 return;
             }
             if (!IsPackingPremiumActive(__instance)) return;
-            if (IsDirectPremiumPack(__instance))
+            if (QualifiesForPackingPremium(__instance))
                 __result += (long)Math.Round(__result / 20.0);
             else if (LargeWaterFilter.TryGetCounterBonus(__instance, out int lasts, out int made))
                 __result = (long)Math.Round(__result * (double)lasts / made, MidpointRounding.AwayFromZero);
@@ -415,7 +426,9 @@ namespace ArtisanWorkshop
                 // A pack of real items is priced through all of them: left alone while the player has
                 // asked for its estimate to be spared.
                 bool sealedPack = IsNonEmptySealedPack(item);
-                if (!sealedPack && (Options.OptimizeStorageTooltip || Options.OnDemandContainerEstimate || !IsDirectPremiumPack(item)))
+                if (!sealedPack && (Options.OptimizeStorageTooltip || Options.OnDemandContainerEstimate))
+                    return;
+                if (!QualifiesForPackingPremium(item))
                     return;
                 lasts = 21;
                 made = 20;
@@ -549,6 +562,7 @@ namespace ArtisanWorkshop
                 IsVending = isVending,
                 IsBarter = isBarter,
                 ApplyPackingPremium = !isVending && !isBarter && IsPackingPremiumActive(outer),
+                OuterQualifiesForPremium = outerIsContainer && QualifiesForPackingPremium(outer),
                 Previous = currentSoldContext
             };
         }
@@ -638,7 +652,8 @@ namespace ArtisanWorkshop
                         extraMarketMod: ctx.ExtraMarketMod);
                     effectiveValue = (int)GameItem.CheckValueSafe((long)Math.Round(preFinal * ctx.FinalFactor));
                 }
-                if (ctx.ApplyPackingPremium)
+                if (ctx.ApplyPackingPremium &&
+                    (ctx.OuterIsContainerPack ? ctx.OuterQualifiesForPremium : IsInsideQualifyingContainerPack(item, ctx.OuterPack)))
                     effectiveValue = ApplyPackingPremiumToSoldValue(effectiveValue);
                 return true;
             }
