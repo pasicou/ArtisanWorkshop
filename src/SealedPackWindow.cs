@@ -14,52 +14,54 @@ namespace ArtisanWorkshop
         // and sit outside the store's item tree, so nothing counts them a second time. A change
         // to them is written to the record at once. A record changed by anything else replaces them.
         // A closed window keeps its items for the next opening, until the night.
-        // Only the transient pack grid is tagged, never the gun or its saved state.
-        private const string GunGridTag = ModEntry.Id + "_gun_grid";
-        private static readonly ConditionalWeakTable<GameItem, object> WatchedGuns = new ConditionalWeakTable<GameItem, object>();
+        // Only the transient pack grid is tagged, never an item or its saved state.
+        private const string PackGridTag = ModEntry.Id + "_pack_grid";
+        private static readonly ConditionalWeakTable<GameItem, object> WatchedSlots = new ConditionalWeakTable<GameItem, object>();
 
-        // False for a loose gun; its view is null when its window is no longer the pack's.
-        private static bool IsPackedGun(GameItem item, out PackView view)
+        // False for a loose item; its view is null when its window is no longer the pack's.
+        private static bool IsInPackGrid(GameItem item, out PackView view)
         {
             view = null;
             GameInventory grid = item?.parentInventory;
-            if (grid == null || !grid.IsTag(GunGridTag)) return false;
+            if (grid == null || !grid.IsTag(PackGridTag)) return false;
             foreach (PackView one in PackViews.Values)
                 if (ReferenceEquals(one.Grid, grid)) view = one;
             return true;
         }
 
-        // While the window is not what the record says, no mod moves either.
-        private static bool MayChangePackedGun(GameItem gun) =>
-            !IsPackedGun(gun, out var view) || (view != null && ModEntry.Enabled && MayLeavePackView(view));
+        // While the window is not what the record says, nothing moves in or out of its items either.
+        private static bool MayChangeSlots(GameItem item) =>
+            !IsInPackGrid(item, out var view) || (view != null && ModEntry.Enabled && MayLeavePackView(view));
 
-        private static void CheckPackedGun(GameItem __0, ref bool __result)
+        // What is put into a packed item or taken out of it (a gun's mods, the battery another mod gives a baton) is
+        // recorded at once: until then it would be both in the record and outside, or in neither.
+        private static void WatchSlots(GameItem item)
         {
-            if (__result && !MayChangePackedGun(__0)) __result = false;
-        }
-
-        // A mod fitted to a packed gun or taken off is recorded at once: until then it would be both in the record
-        // and outside, or in neither.
-        private static void WatchPackedGun(GameItem gun)
-        {
-            if (gun == null || WatchedGuns.TryGetValue(gun, out _)) return;
-            WatchedGuns.Add(gun, null);
+            if (item == null || WatchedSlots.TryGetValue(item, out _)) return;
             Action changed = () =>
             {
-                if (!IsPackedGun(gun, out var view) || view == null) return;
-                // The game brings the gun up to date only after this.
-                gun.SyncModifiedState();
-                PackViewChanged(view, gun);
+                if (!IsInPackGrid(item, out var view) || view == null) return;
+                // The game brings the item up to date only after this.
+                item.SyncModifiedState();
+                PackViewChanged(view, item);
             };
-            foreach (GraphNodeStorage node in GetInventoryNodes(gun))
+            bool any = false;
+            foreach (GraphNodeStorage node in GetInventoryNodes(item))
             {
                 if (!(node is GameInventory slot)) continue;
-                var before = slot.mayInventoryRemoveItemFunc;
-                slot.mayInventoryRemoveItemFunc = (mod, inventory) => MayChangePackedGun(gun) && before?.Invoke(mod, inventory) != false;
+                any = true;
+                slot.mayInventoryAddItemFunc = Guarded(item, slot.mayInventoryAddItemFunc);
+                slot.mayInventoryRemoveItemFunc = Guarded(item, slot.mayInventoryRemoveItemFunc);
                 slot.onSlotAddItemEndFunc += (_, __, ___) => changed();
                 slot.onSlotRemoveItemEndFunc += (_, __, ___) => changed();
             }
+            if (any) WatchedSlots.Add(item, null);
         }
+
+        // The slot's own rule still holds. As in the game, one of several that agrees is enough.
+        private static Func<GameItem, GameInventory, bool> Guarded(GameItem owner, Func<GameItem, GameInventory, bool> own) =>
+            (part, slot) => MayChangeSlots(owner) &&
+                (own == null || own.InvokeAllReduce(part, slot, InvokeFuncExtensions.BoolReduceOR));
 
         // Mods make a gun longer or taller, and a full pack leaves it no room: free rows to move it to.
         private static void AddGunRows(PackView view)
@@ -177,12 +179,9 @@ namespace ArtisanWorkshop
             var view = new PackView { Pack = pack, Recipe = recipe, Window = window, Grid = (GameGridInventory)inventory };
             // An owned hopper would pass the rules below.
             view.Grid.EnableTag("NO_HOPPER_INVENTORY_TAG");
-            if (recipe.HoldsGuns)
-            {
-                view.Grid.EnableTag(GunGridTag);
-                view.Grid.onSlotAddItemEndFunc += (item, _, __) => WatchPackedGun(item);
-            }
+            view.Grid.EnableTag(PackGridTag);
             if (recipe.HoldsBottles) SetUpWineGrid(view.Grid);
+            else view.Grid.onSlotAddItemEndFunc += (item, _, __) => WatchSlots(item);
             view.Grid.mayInventoryAddItemFunc += (item, _) => MayEnterPackView(view, item);
             view.Grid.mayInventoryRemoveItemFunc += (_, __) => MayLeavePackView(view);
             view.Grid.onSlotAddItemEndFunc += (item, _, __) => PackViewChanged(view, item);
