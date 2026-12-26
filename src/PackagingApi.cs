@@ -123,8 +123,18 @@ namespace ArtisanWorkshop
                 return (used, SealedPacks.Capacity(item, recipe));
             }
 
-            // Only packs counted by items are still containers.
-            if (recipe.UsesGridPacking) return null;
+            if (recipe.UsesGridPacking)
+            {
+                int usedCells = 0;
+                foreach (GameItem child in inventory.childItems)
+                {
+                    if (child == null) continue;
+                    GridShape shape = child.modifiedShape ?? child.shape;
+                    if (shape == null) return null;
+                    usedCells += GridPacking.GetArea(shape);
+                }
+                return (usedCells, recipe.Width * recipe.Height);
+            }
             return (inventory.childItems.Count, recipe.Count);
         }
 

@@ -7,8 +7,20 @@
       "text": "Adicional por pacote no balcão"
     },
     {
+      "key": "settings_packing_premium_off",
+      "text": "Desligado"
+    },
+    {
+      "key": "settings_packing_premium_full",
+      "text": "Apenas pacotes cheios"
+    },
+    {
+      "key": "settings_packing_premium_any",
+      "text": "Qualquer não vazio"
+    },
+    {
       "key": "settings_packing_premium_tip",
-      "text": "Aumenta em 5% o preço cotado ao vender pacotes da Oficina com itens para clientes do balcão. Filtros combinados, fardos de tecido e feixes de filtros de junco são cotados pelo número de itens a que sua durabilidade equivale (9 por 6, 8 por 7 filtros de junco). Entra em vigor ao aplicar."
+      "text": "Aumenta em 5% o preço cotado ao vender pacotes da Oficina para clientes do balcão. 「Apenas pacotes cheios」 exige que pacotes fixos estejam cheios e pacotes em grade tenham pelo menos 90% preenchido; 「Qualquer não vazio」 vale para qualquer pacote com itens. Enquanto ligado, filtros combinados, fardos de tecido e feixes de filtros de junco são cotados pelo número de itens a que sua durabilidade equivale (9 por 6, 8 por 7 filtros de junco). Entra em vigor ao aplicar."
     },
     {
       "key": "settings_whole_pack_heat_label",

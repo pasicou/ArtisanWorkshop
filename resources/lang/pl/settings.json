@@ -7,8 +7,20 @@
       "text": "Dopłata za paczki przy ladzie"
     },
     {
+      "key": "settings_packing_premium_off",
+      "text": "Wyłączona"
+    },
+    {
+      "key": "settings_packing_premium_full",
+      "text": "Tylko pełne paczki"
+    },
+    {
+      "key": "settings_packing_premium_any",
+      "text": "Każda niepusta"
+    },
+    {
       "key": "settings_packing_premium_tip",
-      "text": "Podnosi o 5% cenę pełnych paczek warsztatu sprzedawanych przy ladzie. Łączone filtry, bele tkaniny i wiązki filtrów trzcinowych są wyceniane według liczby sztuk, której odpowiada ich trwałość (9 za 6, 8 za 7 filtrów trzcinowych). Działa od razu."
+      "text": "Podnosi o 5% cenę paczek warsztatu sprzedawanych przy ladzie. „Tylko pełne paczki” wymaga pełnych paczek stałych i co najmniej 90% wypełnienia paczek siatkowych; „Każda niepusta” obejmuje każdą paczkę z zawartością. Gdy opcja jest włączona, łączone filtry, bele tkaniny i wiązki filtrów trzcinowych są wyceniane według liczby sztuk, której odpowiada ich trwałość (9 za 6, 8 za 7 filtrów trzcinowych). Działa od razu."
     },
     {
       "key": "settings_whole_pack_heat_label",

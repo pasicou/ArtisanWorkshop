@@ -7,8 +7,20 @@
       "text": "Preisaufschlag für Pakete an der Theke"
     },
     {
+      "key": "settings_packing_premium_off",
+      "text": "Aus"
+    },
+    {
+      "key": "settings_packing_premium_full",
+      "text": "Nur volle Pakete"
+    },
+    {
+      "key": "settings_packing_premium_any",
+      "text": "Alle nicht leeren"
+    },
+    {
       "key": "settings_packing_premium_tip",
-      "text": "Beim Verkauf gefüllter Werkstattpakete an der Theke steigt der Preis um 5 %. Kombinierte Filter, Stoffbündel und Schilffilterbündel werden nach der Stückzahl bewertet, der ihre Haltbarkeit entspricht (9 für 6, 8 für 7 Schilffilter). Wirkt sofort."
+      "text": "Erhöht beim Verkauf von Werkstattpaketen an der Theke den Preis um 5 %. „Nur volle Pakete“ verlangt volle Stückzahlpakete bzw. mindestens 90 % bei Rasterpaketen; „Alle nicht leeren“ gilt für jedes Paket mit Inhalt. Solange aktiv, werden kombinierte Filter, Stoffbündel und Schilffilterbündel nach der Stückzahl bewertet, der ihre Haltbarkeit entspricht (9 für 6, 8 für 7 Schilffilter). Wirkt sofort."
     },
     {
       "key": "settings_whole_pack_heat_label",

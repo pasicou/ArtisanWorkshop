@@ -7,8 +7,20 @@
       "text": "整包柜台溢价"
     },
     {
+      "key": "settings_packing_premium_off",
+      "text": "关闭"
+    },
+    {
+      "key": "settings_packing_premium_full",
+      "text": "仅满包"
+    },
+    {
+      "key": "settings_packing_premium_any",
+      "text": "任意非空"
+    },
+    {
       "key": "settings_packing_premium_tip",
-      "text": "将装有物品的工坊包装卖给柜台顾客时，在原报价基础上加价 5%。合成滤水器、韧棉织物包和一捆芦苇滤芯改按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。"
+      "text": "将工坊包装卖给柜台顾客时，在原报价基础上加价 5%。「仅满包」要求固定包装装满、按格混装达 90%；「任意非空」对所有装有物品的包装生效。开启时，合成滤水器、韧棉织物包和一捆芦苇滤芯仍按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。"
     },
     {
       "key": "settings_whole_pack_heat_label",
