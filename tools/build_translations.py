@@ -123,7 +123,7 @@ STRINGS = {
         "es": "Solo paquetes llenos",
     }),
     "settings_packing_premium_any": ("settings", {
-        "zh-cn": "任意非空",
+        "zh-cn": "任意物品",
         "en-us": "Any Non-Empty",
         "fr": "Tout colis non vide",
         "de": "Alle nicht leeren",
@@ -133,7 +133,7 @@ STRINGS = {
         "es": "Cualquier no vacío",
     }),
     "settings_packing_premium_tip": ("settings", {
-        "zh-cn": "将工坊包装卖给柜台顾客时，在原报价基础上加价 5%。「仅满包」要求固定包装装满、按格混装达 90%；「任意非空」对所有装有物品的包装生效。开启时，合成滤水器、韧棉织物包和一捆芦苇滤芯仍按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。",
+        "zh-cn": "将工坊包装卖给柜台顾客时，在原报价基础上加价 5%。「仅满包」要求固定包装装满、按格混装达 90%；「任意物品」对所有装有物品的包装生效。开启时，合成滤水器、韧棉织物包和一捆芦苇滤芯仍按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。",
         "en-us": "Adds 5% to the quoted price when selling Workshop packs to counter customers. 'Full Packs Only' requires fixed packs to be full and grid packs to be at least 90% full; 'Any Non-Empty' applies to any pack containing items. While enabled, combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately.",
         "fr": "Majore de 5 % le prix de vente au comptoir des colis de l’atelier. « Colis pleins uniquement » exige que les colis fixes soient pleins et les colis à grille remplis à au moins 90 % ; « Tout colis non vide » s’applique dès qu’il y a un objet. Quand l’option est active, les filtres combinés, ballots de tissu et bottes de filtres en roseau sont estimés selon le nombre d’objets que vaut leur durabilité (9 pour 6, 8 pour 7 filtres en roseau). S’applique immédiatement.",
         "de": "Erhöht beim Verkauf von Werkstattpaketen an der Theke den Preis um 5 %. „Nur volle Pakete“ verlangt volle Stückzahlpakete bzw. mindestens 90 % bei Rasterpaketen; „Alle nicht leeren“ gilt für jedes Paket mit Inhalt. Solange aktiv, werden kombinierte Filter, Stoffbündel und Schilffilterbündel nach der Stückzahl bewertet, der ihre Haltbarkeit entspricht (9 für 6, 8 für 7 Schilffilter). Wirkt sofort.",

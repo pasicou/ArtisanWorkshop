@@ -242,7 +242,7 @@ namespace ArtisanWorkshop
                 case DoubleClickUnpacks: return Loc.Get("settings_double_click_unpack", "拆开包装", "Unpack");
                 case PackingPremiumOff: return Loc.Get("settings_packing_premium_off", "关闭", "Off");
                 case PackingPremiumFull: return Loc.Get("settings_packing_premium_full", "仅满包", "Full Packs Only");
-                case PackingPremiumAny: return Loc.Get("settings_packing_premium_any", "任意非空", "Any Non-Empty");
+                case PackingPremiumAny: return Loc.Get("settings_packing_premium_any", "任意物品", "Any Non-Empty");
                 default: return choice;
             }
         }
@@ -369,7 +369,7 @@ namespace ArtisanWorkshop
             Loc.Get("settings_packing_premium_label", "整包柜台溢价", "Packed Goods Counter Premium");
 
         private static string PackingPremiumTooltip() => Loc.Get("settings_packing_premium_tip",
-            "将工坊包装卖给柜台顾客时，在原报价基础上加价 5%。「仅满包」要求固定包装装满、按格混装达 90%；「任意非空」对所有装有物品的包装生效。开启时，合成滤水器、韧棉织物包和一捆芦苇滤芯仍按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。",
+            "将工坊包装卖给柜台顾客时，在原报价基础上加价 5%。「仅满包」要求固定包装装满、按格混装达 90%；「任意物品」对所有装有物品的包装生效。开启时，合成滤水器、韧棉织物包和一捆芦苇滤芯仍按耐久折算的件数报价（6 件按 9 件，7 个滤芯按 8 个）。应用后立即生效。",
             "Adds 5% to the quoted price when selling Workshop packs to counter customers. 'Full Packs Only' requires fixed packs to be full and grid packs to be at least 90% full; 'Any Non-Empty' applies to any pack containing items. While enabled, combined filters, fabric bundles and reed filter bundles are quoted for the number of items their durability equals (9 for 6, 8 for 7 reed filters). Changes apply immediately.");
 
         private static string DiscardEmptyPacksLabel() =>
