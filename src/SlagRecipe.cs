@@ -156,7 +156,10 @@ namespace ArtisanWorkshop
             int count = Math.Min(__state.MaximumOutput, CountIngots(output) - __state.IngotsBefore);
             if (count <= 0) return;
 
-            int powderVolume = 4000 + 40 * Math.Max(0, Math.Min(100, __state.Quality));
+            int quality = Math.Max(0, Math.Min(100, __state.Quality));
+            int powderVolume = 3000 + 30 * quality;
+            int metalVolume = 4 * (100 - quality);
+            int physicalVolume = 10000 - powderVolume - metalVolume;
             var canAdd = output.mayInventoryAddItemFunc;
             GameItem pending = null;
             try
@@ -166,7 +169,8 @@ namespace ArtisanWorkshop
                 {
                     pending = DirectoryMaster.Item(SlagId);
                     ChemicalHelper.SetChemContentUL(pending, PowderId, powderVolume);
-                    ChemicalHelper.SetChemContentUL(pending, "physical_contaminant", 10000 - powderVolume);
+                    if (metalVolume > 0) ChemicalHelper.SetChemContentUL(pending, "heavy_metal", metalVolume);
+                    ChemicalHelper.SetChemContentUL(pending, "physical_contaminant", physicalVolume);
                     GraphUtils.TryAcceptAllOrDestroy(output, pending, "furnace slag output full");
                     pending = null;
                 }
