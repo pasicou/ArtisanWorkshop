@@ -994,7 +994,14 @@ namespace ArtisanWorkshop
 
                 if (recipe.ConsumesInputs)
                 {
-                    LargeWaterFilter.TakeOver(pack, ExtractItems(batch));
+                    if (recipe.UsesNativeOutput)
+                    {
+                        // Native stacks have no child inventory. Only consume untouched originals after success.
+                        foreach (BatchEntry entry in batch)
+                            if (!ReferenceEquals(entry.Item.parentInventory, entry.OriginalParent) ||
+                                !IsPackableItem(recipe, entry.Item)) return false;
+                    }
+                    else LargeWaterFilter.TakeOver(pack, ExtractItems(batch));
                     if (!Publish(pack, reservedOutputSlot, ref timing) || !PayForPack()) return false;
                     DestroyBatchItems(batch, ref timing);
                     finished = true;
@@ -1095,7 +1102,7 @@ namespace ArtisanWorkshop
         // many times the items and has no window).
         private static int NewPackPages(PackagingRecipe recipe, bool sealedPack) =>
             sealedPack ? PackPages.Fitting(recipe, Options.PackCapacityMultiplier) :
-            recipe.ConsumesInputs ? Options.PackCapacityMultiplier : 1;
+            recipe.ConsumesInputs && !recipe.UsesNativeOutput ? Options.PackCapacityMultiplier : 1;
 
         // layout: where the machine planned each item of the batch, in the batch's order, or null.
         private bool PackSealedBatch(PackagingRecipe recipe, List<BatchEntry> batch, int pages,

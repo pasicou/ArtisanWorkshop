@@ -27,16 +27,17 @@ namespace ArtisanWorkshop
         private int sampleContrabandLevel;
         private bool sampleBlendable;
         internal const string CatalogFile = "packaging.tsv";
-        // Native inventory dimensions and item limits are fixed by the game's factories.
+        // Native container grids, or the footprint of a native stack without an inventory.
         private static readonly Dictionary<string, (string Input, int Count, int Width, int Height)> NativeOutputs =
             new Dictionary<string, (string, int, int, int)>(StringComparer.Ordinal)
             {
                 ["nutrifruit_seed_packet"] = ("nutrifruit_seed", 9, 3, 3),
-                ["beerCase"] = ("red_beer", 8, 8, 4)
+                ["beerCase"] = ("red_beer", 8, 8, 4),
+                ["scratcher_stack"] = ("scratcher", 5, 2, 2)
             };
 
         internal static bool IsNativeOutput(string id) => id != null && NativeOutputs.ContainsKey(id);
-        internal bool IsTicketPack => InputId == "lottery_ticket" || InputId == "scratcher";
+        internal const string LotteryTicketId = "lottery_ticket";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
         // Packs that are no longer made. Their IDs stay known so that a save with them loads, and
         // the loaded pack then becomes what its items make now (SealedPacks.ConvertOldPacks).
@@ -59,11 +60,11 @@ namespace ArtisanWorkshop
         internal readonly int Height;
         internal bool UsesGridPacking => packingMode.Length != 0;
         internal bool UsesNativeOutput => IsNativeOutput(OutputId);
-        internal bool ConsumesInputs => OutputId == RestrictedChemicalPack.Id ||
+        internal bool ConsumesInputs => OutputId == "scratcher_stack" || OutputId == RestrictedChemicalPack.Id ||
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
             OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId ||
             OutputId == LargeWaterFilter.ReedId || OutputId == LargeWaterFilter.HydraId;
-        internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && !IsTicketPack;
+        internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
@@ -500,12 +501,12 @@ namespace ArtisanWorkshop
             PermitHelper.OnNewItemCreated(pack);
         }
 
-        // Ticket samples reserve lottery numbers or roll new scratch symbols.
+        // Creating a sample ticket would reserve a new number in the current lottery.
         // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
         // Finished wine packs do not share the empty bottle's HOUSEHOLD_GOOD, and meat/fish packs mix
         // luxury cuts with non-luxury ones (FollowSealedContents adds LUXURY_ITEM when all pieces have it).
         private bool InheritsSampleMetadata =>
-            !IsTicketPack && OutputId != StockBarrelCase && OutputId != StunSecurityCase &&
+            InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase &&
             CanOfferFactoryItem && InputId != "raw_meat" && InputId != "large_fish_fillet";
 
         // Whether the recipe gives its packs this type, by itself or from the factory sample.

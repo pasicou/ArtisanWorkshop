@@ -35,7 +35,7 @@
 日用品	toothpaste	一支牙膏	Toothpaste	active	9	9	3	toothpaste_pack		HOUSEHOLD_GOOD	牙膏套组
 日用品	packet_red_cigarette	海明威香烟	Hemingway Cigarettes	active	10	10	4	packet_red_cigarette_pack		SUBSTANCE	条装海明威香烟
 日用品	lottery_ticket	彩票	Lottery Tickets	active	10	5	4	lottery_ticket_pack		LOTTERY	十连注彩票
-日用品	scratcher	刮刮乐彩票	Scratch Cards	active	5	10	2	scratcher_pack		LOTTERY,DOCUMENT	五张装刮刮乐
+日用品	scratcher	刮刮乐彩票	Scratch Cards	active	5	2	2		scratcher_stack	DOCUMENT
 日用品	pack_condom	一盒瑞克斯避孕套	Box of Rex Condoms	active	8	8	6	pack_condom_pack			盒装瑞克斯避孕套
 净水用品	portable_water_purifier	海德拉科技微型净水器	HydraTech Portable Water Purifier	active	6			hydra_purifier	artisan_workshop_hydra_purifier	HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY,LUXURY_ITEM	海德拉科技便携净水器
 净水用品	water_tablet	净水药片	Water Purification Tablets	active	54	9	6	water_tablet_pack		HOUSEHOLD_GOOD,WATER_PURIFICATION_SUPPLY	大瓶净水药片

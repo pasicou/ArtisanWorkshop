@@ -130,16 +130,16 @@ function Test-CachedTooltipEstimate($Body, [int]$Call, [int]$ArgumentCount) {
 $native = [DseCecil.ModuleDefinition]::ReadModule((Join-Path $ManagedPath 'Assembly-CSharp.dll'))
 try {
     $itemValueSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Int64'
-    $itemAndBoolean = 'GameItem,System.Boolean'
-    # Packing transfers existing tickets. Recheck the no-sample rule if native initialization changes.
-    $ticket = (Get-NativeMethod ($native.GetType('MiscItemDirectory')) ScratcherTicket -Signature '').Body.Instructions
-    $init = (Get-NativeMethod ($native.GetType('ScratcherHelper')) InitScratcherItem -Signature 'GameItem').Body.Instructions
-    if (@(Find-Calls $ticket 'ScratcherHelper::InitScratcherItem').Count -ne 1 -or
-        @(Find-Calls $init 'ScratcherHelper::SetRandomSymbols').Count -ne 1 -or
-        'DOCUMENT' -cnotin $ticket.Operand -or 'LOTTERY' -cnotin $init.Operand -or 'scratch' -cnotin $ticket.Operand) {
-        throw 'Recheck scratch card initialization, sprite and pack item types.'
-    }
 
+    $itemAndBoolean = 'GameItem,System.Boolean'
+
+    $scratch = (Get-NativeMethod ($native.GetType('ScratchInput')) OnAnyScratch -Signature '').Body.Instructions
+    $stack = (Get-NativeMethod ($native.GetType('MiscItemDirectory')) ScratcherTicketStack -Signature '').Body.Instructions
+    $null = Get-NativeMethod ($native.GetType('ScratcherHelper')) IsAnySymbolScratched -Signature 'GameItem'
+    if ('SCRATCHER_NEW_TAG' -cnotin $scratch.Operand -or 'scratch_stack' -cnotin $stack.Operand -or
+        'DOCUMENT' -cnotin $stack.Operand -or @(Find-Calls $stack 'LotteryHelper::StampSpawnLuck').Count -ne 1) {
+        throw 'Recheck first scratch detection and native scratcher stack factory.'
+    }
 
     $negotiation = $native.GetType('NegociationUIManager')
     $refresh = (Get-NativeMethod $negotiation RefreshNow -Signature '').Body.Instructions

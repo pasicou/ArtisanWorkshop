@@ -86,6 +86,9 @@ namespace ArtisanWorkshop
 
         private bool MatchesRequirements(GameItem item)
         {
+            // OnAnyScratch clears NEW before a whole symbol has been revealed.
+            if (InputId == "scratcher")
+                return item.IsTag(ScratcherHelper.SCRATCHER_NEW_TAG) && !ScratcherHelper.IsAnySymbolScratched(item);
             if (InputId == "wine_bottle") return MatchesWine(item);
             if (packingMode == "food_grid") return item.IsGameItemType("FOOD");
             if (packingMode == "nonfood_grid") return !item.IsGameItemType("FOOD");

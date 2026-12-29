@@ -13,10 +13,10 @@ from flavor_catalog import check_catalog
 # Static counterparts to the special recipe contracts in src/PackagingRecipe.cs.
 PREFIX = "artisan_workshop_"
 MACHINE_ID = PREFIX + "packaging_machine"
-TICKET_INPUTS = {"lottery_ticket", "scratcher"}
 NATIVE_OUTPUTS = {
     "nutrifruit_seed_packet": ("nutrifruit_seed", 9, 3, 3),
     "beerCase": ("red_beer", 8, 8, 4),
+    "scratcher_stack": ("scratcher", 5, 2, 2),
 }
 CONSUMING_RECIPES = {
     PREFIX + "restricted_chemical_pack": ("restricted_chemical", 4),
@@ -99,7 +99,7 @@ def check_packaging(table: Path) -> None:
                 if item != expected_item or (status == "active" and quantity != expected_count):
                     raise ValueError(f"{output} requires {expected_count} × {expected_item}")
             registered_ids = [output]
-            if status in ("active", "retired") and output not in NATIVE_OUTPUTS and output not in CONSUMING_RECIPES and item not in TICKET_INPUTS:
+            if status in ("active", "retired") and output not in NATIVE_OUTPUTS and output not in CONSUMING_RECIPES and item != "lottery_ticket":
                 registered_ids.append(output + "_sealed")
             for identifier in registered_ids:
                 if identifier in outputs:
@@ -153,7 +153,7 @@ def check_audited_buyer_factories(table: Path, checks_file: Path) -> None:
         if status not in ("active", "retired"):
             continue
         output = output or f"{PREFIX}{item}_pack"
-        if output in NATIVE_OUTPUTS or output in CONSUMING_RECIPES or item in TICKET_INPUTS:
+        if output in NATIVE_OUTPUTS or output in CONSUMING_RECIPES or item == "lottery_ticket":
             continue
         sealable_inputs.add(item)
         if alternates:

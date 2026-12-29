@@ -923,7 +923,7 @@ namespace ArtisanWorkshop
                         return;
                     }
                     var containerRecipe = PackagingRecipe.FindByOutputId(__0.identifier);
-                    if (containerRecipe != null && !containerRecipe.IsTicketPack)
+                    if (containerRecipe != null && containerRecipe.InputId != PackagingRecipe.LotteryTicketId)
                         __result = IsSampleIdCoveredByPermit(containerRecipe.SampleInputId, __1);
                     return;
                 }
@@ -935,7 +935,7 @@ namespace ArtisanWorkshop
                 }
 
                 var recipe = PackagingRecipe.FindByOutputId(__0.identifier);
-                if (recipe != null && !recipe.UsesNativeOutput && !recipe.IsTicketPack)
+                if (recipe != null && !recipe.UsesNativeOutput)
                     __result = IsSampleIdCoveredByPermit(recipe.SampleInputId, __1);
             }
             finally

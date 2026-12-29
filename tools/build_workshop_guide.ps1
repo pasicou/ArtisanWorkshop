@@ -380,7 +380,7 @@ $catalogCategories = @(
             (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')),
             (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png')),
             (E (Van '彩票\彩票.png')             (ModTex 'lottery_ticket_pack.png')),
-            (E (Van '彩票\刮刮乐彩票.png')          (ModTex 'scratcher_pack.png')),
+            (E (Van '彩票\刮刮乐彩票.png') (Van '彩票\一叠刮刮乐彩票（5张）.png') 'scratcher_stack'),
             (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')),
             (E (Van '杂项/一次性钥匙卡（空白）.png') (ModTex 'blank_keycard_pack.png')),
             (E (Van '日用品/一盒瑞克斯避孕套.png') (ModTex 'pack_condom_pack.png')),

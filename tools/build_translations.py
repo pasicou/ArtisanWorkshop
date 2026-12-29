@@ -2050,8 +2050,8 @@ PACK_NAMES = {
         "de": "Stange Hemingway-Zigaretten", "ja": "ヘミングウェイのカートン", "pl": "Karton papierosów Hemingway",
         "ru": "Блок сигарет «Хемингуэй»", "es": "Cartón de cigarrillos Hemingway",
     },
-    "artisan_workshop_scratcher_pack": {
-        "zh-cn": "五张装刮刮乐", "en-us": "Five-Pack of Scratch Cards", "fr": "Lot de cinq tickets à gratter",
+    "scratcher_stack": {
+        "zh-cn": "一叠刮刮乐彩票", "en-us": "Stack of Scratch Cards", "fr": "Lot de cinq tickets à gratter",
         "de": "Fünferpack Rubbellose", "ja": "スクラッチくじ5枚セット", "pl": "Pakiet pięciu zdrapek",
         "ru": "Набор из пяти скретч-билетов", "es": "Paquete de cinco boletos de rasca y gana",
     },
