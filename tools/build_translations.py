@@ -32,6 +32,26 @@ LOCALES = ("zh-cn", "en-us", "fr", "de", "ja", "pl", "ru", "es", "ptbr")
 # - Lab Pure: 实验室纯级 / Lab Pure / Cristal / Laborreinheit / 実験用純度 / Jakość laboratoryjna / Лабораторная чистота / Purísima
 # - Plant Matter: 植物质 / Plant Matter / Matière végétale / Pflanzenmaterial / 植物性物質 / Materia roślinna / Растительная масса / Materia vegetal
 STRINGS = {
+    "item_sealed_water_desc": ("items", {
+        "zh-cn": "750 毫升。同档水可合装。密封时纯度统一至该档下限，特殊成分替换为标准杂质。",
+        "en-us": "750 mL. Combines water of one grade. Sealing sets purity to the grade minimum and replaces additives with standard impurities.",
+        "fr": "750 ml. Eaux de même qualité uniquement. Pureté ramenée au minimum du palier et impuretés standardisées.",
+        "de": "750 ml. Nur Wasser derselben Stufe. Reinheit wird auf den Stufenmindestwert gesetzt, Beimischungen werden vereinheitlicht.",
+        "ja": "750 mL。同じ等級の水をまとめて密封。純度は等級の下限になり、添加物は標準の不純物に置き換わる。",
+        "pl": "750 ml. Łączy wodę jednej klasy. Czystość spada do progu klasy, a domieszki zastępują standardowe zanieczyszczenia.",
+        "ru": "750 мл. Только вода одного сорта. Чистота снижается до порога сорта, примеси заменяются стандартными.",
+        "es": "750 ml. Solo agua de la misma calidad. La pureza se ajusta al mínimo del grado y se normalizan las impurezas."
+    }),
+    "item_sealed_water_name": ("items", {
+        "zh-cn": "密封水配给（{0}）",
+        "en-us": "Sealed Water Ration ({0})",
+        "fr": "Ration d’eau scellée ({0})",
+        "de": "Versiegelte Wasserration ({0})",
+        "ja": "密封水配給パック（{0}）",
+        "pl": "Szczelna racja wody ({0})",
+        "ru": "Запечатанный паёк воды ({0})",
+        "es": "Ración de agua sellada ({0})"
+    }),
     "diagnostics_copy_log_path": ("ui", {
         "zh-cn": "复制 Player.log 路径",
         "en-us": "Copy Player.log path",

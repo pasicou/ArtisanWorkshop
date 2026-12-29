@@ -3,6 +3,14 @@
   "locale": "fr",
   "strings": [
     {
+      "key": "item_sealed_water_desc",
+      "text": "750 ml. Eaux de même qualité uniquement. Pureté ramenée au minimum du palier et impuretés standardisées."
+    },
+    {
+      "key": "item_sealed_water_name",
+      "text": "Ration d’eau scellée ({0})"
+    },
+    {
       "key": "item_kotton_fabric_pack_desc",
       "text": "Fabriqué avec 6 pièces de koton tissé. Durabilité maximale multipliée par 9. Indémontable."
     },

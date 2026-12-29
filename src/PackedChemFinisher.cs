@@ -717,7 +717,7 @@ namespace ArtisanWorkshop
             }
         }
 
-        private static void WriteParts(GameItem item, int[] parts)
+        internal static void WriteParts(GameItem item, int[] parts)
         {
             for (int i = 0; i < parts.Length; i++)
             {

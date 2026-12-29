@@ -105,6 +105,7 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.GetSeizedItems),
                     signature), prefix: filter);
             }, reportSuccess: false);
+            InstallGroup("water_rations", WaterRations.Install);
             InstallGroup("freezer", patches => patches.Patch(AccessTools.Method(typeof(MachineFridge),
                 nameof(MachineFridge.IsFreezable)), postfix: Hook(nameof(RecognizeIceCreamPack))));
             InstallGroup("sale_checks", patches =>

@@ -159,6 +159,21 @@ try {
     Test-TooltipEstimate $tooltip.Body $itemValueSignature $cachedHover
 
     $chemicalFactories = @('CreateSulfurBottle', 'CreateCatalyticCultureBottle', 'CreateSaltpeterBottle')
+    foreach ($target in @(
+        'WaterFeatureHelper::GetCurrentWaterDisplay', 'WaterFeatureHelper::IsLabelledHazardousWater',
+        'WaterHelper::GetWaterPurity', 'WaterHelper::IsEmpty',
+        'MachineFridge::IsChillable', 'VendingMachineHelper::IsVendingConsumable'
+    )) {
+        $className, $methodName = $target -split '::'
+        $hook = Get-NativeMethod ($native.GetType($className)) $methodName -Signature 'GameItem'
+        $expected = switch ($methodName) {
+            'GetCurrentWaterDisplay' { 'System.String' }
+            'GetWaterPurity' { 'System.Int32' }
+            default { 'System.Boolean' }
+        }
+        Confirm-Anchor ($hook.IsStatic -and $hook.ReturnType.FullName -eq $expected) $target
+    }
+
     $chemHelper = $native.GetType('PreBuildChemHelper')
     $nativeFactories = @($chemHelper.Methods | Where-Object { $_.Name -cin $chemicalFactories -and $_.Parameters.Count -eq 0 })
     if ($cachedHover -or $nativeFactories.Count -gt 0) {

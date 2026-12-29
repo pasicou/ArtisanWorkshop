@@ -115,6 +115,8 @@
   "item_pack_desc": "Abra para retirar o conteúdo.",
   "item_sealed_pack_desc": "Abra para retirar ou colocar itens.",
   "item_double_click_pack_desc": "Ative para desempacotar todo o conteúdo de uma vez.",
+  "item_sealed_water_name": "Ração de água lacrada ({0})",
+  "item_sealed_water_desc": "750 ml. Apenas água da mesma classe. A pureza é ajustada ao mínimo da classe e as impurezas são padronizadas.",
   "item_coffee_name": "Café",
   "item_coffee_desc": "Feito com água e cafeína na proporção 5:3. Classificado pela pureza.",
   "item_self_cleaning_filter_desc": "Formado por 6 Filtros de Água Avançados. A durabilidade máxima e a recuperação automática por ciclo enquanto instalado são 9 vezes as de uma unidade. Não pode ser desmontado.",

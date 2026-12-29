@@ -3,6 +3,14 @@
   "locale": "ptbr",
   "strings": [
     {
+      "key": "item_sealed_water_desc",
+      "text": "750 ml. Apenas água da mesma classe. A pureza é ajustada ao mínimo da classe e as impurezas são padronizadas."
+    },
+    {
+      "key": "item_sealed_water_name",
+      "text": "Ração de água lacrada ({0})"
+    },
+    {
       "key": "item_kotton_fabric_pack_desc",
       "text": "Formado por 6 peças de Tecido Kotton, com durabilidade máxima 9 vezes a do Tecido Kotton. Não pode ser desmontado."
     },

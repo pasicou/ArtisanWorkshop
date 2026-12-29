@@ -511,8 +511,8 @@ namespace ArtisanWorkshop
             if (IsPackagedInputBlocked() &&
                 (SealedPacks.IsRegisteredSealedId(item.identifier) || ContainerHelper.IsStorablePackage(item)))
                 return false;
-            return IsRecipeInput(item) || PackCompactedMaterials.IsBlockOfRecipeInput(item) || IsFilledSealedPack(item) ||
-                HopperHelper.IsOutlet(item);
+            return WaterRations.SourceGrade(item) >= 0 || IsRecipeInput(item) || PackCompactedMaterials.IsBlockOfRecipeInput(item) ||
+                IsFilledSealedPack(item) || HopperHelper.IsOutlet(item);
         }
 
         private static bool IsRecipeInput(GameItem item)
@@ -746,6 +746,12 @@ namespace ArtisanWorkshop
                     }
 
                     if (deferredToCoroutine || blocked) break;
+                    if (!packed && revision == inputRevision && TryPackWater(produced, ref timing))
+                    {
+                        packed = true;
+                        progressedInRound = true;
+                        candidates = null;
+                    }
                     if (!packed && revision == inputRevision)
                     {
                         if (progressedInRound && hopperPullRounds < MaxHopperPullRounds &&
@@ -906,6 +912,12 @@ namespace ArtisanWorkshop
                         break;
                     }
 
+                    if (!packed && revision == inputRevision && TryPackWater(produced, ref timing))
+                    {
+                        packed = true;
+                        progressedInRound = true;
+                        candidates = null;
+                    }
                     if (!packed && revision == inputRevision)
                     {
                         if (progressedInRound && hopperPullRounds < MaxHopperPullRounds &&

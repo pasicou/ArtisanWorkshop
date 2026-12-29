@@ -3,6 +3,14 @@
   "locale": "zh-cn",
   "strings": [
     {
+      "key": "item_sealed_water_desc",
+      "text": "750 毫升。同档水可合装。密封时纯度统一至该档下限，特殊成分替换为标准杂质。"
+    },
+    {
+      "key": "item_sealed_water_name",
+      "text": "密封水配给（{0}）"
+    },
+    {
       "key": "item_kotton_fabric_pack_desc",
       "text": "由 6 件韧棉织物合成，耐久上限为普通韧棉织物的 9 倍，不可拆分。"
     },

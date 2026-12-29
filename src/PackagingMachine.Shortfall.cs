@@ -66,6 +66,23 @@ namespace ArtisanWorkshop
                 have = count;
                 need = needed;
             }
+            // A fixed 750 mL dose even when partial packages are enabled.
+            var volumes = new long[WaterRations.Count];
+            foreach (GameItem item in candidates)
+            {
+                int grade = WaterInputGrade(item);
+                if (grade >= 0)
+                    volumes[grade] += WaterHelper.GetTotalVolume(item);
+            }
+            int closest = -1;
+            for (int i = 0; i < volumes.Length; i++)
+            {
+                if (volumes[i] <= 0 || volumes[i] >= WaterRations.Volume ||
+                    volumes[i] * need <= (long)have * WaterRations.Volume) continue;
+                if (closest < 0 || volumes[i] > volumes[closest]) closest = i;
+            }
+            if (closest >= 0) return Loc.Format("machine_shortfall", "数量不足\n{0} {1}/{2}", "Not enough\n{0} {1}/{2}",
+                WaterRations.Display(closest), volumes[closest] / 1000, "750 mL");
             return nearest == null ? null : Loc.Format("machine_shortfall", "数量不足\n{0} {1}/{2}", "Not enough\n{0} {1}/{2}",
                 nearest.GetDisplayName(), have, need);
         }

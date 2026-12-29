@@ -280,6 +280,7 @@ namespace ArtisanWorkshop
         {
             visit(PackagingMachine.Id, PackagingMachine.Create);
             visit(CoffeeRecipe.Id, CoffeeRecipe.Create);
+            WaterRations.Register(visit);
             visit(RestrictedChemicalPack.Id, RestrictedChemicalPack.Create);
             visit(RestrictedChemicalPack.SaltpeterId, RestrictedChemicalPack.CreateSaltpeterBottle);
             visit(RestrictedChemicalPack.PrecursorId, RestrictedChemicalPack.CreatePrecursorBottle);
