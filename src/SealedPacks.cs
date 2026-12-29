@@ -32,6 +32,16 @@ namespace ArtisanWorkshop
             "JUST_SOLD_TAG"
         };
 
+        // The fridge's marks of the night, in the order of the bits of ColdFlags. A record holds them there and
+        // nowhere else: the fridge and the night change that field without building the item, and a copy of the
+        // tags in the record's tag list said something else from then on.
+        private static readonly string[] ColdMarkTags =
+        {
+            "CHILLED_KEPT_COLD_TAG", "FROZEN_KEPT_FROZEN_TAG", "ICE_COLD_KEPT_TAG"
+        };
+
+        internal static bool IsColdMarkTag(string key) => Array.IndexOf(ColdMarkTags, key) >= 0;
+
         private static long lastRevision;
         private static readonly ConditionalWeakTable<GameItem, CachedPayload> PayloadCache =
             new ConditionalWeakTable<GameItem, CachedPayload>();
@@ -796,7 +806,7 @@ namespace ArtisanWorkshop
             var tags = new List<SealedTag>();
             foreach (string key in item.state.dict.Keys.OrderBy(k => k, StringComparer.Ordinal))
             {
-                if (TransientTagExclusions.Contains(key)) continue;
+                if (TransientTagExclusions.Contains(key) || IsColdMarkTag(key)) continue;
                 var captured = CaptureTag(key, item.state.dict[key]);
                 if (!captured.IsEmptyLiquidPart()) tags.Add(captured);
             }
@@ -1107,6 +1117,12 @@ namespace ArtisanWorkshop
                 }
             }
 
+            for (int i = 0; i < ColdMarkTags.Length; i++)
+            {
+                if ((entry.ColdFlags & (1 << i)) != 0) item.EnableTag(ColdMarkTags[i], skipValidate: true);
+                else item.DisableTag(ColdMarkTags[i], skipValidate: true);
+            }
+
             if (entry.ExactState)
                 item.modifiedState = item.state;
         }
@@ -1139,13 +1155,6 @@ namespace ArtisanWorkshop
             {
                 ContrabandHelper.RemoveContrabandStatus(item);
             }
-
-            if ((entry.ColdFlags & 1) != 0) item.EnableTag("CHILLED_KEPT_COLD_TAG", skipValidate: true);
-            else item.DisableTag("CHILLED_KEPT_COLD_TAG", skipValidate: true);
-            if ((entry.ColdFlags & 2) != 0) item.EnableTag("FROZEN_KEPT_FROZEN_TAG", skipValidate: true);
-            else item.DisableTag("FROZEN_KEPT_FROZEN_TAG", skipValidate: true);
-            if ((entry.ColdFlags & 4) != 0) item.EnableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
-            else item.DisableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
         }
 
         private static void RestoreEntryFeatures(GameItem item, SealedEntry entry)
