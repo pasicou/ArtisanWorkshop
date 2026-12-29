@@ -32,6 +32,16 @@ namespace ArtisanWorkshop
             "JUST_SOLD_TAG"
         };
 
+        // The fridge's marks of the night, in the order of the bits of ColdFlags. A record holds them there and
+        // nowhere else: the fridge and the night change that field without building the item, and a copy of the
+        // tags in the record's tag list said something else from then on.
+        private static readonly string[] ColdMarkTags =
+        {
+            "CHILLED_KEPT_COLD_TAG", "FROZEN_KEPT_FROZEN_TAG", "ICE_COLD_KEPT_TAG"
+        };
+
+        internal static bool IsColdMarkTag(string key) => Array.IndexOf(ColdMarkTags, key) >= 0;
+
         private static long lastRevision;
         private static readonly ConditionalWeakTable<GameItem, CachedPayload> PayloadCache =
             new ConditionalWeakTable<GameItem, CachedPayload>();
@@ -169,6 +179,8 @@ namespace ArtisanWorkshop
                 IsGameItemType("BREVAGE") || IsGameItemType("WATER_RATION") || Identifier == "bottled_water_premium";
 
             internal bool IsFreezable() => Identifier == "beis_icecream";
+
+            internal bool IsSpirit() => Identifier == "nudka";
 
             internal SealedFeature FindFeatureById(string id)
             {
@@ -343,6 +355,10 @@ namespace ArtisanWorkshop
                     AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.FreezeItem),
                         new[] { typeof(GameItem) }),
                     postfix: Hook(nameof(FreezeSealedPack)));
+                patches.Patch(
+                    AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.IceColdItem),
+                        new[] { typeof(GameItem) }),
+                    postfix: Hook(nameof(IceColdSealedPack)));
                 patches.Patch(
                     AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.ClearColdMarkers), Type.EmptyTypes),
                     postfix: Hook(nameof(ClearSealedColdMarkers)));
@@ -796,7 +812,7 @@ namespace ArtisanWorkshop
             var tags = new List<SealedTag>();
             foreach (string key in item.state.dict.Keys.OrderBy(k => k, StringComparer.Ordinal))
             {
-                if (TransientTagExclusions.Contains(key)) continue;
+                if (TransientTagExclusions.Contains(key) || IsColdMarkTag(key)) continue;
                 var captured = CaptureTag(key, item.state.dict[key]);
                 if (!captured.IsEmptyLiquidPart()) tags.Add(captured);
             }
@@ -1107,6 +1123,12 @@ namespace ArtisanWorkshop
                 }
             }
 
+            for (int i = 0; i < ColdMarkTags.Length; i++)
+            {
+                if ((entry.ColdFlags & (1 << i)) != 0) item.EnableTag(ColdMarkTags[i], skipValidate: true);
+                else item.DisableTag(ColdMarkTags[i], skipValidate: true);
+            }
+
             if (entry.ExactState)
                 item.modifiedState = item.state;
         }
@@ -1139,13 +1161,6 @@ namespace ArtisanWorkshop
             {
                 ContrabandHelper.RemoveContrabandStatus(item);
             }
-
-            if ((entry.ColdFlags & 1) != 0) item.EnableTag("CHILLED_KEPT_COLD_TAG", skipValidate: true);
-            else item.DisableTag("CHILLED_KEPT_COLD_TAG", skipValidate: true);
-            if ((entry.ColdFlags & 2) != 0) item.EnableTag("FROZEN_KEPT_FROZEN_TAG", skipValidate: true);
-            else item.DisableTag("FROZEN_KEPT_FROZEN_TAG", skipValidate: true);
-            if ((entry.ColdFlags & 4) != 0) item.EnableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
-            else item.DisableTag("ICE_COLD_KEPT_TAG", skipValidate: true);
         }
 
         private static void RestoreEntryFeatures(GameItem item, SealedEntry entry)
@@ -2440,7 +2455,8 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled) return;
             EditEntries(item, entry =>
             {
-                if (!entry.IsChillable()) return false;
+                // The fridge chills a spirit in its chill zone only, and calls this for nothing else there.
+                if (!entry.IsChillable() && !entry.IsSpirit()) return false;
                 entry.ColdFlags = (entry.ColdFlags & ~4) | 1;
                 entry.RemoveFeatureById("iceCold");
                 if (entry.FindFeatureById("chilled") == null)
@@ -2463,6 +2479,23 @@ namespace ArtisanWorkshop
                 {
                     if (entry.Features == null) entry.Features = new List<SealedFeature>();
                     entry.Features.Add(CaptureFeature(MachineFridge.CreateFrozenFeature()));
+                }
+                return true;
+            });
+        }
+
+        private static void IceColdSealedPack(GameItem item)
+        {
+            if (!ModEntry.Enabled) return;
+            EditEntries(item, entry =>
+            {
+                if (!entry.IsSpirit()) return false;
+                entry.ColdFlags = (entry.ColdFlags & ~1) | 4;
+                entry.RemoveFeatureById("chilled");
+                if (entry.FindFeatureById("iceCold") == null)
+                {
+                    if (entry.Features == null) entry.Features = new List<SealedFeature>();
+                    entry.Features.Add(CaptureFeature(MachineFridge.CreateIceColdFeature()));
                 }
                 return true;
             });
@@ -2800,6 +2833,8 @@ namespace ArtisanWorkshop
             }
             if (entry.FindFeatureById("frozen") != null)
                 labels.Add(LocHelper.GetLocalizedMechanic("item_feature_frozen"));
+            else if (entry.FindFeatureById("iceCold") != null)
+                labels.Add(LocHelper.GetLocalizedMechanic("item_feature_ice_cold"));
             else if (entry.FindFeatureById("chilled") != null)
                 labels.Add(LocHelper.GetLocalizedMechanic("item_feature_chilled"));
             return labels.Count == 0 ? null : string.Join("/", labels);

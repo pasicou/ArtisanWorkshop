@@ -144,11 +144,13 @@ namespace ArtisanWorkshop
             [JsonProperty("oy")] public int ModifiedYOrigin;
             [JsonProperty("kids")] public string Descendants;
 
-            // Older records hold the empty amounts a record now leaves out (IsEmptyLiquidPart).
+            // Older records hold what a record now leaves out: empty amounts (IsEmptyLiquidPart), and the
+            // fridge's marks as tags beside ColdFlags.
             [OnDeserialized]
-            private void DropEmptyLiquidParts(StreamingContext _)
+            private void DropWhatIsLeftOut(StreamingContext _)
             {
-                if (Tags != null && Tags.RemoveAll(tag => tag.IsEmptyLiquidPart()) > 0 && Tags.Count == 0) Tags = null;
+                if (Tags != null && Tags.RemoveAll(tag => tag.IsEmptyLiquidPart() || IsColdMarkTag(tag.Key)) > 0 &&
+                    Tags.Count == 0) Tags = null;
                 if (MachineTags != null && MachineTags.RemoveAll(tag => tag.IsEmptyLiquidPart()) > 0 &&
                     MachineTags.Count == 0) MachineTags = null;
             }

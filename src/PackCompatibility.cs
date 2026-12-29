@@ -12,6 +12,7 @@ namespace ArtisanWorkshop
         private const string PackingPremiumGroup = "packing_premium";
         private const string IceCreamPackId = ModEntry.Id + "_beis_icecream_pack";
         private const string SealedIceCreamPackId = IceCreamPackId + SealedPacks.SealedSuffix;
+        private const string SealedSpiritPackId = ModEntry.Id + "_nudka_pack" + SealedPacks.SealedSuffix;
         private static readonly HashSet<string> InstalledGroups = new HashSet<string>(StringComparer.Ordinal);
         private static bool legacyRestrictedShimActive;
 
@@ -105,8 +106,13 @@ namespace ArtisanWorkshop
                 patches.Patch(AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.GetSeizedItems),
                     signature), prefix: filter);
             }, reportSuccess: false);
-            InstallGroup("freezer", patches => patches.Patch(AccessTools.Method(typeof(MachineFridge),
-                nameof(MachineFridge.IsFreezable)), postfix: Hook(nameof(RecognizeIceCreamPack))));
+            InstallGroup("freezer", patches =>
+            {
+                patches.Patch(AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.IsFreezable)),
+                    postfix: Hook(nameof(RecognizeIceCreamPack)));
+                patches.Patch(AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.IsSpirit)),
+                    postfix: Hook(nameof(RecognizeSpiritPack)));
+            });
             InstallGroup("sale_checks", patches =>
             {
                 patches.Patch(AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.PerformOnSoldCheck),
@@ -1080,6 +1086,14 @@ namespace ArtisanWorkshop
         {
             if (__0.identifier == IceCreamPackId || __0.identifier == SealedIceCreamPackId)
                 __result = true;
+        }
+
+        // The fridge knows a spirit by its id, as it knows ice cream: a crate of them goes in as a bottle does,
+        // chilled in the one zone and ice cold in the other. Only the sealed crate: in a container of bottles the
+        // game would chill the container and leave the bottles.
+        private static void RecognizeSpiritPack(GameItem __0, ref bool __result)
+        {
+            if (__0.identifier == SealedSpiritPackId) __result = true;
         }
     }
 }
