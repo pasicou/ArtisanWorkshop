@@ -3,6 +3,14 @@
   "locale": "ja",
   "strings": [
     {
+      "key": "item_sealed_water_desc",
+      "text": "750 mL。同じ等級の水をまとめて密封。純度は等級の下限になり、添加物は標準の不純物に置き換わる。"
+    },
+    {
+      "key": "item_sealed_water_name",
+      "text": "密封水配給パック（{0}）"
+    },
+    {
       "key": "item_kotton_fabric_pack_desc",
       "text": "コットン生地6枚を合成。最大耐久度は9倍。分解不可。"
     },

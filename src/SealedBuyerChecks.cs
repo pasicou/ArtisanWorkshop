@@ -37,6 +37,11 @@ namespace ArtisanWorkshop
             typeof(ContraceptiveRecipe), nameof(ContraceptiveRecipe.MarkYeastBlendable));
         private static readonly MethodInfo FilamentFactoryPostfix = AccessTools.DeclaredMethod(
             typeof(PackagingMachine), nameof(PackagingMachine.ConfigureFilamentUse));
+        // Both short-circuit only for our six standalone rations. Keep unrelated sealed trades eligible.
+        private static readonly MethodInfo WaterEmptyRulePrefix = AccessTools.DeclaredMethod(
+            typeof(WaterRations), nameof(WaterRations.ReadEmpty));
+        private static readonly MethodInfo WaterHazardRulePrefix = AccessTools.DeclaredMethod(
+            typeof(WaterRations), nameof(WaterRations.ReadHazard));
         private static readonly MethodInfo BatchDestroyRulePrefix = AccessTools.DeclaredMethod(
             typeof(PackagingMachine), nameof(PackagingMachine.SkipSuppressedMachineValidateShapeState));
         private static readonly MethodInfo ApplyFactoryGenetics =
@@ -345,7 +350,8 @@ namespace ArtisanWorkshop
             foreach (Patch postfix in patches.Postfixes)
                 if (postfix.PatchMethod != allowedPostfix && IsExternalPatch(postfix)) return true;
             foreach (Patch prefix in patches.Prefixes)
-                if (prefix.PatchMethod != BatchDestroyRulePrefix && IsExternalPatch(prefix)) return true;
+                if (prefix.PatchMethod != BatchDestroyRulePrefix && prefix.PatchMethod != WaterEmptyRulePrefix &&
+                    prefix.PatchMethod != WaterHazardRulePrefix && IsExternalPatch(prefix)) return true;
             return patches.Transpilers.Any(IsExternalPatch) || patches.Finalizers.Any(IsExternalPatch);
         }
 

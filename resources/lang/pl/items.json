@@ -3,6 +3,14 @@
   "locale": "pl",
   "strings": [
     {
+      "key": "item_sealed_water_desc",
+      "text": "750 ml. Łączy wodę jednej klasy. Czystość spada do progu klasy, a domieszki zastępują standardowe zanieczyszczenia."
+    },
+    {
+      "key": "item_sealed_water_name",
+      "text": "Szczelna racja wody ({0})"
+    },
+    {
       "key": "item_kotton_fabric_pack_desc",
       "text": "Połączono 6 sztuk tkaniny z baxełny. Maksymalna trwałość jest 9 razy większa. Nie można rozłożyć."
     },

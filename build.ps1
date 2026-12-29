@@ -79,6 +79,7 @@ foreach ($locale in $locales) {
     $nativeTables[$nativeLocale] = [string[]]$rows
 }
 $spriteFiles = @(
+    'water_ration_pure.png', 'water_ration_high.png', 'water_ration_base.png', 'water_ration_ghost.png', 'water_ration_rust.png', 'water_ration_gutter.png',
     'packaging_machine.png', 'yellow_crystal_slag.png', 'coffee.png', 'slag_recovery_chip.png', 'workshop_guide.png',
     'large_precursor_bottle.png', 'large_reducing_agent_bottle.png',
     'large_sulfur_bottle.png', 'large_catalytic_culture_bottle.png', 'large_saltpeter_bottle.png',

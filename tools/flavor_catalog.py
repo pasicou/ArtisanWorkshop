@@ -91,6 +91,19 @@ def inventory():
             raise ValueError(f"物品与配方名称不一致 {uid}: {items[uid].name} / {name}")
         items.setdefault(uid, Item("独立物品与设备", name))
 
+    # Registered as a family, with the grade localized by the game.
+    water = code("WaterRations")
+    names = re.search(r'Names = \{ ([^}]+) \}', water)
+    if not names or "WaterRations.Register(visit)" not in code("ModEntry"):
+        raise ValueError("请核对水配给注册入口")
+    grades = dict(pure="纯水", high="优质水", base="基础水", ghost="幽灵水", rust="铁锈水", gutter="沟渠水")
+    keys = re.findall(r'"(\w+)"', names[1])
+    if keys != list(grades):
+        raise ValueError("请核对水配给档次")
+    for key, grade in grades.items():
+        name = STRINGS["item_sealed_water_name"][1]["zh-cn"].format(grade)
+        items[PREFIX + "water_ration_" + key] = Item("独立物品与设备", name)
+
     # These use native factories or paper registration, not VisitItemFactories.
     guide = json.loads((BOOKS_DIR / "zh-cn/workshop_guide.json").read_text(encoding="utf-8-sig"))
     guide_id = re.search(r'const string Id = "(\w+)";', code("WorkshopGuide"))
