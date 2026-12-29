@@ -132,6 +132,20 @@ try {
     $itemValueSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Int64'
     $itemAndBoolean = 'GameItem,System.Boolean'
 
+    # Packed cells use the same two callback phases as their loose counterparts.
+    foreach ($anchor in @(
+        @{ Type = 'MiscItemDirectory'; Factory = 'EnergyCreditBreeder'; Callback = 'onCycleEndEarlySlotItemFunc' },
+        @{ Type = 'ToolDirectory'; Factory = 'CreateTurboBoosterAdv'; Callback = 'onCycleEndSlotItemFunc' }
+    )) {
+        $method = Get-NativeMethod ($native.GetType($anchor.Type)) $anchor.Factory -Signature ''
+        $hooks = @($method.Body.Instructions | Where-Object {
+            $_.OpCode.Code -in 'Stfld','Call','Callvirt' -and
+            $_.Operand.Name -in $anchor.Callback,("set_" + $anchor.Callback)
+        })
+        Confirm-Anchor ($hooks.Count -eq 1) "$($anchor.Factory) $($anchor.Callback)"
+    }
+    $null = Get-NativeMethod ($native.GetType('MachineHelper')) GetBatterySlot -Signature 'GameItem'
+
     $negotiation = $native.GetType('NegociationUIManager')
     $refresh = (Get-NativeMethod $negotiation RefreshNow -Signature '').Body.Instructions
     $signatureCalls = @(Find-Calls $refresh 'NegociationUIManager::BuildSignature' -Signature 'StoreClient')
