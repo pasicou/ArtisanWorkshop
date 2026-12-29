@@ -1692,6 +1692,76 @@ STRINGS = {
 # Official-aligned pack names for all 70 active recipes in packaging.tsv
 # Keyed by output_id (resolved from TSV: col[9] or f"artisan_workshop_{input}_pack")
 PACK_NAMES = {
+    "artisan_workshop_hypertech_electronic_pack": {
+        "zh-cn": "电子元件手提箱（超科技）",
+        "en-us": "Electronics Case (Hypertech)",
+        "fr": "Mallette de composants (hypertech)",
+        "de": "Elektronikkoffer (Hypertech)",
+        "ja": "電子部品ケース（超技術）",
+        "pl": "Walizka elektroniki (hipertechnologia)",
+        "ru": "Кейс электроники (гипертех)",
+        "es": "Maletín de componentes (hipertecnología)"
+    },
+    "artisan_workshop_rare_electronic_pack": {
+        "zh-cn": "电子元件手提箱（稀有）",
+        "en-us": "Electronics Case (Rare)",
+        "fr": "Mallette de composants (rares)",
+        "de": "Elektronikkoffer (selten)",
+        "ja": "電子部品ケース（レア）",
+        "pl": "Walizka elektroniki (rzadka)",
+        "ru": "Кейс электроники (редкая)",
+        "es": "Maletín de componentes (raros)"
+    },
+    "artisan_workshop_turbo_booster_adv_pack": {
+        "zh-cn": "高级涡轮机箱",
+        "en-us": "Advanced Turbo Booster Case",
+        "fr": "Caisse de turbos avancés",
+        "de": "Kiste mit verbesserten Turbos",
+        "ja": "高性能ターボブースターの箱",
+        "pl": "Skrzynka zaawansowanych turbosprężarek",
+        "ru": "Ящик улучшенных турбоускорителей",
+        "es": "Caja de turbos avanzados"
+    },
+    "artisan_workshop_turbo_booster_pack": {
+        "zh-cn": "一次性涡轮机箱",
+        "en-us": "Disposable Turbo Booster Case",
+        "fr": "Caisse de turbos jetables",
+        "de": "Kiste mit Einweg-Turbos",
+        "ja": "使い捨てターボブースターの箱",
+        "pl": "Skrzynka jednorazowych turbosprężarek",
+        "ru": "Ящик одноразовых турбоускорителей",
+        "es": "Caja de turbos desechables"
+    },
+    "artisan_workshop_stun_gun_pack": {
+        "zh-cn": "警用防卫箱",
+        "en-us": "Police Defense Case",
+        "fr": "Mallette de défense policière",
+        "de": "Polizei-Schutzkoffer",
+        "ja": "警察用防衛ケース",
+        "pl": "Policyjna walizka obronna",
+        "ru": "Полицейский защитный кейс",
+        "es": "Maletín de defensa policial"
+    },
+    "artisan_workshop_tazer_pack": {
+        "zh-cn": "电击枪收纳盒",
+        "en-us": "Taser Case",
+        "fr": "Étui pour pistolets à impulsion",
+        "de": "Taser-Koffer",
+        "ja": "テーザー銃ケース",
+        "pl": "Futerał na paralizatory",
+        "ru": "Футляр для электрошокеров",
+        "es": "Estuche para táseres"
+    },
+    "artisan_workshop_nutrient_tablet_pack": {
+        "zh-cn": "大瓶水培营养片",
+        "en-us": "Large Bottle of Hydroponic Nutrient Tablets",
+        "fr": "Grand flacon de comprimés hydroponiques",
+        "de": "Großpackung Hydrokultur-Nährtabletten",
+        "ja": "水耕栽培用栄養錠の大瓶",
+        "pl": "Duża butelka tabletek do hydroponiki",
+        "ru": "Большой флакон таблеток для гидропоники",
+        "es": "Frasco grande de pastillas hidropónicas"
+    },
     "artisan_workshop_hatchet_pack": {
         "zh-cn": "箱装短柄斧",
         "en-us": "Hatchet Crate",
@@ -2330,9 +2400,14 @@ PACK_NAMES = {
         "ru": "Термоконтейнер с «голубой кровью»", "es": "Nevera de «sangre azul»",
     },
     "artisan_workshop_common_electronic_pack": {
-        "zh-cn": "电子元件手提箱", "en-us": "Case of Electronic Parts", "fr": "Mallette de composants électroniques",
-        "de": "Koffer Elektronikteile", "ja": "電子部品アタッシュケース", "pl": "Walizka części elektronicznych",
-        "ru": "Кейс электронных компонентов", "es": "Maletín de componentes electrónicos",
+        "zh-cn": "电子元件手提箱（普通）",
+        "en-us": "Electronics Case (Common)",
+        "fr": "Mallette de composants (communs)",
+        "de": "Elektronikkoffer (gewöhnlich)",
+        "ja": "電子部品ケース（一般）",
+        "pl": "Walizka elektroniki (zwykła)",
+        "ru": "Кейс электроники (обычная)",
+        "es": "Maletín de componentes (comunes)"
     },
     "artisan_workshop_scrap_metal_pack": {
         "zh-cn": "大块废金属", "en-us": "Bundle of Scrap Metal", "fr": "Bloc de ferraille",
@@ -2380,9 +2455,14 @@ PACK_NAMES = {
         "ru": "Бухта проводов", "es": "Rollo de cables",
     },
     "artisan_workshop_coffee_bean_pack": {
-        "zh-cn": "袋装咖啡豆", "en-us": "Bag of Coffee Beans", "fr": "Sac de grains de café",
-        "de": "Beutel Kaffeebohnen", "ja": "コーヒー豆の袋", "pl": "Torba ziaren kawy",
-        "ru": "Пакет кофейных зёрен", "es": "Bolsa de granos de café",
+        "zh-cn": "咖啡豆罐",
+        "en-us": "Jar of Coffee Beans",
+        "fr": "Bocal de grains de café",
+        "de": "Dose Kaffeebohnen",
+        "ja": "コーヒー豆の瓶",
+        "pl": "Słoik ziaren kawy",
+        "ru": "Банка кофейных зёрен",
+        "es": "Tarro de granos de café"
     },
     "beerCase": {
         "zh-cn": "红魔鬼啤酒箱", "en-us": "Red Imp Beer Case", "fr": "Caisse de bière Red Imp",

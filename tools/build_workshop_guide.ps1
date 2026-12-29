@@ -193,7 +193,6 @@ $groupIcons = @{
     shotgun = Van '远程武器/“壁垒”双动式霰弹枪.png'
     heavy_handmade_pistol = Van '远程武器/“铁铸10”手枪.png'
     kitchen_cleaver = Van '近战武器/切肉刀.png'
-    tazer = Van '安保装备/电击枪.png'
     glass_cullet = Van '基础材料/碎玻璃料.png'
     glass_shard_shiv = Van '近战武器/玻璃刀.png'
 }
@@ -210,7 +209,6 @@ function E([string]$source, [string]$output, [string]$key = [IO.Path]::GetFileNa
             $icons += $groupIcons[$id]
         }
         # Put the taller icon above the baton.
-        if ($recipe.Id -eq 'stun_baton') { [array]::Reverse($icons) }
     }
     if ($recipe.Grid -and !$hint -and $icons.Count -eq 1) { throw "Missing mixed recipe layout: $key" }
     return @{ Icons = $icons; Out = $output; Hint = $hint; Recipe = $recipe }
@@ -353,7 +351,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_farming'; Zh = '种植与发酵原料'; En = 'Farming & Brewing'; Count = 11
+        Slug = 'sec_farming'; Zh = '种植与发酵原料'; En = 'Farming & Brewing'; Count = 12
         Items = @(
             (E (Van '种植用品\咖啡豆.png')       (ModTex 'coffee_bean_pack.png')),
             (E (Van '种植用品\营养果种子.png')   (Van '种植用品\一包营养果种子.png') 'nutrifruit_seed_packet'),
@@ -365,11 +363,12 @@ $catalogCategories = @(
             (E (Van '发酵原料\酵母.png')     (ModTex 'wine_yeast_pack.png')),
             (E (Van '发酵原料\超级酵母.png')     (ModTex 'wine_superyeast_pack.png')),
             (E (Van '发酵原料\合成酵母.png')     (ModTex 'wine_yeast_red_pack.png')),
-            (E (Van '畜牧养殖/动物粪便.png') (ModTex 'feces_medium_pack.png'))
+            (E (Van '畜牧养殖/动物粪便.png') (ModTex 'feces_medium_pack.png')),
+            (E (Van '种植用品/水培营养片.png') (ModTex 'nutrient_tablet_pack.png'))
         )
     },
     @{
-        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 13
+        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 15
         Items = @(
             (E (Van '日用品/“永恒”焕活精华液.png') (ModTex 'skincare_cream_pack.png')),
             (E (Van '日用品/“本源”费洛蒙香水.png') (ModTex 'pheromone_perfume_pack.png')),
@@ -383,7 +382,9 @@ $catalogCategories = @(
             (E (Van '彩票\彩票.png')             (ModTex 'lottery_ticket_pack.png')),
             (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')),
             (E (Van '杂项/一次性钥匙卡（空白）.png') (ModTex 'blank_keycard_pack.png')),
-            (E (Van '日用品/一盒瑞克斯避孕套.png') (ModTex 'pack_condom_pack.png'))
+            (E (Van '日用品/一盒瑞克斯避孕套.png') (ModTex 'pack_condom_pack.png')),
+            (E (Van '设备/一次性涡轮增压器.png') (ModTex 'turbo_booster_pack.png')),
+            (E (Van '设备/高级涡轮增压器.png') (ModTex 'turbo_booster_adv_pack.png'))
         )
     },
     @{
@@ -427,7 +428,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 17
+        Slug = 'sec_industrial'; Zh = '工业材料'; En = 'Industrial Materials'; Count = 19
         Items = @(
             (E (Van '基础材料\电子元件（普通）.png') (ModTex 'common_electronic_pack.png')),
             (E (Van '基础材料\废金属.png')           (ModTex 'scrap_metal_pack.png')),
@@ -445,11 +446,13 @@ $catalogCategories = @(
             (E (Van '设备/自充电能量电池（100%）.png') (ModTex 'energy_credit_breeder_pack.png')),
             (E (Van '设备/能量电池（100%）.png') (ModTex 'energy_credit_pack.png')),
             (E (Van '设备/能量电池（2型）（100%）.png') (ModTex 'energy_credit_ext_pack.png')),
-            (E (Van '近战武器/碎玻璃.png') (ModTex 'glass_shard_pack.png'))
+            (E (Van '近战武器/碎玻璃.png') (ModTex 'glass_shard_pack.png')),
+            (E (Van '基础材料/电子元件（稀有）.png') (ModTex 'rare_electronic_pack.png')),
+            (E (Van '基础材料/电子元件（超科技）.png') (ModTex 'hypertech_electronic_pack.png'))
         )
     },
     @{
-        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 36
+        Slug = 'sec_weapons'; Zh = '武器与弹药'; En = 'Weapons & Ammunition'; Count = 38
         Items = @(
             (E (Van '近战武器/短柄斧.png') (ModTex 'hatchet_pack.png')),
             (E (Van '安保装备\10毫米弹药.png')       (ModTex 'heavy_pistol_ammo_pack.png')),
@@ -486,7 +489,9 @@ $catalogCategories = @(
             (E (Van '远程武器/哨兵3型。.png') (ModTex 'glock_receiver_pack.png')),
             (E (Van '远程武器/“和平使者”重型冲锋枪.png') (ModTex 'smg_pack.png')),
             (E (Van '远程武器/兰斯维尔左轮手枪.png') (ModTex 'revolver_pack.png')),
-            (E (Van '远程武器/“巢火”紧凑型手枪.png') (ModTex 'handmade_pistol_pack.png'))
+            (E (Van '远程武器/“巢火”紧凑型手枪.png') (ModTex 'handmade_pistol_pack.png')),
+            (E (Van '安保装备/电击枪.png') (ModTex 'tazer_pack.png')),
+            (E (Van '远程武器/“脉冲卫士”电击枪.png') (ModTex 'stun_gun_pack.png'))
         )
     }
 )
@@ -696,12 +701,12 @@ function Build-BookJson([string]$lang) {
         @('sec_food',       $(if($isZh){'3. 食品（17）'}else{'3. Food (17)'})),
         @('sec_drinks',     $(if($isZh){'4. 饮品（14）'}else{'4. Drinks (14)'})),
         @('sec_produce',    $(if($isZh){'5. 农产品（8）'}else{'5. Produce (8)'})),
-        @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（11）'}else{'6. Farming & Brewing (11)'})),
-        @('sec_household',  $(if($isZh){'7. 日用品（13）'}else{'7. Household (13)'})),
+        @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（12）'}else{'6. Farming & Brewing (12)'})),
+        @('sec_household',  $(if($isZh){'7. 日用品（15）'}else{'7. Household (15)'})),
         @('sec_water',      $(if($isZh){'8. 净水用品（6）'}else{'8. Water Supplies (6)'})),
         @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（24）'}else{'9. Medical (24)'})),
-        @('sec_industrial', $(if($isZh){'10. 工业材料（17）'}else{'10. Industrial Materials (17)'})),
-        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（36）'}else{'11. Weapons & Ammunition (36)'}))
+        @('sec_industrial', $(if($isZh){'10. 工业材料（19）'}else{'10. Industrial Materials (19)'})),
+        @('sec_weapons',    $(if($isZh){'11. 武器与弹药（38）'}else{'11. Weapons & Ammunition (38)'}))
     )
     $tocEls = @(New-HeaderElements $hdrText $(if($isZh){'目录'}else{'Index'}))
     $tocIntro = if ($isZh) {

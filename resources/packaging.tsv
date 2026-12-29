@@ -64,7 +64,7 @@
 药品与医疗用品	blue_blood_bag	一袋“蓝血”	Blue Blood Bags	active	5	10	3	blue_blood_bag_pack		MEDICAL,LUXURY_ITEM	“蓝血”恒温柜
 药品与医疗用品	smelling_salt	嗅盐	Smelling Salts	active	8	4	2	smelling_salt_pack		MEDICAL	嗅盐瓶
 药品与医疗用品	rubbing_alcohol	医用酒精	Medical Alcohol	active	4	4	2	large_alcohol_bottle	artisan_workshop_large_alcohol_bottle	MEDICAL	大号医用酒精
-工业材料	common_electronic	电子元件（普通）	Common Electronics	active	12	6	12	common_electronic_pack		MATERIAL	电子元件手提箱
+工业材料	common_electronic	电子元件（普通）	Common Electronics	active	12	6	12	common_electronic_pack		MATERIAL	电子元件手提箱（普通）
 工业材料	scrap_metal	废金属	Scrap Metal	active	12	6	12	scrap_metal_pack		MATERIAL,BASIC_MATERIAL,JUNK	大块废金属
 工业材料	common_chemical	化学用品（普通）	Common Chemical Supplies	active	4			common_chemical_pack	artisan_workshop_common_chemical_pack	CHEMICAL_SUPPLIES	专业化学用品（基础）
 工业材料	restricted_chemical	化学用品（管制）	Restricted Chemical Supplies	active	4			restricted_chemical_pack	artisan_workshop_restricted_chemical_pack	CHEMICAL_SUPPLIES,CONTRABAND	专业化学用品（管制）
@@ -101,9 +101,9 @@
 武器与弹药	stock	“守护者”枪托	Attachment Case (Stocks & Barrels)	active		4	5	gun_stock_barrel_case	artisan_workshop_gun_stock_barrel_case	GUN_MOD	配件匣（枪托与枪管）	short_stock,barrel,compensator,silencer,silencer2,silencer_makeshift	grid
 武器与弹药	internal_springs	高耐久内部弹簧组	Attachment Case (Special)	active		4	5	gun_special_case	artisan_workshop_gun_special_case	GUN_MOD	配件匣（特殊）	internal_springs_improved,trigger_group,match_barrel,pistol_switch,ammo_display,grip_gel	grid
 日用品	box_cutter	美工刀	Stationery Box	active	6	4	6	box_cutter_pack		WEAPON,MELEE_WEAPON,TOOL,HOUSEHOLD_GOOD	文具盒
-武器与弹药	stun_baton	眩晕警棍	Stun Security Case	active		6	5	stun_security_case	artisan_workshop_stun_security_case	WEAPON,MELEE_WEAPON	眩晕警备箱	tazer	grid
+武器与弹药	stun_baton	眩晕警棍	Stun Security Case	active	7	6	7	stun_security_case	artisan_workshop_stun_security_case	WEAPON,MELEE_WEAPON	眩晕警备箱
 武器与弹药	crowbar	撬棍	“Double-Life”	active	8	6	8	crowbar_pack		TOOL,WEAPON,MELEE_WEAPON	“倍增期”
-种植与发酵原料	coffee_bean	咖啡豆	Coffee Beans	active	16	4	4	coffee_bean_pack		HOUSEHOLD_GOOD,SEED	袋装咖啡豆
+种植与发酵原料	coffee_bean	咖啡豆	Coffee Beans	active	24	6	4	coffee_bean_pack		HOUSEHOLD_GOOD,SEED	咖啡豆罐
 种植与发酵原料	nutrifruit_seed	营养果种子	Nutrifruit Seeds	active	9	3	3		nutrifruit_seed_packet	SEED
 种植与发酵原料	dream_cap_seed	梦帽菇种子	Dream Cap Seeds	active	16	4	4	dream_cap_seed_pack		SEED	梦帽菇种子包
 种植与发酵原料	fillerweed_seed	填料草种子	Fillerweed Seeds	active	16	4	4	fillerweed_seed_pack		SEED	填料草种子包
@@ -137,6 +137,7 @@
 饮品	empty_beer_bottle	空啤酒瓶	Empty Beer Bottle Crate	active	8	4	8	empty_beer_bottle_pack		JUNK	空啤酒瓶筐
 饮品	wine_bottle	难以下咽	Case of Undrinkable Wine	active	12	6	8	wine_0_pack	artisan_workshop_wine_0_pack		废弃酒瓶箱
 种植与发酵原料	feces_medium	动物粪便	Compost Bin	active		6	6	feces_medium_pack			沤肥桶	feces_small,feces_large	grid
+种植与发酵原料	nutrient_tablet	水培营养片	Nutrient Tablets	active	36	6	6	nutrient_tablet_pack		FARMING_SUPPLIES	大瓶水培营养片
 暂缓规格	tiny_fish_fillet	鱼肉片（极小）	Tiny Fish Fillet	deferred						FOOD
 暂缓规格	small_fish_fillet	鱼肉片（小）	Small Fish Fillet	deferred						FOOD
 暂缓规格	fish_fillet	鱼肉片	Fish Fillet	deferred						FOOD
@@ -153,6 +154,12 @@
 武器与弹药	grenade_ammo_p	25毫米榴弹（穿甲）	25 mm Grenade Crate (AP)	active	16	8	6	grenade_ammo_p_pack		AMMUNITION	25毫米榴弹箱（穿甲）
 武器与弹药	grenade_ammo_nl	25毫米榴弹（低致命）	25 mm Grenade Crate (Less-Lethal)	active	16	8	6	grenade_ammo_nl_pack		AMMUNITION	25毫米榴弹箱（低致命）
 武器与弹药	grenade_ammo_s	25毫米榴弹（高爆空炸）	25 mm Grenade Crate (Airburst)	active	16	8	6	grenade_ammo_s_pack		AMMUNITION	25毫米榴弹箱（高爆空炸）
+武器与弹药	tazer	电击枪	Taser	active	6	6	6	tazer_pack		WEAPON,MELEE_WEAPON	电击枪收纳盒
+武器与弹药	stun_gun	“脉冲卫士”电击枪	Pulse Guardian	active	4	8	6	stun_gun_pack		WEAPON,MIDLINE	警用防卫箱
 日用品	blank_keycard	一次性钥匙卡（空白）	Keycard Wallet	active	6	6	4	blank_keycard_pack			卡包	cmd_keycard,sec_keycard,sci_keycard,med_keycard,eng_keycard,sup_keycard,ser_keycard,hacked_blank_keycard
+日用品	turbo_booster	一次性涡轮增压器	Disposable Turbo Booster	active	4	6	4	turbo_booster_pack		TOOL	一次性涡轮机箱
+日用品	turbo_booster_adv	高级涡轮增压器	Advanced Turbo Booster	active	4	6	4	turbo_booster_adv_pack		TOOL	高级涡轮机箱
 净水用品	water_filter_adv	高级滤水器	Integrated Self-Cleaning Filter	active	6			self_cleaning_filter	artisan_workshop_self_cleaning_filter	HOUSEHOLD_GOOD,FILTER,WATER_PURIFICATION_SUPPLY,LUXURY_ITEM	一体化自净过滤设备
 工业材料	glass_shard	碎玻璃	Broken Glass Bag	active		6	6	glass_shard_pack			碎玻璃袋	glass_cullet,glass_shard_shiv	grid
+工业材料	rare_electronic	电子元件（稀有）	Rare Electronics	active	12	6	12	rare_electronic_pack		MATERIAL	电子元件手提箱（稀有）
+工业材料	hypertech_electronic	电子元件（超科技）	Hypertech Electronics	active	12	6	12	hypertech_electronic_pack		MATERIAL	电子元件手提箱（超科技）

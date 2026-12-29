@@ -99,6 +99,8 @@ namespace ArtisanWorkshop
         {
             switch (inputId)
             {
+                case "nutrient_tablet":
+                    return "nutrient_tablet_container";
                 case "water_tablet":
                     return "water_tablet_container";
                 case "water_test_strip":

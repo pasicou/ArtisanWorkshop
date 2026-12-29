@@ -248,7 +248,7 @@
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",
-      "text": "Koffer Elektronikteile"
+      "text": "Elektronikkoffer (gewöhnlich)"
     },
     {
       "key": "pack.artisan_workshop_scrap_metal_pack",
@@ -400,7 +400,7 @@
     },
     {
       "key": "pack.artisan_workshop_coffee_bean_pack",
-      "text": "Beutel Kaffeebohnen"
+      "text": "Dose Kaffeebohnen"
     },
     {
       "key": "pack.nutrifruit_seed_packet",
@@ -531,6 +531,10 @@
       "text": "Komposttonne"
     },
     {
+      "key": "pack.artisan_workshop_nutrient_tablet_pack",
+      "text": "Großpackung Hydrokultur-Nährtabletten"
+    },
+    {
       "key": "pack.artisan_workshop_shotgun_ammo_pack",
       "text": "Schachtel Kaliber 12"
     },
@@ -579,8 +583,24 @@
       "text": "25-mm-Granatenkiste (Luftdetonation)"
     },
     {
+      "key": "pack.artisan_workshop_tazer_pack",
+      "text": "Taser-Koffer"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_gun_pack",
+      "text": "Polizei-Schutzkoffer"
+    },
+    {
       "key": "pack.artisan_workshop_blank_keycard_pack",
       "text": "Schlüsselkartenetui"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_pack",
+      "text": "Kiste mit Einweg-Turbos"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_adv_pack",
+      "text": "Kiste mit verbesserten Turbos"
     },
     {
       "key": "pack.artisan_workshop_self_cleaning_filter",
@@ -589,6 +609,14 @@
     {
       "key": "pack.artisan_workshop_glass_shard_pack",
       "text": "Glasscherbenbeutel"
+    },
+    {
+      "key": "pack.artisan_workshop_rare_electronic_pack",
+      "text": "Elektronikkoffer (selten)"
+    },
+    {
+      "key": "pack.artisan_workshop_hypertech_electronic_pack",
+      "text": "Elektronikkoffer (Hypertech)"
     }
   ]
 }

@@ -143,12 +143,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. 食品（17）",
             "toc_lbl_sec_drinks": "4. 饮品（15）",
             "toc_lbl_sec_produce": "5. 农产品（8）",
-            "toc_lbl_sec_farming": "6. 种植与发酵原料（11）",
-            "toc_lbl_sec_household": "7. 日用品（13）",
+            "toc_lbl_sec_farming": "6. 种植与发酵原料（12）",
+            "toc_lbl_sec_household": "7. 日用品（15）",
             "toc_lbl_sec_water": "8. 净水用品（6）",
             "toc_lbl_sec_medical": "9. 药品与医疗用品（24）",
-            "toc_lbl_sec_industrial": "10. 工业材料（17）",
-            "toc_lbl_sec_weapons": "11. 武器与弹药（36）",
+            "toc_lbl_sec_industrial": "10. 工业材料（19）",
+            "toc_lbl_sec_weapons": "11. 武器与弹药（38）",
             "orig_txt": (
                 "· 打包机：杰克逊博士出售，见「快速上手」。\n"
                 "· 咖啡：化学制剂成型机放入含水和咖啡因的容器，在「工坊配方」中选择。无杂质时每杯用水 125 mL、咖啡因 75 mL，其他液体会降低纯度。\n"
@@ -312,12 +312,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. Food (17)",
             "toc_lbl_sec_drinks": "4. Drinks (15)",
             "toc_lbl_sec_produce": "5. Produce (8)",
-            "toc_lbl_sec_farming": "6. Farming & Brewing (11)",
-            "toc_lbl_sec_household": "7. Household (13)",
+            "toc_lbl_sec_farming": "6. Farming & Brewing (12)",
+            "toc_lbl_sec_household": "7. Household (15)",
             "toc_lbl_sec_water": "8. Water Supplies (6)",
             "toc_lbl_sec_medical": "9. Medical (24)",
-            "toc_lbl_sec_industrial": "10. Industrial Materials (17)",
-            "toc_lbl_sec_weapons": "11. Weapons & Ammunition (36)",
+            "toc_lbl_sec_industrial": "10. Industrial Materials (19)",
+            "toc_lbl_sec_weapons": "11. Weapons & Ammunition (38)",
             "orig_txt": (
                 "· Packaging Machine: sold by Dr. Jackson; see Quick Start.\n"
                 "· Coffee: put a container of water and caffeine in the Chem Finisher and choose Coffee under Workshop Recipe. Without impurities, each cup uses 125 mL of water and 75 mL of caffeine. Other liquids lower purity.\n"
@@ -481,12 +481,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. Aliments (17)",
             "toc_lbl_sec_drinks": "4. Boissons (15)",
             "toc_lbl_sec_produce": "5. Récoltes (8)",
-            "toc_lbl_sec_farming": "6. Culture & brassage (11)",
-            "toc_lbl_sec_household": "7. Quotidien (13)",
+            "toc_lbl_sec_farming": "6. Culture & brassage (12)",
+            "toc_lbl_sec_household": "7. Quotidien (15)",
             "toc_lbl_sec_water": "8. Traitement de l'eau (6)",
             "toc_lbl_sec_medical": "9. Médical (24)",
-            "toc_lbl_sec_industrial": "10. Industrie (17)",
-            "toc_lbl_sec_weapons": "11. Armes et munitions (36)",
+            "toc_lbl_sec_industrial": "10. Industrie (19)",
+            "toc_lbl_sec_weapons": "11. Armes et munitions (38)",
             "orig_txt": (
                 "· Machine d'emballage : vendue par le Pr Jackson, voir Démarrer.\n"
                 "· Café : récipient d'eau et de caféine au poste de finition, Café dans la Recette d'atelier. Sans impuretés, une tasse demande 125 mL d'eau et 75 mL de caféine. Les autres liquides réduisent la pureté.\n"
@@ -650,12 +650,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. Lebensmittel (17)",
             "toc_lbl_sec_drinks": "4. Getränke (15)",
             "toc_lbl_sec_produce": "5. Ernte (8)",
-            "toc_lbl_sec_farming": "6. Anbau & Brauen (11)",
-            "toc_lbl_sec_household": "7. Haushalt (13)",
+            "toc_lbl_sec_farming": "6. Anbau & Brauen (12)",
+            "toc_lbl_sec_household": "7. Haushalt (15)",
             "toc_lbl_sec_water": "8. Wasserbedarf (6)",
             "toc_lbl_sec_medical": "9. Medizin (24)",
-            "toc_lbl_sec_industrial": "10. Industrie (17)",
-            "toc_lbl_sec_weapons": "11. Waffen und Munition (36)",
+            "toc_lbl_sec_industrial": "10. Industrie (19)",
+            "toc_lbl_sec_weapons": "11. Waffen und Munition (38)",
             "orig_txt": (
                 "· Verpackungsmaschine: verkauft Dr. Jackson, siehe Schnellstart.\n"
                 "· Kaffee: Behälter mit Wasser und Koffein ins Chemikalien-Konfektionsmodul, Kaffee im Werkstatt-Rezept wählen. Ohne Verunreinigungen pro Tasse 125 mL Wasser und 75 mL Koffein. Andere Flüssigkeiten senken die Reinheit.\n"
@@ -819,12 +819,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. 食料（17）",
             "toc_lbl_sec_drinks": "4. 飲料（15）",
             "toc_lbl_sec_produce": "5. 農産物（8）",
-            "toc_lbl_sec_farming": "6. 栽培・醸造素材（11）",
-            "toc_lbl_sec_household": "7. 日用品（13）",
+            "toc_lbl_sec_farming": "6. 栽培・醸造素材（12）",
+            "toc_lbl_sec_household": "7. 日用品（15）",
             "toc_lbl_sec_water": "8. 浄水用品（6）",
             "toc_lbl_sec_medical": "9. 医薬品・医療品（24）",
-            "toc_lbl_sec_industrial": "10. 工業素材（17）",
-            "toc_lbl_sec_weapons": "11. 武器・弾薬（36）",
+            "toc_lbl_sec_industrial": "10. 工業素材（19）",
+            "toc_lbl_sec_weapons": "11. 武器・弾薬（38）",
             "orig_txt": (
                 "・梱包機：ジャックソン博士が販売（「基本ガイド」参照）。\n"
                 "・コーヒー：水とカフェインを含む容器を化学フィニッシャーに入れ、「工房レシピ」で選択。不純物がなければ1杯に水125 mL、カフェイン75 mLを使用。他の液体は純度を下げます。\n"
@@ -988,12 +988,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. Żywność (17)",
             "toc_lbl_sec_drinks": "4. Napoje (15)",
             "toc_lbl_sec_produce": "5. Plony (8)",
-            "toc_lbl_sec_farming": "6. Uprawa i warzenie (11)",
-            "toc_lbl_sec_household": "7. Domowe (13)",
+            "toc_lbl_sec_farming": "6. Uprawa i warzenie (12)",
+            "toc_lbl_sec_household": "7. Domowe (15)",
             "toc_lbl_sec_water": "8. Uzdatnianie wody (6)",
             "toc_lbl_sec_medical": "9. Medyczne (24)",
-            "toc_lbl_sec_industrial": "10. Przemysłowe (17)",
-            "toc_lbl_sec_weapons": "11. Broń i amunicja (36)",
+            "toc_lbl_sec_industrial": "10. Przemysłowe (19)",
+            "toc_lbl_sec_weapons": "11. Broń i amunicja (38)",
             "orig_txt": (
                 "· Maszyna pakująca: sprzedaje ją dr Jackson, patrz Szybki start.\n"
                 "· Kawa: włóż do wykańczacza chemicznego pojemnik z wodą i kofeiną i wybierz Kawę w Recepturze warsztatu. Bez domieszek na filiżankę potrzeba 125 mL wody i 75 mL kofeiny. Inne płyny obniżają czystość.\n"
@@ -1157,12 +1157,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. Еда (17)",
             "toc_lbl_sec_drinks": "4. Напитки (15)",
             "toc_lbl_sec_produce": "5. Урожай (8)",
-            "toc_lbl_sec_farming": "6. Выращивание и брожение (11)",
-            "toc_lbl_sec_household": "7. Хозтовары (13)",
+            "toc_lbl_sec_farming": "6. Выращивание и брожение (12)",
+            "toc_lbl_sec_household": "7. Хозтовары (15)",
             "toc_lbl_sec_water": "8. Очистка воды (6)",
             "toc_lbl_sec_medical": "9. Медицина (24)",
-            "toc_lbl_sec_industrial": "10. Промматериалы (17)",
-            "toc_lbl_sec_weapons": "11. Оружие и боеприпасы (36)",
+            "toc_lbl_sec_industrial": "10. Промматериалы (19)",
+            "toc_lbl_sec_weapons": "11. Оружие и боеприпасы (38)",
             "orig_txt": (
                 "· Упаковочная машина: у доктора Джексона, см. «Быстрый старт».\n"
                 "· Кофе: ёмкость с водой и кофеином — в упаковщик химической продукции, кофе — в «Рецепте мастерской». Без примесей на чашку нужно 125 мл воды и 75 мл кофеина. Другие жидкости снижают чистоту.\n"
@@ -1326,12 +1326,12 @@ GUIDE_TRANSLATIONS = {
             "toc_lbl_sec_food": "3. Comida (17)",
             "toc_lbl_sec_drinks": "4. Bebidas (15)",
             "toc_lbl_sec_produce": "5. Cosechas (8)",
-            "toc_lbl_sec_farming": "6. Cultivo y fermentación (11)",
-            "toc_lbl_sec_household": "7. Hogar (13)",
+            "toc_lbl_sec_farming": "6. Cultivo y fermentación (12)",
+            "toc_lbl_sec_household": "7. Hogar (15)",
             "toc_lbl_sec_water": "8. Agua (6)",
             "toc_lbl_sec_medical": "9. Medicina (24)",
-            "toc_lbl_sec_industrial": "10. Industria (17)",
-            "toc_lbl_sec_weapons": "11. Armas y munición (36)",
+            "toc_lbl_sec_industrial": "10. Industria (19)",
+            "toc_lbl_sec_weapons": "11. Armas y munición (38)",
             "orig_txt": (
                 "· Empaquetadora: la vende el Dr. Jackson; ver Inicio rápido.\n"
                 "· Café: recipiente con agua y cafeína en la estación de acabado y Café en la Receta del taller. Sin impurezas, cada taza usa 125 mL de agua y 75 mL de cafeína. Otros líquidos reducen la pureza.\n"

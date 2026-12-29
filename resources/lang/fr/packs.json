@@ -248,7 +248,7 @@
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",
-      "text": "Mallette de composants électroniques"
+      "text": "Mallette de composants (communs)"
     },
     {
       "key": "pack.artisan_workshop_scrap_metal_pack",
@@ -400,7 +400,7 @@
     },
     {
       "key": "pack.artisan_workshop_coffee_bean_pack",
-      "text": "Sac de grains de café"
+      "text": "Bocal de grains de café"
     },
     {
       "key": "pack.nutrifruit_seed_packet",
@@ -531,6 +531,10 @@
       "text": "Bac à compost"
     },
     {
+      "key": "pack.artisan_workshop_nutrient_tablet_pack",
+      "text": "Grand flacon de comprimés hydroponiques"
+    },
+    {
       "key": "pack.artisan_workshop_shotgun_ammo_pack",
       "text": "Boîte de cartouches cal. 12"
     },
@@ -579,8 +583,24 @@
       "text": "Caisse de grenades de 25 mm (explosion aérienne)"
     },
     {
+      "key": "pack.artisan_workshop_tazer_pack",
+      "text": "Étui pour pistolets à impulsion"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_gun_pack",
+      "text": "Mallette de défense policière"
+    },
+    {
       "key": "pack.artisan_workshop_blank_keycard_pack",
       "text": "Étui à cartes d’accès"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_pack",
+      "text": "Caisse de turbos jetables"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_adv_pack",
+      "text": "Caisse de turbos avancés"
     },
     {
       "key": "pack.artisan_workshop_self_cleaning_filter",
@@ -589,6 +609,14 @@
     {
       "key": "pack.artisan_workshop_glass_shard_pack",
       "text": "Sac de verre brisé"
+    },
+    {
+      "key": "pack.artisan_workshop_rare_electronic_pack",
+      "text": "Mallette de composants (rares)"
+    },
+    {
+      "key": "pack.artisan_workshop_hypertech_electronic_pack",
+      "text": "Mallette de composants (hypertech)"
     }
   ]
 }

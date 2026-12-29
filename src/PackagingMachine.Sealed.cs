@@ -148,7 +148,8 @@ namespace ArtisanWorkshop
                     {
                         if (entry.Quantity <= 0) continue;
                         // A donor transfers saved entries directly without creating a GameItem for Matches.
-                        if (recipe.HoldsGuns && !recipe.AcceptsIdentifier(entry.Identifier))
+                        // Old stun cases can still contain tasers. Leave them in the donor for manual removal.
+                        if ((recipe.HoldsGuns || recipe.InputId == "stun_baton") && !recipe.AcceptsIdentifier(entry.Identifier))
                         {
                             remaining.AddEntry(entry.Copy(entry.Quantity));
                             continue;

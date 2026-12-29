@@ -248,7 +248,7 @@
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",
-      "text": "電子部品アタッシュケース"
+      "text": "電子部品ケース（一般）"
     },
     {
       "key": "pack.artisan_workshop_scrap_metal_pack",
@@ -400,7 +400,7 @@
     },
     {
       "key": "pack.artisan_workshop_coffee_bean_pack",
-      "text": "コーヒー豆の袋"
+      "text": "コーヒー豆の瓶"
     },
     {
       "key": "pack.nutrifruit_seed_packet",
@@ -531,6 +531,10 @@
       "text": "堆肥容器"
     },
     {
+      "key": "pack.artisan_workshop_nutrient_tablet_pack",
+      "text": "水耕栽培用栄養錠の大瓶"
+    },
+    {
       "key": "pack.artisan_workshop_shotgun_ammo_pack",
       "text": "12ゲージ弾箱"
     },
@@ -579,8 +583,24 @@
       "text": "25mm榴弾箱（空中炸裂）"
     },
     {
+      "key": "pack.artisan_workshop_tazer_pack",
+      "text": "テーザー銃ケース"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_gun_pack",
+      "text": "警察用防衛ケース"
+    },
+    {
       "key": "pack.artisan_workshop_blank_keycard_pack",
       "text": "キーカードケース"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_pack",
+      "text": "使い捨てターボブースターの箱"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_adv_pack",
+      "text": "高性能ターボブースターの箱"
     },
     {
       "key": "pack.artisan_workshop_self_cleaning_filter",
@@ -589,6 +609,14 @@
     {
       "key": "pack.artisan_workshop_glass_shard_pack",
       "text": "割れガラス袋"
+    },
+    {
+      "key": "pack.artisan_workshop_rare_electronic_pack",
+      "text": "電子部品ケース（レア）"
+    },
+    {
+      "key": "pack.artisan_workshop_hypertech_electronic_pack",
+      "text": "電子部品ケース（超技術）"
     }
   ]
 }

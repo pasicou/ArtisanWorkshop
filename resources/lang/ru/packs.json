@@ -248,7 +248,7 @@
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",
-      "text": "Кейс электронных компонентов"
+      "text": "Кейс электроники (обычная)"
     },
     {
       "key": "pack.artisan_workshop_scrap_metal_pack",
@@ -400,7 +400,7 @@
     },
     {
       "key": "pack.artisan_workshop_coffee_bean_pack",
-      "text": "Пакет кофейных зёрен"
+      "text": "Банка кофейных зёрен"
     },
     {
       "key": "pack.nutrifruit_seed_packet",
@@ -531,6 +531,10 @@
       "text": "Бак для компоста"
     },
     {
+      "key": "pack.artisan_workshop_nutrient_tablet_pack",
+      "text": "Большой флакон таблеток для гидропоники"
+    },
+    {
       "key": "pack.artisan_workshop_shotgun_ammo_pack",
       "text": "Коробка патронов 12 калибра"
     },
@@ -579,8 +583,24 @@
       "text": "Ящик гранат 25 мм (воздушный подрыв)"
     },
     {
+      "key": "pack.artisan_workshop_tazer_pack",
+      "text": "Футляр для электрошокеров"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_gun_pack",
+      "text": "Полицейский защитный кейс"
+    },
+    {
       "key": "pack.artisan_workshop_blank_keycard_pack",
       "text": "Футляр для ключ-карт"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_pack",
+      "text": "Ящик одноразовых турбоускорителей"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_adv_pack",
+      "text": "Ящик улучшенных турбоускорителей"
     },
     {
       "key": "pack.artisan_workshop_self_cleaning_filter",
@@ -589,6 +609,14 @@
     {
       "key": "pack.artisan_workshop_glass_shard_pack",
       "text": "Мешок битого стекла"
+    },
+    {
+      "key": "pack.artisan_workshop_rare_electronic_pack",
+      "text": "Кейс электроники (редкая)"
+    },
+    {
+      "key": "pack.artisan_workshop_hypertech_electronic_pack",
+      "text": "Кейс электроники (гипертех)"
     }
   ]
 }

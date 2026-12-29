@@ -248,7 +248,7 @@
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",
-      "text": "电子元件手提箱"
+      "text": "电子元件手提箱（普通）"
     },
     {
       "key": "pack.artisan_workshop_scrap_metal_pack",
@@ -400,7 +400,7 @@
     },
     {
       "key": "pack.artisan_workshop_coffee_bean_pack",
-      "text": "袋装咖啡豆"
+      "text": "咖啡豆罐"
     },
     {
       "key": "pack.nutrifruit_seed_packet",
@@ -531,6 +531,10 @@
       "text": "沤肥桶"
     },
     {
+      "key": "pack.artisan_workshop_nutrient_tablet_pack",
+      "text": "大瓶水培营养片"
+    },
+    {
       "key": "pack.artisan_workshop_shotgun_ammo_pack",
       "text": "12号霰弹箱"
     },
@@ -579,8 +583,24 @@
       "text": "25毫米榴弹箱（高爆空炸）"
     },
     {
+      "key": "pack.artisan_workshop_tazer_pack",
+      "text": "电击枪收纳盒"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_gun_pack",
+      "text": "警用防卫箱"
+    },
+    {
       "key": "pack.artisan_workshop_blank_keycard_pack",
       "text": "卡包"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_pack",
+      "text": "一次性涡轮机箱"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_adv_pack",
+      "text": "高级涡轮机箱"
     },
     {
       "key": "pack.artisan_workshop_self_cleaning_filter",
@@ -589,6 +609,14 @@
     {
       "key": "pack.artisan_workshop_glass_shard_pack",
       "text": "碎玻璃袋"
+    },
+    {
+      "key": "pack.artisan_workshop_rare_electronic_pack",
+      "text": "电子元件手提箱（稀有）"
+    },
+    {
+      "key": "pack.artisan_workshop_hypertech_electronic_pack",
+      "text": "电子元件手提箱（超科技）"
     }
   ]
 }

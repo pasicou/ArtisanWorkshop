@@ -248,7 +248,7 @@
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",
-      "text": "Case of Electronic Parts"
+      "text": "Electronics Case (Common)"
     },
     {
       "key": "pack.artisan_workshop_scrap_metal_pack",
@@ -400,7 +400,7 @@
     },
     {
       "key": "pack.artisan_workshop_coffee_bean_pack",
-      "text": "Bag of Coffee Beans"
+      "text": "Jar of Coffee Beans"
     },
     {
       "key": "pack.nutrifruit_seed_packet",
@@ -531,6 +531,10 @@
       "text": "Compost Bin"
     },
     {
+      "key": "pack.artisan_workshop_nutrient_tablet_pack",
+      "text": "Large Bottle of Hydroponic Nutrient Tablets"
+    },
+    {
       "key": "pack.artisan_workshop_shotgun_ammo_pack",
       "text": "12 Gauge Shell Box"
     },
@@ -579,8 +583,24 @@
       "text": "25 mm Grenade Crate (Airburst)"
     },
     {
+      "key": "pack.artisan_workshop_tazer_pack",
+      "text": "Taser Case"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_gun_pack",
+      "text": "Police Defense Case"
+    },
+    {
       "key": "pack.artisan_workshop_blank_keycard_pack",
       "text": "Keycard Wallet"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_pack",
+      "text": "Disposable Turbo Booster Case"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_adv_pack",
+      "text": "Advanced Turbo Booster Case"
     },
     {
       "key": "pack.artisan_workshop_self_cleaning_filter",
@@ -589,6 +609,14 @@
     {
       "key": "pack.artisan_workshop_glass_shard_pack",
       "text": "Broken Glass Bag"
+    },
+    {
+      "key": "pack.artisan_workshop_rare_electronic_pack",
+      "text": "Electronics Case (Rare)"
+    },
+    {
+      "key": "pack.artisan_workshop_hypertech_electronic_pack",
+      "text": "Electronics Case (Hypertech)"
     }
   ]
 }

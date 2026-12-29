@@ -248,7 +248,7 @@
     },
     {
       "key": "pack.artisan_workshop_common_electronic_pack",
-      "text": "Walizka części elektronicznych"
+      "text": "Walizka elektroniki (zwykła)"
     },
     {
       "key": "pack.artisan_workshop_scrap_metal_pack",
@@ -400,7 +400,7 @@
     },
     {
       "key": "pack.artisan_workshop_coffee_bean_pack",
-      "text": "Torba ziaren kawy"
+      "text": "Słoik ziaren kawy"
     },
     {
       "key": "pack.nutrifruit_seed_packet",
@@ -531,6 +531,10 @@
       "text": "Kompostownik"
     },
     {
+      "key": "pack.artisan_workshop_nutrient_tablet_pack",
+      "text": "Duża butelka tabletek do hydroponiki"
+    },
+    {
       "key": "pack.artisan_workshop_shotgun_ammo_pack",
       "text": "Pudełko nabojów kal. 12"
     },
@@ -579,8 +583,24 @@
       "text": "Skrzynka granatów 25 mm (rozpryskowe)"
     },
     {
+      "key": "pack.artisan_workshop_tazer_pack",
+      "text": "Futerał na paralizatory"
+    },
+    {
+      "key": "pack.artisan_workshop_stun_gun_pack",
+      "text": "Policyjna walizka obronna"
+    },
+    {
       "key": "pack.artisan_workshop_blank_keycard_pack",
       "text": "Etui na karty dostępu"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_pack",
+      "text": "Skrzynka jednorazowych turbosprężarek"
+    },
+    {
+      "key": "pack.artisan_workshop_turbo_booster_adv_pack",
+      "text": "Skrzynka zaawansowanych turbosprężarek"
     },
     {
       "key": "pack.artisan_workshop_self_cleaning_filter",
@@ -589,6 +609,14 @@
     {
       "key": "pack.artisan_workshop_glass_shard_pack",
       "text": "Worek potłuczonego szkła"
+    },
+    {
+      "key": "pack.artisan_workshop_rare_electronic_pack",
+      "text": "Walizka elektroniki (rzadka)"
+    },
+    {
+      "key": "pack.artisan_workshop_hypertech_electronic_pack",
+      "text": "Walizka elektroniki (hipertechnologia)"
     }
   ]
 }
