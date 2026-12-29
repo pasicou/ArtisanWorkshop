@@ -404,6 +404,7 @@ namespace ArtisanWorkshop
             if (recipe.HoldsBottles)
                 pack.onCycleEndSlotItemFunc = (item, _, __) => LetWineAge(item);
             // The save keeps the picture and the tag; a pack saved before they existed gets them here.
+            InstallCharging(pack, recipe);
             pack.onLoaded += FollowFillOnLoad;
         }
 
