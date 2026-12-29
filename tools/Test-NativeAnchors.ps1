@@ -131,6 +131,15 @@ $native = [DseCecil.ModuleDefinition]::ReadModule((Join-Path $ManagedPath 'Assem
 try {
     $itemValueSignature = 'System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Int64'
     $itemAndBoolean = 'GameItem,System.Boolean'
+    # Packing transfers existing tickets. Recheck the no-sample rule if native initialization changes.
+    $ticket = (Get-NativeMethod ($native.GetType('MiscItemDirectory')) ScratcherTicket -Signature '').Body.Instructions
+    $init = (Get-NativeMethod ($native.GetType('ScratcherHelper')) InitScratcherItem -Signature 'GameItem').Body.Instructions
+    if (@(Find-Calls $ticket 'ScratcherHelper::InitScratcherItem').Count -ne 1 -or
+        @(Find-Calls $init 'ScratcherHelper::SetRandomSymbols').Count -ne 1 -or
+        'DOCUMENT' -cnotin $ticket.Operand -or 'LOTTERY' -cnotin $init.Operand -or 'scratch' -cnotin $ticket.Operand) {
+        throw 'Recheck scratch card initialization, sprite and pack item types.'
+    }
+
 
     $negotiation = $native.GetType('NegociationUIManager')
     $refresh = (Get-NativeMethod $negotiation RefreshNow -Signature '').Body.Instructions

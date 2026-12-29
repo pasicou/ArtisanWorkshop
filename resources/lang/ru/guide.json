@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Хозтовары (15)"
+      "text": "7. Хозтовары (16)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -332,19 +332,23 @@
     },
     {
       "key": "guide.title.aw_sec_household_p1_img",
-      "text": "7. Хозтовары (1/3)"
+      "text": "7. Хозтовары (1/4)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
-      "text": "7. Хозтовары (2/3)"
+      "text": "7. Хозтовары (2/4)"
     },
     {
       "key": "guide.title.aw_sec_household_p3_img",
-      "text": "7. Хозтовары (3/3)"
+      "text": "7. Хозтовары (3/4)"
     },
     {
       "key": "guide.text.mix_blank_keycard",
       "text": "Любые ключ-карты"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p4_img",
+      "text": "7. Хозтовары (4/4)"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",

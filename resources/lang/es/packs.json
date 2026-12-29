@@ -131,6 +131,10 @@
       "text": "Paquete de diez billetes de lotería"
     },
     {
+      "key": "pack.artisan_workshop_scratcher_pack",
+      "text": "Paquete de cinco boletos de rasca y gana"
+    },
+    {
       "key": "pack.artisan_workshop_pack_condom_pack",
       "text": "Caja de preservativos Rex"
     },

@@ -131,6 +131,10 @@
       "text": "Lot de dix billets de loterie"
     },
     {
+      "key": "pack.artisan_workshop_scratcher_pack",
+      "text": "Lot de cinq tickets à gratter"
+    },
+    {
       "key": "pack.artisan_workshop_pack_condom_pack",
       "text": "Boîte de préservatifs Rex"
     },

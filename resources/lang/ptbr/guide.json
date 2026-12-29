@@ -192,7 +192,7 @@
     },
     {
       "key": "guide.text.toc_lbl_sec_household",
-      "text": "7. Utilidades Domésticas (15)"
+      "text": "7. Utilidades Domésticas (16)"
     },
     {
       "key": "guide.text.toc_lbl_sec_water",
@@ -332,19 +332,23 @@
     },
     {
       "key": "guide.title.aw_sec_household_p1_img",
-      "text": "7. Utilidades Domésticas (1/3)"
+      "text": "7. Utilidades Domésticas (1/4)"
     },
     {
       "key": "guide.title.aw_sec_household_p2_img",
-      "text": "7. Utilidades Domésticas (2/3)"
+      "text": "7. Utilidades Domésticas (2/4)"
     },
     {
       "key": "guide.title.aw_sec_household_p3_img",
-      "text": "7. Utilidades Domésticas (3/3)"
+      "text": "7. Utilidades Domésticas (3/4)"
     },
     {
       "key": "guide.text.mix_blank_keycard",
       "text": "Qualquer Cartão de Acesso"
+    },
+    {
+      "key": "guide.title.aw_sec_household_p4_img",
+      "text": "7. Utilidades Domésticas (4/4)"
     },
     {
       "key": "guide.title.aw_sec_water_p1_img",

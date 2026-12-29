@@ -368,7 +368,7 @@ $catalogCategories = @(
         )
     },
     @{
-        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 15
+        Slug = 'sec_household'; Zh = '日用品'; En = 'Household'; Count = 16
         Items = @(
             (E (Van '日用品/“永恒”焕活精华液.png') (ModTex 'skincare_cream_pack.png')),
             (E (Van '日用品/“本源”费洛蒙香水.png') (ModTex 'pheromone_perfume_pack.png')),
@@ -380,6 +380,7 @@ $catalogCategories = @(
             (E (Van '日用品\一支牙膏.png')         (ModTex 'toothpaste_pack.png')),
             (E (Van '日用品\一包海明威香烟.png')   (ModTex 'packet_red_cigarette_pack.png')),
             (E (Van '彩票\彩票.png')             (ModTex 'lottery_ticket_pack.png')),
+            (E (Van '彩票\刮刮乐彩票.png')          (ModTex 'scratcher_pack.png')),
             (E (Van '近战武器\美工刀.png')         (ModTex 'box_cutter_pack.png')),
             (E (Van '杂项/一次性钥匙卡（空白）.png') (ModTex 'blank_keycard_pack.png')),
             (E (Van '日用品/一盒瑞克斯避孕套.png') (ModTex 'pack_condom_pack.png')),
@@ -702,7 +703,7 @@ function Build-BookJson([string]$lang) {
         @('sec_drinks',     $(if($isZh){'4. 饮品（14）'}else{'4. Drinks (14)'})),
         @('sec_produce',    $(if($isZh){'5. 农产品（8）'}else{'5. Produce (8)'})),
         @('sec_farming',    $(if($isZh){'6. 种植与发酵原料（12）'}else{'6. Farming & Brewing (12)'})),
-        @('sec_household',  $(if($isZh){'7. 日用品（15）'}else{'7. Household (15)'})),
+        @('sec_household',  $(if($isZh){'7. 日用品（16）'}else{'7. Household (16)'})),
         @('sec_water',      $(if($isZh){'8. 净水用品（6）'}else{'8. Water Supplies (6)'})),
         @('sec_medical',    $(if($isZh){'9. 药品与医疗用品（24）'}else{'9. Medical (24)'})),
         @('sec_industrial', $(if($isZh){'10. 工业材料（19）'}else{'10. Industrial Materials (19)'})),

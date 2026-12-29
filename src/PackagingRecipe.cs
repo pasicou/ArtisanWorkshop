@@ -36,7 +36,7 @@ namespace ArtisanWorkshop
             };
 
         internal static bool IsNativeOutput(string id) => id != null && NativeOutputs.ContainsKey(id);
-        internal const string LotteryTicketId = "lottery_ticket";
+        internal bool IsTicketPack => InputId == "lottery_ticket" || InputId == "scratcher";
         internal static IReadOnlyList<PackagingRecipe> All { get; private set; } = Array.Empty<PackagingRecipe>();
         // Packs that are no longer made. Their IDs stay known so that a save with them loads, and
         // the loaded pack then becomes what its items make now (SealedPacks.ConvertOldPacks).
@@ -63,7 +63,7 @@ namespace ArtisanWorkshop
             OutputId == CommonChemicalPack.Id || OutputId == LargeWaterFilter.Id ||
             OutputId == LargeWaterFilter.AdvancedId || OutputId == LargeWaterFilter.FabricId ||
             OutputId == LargeWaterFilter.ReedId || OutputId == LargeWaterFilter.HydraId;
-        internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && InputId != LotteryTicketId;
+        internal bool SupportsSealed => !UsesNativeOutput && !ConsumesInputs && !IsTicketPack;
         internal int SealedCapacity => UsesGridPacking ? Width * Height : Count;
 
         internal string SealedOutputId => SupportsSealed ? OutputId + SealedPacks.SealedSuffix : null;
@@ -500,12 +500,12 @@ namespace ArtisanWorkshop
             PermitHelper.OnNewItemCreated(pack);
         }
 
-        // Creating a sample ticket would reserve a new number in the current lottery.
+        // Ticket samples reserve lottery numbers or roll new scratch symbols.
         // These mixed cases get their shared types from the recipe. Brands and contraband vary by item.
         // Finished wine packs do not share the empty bottle's HOUSEHOLD_GOOD, and meat/fish packs mix
         // luxury cuts with non-luxury ones (FollowSealedContents adds LUXURY_ITEM when all pieces have it).
         private bool InheritsSampleMetadata =>
-            InputId != LotteryTicketId && OutputId != StockBarrelCase && OutputId != StunSecurityCase &&
+            !IsTicketPack && OutputId != StockBarrelCase && OutputId != StunSecurityCase &&
             CanOfferFactoryItem && InputId != "raw_meat" && InputId != "large_fish_fillet";
 
         // Whether the recipe gives its packs this type, by itself or from the factory sample.
