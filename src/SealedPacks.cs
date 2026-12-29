@@ -180,6 +180,8 @@ namespace ArtisanWorkshop
 
             internal bool IsFreezable() => Identifier == "beis_icecream";
 
+            internal bool IsSpirit() => Identifier == "nudka";
+
             internal SealedFeature FindFeatureById(string id)
             {
                 if (Features == null) return null;
@@ -353,6 +355,10 @@ namespace ArtisanWorkshop
                     AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.FreezeItem),
                         new[] { typeof(GameItem) }),
                     postfix: Hook(nameof(FreezeSealedPack)));
+                patches.Patch(
+                    AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.IceColdItem),
+                        new[] { typeof(GameItem) }),
+                    postfix: Hook(nameof(IceColdSealedPack)));
                 patches.Patch(
                     AccessTools.Method(typeof(MachineFridge), nameof(MachineFridge.ClearColdMarkers), Type.EmptyTypes),
                     postfix: Hook(nameof(ClearSealedColdMarkers)));
@@ -2449,7 +2455,8 @@ namespace ArtisanWorkshop
             if (!ModEntry.Enabled) return;
             EditEntries(item, entry =>
             {
-                if (!entry.IsChillable()) return false;
+                // The fridge chills a spirit in its chill zone only, and calls this for nothing else there.
+                if (!entry.IsChillable() && !entry.IsSpirit()) return false;
                 entry.ColdFlags = (entry.ColdFlags & ~4) | 1;
                 entry.RemoveFeatureById("iceCold");
                 if (entry.FindFeatureById("chilled") == null)
@@ -2472,6 +2479,23 @@ namespace ArtisanWorkshop
                 {
                     if (entry.Features == null) entry.Features = new List<SealedFeature>();
                     entry.Features.Add(CaptureFeature(MachineFridge.CreateFrozenFeature()));
+                }
+                return true;
+            });
+        }
+
+        private static void IceColdSealedPack(GameItem item)
+        {
+            if (!ModEntry.Enabled) return;
+            EditEntries(item, entry =>
+            {
+                if (!entry.IsSpirit()) return false;
+                entry.ColdFlags = (entry.ColdFlags & ~1) | 4;
+                entry.RemoveFeatureById("chilled");
+                if (entry.FindFeatureById("iceCold") == null)
+                {
+                    if (entry.Features == null) entry.Features = new List<SealedFeature>();
+                    entry.Features.Add(CaptureFeature(MachineFridge.CreateIceColdFeature()));
                 }
                 return true;
             });
@@ -2809,6 +2833,8 @@ namespace ArtisanWorkshop
             }
             if (entry.FindFeatureById("frozen") != null)
                 labels.Add(LocHelper.GetLocalizedMechanic("item_feature_frozen"));
+            else if (entry.FindFeatureById("iceCold") != null)
+                labels.Add(LocHelper.GetLocalizedMechanic("item_feature_ice_cold"));
             else if (entry.FindFeatureById("chilled") != null)
                 labels.Add(LocHelper.GetLocalizedMechanic("item_feature_chilled"));
             return labels.Count == 0 ? null : string.Join("/", labels);
