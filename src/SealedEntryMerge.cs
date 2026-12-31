@@ -7,8 +7,6 @@ namespace ArtisanWorkshop
     internal static partial class SealedPacks
     {
         private const decimal MergeTolerance = 0.0001m;
-        private static readonly double[] TemperatureThresholds =
-            { 26, 28, 40, 45, 50, 55, 60, 70, 80, 85, 95, 100, 110, 120, 130 };
         private static readonly double[] PurityThresholds = { 30, 45, 60, 80, 90, 99 };
 
         internal sealed class SealedEntryMerge
@@ -105,18 +103,13 @@ namespace ArtisanWorkshop
             {
                 if (Tag != other.Tag) return false;
                 if (Value.Equals(other.Value)) return true;
-                // These fields have small native ranges. Decimal comparison keeps the written cutoff strict.
+                // Purity has a small native range. Decimal comparison keeps the written cutoff strict.
                 if (!(Math.Abs(Value - other.Value) < 2 * (double)MergeTolerance) ||
                     Math.Abs(Value) > 10000 || Math.Abs(other.Value) > 10000 ||
                     Math.Abs(AsDecimal(Value) - AsDecimal(other.Value)) >= MergeTolerance ||
                     Math.Truncate(Value) != Math.Truncate(other.Value)) return false;
-                bool temperature = Tag == ChemicalHelper.CONTAINER_TEMP_TAG;
-                foreach (double boundary in temperature ? TemperatureThresholds : PurityThresholds)
+                foreach (double boundary in PurityThresholds)
                     if (Value.CompareTo(boundary) != other.Value.CompareTo(boundary)) return false;
-                if (temperature && Liquid.Liquids != null)
-                    foreach (Liquid liquid in Liquid.Liquids)
-                        if (liquid.isEvaporative && (Value > liquid.boilingPoint) != (other.Value > liquid.boilingPoint))
-                            return false;
                 return true;
             }
 
@@ -134,9 +127,7 @@ namespace ArtisanWorkshop
                 var tags = new List<SealedTag>(Tags.Count);
                 foreach (SealedTag tag in Tags)
                 {
-                    if (!tag.Removed && tag.Enabled &&
-                        (tag.Key == ChemicalHelper.CONTAINER_TEMP_TAG ||
-                         tag.Key == ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG))
+                    if (!tag.Removed && tag.Enabled && tag.Key == ChemicalProductHelper.CHEMICAL_PRODUCT_PURITY_TAG)
                     {
                         tags.Add(tag.WithoutDoubleValue());
                         values.Add(new MergeValue(tag.Key, tag.DoubleValue));

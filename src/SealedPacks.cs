@@ -25,11 +25,17 @@ namespace ArtisanWorkshop
         private const string NestedValuePatchId = ModEntry.Id + ".sealed_nested_value";
         private static bool nestedValueInstalled;
 
+        // Tags a record leaves out; a restored item has its factory's. The last two: a liquid
+        // container's temperature, which the room moves a little every second, so that equal items
+        // packed at different times gave different records, and the mark of what heats or cools it.
+        // What a fridge leaves on an item (chilled, frozen, ice cold) is kept apart from both.
         private static readonly HashSet<string> TransientTagExclusions = new HashSet<string>(StringComparer.Ordinal)
         {
             "IS_OWNED_TAG",
             "ALREADY_CONFRONTED_TAG",
-            "JUST_SOLD_TAG"
+            "JUST_SOLD_TAG",
+            ChemicalHelper.CONTAINER_TEMP_TAG,
+            ChemicalHelper.HEATING_TAG
         };
 
         private static long lastRevision;
