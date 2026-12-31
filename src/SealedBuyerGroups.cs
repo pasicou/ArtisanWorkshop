@@ -74,22 +74,11 @@ namespace ArtisanWorkshop
             var key = new StringBuilder(EncodeEntryKey(copy));
             foreach (MergeValue value in values)
             {
-                bool temperature = value.Tag == ChemicalHelper.CONTAINER_TEMP_TAG;
                 key.Append('|').Append(value.Tag).Append(':');
-                foreach (double boundary in temperature ? TemperatureThresholds : PurityThresholds)
+                foreach (double boundary in PurityThresholds)
                     key.Append(value.Value.CompareTo(boundary) + 1);
-                if (temperature) AppendBoilingSides(key, value.Value);
             }
             return key.ToString();
-        }
-
-        // Apart, so the list of liquids is only touched for records that carry a temperature.
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void AppendBoilingSides(StringBuilder key, double temperature)
-        {
-            if (Liquid.Liquids == null) return;
-            foreach (Liquid liquid in Liquid.Liquids)
-                if (liquid.isEvaporative) key.Append(temperature > liquid.boilingPoint ? 'b' : 'l');
         }
     }
 }
