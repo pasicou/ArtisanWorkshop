@@ -89,12 +89,16 @@ namespace ArtisanWorkshop
             if (outputs == null) outputs = NativePacks(nativeId, count);
             else MergeIntoLargeBottles(outputs, perBottle);
 
+            // An output that a stack takes in, or a drawer of its kind, joins it once all the others have
+            // their place: a join cannot be taken back.
+            var joining = new List<(GraphNodeStorage Place, GameItem Output)>();
             bool placed = false;
             try
             {
                 CopyStolenHeat(pack, outputs);
+                List<GraphNodeStorage> places = Places(pack);
                 foreach (GameItem output in outputs)
-                    if (!TryPlace(pack, output)) return;
+                    if (!TryPlace(places, output, joining)) return;
                 pack.Destroy();
                 placed = true;
             }
@@ -104,6 +108,8 @@ namespace ArtisanWorkshop
                 if (!placed)
                     foreach (GameItem output in outputs) Discard(output);
             }
+            // As the game adds its own packs' bottles: what the stack has no room for after all gets a cell.
+            foreach (var join in joining) GraphUtils.EmporiumTryAdd(join.Place, join.Output);
         }
 
         // What the game gives for this many of its packs, or null when it cannot be asked or gives nothing.
@@ -258,17 +264,36 @@ namespace ArtisanWorkshop
             foreach (GameItem output in outputs) StolenHelper.SetHeat(output, heat);
         }
 
-        private static bool TryPlace(GameItem pack, GameItem output)
+        // Where the pack lies, then the store's inventories in the game's own order.
+        private static List<GraphNodeStorage> Places(GameItem pack)
         {
-            if (PackagingMachine.TryMoveWholeItem(pack.parentInventory, output)) return true;
+            var places = new List<GraphNodeStorage> { pack.parentInventory };
             var store = EmporiumEntry.Instance;
-            return store != null &&
-                ((MapUIManager.Instance != null && MapUIManager.Instance.isOutside &&
-                    PackagingMachine.TryMoveWholeItem(store.afterhourWindow, output)) ||
-                PackagingMachine.TryMoveWholeItem(store.backInvinvElement, output) ||
-                PackagingMachine.TryMoveWholeItem(store.invElement, output) ||
-                PackagingMachine.TryMoveWholeItem(store.showcaseElement, output) ||
-                PackagingMachine.TryMoveWholeItem(store.frontInvinvElement, output));
+            if (store == null) return places;
+            if (MapUIManager.Instance != null && MapUIManager.Instance.isOutside) places.Add(store.afterhourWindow);
+            places.Add(store.backInvinvElement);
+            places.Add(store.invElement);
+            places.Add(store.showcaseElement);
+            places.Add(store.frontInvinvElement);
+            return places;
+        }
+
+        // The first place the game finds a slot in takes the output: moved there now, or listed to join
+        // the item the slot points at.
+        private static bool TryPlace(List<GraphNodeStorage> places, GameItem output,
+            List<(GraphNodeStorage Place, GameItem Output)> joining)
+        {
+            foreach (GraphNodeStorage place in places)
+            {
+                SlotMarker slot = place?.TryFindOneValidInventorySlot(output);
+                if (slot?.targetItem != null && slot.numTransfer > 0)
+                {
+                    joining.Add((place, output));
+                    return true;
+                }
+                if (PackagingMachine.TryMoveWholeItem(slot, output)) return true;
+            }
+            return false;
         }
 
         private static void Discard(GameItem item)
